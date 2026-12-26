@@ -113,48 +113,52 @@ every switch-off value remains $e^{-1/2}$.
 
 ## Constructing the forced path
 
-Start with continuous $H^5$ forcing $f$ taking state values and
-$m_0=G(a)-3\int_0^H W_{-1}(f)>0$. For each partition $\pi$ of $[0,H]$,
-form $u_\pi$ by coasting on each cell and kicking at the right endpoint by
-$d_i=\int_{t_{i-1}}^{t_i} f$. For the unit shear this gives amplitude
-$h$ on a cell of length $h$, while the example uses $1-e^{-h}$ for exact
-restoration. Since $\sum_i W_{-1}(d_i)\le\int_0^H W_{-1}(f)$, every coast
-is feasible and $A\le-\log m_0$ uniformly in the mesh.
+For one projected $f\in C([0,H];\dot H^5)$ taking state values, suppose
+$G(a)-3\int_0^H W_{-1}(f)>0$. Integrate $f$ over each cell and kick by
+that increment at the right endpoint. The [mesh argument](cells.md)
+proves on paper that the histories converge in the uniform $\dot H^3$
+norm with error at most a constant times the mesh size. It recovers
+$\dot H^5$ states and identifies the equation, action and price.
+Its constants depend on the **fixed** input.
 
-Write $\|\cdot\|_j$ for the homogeneous $H^j$ norm. By Toromi's
-[`GlobalControl.transport_derivative`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlTransport.lean#L78)
-and [`h3_paid`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlComparison.lean#L42), a coast of action
-$J$ grows the norm $\|\cdot\|_3$ by at most $e^{32J}$. Iterating with
-the kick triangle inequality gives the paper estimate
+There is also a [comparison using cumulative impulses](stability.md).
+Let $X$ be the space with norm $W_{-1}$. With a common strict margin
+and bounded total variation of the inputs in $X$, uniform convergence
+of their primitives in $X$ suffices for uniform convergence of $A$, $G$
+and $Q$ to those of a supplied path.
+Identifying the limiting intervention price requires a separate argument.
 
-$$
-\sup_t\|u_\pi(t)\|_3\le m_0^{-32}
-\left(\|a\|_3+\int_0^H\|f(t)\|_3\,dt\right).
-$$
+## When action concentrates
 
-The first target is a mesh-independent stability estimate. Take the
-post-kick value at each node and correct $u_\pi$ by the undelivered
-impulse $R_\pi(t)=\int_0^t f-\sum_{t_i\le t} d_i$. Then
-$z_\pi=u_\pi+R_\pi$ is continuous in $H^3$ and
-$\sup_t\|R_\pi(t)\|_5\le |\pi|\sup_t\|f(t)\|_5$, with $|\pi|$ the
-largest cell length. Between nodes the defect in the forced equation is
+A weak limit of the force can lose information even under a strict
+margin. [Three kicks](action-loop.md) can return both velocity and net
+impulse to zero after arbitrarily little time while leaving action
+$1/192$. [Two opposite kicks](dipole.md) change the limiting $Q$ in
+the stationary shear experiment. All force tests in those examples
+are specified in the linked calculations.
 
-$$
--\Delta R_\pi+B(u_\pi,u_\pi)-B(z_\pi,z_\pi).
-$$
-
-Use Toromi's [`MildState.product_bound`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/MildState.lean#L145)
-from $H^3\times H^3$ to $H^2$
-to bound this defect by a constant times $|\pi|$. In the $H^3$ energy
-estimate for the difference, absorb the $H^2$ error terms using the
-$H^4$ dissipation. The goal is a constant $K$ independent of both meshes with
+Suppose the measures $W_0(u_n)^2\,dt$ on $[0,H]$ converge weakly to a
+finite measure $\lambda$, and the velocities converge row by row almost
+everywhere to $u$. Fatou's lemma on the rows and then against nonnegative
+continuous time tests gives $\lambda\ge W_0(u)^2\,dt$. If the endpoints
+also converge in $X$ to a state $b$, then
 
 $$
-\sup_{0\le t\le H}\|z_\pi(t)-z_\sigma(t)\|_3\le K(|\pi|+|\sigma|).
+\lim_n Q_n(H)=e^{-\lambda([0,H])}G(b)
+\le e^{-\int_0^H W_0(u)^2\,dt}G(b).
 $$
 
-Uniform $H^3$ convergence would give convergence of $W_0$ and hence of
-$p$. The cell averages of $f$ converge uniformly, so the kick prices
-would tend to $3\int_0^H p W_{-1}(f)$. Beyond stability, we still need
-to identify the forced equation in the limit and recover $H^5$ values,
-for example by heat smoothing, before applying $G$.
+The action missing from the limiting path can only lower the discounted
+reading at that same endpoint. At interior times with atoms, specify
+how the observation time approaches the concentration.
+
+## Next question
+
+What changes of velocity can a burst produce for a given amount of
+concentrated action? [Two choices of relative phase](phase.md) leave
+the same action atom and different low modes. Begin by integrating the
+equation in a fixed low Fourier row across the burst. The explicit
+kicks cancel there. Compare the integrated nonlinear term with
+Toromi's bound $W_{-1}(B(w,w))\le W_0(w)^2/2$. How close can the
+surviving impulse come to that bound under the reality and divergence
+constraints?

@@ -16,14 +16,19 @@ the action already spent **plus** the action of the entire unforced future.
 
 [Read the short account](docs/switch-off.md) for the definitions, the signed
 balance law and the corresponding estimate on an existing forced path.
+The [mesh argument](docs/cells.md) treats cell integrals of one fixed
+continuous force in $H^5$ under a strict budget. A separate
+[stability estimate](docs/stability.md) compares cumulative impulses.
+Both arguments are on paper.
 
 ## See it happen
 
-Run this from the repository root with Python 3.6 or later. It uses only
-the standard library.
+Run these from the repository root with Python 3.6 or later. They use
+only the standard library.
 
 ```sh
 python3 -B examples/shear.py
+python3 -B examples/action_loop.py
 ```
 
 A heat shear coasts for $1/8$ of a time unit. One kick restores its initial
@@ -32,12 +37,26 @@ The script checks this loss, then repeats the experiment with finer kicks.
 [The calculation](examples/README.md) explains how the limiting force holds
 the velocity still while the discount keeps falling.
 
+The second example squeezes [three kicks](docs/action-loop.md) into
+an arbitrarily short time. They return the field to rest with zero net
+impulse, yet the action stays at $1/192$. Put those same kicks at one
+clock and the action is zero. The terminal $G$ is one in both cases.
+The discounted readings are $e^{-1/192}$ and one.
+
+Two further experiments from Claude Opus's mathematical review probe
+what the limiting force can miss.
+
+| Run | What to look for |
+| --- | --- |
+| `python3 -B examples/dipole.py` | [Opposite kicks](docs/dipole.md) change the limiting price and $Q$ on the stationary shear. |
+| `python3 -B examples/phase.py` | [A change of phase](docs/phase.md) changes the surviving low mode at the same concentrated action. The script checks the asymptotics numerically. |
+
 ## Check the proofs
 
 With Git and [Elan](https://github.com/leanprover/elan) installed, run
 these commands from the root. The first fetches dependencies and the
 Mathlib cache. The second compiles the required Toromi modules, the
-library and the shear example. Subsequent builds need only `lake build`.
+library and the two Lean examples. Subsequent builds need only `lake build`.
 
 ```sh
 lake update
@@ -46,34 +65,36 @@ LEAN_NUM_THREADS=2 lake build
 
 The project pins Lean 4.33.1 and Toromi's [Lean package at `21497d2`](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592/formal).
 Lake uses its own checkout under `.lake/`. No sibling repository is required.
-Use `import APulso` for the library and `import RestoreShear` for the example.
+Use `import APulso` for the library. Import either example by its module name.
 The names below are in the `APulso` namespace.
 
 | Start here | What Lean checks |
 | --- | --- |
 | [Pulse.lean](APulso/Pulse.lean) | `History.balance` sums signed jumps. `History.variation_le_cost` bounds their total variation. |
 | [Budget.lean](APulso/Budget.lean) | `History.switchOff` bounds the unforced tail. `ForcedOn.increment` and `ForcedOn.switchOff` work along a supplied regular path. |
+| [Limits.lean](APulso/Limits.lean) | Given converging endpoints with positive limiting $G$, `History.tendsto_iff_action` relates convergence of $Q$ to convergence of action. `History.limit_bound` uses the limiting price. |
 | [RestoreShear.lean](examples/RestoreShear.lean) | `Example.restore` and `Example.stationary` check one restoration and the limiting forced equation. |
+| [ActionLoop.lean](examples/ActionLoop.lean) | `Example.wave_flow` identifies the full unforced field. `Example.loop` and `Example.short_loop` check the three-kick histories. |
 
 To see the first result with its hypotheses and axioms, run
 
 ```sh
 lake env lean --stdin <<'EOF'
-import APulso
+import ActionLoop
 #check APulso.History.balance
 #check APulso.History.switchOff
+#check APulso.Example.short_loop
 #print axioms APulso.History.switchOff
+#print axioms APulso.Example.short_loop
 EOF
 ```
 
-The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+These proofs use only `propext`, `Classical.choice` and `Quot.sound`.
 To replay the project declarations in the Lean kernel, run
-`lake env leanchecker -v APulso RestoreShear`.
+`lake env leanchecker -v APulso RestoreShear ActionLoop`.
 
 ## Next question
 
-Can we construct a forced path by replacing a smooth force on each short
-interval with a kick at its end? To pass to the nonlinear equation we
-need control of the velocities as the mesh shrinks. The [research
-note](docs/switch-off.md#constructing-the-forced-path) gives a
-stability estimate to try and the Toromi lemmas to start from.
+How much can a short burst change the velocity for a given amount of
+concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
+and the [bound on nonlinear transfer](docs/switch-off.md#next-question).

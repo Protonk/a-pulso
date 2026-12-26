@@ -46,8 +46,11 @@ differs by $h-\delta=\int_0^h(1-e^{-s})\,ds\le h^2/2$.
 The amplitude stays
 between $e^{-h}$ and one, hence converges uniformly to one. The limiting
 path $b_1$ solves the forced equation exactly with constant force $b_1$.
-The price tends to $3(1-e^{-H})$, precisely the discounted residual
-price $3\int_0^H e^{-t}W_{-1}(b_1)\,dt$. Maintain this force forever and
+For this restoration scheme the price tends to $3(1-e^{-H})$, the
+discounted residual price $3\int_0^H e^{-t}W_{-1}(b_1)\,dt$.
+[Inserting two opposite kicks](../docs/dipole.md) preserves the weak
+force limit and changes both the limiting price and $Q$.
+Maintain the constant force $b_1$ forever and
 $p(t)=e^{-t}\to0$ even though the solution is stationary and every
 switch-off has $G=e^{-1/2}$.
 
