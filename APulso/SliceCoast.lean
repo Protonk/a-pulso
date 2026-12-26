@@ -57,44 +57,53 @@ theorem vertical (hn : 0 < N) (hu : Arc u (fun _ => 0) 0 H)
   hu.vertical_difference (coast hn b H) (fun _ _ => wind_plane _ _)
     (fun _ _ => Vertical.zero.sub Vertical.zero) (by rwa [breeze_zero])
 
-private theorem transport (K : ℕ) (hn : 0 < N) (b : ℝ) (y : Coeffs) (j : ℤ) :
-    bilinear (wind hn b).val y (key K N j) 2 =
+theorem wind_transport (K : ℕ) (hn : 0 < N) (b : ℝ) (y : Coeffs) (j : ℤ) :
+    bilinear (wind hn b).val y (key K 1 j) 2 =
       -Complex.I * ((K:ℂ)*b) / 2 *
-        (y (key K N (j-1)) 2 + y (key K N (j+1)) 2) := by
+        (y (key K 1 (j-N)) 2 + y (key K 1 (j+N)) 2) := by
   let p := horizontal hn
   have off (l : Lattice) (hl : l ∉ ({p.k,-p.k} : Finset Lattice)) :
-      advectTerm (wind hn b).val y (key K N j) l = 0 := by
+      advectTerm (wind hn b).val y (key K 1 j) l = 0 := by
     have z : (wind hn b).val l = 0 := Wave.rows_off p _ hl
     simp [advectTerm, z]
   have neg : (wind hn b).val (-p.k) = ((b:ℂ)/2) • p.v := by
     simp [wind, Wave.cosine, Wave.harmonic, Wave.rows_neg, p]
   have pos : (wind hn b).val p.k = ((b:ℂ)/2) • p.v := Wave.rows_pos p ((b:ℂ)/2)
-  have dot (m : ℤ) : inner ℂ (freq (key K N m)) p.v = K := by
+  have dot (m : ℤ) : inner ℂ (freq (key K 1 m)) p.v = K := by
     simp [key, p, horizontal, freq, PiLp.inner_apply, Fin.sum_univ_three]
-  have proj (z : CVec) : projection (key K N j) z 2 = z 2 := by
+  have proj (z : CVec) : projection (key K 1 j) z 2 = z 2 := by
     simp [projection, freq, key]
   rw [bilinear, proj, tsum_eq_sum off, Finset.sum_pair p.ne_neg]
   simp only [advectTerm, pos, neg, inner_smul_right,
-    show key K N j - p.k = key K N (j-1) by ext <;> simp [key,p,horizontal,sub_mul],
-    show key K N j - -p.k = key K N (j+1) by ext <;> simp [key,p,horizontal,add_mul],
+    show key K 1 j - p.k = key K 1 (j-N) by ext <;> simp [key,p,horizontal],
+    show key K 1 j - -p.k = key K 1 (j+N) by ext <;> simp [key,p,horizontal],
     dot, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   ring
+
+private theorem transport (K : ℕ) (hn : 0 < N) (b : ℝ) (y : Coeffs) (j : ℤ) :
+    bilinear (wind hn b).val y (key K N j) 2 =
+      -Complex.I * ((K:ℂ)*b) / 2 *
+        (y (key K N (j-1)) 2 + y (key K N (j+1)) 2) := by
+  simpa [key,sub_mul,add_mul] using wind_transport K hn b y (j*N)
 
 theorem key_sq (K N : ℕ) (j : ℤ) :
     length (key K N j)^2 = (K:ℝ)^2 + ((j:ℝ)*N)^2 := by
   simp [key,length,vector,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_three]
+
+theorem row_cont (K N : ℕ) (hu : Arc u (fun _ => 0) 0 H) (j : ℤ) :
+    ContinuousOn (rows K N u j) (Icc 0 H) := by
+  let read := (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 (key K N j)).comp PeriodicL2.unweight
+  have h : ContinuousOn (fun t => (u t).val (key K N j)) (Icc 0 H) := by
+    apply (read.continuous.comp_continuousOn hu.regular).congr
+    exact fun y _ => (PeriodicL2.unweight_modes (u y).property.1.1 (fun _ => rfl) _).symm
+  exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 2).continuous.comp_continuousOn h
 
 /-- Only the horizontal initial data have been prescribed. -/
 theorem chain (K : ℕ) (hn : 0 < N) (hu : Arc u (fun _ => 0) 0 H)
     (gap : Vertical ((u 0).val - (wind hn b).val)) :
     Chain (rows K N u) K N b H := by
   constructor
-  · intro j
-    let read := (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 (key K N j)).comp PeriodicL2.unweight
-    have h : ContinuousOn (fun t => (u t).val (key K N j)) (Icc 0 H) := by
-      apply (read.continuous.comp_continuousOn hu.regular).congr
-      exact fun y _ => (PeriodicL2.unweight_modes (u y).property.1.1 (fun _ => rfl) _).symm
-    exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 2).continuous.comp_continuousOn h
+  · exact row_cont K N hu
   · intro j t ht
     have v := vertical hn hu gap t ⟨ht.1,ht.2.le⟩
     have adv := v.nonlinear_eq (wind_plane hn _)

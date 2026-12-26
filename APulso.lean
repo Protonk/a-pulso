@@ -3,6 +3,9 @@ import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
 import APulso.ClockGap
+import APulso.ClusterLimit
+import APulso.ClusterMatrix
+import APulso.ClusterPacket
 import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
@@ -29,11 +32,10 @@ import APulso.ShearAccuracy
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
-import APulso.SliceCoast
-import APulso.StillStart
-import APulso.StillWake
+import APulso.SliceSupport
+import APulso.StillExample
 import APulso.Terminal
 import APulso.Uniform
-import APulso.Warning
+import APulso.WarningCoast
 
 /-! Lifetime estimates, future equivalence and recovery from marked interventions. -/
