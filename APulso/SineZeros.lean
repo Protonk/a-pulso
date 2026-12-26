@@ -1,7 +1,6 @@
 import APulso.AuxiliaryRows
 import APulso.SineFrame
-import APulso.RowMatch
-import APulso.RowRolle
+import APulso.ConfluentRolle
 
 /-! The fitted coefficients transfer zeros between rows. At a highest
 occupied initial row the fit is already exact and its last coefficient
@@ -68,6 +67,50 @@ theorem last_limit (cols : ∀ k, Column r k (u k)) (hr : r ≠ 0)
     ← mul_div_mul_left _ _ (exp_pos t).ne',abs_div,abs_of_pos (gap.trans_le bound)]
   exact div_le_div_of_nonneg_left (abs_nonneg _) gap bound
 
+/-- A profile with zero leading amplitude and m positive zeros counted
+with multiplicity must vanish if it uses only the first m+1 odd modes.
+For a block of equal dates i through k, test order k-i at that date. -/
+theorem zero_test_with_repeats {d : Fin m → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (Late.wind r).shear.val < 1)
+    (hz : Current z (sineWind r) 1) (s : OddSines (fun j => z j 0))
+    (even : ∀ i : ℕ, z ((2*i:ℕ):ℤ) 0 = 0)
+    (high : ∀ j : ℕ, 2*m+1 < j → z j 0 = 0)
+    (top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0))
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (jets : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0)
+    (j : ℤ) : z j 0 = 0 := by
+  choose u cols using auxiliary cheap
+  let f := last (fun k => traceRows (u k)) (traceRows z)
+  have basis := frame cols hr small
+  have hv := evolves hr hz s
+  have first (i : ℕ) : f (2*i) 0 = 0 := by
+    unfold f
+    rw [basis.initial hv,traceRows,even,Complex.zero_im]
+  have zeros := basis.fit_zeros hv ord pos jets
+  have clear (k : ℕ) (hk : k ≤ m) (off : ∀ i : ℕ, 2*k+1 < i → z i 0 = 0) :
+      ∀ i : ℕ, 2*k ≤ i → z i 0 = 0 := by
+    obtain ⟨t,ht,hit⟩ := (basis.transfer hv).odd_zero_with_repeats first
+      (last_limit cols hr small hz s top) pos zeros k hk
+    rw [last_top cols hr small hz s _ off ht.le] at hit
+    intro i hi
+    rcases hi.eq_or_lt with rfl|lt
+    · exact even k
+    rcases (show 2*k+1 ≤ i by omega).eq_or_lt with rfl|gt
+    · exact Complex.ext (s.imag _) hit
+    exact off _ gt
+  have descend (k : ℕ) (hk : k ≤ m) (off : ∀ i : ℕ, 2*k+1 < i → z i 0 = 0) :
+      ∀ i : ℕ, z i 0 = 0 := by
+    induction k with
+    | zero => exact fun i => clear 0 hk off i (by omega)
+    | succ k ih => exact ih (by omega) (fun i hi => clear _ hk off i (by omega))
+  have all := descend m le_rfl high
+  rcases le_total 0 j with hj|hj
+  · simpa only [Int.natAbs_of_nonneg hj] using all j.natAbs
+  have other : z (-j) 0 = 0 := by
+    simpa only [Int.natAbs_of_nonneg (neg_nonneg.mpr hj)] using all (-j).natAbs
+  simpa [other] using s.reflect (-j)
+
 /-- On the first m+1 odd sines a nonzero profile with zero leading
 amplitude cannot have m distinct positive zeros of its mean reading. -/
 theorem zero_test (hr : r ≠ 0) (small : |r| < 1/4)
@@ -78,43 +121,10 @@ theorem zero_test (hr : r ≠ 0) (small : |r| < 1/4)
     (top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0))
     {d : Fin m → ℝ} (ord : StrictMono d) (pos : ∀ i, 0 < d i)
     (zeros : ∀ i, (z 0 (d i)).im = 0) (j : ℤ) : z j 0 = 0 := by
-  choose u cols using auxiliary cheap
-  let f := last (fun k => traceRows (u k)) (traceRows z)
-  have basis := frame cols hr small
-  have hv := evolves hr hz s
-  have first (i : ℕ) : f (2*i) 0 = 0 := by
-    unfold f
-    rw [basis.initial hv,traceRows,even,Complex.zero_im]
-  have eq (i : Fin m) : f 0 (d i) = 0 := by
-    unfold f
-    rw [basis.first hv (pos i).le]
-    simp [traceRows,zeros]
-  have all (i : ℕ) : z i 0 = 0 := by
-    by_contra ne
-    let occupied := (Finset.range (2*m+2)).filter (fun k : ℕ => z k 0 ≠ 0)
-    have mem (k : ℕ) (hk : z k 0 ≠ 0) : k ∈ occupied :=
-      Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by
-        have : k ≤ 2*m+1 := le_of_not_gt fun h => hk (high k h)
-        omega),hk⟩
-    have nonempty : occupied.Nonempty := ⟨i,mem i ne⟩
-    let J := occupied.max' nonempty
-    have active : z J 0 ≠ 0 := (Finset.mem_filter.mp (occupied.max'_mem nonempty)).2
-    have lastRow (k : ℕ) (gt : J < k) : z k 0 = 0 := by
-      by_contra h
-      exact gt.not_ge (occupied.le_max' k (mem k h))
-    have size : J ≤ 2*m+1 := le_of_not_gt fun h => active (high J h)
-    have odd : 2*(J/2) + 1 = J := by
-      have neEven : 2*(J/2) ≠ J := fun h => active (h ▸ even (J/2))
-      omega
-    obtain ⟨t,ht,zero⟩ := (basis.transfer hv).odd_zero first
-      (last_limit cols hr small hz s top) ord pos eq (J/2) (by omega)
-    rw [odd,last_top cols hr small hz s J lastRow ht.le] at zero
-    exact active (Complex.ext (s.imag _) zero)
-  rcases le_total 0 j with h|h
-  · simpa only [Int.natAbs_of_nonneg h] using all j.natAbs
-  have other : z (-j) 0 = 0 := by
-    simpa only [Int.natAbs_of_nonneg (neg_nonneg.mpr h)] using all (-j).natAbs
-  simpa [other] using s.reflect (-j)
+  apply zero_test_with_repeats hr small cheap hz s even high top ord.monotone pos _ j
+  intro i k _ eq
+  obtain rfl := ord.injective eq
+  simpa using zeros i
 
 end
 end APulso.Slice.Exact

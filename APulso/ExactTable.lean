@@ -42,12 +42,17 @@ theorem row_high (a : ℝ) (i : Fin (m+1)) (j : ℕ) (hj : 2*m+1 < j) :
   have h : ¬ j ≤ oddFreq i := by unfold oddFreq; omega
   simp [row,grad,tones,h]
 
-theorem table_det (hr : r ≠ 0) (small : |r| < 1/4)
-    (cheap : 3 * minusOne (wind r).shear.val < 1) (ha : a ≠ 0)
-    (live : ∀ i : Fin (m+1), 0 < observable (input r a i))
-    (ord : StrictMono d) (pos : ∀ i, 0 < d i) : (table r a d).det ≠ 0 := by
-  intro bad
-  obtain ⟨x,ne,h⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr bad
+/-- Combine actual basis currents with coefficients that cancel the
+amplitude. The combined current is available for any linear test
+before imposing a budget on the corresponding release. -/
+theorem input_combination (live : ∀ i : Fin (m+1), 0 < observable (input r a i))
+    {x : Fin (m+1) → ℝ} (kill : ∑ i, sineMode.amplitude (input r a i) * x i = 0) :
+    ∃ z : Exact.Field, Current z (Current.sineWind r) 1 ∧
+      OddSines (fun j => z j 0) ∧ (∀ j : ℕ, z ((2*j:ℕ):ℤ) 0 = 0) ∧
+      (∀ j : ℕ, 2*m+1 < j → z j 0 = 0) ∧
+      Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0) ∧
+      (∀ j : ℤ, z j 0 = ∑ i, (x i:ℂ) * row a i j) ∧
+      ∀ t, ∑ i, sineMode.center (input r a i) t * x i = -(exp t * (z 0 t).im) := by
   let v (i : Fin (m+1)) := input r a i
   let w (i : Fin (m+1)) := rows 1 1 (PeriodicIVP.flow.value (v i))
   let z := Exact.combine w x
@@ -72,10 +77,21 @@ theorem table_det (hr : r ≠ 0) (small : |r| < 1/4)
   have top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0) := by
     have lim := tendsto_finsetSum Finset.univ (fun i _ =>
       (sineMode.center_limit ((exactWeight _).global_of_pos (live i))).mul_const (x i))
-    rw [← table_zero (d := d),h,Pi.zero_apply] at lim
+    rw [kill] at lim
     have l := lim.neg
     rw [neg_zero] at l
     exact l.congr fun t => neg_eq_iff_eq_neg.mpr (eq t)
+  exact ⟨z,law,symm,even,high,top,init,eq⟩
+
+theorem table_det (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (wind r).shear.val < 1) (ha : a ≠ 0)
+    (live : ∀ i : Fin (m+1), 0 < observable (input r a i))
+    (ord : StrictMono d) (pos : ∀ i, 0 < d i) : (table r a d).det ≠ 0 := by
+  intro bad
+  obtain ⟨x,ne,h⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr bad
+  have kill := congrFun h 0
+  rw [table_zero,Pi.zero_apply] at kill
+  obtain ⟨z,law,symm,even,high,top,init,eq⟩ := input_combination live kill
   have zeros (i : Fin m) : (z 0 (d i)).im = 0 := by
     have e := congrFun h i.succ
     rw [table_date,Pi.zero_apply] at e
