@@ -89,7 +89,7 @@ theorem factor (w : History a b) (i : ℕ) :
         (List.drop_of_length_le n).symm, stamp_last _ n, (add_zero _).symm, fun _ ht => by
           rw [accrued_end _ (le_add_of_nonneg_right ht), accrued, add_zero]⟩
 
-private theorem payoff_congr (pre l r : List Instruction)
+theorem payoff_congr (pre l r : List Instruction)
     (eq : ∀ y, payoff l y = payoff r y) (x : State) :
     payoff (pre ++ l) x = payoff (pre ++ r) x := by
   induction pre generalizing x with
