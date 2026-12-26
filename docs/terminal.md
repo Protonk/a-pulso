@@ -175,9 +175,14 @@ $\omega(\ell)\to0$ as $\ell\downarrow0$. Keep the strict budget and
 allow any number of kicks. **Does a finite message now suffice for
 every late kick at fixed accuracy?**
 
-Start by letting the inserted kick evolve on its own for a short time.
-Toromi's mixed interaction estimate and the original action bound are
-natural tools for comparing the sum of these two flows with the edited
-flow. The next issue is whether one can replace the evolved probes by
-a [finite catalogue](fixed-accuracy.md#who-chooses-the-kick-and-when)
-uniformly across the admissible histories.
+**Yes.** [One time scale is enough](window.md), even when the reader
+chooses an insertion time inside a coast. Let the kick evolve on its
+own. Near the endpoint, use the evolved kick and the public terminal
+state. Earlier in the run, replace the kick by a smoothed one at
+the original time. Those replacements admit a finite catalogue.
+
+[Modes.return_concentration](../APulso/Concentration.lean) applies
+the general necessity result back to the returns above. The fixed
+accuracy obstruction itself forces concentration somewhere in the
+family, independently of the explicit calculation of $1/256$ in
+the limit.

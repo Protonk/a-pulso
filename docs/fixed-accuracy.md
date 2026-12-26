@@ -192,3 +192,8 @@ out a uniform width](late-kick.md) when $0<r\le1/24$ and
 $\varepsilon<r/16$. A kick chosen after erasure detects which Fourier
 rows it would have cancelled. The construction uses three scheduled
 kicks, a common margin of $1/8$ and the full public record.
+
+For the fresh terminal $G$, [one common action scale](window.md) lets
+us regularize a late choice from the entire ball and use a finite
+catalogue. This comparison removes the independent kick's action
+when recovering $G$. The logarithmic contrast above retains that action.

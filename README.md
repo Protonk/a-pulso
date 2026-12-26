@@ -71,6 +71,25 @@ At error $16r^2$ one constant answer works. The precise threshold
 is open. Run `python3 -B examples/terminal.py` to check the bounds
 on five directions using rational arithmetic.
 
+## What if the original action cannot concentrate?
+
+**One finite message then suffices for every late kick and every
+physical insertion time.** Keep the strict margin and a bounded horizon.
+Ask for the fresh $G$ after replay. Given the chosen kick, the reader
+uses just the message, the original terminal velocity and the insertion
+and end times. The insertion can even fall inside a coast.
+
+[One time scale is enough](docs/window.md) gives the precise action
+allowance for a requested accuracy. A common modulus of accumulated
+action supplies that scale. Failure of finite memory at fixed accuracy
+forces some original runs to spend a definite amount of action in
+arbitrarily short intervals.
+
+The [limit theorem](docs/window.md#a-limit-at-a-fixed-horizon) needs
+convergence for each fixed replay. Run `python3 -B examples/clock_gap.py`
+to see why asking for uniformity over kicks can be too strong when
+rounding the insertion time.
+
 ## See it happen
 
 Run these from the repository root with Python 3.6 or later. They use
@@ -142,6 +161,9 @@ The names below are in the `APulso` namespace.
 | [Approximation.lean](APulso/Approximation.lean) and [Wait.lean](APulso/Wait.lean) | `Transfer.forced` certifies the residual of a reference path. `ForcedOn.fresh_wait` controls the actual switch-off reading after any further unforced wait. |
 | [Terminal.lean](APulso/Terminal.lean) | `Modes.terminal_table` separates the edited answers. `Modes.no_terminal_decision` covers a single threshold question. `Modes.fresh_scale` pairs the fine and coarse bounds for $G$. |
 | [Distance.lean](APulso/Distance.lean) and [Coarse.lean](APulso/Coarse.lean) | `History.edit_distance` bounds the change in terminal velocity. `History.quadratic_edit` and `Modes.coarse_memory` give the upper bound at rest. |
+| [WindowMemory.lean](APulso/WindowMemory.lean) and [Concentration.lean](APulso/Concentration.lean) | `History.controlled_memory` answers every late kick and mark. `History.concentration_of_no_memory` proves the necessity of concentration for failure. |
+| [Physical.lean](APulso/Physical.lean) and [ClockGap.lean](APulso/ClockGap.lean) | `physical_reader` allows arbitrary times. `Modes.clock_gap` quantifies the error of rounding to the terminal time. |
+| [Pointwise.lean](APulso/Pointwise.lean) | `limit_reader` passes the result to pointwise limits of the edited answers given convergence of the original endpoint and action. |
 
 To inspect the statements and axioms, run
 
@@ -165,6 +187,12 @@ import ActionLoop
 #check APulso.Modes.fresh_scale
 #check APulso.Modes.no_terminal_memory
 #check APulso.History.edit_distance
+#check APulso.History.window_memory
+#check APulso.History.controlled_memory
+#check APulso.History.concentration_of_no_memory
+#check APulso.physical_reader
+#check APulso.Modes.clock_gap
+#check APulso.limit_reader
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -177,6 +205,10 @@ import ActionLoop
 #print axioms APulso.Modes.fresh_scale
 #print axioms APulso.Modes.example_wait
 #print axioms APulso.Modes.no_terminal_decision
+#print axioms APulso.History.controlled_memory
+#print axioms APulso.Modes.return_concentration
+#print axioms APulso.Modes.clock_gap
+#print axioms APulso.limit_reader
 EOF
 ```
 
@@ -186,8 +218,9 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-If the original action [cannot concentrate on short intervals](docs/terminal.md#must-the-action-concentrate),
-does finite memory suffice for every late kick at fixed accuracy?
+For a fixed continuous force, do [cell-integral schedules](docs/cells.md)
+give the same switch-off answer in the limit after an extra kick at
+any prescribed time? Start with [the cell containing the jump](docs/window.md#the-next-question).
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

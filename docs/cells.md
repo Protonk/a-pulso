@@ -7,6 +7,11 @@ finer time scales. Does this still happen when every subdivision integrates
 The Lean results used below concern
 individual coasts and finite histories. The mesh argument is analytic.
 
+For the separate question of replaying an extra kick at a prescribed
+time, [the pointwise limit theorem](window.md#a-limit-at-a-fixed-horizon)
+specifies which convergences would transfer the finite memory result.
+This note treats the original schedule.
+
 ## Claim
 
 Fix a state $a$, a finite horizon $H>0$ and a projected force
