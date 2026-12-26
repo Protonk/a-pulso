@@ -23,10 +23,10 @@ private theorem point_param {t a N : ℕ} (h : N = (1 + t^2) * a) :
   simp [point]
   ring
 
-/-- For any family size and lower bound on frequency there is a single
-shell supporting the whole family, with disjoint pairs of opposite rows. -/
-theorem exists_directions (n L : ℕ) :
-    ∃ N : ℕ, L ≤ N ∧ ∃ p : Fin n → Direction N, ∀ i j, i ≠ j → Separate (p i) (p j) := by
+/-- Choose representatives with positive first coordinate. -/
+theorem exists_positive_directions (n L : ℕ) :
+    ∃ N : ℕ, L ≤ N ∧ ∃ p : Fin n → Direction N, (∀ i, 0 < (p i).k.1) ∧
+      ∀ i j, i ≠ j → Separate (p i) (p j) := by
   let t (i : Fin n) := i.val + 1
   let den (i : Fin n) := 1 + t i ^ 2
   let N := (L + 1) * ∏ i, den i
@@ -44,7 +44,7 @@ theorem exists_directions (n L : ℕ) :
   have size (i : Fin n) : length (k i) = (N : ℝ) := by
     rw [ha i]
     exact point_length _ _
-  refine ⟨N, (Nat.le_succ L).trans large, fun i => ⟨k i, rfl, size i, pos⟩, ?_⟩
+  refine ⟨N, (Nat.le_succ L).trans large, fun i => ⟨k i, rfl, size i, pos⟩, x, ?_⟩
   intro i j hij
   change k i ≠ k j ∧ k i ≠ -k j
   constructor
@@ -59,5 +59,12 @@ theorem exists_directions (n L : ℕ) :
     have hi := x i
     rw [eq] at hi
     exact (neg_nonpos.mpr (x j).le).not_gt hi
+
+/-- For any family size and lower bound on frequency there is a single
+shell supporting the whole family, with disjoint pairs of opposite rows. -/
+theorem exists_directions (n L : ℕ) :
+    ∃ N : ℕ, L ≤ N ∧ ∃ p : Fin n → Direction N, ∀ i j, i ≠ j → Separate (p i) (p j) := by
+  obtain ⟨N, hN, p, _, sep⟩ := exists_positive_directions n L
+  exact ⟨N, hN, p, sep⟩
 
 end APulso.Modes

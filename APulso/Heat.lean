@@ -57,17 +57,17 @@ theorem ForcedOn.identify {v : ℝ → State} {T : ℝ}
   exact ⟨live, Subtype.ext h, neg_injective (exp_injective same)⟩
 
 /-- Along this line the nonlinear equation agrees with heat decay. -/
-structure HeatRay (N : ℕ) (u : State) (v : ℝ → State) (B : ℝ) : Prop where
+structure HeatLine (N : ℝ) (u : State) (v : ℝ → State) (B : ℝ) : Prop where
   pos : 0 < N
   scaled : ∀ c : ℝ, (v c).val = c • u.val
-  eigen : ∀ c, vectorField 1 (v c).val = (-(N:ℝ)^2) • (v c).val
-  mass : wiener u.val = (N:ℝ) * B
+  eigen : ∀ c, vectorField 1 (v c).val = (-N^2) • (v c).val
+  mass : wiener u.val = N * B
 
-namespace HeatRay
-variable {N : ℕ} {u : State} {v : ℝ → State} {B : ℝ}
-variable (h : HeatRay N u v B)
+namespace HeatLine
+variable {N : ℝ} {u : State} {v : ℝ → State} {B : ℝ}
+variable (h : HeatLine N u v B)
 
-def decay (N : ℕ) (t : ℝ) : ℝ := exp (-(N:ℝ)^2*t)
+def decay (N : ℝ) (t : ℝ) : ℝ := exp (-N^2*t)
 
 include h in
 theorem forced {T : ℝ} :
@@ -86,8 +86,8 @@ theorem forced {T : ℝ} :
   · exact continuousOn_const
   · exact fun _ _ => le_rfl
   · intro t _ k
-    have d : HasDerivAt (decay N) (-(N:ℝ)^2 * decay N t) t := by
-      unfold decay; simpa [mul_comm] using ((hasDerivAt_id' t).const_mul (-(N:ℝ)^2)).exp
+    have d : HasDerivAt (decay N) (-N^2 * decay N t) t := by
+      unfold decay; simpa [mul_comm] using ((hasDerivAt_id' t).const_mul (-N^2)).exp
     rw [h.eigen]; simp only [h.scaled, Pi.smul_apply, add_zero, ← mul_smul]
     exact (d.smul_const (u.val k)).hasDerivWithinAt
   · intro t _ S
@@ -96,10 +96,10 @@ theorem forced {T : ℝ} :
 include h in
 theorem integral (T : ℝ) :
     (∫ s in 0..T, wiener (v (decay N s)).val ^ 2) = B^2*(1 - decay N T ^ 2)/2 := by
-  have hn : (0 : ℝ) < N := by exact_mod_cast h.pos
-  have c : -2*(N:ℝ)^2 ≠ 0 := by positivity
+  have hn := h.pos
+  have c : -2*N^2 ≠ 0 := by positivity
   have row (s : ℝ) : wiener (v (decay N s)).val ^ 2 =
-      ((N:ℝ)*B)^2 * exp ((-2*(N:ℝ)^2)*s) := by
+      (N*B)^2 * exp ((-2*N^2)*s) := by
     have wm : wiener (v (decay N s)).val = decay N s * wiener u.val := by
       unfold wiener
       rw [h.scaled, ← tsum_mul_left]
@@ -108,12 +108,12 @@ theorem integral (T : ℝ) :
       rw [Pi.smul_apply, norm_smul, Real.norm_eq_abs, decay, abs_of_pos (exp_pos _)]
     rw [wm, h.mass, mul_pow, decay, ← exp_nat_mul]
     push_cast
-    rw [mul_comm, show (2:ℝ) * (-(N:ℝ)^2*s) = -2 * (N:ℝ)^2 * s by ring]
+    rw [mul_comm, show (2:ℝ) * (-N^2*s) = -2 * N^2 * s by ring]
   simp_rw [row]
   rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_comp_mul_left exp c,
     integral_exp, mul_zero, exp_zero, smul_eq_mul, decay, ← exp_nat_mul]
   push_cast
-  rw [show (2:ℝ) * (-(N:ℝ)^2*T) = -2 * (N:ℝ)^2 * T by ring]
+  rw [show (2:ℝ) * (-N^2*T) = -2 * N^2 * T by ring]
   field_simp
   ring
 
@@ -130,7 +130,7 @@ theorem coast {T : ℝ} (ht : 0 ≤ T) :
 
 include h in
 theorem reading : observable u = exp (-(B^2)/2) := by
-  have hn : (0:ℝ) < N := by exact_mod_cast h.pos
+  have hn := h.pos
   have dz : Tendsto (decay N) atTop (𝓝 0) := by
     unfold decay
     simp only [neg_mul]
@@ -163,6 +163,45 @@ theorem reading : observable u = exp (-(B^2)/2) := by
   have eq := (observable_restart u live).symm
   rw [flow,act] at eq
   exact eq
+
+end HeatLine
+
+/-- Natural frequencies keep the integer positivity hypothesis used for
+lattice shells. The heat argument itself only needs a positive real radius. -/
+structure HeatRay (N : ℕ) (u : State) (v : ℝ → State) (B : ℝ) : Prop where
+  pos : 0 < N
+  scaled : ∀ c : ℝ, (v c).val = c • u.val
+  eigen : ∀ c, vectorField 1 (v c).val = (-(N:ℝ)^2) • (v c).val
+  mass : wiener u.val = (N:ℝ) * B
+
+namespace HeatRay
+variable {N : ℕ} {u : State} {v : ℝ → State} {B : ℝ}
+variable (h : HeatRay N u v B)
+
+def decay (N : ℕ) (t : ℝ) : ℝ := exp (-(N:ℝ)^2*t)
+
+theorem line (r : HeatRay N u v B) : HeatLine N u v B :=
+  ⟨Nat.cast_pos.mpr r.pos, r.scaled, r.eigen, r.mass⟩
+
+include h in
+theorem forced {T : ℝ} :
+    ForcedOn (fun t => v (decay N t)) (fun _ _ => 0) (fun _ => 0) T :=
+  h.line.forced
+
+include h in
+theorem integral (T : ℝ) :
+    (∫ s in 0..T, wiener (v (decay N s)).val ^ 2) = B^2*(1 - decay N T ^ 2)/2 :=
+  h.line.integral T
+
+include h in
+theorem coast {T : ℝ} (ht : 0 ≤ T) :
+    T ∈ (flowPrefix u).attained ∧ PeriodicIVP.flow.value u T = v (decay N T) ∧
+      flowAction u T = B^2*(1 - decay N T ^ 2)/2 :=
+  h.line.coast ht
+
+include h in
+theorem reading : observable u = exp (-(B^2)/2) :=
+  h.line.reading
 
 end HeatRay
 end
