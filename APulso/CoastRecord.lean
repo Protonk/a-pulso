@@ -86,6 +86,26 @@ theorem terminal_state_separates
   have same := (h.unforced st.le).unique (k.unforced st.le) eq
   exact ne (congrArg test (same (show t ∈ Icc H J from ⟨le_of_lt h₁,h₂.le⟩)))
 
+/-- Histories may differ before the intervention. Agreement through
+the experiment determines the velocity at the end of the replay. -/
+theorem Transverse.same_terminal {ε : ℝ} {x y : ℝ → State}
+    (hx : Transverse a (a'+a) s H ε x) (hy : Transverse b (b'+b) s H ε y)
+    (da : ∀ t, HasDerivAt a (a' t) t) (db : ∀ t, HasDerivAt b (b' t) t)
+    (st : s ≤ H) (same : EqOn a b (Icc s H)) : x H = y H := by
+  have force : EqOn (fun t => (ux (a'+a) t).val)
+      (fun t => (ux (b'+b) t).val) (Ico s H) := by
+    intro t ht
+    have right : a =ᶠ[nhdsWithin t (Ici t)] b := by
+      filter_upwards [self_mem_nhdsWithin,
+        mem_nhdsWithin_of_mem_nhds (gt_mem_nhds ht.2)] with x hx hx'
+      exact same ⟨ht.1.trans hx,le_of_lt hx'⟩
+    have eq := ((db t).hasDerivWithinAt.congr_of_eventuallyEq right (same ⟨ht.1,ht.2.le⟩))
+    have slope := (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (da t).hasDerivWithinAt eq
+    simp only [ux, Pi.add_apply,slope, same (show t ∈ Icc s H from ⟨ht.1,ht.2.le⟩)]
+  apply (hx.path.changeForce force).unique hy.path _ (right_mem_Icc.mpr st)
+  rw [hx.jump,hy.jump]
+  simp only [ux, same (left_mem_Icc.mpr st)]
+
 /-- One clock suffices when it reports the full terminal state as a
 function of kick amplitude. No observation after H is required as input. -/
 theorem terminal_state_iff
@@ -109,21 +129,9 @@ theorem terminal_state_iff
     exact ne ((wv (right_mem_Icc.mpr st.le)).trans
       (eq.trans (zu (right_mem_Icc.mpr st.le)).symm))
   · intro same
-    have force : EqOn (fun t => (ux (a'+a) t).val)
-        (fun t => (ux (b'+b) t).val) (Ico s H) := by
-      intro t ht
-      have right : a =ᶠ[nhdsWithin t (Ici t)] b := by
-        filter_upwards [self_mem_nhdsWithin,
-          mem_nhdsWithin_of_mem_nhds (gt_mem_nhds ht.2)] with x hx hx'
-        exact same ⟨ht.1.trans hx,le_of_lt hx'⟩
-      have eq := ((db t).hasDerivWithinAt.congr_of_eventuallyEq right (same ⟨ht.1,ht.2.le⟩))
-      have slope := (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (da t).hasDerivWithinAt eq
-      simp only [ux, Pi.add_apply,slope, same (show t ∈ Icc s H from ⟨ht.1,ht.2.le⟩)]
     apply Eventually.frequently
     filter_upwards [hu,hv] with ε x y
-    apply (x.path.changeForce force).unique y.path _ (right_mem_Icc.mpr st.le)
-    rw [x.jump,y.jump]
-    simp only [ux, same (left_mem_Icc.mpr st.le)]
+    exact x.same_terminal y da db st.le same
 
 end
 end APulso.Nine

@@ -16,6 +16,21 @@ private theorem part_zero (a : ℝ → ℝ) (ε s H : ℝ) (m : ℤ) (n : ℕ)
   apply Finset.sum_eq_zero
   exact fun k hk => by rw [term, h k (Finset.mem_range.mp hk), zero_smul]
 
+/-- A zero of a single probe bounds the next coefficient whenever
+all the previous coefficients vanish at this clock. The error can
+be estimated on a common larger interval for a moving clock. -/
+theorem RowSystem.order_le_of_zero {w : ℤ → ℝ → ℂ} (hw : RowSystem w a ε s H)
+    (ca : Continuous a) (ne : ε ≠ 0) (small : |ε| * (H-s) < 1)
+    (n : ℕ) (m : ℤ) {t : ℝ} (ht : t ∈ Icc s H) (zero : w m t = 0)
+    (earlier : ∀ k < n, order a s k m t = 0) :
+    |order a s n m t| ≤ (H-s)^n * feedbackCost a ε s H := by
+  have err := hw.order_error ca small n m t ht
+  rw [zero, zero_sub, norm_neg, seriesPart_succ, part_zero a ε s t m n earlier, zero_add,
+    term, norm_smul, norm_mul, norm_pow, norm_neg, Complex.norm_I, one_pow, one_mul,
+    norm_pow, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow,
+    mul_assoc, mul_comm |order a s n m t|] at err
+  exact le_of_mul_le_mul_left err (pow_pos (abs_pos.mpr ne) _)
+
 /-- Successive recovery from a set of zeros accumulating at zero.
 There is no requirement that it contain an interval or both signs. -/
 theorem orders_of_zeros (ca : Continuous a) (m : ℤ)
@@ -30,12 +45,7 @@ theorem orders_of_zeros (ca : Continuous a) (m : ℤ)
     obtain ⟨ε,⟨hz,zero⟩,⟨ne,small⟩,lt⟩ :=
       (h.and_eventually ((small_feedback s H).and
         (lim.eventually_lt_const (abs_pos.mpr bad)))).exists
-    have err := hz.order_error ca small n m H (right_mem_Icc.mpr st)
-    rw [zero, zero_sub, norm_neg, seriesPart_succ, part_zero a ε s H m n ih, zero_add,
-      term, norm_smul, norm_mul, norm_pow, norm_neg, Complex.norm_I, one_pow, one_mul,
-      norm_pow, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow,
-      mul_assoc, mul_comm |order a s n m H|] at err
-    exact (not_le_of_gt lt) (le_of_mul_le_mul_left err (pow_pos (abs_pos.mpr ne) _))
+    exact (not_le_of_gt lt) (hz.order_le_of_zero ca ne small n m (right_mem_Icc.mpr st) zero ih)
 
 /-- Conversely the terminal coefficients determine the row on the
 whole smallness interval, wherever the replay exists. -/
@@ -54,7 +64,8 @@ theorem RowSystem.zero_of_orders {w : ℤ → ℝ → ℂ} (hw : RowSystem w a �
 
 variable {u v : ℝ → ℝ → State}
 
-private theorem difference (hu : RowSystem (change (u ε) a ε) a ε s H)
+/-- Subtract two normalized replays, preserving the exact zero test. -/
+theorem row_difference (hu : RowSystem (change (u ε) a ε) a ε s H)
     (hv : RowSystem (change (v ε) b ε) b ε s H) (ne : ε ≠ 0) (st : s ≤ H)
     (small : |ε| * (H-s) < 1) :
     RowSystem (change (u ε) a ε - change (v ε) b ε) (a-b) ε s H ∧
@@ -83,13 +94,13 @@ theorem one_clock_iff (ca : Continuous a) (cb : Continuous b) (st : s ≤ H)
       (ca.sub cb) _ _ st
     apply (h.and_eventually data).mono
     rintro ε ⟨eq,h₁,h₂,ne,small⟩
-    have d := difference h₁ h₂ ne st small
+    have d := row_difference h₁ h₂ ne st small
     exact ⟨d.1,d.2.mp eq⟩
   · intro h
     apply Eventually.frequently
     filter_upwards [data] with ε he
     obtain ⟨h₁,h₂,ne,small⟩ := he
-    have d := difference h₁ h₂ ne st small
+    have d := row_difference h₁ h₂ ne st small
     apply d.2.mpr
     apply d.1.zero_of_orders (ca.sub cb) st small
     intro n

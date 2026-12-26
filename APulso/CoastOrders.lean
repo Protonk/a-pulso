@@ -36,6 +36,13 @@ theorem afterOff_rates (ca : Continuous a) (H : ℝ) :
   apply d.congr_of_eventuallyEq
   filter_upwards [lt_mem_nhds ht] with x hx using afterOff_right a (le_of_lt hx)
 
+theorem afterOff_sub_rates (ca : Continuous a) (cb : Continuous b) (H : ℝ) :
+    RealRates H [-1] (afterOff a H - afterOff b H) := by
+  have eq : afterOff a H - afterOff b H = fun x => 1 * afterOff a H x + -1 * afterOff b H x := by
+    funext x; simp [sub_eq_add_neg]
+  rw [eq]
+  exact (afterOff_rates ca H).combine (afterOff_rates cb H) 1 (-1)
+
 /-- Each transfer has a real first-order equation. The finite list
 tracks its dependencies, with no restriction on the row index. -/
 theorem order_rates (ch : Continuous h) {l : List ℝ} (hh : RealRates H l h) (s : ℝ)
@@ -93,11 +100,7 @@ theorem separating_order (ca : Continuous a) (cb : Continuous b) (st : s < H)
     ∃ j : ℕ, {t | H ≤ t ∧ order (afterOff a H - afterOff b H) s (2*j) 1 t = 0}.Finite := by
   let h := afterOff a H - afterOff b H
   have ch : Continuous h := (continuous_afterOff ca H).sub (continuous_afterOff cb H)
-  have rates : RealRates H [-1] h := by
-    have eq : h = fun x => 1 * afterOff a H x + -1 * afterOff b H x := by
-      funext x; simp [h,sub_eq_add_neg]
-    rw [eq]
-    exact (afterOff_rates ca H).combine (afterOff_rates cb H) 1 (-1)
+  have rates := afterOff_sub_rates ca cb H
   by_contra! bad
   apply different
   have zero : EqOn h 0 (Icc s H) := by
