@@ -111,5 +111,22 @@ theorem different_heights (r : ℝ) {t : ℝ} (ht : 1 ≤ t) :
     gold r t 2 = 0 ∧ early r t 2 = -(8/5) * cos r := by
   simp [-one_div,gold,early,(after ht).1,P_half]
 
+/-- Exactly the labels on a zero of the cosine coincide after both
+gold replays reach the old horizon. -/
+theorem gold_eq_early_iff (r : ℝ) {t : ℝ} (ht : 1 ≤ t) :
+    gold r t = early r t ↔ cos r = 0 := by
+  obtain ⟨x,y,g,e⟩ := different_heights r ht
+  constructor
+  · intro h
+    rw [h,e] at g
+    linarith
+  intro h
+  ext j
+  fin_cases j
+  · exact x
+  · exact y
+  · change gold r t 2 = early r t 2
+    rw [g,e,h,mul_zero]
+
 end
 end APulso.Thread

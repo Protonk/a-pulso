@@ -1801,6 +1801,45 @@ its sum of absolute coefficients to one. The combined pulse is
 nonzero, respects the cap and gives zero in every listed test by
 linearity and uniqueness.
 
+**When one profile starts ahead.** Suppose $a\ge b$ on
+$[\tau,d]$ for some $d\le H$, with $a(x)>b(x)$ at some $x<d$
+in this interval. Allow arbitrarily many crossings after $d$. Then
+$K^{a-b}_{2j,1}(H)>0$ for every sufficiently large $j$. In particular,
+every sufficiently small nonzero kick separates the two profiles
+at the single clock $H$.
+
+To see this split $a-b=f-g$ into its positive and negative parts.
+For either input $h$ put $P^h_{j,m}=K^h_{j,m}+K^h_{j+1,m}$. These
+pairs obey the same positive recursion and reach both parities.
+Use the clock
+$$
+ C(u,t)=\int_u^t p(y)\,dy,\qquad V_n(u,t)=C(u,t)^n/n!.
+$$
+Choose $x<B<d$ and then an integer $M>1$ so large that
+$\rho C(B,H)>C(d,H)$, where $\rho=1-1/M$.
+
+For $g$ every pair vanishes through $d$. Bound $P^g_{M,m}$ by
+a common constant $A$ on $[d,H]$. Only finitely many rows are
+occupied at this order. Dropping the heat factors gives
+$P^g_{M+n,m}(t)\le A V_n(d,t)$ there by induction, since integrating
+$p(t)V_n(d,t)$ from $d$ gives $V_{n+1}(d,t)$.
+
+For $f$ use $w_m=\max(M-|m|,0)$. Its neighbor average is at least
+$\rho w_m$. Every row with $w_m>0$ can be reached from a driven
+row by $M$ or $M+1$ steps. Since $f(x)>0$, the positive heat kernels
+give $P^f_{M,m}(t)>0$ on $[B,H]$ on each such row. Taking finitely
+many minima gives $P^f_{M,m}(t)\ge c w_m$ there for some $c>0$.
+With $D=1+M^2$ the next transfers give
+$$
+ P^f_{M+n,m}(t)\ge c w_m e^{-D(t-B)}\rho^n V_n(B,t).
+$$
+Indeed keep just the integral from $B$ and use
+$e^{-(1+m^2)(t-y)} e^{-D(y-B)}\ge e^{-D(t-B)}$ under the tent.
+The heat cost is paid once over the elapsed time. At $m=1,t=H$
+the lower bound eventually exceeds the upper bound for $g$, since
+the factorials cancel. Taking $M+n$ even removes the second term of
+each pair by parity. Subtract and apply the coefficient criterion.
+
 A time trace lets us use the derivative in a driven row. Varying
 amplitude at one date combines all transfers of each order into a
 single integral measurement. Whether all these terminal measurements
@@ -2047,7 +2086,8 @@ tracer equation and the successive integrations give uniqueness.
 push, both heights stay at $P(s)\cos r$. The horizontal motion is
 unchanged. From $H$ onward even the whole velocity field in this
 experiment agrees with gold in the preceding one. Yet label $0$
-is at height $-8/5$ in one film and zero in the other. A photograph
+is at height $-8/5$ in one film and zero in the other. The two
+positions agree exactly at the labels with $\cos r=0$. A photograph
 of the velocity can settle every question about its unforced future
 and leave this question about its tracers unanswered.
 
@@ -2060,10 +2100,15 @@ amplitude decays from $4$ to $4e^{-1/2}$ between these dates.
 
 In Section 7 the estimate for a small kick used
 $|\varepsilon|(H-s)<1$. Here the product is two. We first give
-a different argument. Allow $0\le s<H$ to vary with $H-s\le1/2$.
-Use the same kick of four with **any** $C^1$ profile with $a(H)=0$
-and $a\ge0$ on $[s,H]$, positive somewhere. Our profile has these
-properties since $P$ increases strictly between $s$ and $H$.
+a different argument. Allow $0\le s<H$ to vary with
+$$
+ 19(H-s)^2<8.
+$$
+Use the same kick of four with **any** $C^1$ profile nonnegative
+on $[s,H]$ and positive somewhere before $H$. Our profile qualifies
+since $P$ increases strictly between $s$ and $H$. We use $a(H)=0$
+to turn a change from the original wave into a difference from the
+bare shear.
 
 Use the rows $z_m$ of Section 7, so $4z_m$ is the coefficient of
 the blue vertical excess over $a\cos x$ at $(1,m,0)$. All start
@@ -2086,7 +2131,8 @@ $$
  z_{-m}=z_m,\qquad z_m=(-1)^m\overline{z_m}.
 $$
 
-**At least one of $z_0,z_1,z_{-1}$ is nonzero at $H$.** Write
+**One signed coefficient suffices.** We claim $\operatorname{Re}z_0(H)<0$.
+Write
 $R_j=\operatorname{Re} z_j$ at even $j$ and
 $I_j=\operatorname{Im} z_j$ at odd $j$. Put
 $$
@@ -2109,24 +2155,47 @@ For $j\ge3$ the row has heat rate at least ten and source
 bounded by $4Y$, hence magnitude at most $2Y/5$. Taking the supremum
 gives $Y\le6M$ and therefore $F''\ge-19M$.
 
-If all three stated rows vanished at $H$, both $F$ and $F'$ would
-vanish at both ends. For a function so constrained with $F''\ge-K$,
+**Why a lower bound gives a sign.** We can stop the estimate at
+any $b\in[s,H]$. Thus, with $M_b=\max_{[s,b]}|F|$,
 $$
- |F(t)|\le K(H-s)^2/8.
+ F(s)=F'(s)=0,\qquad F''\ge-19M_b\quad\text{on }[s,b).
 $$
-Indeed $F(t)+Kt^2/2$ is convex. Its chord gives the upper bound
-$K(t-s)(H-t)/2$ on $F$, and its tangent at the nearer end gives
-the lower bound $-K\min(t-s,H-t)^2/2$. The same proof uses right
-derivatives, since a continuous function with nonnegative right
-derivative is nondecreasing. To see this add a strictly positive
-slope. A maximum on any closed subinterval must then be at its
-right end. Let the added slope tend to zero. Here $M\le19M/32$,
-hence $F=0$.
-Now $R_2=0$ and the equation for $F''$ forces $a=0$, a contradiction.
+More generally replace $19$ by $K\ge0$ and put $L=H-s$. We show
+that if $KL^2<8$ and $F(H)\le0$, then $F$ vanishes throughout.
 
-At switch-off the original vertical component is zero. We have just
-proved that the edited blue field differs from the gold shear by a
-nonzero vertical field. By the strict comparison in Section 7, for
+Take any prefix ending with $F(b)\le0$ and $M_b>0$. The function
+$F(t)+KM_bt^2/2$ is convex there. Its chord gives
+$$
+ F(t)\le KM_b(t-s)(b-t)/2\le KM_b L^2/8<M_b.
+$$
+So the absolute maximum is attained at a **negative** peak,
+$F(x)=-M_b$. If $u\le x$ on this prefix and $F(u),F'(u)\ge0$,
+the supporting tangent at $u$ gives
+$$
+ -M_b\ge -KM_b(x-u)^2/2,\qquad x-u>L/2.
+$$
+These arguments use only continuous values and slopes with right
+derivatives in the interior and at the left endpoint. Indeed a
+continuous function with nonnegative right derivative is nondecreasing.
+Add a strictly positive slope, take the maximum on any subinterval
+and let the added slope tend to zero.
+
+Put $c=s+L/2$. Taking $u=s$ rules out $F(c)<0$. Let $b$ be the
+first date at or after $c$ with $F(b)\le0$, which exists if
+$F(H)\le0$. If $M_b>0$, its negative peak must occur after $c$.
+Continuity would give a zero between $c$ and that peak, earlier
+than $b$. Thus $F$ vanishes through $c$ and $F'(c)=0$. Now apply
+the same argument to the whole interval. A negative peak must come after $c$, and taking
+$u=c$ places it more than half an interval beyond $c$. This is
+impossible.
+
+In our case $F\equiv0$ would give $Y=0$ and then $a=0$ by the
+equation for $F''$. Hence $F(H)>0$ and
+$\operatorname{Re}z_0(H)=-4p(H)^2F(H)<0$. At wavevector $(1,0,0)$
+the real vertical coefficient has dropped strictly below $a(H)/2$.
+
+Now take $a(H)=0$. The edited blue field differs from the gold
+shear by a nonzero vertical field. By the strict comparison in Section 7, for
 the two films with $s=1/2$ and $H=1$ we have
 $$
  0<G(v^X(1))<G(v^Y(1))=\exp(-8/e).
@@ -2151,10 +2220,33 @@ sample the same $L(r)$ with phases differing by $2r$. Whenever
 $\sin(2r)\ne0$, the two vanishing real parts force $L(r)=0$.
 By continuity $L$ vanishes everywhere. Integrating against each
 exponential gives zero for every row, contrary to the preceding test.
-Moreover $x_{\pi-r}(H)=\pi-x_r(H)$, so the two labels $r,\pi-r$
+The argument works for any displacement $x_r=r+d\cos r$, since
+the phases at $r$ and $-r$ still differ by $2r$. In particular it
+works for $d=4(1-e^{s-H})$. Moreover $x_{\pi-r}(H)=\pi-x_r(H)$,
+so the two labels $r,\pi-r$
 have opposite vertical speeds. This reflection preserves the
 displayed interval. Thus the thread itself must rise somewhere
 and fall somewhere, whatever the choice of profile in the test.
+
+**Three tests for return to the shear.** Consider any attained
+transverse replay of Section 7, allowing a signed profile and any
+kick amplitude. At $H$ each of the following is equivalent to
+equality of the whole velocity field with the horizontal shear
+$h(H)$.
+
+1. Every vertical Fourier coefficient at $(1,m,0)$ vanishes.
+2. Every label on the transported diagonal has zero vertical speed.
+3. The fresh reading equals $G(h(H))$.
+
+Indeed the longitudinal support and the two symmetries above use
+only the row equations, with $2p$ replaced in the transport term by
+$\varepsilon p/2$. Apply them to the total vertical field, whose
+source is in row zero. Reality supplies longitudinal frequency $-1$,
+so the first test removes the entire vertical field. The calculation
+with $r,-r$ gives the first test from the second, whatever heights
+the particles have reached. Any surviving vertical field strictly
+lowers the reading by Section 7. Conversely the shear passes all
+three tests.
 
 For our two films the reflection works throughout the replay. Stop
 the row argument at any $t\ge s$. The vertical field still has the two

@@ -79,6 +79,17 @@ private theorem Shape.split (h : Shape v) (k : Sobolev.Lattice) :
     simp [right,hp,nz,h.off k (.inr ⟨hp,hm⟩)]
   simp [right,vert,h.off k (.inl vert)]
 
+/-- The negative longitudinal frequency is fixed by reality. -/
+theorem Shape.flat_of_rows (h : Shape v) (quiet : ∀ m, row v m = 0)
+    (k : Sobolev.Lattice) : v.val k 2 = 0 := by
+  have zero (j : Sobolev.Lattice) : right v j = 0 := by
+    obtain ⟨a,b,c⟩ := j
+    simp only [right]
+    split
+    · next h => obtain ⟨rfl,rfl⟩ := h; exact quiet b
+    · rfl
+  rw [h.split,zero,zero,star_zero,add_zero]
+
 private theorem full_formula (h : Shape v) (x y z : ℝ) :
     velocity v.val 2 ![x,y,z] = phase x * envelope v y + star (phase x * envelope v y) := by
   let p : Point := ![x,y,z]
@@ -117,13 +128,12 @@ private theorem Shape.flip (h : Shape v) (r : ℝ) :
   rw [phase_shift,star_mul,← p]
   ring
 
-private def sample (v : State) (t r : ℝ) : ℂ := phase (horizontal r t) * envelope v r
+private def sample (v : State) (d r : ℝ) : ℂ := phase (r + d * cos r) * envelope v r
 
-private theorem sample_period (v : State) (t : ℝ) :
-    Function.Periodic (sample v t) (2*π) := by
+private theorem sample_period (v : State) (d : ℝ) :
+    Function.Periodic (sample v d) (2*π) := by
   intro r
-  have a : horizontal (r+2*π) t = horizontal r t + 2*π := by
-    unfold horizontal
+  have a : r+2*π + d * cos (r+2*π) = r + d * cos r + 2*π := by
     rw [cos_add_two_pi]
     ring
   have b : envelope v (r+2*π) = envelope v r := by
@@ -137,10 +147,9 @@ private theorem sample_period (v : State) (t : ℝ) :
     simp [phase,mul_comm Complex.I,Complex.exp_two_pi_mul_I],mul_one]
   rfl
 
-private theorem Shape.mirror (h : Shape v) (t r : ℝ) :
-    sample v t (π-r) = -star (sample v t r) := by
-  have e : horizontal (π-r) t = π + -horizontal r t := by
-    unfold horizontal
+private theorem Shape.mirror (h : Shape v) (d r : ℝ) :
+    sample v d (π-r) = -star (sample v d r) := by
+  have e : π-r + d * cos (π-r) = π + -(r + d * cos r) := by
     rw [cos_pi_sub]
     ring
   rw [sample,e,phase_add,phase_neg,h.flip,sample,star_mul,
@@ -149,27 +158,26 @@ private theorem Shape.mirror (h : Shape v) (t r : ℝ) :
 
 /-- If both opposite labels read zero at the instant, they determine the
 whole complex amplitude there except at isolated alignments. -/
-private theorem Shape.pair (h : Shape v) {t r : ℝ}
-    (first : (sample v t r).re = 0) (second : (sample v t (-r)).re = 0) :
+private theorem Shape.pair (h : Shape v) {d r : ℝ}
+    (first : (sample v d r).re = 0) (second : (sample v d (-r)).re = 0) :
     sin (2*r) = 0 ∨ envelope v r = 0 := by
-  have e : sample v t r = phase (2*r) * sample v t (-r) := by
-    have x : horizontal r t = 2*r + horizontal (-r) t := by
-      unfold horizontal
+  have e : sample v d r = phase (2*r) * sample v d (-r) := by
+    have x : r + d * cos r = 2*r + (-r + d * cos (-r)) := by
       rw [cos_neg]
       ring
     rw [sample, x, phase_add, sample, h.reverse, mul_assoc]
   have im : (phase (2*r)).im = sin (2*r) := by simp [phase,Complex.exp_im]
   rw [e, Complex.mul_re, second, im, mul_zero, zero_sub, neg_eq_zero, mul_eq_zero] at first
   refine first.imp_right fun hzero => ?_
-  have all : sample v t (-r) = 0 := Complex.ext second hzero
+  have all : sample v d (-r) = 0 := Complex.ext second hzero
   rw [sample,h.reverse,mul_eq_zero] at all
   exact all.resolve_left (Complex.exp_ne_zero _)
 
-private theorem Shape.detect (h : Shape v) (t : ℝ) (hit : ∃ m, row v m ≠ 0) :
-    ∃ r ∈ Icc (-π/2) (3*π/2), (sample v t r).re ≠ 0 := by
+private theorem Shape.detect (h : Shape v) (d : ℝ) (hit : ∃ m, row v m ≠ 0) :
+    ∃ r ∈ Icc (-π/2) (3*π/2), (sample v d r).re ≠ 0 := by
   by_contra! quiet
-  have all (r : ℝ) : (sample v t r).re = 0 := by
-    obtain ⟨y,hy,eq⟩ := (sample_period v t).exists_mem_Ico (by positivity) r (-π/2)
+  have all (r : ℝ) : (sample v d r).re = 0 := by
+    obtain ⟨y,hy,eq⟩ := (sample_period v d).exists_mem_Ico (by positivity) r (-π/2)
     rw [eq]
     exact quiet y ⟨hy.1,by linarith only [hy.2]⟩
   have zero (r : ℝ) : envelope v r = 0 := by
@@ -187,12 +195,35 @@ private theorem Shape.detect (h : Shape v) (t : ℝ) (hit : ∃ m, row v m ≠ 0
   obtain ⟨m,ne⟩ := hit
   exact ne (envelope_detect zero m)
 
+/-- Allow any horizontal displacement and any heights on the transported
+diagonal. The rising label works for all height assignments at once. -/
+theorem Shape.opposite (h : Shape v) (d : ℝ) (hit : ∃ m, row v m ≠ 0) :
+    ∃ r ∈ Icc (-π/2) (3*π/2), π-r ∈ Icc (-π/2) (3*π/2) ∧
+      ∀ z w : ℝ, 0 < (velocity v.val 2 ![r + d*cos r,r,z]).re ∧
+        (velocity v.val 2 ![π-r + d*cos (π-r),π-r,w]).re =
+          -(velocity v.val 2 ![r + d*cos r,r,z]).re := by
+  have read (r z : ℝ) :
+      (velocity v.val 2 ![r + d*cos r,r,z]).re = 2 * (sample v d r).re := by
+    rw [full_formula h]
+    simp [sample,two_mul]
+  obtain ⟨r,hr,ne⟩ := h.detect d hit
+  have rev : π-r ∈ Icc (-π/2) (3*π/2) :=
+    ⟨by linarith [hr.2],by linarith [hr.1]⟩
+  rcases lt_or_gt_of_ne ne with neg|pos
+  · refine ⟨π-r,rev,by rwa [sub_sub_cancel],fun z w => ?_⟩
+    rw [read,read,sub_sub_cancel,h.mirror d r]
+    simp
+    linarith
+  refine ⟨r,hr,rev,fun z w => ?_⟩
+  rw [read,read,h.mirror]
+  simp [pos]
+
 variable {u : ℝ → State} {t : ℝ}
 
 private theorem on_line (h : Shape (u t)) (r : ℝ) :
-    (velocity (u t).val 2 (blue u r t)).re = 2 * (sample (u t) t r).re := by
+    (velocity (u t).val 2 (blue u r t)).re = 2 * (sample (u t) (4*(1-exp (1/2-t))) r).re := by
   rw [blue,full_formula h]
-  simp [sample,two_mul]
+  simp [sample,two_mul,horizontal]
 
 /-- At the original trough all transverse phases are one. Only the
 common longitudinal phase remains when evaluating the Fourier sum. -/
@@ -200,7 +231,7 @@ theorem blue_trough (h : Shape (u t)) :
     (velocity (u t).val 2 (blue u 0 t)).re =
       2 * (Complex.exp (Complex.I * (horizontal 0 t : ℂ)) * ∑' m, row (u t) m).re := by
   rw [on_line h]
-  simp [sample,envelope,phase]
+  simp [sample,envelope,phase,horizontal]
 
 theorem summable_rows (v : State) : Summable (fun m => ‖row v m‖) :=
   (sum_component v 2).comp_injective key_injective
@@ -219,16 +250,8 @@ theorem blue_opposite (h : Shape (u t)) (hit : ∃ m, row (u t) m ≠ 0) :
     ∃ r ∈ Icc (-π/2) (3*π/2), π-r ∈ Icc (-π/2) (3*π/2) ∧
       0 < (velocity (u t).val 2 (blue u r t)).re ∧
       (velocity (u t).val 2 (blue u (π-r) t)).re = -(velocity (u t).val 2 (blue u r t)).re := by
-  obtain ⟨r,hr,ne⟩ := h.detect t hit
-  have rev : π-r ∈ Icc (-π/2) (3*π/2) :=
-    ⟨by linarith [hr.2], by linarith [hr.1]⟩
-  rcases lt_or_gt_of_ne ne with neg|pos
-  · refine ⟨π-r,rev,by rwa [sub_sub_cancel],?_,blue_mirror h _⟩
-    rw [blue_mirror h,on_line h]
-    linarith
-  refine ⟨r,hr,rev,?_,blue_mirror h _⟩
-  rw [on_line h]
-  positivity
+  obtain ⟨r,hr,rev,read⟩ := h.opposite (4*(1-exp (1/2-t))) hit
+  exact ⟨r,hr,rev,read (blue u r t 2) (blue u (π-r) t 2)⟩
 
 end
 end APulso.Thread

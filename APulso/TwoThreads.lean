@@ -15,6 +15,59 @@ noncomputable section
 
 variable {T : ℝ} {v : ℝ → State}
 
+/-- Three tests for exact return to the horizontal shear. These are for
+an attained transverse replay, with any profile, kick and assigned heights.
+Equality of fresh readings is decisive here because every remaining
+difference from the shear is vertical. -/
+theorem terminal_tests {b g : ℝ → ℝ} {s H ε : ℝ}
+    (hv : Transverse b g s H ε v) (st : s ≤ H) (Z : ℝ → ℝ) :
+    let X := fun r : ℝ => r + ε*(1-exp (s-H))*cos r
+    ((∀ m, row (v H) m = 0) ↔ v H = carrier ε s H) ∧
+    ((∀ r ∈ Icc (-π/2) (3*π/2), (velocity (v H).val 2 ![X r,r,Z r]).re = 0) ↔
+      v H = carrier ε s H) ∧
+    (observable (v H) = observable (carrier ε s H) ↔ v H = carrier ε s H) := by
+  intro X
+  have sh := shape hv st
+  have gap := vertical_replay hv.path hv.jump H (right_mem_Icc.mpr st)
+  have rows : (∀ m, row (v H) m = 0) ↔ v H = carrier ε s H := by
+    constructor
+    · intro quiet
+      apply Subtype.ext
+      ext k j
+      fin_cases j
+      · exact sub_eq_zero.mp (gap.first k)
+      · exact sub_eq_zero.mp (gap.second k)
+      · exact (sh.flat_of_rows quiet k).trans (kick_flat _ k).symm
+    · intro eq m
+      rw [eq,row,carrier,kick_flat]
+  refine ⟨rows,⟨?_,?_⟩,⟨?_,congrArg observable⟩⟩
+  · intro quiet
+    apply rows.mp
+    by_contra! hit
+    obtain ⟨r,hr,_,up⟩ := sh.opposite (ε*(1-exp (s-H))) hit
+    exact (up (Z r) 0).1.ne' (quiet r hr)
+  · intro eq r _
+    simp [eq,carrier,velocity,series,kick_flat]
+  · intro same
+    by_contra ne
+    exact (observable_lt_of_planar (a := v H) (b := carrier ε s H)
+      (by rw [carrier,kick_G]; exact exp_pos _) (kick_plane _) (kick_flat _) gap ne).ne same
+
+/-- The thread test with an arbitrary push time and profile. The
+horizontal location is the integral of the carrier from s to H.
+As the velocity is independent of height, this includes the actual
+tracer heights regardless of their history. -/
+theorem profile_opposite {b b' : ℝ → ℝ} {s H : ℝ}
+    (db : ∀ t, HasDerivAt b (b' t) t) (hH : b H = 0)
+    (st : s < H) (short : 19*(H-s)^2 < 8)
+    (pos : ∀ t ∈ Icc s H, 0 ≤ b t) (hit : ∃ t ∈ Ico s H, 0 < b t)
+    (hv : Transverse b (b'+b) s H 4 v) :
+    let X := fun r : ℝ => r + 4*(1-exp (s-H))*cos r
+    ∃ r ∈ Icc (-π/2) (3*π/2), π-r ∈ Icc (-π/2) (3*π/2) ∧
+      ∀ z w : ℝ, 0 < (velocity (v H).val 2 ![X r,r,z]).re ∧
+        (velocity (v H).val 2 ![X (π-r),π-r,w]).re = -(velocity (v H).val 2 ![X r,r,z]).re :=
+  (shape hv st.le).opposite _ (four_survives db hH st short pos hit hv)
+
 /-- At every attained time the two reflected labels have opposite
 vertical velocities. The argument also applies before switch-off. -/
 theorem rise_mirror (hv : Transverse a (a'+a) (1/2) T 4 v)

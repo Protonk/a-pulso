@@ -183,6 +183,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Nine.test_history_iff
 #check APulso.Nine.RowSystem.order_error
 #check APulso.Nine.one_clock_iff
+#check APulso.Nine.high_orders_positive
+#check APulso.Nine.first_difference
 #check APulso.Nine.Pulse.miss_finite_tests
 
 -- 8. Finite silence, recovery with multiplicities and the collapsing scale
@@ -244,8 +246,13 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.early_follows
 #check APulso.Thread.same_velocity
 #check APulso.Thread.different_heights
+#check APulso.Thread.gold_eq_early_iff
 #check APulso.Thread.early_readings
-#check APulso.clamped_bound
+#check APulso.chord_bound
+#check APulso.zero_of_prefix_curvature
+#check APulso.Nine.RowSystem.four_negative
+#check APulso.Nine.four_center
+#check APulso.Nine.rotate_four_window
 #check APulso.Nine.RowSystem.four_detect
 #check APulso.Nine.rotate_four
 #check APulso.Thread.separation
@@ -253,6 +260,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.blue_mirror
 #check APulso.Thread.rise_mirror
 #check APulso.Thread.height_mirror
+#check APulso.Thread.Shape.opposite
+#check APulso.Thread.profile_opposite
+#check APulso.Thread.terminal_tests
 #check APulso.Thread.blue_opposite
 #check APulso.Thread.blue_coasts
 #check APulso.Thread.at_switch

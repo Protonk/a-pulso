@@ -1,7 +1,7 @@
 import APulso.Clamped
-import APulso.RowSystem
+import APulso.RowSilence
 
-/-! Detection with a kick of four on a suffix of length at most one half.
+/-! Signed detection by the central row after a kick of four.
 The same estimate serves every nonnegative profile on that suffix.
 The proof uses the real row at zero and the symmetric imaginary row
 at one. Neither a truncation nor a small-amplitude expansion is needed. -/
@@ -215,48 +215,58 @@ private theorem right_zero {f : ℝ → ℝ} (quiet : ∀ x ∈ Ico s H, f x = 0
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (gt_mem_nhds ht.2)]
     with x hx hx' using quiet x ⟨ht.1.trans hx,hx'⟩
 
-/-- A nonnegative source cannot return both central observations to zero
-after a kick of four. We allow arbitrary profile magnitude and any
-positive suffix of length at most one half. -/
+private theorem prefix_bound (hz : RowSystem z a 4 s H) (pos : ∀ t ∈ Icc s H, 0 ≤ a t)
+    (b : ℝ) (hb : b ∈ Icc s H) (M : ℝ) (nn : 0 ≤ M)
+    (cap : ∀ t ∈ Icc s b, |F z s t| ≤ M) :
+    ∀ t ∈ Ico s b, -(19*M) ≤ A z a s t := by
+  have tail := tail_bound (hz.restrict hb.2) hb.1 nn cap
+  intro t ht
+  have ht' : t ∈ Icc s b := ⟨ht.1,ht.2.le⟩
+  have gain : |1-8*p s t^2| ≤ 7 := by
+    have b := pow_le_pow_left₀ (abs_nonneg _) (p_le ht.1) 2
+    rw [sq_abs] at b
+    rw [abs_le]
+    constructor <;> nlinarith
+  have v := mul_le_mul gain (cap t ht') (abs_nonneg _) (by norm_num)
+  rw [← abs_mul, abs_le] at v
+  unfold A
+  linarith only [v.1,(abs_le.mp (tail t ht')).1,pos t ⟨ht'.1,ht'.2.trans hb.2⟩]
+
+/-- A single signed row detects every nonnegative profile with a
+positive value before the end. No terminal condition on the profile
+is needed to detect the change from the original wave. -/
+theorem four_negative (hz : RowSystem z a 4 s H) (st : s < H)
+    (short : 19*(H-s)^2 < 8) (pos : ∀ t ∈ Icc s H, 0 ≤ a t)
+    (hit : ∃ t ∈ Ico s H, 0 < a t) : (z 0 H).re < 0 := by
+  have finish : 0 < F z s H := by
+    by_contra! stop
+    have zero := zero_of_prefix_curvature (Fc hz) (Dc hz) (dF hz) (dD hz)
+      (prefix_bound hz pos) (by norm_num) st short
+      (by simp [F,mode_init hz]) (by simp [D,F,mode_init hz]) stop
+    have quiet (t : ℝ) (ht : t ∈ Ico s H) : F z s t = 0 := zero t ⟨ht.1,ht.2.le⟩
+    have flat (t : ℝ) (ht : t ∈ Ico s H) : D z s t = 0 :=
+      (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (dF hz t ht) (right_zero quiet ht)
+    obtain ⟨t,ht,positive⟩ := hit
+    have acc := (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (dD hz t ht) (right_zero flat ht)
+    have dead := tail_bound hz st.le (le_refl (0:ℝ)) (by intro x hx; simp [zero x hx])
+      t ⟨ht.1,ht.2.le⟩
+    rw [mul_zero,abs_nonpos_iff] at dead
+    rw [A,quiet t ht, dead] at acc
+    linarith
+  have neg : mode z 0 H < 0 := by
+    rw [recover]
+    exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by norm_num)
+      (pow_pos (exp_pos _) _)) finish
+  norm_num [mode] at neg
+  linarith
+
+/-- The earlier three-row test follows from the central sign alone. -/
 theorem four_detect (hz : RowSystem z a 4 s H) (st : s < H) (short : H-s ≤ 1/2)
     (pos : ∀ t ∈ Icc s H, 0 ≤ a t) (hit : ∃ t ∈ Ico s H, 0 < a t) :
     z 0 H ≠ 0 ∨ z 1 H ≠ 0 ∨ z (-1) H ≠ 0 := by
-  by_contra! stop
-  obtain ⟨x,hx,peak⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr st.le) (Fc hz).abs
-  let M := |F z s x|
-  have nn : 0 ≤ M := abs_nonneg _
-  have cap (t : ℝ) (ht : t ∈ Icc s H) : |F z s t| ≤ M := peak ht
-  have tail := tail_bound hz st.le nn cap
-  have curv (t : ℝ) (ht : t ∈ Ico s H) : -(19*M) ≤ A z a s t := by
-    have ht' : t ∈ Icc s H := ⟨ht.1,ht.2.le⟩
-    have gain : |1-8*p s t^2| ≤ 7 := by
-      have b := pow_le_pow_left₀ (abs_nonneg _) (p_le ht.1) 2
-      rw [sq_abs] at b
-      rw [abs_le]
-      constructor <;> nlinarith
-    have v := mul_le_mul gain (cap t ht') (abs_nonneg _) (by norm_num)
-    rw [← abs_mul, abs_le] at v
-    unfold A
-    linarith only [v.1,(abs_le.mp (tail t ht')).1,pos t ht']
-  have small := clamped_bound (Fc hz) (Dc hz) (dF hz) (dD hz) curv
-    (by positivity) (by simp [F,mode_init hz]) (by simp [F,mode,stop.1])
-    (by simp [D,F,mode_init hz]) (by simp [D,F,mode,stop.1,stop.2.1,stop.2.2]) hx
-  have eq : M = 0 := by
-    have d := pow_le_pow_left₀ (sub_nonneg.mpr st.le) short 2
-    change M ≤ _ at small
-    linarith only [small,nn,mul_le_mul_of_nonneg_left d nn]
-  have quiet (t : ℝ) (ht : t ∈ Ico s H) : F z s t = 0 := by
-    have u := cap t ⟨ht.1,ht.2.le⟩
-    rw [eq,abs_nonpos_iff] at u
-    exact u
-  have flat (t : ℝ) (ht : t ∈ Ico s H) : D z s t = 0 :=
-    (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (dF hz t ht) (right_zero quiet ht)
-  obtain ⟨t,ht,positive⟩ := hit
-  have acc := (uniqueDiffWithinAt_Ici t).eq_deriv (Ici t) (dD hz t ht) (right_zero flat ht)
-  have dead := tail t ⟨ht.1,ht.2.le⟩
-  rw [eq,mul_zero,abs_nonpos_iff] at dead
-  rw [A,quiet t ht, dead] at acc
-  linarith
+  have neg := hz.four_negative st (by
+    linarith [pow_le_pow_left₀ (sub_nonneg.mpr st.le) short 2]) pos hit
+  exact .inl (fun h => by simp [h] at neg)
 
 end
 end APulso.Nine.RowSystem
