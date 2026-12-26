@@ -166,12 +166,19 @@ For a fixed global regular coast a nontrivial reading eventually keeps
 one sign. The Lean proof states the classical expansion and analytic
 continuation it needs as hypotheses.
 
-**Every finite sign list is possible**, even at arbitrarily late dates
-and under any positive budget. Lean checks this directly for the flow.
-One fixed horizontal sine wind works for every length if we can choose
-one date inside each prescribed open window. The readings can be very
-small. Run `python3 -B examples/late_sign.py` for exact bounds on a
-three-tone reversal.
+**Fix both the wind and the exact dates.** Under any positive budget
+one horizontal sine wind works for every finite list of distinct
+positive dates, however late. On the first $m+1$ odd vertical modes,
+$L$ and any $m$ such readings identify the initial profile. Conversely
+we can keep $L=0$ and prescribe all $m$ readings up to one common scale.
+Only the vertical coefficients change with the target. For $m\ge1$,
+even alternating signs are impossible with just the first $m$ odd modes.
+
+[One wind and exact dates](docs/exact-dates.md) proves when we can fix
+the scale too. Run `python3 -B examples/exact_dates.py` to see it shrink
+as two dates approach each other. The earlier
+`python3 -B examples/late_sign.py` gives exact bounds on a three-tone
+reversal with a different wind.
 
 ## What can we learn about the past?
 
@@ -370,6 +377,9 @@ The names below are in the `APulso` namespace.
 | [SecondRate.lean](APulso/SecondRate.lean) and [TurnCost.lean](APulso/TurnCost.lean) | `SlowMode.second_remainder` improves the energy envelope. `SlowMode.turn_count` bounds reversals above a chosen threshold. |
 | [LateSign.lean](APulso/LateSign.lean) and [LateDomain.lean](APulso/LateDomain.lean) | `SlowMode.late_sign_of_zero_amplitude` gives a first surviving term and eventual sign under explicit analytic hypotheses. |
 | [LateClock.lean](APulso/LateClock.lean) and [LateOneWind.lean](APulso/LateOneWind.lean) | `Slice.Late.clock` prescribes exact dates in arithmetic progression. `Slice.Late.one_wind` fixes one wind for arbitrary windows. |
+| [RowMatch.lean](APulso/RowMatch.lean) and [SineZeros.lean](APulso/SineZeros.lean) | `Slice.Exact.Frame.transfer` turns a stationary coefficient into a zero of the next fit. `Slice.Exact.zero_test` counts positive zeros of the full current. |
+| [ExactDates.lean](APulso/ExactDates.lean), [ReleasePrice.lean](APulso/ReleasePrice.lean) and [OddCount.lean](APulso/OddCount.lean) | `Slice.Late.identify_exact` and `Slice.Late.explicit_dates` give recovery and prescription. `Slice.Late.too_few` proves sharpness for alternating signs. |
+| [ExactScale.lean](APulso/ExactScale.lean) and [ScaleBounds.lean](APulso/ScaleBounds.lean) | `Slice.Late.scale_iff` characterizes schedules sharing one scale. `SlowMode.scale_turn` bounds its size for opposite readings. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -467,6 +477,11 @@ import RestoreShear
 #check APulso.SlowMode.late_sign_of_zero_amplitude
 #check APulso.Slice.Late.one_wind
 #check APulso.Slice.Late.reversal
+#check APulso.Slice.Exact.Frame.transfer
+#check APulso.Slice.Late.identify_exact
+#check APulso.Slice.Late.explicit_dates
+#check APulso.Slice.Late.too_few
+#check APulso.Slice.Late.scale_iff
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -553,6 +568,10 @@ import RestoreShear
 #print axioms APulso.SlowMode.late_sign_of_zero_amplitude
 #print axioms APulso.Slice.Late.one_wind
 #print axioms APulso.Slice.Late.reversal
+#print axioms APulso.Slice.Late.identify_exact
+#print axioms APulso.Slice.Late.explicit_dates
+#print axioms APulso.Slice.Late.too_few
+#print axioms APulso.Slice.Late.scale_iff
 EOF
 ```
 
@@ -562,9 +581,10 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-[Can we fix both the wind and the dates?](docs/late-sign.md#can-we-fix-both-the-wind-and-the-dates)
-For one sine wind and the first $m+1$ odd sine profiles, do the limiting
-amplitude and any $m$ distinct positive-time readings determine the profile?
+[How fast does the scale disappear?](docs/exact-dates.md#how-fast-does-the-scale-disappear)
+When $m$ dates approach the same positive time at spacing $h$, does
+the supremum of common scales for the $m$ rescaled readings decay like
+$h^{m-1}$?
 
 [Move the switch earlier](docs/moment.md#move-the-switch-earlier).
 Can a fixed later signal still escape every finite derivative test

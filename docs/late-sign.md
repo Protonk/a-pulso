@@ -11,7 +11,11 @@ Write $C(t)=e^tS(t)$ and $L=\lim C(t)$. When $L=0$, [neither sign test](which-wa
 | A budget and dates $T,2T,\ldots,mT$ | One can choose a release giving **any** signs at those exact dates. |
 | A budget and one horizontal sine wind, even before $m$ is known | In any $m$ prescribed open windows we can select dates, then realize every sign list by varying only the initial vertical profile. |
 
-The last two results use the same meter throughout, the pairing of
+The [exact-date result](exact-dates.md) now fixes both the wind and
+all the dates. It also fixes a common response scale for every target
+in the unit cube on that schedule.
+
+These constructions use the same meter throughout, the pairing of
 vertical velocity with $\sin x$. Each experiment coasts without
 further kicks. What makes this possible is that $L=0$ imposes at most
 one linear condition when the horizontal velocity is fixed.
@@ -19,7 +23,7 @@ The remaining vertical data can carry many independent readings.
 We have to allow their magnitudes to shrink. Taking longer finite
 lists gives no infinite sequence of reversals on a single release.
 
-**Proof status.** The two constructions and the energy estimates below
+**Proof status.** The constructions and the energy estimates below
 are checked for Toromi flows. The fixed-coast conclusion uses classical
 Navier–Stokes analysis. Lean checks the argument from its scalar
 hypotheses, including the complex change of time. Deriving the full
@@ -288,10 +292,8 @@ EOF
 
 ## Can we fix both the wind and the dates?
 
-Fix the single sine wind above. On the first $m+1$ odd sine profiles,
-are $L,C(t_1),\ldots,C(t_m)$ linearly independent for **every**
-$0<t_1<\cdots<t_m$? The window theorem permits a small change of dates.
-The clock theorem permits a change of wind. Begin with the determinant
-for two exact dates and three odd modes. If the determinant vanishes,
-a nonzero profile has $L=0$ and two distinct positive-time zeros.
-The reversal cost constrains its size but cannot exclude it.
+Yes. For the small single sine wind, $L,C(t_1),\ldots,C(t_m)$ are
+linearly independent on the first $m+1$ odd sine profiles for **every**
+$0<t_1<\cdots<t_m$. The [proof by counting zeros](exact-dates.md)
+uses the gap estimate above at each finite row. It also shows which
+families of schedules share one positive response scale.
