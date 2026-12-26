@@ -30,6 +30,24 @@ inductive History (a : State) : State → Type where
 namespace History
 variable {a b : State}
 
+/-- Physical time spent coasting. -/
+def elapsed : {b : State} → History a b → ℝ
+  | _, .start => 0
+  | _, .coast w t _ => w.elapsed + t
+  | _, .kick w _ => w.elapsed
+
+/-- Total velocity added by the interventions alone. -/
+def impulse : {b : State} → History a b → Toromi.PeriodicStability.Coeffs
+  | _, .start => 0
+  | _, .coast w _ _ => w.impulse
+  | _, .kick w d => w.impulse + d.val
+
+/-- Sum of inverse-frequency kick sizes before discounting. -/
+def kickMass : {b : State} → History a b → ℝ
+  | _, .start => 0
+  | _, .coast w _ _ => w.kickMass
+  | _, .kick w d => w.kickMass + minusOne d.val
+
 /-- Kicks take no physical time and contribute no action of their own. -/
 def action : {b : State} → History a b → ℝ
   | _, .start => 0
@@ -84,6 +102,15 @@ def variation (w : History a b) : ℝ :=
 
 def cost (w : History a b) : ℝ :=
   3 * w.kickSum (fun _ d => minusOne d.val)
+
+theorem cost_le_kickMass (w : History a b) : w.cost ≤ 3 * w.kickMass := by
+  unfold cost
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  induction w with
+  | start => exact le_rfl
+  | coast _ _ _ ih => exact ih
+  | kick w d ih =>
+    exact add_le_add ih (mul_le_of_le_one_left (minusOne_nonneg _) w.weight_le_one)
 
 theorem bound_by_variation (w : History a b) :
     |w.weight * observable b - observable a| ≤ w.variation := by
