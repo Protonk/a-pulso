@@ -2051,6 +2051,11 @@ is at height $-8/5$ in one film and zero in the other. A photograph
 of the velocity can settle every question about its unforced future
 and leave this question about its tracers unanswered.
 
+There are two clocks here. The fresh reading of either early cut is
+$e^{-8}$ just after the push and $e^{-8/e}$ at the old finish. Indeed
+the shear of amplitude $b$ has reading $\exp(-b^2/2)$, and its
+amplitude decays from $4$ to $4e^{-1/2}$ between these dates.
+
 ### A test before choosing the particles
 
 In Section 7 the estimate for a small kick used
@@ -2151,6 +2156,13 @@ have opposite vertical speeds. This reflection preserves the
 displayed interval. Thus the thread itself must rise somewhere
 and fall somewhere, whatever the choice of profile in the test.
 
+For our two films the reflection works throughout the replay. Stop
+the row argument at any $t\ge s$. The vertical field still has the two
+symmetries, including the background $a(t)\cos x$. Since
+$x_{\pi-r}(t)=\pi-x_r(t)$, the vertical speeds are opposite at every
+such time. The heights were opposite at the push, so integration gives
+$Z_{\pi-r}(t)=-Z_r(t)$. Half the labels determine the entire thread.
+
 ### The two lights
 
 We return to the specified excursion. Its two lights are the labels
@@ -2158,9 +2170,10 @@ $0$ and $\pi$. We claim
 $$
  Z'_0(1)>1,\qquad Z'_\pi(1)<-1 .
 $$
-Continuity then gives a positive interval of unforced motion on
-which the first rises and the second falls. No duration for this
-interval is assumed in drawing the film.
+The velocity is continuous through switch-off. Hence the same
+strict bounds hold on an open interval about $1$, with
+$Z'_\pi(t)=-Z'_0(t)$ throughout. The argument gives no specified
+duration for this interval.
 
 What makes the first light convenient is the distance it travels
 sideways. Its phase $\theta=x_0(1)=4(1-e^{-1/2})$ is within $0.004$

@@ -22,8 +22,10 @@ calculation concerns the separate task of prescribing responses at $L=0$.
 
 Section 9 follows the original crest and trough through a common push.
 At switch-off their blue vertical speeds are strictly below $-1$ and
-above $1$, respectively. `Thread.markers` checks the two speeds and
-`Thread.marked_coast` gives a positive interval of opposite motion.
+above $1$, respectively. `Thread.markers` checks the two speeds.
+`Thread.marked_window` keeps the strict bounds on both sides of
+switch-off. `Thread.height_mirror` gives the symmetry used to store
+half of each frame.
 The figures reported by the [renderer](../site/threads.js) are numerical
 illustrations. The [generator](../examples/two_threads/build.py) checks
 their refinement independently of the proof.
@@ -94,11 +96,11 @@ claims with their formal statements still requires reading both.
 | 8. What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_finite` uses $m+1$ positive dates. `identify_mixed` trades one for $L$. Each repeated date supplies the next derivative. |
 | 8. Sharpness | [Global shear experiments](../APulso/BandGlobal.lean), [finite data](../APulso/DateIdentification.lean) | `release_global` removes any bound on the vertical input. `identify_at_time` and `miss_one_fewer` show that $m+1$ preselected scalar derivative readings suffice with the stated orders and that $m$ never suffice without $L$. |
 | 8. When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
-| 9. The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. |
+| 9. The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. [`early_readings`](../APulso/TwoThreads.lean) distinguishes the two dates. |
 | 9. A test before choosing the particles | [Curvature](../APulso/Clamped.lean), [row bound](../APulso/ThreadRows.lean), [separation](../APulso/ThreadSeparation.lean) | `Nine.rotate_four` works on every nonnegative, nonzero suffix of length at most one half returning to zero. `Thread.separation` specializes it. |
-| 9. Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TwoThreads.lean) | `Thread.blue_opposite` turns a nonzero row into opposite speeds at two reflected labels. `Thread.two_threads` follows them past switch-off. |
+| 9. Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TwoThreads.lean) | `Thread.blue_opposite` turns a nonzero row into opposite speeds at two reflected labels. `Thread.two_threads` follows them past switch-off. `rise_mirror` and `height_mirror` give the reflection throughout the replay. |
 | 9. The two lights | [Error](../APulso/ThreadDynamics.lean), [transfer](../APulso/ThreadBudget.lean), [tail](../APulso/RowBalance.lean), [quartics](../APulso/ThreadPolynomial.lean), [integral](../APulso/ThreadMoment.lean) | `row_balance` sums the inequalities over all rows. `Thread.departure_bound` gives the [weighted estimate](../APulso/ThreadDeparture.lean). |
-| 9. The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. The sign interval in `Thread.marked_coast` need not last to the end of the exposure. |
+| 9. The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. `marked_window` keeps the unit bounds near release. `marked_coast` supplies the replay. No particular length of the interval is claimed. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -18,15 +18,19 @@ both fluids the same push. Look along the push and then from above.
 After switch-off, try cutting the drives at the push instead.
 
 [The proof](APulso/ThreadMarkers.lean) follows the two lights on the
-blue thread. At switch-off the original trough has vertical velocity
-greater than $1$ and the original crest less than $-1$. The signs persist
-on a positive interval. Every gold point stays at height zero. The
-terminal states have strictly ordered, positive fresh readings.
+blue thread. Keep the drives until $t=1$. On an open interval about
+switch-off the original trough rises faster than one unit per unit time
+and the original crest falls just as fast. Gold stays in the horizontal
+plane from switch-off onward. Both flows arrive, with strictly ordered,
+positive fresh readings. [Cut at the push](APulso/TwoThreads.lean) and
+both flows have the same velocity. Their common reading is $e^{-8}$ at
+the push and $e^{-8/e}$ at the old finish.
 
 The figure is a numerical illustration. Run
 `uv run --script examples/two_threads/build.py` for the refinement check.
-See [the generator](examples/two_threads/build.py) and
-[the drawing](site/threads.js) for the sampling and exposure.
+With Node 22.7 or later, `node examples/two_threads/playback.mjs`
+checks the [player’s](site/threads.js) interpolated heights and
+one-sided speeds against the [generator’s samples](examples/two_threads/build.py).
 To preview the page, run `python3 -m http.server --directory site`.
 [The Pages workflow](.github/workflows/pages.yml) adds the paper from the
 same revision to the published site.

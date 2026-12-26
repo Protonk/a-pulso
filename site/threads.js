@@ -1,5 +1,5 @@
-// A pulso, Figure 1. Coordinates are lifted through one period. Only blue's
-// extra height needs a table. See examples/two_threads/build.py for its source.
+// A pulso, Figure 1. Coordinates are lifted through one period. Blue's extra
+// height and vertical speed share a table. See examples/two_threads/build.py for its source.
 const {abs, cos, sin, PI, min, max, floor, ceil, exp, expm1, hypot} = Math;
 const intervals = 960, half = 480, cols = half + 1;
 const y = Float64Array.from({length: intervals + 1}, (_, i) => (i-half)*PI/half);
@@ -11,21 +11,31 @@ const drift = t => -4 * expm1(.5-t);
 export async function loadFilm() {
   const response = await fetch(new URL("data/blue.f32", import.meta.url));
   if (!response.ok) throw Error(response.statusText);
-  const bytes = new DataView(await response.arrayBuffer());
-  if (bytes.byteLength !== 273*cols*4) throw Error("Incomplete exposure");
-  const samples = Float32Array.from({length: 273*cols}, (_, i) => bytes.getFloat32(i*4, true));
-  if (abs(samples[31*cols + 240] - .292716899) > 1e-6) throw Error("Unexpected height at switch-off");
+  return decodeFilm(await response.arrayBuffer());
+}
+
+// 30 driven intervals and 80 coast intervals share the knot at switch-off.
+// Each knot supplies two rows, excess height and its model-time derivative.
+const stop = 30, last = stop + 80;
+export function decodeFilm(buffer) {
+  const bytes = new DataView(buffer);
+  if (bytes.byteLength !== (last+1)*2*cols*4) throw Error("Incomplete exposure");
+  const samples = Float32Array.from({length: bytes.byteLength/4}, (_, i) => bytes.getFloat32(i*4, true));
+  const light = 2*stop*cols + 240;
+  if (abs(samples[light] - .292716899) > 1e-6 || abs(samples[light+cols] - 1.932509941) > 1e-6)
+    throw Error("Unexpected height or speed at switch-off");
   return samples;
 }
 
-// Time interpolation, with a guard row at either end. Reflection about π/2
-// reconstructs the other half of the line before any camera transformation.
-function excess(samples, t, out, stride) {
-  const x = min(270, max(0, 60*(t-.5))), k = min(269, floor(x)), u = x-k;
-  const a = -u*(u-1)*(u-2)/6, b = (u+1)*(u-1)*(u-2)/2;
-  const d = -(u+1)*u*(u-2)/2, e = (u+1)*u*(u-1)/6;
+// Cubic Hermite interpolation. Both sides of every knot use the same
+// physical velocity, even where the time step changes. Reflect about π/2.
+export function excess(samples, t, out, stride=1) {
+  const rate = t < 1 ? 60 : 20;
+  const x = min(last, max(0, stop + rate*(t-1))), k = min(last-1, floor(x)), u = x-k;
+  const a = (1+2*u)*(1-u)**2, b = u*(1-u)**2/rate;
+  const d = (3-2*u)*u**2, e = (u-1)*u**2/rate;
   for (let i = 0; i <= half; i += stride) {
-    const j = k * cols + i;
+    const j = 2*k*cols + i;
     const h = a*samples[j] + b*samples[j+cols] + d*samples[j+2*cols] + e*samples[j+3*cols];
     out[i] = h;
     out[intervals-i] = -h;
@@ -190,9 +200,10 @@ export function makePlate(canvas, samples) {
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     for (let a=0; a<2; a++) {
-      if (coasting && exposure>0 && t>1) {
-        project(1,run,a===0,0,1);
-        line(colors[a],.75,.48);
+      if (coasting && span>0) {
+        // Outline where this exposure opened, even with a short shutter.
+        project(t-span,run,a===0,0,1);
+        line(colors[a],.75,.48*min(1,span*4));
       }
       project(t,run,a===0,separation,1);
       line(colors[a],2.5,.24,8);

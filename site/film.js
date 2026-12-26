@@ -23,7 +23,7 @@ const cues = {
   replay: ["The push", "The same sideways push. Each drive runs as before."],
   stop: ["Switch-off", "Both drives are off. Watch the two lights on each thread."],
   coast: ["The coast", "Gold moves in its plane. Blue rises and falls."],
-  end: ["The exposure", "Turn the exposure. Try looking from above."],
+  end: ["The exposure", "Try looking from above. Then turn the view."],
   cut: ["Early cut", "The same push. This time the drives stop immediately."],
   early: ["The coast", "The two threads move together. Both keep their heights."],
   together: ["The exposure", "Both keep their curve. In the first replay gold went flat."]
@@ -91,7 +91,7 @@ function start(samples) {
     if (phase!==current) {
       current=phase;
       setText($("#chapter"),cues[phase][0]);
-      showReadings=phase==="stop" || phase==="early" || phase==="end" || phase==="coast" || phase==="together";
+      showReadings=state.run==="cut" || (state.run==="push" && state.t>=1);
     }
     const btn = playing ? "Pause" : cover ? "Play film" : waiting ? "Push both" :
       elapsed===end() ? "Replay" : "Play";
@@ -101,9 +101,14 @@ function start(samples) {
       $("#play path").setAttribute("d",icons[playing ? "pause" : waiting ? "push" : "play"]);
       play.classList.toggle("push",waiting);
     }
-    setText($("#date span"), state.t.toFixed(2));
+    // Reserve exact dates for actual instants, even while scrubbing or
+    // rewinding. At a rounded event date tell which side the frame is on.
+    const date = state.t.toFixed(2), target = Number(date);
+    const relation = state.t === target ? "=" : [0,.5,1,5].includes(target)
+      ? (state.t < target ? "<" : ">") : "≈";
+    setText($("#date span"), relation+" "+date);
     slider.value=Math.round(10000*(cover ? 2.75 : elapsed)/end());
-    slider.setAttribute("aria-valuetext", cues[phase][0]+", t = "+state.t.toFixed(2));
+    slider.setAttribute("aria-valuetext", cues[phase][0]+", t "+relation+" "+date);
     progress(slider);
     camera(now);
     const message = state.run==="cut" && view==="side"
@@ -112,11 +117,12 @@ function start(samples) {
       ? "The drives are off. The lights overlap from above. Try Side."
       : !original() && elapsed===end() && view==="above"
       ? "From above the two threads coincide. Try Side."
-      : phase==="end" && view==="side" ? "Turn the exposure to see how far gold has moved."
+      : phase==="end" && view==="side" ? "Choose Oblique to see how far gold has moved."
       : cues[phase][1];
     setText($("#cue"),message);
     let guide=cover ? "The same motion, shown twice. Drag to turn the preview." : "The two films are shown apart. Drag to turn the view.";
-    if (waiting) guide="The two films now coincide. The push changes velocity instantly.";
+    if (phase==="back") guide="The two views are coming together as we rewind to the push.";
+    else if (waiting) guide="The two films now coincide. The push changes velocity instantly.";
     else if (!original() && !showReadings) guide="The two films now share one frame. Side looks along the push.";
     else if (showReadings) {
       const {blue,gold}=marks(samples,state.t,state.run);
@@ -150,6 +156,7 @@ function start(samples) {
   $("#reset").onclick=()=>{
     transition=manual=null; view="angle";
     state.zoom=state.exposure=1;
+    $("#compare").hidden=true;
     $("#exposure").value=100;
     progress($("#exposure"));
     take("original");

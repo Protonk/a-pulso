@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'examples/two_threads/**'
       - 'paper/A-PULSO.pdf'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -23,9 +24,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check the film on both sides of every stored date
+        run: node examples/two_threads/playback.mjs
       - name: Include the paper from the same revision
         run: |
-          test "$(wc -c < site/data/blue.f32)" -eq 525252
           mkdir site/paper
           cp paper/A-PULSO.pdf site/paper/
       - uses: actions/upload-pages-artifact@v5
