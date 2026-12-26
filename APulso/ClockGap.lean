@@ -1,3 +1,4 @@
+import APulso.ActionSamples
 import APulso.AtTime
 import APulso.Fresh
 import APulso.LateKick
@@ -23,6 +24,15 @@ def idle (ht : 0 < T) : History still (PeriodicIVP.flow.value still T) :=
 theorem idle_data (ht : 0 < T) :
     (idle ht).elapsed = T ∧ (idle ht).action = 0 ∧ (idle ht).kickMass = 0 := by
   simp [idle, History.elapsed, History.action, History.kickMass, (still_coast ht.le).2.2]
+
+/-- The original action has the common modulus zero. -/
+theorem idle_controlled (ht : 0 < T) : (idle ht).Controlled (fun _ => 0) := by
+  intro x y lo _ hi
+  have left := (idle ht).accrued_mono lo
+  have right := (idle ht).accrued_mono hi
+  rw [History.accrued_zero] at left
+  rw [History.accrued_end _ le_rfl, (idle_data ht).2.1] at right
+  exact sub_nonpos.mpr (right.trans left)
 
 /-- For each fixed frequency the right hand side is continuous at h = 0. -/
 theorem idle_shear (ht : 0 < T) {N : ℕ} (p : Direction N) (r : ℝ)

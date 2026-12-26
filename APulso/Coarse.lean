@@ -1,5 +1,6 @@
 import APulso.Distance
 import APulso.LateKick
+import APulso.Unweight
 
 /-! At quadratic tolerance one constant estimates the final switch-off
 value after any single edit to a return. The message, the public record,
@@ -10,17 +11,6 @@ open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 noncomputable section
 
 variable {T r ε : ℝ}
-
-private theorem fresh_upper (cs : List Instruction) (a : State) : APulso.fresh cs a ≤ 1 := by
-  induction cs generalizing a with
-  | nil => rw [fresh_nil]; exact G_le_one _
-  | cons c cs ih =>
-    cases c with
-    | kick d => rw [fresh_kick]; exact ih _
-    | coast t =>
-      by_cases h : t ∈ (flowPrefix a).attained
-      · rw [fresh_coast_of_live _ _ h]; exact ih _
-      · rw [fresh_coast_of_dead _ _ h]; exact zero_le_one
 
 theorem Returns.reading_floor (w : Returns T) : 1/4 ≤ w.val.reading := by
   unfold History.reading
@@ -41,7 +31,7 @@ theorem coarse_answer (hr : 0 < r) (small : r ≤ 1/24)
   have sq := pow_le_pow_left₀ (div_nonneg (minusOne_nonneg _) pos.le) ratio 2
   rw [abs_le]
   constructor
-  · linarith only [fresh_upper (w.val.edited d.val i) still]
+  · linarith only [(fresh_mem (w.val.edited d.val i) still).2]
   · linarith only [bound, sq]
 
 /-- Both the kick and the cut may be announced after erasure. -/
