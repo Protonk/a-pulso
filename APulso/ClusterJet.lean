@@ -65,6 +65,20 @@ private theorem jet_eq (hz : Cluster z m L b H) (n : ℕ) (k : ℤ) :
     exact ((hz.layer_rate n 0 k t ht).congr_of_eventuallyEq_of_mem eq self_mem_Ici).derivWithin
       (uniqueDiffWithinAt_Ici _)
 
+theorem jet_cont (hz : Cluster z m L b H) (n : ℕ) (k : ℤ) :
+    ContinuousOn (jet n (z k)) (Ico 0 H) := by
+  have layers (l : ℕ) (μ : ℝ) (r : ℤ) : ContinuousOn (layer m L b z l μ r) (Icc 0 H) := by
+    induction l generalizing μ r with
+    | zero =>
+      rw [layer]
+      exact ContinuousOn.mul (by fun_prop) (hz.cont _)
+    | succ l ih =>
+      rw [layer]
+      apply ((ih _ _).const_mul _).add
+      apply ContinuousOn.const_mul
+      exact continuousOn_finsetSum _ (fun _ _ => (ih _ _).add (ih _ _))
+  exact ((layers n 0 k).mono Ico_subset_Icc_self).congr (hz.jet_eq n k)
+
 /-- Genuine right differentiability of each observed order. -/
 theorem jet_rate (hz : Cluster z m L b H) (n : ℕ) (k : ℤ) (t : ℝ) (ht : t ∈ Ico 0 H) :
     HasDerivWithinAt (jet n (z k)) (jet (n+1) (z k) t) (Ici t) t := by

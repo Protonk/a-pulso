@@ -3,15 +3,13 @@ import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
 import APulso.ClockGap
-import APulso.ClusterLimit
-import APulso.ClusterMatrix
-import APulso.ClusterPacket
 import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
 import APulso.CrossingCoast
 import APulso.FeedbackReplay
 import APulso.FiniteKicks
+import APulso.FixedWave
 import APulso.ForceMemory
 import APulso.IndependentOrders
 import APulso.LateKick
@@ -32,8 +30,6 @@ import APulso.ShearAccuracy
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
-import APulso.SliceSupport
-import APulso.StillExample
 import APulso.Terminal
 import APulso.Uniform
 import APulso.WarningCoast
