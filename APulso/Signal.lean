@@ -1,5 +1,4 @@
-import APulso.Crossing
-import APulso.DrivenRows
+import APulso.RowSystem
 
 /-! A signed terminal test for the transverse replay. Control the feedback
 from all rows before testing a single frequency. -/
@@ -10,31 +9,6 @@ open Toromi.Sobolev Toromi.PeriodicStability Set MeasureTheory DrivenRows
 noncomputable section
 
 variable {u : ℝ → State} {a g : ℝ → ℝ} {s H ε : ℝ}
-
-private theorem row_cont {f : ℝ → Coeffs} (hu : Arc u f s H) (m : ℤ) :
-    ContinuousOn (fun t => row (u t) m) (Icc s H) := by
-  let read := (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 (key m)).comp PeriodicL2.unweight
-  have h : ContinuousOn (fun t => (u t).val (key m)) (Icc s H) := by
-    apply (read.continuous.comp_continuousOn hu.regular).congr
-    exact fun y _ => (PeriodicL2.unweight_modes (u y).property.1.1 (fun _ => rfl) _).symm
-  exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 2).continuous.comp_continuousOn h
-
-private theorem row_le (v : State) (m : ℤ) : ‖row v m‖ ≤ wiener v.val := by
-  have h := (summable_masses v.property.1.1
-    (lower_order v.property.1.1 (by decide : 3 ≤ 5) v.property.2)).2.1
-  exact (PiLp.norm_apply_le (v.val (key m)) 2).trans (h.le_tsum _ (fun _ _ => norm_nonneg _))
-
-private theorem feed_bound {z : ℤ → ℝ → ℂ} (M : ℝ)
-    (bound : ∀ i, ∀ x ∈ Icc s H, ‖z i x‖ ≤ M) (m : ℤ) (x : ℝ) (hx : x ∈ Icc s H) :
-    ‖feed z ε s m x‖ ≤ |ε| * M := by
-  have speed_le : |speed ε s x| ≤ |ε| := by
-    rw [speed, abs_mul, abs_of_pos (Real.exp_pos _)]
-    exact mul_le_of_le_one_right (abs_nonneg _) (Real.exp_le_one_iff.mpr (by linarith [hx.1]))
-  have nb := (norm_add_le _ _).trans (add_le_add (bound (m-1) x hx) (bound (m+1) x hx))
-  simp only [feed, norm_mul, norm_neg, Complex.norm_I, one_mul, norm_div,
-    Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-  exact (mul_le_mul (by gcongr : |speed ε s x| / 2 ≤ |ε| / 2) nb (norm_nonneg _)
-    (by positivity)).trans_eq (by ring)
 
 /-- Uniform bound on the indirect contribution per unit signed kick. -/
 def feedbackCost (a : ℝ → ℝ) (ε s H : ℝ) : ℝ :=
@@ -48,25 +22,11 @@ theorem change_error (base : Arc (ux a) (fun x => (ux g x).val) s H)
     (m : ℤ) :
     ‖change u a ε m H - response (length (key m)^2) s H (input a s) • direction m‖ ≤
       feedbackCost a ε s H := by
-  have cz (i : ℤ) : ContinuousOn (change u a ε i) (Icc s H) :=
-    ((row_cont hu i).sub (row_cont base i)).div_const _
-  have ce (i : ℤ) : ContinuousOn (feed (change u a ε) ε s i) (Icc s H) := by
-    unfold feed speed
-    exact ContinuousOn.mul (by fun_prop) ((cz _).add (cz _))
-  have bound : ∃ B : ℝ, ∀ i, ∀ x ∈ Icc s H, ‖change u a ε i x‖ ≤ B := by
-    obtain ⟨M,_,hm⟩ := hu.mass_bound
-    obtain ⟨N,_,hn⟩ := base.mass_bound
-    refine ⟨(M+N)/‖(ε:ℂ)‖, fun i x hx => ?_⟩
-    rw [change, norm_div]
-    exact div_le_div_of_nonneg_right ((norm_sub_le _ _).trans
-      (add_le_add ((row_le _ _).trans (hm x hx)) ((row_le _ _).trans (hn x hx)))) (norm_nonneg _)
-  have init (i : ℤ) : change u a ε i s = 0 := by
-    simp only [change, jump, row, addKick, Pi.add_apply, PiLp.add_apply, kick_flat,
-      add_zero, sub_self, zero_div]
+  have hz := change_system base hu jump ne
   have size (i : ℤ) : ‖direction i‖ ≤ 1 := by unfold direction; split <;> simp
   exact feedback_error (rate := fun i => length (key i)^2) st (abs_nonneg ε)
-    small cb (fun _ => sq_nonneg _) size cz ce bound init
-    (change_law base hu jump ne) (feed_bound (ε := ε)) m
+    small cb (fun _ => sq_nonneg _) size hz.cont hz.feed_cont hz.bounded hz.init
+    hz.law (feed_bound (ε := ε)) m
 
 /-- The linear heat response is accurate for either driven row,
 even if the profile changes sign within the replay. -/
