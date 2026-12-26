@@ -1,13 +1,11 @@
 import APulso.MeshTrack
-import APulso.TrackLimit
 
 /-! Insert a fixed impulse at its actual clock. Even inside a cell
 the force increment is evaluated on the original unsplit interval. -/
 
 namespace APulso
 open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
-open Toromi.PeriodicStability Filter Set
-open scoped Topology
+open Toromi.PeriodicStability Set
 noncomputable section
 variable {v u P : ℝ → State} {f : ℝ → Coeffs} {d : State} {h s t H F M τ : ℝ}
 
@@ -64,6 +62,19 @@ theorem track_edited (p : Mesh h t) (before : Arc v f 0 τ) (after : Arc u f τ 
       rw [show t-s-(τ-s) = t-τ by ring,← before.weight_mul le_rfl p.nonneg left le_rfl,
         mul_assoc]
       exact first.append last
+
+/-- A common rate for every partition, chosen for this one replay. -/
+theorem edited_rate (data : Input f P H F) (ht : τ ∈ Icc 0 H)
+    (pre : Arc v f 0 τ) (post : Arc u f τ H) (jump : u τ = addKick (v τ) d) :
+    ∃ M : ℝ, ∀ {h : ℝ} (p : Mesh h H), Tracks (p.edited P d τ) (v 0) (u H)
+      (arcWeight v 0 τ * arcWeight u τ H) (meshError H F M h H) := by
+  obtain ⟨A,_,ha⟩ := pre.mass_bound
+  obtain ⟨B,_,hb⟩ := post.mass_bound
+  refine ⟨max A B,?_⟩
+  intro h p
+  exact p.track_edited pre post jump data
+    (fun x hx => (ha x hx).trans (le_max_left _ B))
+    (fun x hx => (hb x hx).trans (le_max_right A _)) ht.1 ht.2 le_rfl
 
 end Mesh
 end

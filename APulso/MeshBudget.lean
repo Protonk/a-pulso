@@ -1,4 +1,5 @@
-import APulso.Mesh
+import APulso.MeshHistory
+import APulso.Physical
 import APulso.Primitive
 
 /-! A strict integrated force budget makes every mesh attainable,
@@ -58,6 +59,22 @@ theorem realize_budget {h H m r : ℝ} (p : Mesh h H) (g : ℝ → State) (hH : 
   refine ⟨b, w, eq, ?_⟩
   unfold History.reading
   linarith only [(abs_le.mp w.bound).1, w.cost_le_kickMass, spent, budget]
+
+/-- Every prescribed intervention in the budget has an actual finite
+replay with a positive discounted reading, even on a coarse partition. -/
+theorem replay_budget {h H m τ : ℝ} (p : Mesh h H) (g : ℝ → State) (hH : 0 ≤ H)
+    (cg : ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 H))
+    (a d : State) (hm : 0 < m) (ht : τ ∈ Icc 0 H)
+    (budget : 3 * ((∫ x in (0 : ℝ)..H, minusOne (g x).val) + minusOne d.val) ≤
+      observable a - m) :
+    ∃ y, ∃ v : History a y, v.events = p.edited (Primitive.path g hH) d τ ∧ m ≤ v.reading := by
+  obtain ⟨b,w,eq,room⟩ := p.realize_budget g hH cg a hm (minusOne_nonneg _) budget
+  obtain ⟨time,edit⟩ := p.realized _ w eq
+  have admissible : w.room d m := room
+  have floor := (admissible.attainedAt hm (t := τ) (by rwa [time])).1
+  rw [edit] at floor
+  obtain ⟨y,v,ev⟩ := history_of_payoff_pos (hm.trans_le floor)
+  exact ⟨y,v,ev,by rw [← ev,v.original] at floor; exact floor⟩
 
 end
 end APulso.Mesh
