@@ -768,3 +768,617 @@ next coast. Every partition runs to completion, with final
 discounted reading at least $m$. Omitting the edit leaves at
 least $m+3X(d)$. As the widths tend to zero the actual edited
 histories have the three limits proved above.
+
+## 5. What the future remembers
+
+### All continuation answers
+
+Stop an attained finite history at a cut with velocity $u$ and accumulated
+action $A$. Allow a reader to propose any finite list of kicks and coasts
+from the cut. Each proposal begins afresh there. Report the final $Q$,
+including the action already spent before the cut. Give a separate
+failure symbol if any requested duration is unattained. In particular,
+the number zero is a possible answer at an attained endpoint.
+
+**The continuation answers determine exactly $(u,A)$.** Even the
+one-kick answers suffice. For every admissible $d$ they give
+$$
+R(d)=e^{-A}G(u+d).
+$$
+Indeed $G(v)=1$ exactly at rest. If $G(v)=1$, the unforced flow is
+global. A nonzero coefficient of $v$ would stay nonzero for a short
+interval by continuity, giving positive action and a prefix discount
+strictly below one, an upper bound for $G(v)$. Conversely the zero
+solution stays zero. Hence $R$ attains its maximum $e^{-A}$ uniquely
+at $d=-u$. These tests allow unrestricted admissible kicks. In the
+other direction, matching pairs $(u,A)$ continue to match after each
+instruction. A kick adds the same field, and a coast has the same
+attainment status and, if attained, the same endpoint and action
+increment. This proves the assertion by induction.
+
+It follows that an answer about the past can be recovered from all
+continuation answers exactly when it is constant at fixed $(u,A)$.
+Necessity follows by applying the same reader to equal data. For
+sufficiency assign the common answer to each realized record. The
+answer itself may be a function of a question named later. We impose
+no computational restriction on the reader.
+
+### Opening the past to one edit
+
+Give the reader still more information. After **each** operation retain
+the physical time, $W_{-1}$ and $W_0$ of the current field, $G$, the
+action so far and the cumulative discounted price of the kicks. Mark
+each kick with its $W_{-1}$ size and keep the rows in order, including
+successive operations at a single clock. Also retain the signed sum of
+all kicks and every continuation answer from the endpoint. Call this
+the **public record**.
+
+The writer sees the whole history. After the writer commits the record
+and any extra message, remove the signed instructions from the reader's
+view. Only then specify an additional kick $d$ at a marked cut. Its
+answer is defined by the original history kept for replay. Insert $d$,
+keep all subsequent durations and signed increments, and recompute the
+velocities. Ask for fresh $G$ of the new endpoint. The next construction
+ensures attainment and positive $G$ for every allowed edit.
+
+**Matching records.** Fix a time ceiling $T>0$ and a radius
+$0<R\le 1/24$. Given any positive integer $n$ and any $\eta>0$, there
+are $n$ histories from rest to rest of the same duration $H=2h\le T$,
+with kicks at $0,h,2h$, and $n$ test kicks $d_j$ of size at most $R$
+in $W_{-1}$. All histories have the same public record, zero net impulse
+and total kick size at most $1/4$. Insert $d_j$ immediately after the
+second kick in history $i$, at $\tau=h$. Write $F_{ij}(s)$ for fresh
+$G$ after replay and a further unforced wait $s\ge0$, so $F_{ij}(0)$
+answers the question above. One choice works for all waits, with
+$$
+\begin{aligned}
+|F_{ii}(s)-g_R(s)|&<\eta,& |F_{ij}(s)-1|&<\eta\quad(i\ne j),\\
+g_R(s)&=\exp\!\left[-\tfrac12(e^{-2s}R/128)^2\right].
+\end{aligned}
+$$
+In particular, at any preassigned finite wait, sufficiently small
+$\eta$ separates each history from all the others by one common test
+on that pair.
+
+### An equal return in many directions
+
+Use spatial coordinates $\xi=(x,y,z)$. Choose $n$ distinct rational
+unit vectors with positive first coordinate in the $xz$ plane, for
+example
+$$
+\frac{(2l,0,l^2-1)}{1+l^2},\qquad l=1,\ldots,n.
+$$
+The ratio of one plus the third coordinate to the first recovers $l$.
+Clear denominators by a common positive integer and multiply again by
+$2M$, with $M$ any positive integer. The resulting vectors
+$p_i=(x_i,0,z_i)$ have common length $N=MD$, where $D$ is twice the
+common denominator. Each $x_i\ge M$, and distinct vectors differ by
+at least $2M$ in some coordinate.
+
+In history $i$ use multiples of $U_i=N e_y\cos(p_i\cdot\xi)$.
+A multiple $\alpha U_i$ has $W_{-1}=|\alpha|$, $W_0=N|\alpha|$
+and $G=e^{-\alpha^2/2}$ by the plane-wave calculation. During a coast
+its coefficient decays at rate $N^2$. Put $\delta=e^{-N^2 h}$ and
+choose the three increments in units of $U_i$ to be
+$$
+-\frac1{16},\qquad \frac{1+\delta}{16},\qquad -\frac{\delta}{16}.
+$$
+They sum to zero, with total absolute value $(1+\delta)/8\le1/4$.
+The successive outgoing coefficients are $-1/16,1/16,0$.
+Each coast contributes $(1-\delta^2)/512$ to the action, by integration
+of $W_0^2$. Thus
+$$
+A_u(0,2h)=\frac{1-\delta^2}{256}.
+$$
+All scalar rows and the signed net impulse match. Equality of the
+endpoint pair gives the remaining part of the record.
+
+### A difference frequency survives
+
+Write $\ell=(1,1,0)$, $q_j=p_j+\ell$ and $\gamma=R/2$. Use
+$$
+v_j=\left(-\frac1{1+x_j},1,0\right),\qquad
+d_j=N\gamma v_j\cos(q_j\cdot\xi).
+$$
+Here $v_j\cdot q_j=0$, $|v_j|\le2$ and
+$|q_j|^2=N^2+2x_j+2\ge N^2$. Thus $W_{-1}(d_j)\le R$.
+For every kick of this allowed size the price bound from rest is
+$3(1/4+R)\le 1-1/8$. By Section 2 the edited run is attained and
+its final $Q$ is at least $1/8$. This also pays for the entire
+unforced future at the endpoint.
+
+Set $a=U_i/16+d_j$, the opening field of the second coast. Its two
+waves have vanishing self-advection. In the cross terms, expanding
+products of a sine and a cosine gives two sines at $q_j\pm p_i$.
+In $B(a,a)$ the corresponding vector amplitudes are
+$$
+\frac{N^2\gamma}{32}\,
+P_{q_j\pm p_i}\big((e_y\cdot q_j)v_j
+                  \ \pm\ (v_j\cdot p_i)e_y\big),
+$$
+where $P_k$ projects orthogonally to $k^\perp$. The first dot product
+is $1$, the second $-x_i/(1+x_j)$, of magnitude at most $D$.
+When $i=j$ the difference frequency is $\ell$. Before projection the
+vector in parentheses is $(-1,1+2x_j,0)/(1+x_j)$. Subtracting its
+component along $\ell$ gives $(-1,1,0)$ exactly.
+
+The sum frequency has first coordinate at least $M$. For distinct
+indices the difference frequency has length at least $M$, since the
+shift changes each coordinate by at most one. Set
+$$
+b=\begin{cases}
+(R/128)(-1,1,0)\sin(\ell\cdot\xi),& i=j,\\
+0,& i\ne j.
+\end{cases}
+$$
+On the diagonal $W_{-1}(b)=R/128$, since both $|\ell|$ and the
+length of $(-1,1,0)$ are $\sqrt2$.
+The matching difference term is $2N^2 b$. Each remaining sine has
+$W_{-1}$ at most $N^2\gamma(2+D)/(32M)$ by contractivity of $P_k$.
+Hence
+$$
+W_{-1}\big(B(a,a)-2N^2 b\big)\le E,\qquad
+E=\frac{N^2(2+D)}{M}.
+$$
+
+### Controlling the complete second coast
+
+On the elapsed clock $0\le t\le h$ compare the true coast from $a$
+with the smooth finite Fourier sum
+$$
+V(t)=\lambda(t)a+(1-\lambda(t)^2)b,\qquad
+\lambda(t)=e^{-N^2t}.
+$$
+Its residual against the unforced equation has $W_{-1}$ at most
+$7N+E$. Indeed, in comparing $V'$ with the vector field at
+$\lambda a$, the term $2N^2\lambda^2 b$ cancels the low part of the
+interaction up to the error $\lambda^2 E$. The common heat rate on
+the two opening waves costs at most
+$$
+\lambda\big||q_j|^2-N^2\big| W_{-1}(d_j)\le 4N,
+$$
+since $2x_j+2\le4N$. Moving the vector field from $\lambda a$ to
+$V$ costs at most $1+N+1/2\le3N$ by the field difference bound in
+Section 1. Indeed $W_0(a)\le N(1/16+2\gamma)\le N$,
+$W_0(b)\le1$ and $W_1(b)\le1$. This comparison includes all further
+interactions in the true solution.
+
+Let $u_*$ be the edited endpoint after the closing kick, and let $v_*$
+be the endpoint obtained by applying that same kick to $V(h)$. Then
+$$
+v_*-b=\delta d_j-\delta^2 b,\qquad
+48W_{-1}(v_*-b)\le 9\delta
+$$
+by $W_{-1}(b)\le1/8$ and $R\le1/24$. Write $p$ and $q$ for the
+discounts along the true second coast and the reference respectively,
+each starting at one. For any common continuation $C$ let $J_C$ be
+its discounted reply with initial discount one, extended by zero on
+failure for this estimate. Section 2 gives
+$$
+|pJ_C(u_*)-qJ_C(b)|\le
+3h(7N+E)+3W_{-1}(v_*-b)=:\rho.
+$$
+In fact the residual comparison with the closing kick followed by $C$
+gives the first term with $v_*$ in place of $b$, since $V(0)=a$ and
+the reference discount never exceeds one. The second term uses the
+$3$-Lipschitz bound for $J_C$ and $q\le1$.
+
+Take $C$ to be a wait of length $s$ followed by any single kick.
+Both waits are attained, by the price margin for $u_*$ and the
+plane-wave formula for $b$. Write $p_s,q_s$ for the discounts
+including these waits. Restart gives $p_s\ge pG(u_*)\ge1/8$,
+since including the earlier part of the edited run can only reduce
+the discounted reply. Maximizing over the last kick as at the start
+of this section gives $|p_s-q_s|\le\rho$. Using the zero kick and
+$G\le1$ now gives
+$$
+p_s\,|F_{ij}(s)-G(b_s)|\le2\rho,
+$$
+where $b_s=e^{-2s}b$. The plane-wave formula gives $G(b_s)=g_R(s)$
+on the diagonal and $1$ elsewhere. The error is therefore bounded by
+$48h(7N+E)+9\delta$.
+
+Finally take $h=c/N^2$. The bound becomes
+$$
+48c\left(\frac7N+\frac{2+D}{M}\right)+9e^{-c}.
+$$
+Choose $c>0$ large enough to put the last term below $\eta/2$,
+then $M$ large enough for the first term to be below $\eta/2$ and
+$2h\le T$. The action can thus be spent in an arbitrarily short
+interval while the separation at a chosen finite wait persists.
+
+## 6. What finite precision changes
+
+How much of the difference in Section 5 survives a fixed tolerance? We will
+see why the original velocity's action during the first moments of
+the edit matters.
+
+### The message precedes the question
+
+Fix a time ceiling $T>0$, a radius $R\ge0$, a margin $m>0$ and an
+absolute error $\varepsilon>0$. Consider an attained finite schedule
+from $u_0$ with velocity $u$, duration $H\le T$ and final field $b$.
+We use the reserve
+$$
+Q=q_u(0,H)G(b)\ge m+3R.
+$$
+By Section 2 this holds, in particular, if the scheduled increments $d_j$
+satisfy $3(\sum_j W_{-1}(d_j)+R)\le G(u_0)-m$.
+
+A writer inspects the schedule and leaves a word of $n$ bits.
+Erase the schedule. The reader knows $u_0,H,b$ and the word. Only
+now choose $\tau\in[0,H]$ and an admissible $d$ with $W_{-1}(d)\le R$.
+Insert $d$ at $\tau$ and keep all the old times and increments.
+A coast can be split at $\tau$ by restart. Simultaneous additions
+commute and cost no time. Write $x_{\tau,d}$ for the edited endpoint.
+The required answer is
+$$
+F(\tau,d)=G(x_{\tau,d}).
+$$
+The writer and reader are fixed for the class. If the word for a
+history is $w$, we require
+$$
+|\operatorname{read}(u_0,H,b,w,\tau,d)-F(\tau,d)|\le\varepsilon
+$$
+simultaneously for every allowed question on that history. We count
+only additional bits. The public data and question are exact, and the
+reader may solve unforced equations.
+
+To see that every answer exists, use Section 2 on the suffix from $\tau$.
+Its discounted terminal value, extended by zero on failure, takes
+values in $[0,1]$ and is $3$-Lipschitz in $W_{-1}$. Multiplication by
+the common prefix discount can only decrease the difference. Thus the
+edited discounted value is at least $Q-3W_{-1}(d)\ge m$. This proves
+attainment and a global unforced future there. The reader estimates
+the fresh $G$ alone.
+
+For any fixed public data, two histories given the same word must
+have answers within $2\varepsilon$ at every question. This follows
+by the triangle inequality and also suffices. For each question the
+midpoint between the infimum and supremum of the compatible answers
+has error at most $\varepsilon$. Unused words can be assigned any
+value. A gap greater than $2\varepsilon$ on just one question
+forces different words for the pair.
+
+### Two tolerances for the same returns
+
+Take $0<R\le1/24$. Start and end at rest, use three kicks at
+$0,h,2h=H\le T$ with $h>0$, zero net impulse and
+$\sum_j W_{-1}(d_j)\le1/4$. Then $Q\ge1/4$, so $m=1/8$ works.
+Give the reader the entire additional record in Section 5, including the
+scalar data at every operation, the net impulse and every future
+reply. Fix the cut just after the second kick, at $\tau=h$. The
+query now consists of $d$ alone.
+
+**At error $R^2/100000$ no finite width suffices.** Put
+$x=(R/128)^2/2$. The inequality $e^x\ge1+x$ and $0<x\le1/2$ give
+$$
+1-e^{-x}\ge\frac{x}{1+x}\ge\frac{2x}{3}>
+2\,\frac{R^2}{100000}.
+$$
+Indeed, take any $\varepsilon$ with $2\varepsilon<1-e^{-x}$.
+Choose $\beta>0$ with $2\beta+2\varepsilon<1-e^{-x}$. For a
+proposed width $n$, Section 5 at wait zero gives $2^n+1$ such returns sharing the
+same record and equally many allowed probes. For probe $i$ the
+fresh answer on return $i$ is within $\beta$ of $e^{-x}$, and on
+any other return it is within $\beta$ of $1$. Two returns must share
+a word. The probe of either separates them by more than
+$2\varepsilon$.
+
+**At error $16R^2$ the constant $1-16R^2$ suffices.** To prove this
+bound on the whole class, consider the field difference after
+insertion and let $X(t)$ be its $W_{-1}$ norm. The two runs are
+attained. While $X\le1/3$, the stopped comparison of Section 1 with the
+original coast as reference and zero residual gives
+$$
+q_u(\tau,t)X(t)\le W_{-1}(d).
+$$
+Indeed, discard the nonnegative discount gap on each coast, multiply
+by the original discount from $\tau$ to its start, and iterate.
+Common kicks preserve the field difference. Since $q_u(\tau,t)\ge Q$
+and $3W_{-1}(d)<Q$, the estimate excludes a first contact with
+$1/3$ by continuity. At the terminal rest of the original run it
+gives $W_{-1}(x_{\tau,d})\le R/Q\le4R$.
+
+This is at most $1/3$, so the small-data bound
+$1-G(y)\le2W_{-1}(y)^2$ of Section 1 gives
+$1-32R^2\le F(\tau,d)\le1$, proving the claim.
+The argument also works at other insertion times.
+
+These bounds leave a gap between the tolerances. In the
+separating family one can keep the heat factor $\delta$ fixed and
+small while $2h$ tends to zero by dilating the frequencies. The
+action $(1-\delta^2)/256$ is spent entirely in this shrinking
+interval.
+
+### A common bound on short intervals
+
+Return to the general experiment with reserve $Q\ge m+3R$. Fix
+$$
+\chi=\frac{m\varepsilon}{68},\qquad \eta=\min(\chi^2,\chi).
+$$
+Suppose a single $\delta_0>0$ works for the whole class, in the sense that
+$$
+A_u(s,t)\le\eta\qquad
+(0\le s\le t\le H,\ t-s\le\delta_0).
+$$
+This hypothesis concerns only the originals.
+
+**One finite width suffices at error $\varepsilon$.** It can
+be chosen from $T,R,m,\varepsilon,\delta_0$ before choosing even $u_0$.
+For each $u_0$ one reader serves every such schedule, using only the
+word and $H,b,\tau,d$. Every physical time is allowed, including
+both endpoints. With the word and other inputs fixed, the reader
+can be made $3$-Lipschitz in $b$ for $W_{-1}$.
+
+In particular a common modulus, meaning a bound
+$A_u(s,t)\le\omega(t-s)$ with $\omega(0)=0$ and
+$\omega(h)\to0$ as $h\downarrow0$, supplies a scale for each
+positive tolerance. By contraposition, if every finite width fails
+at a given tolerance then for every $\delta_0>0$ some original
+spends more than $\eta$ in an interval of length at most $\delta_0$.
+The original can depend on $\delta_0$. This implication alone gives
+no test for failure from concentration.
+
+Why retain the exact time? Let the original stay at rest until
+$H>0$ and take $R>0$ with $m+3R\le1$. Insert
+$d=NR e_y\cos(Nx)$, $N$ a positive integer. After a wait $h$
+the coefficient has fallen by the factor $e^{-N^2h}$, so Section 1
+gives
+$$
+F(H-h,d)=\exp\!\left[-R^2e^{-2N^2h}/2\right].
+$$
+For $h=(\log 2)/N^2<H$ the difference from $F(H,d)$ is
+$e^{-R^2/8}-e^{-R^2/2}>0$, independent of $N$. Even with zero
+original action there is no uniform continuity in time over these
+kicks. We will let the reader handle very short waits directly.
+
+### Comparing fresh readings
+
+Let $p_{\tau,d}$ be the discount accumulated by the edited run up
+to $H$, so $p_{\tau,d}\ge m$. As in Section 5, append an arbitrary
+terminal kick $g$ in the proof and put
+$$
+P_{\tau,d}(g)=p_{\tau,d}G(x_{\tau,d}+g).
+$$
+These auxiliary kicks are unrestricted. They add no input to the
+reader. If for states $x,y$ and numbers $p\ge m$, $q\ge0$ we have
+$$
+|pG(x+g)-qG(y+g)|\le E
+$$
+for every $g$, then $g=-x,-y$ and $G(0)=1\ge G(v)$ for every $v$ give
+$|p-q|\le E$. Taking $g=0$ now gives
+$$
+m|G(x)-G(y)|\le E+|p-q|G(y)\le2E.
+$$
+The second weight $q$ may include a further factor.
+
+Apply the suffix bound of Section 2 to two allowed kicks at the same
+time. It gives
+$$
+|P_{\tau,d}(g)-P_{\tau,e}(g)|\le3 W_{-1}(d-e).
+$$
+It follows that
+$m|F(\tau,d)-F(\tau,e)|\le6W_{-1}(d-e)$.
+
+We also need a bound for moving one fixed allowed kick $e$
+through an interval $[s,t]$. For every $\lambda>0$ put
+$$
+c_\lambda(e)=3W_1(e)+\tfrac52(1+\lambda^{-1})W_0(e)^2.
+$$
+Then, uniformly in $g$,
+$$
+|P_{s,e}(g)-P_{t,e}(g)|
+\le c_\lambda(e)(t-s)+\tfrac52\lambda A_u(s,t).
+$$
+To see this on one coast use $u+e$ as the comparison path,
+starting exactly at the early insertion and ending at the late
+one. With $U=W_0(u)$, $V=W_0(e)$ put
+$M=\lambda U^2+(1+\lambda^{-1})V^2$. The path has the required
+regularity by addition. Its residual is
+$-\Delta e-B(u,e)-B(e,u)-B(e,e)$, with continuous
+$W_{-1}$ majorant
+$$
+W_1(e)+UV+V^2/2\le W_1(e)+M/2
+$$
+by the mixed and self bounds of Section 1. Also
+$|W_0(u+e)^2-U^2|\le2UV+V^2\le M$ by the triangle inequality.
+Use the discounted reply of the remaining schedule, including $g$,
+as the terminal test in Section 2. The residual costs at most
+$3\int_s^t(W_1(e)+M/2)$ since the reference discount is at most
+one. Replacing that discount by the original costs at most
+$\int_s^t M$, since the test is bounded by one and $a\mapsto e^{-a}$
+is $1$-Lipschitz on $[0,\infty)$. This proves the bound on one
+coast. Move the insertion past successive coasts, splitting at
+$s,t$ if needed. At common kicks the two orders of addition agree.
+Each step carries a common prefix weight at most one, so the bounds
+add to the stated estimate.
+
+### Letting the kick evolve first
+
+For a nonempty class the reserve implies $R\le1/3$. Start the
+unforced solution $z$ at $d$ on its own elapsed clock. The
+small-data estimates of Section 1 give globality, $W_{-1}(z)\le R$ and
+$D(h)=A_z(0,h)\le2R^2\le1$.
+
+Consider $0\le h\le\min(\delta_0,H-\tau)$. We claim, for every $g$,
+$$
+\begin{aligned}
+&|P_{\tau,d}(g)-q_z(0,h)P_{\tau+h,z(h)}(g)|\\
+&\qquad\le 3\big(L A_u(\tau,\tau+h)+D(h)/L\big)\le6\chi,
+\end{aligned}
+$$
+where the first bound holds for all $L>0$ and the second uses
+$L=1/\chi$ and $A_u(\tau,\tau+h)\le\chi^2$.
+
+Indeed, on each coast use the sum $u(t)+z(t-\tau)$ as reference.
+The two paths have the needed regularity and solve the unforced
+equation separately. The residual consists of the two omitted
+mixed terms with negative sign. It costs at most $UZ$ in $W_{-1}$,
+where $U=W_0(u(t))$ and $Z=W_0(z(t-\tau))$ are continuous on this
+coast. Also
+$$
+|W_0(u+z)^2-(U^2+Z^2)|\le2UZ,
+$$
+since $|U-Z|\le W_0(u+z)\le U+Z$. As above the residual comparison
+costs $3\int UZ$, and changing to the product of the two discounts
+costs $2\int UZ$. Now $5UZ\le3(LU^2+Z^2/L)$. Move the insertion
+across one coast at a time, carrying the new value of $z$ and its
+discount to the next step by restart. Original kicks commute with
+the inserted field at each cut. The prefix factors from both paths
+are at most one. Adding gives the claim. The factor $q_z(0,h)$
+keeps track of the action the kick can spend even where the
+original spends very little.
+
+For each $d$ fix in advance an elapsed time $s=s(d)$ such that
+$$
+a=\delta_0 e^{-1/\chi}\le s\le\delta_0,\qquad
+sW_1(z(s))\le\chi.
+$$
+Such a time exists since Section 1 gives $\int_0^{\delta_0} W_1(z)\le2/3$
+while $\int_a^{\delta_0} \chi/t\,dt=1$. Thus $e=z(s)$ still satisfies
+$W_{-1}(e)\le R$, and interpolation gives
+$$
+sW_0(e)^2\le\chi,\qquad W_0(e)\le K=\sqrt{\chi/a}.
+$$
+The time and the new kick depend only on the question and fixed
+parameters. There are two cases.
+
+**If $H-\tau\le s$**, use $h=H-\tau$ in the comparison above. Its
+second term is $q_z(0,h)q_u(0,H)G(b+z(h)+g)$. Removing the two
+weights by the terminal tests gives
+$$
+|F(\tau,d)-G(b+z(h))|\le12\chi/m\le\varepsilon/2.
+$$
+This costs no message.
+
+**If $H-\tau>s$**, use $h=s$ and then move $e=z(s)$ back to
+$\tau$ by the fixed-kick estimate with $\lambda=1$. This costs
+at most
+$$
+3sW_1(e)+5sW_0(e)^2+\tfrac52 A_u(\tau,\tau+s)
+\le11\chi,
+$$
+since the action is at most $\eta\le\chi$. The same bound holds
+after multiplication by $q_z(0,s)\le1$. Hence
+$|P_{\tau,d}(g)-q_z(0,s)P_{\tau,e}(g)|\le17\chi$ for every $g$.
+Removing the weights gives
+$$
+|F(\tau,d)-F(\tau,e)|\le34\chi/m=\varepsilon/2.
+$$
+It remains to store answers for a family with bounded $W_0$.
+
+### Writing one finite word
+
+First allow insertions at the marked cuts of the schedule.
+Approximate the kicks $e=z(s(d))$ by a finite list of actual
+members of this family within $W_{-1}$ distance
+$\rho=m\varepsilon/24$. Indeed, outside the frequency cube
+$\max_j|k_j|\le N$ the tail of a difference costs at most
+$2K/N$. Choose $N$ large enough that this is at most $\rho/2$.
+In the cube the six real coordinates per complex vector are bounded
+in absolute value by $K$. Partition their ranges into finitely
+many intervals so fine that two fields in the same box differ
+at each frequency in Euclidean norm by at most $\rho/(2M)$,
+where $M$ counts the frequencies in the cube. The zero row vanishes
+and the other weights $|k|^{-1}$ are at most one. Pick one family
+member per occupied box. This gives the desired list before the
+history is chosen. Every representative is an allowed kick.
+The same-time comparison bounds the change in $F$ by
+$6\rho/m=\varepsilon/4$.
+
+For each representative $e$ put
+$$
+\lambda=\frac{m\varepsilon}{40(1+|\log m|)}.
+$$
+Group marks by the intervals of width $m\varepsilon/16$ containing
+$c_\lambda(e)\tau$, starting at zero and including each left
+endpoint. There are at most
+$1+\lfloor16c_\lambda(e)T/(m\varepsilon)\rfloor$ bins. For two
+marks in one bin the time term in the fixed-kick estimate is at
+most $m\varepsilon/16$. The action term is at most this much too,
+since $A_u(0,H)\le-\log m$ by the reserve. Removing the weights,
+the answers for $e$ in this bin differ by at most $\varepsilon/4$.
+
+In each occupied bin take the midpoint of the extreme answers
+and record which interval of width $\varepsilon/4$ contains it,
+starting at $-1$ and including left endpoints. Use any code for
+empty bins. There are at most $1+\lfloor8/\varepsilon\rfloor$
+codes per bin. For a long wait the reader finds the representative from $d$
+and its bin from $\tau$, then returns the center of the indicated
+interval. The midpoint and its rounding each cost at most
+$\varepsilon/8$. All these finite tables can be encoded in one
+word. For long waits the total error is at most
+$\varepsilon/2+\varepsilon/4+\varepsilon/4=\varepsilon$.
+For short waits the reader uses $G(b+z(H-\tau))$. This branch is
+$3$-Lipschitz in $b$ by Section 1. The other branch is independent of $b$,
+as is the choice of branch.
+
+Finally, split coasts at any finite collection of physical times.
+Restart preserves the endpoint, action on every interval and
+the answer at each requested insertion. The same reader and
+width work on this refinement. If every word failed on the
+original history, one could select a violating question for each
+word and mark all their times in a single refinement. Its word
+would answer all those questions, a contradiction. This proves
+the assertion for the entire interval.
+
+### The same question under a continuous force
+
+Fix $H\ge0$. Use the prescribed continuous forces of Section 3 and
+suppose each original is supplied on $[0,H]$ with
+$q_u(0,H)G(u(H))\ge m+3R$ and a common action modulus $\omega$
+as above. The writer sees the original and the force. After
+erasure the reader has the same data as before, with $b=u(H)$.
+The answer is fresh $G$ after the kick at $\tau$ and replay under
+the original force. Section 3 gives attainment and edited $Q\ge m$
+for every allowed question. **One finite width again suffices**,
+chosen from $H,R,m,\varepsilon,\omega$ before the initial state and
+force.
+
+At $H=0$ the answer is simply $G(u_0+d)$. For $H>0$ take the
+integrated schedules of Section 4 along meshes tending to zero.
+Write $b_i,A_i,F_i$ for the original endpoint, original action and
+edited fresh answer on the schedules. Section 4 gives
+$$
+W_{-1}(b_i-b)\to0,\quad A_i(0,t)\to A_u(0,t),\quad
+F_i(\tau,d)\to F(\tau,d)
+$$
+at every fixed $t$ and every fixed question, since the original and
+the corresponding replay are attained. The first two limits at $H$
+and continuity of $G$ give reserve at least $m/2+3R$ eventually.
+
+Compute $\eta$ with $m/2$ in place of $m$. Choose $\delta_0>0$ so
+that $\omega(h)<\eta$ for $0\le h\le3\delta_0$. Fix a finite grid
+containing both endpoints with gaps at most $\delta_0$. For every
+pair of grid points at distance at most $3\delta_0$, the limiting
+action on that interval is strictly below $\eta$. Convergence at
+the grid points transfers all these inequalities simultaneously
+to sufficiently fine schedules. Every subinterval of length at
+most $\delta_0$ lies in such a grid interval by rounding outwards.
+By nonnegativity of the action density the required bound follows
+there too.
+
+Thus the finite-schedule reader with $T=H$ and margin $m/2$ works
+eventually for these schedules. Some word recurs infinitely often. Choose
+it before fixing any question. Along that subsequence the reader's
+answer converges by its Lipschitz dependence on $b$, and the
+edited value converges for the chosen question. The closed error
+bound passes to the limit and holds for every question with that
+same word.
+
+For example, take common bounds $\|u_0\|_3\le L$ and
+$\sup_{[0,H]}\|f\|_3\le K$ and assume
+$$
+3\left(\int_0^H W_{-1}(f(t))\,dt+R\right)\le G(u_0)-m.
+$$
+Section 3 supplies the original, the reserve and all replays.
+Every original prefix has discount at least $m$. Hence the
+estimate of Section 3 gives $\|u(t)\|_3\le(L+KH)/m^{32}$. Using the weaker
+bound $W_0(u)\le8\|u\|_3$ implied by Section 1 and integrating its square gives the
+common modulus
+$$
+\omega(h)=\left(\frac{8(L+KH)}{m^{32}}\right)^2h.
+$$
+This proves the positive result under the displayed budget. The
+obstruction above concerns returns made with instantaneous kicks.
