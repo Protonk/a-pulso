@@ -187,10 +187,8 @@ at most the other half by [History.room.contrast_move](../APulso/Drift.lean).
 [History.catalogue_memory](../APulso/Catalogue.lean) combines the tables
 into one message under the common margin.
 
-**Can one message serve the entire ball $W_{-1}(d)\le r$ under a common
-strict budget, even with the full public record?** Start with one mark.
-Try rotating a returning shear among lattice directions of the same
-length. Can a kick chosen after erasure detect which Fourier rows it
-would have cancelled? A lower bound would require many histories agreeing
-on the whole public record, with a gap greater than $2\varepsilon$ for
-some allowed question on each conflicting pair.
+For the entire ball $W_{-1}(d)\le r$, [one fixed mark already rules
+out a uniform width](late-kick.md) when $0<r\le1/24$ and
+$\varepsilon<r/16$. A kick chosen after erasure detects which Fourier
+rows it would have cancelled. The construction uses three scheduled
+kicks, a common margin of $1/8$ and the full public record.

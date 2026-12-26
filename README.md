@@ -40,8 +40,9 @@ all eight answer patterns on three loops.
 
 ## How much must we remember at fixed accuracy?
 
-**One finite message suffices, however many times we intervened.**
-Fix the extra kick, horizon, strict budget margin and error tolerance.
+**If the extra kick is announced first, one finite message suffices,
+however many times we intervened.** Fix the horizon, strict budget
+margin and positive error tolerance.
 Once the signed schedule is gone, choose any mark. From the message
 and a time bin alone the reader can estimate the change in $-\log Q$
 if we insert the kick there and replay all later interventions.
@@ -50,6 +51,12 @@ if we insert the kick there and replay all later interventions.
 bound for general finite histories and a frequency-independent bound
 for a single shear. Run `python3 -B examples/fixed_accuracy.py` to test
 the shear estimate against every marked replay using rational arithmetic.
+
+**If the reader chooses the kick later, no uniform bit bound survives**
+at sufficiently small fixed error. [Three kicks and a fixed mark](docs/late-kick.md)
+are enough. A question about cancellation can identify a hidden direction
+even when all the edited runs for that question end at the same velocity.
+Run `python3 -B examples/late_kick.py` to see the exact answer table.
 
 ## See it happen
 
@@ -115,6 +122,9 @@ The names below are in the `APulso` namespace.
 | [Clock.lean](APulso/Clock.lean) | `History.insertion_memory` proves the fixed-accuracy bound. `History.clock_memory` needs only a time bin with the message. |
 | [ShearAccuracy.lean](APulso/ShearAccuracy.lean) | `Shear.lossFrom_accuracy` gives a width independent of shear frequency and duration. |
 | [Catalogue.lean](APulso/Catalogue.lean) | `History.catalogue_memory` allows a late choice of kick given a finite set of sufficiently close representatives. |
+| [Heat.lean](APulso/Heat.lean) and [Modes.lean](APulso/Modes.lean) | `ForcedOn.identify` determines an exact coast by cancellation tests. `Modes.pair_advection` checks the two-wave reduction. |
+| [Return.lean](APulso/Return.lean) and [DirectionalReply.lean](APulso/DirectionalReply.lean) | `Modes.turn_record` gives identical public records. `Modes.opposite` separates the edited answers. |
+| [LateKick.lean](APulso/LateKick.lean) | `Modes.table_iff` gives the exact width for a direction table. `Modes.no_uniform_memory` and `Modes.no_decision_memory` rule out bounded messages over the kick ball. `Modes.fresh` identifies the common edited endpoint for each column. |
 
 To inspect the statements and axioms, run
 
@@ -130,12 +140,19 @@ import ActionLoop
 #check APulso.History.clock_memory
 #check APulso.History.insertion_memory
 #check APulso.History.catalogue_memory
+#check APulso.Modes.table_iff
+#check APulso.Modes.no_uniform_memory
+#check APulso.Modes.no_decision_memory
+#check APulso.Modes.fresh
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
 #print axioms APulso.History.insertion_memory
 #print axioms APulso.Shear.lossFrom_accuracy
 #print axioms APulso.History.catalogue_memory
+#print axioms APulso.Modes.no_joint_memory
+#print axioms APulso.Modes.no_decision_memory
+#print axioms APulso.Modes.fresh
 EOF
 ```
 
@@ -145,9 +162,10 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-Can the reader [choose both the kick and the mark after erasure](docs/fixed-accuracy.md#who-chooses-the-kick-and-when)
-if only the kick's $W_{-1}$ budget is announced? First try a single
-mark and a family of shears in different directions.
+If the reader asks only for $G$ at the edited endpoint, can a kick
+chosen after erasure still require unbounded memory? In the
+[direction experiment](docs/late-kick.md#what-can-reach-the-endpoint)
+the accumulated action carries all the distinguishing information.
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
