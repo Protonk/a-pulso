@@ -7,16 +7,19 @@ namespace APulso
 open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure Filter
 open scoped Topology
 
-variable {a b : State} {v : ℕ → State} {A : ℝ}
+variable {a b : State} {A : ℝ}
 
-theorem observable_tendsto (hv : Tendsto (fun n => minusOne ((v n).val - b.val)) atTop (𝓝 0)) :
-    Tendsto (fun n => observable (v n)) atTop (𝓝 (observable b)) := by
+theorem observable_tendsto {ι : Type*} {l : Filter ι} {v : ι → State}
+    (hv : Tendsto (fun i => minusOne ((v i).val - b.val)) l (𝓝 0)) :
+    Tendsto (fun i => observable (v i)) l (𝓝 (observable b)) := by
   apply tendsto_iff_dist_tendsto_zero.mpr
   refine squeeze_zero (g := fun n => 3 * minusOne ((v n).val - b.val))
     (fun _ => dist_nonneg) (fun n => ?_) ?_
   · rw [Real.dist_eq]
     exact observable_lipschitz (v n) b
   · simpa only [mul_zero] using hv.const_mul 3
+
+variable {v : ℕ → State}
 
 /-- Separate endpoint and action estimates suffice even at an endpoint
 whose unforced lifetime is finite. -/

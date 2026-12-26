@@ -5,7 +5,7 @@ import APulso.Coarse
 import APulso.LateKick
 import APulso.Limits
 import APulso.Menu
-import APulso.Physical
+import APulso.Pointwise
 import APulso.Reciprocity
 import APulso.Repair
 import APulso.ShearAccuracy

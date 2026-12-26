@@ -105,18 +105,25 @@ theorem window_reader (T r : ℝ) (hm : 0 < m) (he : 0 < ε) (hΔ : 0 < Δ) :
   · exact ok x (d,i)
 
 /-- Right continuity at zero suffices. Monotonicity of ω is unnecessary. -/
-theorem modulus_scale {ω : ℝ → ℝ} (zero : ω 0 = 0)
+theorem below_scale {ω : ℝ → ℝ} (zero : ω 0 = 0)
     (small : ContinuousWithinAt ω (Set.Ici 0) 0) (pos : 0 < η) :
-    ∃ Δ : ℝ, 0 < Δ ∧ ∀ {a b : State} (w : History a b), w.Controlled ω → w.Window Δ η := by
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ t, 0 ≤ t → t ≤ Δ → ω t < η := by
   obtain ⟨δ, hd, close⟩ := Metric.continuousWithinAt_iff.mp small η pos
   refine ⟨δ/2,half_pos hd,?_⟩
-  intro a b w control u v hu huv hv short
-  have nn := sub_nonneg.mpr huv
-  have h := close (show v-u ∈ Set.Ici (0:ℝ) from nn) (by
+  intro t nn short
+  have h := close (show t ∈ Set.Ici (0:ℝ) from nn) (by
     rw [Real.dist_eq,sub_zero,abs_of_nonneg nn]
     linarith)
   rw [Real.dist_eq,zero,sub_zero] at h
-  exact (control u v hu huv hv).trans ((le_abs_self _).trans h.le)
+  exact (le_abs_self _).trans_lt h
+
+theorem modulus_scale {ω : ℝ → ℝ} (zero : ω 0 = 0)
+    (small : ContinuousWithinAt ω (Set.Ici 0) 0) (pos : 0 < η) :
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ {a b : State} (w : History a b), w.Controlled ω → w.Window Δ η := by
+  obtain ⟨Δ,hd,close⟩ := below_scale zero small pos
+  refine ⟨Δ,hd,?_⟩
+  intro a b w control u v hu huv hv short
+  exact (control u v hu huv hv).trans (close _ (sub_nonneg.mpr huv) short).le
 
 namespace History
 
