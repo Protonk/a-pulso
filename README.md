@@ -128,6 +128,22 @@ Run `python3 -B examples/reversal.py` to estimate how early they cross.
 [Lean checks the example](APulso/ReversalExample.lean) with a kick of
 $1/128$.
 
+## Can every slice look still before a wave?
+
+**Yes, even through any prescribed finite number of time derivatives.**
+Two regular flows start at rest. Their mean velocities across every
+section perpendicular to $x$ stay zero until the same release clock.
+The continuous forces have reached zero there. Throughout a fixed
+later interval, pairing the vertical velocity with $\sin x$ gives
+opposite signs and a fixed lower bound on magnitude. The coasts
+have identical action and fresh $G$ at every date.
+
+[The moment of apparent stillness](docs/moment.md) explains why a
+single transporting cosine gives a reliable warning and how several
+can cancel that warning. A common modulus of accumulated action still
+allows the example. Run `python3 -B examples/still.py` with Python 3.8
+or later to check the cancellations in exact arithmetic.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -316,6 +332,9 @@ The names below are in the `APulso` namespace.
 | [DriftSolution.lean](APulso/DriftSolution.lean) and [TransportLoop.lean](APulso/TransportLoop.lean) | `Feedback.drift_solution` solves the scalar problem. `Feedback.Reserve.evolve` closes the loop and certifies positive fresh readings. |
 | [EraseUnique.lean](APulso/EraseUnique.lean) and [EraseMeeting.lean](APulso/EraseMeeting.lean) | `Feedback.Evolves.unique` gives forward uniqueness, and `first_contact_silent` requires a joint zero at a merger. |
 | [Reversal.lean](APulso/Reversal.lean) and [CrossingCoast.lean](APulso/CrossingCoast.lean) | `Feedback.reversal` gives the common crossing and equal scalar records. `Feedback.Reversal.switch` cuts the force at the crossing. |
+| [StillExample.lean](APulso/StillExample.lean) and [WarningCoast.lean](APulso/WarningCoast.lean) | `Slice.still_example` delays the first derivative that detects a wave. `Slice.uniform_warning` bounds the later signal for a single transporting cosine. |
+| [ClusterLimit.lean](APulso/ClusterLimit.lean) and [FixedWave.lean](APulso/FixedWave.lean) | `Slice.Cluster.entry_limit` gives the limiting matrix. `Slice.fixed_wave` cancels the exact derivatives while preserving a signal on a fixed interval. |
+| [InteriorMoment.lean](APulso/InteriorMoment.lean) and [MomentAction.lean](APulso/MomentAction.lean) | `Slice.interior_wave` places the moment inside a continuous forced history. `Slice.common_windows` keeps one action modulus across unbounded orders. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -393,6 +412,15 @@ import RestoreShear
 #check APulso.Feedback.Evolves.merger_requires_silence
 #check APulso.Feedback.Reversal.recovers
 #check APulso.Feedback.Reversal.switch
+#check APulso.Slice.Chain.quiet_iff
+#check APulso.Slice.still_example
+#check APulso.Slice.uniform_warning
+#check APulso.Slice.fixed_wave
+#print APulso.Slice.FixedWave
+#print APulso.Slice.Moment
+#check APulso.Slice.interior_wave
+#check APulso.Slice.common_windows
+#check APulso.Slice.example_moment
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -464,6 +492,13 @@ import RestoreShear
 #print axioms APulso.Feedback.Reversal.visible
 #print axioms APulso.Feedback.Reversal.switch
 #print axioms APulso.Feedback.example_reversal
+#print axioms APulso.Slice.still_example
+#print axioms APulso.Slice.uniform_warning
+#print axioms APulso.Slice.Cluster.entry_limit
+#print axioms APulso.Slice.fixed_wave
+#print axioms APulso.Slice.interior_wave
+#print axioms APulso.Slice.common_windows
+#print axioms APulso.Slice.example_moment
 EOF
 ```
 
@@ -472,6 +507,11 @@ To replay the project declarations in the Lean kernel, run
 `lake env leanchecker -v APulso RestoreShear ActionLoop`.
 
 ## Next questions
+
+[Move the switch earlier](docs/moment.md#move-the-switch-earlier).
+Can a fixed later signal still escape every finite derivative test
+if the flow has already coasted for a prescribed positive time at
+the instant of inspection?
 
 Can a nonzero $C^1$ profile that changes sign arbitrarily close to
 its onset annihilate [every transfer order](docs/one-clock.md#what-is-still-hidden)?
