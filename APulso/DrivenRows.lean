@@ -76,12 +76,12 @@ theorem response_bounds {b : ℝ → ℝ} (st : s ≤ t) (hr : 0 ≤ r)
     exact fun x hx => mul_le_of_le_one_left (pos x hx)
       (exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos hr (sub_nonpos.mpr hx.2)))
 
-/-- For a bounded family with common nonnegative input b and feedback
+/-- For a bounded family with common signed input b and feedback
 rate K, the deviation from the direct response is bounded by the
-integrated input times γ/(1−γ), where γ = K(t−s). -/
+integrated absolute input times γ/(1−γ), where γ = K(t−s). -/
 theorem feedback_error {z e : ι → ℝ → E} {b : ℝ → ℝ} {c : ι → E} {rate : ι → ℝ} {K : ℝ}
     (st : s ≤ t) (hK : 0 ≤ K) (small : K * (t-s) < 1)
-    (cb : ContinuousOn b (Icc s t)) (pos : ∀ x ∈ Icc s t, 0 ≤ b x)
+    (cb : ContinuousOn b (Icc s t))
     (hr : ∀ i, 0 ≤ rate i) (size : ∀ i, ‖c i‖ ≤ 1)
     (cz : ∀ i, ContinuousOn (z i) (Icc s t)) (ce : ∀ i, ContinuousOn (e i) (Icc s t))
     (bounded : ∃ B : ℝ, ∀ i, ∀ x ∈ Icc s t, ‖z i x‖ ≤ B)
@@ -92,7 +92,7 @@ theorem feedback_error {z e : ι → ℝ → E} {b : ℝ → ℝ} {c : ι → E}
       ∀ i, ∀ x ∈ Icc s t, ‖e i x‖ ≤ K * M)
     (j : ι) :
     ‖z j t - response (rate j) s t b • c j‖ ≤
-      K * (t-s) * ((∫ x in s..t, b x) / (1 - K * (t-s))) := by
+      K * (t-s) * ((∫ x in s..t, |b x|) / (1 - K * (t-s))) := by
   let S := {y : ℝ | ∃ i, ∃ x ∈ Icc s t, ‖z i x‖ = y}
   have ne : S.Nonempty := ⟨_,j,s,left_mem_Icc.mpr st,rfl⟩
   let M := sSup S
@@ -114,19 +114,22 @@ theorem feedback_error {z e : ι → ℝ → E} {b : ℝ → ℝ} {c : ι → E}
     exact h.trans ((mul_le_mul_of_nonneg_left (sub_le_sub_right hx.2 s)
       (mul_nonneg hK m0)).trans_eq (by unfold γ; ring))
 
-  have total : M ≤ γ*M + (∫ x in s..t, b x) := by
+  have total : M ≤ γ*M + (∫ x in s..t, |b x|) := by
     apply csSup_le ne
     rintro _ ⟨i,x,hx,rfl⟩
     have sub : Icc s x ⊆ Icc s t := Icc_subset_Icc_right hx.2
-    have pf := fun y (hy : y ∈ Icc s x) => pos y (sub hy)
-    have both := response_bounds hx.1 (hr i) (cb.mono sub) pf
-    have lower := (mul_nonneg (exp_pos _).le (intervalIntegral.integral_nonneg hx.1 pf)).trans both.1
+    have damped : ‖response (rate i) s x b‖ ≤ ∫ y in s..x, |b y| := by
+      apply le_trans _ (response_bounds hx.1 (hr i) (cb.abs.mono sub) (fun _ _ => abs_nonneg _)).2
+      unfold response
+      apply (intervalIntegral.norm_integral_le_integral_norm hx.1).trans
+      exact le_of_eq (intervalIntegral.integral_congr (fun y _ => by
+        simp [Real.norm_eq_abs, abs_of_pos (exp_pos _)]))
     apply (norm_le_norm_sub_add (z i x) (response (rate i) s x b • c i)).trans
     apply add_le_add (err i x hx)
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg lower]
-    apply ((mul_le_of_le_one_right lower (size i)).trans both.2).trans
-    apply intervalIntegral.integral_mono_interval le_rfl hx.1 hx.2 _ (cb.intervalIntegrable_of_Icc st)
-    exact (ae_restrict_mem measurableSet_Ioc).mono fun y hy => pos y ⟨hy.1.le,hy.2⟩
+    rw [norm_smul]
+    apply ((mul_le_of_le_one_right (norm_nonneg _) (size i)).trans damped).trans
+    apply intervalIntegral.integral_mono_interval le_rfl hx.1 hx.2 _ (cb.abs.intervalIntegrable_of_Icc st)
+    exact Filter.Eventually.of_forall (fun _ => abs_nonneg _)
   apply (err j t (right_mem_Icc.mpr st)).trans
   apply mul_le_mul_of_nonneg_left _ g0
   rw [le_div_iff₀ (sub_pos.mpr small)]

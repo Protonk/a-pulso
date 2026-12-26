@@ -36,14 +36,18 @@ private theorem feed_bound {z : ℤ → ℝ → ℂ} (M : ℝ)
   exact (mul_le_mul (by gcongr : |speed ε s x| / 2 ≤ |ε| / 2) nb (norm_nonneg _)
     (by positivity)).trans_eq (by ring)
 
-private theorem change_error (base : Arc (ux a) (fun x => (ux g x).val) s H)
+/-- Uniform bound on the indirect contribution per unit signed kick. -/
+def feedbackCost (a : ℝ → ℝ) (ε s H : ℝ) : ℝ :=
+  |ε| * (H-s) * ((∫ t in s..H, |input a s t|) / (1 - |ε| * (H-s)))
+
+theorem change_error (base : Arc (ux a) (fun x => (ux g x).val) s H)
     (hu : Arc u (fun x => (ux g x).val) s H)
     (jump : u s = addKick (ux a s) (kick ε)) (ne : ε ≠ 0)
-    (st : s ≤ H) (small : |ε| * (H-s) ≤ 1/6)
-    (cb : ContinuousOn (input a s) (Icc s H)) (pos : ∀ t ∈ Icc s H, 0 ≤ input a s t)
+    (st : s ≤ H) (small : |ε| * (H-s) < 1)
+    (cb : ContinuousOn (input a s) (Icc s H))
     (m : ℤ) :
     ‖change u a ε m H - response (length (key m)^2) s H (input a s) • direction m‖ ≤
-      (∫ t in s..H, input a s t) / 5 := by
+      feedbackCost a ε s H := by
   have cz (i : ℤ) : ContinuousOn (change u a ε i) (Icc s H) :=
     ((row_cont hu i).sub (row_cont base i)).div_const _
   have ce (i : ℤ) : ContinuousOn (feed (change u a ε) ε s i) (Icc s H) := by
@@ -60,12 +64,26 @@ private theorem change_error (base : Arc (ux a) (fun x => (ux g x).val) s H)
     simp only [change, jump, row, addKick, Pi.add_apply, PiLp.add_apply, kick_flat,
       add_zero, sub_self, zero_div]
   have size (i : ℤ) : ‖direction i‖ ≤ 1 := by unfold direction; split <;> simp
-  have err := feedback_error (rate := fun i => length (key i)^2) st (abs_nonneg ε)
-    (by linarith) cb pos (fun _ => sq_nonneg _) size cz ce bound init
+  exact feedback_error (rate := fun i => length (key i)^2) st (abs_nonneg ε)
+    small cb (fun _ => sq_nonneg _) size cz ce bound init
     (change_law base hu jump ne) (feed_bound (ε := ε)) m
-  apply err.trans
-  rw [← mul_div_assoc, div_le_iff₀ (by linarith)]
-  nlinarith only [mul_le_mul_of_nonneg_right small (intervalIntegral.integral_nonneg (μ := volume) st pos)]
+
+/-- The linear heat response is accurate for either driven row,
+even if the profile changes sign within the replay. -/
+theorem row_accuracy (base : Arc (ux a) (fun x => (ux g x).val) s H)
+    (hu : Arc u (fun x => (ux g x).val) s H)
+    (jump : u s = addKick (ux a s) (kick ε)) (ne : ε ≠ 0)
+    (st : s ≤ H) (small : |ε| * (H-s) < 1) (ca : Continuous a)
+    (m : ℤ) (hm : m = 1 ∨ m = -1) :
+    |-(change u a ε m H).im - response 2 s H (input a s)| ≤ feedbackCost a ε s H := by
+  have len : length (key m)^2 = 2 := by
+    rcases hm with rfl|rfl <;> norm_num [key, length, vector,
+      EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] <;> rfl
+  have err := change_error base hu jump ne st small (by unfold input; fun_prop) m
+  rw [len, direction, if_pos hm] at err
+  have im := (Complex.abs_im_le_norm _).trans err
+  rw [neg_sub_left, abs_neg, add_comm]
+  simpa [Complex.real_smul] using im
 
 private theorem nonneg_input (pos : ∀ x ∈ Icc s H, 0 ≤ a x) (t : ℝ) (ht : t ∈ Icc s H) :
     0 ≤ input a s t := by
@@ -92,20 +110,21 @@ theorem row_signal (base : Arc (ux a) (fun x => (ux g x).val) s H)
   have cb : ContinuousOn (input a s) (Icc s H) := by unfold input; fun_prop
   have bound : |ε| * (H-s) ≤ 1/6 :=
     (mul_le_mul small short (sub_nonneg.mpr st.le) (by norm_num)).trans_eq (by norm_num)
-  have len : length (key m)^2 = 2 := by
-    rcases hm with rfl|rfl <;> norm_num [key, length, vector,
-      EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] <;> rfl
-  have err := change_error base hu jump ne st.le bound cb (nonneg_input pos) m
-  rw [len, direction, if_pos hm] at err
-  have im := (le_abs_self _).trans ((Complex.abs_im_le_norm _).trans err)
-  simp [Complex.real_smul] at im
+  have im := (abs_le.mp (row_accuracy base hu jump ne st.le (by linarith) ca m hm)).1
+  have cap : feedbackCost a ε s H ≤ (∫ t in s..H, input a s t)/5 := by
+    have eq : (∫ t in s..H, |input a s t|) = ∫ t in s..H, input a s t := by
+      apply intervalIntegral.integral_congr
+      rw [uIcc_of_le st.le]
+      exact fun t ht => abs_of_nonneg (nonneg_input pos t ht)
+    rw [feedbackCost, eq, ← mul_div_assoc, div_le_iff₀ (by linarith)]
+    nlinarith only [mul_le_mul_of_nonneg_right bound (input_pos st ca pos hit).le]
   have gain : 1/3 < Real.exp (2 * (s-H)) := by
     refine lt_of_lt_of_le ?_ (Real.exp_le_exp.mpr (show (-1:ℝ) ≤ 2 * (s-H) by linarith))
     rw [Real.exp_neg, one_div]
     exact (inv_lt_inv₀ (by norm_num) (Real.exp_pos _)).mpr Real.exp_one_lt_three
   have direct := (mul_lt_mul_of_pos_right gain (input_pos st ca pos hit)).trans_le
     (response_bounds st.le (by norm_num : 0 ≤ (2:ℝ)) cb (nonneg_input pos)).1
-  linarith only [im, direct]
+  linarith only [im, cap, direct]
 
 /-- Normalized mean pairing of vertical velocity with sin x cos y,
 written using the two positive-x rows of a real field. -/
@@ -114,6 +133,19 @@ def test (v : State) : ℝ := -((row v 1).im + (row v (-1)).im) / 2
 theorem test_kick (b : ℝ) : test (kick b) = 0 := by simp [test, row, kick_flat]
 
 theorem test_x (a : ℝ → ℝ) (t : ℝ) : test (ux a t) = 0 := by simp [test, x_row]
+
+theorem test_accuracy (base : Arc (ux a) (fun x => (ux g x).val) s H)
+    (hu : Arc u (fun x => (ux g x).val) s H)
+    (jump : u s = addKick (ux a s) (kick ε)) (ne : ε ≠ 0)
+    (st : s ≤ H) (small : |ε| * (H-s) < 1) (ca : Continuous a) :
+    |test (u H) / ε - response 2 s H (input a s)| ≤ feedbackCost a ε s H := by
+  have h := row_accuracy base hu jump ne st small ca
+  have p := abs_le.mp (h 1 (Or.inl rfl))
+  have n := abs_le.mp (h (-1) (Or.inr rfl))
+  simp [change, x_row, Complex.div_ofReal_im] at p n
+  unfold test
+  rw [div_right_comm, neg_div, add_div, abs_le]
+  constructor <;> linarith only [p.1, p.2, n.1, n.2]
 
 theorem test_signal (base : Arc (ux a) (fun x => (ux g x).val) s H)
     (hu : Arc u (fun x => (ux g x).val) s H)

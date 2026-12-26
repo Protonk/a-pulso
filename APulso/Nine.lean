@@ -40,12 +40,11 @@ theorem rest {t : ℝ} (ht : a t = 0) :
   simp only [ux, uy, ht, Wave.cosine_scaled xMode 0, Wave.cosine_scaled yMode 0, zero_smul,
     and_self]
 
-/-- A positive part anywhere on a short nonnegative suffix suffices.
-The suffix discount certifies existence and positivity of the edited reading. -/
-theorem rotate (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
-    (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H) (short : H-s ≤ 1/2)
-    (pos : ∀ x ∈ Icc s H, 0 ≤ a x) (hit : ∃ x ∈ Icc s H, 0 < a x)
-    (ne : ε ≠ 0) (small : 3 * |ε| < arcWeight (ux a) s H) :
+private theorem rotate_of_test (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+    (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H)
+    (small : 3 * |ε| < arcWeight (ux a) s H)
+    (detect : ∀ v : ℝ → State, Arc v (fun t => (ux (a'+a) t).val) s H →
+      v s = addKick (ux a s) (kick ε) → 0 < test (v H) / ε) :
     Separation a (a'+a) s H ε := by
   have x := x_arc a a' da 0 H
   have cx := x_force a a' da ca'
@@ -61,10 +60,7 @@ theorem rotate (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
     change (uy a H).val + _ = _
     rw [(rest hH).2, zero_add]
   have base := x.restrict hs le_rfl
-  have ca : Continuous a := continuous_iff_continuousAt.mpr fun t => (da t).continuousAt
-  have limit : |ε| ≤ 1/3 := by linarith only [small, arcWeight_le_one (ux a) st.le]
-  have signal := (mul_pos (by norm_num : (0:ℝ) < 2/15) (input_pos st ca pos hit)).trans
-    (test_signal base hv jump ne st short limit ca pos hit)
+  have signal := detect v hv jump
   have vertical := vertical_replay hv jump
   refine ⟨v,w,jump,hv,by unfold w; rw [carrier_start],
     parallel a a' da ε s H (carrier_arc ε s H), vertical, rfl, finish, signal, ?_, ?_, ?_, ?_⟩
@@ -83,6 +79,32 @@ theorem rotate (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
     rw [eq,test_kick,zero_div] at signal
     exact (lt_irrefl _ signal)
   · rw [finish]; exact kick_G _
+
+/-- A positive part anywhere on a short nonnegative suffix suffices.
+The suffix discount certifies existence and positivity of the edited reading. -/
+theorem rotate (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+    (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H) (short : H-s ≤ 1/2)
+    (pos : ∀ x ∈ Icc s H, 0 ≤ a x) (hit : ∃ x ∈ Icc s H, 0 < a x)
+    (ne : ε ≠ 0) (small : 3 * |ε| < arcWeight (ux a) s H) :
+    Separation a (a'+a) s H ε := by
+  apply rotate_of_test da ca' h0 hH hs st small
+  intro v hv jump
+  have ca : Continuous a := continuous_iff_continuousAt.mpr fun t => (da t).continuousAt
+  have limit : |ε| ≤ 1/3 := by linarith only [small, arcWeight_le_one (ux a) st.le]
+  exact (mul_pos (by norm_num : (0:ℝ) < 2/15) (input_pos st ca pos hit)).trans
+    (test_signal (x_arc a a' da s H) hv jump ne st short limit ca pos hit)
+
+/-- A signed profile works whenever the direct response beats feedback. -/
+theorem rotate_signed (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+    (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H)
+    (ne : ε ≠ 0) (small : 3 * |ε| < arcWeight (ux a) s H) (short : |ε| * (H-s) < 1)
+    (gain : feedbackCost a ε s H < DrivenRows.response 2 s H (input a s)) :
+    Separation a (a'+a) s H ε := by
+  apply rotate_of_test da ca' h0 hH hs st small
+  intro v hv jump
+  have ca : Continuous a := continuous_iff_continuousAt.mpr fun t => (da t).continuousAt
+  have err := test_accuracy (x_arc a a' da s H) hv jump ne st.le short ca
+  linarith only [(abs_le.mp err).1, gain]
 
 /-- The proposed sine-squared excursion, for either sign of the intervention. -/
 theorem pulse_separation (ne : ε ≠ 0) (small : 3 * |ε| < Real.exp (-(3/16))) :
