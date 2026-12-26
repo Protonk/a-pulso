@@ -29,6 +29,7 @@ import APulso.ShearAccuracy
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
+import APulso.SliceCoast
 import APulso.Terminal
 import APulso.Uniform
 
