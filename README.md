@@ -26,11 +26,19 @@ positive fresh readings. [Cut at the push](APulso/TwoThreads.lean) and
 both flows have the same velocity. Their common reading is $e^{-8}$ at
 the push and $e^{-8/e}$ at the old finish.
 
+[One row suffices](APulso/ThreadSeparation.lean). For a kick of four,
+$19(H-s)^2<8$ and a nonnegative profile positive somewhere before
+$H$, the real vertical coefficient at $(1,0,0)$ ends strictly below
+its original value. If the original wave ends at rest, the edited
+field therefore differs from the bare horizontal shear.
+[Three tests](APulso/TwoThreads.lean) characterize exact return to that
+shear even when the profile changes sign.
+
 The figure is a numerical illustration. Run
 `uv run --script examples/two_threads/build.py` for the refinement check.
 With Node 22.7 or later, `node examples/two_threads/playback.mjs`
-checks the [player’s](site/threads.js) interpolated heights and
-one-sided speeds against the [generator’s samples](examples/two_threads/build.py).
+checks the [camera orientation](site/threads.js), interpolated heights
+and one-sided speeds against the [stored motion](examples/two_threads/build.py).
 To preview the page, run `python3 -m http.server --directory site`.
 [The Pages workflow](.github/workflows/pages.yml) adds the paper from the
 same revision to the published site.
@@ -134,6 +142,12 @@ profiles since the kick, every sufficiently large trial separates them.
 [Read once after switch-off](docs/coast-record.md) proves this in Lean.
 It also shows that a family of **full terminal velocities at $H$**
 already identifies the profile. The signed test at $H$ alone remains open.
+
+Can one **fixed** kick miss the entire terminal vertical field?
+[An experiment with signed profiles](docs/signed-profile.md) constructs
+inputs by descending the rows and checks them with a forward solve.
+Run `uv run --script examples/two_threads/signed.py`. The small residual
+leaves exact cancellation in the full system to be checked.
 
 ## Can the flow itself lose information?
 
