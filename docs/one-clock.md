@@ -364,3 +364,10 @@ the time remaining. This explains both the gain over a finite menu
 and the difficulty of turning that gain into full identification.
 There is no analogue here of the common hull erasing **all** choices
 of a finite word encoded by pulses with separated onsets.
+
+There is now a precise boundary to any loss here. The family of
+full velocities at this same clock determines the entire profile.
+Even the signed test suffices at arbitrarily short unforced delays,
+with [one prescribed amplitude per delay](coast-record.md).
+The open issue is whether the signed family right at the switch
+determines what the signed test will do next.

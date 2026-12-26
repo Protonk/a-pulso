@@ -84,6 +84,31 @@ surviving term is seventh order. [The first-room experiment](docs/first-room.md)
 shows how a whole family of terminal interventions can instead lose
 the same information at every setting.
 
+## Does a short coast reveal more?
+
+**One prescribed kick per delay suffices.** On trial $n$ use amplitude
+$e^{-n}$ at the fixed intervention time, switch off at $H$, then read
+the signed test once at $H+1/n$. For any two distinct $C^1$ transverse
+profiles since the kick, every sufficiently large trial separates them.
+[Read once after switch-off](docs/coast-record.md) proves this in Lean.
+It also shows that a family of **full terminal velocities at $H$**
+already identifies the profile. The signed test at $H$ alone remains open.
+
+## Can the flow itself lose information?
+
+With one prescribed force, regular solutions that meet must have agreed
+all along. A force computed from the current state can instead bring
+distinct paths together, even under a forward-unique rule.
+
+[Replay the same pair of histories](docs/information-loss.md) with
+the same transverse kicks. Keeping the recorded commands separates
+the two histories. A controller designed to cancel advection makes
+their velocities and discounts agree at the horizon for **every**
+transverse kick amplitude. Tilt the kick slightly and a difference
+can survive in the discount alone.
+
+Run `python3 -B examples/switch_record.py` for both experiments.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -263,6 +288,12 @@ The names below are in the `APulso` namespace.
 | [ReceivingRows.lean](APulso/ReceivingRows.lean) and [SignalReturn.lean](APulso/SignalReturn.lean) | `Nine.returnPulse_separation` fixes the profile first. `Nine.simultaneous_return` cancels the direct and measured signals for a given kick. |
 | [OneClock.lean](APulso/OneClock.lean) and [FirstDifference.lean](APulso/FirstDifference.lean) | `Nine.one_clock_iff` characterizes equality on accumulating amplitudes. `Nine.first_difference` separates profiles with a one-sided start to their difference. |
 | [FiniteKicks.lean](APulso/FiniteKicks.lean) and [IndependentOrders.lean](APulso/IndependentOrders.lean) | `Nine.Pulse.miss_finite_tests` cancels any finite menu in a common small range. `Nine.Pulse.independent_orders` proves linear independence on bounded pulses. |
+| [CoastTrace.lean](APulso/CoastTrace.lean) and [CoastMoments.lean](APulso/CoastMoments.lean) | `Nine.coast_moment_of_finite_trace` recovers one earlier moment from finitely many coefficient traces. |
+| [CoastReplay.lean](APulso/CoastReplay.lean) and [CoastRecord.lean](APulso/CoastRecord.lean) | `Nine.small_afterOff` supplies actual replays. `Nine.terminal_state_iff` identifies a profile from the family of full terminal velocities. |
+| [CoastSchedule.lean](APulso/CoastSchedule.lean) | `Nine.delayed_record_iff` gives exact identification with one predetermined amplitude per delay. |
+| [LossBarrier.lean](APulso/LossBarrier.lean) and [LossArc.lean](APulso/LossArc.lean) | `Arc.backward_unique` rules out a merger with a common prescribed force. `Arc.collision_cost` gives a necessary condition for merger. |
+| [LossTransport.lean](APulso/LossTransport.lean) and [LossPrecision.lean](APulso/LossPrecision.lean) | `History.events_backward` identifies the start from the signed schedule and endpoint. `Shear.coast_fading` exhibits loss of precision. |
+| [FeedbackReplay.lean](APulso/FeedbackReplay.lean) and [LiveTilt.lean](APulso/LiveTilt.lean) | `Feedback.recorded_vs_live` compares recorded commands to a live controller. `Feedback.Live.tilt_iff` and `tilt_weight_iff` locate the two thresholds for tilted kicks. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -331,6 +362,11 @@ import RestoreShear
 #check APulso.Nine.no_reader_with_rows
 #check APulso.Nine.test_history_iff
 #check APulso.Nine.quiet_iff_carrier
+#check APulso.Nine.delayed_record_iff
+#check APulso.Nine.terminal_state_iff
+#check APulso.Arc.backward_of_cost
+#check APulso.Feedback.recorded_vs_live
+#check APulso.Feedback.Live.tilt_weight_iff
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -379,6 +415,19 @@ import RestoreShear
 #print axioms APulso.Nine.first_difference
 #print axioms APulso.Nine.Pulse.miss_finite_tests
 #print axioms APulso.Nine.Pulse.independent_orders
+#print axioms APulso.Nine.later_record
+#print axioms APulso.Nine.finite_coast_exceptions
+#print axioms APulso.Nine.terminal_state_iff
+#print axioms APulso.Nine.delayed_record_iff
+#print axioms APulso.Arc.backward_unique
+#print axioms APulso.Arc.collision_cost
+#print axioms APulso.Arc.probes_iff
+#print axioms APulso.Shear.coast_fading
+#print axioms APulso.Feedback.recorded_vs_live
+#print axioms APulso.Feedback.live_endpoints
+#print axioms APulso.Feedback.Live.unique
+#print axioms APulso.Feedback.Live.tilt_iff
+#print axioms APulso.Feedback.Live.tilt_weight_iff
 EOF
 ```
 
@@ -393,6 +442,11 @@ its onset annihilate [every transfer order](docs/one-clock.md#what-is-still-hidd
 Start from the [backward kernels and compact moment representation](docs/transfer-kernels.md).
 This is the remaining case for identifying a transverse profile
 from the terminal sine measurement at accumulating kick amplitudes.
+Equivalently, does agreement at the switch predict
+[agreement after coasting](docs/coast-record.md#the-remaining-single-clock-problem)?
+
+Can a controller that [acts only on the original shear](docs/information-loss.md#what-does-the-cancellation-buy)
+erase its sign before a transverse kick carries it to another mode?
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
