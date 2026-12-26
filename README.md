@@ -58,6 +58,19 @@ are enough. A question about cancellation can identify a hidden direction
 even when all the edited runs for that question end at the same velocity.
 Run `python3 -B examples/late_kick.py` to see the exact answer table.
 
+## Can the past change the unforced future itself?
+
+**Yes.** A [nonlinear interaction](docs/terminal.md) turns a match
+between two high frequencies into a slowly decaying wave. It reveals
+a hidden direction in the fresh $G$ even after an unforced wait.
+
+Keep the same class of three-kick returns. Give the reader a kick
+budget $0<r\le1/24$ in $W_{-1}$. No finite message guarantees error
+$r^2/100000$ in $G$ for every kick in that budget.
+At error $16r^2$ one constant answer works. The precise threshold
+is open. Run `python3 -B examples/terminal.py` to check the bounds
+on five directions using rational arithmetic.
+
 ## See it happen
 
 Run these from the repository root with Python 3.6 or later. They use
@@ -125,6 +138,10 @@ The names below are in the `APulso` namespace.
 | [Heat.lean](APulso/Heat.lean) and [Modes.lean](APulso/Modes.lean) | `ForcedOn.identify` determines an exact coast by cancellation tests. `Modes.pair_advection` checks the two-wave reduction. |
 | [Return.lean](APulso/Return.lean) and [DirectionalReply.lean](APulso/DirectionalReply.lean) | `Modes.turn_record` gives identical public records. `Modes.opposite` separates the edited answers. |
 | [LateKick.lean](APulso/LateKick.lean) | `Modes.table_iff` gives the exact width for a direction table. `Modes.no_uniform_memory` and `Modes.no_decision_memory` rule out bounded messages over the kick ball. `Modes.fresh` identifies the common edited endpoint for each column. |
+| [Interaction.lean](APulso/Interaction.lean) and [Resonance.lean](APulso/Resonance.lean) | `Wave.interaction` computes both projected sine waves. `Modes.resonance_same` isolates the low frequency. |
+| [Approximation.lean](APulso/Approximation.lean) and [Wait.lean](APulso/Wait.lean) | `Transfer.forced` certifies the residual of a reference path. `ForcedOn.fresh_wait` controls the actual switch-off reading after any further unforced wait. |
+| [Terminal.lean](APulso/Terminal.lean) | `Modes.terminal_table` separates the edited answers. `Modes.no_terminal_decision` covers a single threshold question. `Modes.fresh_scale` pairs the fine and coarse bounds for $G$. |
+| [Distance.lean](APulso/Distance.lean) and [Coarse.lean](APulso/Coarse.lean) | `History.edit_distance` bounds the change in terminal velocity. `History.quadratic_edit` and `Modes.coarse_memory` give the upper bound at rest. |
 
 To inspect the statements and axioms, run
 
@@ -144,6 +161,10 @@ import ActionLoop
 #check APulso.Modes.no_uniform_memory
 #check APulso.Modes.no_decision_memory
 #check APulso.Modes.fresh
+#check APulso.Modes.terminal_table
+#check APulso.Modes.fresh_scale
+#check APulso.Modes.no_terminal_memory
+#check APulso.History.edit_distance
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -153,6 +174,9 @@ import ActionLoop
 #print axioms APulso.Modes.no_joint_memory
 #print axioms APulso.Modes.no_decision_memory
 #print axioms APulso.Modes.fresh
+#print axioms APulso.Modes.fresh_scale
+#print axioms APulso.Modes.example_wait
+#print axioms APulso.Modes.no_terminal_decision
 EOF
 ```
 
@@ -162,10 +186,8 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-If the reader asks only for $G$ at the edited endpoint, can a kick
-chosen after erasure still require unbounded memory? In the
-[direction experiment](docs/late-kick.md#what-can-reach-the-endpoint)
-the accumulated action carries all the distinguishing information.
+If the original action [cannot concentrate on short intervals](docs/terminal.md#must-the-action-concentrate),
+does finite memory suffice for every late kick at fixed accuracy?
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

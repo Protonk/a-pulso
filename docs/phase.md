@@ -6,6 +6,10 @@ emerges from a short burst? Here are two inputs with the same limiting
 force, the same size in each forced row and the same action atom. The
 output depends on a relative sign.
 
+The [terminal experiment](terminal.md) uses a related interaction to
+test a hidden direction. It gives a Lean-checked residual bound for
+that experiment. The asymptotic calculation below remains on paper.
+
 ## An exact reduction
 
 Start at $u=(0,0,B\sin y)$ with $B=1/2$. Fix $\alpha=\gamma=1/16$

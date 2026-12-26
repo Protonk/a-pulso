@@ -125,7 +125,7 @@ spent during replay.
 
 **Can estimating $G(u_{\rm edited})$ alone at fixed accuracy require
 unbounded memory when the kick is chosen late?** The strict budget
-already guarantees a global unforced future. We want its quantitative
-value. Try to make a [nonlinear interaction](phase.md#the-surviving-mode) carry
-the hidden direction into the terminal $G$. The challenge is to separate
-the edited values while keeping the original public records exactly equal.
+already guarantees a global unforced future. Its quantitative value
+can still reveal the hidden direction. [An oblique test wave](terminal.md)
+creates a nonlinear interaction while preserving equality of the original
+public records. The effect survives a further unforced wait.
