@@ -8,7 +8,7 @@ open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure Set
 
 /-- If every stopped interval ends strictly below the threshold,
 continuity rules out a first contact. -/
-private theorem no_contact {t c : ℝ} {x : ℝ → ℝ}
+theorem no_contact {t c : ℝ} {x : ℝ → ℝ}
     (cont : ContinuousOn x (Icc 0 t)) (start : x 0 < c)
     (step : ∀ s ∈ Icc 0 t, (∀ u ∈ Icc 0 s, x u ≤ c) → x s < c) :
     ∀ s ∈ Icc 0 t, x s ≤ c := by
