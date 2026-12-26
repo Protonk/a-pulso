@@ -1,0 +1,77 @@
+import APulso.ExactDates
+import APulso.ConfluentZeros
+
+/-! Mixed observations identify the initial profile. In each block
+of equal dates read the signal, its derivative, and so on. -/
+
+namespace APulso.Slice.Late
+open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
+open Filter Real
+open scoped Topology ContDiff
+noncomputable section
+
+variable {r : ℝ} {m : ℕ} {d : Fin m → ℝ} {x y : Fin (m+1) → ℝ}
+
+private def field (r : ℝ) (x : Fin (m+1) → ℝ) :=
+  rows 1 1 (PeriodicIVP.flow.value (release r x))
+
+private theorem initial (r : ℝ) (x : Fin (m+1) → ℝ) (j : ℤ) :
+    field r x j 0 = ∑ i, (x i : ℂ) * row 1 i j := by
+  simp [field,release,under,Band.init]
+
+private theorem symmetry (r : ℝ) (x : Fin (m+1) → ℝ) :
+    OddSines (fun j => field r x j 0) := by
+  simp_rw [initial]
+  exact Exact.combine_symm (w := fun i j _ => row 1 i j) x (row_symmetry 1)
+
+/-- Each occurrence after the first at a given date measures one
+additional derivative. The observations are of the raw meter S. -/
+theorem identify_mixed (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (wind r).shear.val < 1)
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (lx : 0 < observable (release r x)) (ly : 0 < observable (release r y))
+    (lim : sineMode.amplitude (release r x) = sineMode.amplitude (release r y))
+    (same : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r x)) (d i) =
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r y)) (d i)) : x = y := by
+  let z (j : ℤ) (t : ℝ) := field r y j t - field r x j t
+  have X : Current (field r x) (Current.sineWind r) 1 := under_current _ lx
+  have Y : Current (field r y) (Current.sineWind r) 1 := under_current _ ly
+  have symm : OddSines (fun j => z j 0) := by
+    constructor
+    · intro j
+      simp [z,(symmetry r x).imag,(symmetry r y).imag]
+    intro j
+    simp only [z,(symmetry r x).reflect,(symmetry r y).reflect,mul_sub]
+  have even (i : ℕ) : z ((2*i:ℕ):ℤ) 0 = 0 := by
+    simp only [z,initial,row_even,mul_zero,sub_self]
+  have high (j : ℕ) (hj : 2*m+1 < j) : z j 0 = 0 := by
+    simp [z,initial,fun i => row_high 1 i j hj]
+  have top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0) := by
+    have l := (sineMode.center_limit ((exactWeight _).global_of_pos lx)).sub
+      (sineMode.center_limit ((exactWeight _).global_of_pos ly))
+    rw [lim,sub_self] at l
+    apply l.congr
+    intro t
+    simp [SlowMode.center,sineMode_signal,meanRow,z,field,mul_sub]
+    ring
+  have jets (i k : Fin m) (ik : i ≤ k) (eq : d i = d k) :
+      iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0 := by
+    have smooth (v : Fin (m+1) → ℝ) (law : Current (field r v) (Current.sineWind r) 1) :
+        ContDiffAt ℝ (↑(k.val-i.val) : ℕ∞ω) (fun t => (field r v 0 t).im) (d i) :=
+      contDiffAt_infty.mp ((Exact.evolves hr law (symmetry r v)).smooth 0 (pos i)) _
+    have hit := same i k ik eq
+    simp only [show ∀ v : Fin (m+1) → ℝ, sineMode.signal (release r v) =
+      (fun t => -(field r v 0 t).im) from fun v => funext fun _ => sineMode_signal _ _,
+      iteratedDeriv_fun_neg,neg_inj] at hit
+    simp only [z,Complex.sub_im,iteratedDeriv_fun_sub (smooth y Y) (smooth x X),hit,sub_self]
+  have zero := Exact.zero_test_with_repeats hr small cheap (Y.sub X) symm even high top ord pos jets
+  apply Eq.symm
+  apply sub_eq_zero.mp
+  apply funext
+  apply row_separate one_ne_zero
+  intro j
+  simpa [z,initial,sub_mul,Finset.sum_sub_distrib] using zero j
+
+end
+end APulso.Slice.Late
