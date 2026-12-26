@@ -4,6 +4,7 @@ import APulso.Budget
 import APulso.Catalogue
 import APulso.ClockGap
 import APulso.Coarse
+import APulso.CoastRecord
 import APulso.Concentration
 import APulso.FiniteKicks
 import APulso.ForceMemory
