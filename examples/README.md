@@ -1,0 +1,59 @@
+# Holding a shear still
+
+Run `python3 -B examples/shear.py` from the project root. It uses the standard
+library and checks identities in floating point to $10^{-12}$ absolute or
+relative tolerance. The printed decimals are illustrative.
+
+Take $b_a=(0,a\cos x,0)$ on Toromi's torus. Advection vanishes and
+$\Delta b_a=-b_a$. The two signed Fourier rows have length-one frequencies
+and amplitude $|a|/2$ each, so $W_0(b_a)=W_{-1}(b_a)=|a|$.
+With the force off, $a(t)=ae^{-t}$ and $G(b_a)=e^{-a^2/2}$.
+Toromi's `Lifetime.Certificate.shear_segment` and `shear_observable`
+give these scalar restart and switch-off formulas.
+
+Start at $b_1$. Divide $H=1/8$ into $n$ coasts of length $h=H/n$.
+After **each** coast, including the last, add $b_\delta$ with
+$\delta=1-e^{-h}$ to restore $b_1$. Each coast adds action
+$J=(1-e^{-2h})/2$. The accumulated weight at kick $j$ is $p_j=e^{-jJ}$.
+
+Just before and after the kick, the discounted switch-off value $Q=pG$ is
+
+$$
+Q_j^-=p_j G(b_{e^{-h}})=p_{j-1} G(b_1),\qquad
+Q_j^+=p_j G(b_1).
+$$
+
+Every restoration lowers $Q$. A reversed kick would raise it for the
+same price. Here all changes have one sign, so
+
+$$
+\operatorname{Var}(Q)=Q(0)-Q(H)=(1-p_n)e^{-1/2}
+\le C=3\delta\sum_{j=1}^n p_j
+=3\delta\,\frac{1-p_n}{e^J-1}.
+$$
+
+Already at $n=1$ we return to the initial state but lose $0.06350549$
+in $Q$. A free join would miss this entire loss. The short horizon keeps
+the bound informative at every mesh size, since
+$C\le 3n\delta\le 3H=3/8 < G(b_1)$.
+Switch off after the last restoration. The remaining unforced action is
+$\int_0^\infty e^{-2t}\,dt=1/2$. The script checks the resulting
+[action bound](../APulso/Budget.lean) $nJ+1/2\le -\log(G(b_1)-C)$.
+
+As $h\to0$, both $\delta/h$ and $J/h$ tend to one. A cell integral of
+the unit force would give a kick of amplitude $h$. The restoration
+differs by $h-\delta=\int_0^h(1-e^{-s})\,ds\le h^2/2$.
+The amplitude stays
+between $e^{-h}$ and one, hence converges uniformly to one. The limiting
+path $b_1$ solves the forced equation exactly with constant force $b_1$.
+The price tends to $3(1-e^{-H})$, precisely the discounted residual
+price $3\int_0^H e^{-t}W_{-1}(b_1)\,dt$. Maintain this force forever and
+$p(t)=e^{-t}\to0$ even though the solution is stationary and every
+switch-off has $G=e^{-1/2}$.
+
+[RestoreShear.lean](RestoreShear.lean) checks two parts of the calculation.
+`APulso.Example.restore` uses the scalar heat identity and the kick estimate
+to prove $0<Q_1^{-}-Q_1^{+}\le 3p_1\delta$ for any $h>0$.
+`APulso.Example.stationary` verifies the limiting equation and unit price
+rate at the level of signed Fourier rows. The mesh limit above is an
+analytic calculation for this shear.

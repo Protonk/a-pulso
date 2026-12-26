@@ -1,0 +1,17 @@
+name = "a_pulso"
+version = "0.1.0"
+defaultTargets = ["APulso", "RestoreShear"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "toromi"
+git = "https://github.com/Protonk/toromi.git"
+rev = "21497d2c5f175259ac7baea1776362e619e45592"
+subDir = "formal"
+
+[[lean_lib]]
+name = "APulso"
+
+[[lean_lib]]
+name = "RestoreShear"
+srcDir = "examples"
