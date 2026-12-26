@@ -146,3 +146,86 @@ See `Nine.order_parity` and `Nine.RowSystem.order_error` in
 [KickOrders](../APulso/KickOrders.lean), and `Nine.orders_of_zeros`,
 `Nine.RowSystem.zero_of_orders` and `Nine.one_clock_iff` in
 [OneClock](../APulso/OneClock.lean).
+
+## A head start is enough
+
+**Theorem.** Suppose $s<d\le H$, $a\ge b$ on $[s,d]$, and
+$a(x)>b(x)$ at some $s\le x<d$. Then
+
+$$
+L^{a-b}_{2j,1}(H)>0\quad\text{for all sufficiently large }j.
+$$
+
+Consequently **every sufficiently small nonzero kick** separates
+these two profiles at the one terminal clock. The threshold depends
+on the pair. Exchange the profiles for the opposite sign. They may
+coincide on an initial interval, separate to infinite order of flatness,
+and cross arbitrarily often after $d$. The conclusion concerns
+non-equality of the readings. Their actual ordering for tiny kicks
+is governed by the *first* nonzero coefficient and its phase.
+
+In particular the family identifies real analytic profiles and profiles
+piecewise analytic on a finite partition with analytic extensions through
+the ends of the pieces. On the first piece where the difference is
+nonzero, its first nonzero Taylor term fixes the sign for a short time.
+For a general pair the condition concerns their **difference**. Separate
+positivity or monotonicity of the two profiles would not imply it.
+
+### Proof
+
+Write $f=(a-b)_+$ and $g=(b-a)_+$. Choose $x<B<d$. The early
+source $f$ has already been positive by $B$, while $g$ vanishes
+through $d$. Use the integrated horizontal shear as a clock,
+
+$$
+C(u,t)=\int_u^t p(y)\,dy=p(u)-p(t),\qquad V_n(u,t)=C(u,t)^n/n!.
+$$
+
+A transfer with the heat factors suppressed integrates
+$p(t)V_n(u,t)$ to $V_{n+1}(u,t)$. We have $C(B,H)>C(d,H)$.
+Choose an integer $M>1$ so large that
+
+$$
+\rho C(B,H)>C(d,H),\qquad \rho=1-1/M.
+$$
+
+Group adjacent orders $P^f_{j,m}=L^f_{j,m}+L^f_{j+1,m}$, and
+likewise for $g$. This removes the alternating parity gap in positivity.
+The pairs follow the same transfer recursion.
+
+* **Upper bound for the later contribution.** The finitely many
+  steps up to $P^g_M$ give a uniform bound $K$ and nothing through
+  $d$. The heat multiplier is at most one and the neighbor average
+  preserves constants. Induction gives
+  $P^g_{M+n,m}(t)\le K V_n(d,t)$ for $d\le t\le H$.
+* **Lower bound for the earlier contribution.** Use the tent
+  $w_m=(M-|m|)_+$. Its neighbor average is at least $\rho w_m$,
+  with equality at the peak. Every row under the tent is reached
+  from a driven row at order $M$ or $M+1$. Positivity of the heat
+  kernels and continuity give $P^f_{M,m}(t)\ge c w_m$ for some
+  $c>0$ on $[B,H]$, by a minimum over finitely many compact intervals.
+  On the support of $w$, the damping rate is at most $D=1+M^2$.
+  Induction gives
+
+$$
+P^f_{M+n,m}(t)\ge c w_m e^{-D(t-B)}\rho^n V_n(B,t).
+$$
+
+Indeed drop the nonnegative earlier part of the integral, average
+the tent, and use
+$e^{-r_m(t-y)} e^{-D(y-B)}\ge e^{-D(t-B)}$.
+The heat cost is paid **once over the elapsed time**, even for very
+many transfers. The fixed strip is only a lower bound on the original
+positive recursion. No modes have been removed from the equations.
+
+At $m=1,t=H$ the lower bound eventually exceeds the upper bound
+because the factorials cancel and $\rho C(B,H)>C(d,H)$. Taking
+$M+n$ even removes the other summand of each pair by parity.
+Subtract and apply the identification criterion.
+
+The Lean proof proceeds through
+[OrderSpread](../APulso/OrderSpread.lean) (linearity and positivity),
+[TransferTime](../APulso/TransferTime.lean) (the clock and late bound),
+[StripBound](../APulso/StripBound.lean) (the tent comparison), and
+[FirstDifference](../APulso/FirstDifference.lean)
+(`Nine.high_orders_positive` and `Nine.first_difference`).
