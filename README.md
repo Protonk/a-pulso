@@ -2,12 +2,15 @@
 
 **At any instant in a forced Navier–Stokes evolution, what would happen if we turned the force off?**
 
-[**Read the paper**](paper/A-PULSO.pdf) · [Editable manuscript](paper/A-PULSO.md)
+[**Read the paper**](paper/A-PULSO.pdf) · [Editable manuscript](paper/A-PULSO.md) · [Proof guide and PDF build](paper/README.md)
 
 *A pulso* is a first reading draft. Sections 1–8 follow one question from
 a single change of velocity through continuous forcing, memory after
 erasure and recovery from signed observations. The abstract is **TBD**.
 Sections 9 and 10 are reserved for the demonstration and methodology.
+For the formal statements in paper order, open [the importing client](paper/Check.lean).
+
+## The switch-off reading
 
 Read the current velocity $u$ as initial data for a fresh, unforced flow.
 [Toromi's lifetime observable](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.pdf)
@@ -322,6 +325,14 @@ lake update
 LEAN_NUM_THREADS=2 lake build
 ```
 
+To follow the paper in order, use the [statement guide](paper/README.md)
+and run
+
+```sh
+lake build Toromi.LifetimeLatticeBound
+lake env lean -DwarningAsError=true paper/Check.lean
+```
+
 The project pins Lean 4.33.1 and Toromi's [Lean package at `21497d2`](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592/formal).
 Lake uses its own checkout under `.lake/`. No sibling repository is required.
 Use `import APulso` for the library. Import either example by its module name.
@@ -331,6 +342,7 @@ The names below are in the `APulso` namespace.
 | --- | --- |
 | [Pulse.lean](APulso/Pulse.lean) | `History.balance` sums signed jumps. `History.variation_le_cost` bounds their total variation. |
 | [Budget.lean](APulso/Budget.lean) | `History.switchOff` bounds the unforced tail. `ForcedOn.increment` and `ForcedOn.switchOff` work along a supplied regular path. |
+| [ScheduleBudget.lean](APulso/ScheduleBudget.lean) | `schedule_of_budget` constructs a history with all the prescribed kicks and nonnegative coast lengths under a strict advance budget. |
 | [Limits.lean](APulso/Limits.lean) | Given converging endpoints with positive limiting $G$, `History.tendsto_iff_action` relates convergence of $Q$ to convergence of action. `History.limit_bound` uses the limiting price. |
 | [RestoreShear.lean](examples/RestoreShear.lean) | `Example.restore` and `Example.stationary` check one restoration and the limiting forced equation. `Example.edited_shear_tendsto` gives the exact limit after a jump. |
 | [Response.lean](APulso/Response.lean) and [Observation.lean](APulso/Observation.lean) | `History.future_eq_iff` characterizes future agreement. `History.recover_iff` gives the criterion for recovering earlier facts. |
@@ -339,7 +351,7 @@ The names below are in the `APulso` namespace.
 | [Repair.lean](APulso/Repair.lean) | `DoubleLoop.recover_iff` and `estimate_iff` give the exact and approximate answers possible after withholding a kick. |
 | [Menu.lean](APulso/Menu.lean) | `Loops.menu_iff` gives the exact number of bits. `Loops.short_comparisons` puts the obstruction inside arbitrary time and action ceilings. |
 | [Accuracy.lean](APulso/Accuracy.lean) | `approxWithBits_iff` characterizes which histories can share a message. |
-| [Payoff.lean](APulso/Payoff.lean) | `payoff_lipschitz` and `payoff_residual` allow an arbitrary common continuation. |
+| [Payoff.lean](APulso/Payoff.lean) and [TrackCoast.lean](APulso/TrackCoast.lean) | `StableTest.coast_residual` compares any stable terminal test. `ForcedOn.coast_of_residual` certifies arrival and controls the final velocity and discount. `payoff_residual` specializes the comparison to a common continuation. |
 | [Transport.lean](APulso/Transport.lean) and [Drift.lean](APulso/Drift.lean) | `commute_coast_param` moves an insertion past one coast. `History.insertedQ_displacement` compares any two cuts. |
 | [Clock.lean](APulso/Clock.lean) | `History.insertion_memory` proves the fixed-accuracy bound. `History.clock_memory` needs only a time bin with the message. |
 | [ShearAccuracy.lean](APulso/ShearAccuracy.lean) | `Shear.lossFrom_accuracy` gives a width independent of shear frequency and duration. |

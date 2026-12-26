@@ -30,11 +30,11 @@ def manuscript():
     title = "".join(word["c"] if word["t"] == "Str" else " " for word in words)
     split = next(i for i, word in enumerate(words)
                  if word["t"] == "Str" and word["c"].endswith(":"))
-    doc["meta"]["title"] = {"t": "MetaInlines", "c": words[:split + 1]}
     doc["meta"]["subtitle"] = {"t": "MetaInlines", "c": [
         {"t": "RawInline", "c": ["latex", r"\parbox{.50\linewidth}{\centering "]},
         *words[split + 2:], {"t": "RawInline", "c": ["latex", "}"]},
     ]}
+    doc["meta"]["title"] = {"t": "MetaInlines", "c": words[:split + 1]}
     return json.dumps(doc).encode(), title
 
 

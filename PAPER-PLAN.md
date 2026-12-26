@@ -1,12 +1,10 @@
-# Plan for the first a-pulso manuscript
+# Editorial plan for the a-pulso manuscript
 
-This is an editorial plan for future contributors. It stays outside the
-article. The first edition will be a complete mathematical argument
-with two explicitly unfinished sections, **Demonstration** and
-**Methodology**. The title page and contents should identify that
-status. Each unfinished section gets a heading and a single status
-sentence. No conjectural result, promised experiment or pending proof
-belongs there.
+The [first reading draft](paper/A-PULSO.pdf) now contains the eight
+mathematical sections below. The abstract remains TBD. **Demonstration**
+and **Methodology** each have a heading and a single status sentence.
+Keep conjectures, promises and pending proofs out of those sections.
+This plan and the [proof guide](paper/README.md) stay outside the article.
 
 ## The question that holds the paper together
 
@@ -57,7 +55,7 @@ material. An indispensable external result beyond the permitted
 foundation requires a self-contained proof and verification, a narrower
 claim or exclusion. The two future sections inherit these rules.
 
-## Proposed mathematical sequence
+## Mathematical sequence
 
 | Section | What the section must establish |
 | --- | --- |
@@ -117,37 +115,27 @@ fixed horizon also remains open. Neither is a premise of this draft.
    PDF, internal references and external links. Commit complete
    sections in reviewable layers on main.
 
-Begin with sections 1 and 2 and the statement of the retrospective
-experiment in section 3. The first handoff should force the next team
-to say exactly when it is allowed to restart and whose action pays
-for the next step.
+## Handoffs to revisit on revision
 
-## First handoff for the proof library
+* When a later section uses a coast under comparison, verify the strict
+  arrival margin in (2). Equation (3) also works when arrival fails.
+* Keep the scheduled impulse anchored at the start of a split cell.
+  The approximation applies to each specified edit. In Section 6 the
+  recurring word must be chosen before the question.
+* In Section 7 distinguish the fixed profile from the profile selected
+  after the amplitude is known. Keep both separate from the finite
+  family of initial profiles in Section 8.
+* In Section 8 count a repeated date only if a new derivative is supplied.
+  The limiting amplitude is a separate input to identification.
 
-These are starting points for the editorial index. Keep them out of
-the article. The names in the first row are in `Toromi.Lifetime`.
-The rest are local to `APulso`.
-
-| Mathematical step | Existing declarations to examine | Question for the receiving pair |
-| --- | --- | --- |
-| Borrow the unforced laws | `observable_pos_iff_global`, `observable_restart`, `observable_lipschitz`, `observable_residual` | Where does each law require attainment and where may a comparison outlive the true solution? |
-| Compose the operations | `kick_bound`, `History.balance`, `History.variation_le_cost`, `History.switchOff` | Does the price use the discount just before each kick? Does the tail bound include all action already spent? |
-| Pass to the force | `ForcedOn.increment`, `Arc.reserve_of_budget`, `forced_of_discount`, `forced_of_budget` | Which inequality holds along a supplied prefix and which result constructs a path? |
-| Change the past | `Arc.disturbance_iff`, `Arc.replay`, `replays_of_budget`, `forcedValue_pos_iff`, `forcedSwitchOff_pos_iff` | Can we fix the original flow before the choice of intervention, and what exactly does each positive test certify? |
-| Compare with the schedules | `Mesh.track_edited`, `Mesh.edited_tendsto` | Is the jump placed at its prescribed time even when the partition misses it? |
-
-The 19 declarations above have passed an import and type check. This
-establishes a starting list. The first mathematical acceptance test
-is a standalone reading of sections 1 and 2
-followed by a derivation of the forced prefix estimate from their
-stated ingredients. If a missing assumption appears, return it to
-the section where its object was introduced. Keep the small client
-used to test each statement with the companion library.
+The [importing client](paper/Check.lean) follows all eight sections.
+Maintain it alongside the proof guide when a statement or its public
+name changes.
 
 ## The companion artifacts
 
-Keep one editable manuscript in `paper/`. Use reStructuredText and a
-reproducible PDF build following Toromi's layout. Check for missing
+Keep a single editable [Markdown manuscript](paper/A-PULSO.md) and use
+the [Pandoc and XeLaTeX builder](paper/build.py). Check for missing
 symbols, clipped mathematics and unresolved references. Limit the
 article build inputs to the manuscript sources and typography. Inspect
 the rendered links as well as the source. Maintain a separate library

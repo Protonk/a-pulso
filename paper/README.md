@@ -1,0 +1,86 @@
+# A pulso
+
+[Read the paper](A-PULSO.pdf) · [Edit the manuscript](A-PULSO.md) · [Inspect the statements](Check.lean)
+
+This is the first reading draft of *A pulso: What if we turned the force off?*
+The abstract is TBD. The mathematical argument runs through Section 8.
+Sections 9 and 10 are reserved for the demonstration and methodology.
+The manuscript contains the definitions and arguments. This directory
+also supplies a separate guide to the formal statements.
+
+## Read the argument
+
+The first question concerns the future available at an attained state.
+The next question changes one earlier intervention and keeps the force
+on its original clock. In Section 5 the observer loses the history
+before learning which intervention will change. In Section 8 the observer
+can ask for derivatives at a single instant. The information available to
+the observer changes between experiments.
+
+The only external mathematical input is [Toromi at
+`21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
+The [dependency](../lakefile.toml) pins the
+[formal library](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592/formal)
+at that revision. Its state, maximal flow, restart and comparison results
+enter directly.
+
+## Rebuild the reading copy
+
+From the repository root run
+
+```sh
+python3 paper/build.py
+```
+
+Use Python 3.9 or later, Pandoc and XeLaTeX. The checked build used
+Pandoc 3.12.1 and TeX Live 2026 with the standard Pandoc packages,
+`float`, Latin Modern and the regular, bold, oblique and bold oblique
+DejaVu Sans Mono TrueType faces. Put `pandoc` and `xelatex` on `PATH`.
+If XeLaTeX cannot find the faces by filename, set `TTFONTS` to their
+directory followed by the path separator, for example
+`export TTFONTS="/path/to/fonts:"` on Unix.
+
+The Markdown file is the single manuscript. The builder sets the print
+clock, derives the document ID from the source and layout, and makes two
+passes in a temporary directory. It rejects missing glyphs, overfull
+boxes and unresolved references. Rebuilding at fixed tool and font
+versions should leave `git diff -- paper/A-PULSO.pdf` empty.
+
+## Read the formal statements
+
+With the [project toolchain](../lean-toolchain) installed, run these
+commands from the root. The lattice estimate in Section 1 is imported
+explicitly by the client.
+
+```sh
+lake build
+lake build Toromi.LifetimeLatticeBound
+lake env lean -DwarningAsError=true paper/Check.lean
+```
+
+[Check.lean](Check.lean) prints signatures in section order. Use
+go-to-definition on any entry to inspect the proof. For the assumptions
+of an individual result, use `#print axioms` in place of `#check`.
+Replay the local modules with
+`lake env leanchecker -v APulso RestoreShear ActionLoop`.
+The client checks access to the declarations. Comparing the mathematical
+claims with their formal statements still requires reading both.
+
+| Section | Where to begin | What to check |
+| --- | --- | --- |
+| 1. The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. |
+| 2. A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. |
+| 2. Equations (1)–(3) | [Coast comparison](../APulso/TrackCoast.lean), [terminal tests](../APulso/Payoff.lean) | `trajectory_stopped` applies up to contact. `ForcedOn.coast_of_residual` proves arrival. `StableTest.coast_residual` allows failure. |
+| 3. A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
+| 3. Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |
+| 4. Schedules | [Split cell](../APulso/EditedMesh.lean), [limits](../APulso/MeshLimit.lean), [budget](../APulso/MeshBudget.lean) | Use `Mesh.track_edited` and `Tracks.realized_tendsto` on the eventually attained tail. `Mesh.replay_tendsto` gives the budget case. |
+| 5. What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. |
+| 6. What finite precision changes | [Obstruction](../APulso/Terminal.lean), [coarse bound](../APulso/Coarse.lean), [physical times](../APulso/Physical.lean), [continuous forces](../APulso/ContinuousMemory.lean) | `physical_reader` chooses the width before the history. `continuous_reader` only needs pointwise convergence for each question. The negative result concerns instantaneous kicks. |
+| 7. What a signed observation adds | [Strict comparison](../APulso/PlanarReading.lean), [return](../APulso/SignalReturn.lean), [trace](../APulso/SignalHistory.lean), [orders](../APulso/OneClock.lean) | The fixed profile cancels the direct vertical response. `Nine.simultaneous_return` chooses the profile after the kick to cancel the actual driven rows too. |
+| 8. What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_mixed` requires positive dates and equal limiting readings. Each repeated date supplies the next derivative. |
+| 8. When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
+
+The project also studies feedback forces, general eventual signs and
+other experiments. They are outside the argument of this draft. In
+particular Section 8 uses its own zero count. It does not assume a
+general asymptotic expansion of the unforced flow.
