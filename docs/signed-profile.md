@@ -1,6 +1,7 @@
 # Can a fixed kick miss the whole profile?
 
-Take the two wave orientations of Section 7, with the same kick in both.
+Take the two wave orientations of §1.7.4 of the [paper](../paper/A-PULSO.pdf),
+with the same kick in both.
 Allow the prescribed vertical velocity amplitude $a$ to change sign
 between the push $s$ and release $H$. Can the transverse replay give
 back exactly the horizontal shear at $H$ with $a$ nonzero in between?
@@ -11,7 +12,8 @@ All the $(1,m,0)$ vertical coefficients vanish, every tracer on the
 transported diagonal has zero vertical speed, or the fresh reading equals
 that of the horizontal shear. Each says exactly that the whole terminal
 velocity is the shear. The heights can still remember the journey.
-For a nonnegative nonzero profile ending at zero, a kick of four and
+For a profile nonnegative on $[s,H]$, positive somewhere on $[s,H)$
+and zero at $H$, a kick of four and
 $19(H-s)^2<8$, [`Nine.four_center`](../APulso/ThreadSeparation.lean)
 rules out this return by a single negative coefficient.
 
@@ -95,7 +97,7 @@ nonzero $Y_N$ feeds row $N+1$. The forward solve allows this leakage.
 
 ## Descent without a last row
 
-Section 9 of the [paper](../paper/A-PULSO.pdf) now proves the
+Steps §1.9.19 through §1.9.24 of the [paper](../paper/A-PULSO.pdf) prove the
 infinite descent directly. Keep one translated seed and start with
 a copy in every rescaled row. Form the next correction at row $j$
 by summing the derivative and double-step terms from all higher
@@ -112,7 +114,7 @@ input on a shorter interval.
 
 ## Two pulses that close the wave
 
-Use the clock of Section 9, with $p=e^{-t}$. A pulse in $(d,d+1)$
+Use the clock of §1.9.19, with $p=e^{-t}$. A pulse in $(d,d+1)$
 silences every vertical row of the transverse replay. The original
 wave still has amplitude $2p(t)J_d$ after the pulse, with
 $J_d=8\int_d^{d+1}p^2U_1>0$. This is the boundary condition left

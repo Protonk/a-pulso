@@ -1,10 +1,25 @@
 # Editorial plan for the a-pulso manuscript
 
-The [first reading draft](paper/A-PULSO.pdf) now contains the nine
-mathematical sections below. The abstract remains TBD. **Methodology**
-has a heading and a single status sentence. Keep conjectures, promises
-and pending proofs out of that section.
-This plan and the [proof guide](paper/README.md) stay outside the article.
+The [reading draft](paper/A-PULSO.pdf) has three independent starting
+points. Keep §0 to the organization and the page rule. §1 contains
+the Navier–Stokes problem and proof, §2 the demonstration and library,
+§3 methodology and practical replication, and §4 the sources. The
+abstract and methodology remain TBD. This plan and the
+[proof guide](paper/README.md) stay outside the article.
+
+## One step, one page
+
+The first page of §1 poses the problem and maps the nine groups below.
+Every subsequent page of §1 contains one numbered mathematical step.
+Place the group title with its first step. Give the reader the inputs
+needed to follow the argument and a conclusion the next page can use.
+If a proof runs long, split it where a new result becomes available.
+Leave unused space on a short page. Keep proof steps out of §§2–4.
+
+Use the same numbers and titles in [the importing client](paper/Check.lean).
+When one formal argument covers several pages, identify the relevant
+part of the proof for each page. The [builder](paper/build.py) checks
+the sequence of headings and the printed pages.
 
 ## The question that holds the paper together
 
@@ -47,30 +62,30 @@ result, restate the part applied and verify its hypotheses at that
 clock. Attach the relevant definitions and prior statements to each
 section during individual review.
 
-No other project, paper, working note, program, proof identifier,
-machine transcript or arithmetic run enters the article as a reference
-or source of evidence. Reconstruct arguments from the equations.
-Keep provenance and the claim-to-declaration map in the editorial
-material. An indispensable external result beyond the permitted
+Keep the mathematical argument of §1 independent of proof identifiers,
+code, numerical experiments and working notes. Reconstruct arguments
+from the equations. An indispensable external result beyond the permitted
 foundation requires a self-contained proof and verification, a narrower
-claim or exclusion. The methodology section inherits these rules.
+claim or exclusion. Use the library names and the demonstration in §2
+to help readers see the meaning of a claim. Give a practical example
+of checking a statement in §3. Keep the wider verification record out
+of the paper.
 
 ## Mathematical sequence
 
-| Section | What the section must establish |
+| Group | What the group must establish |
 | --- | --- |
-| 1. The question at a clock | State the projected equation, admissible fields and regularity. Distinguish attainment, fresh $G$, accumulated action $A$ and discounted $Q=e^{-A}G$. Introduce the exact unforced facts used below. |
-| 2. A coast and a kick | Derive the signed balance law, the discounted price of each change and the strict margin that pays for the entire unforced tail. Include a hand derivation showing why restoring a velocity can leave a different discount. |
-| 3. A force and a change of history | Define a prescribed continuous force and an edit at a physical time. Derive the disturbance equation. Prove the continuation test using the original suffix action. Give the separate construction from initial data and a force budget. Keep attainment separate from globality after switch-off. |
-| 4. From schedules to the forced experiment | Integrate the force on each cell. Price the pending impulse when an edit splits a cell. Prove convergence of the endpoint, action and fresh reading under the stated path hypotheses, then give the budget corollary. |
-| 5. What the future remembers | Derive the exact information in all continuation answers. Ask the retrospective question with the order of observation, erasure and intervention fixed. Exhibit matching original records with different edited fresh $G$ and explain the nonlinear transfer that survives return to rest. |
-| 6. What finite precision changes | Specify the reader's retained data, allowed interventions and error. Prove the obstruction from concentrated histories and the positive result under common short-interval action control. Keep the exact and approximate questions distinct. |
-| 7. What a signed observation adds | Derive the transported vertical equation and its observation from the full velocity. Show how the direct heat response can cancel after transferring a signal. State precisely which experiments vary amplitude, which vary observation time and which hold the force fixed. |
-| 8. What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
-| 9. Demonstration | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. |
-| 10. Methodology | Reserved for the future account of the method. |
+| §1.1 The question at a clock | State the projected equation, admissible fields and regularity. Distinguish attainment, fresh $G$, accumulated action $A$ and discounted $Q=e^{-A}G$. Introduce the exact unforced facts used below. |
+| §1.2 A coast and a kick | Derive the signed balance law, the discounted price of each change and the strict margin that pays for the entire unforced tail. Include a hand derivation showing why restoring a velocity can leave a different discount. |
+| §1.3 A force and a change of history | Define a prescribed continuous force and an edit at a physical time. Derive the disturbance equation. Prove the continuation test using the original suffix action. Give the separate construction from initial data and a force budget. Keep attainment separate from globality after switch-off. |
+| §1.4 From schedules to the forced experiment | Integrate the force on each cell. Price the pending impulse when an edit splits a cell. Prove convergence of the endpoint, action and fresh reading under the stated path hypotheses, then give the budget corollary. |
+| §1.5 What the future remembers | Derive the exact information in all continuation answers. Ask the retrospective question with the order of observation, erasure and intervention fixed. Exhibit matching original records with different edited fresh $G$ and explain the nonlinear transfer that survives return to rest. |
+| §1.6 What finite precision changes | Specify the reader's retained data, allowed interventions and error. Prove the obstruction from concentrated histories and the positive result under common short-interval action control. Keep the exact and approximate questions distinct. |
+| §1.7 What a signed observation adds | Derive the transported vertical equation and its observation from the full velocity. Show how the direct heat response can cancel after transferring a signal. State precisely which experiments vary amplitude, which vary observation time and which hold the force fixed. |
+| §1.8 What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
+| §1.9 Two threads and their velocities at release | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. Construct the two pulses giving identical velocities and a prescribed permanent height difference. |
 
-In section 3 prove the price inequality on an arbitrary **already
+In §1.3 prove the price inequality on an arbitrary **already
 attained prefix**. Obtain a common positive lower bound on its weight
 from the budget. Only then use local existence and continuation to
 reach the horizon. For replay, use the corresponding comparison on
@@ -81,7 +96,7 @@ Keep a list of unselected results outside the article. The feedback
 examples change what it means to replay a force. Include them only
 as an explicitly separate experiment if needed to delimit a claim.
 The general eventual-sign assertion needs analytic inputs still
-unproved here. The finite-mode result in section 8 uses its own
+unproved here. The finite-mode result in §1.8 uses its own
 zero count. Recovery of an arbitrary transverse profile by varying
 the intervention amplitude and reading only one signed value at the
 fixed horizon also remains open. Neither is a premise of this draft.
@@ -120,23 +135,23 @@ fixed horizon also remains open. Neither is a premise of this draft.
 * When a later section uses a coast under comparison, verify the strict
   arrival margin in (2). Equation (3) also works when arrival fails.
 * Keep the scheduled impulse anchored at the start of a split cell.
-  The approximation applies to each specified edit. In Section 6 the
+  The approximation applies to each specified edit. In §1.6 the
   recurring word must be chosen before the question.
-* In Section 7 distinguish the fixed profile from the profile selected
+* In §1.7 distinguish the fixed profile from the profile selected
   after the amplitude is known. Keep both separate from the finite
-  family of initial profiles in Section 8.
-* In Section 8 count a repeated date only if a new derivative is supplied.
+  family of initial profiles in §1.8.
+* In §1.8 count a repeated date only if a new derivative is supplied.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all nine sections.
+The [importing client](paper/Check.lean) follows all nine proof groups.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 
 ## The companion artifacts
 
 Keep a single editable [Markdown manuscript](paper/A-PULSO.md) and use
-the [Pandoc and XeLaTeX builder](paper/build.py). Check for missing
+the [Pandoc, XeLaTeX and Poppler builder](paper/build.py). Check for missing
 symbols, clipped mathematics and unresolved references. Limit the
 article build inputs to the manuscript sources and typography. Inspect
 the rendered links as well as the source. Maintain a separate library
@@ -144,7 +159,7 @@ guide and statement index so a downstream user can
 import the results without reconstructing the proof order.
 
 The [front page](https://protonk.github.io/a-pulso/) follows the two
-material threads of Section 9. Keep the [generator](examples/two_threads/build.py)
+material threads of §1.9. Keep the [generator](examples/two_threads/build.py)
 and [drawing](site/threads.js) aligned with the two lights in
 [the statement](APulso/ThreadMarkers.lean). Test the exposure from
 above, along the push and at the instant of release. Keep numerical

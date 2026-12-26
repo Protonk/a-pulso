@@ -4,12 +4,19 @@
 
 [**Watch Two threads**](https://protonk.github.io/a-pulso/) · [**Read the paper**](paper/A-PULSO.pdf) · [Editable manuscript](paper/A-PULSO.md) · [Proof guide and PDF build](paper/README.md)
 
-*A pulso* is a first reading draft. Sections 1–8 follow one question from
-a single change of velocity through continuous forcing, memory after
-erasure and recovery from signed observations. The abstract is **TBD**.
-Section 9 follows the two threads through switch-off. Section 10 is
-reserved for methodology.
-For the formal statements in paper order, open [the importing client](paper/Check.lean).
+The paper has three independent starting points.
+
+- **§1. The Navier–Stokes problem and proof.** From a single kick to
+  continuous forcing, memory after erasure and the motion of two
+  particles. Each numbered step occupies one page. Find its title in
+  [the Lean statements](paper/Check.lean).
+- **§2. Demonstration and library.** Follow the lights in the film,
+  then locate the theorems about their speeds.
+- **§3. Methodology and replication.** Build the library, verify a
+  claim or reproduce the demonstration.
+
+§0 gives the reading order and §4 the sources. The abstract and
+methodology remain **TBD**.
 
 ## Two threads
 
@@ -27,8 +34,8 @@ both flows have the same velocity. Their common reading is $e^{-8}$ at
 the push and $e^{-8/e}$ at the old finish.
 
 [One row suffices](APulso/ThreadSeparation.lean). For a kick of four,
-$19(H-s)^2<8$ and a nonnegative profile positive somewhere before
-$H$, the real vertical coefficient at $(1,0,0)$ ends strictly below
+$19(H-s)^2<8$ and a profile nonnegative on $[s,H]$ and positive somewhere
+on $[s,H)$, the real vertical coefficient at $(1,0,0)$ ends strictly below
 its original value. If the original wave ends at rest, the edited
 field therefore differs from the bare horizontal shear.
 [Three tests](APulso/TwoThreads.lean) characterize exact return to that
@@ -144,7 +151,7 @@ It also shows that a family of **full terminal velocities at $H$**
 already identifies the profile. The signed test at $H$ alone remains open.
 
 Can one **fixed** kick miss the entire terminal vertical field?
-[Yes, with a signed profile](APulso/EraseReturn.lean). Section 9 ends
+[Yes, with a signed profile](APulso/EraseReturn.lean). The proof in §1.9 ends
 with a second experiment. Start from rest, give the push of four at
 time zero, and fix any sufficiently late release. In both orientations
 the full velocity from release onward is exactly the same horizontal

@@ -2,25 +2,31 @@
 
 [Read the paper](A-PULSO.pdf) · [Edit the manuscript](A-PULSO.md) · [Inspect the statements](Check.lean)
 
-This is the first reading draft of *A pulso: What if we turned the force off?*
-The abstract is TBD. Section 9 gives the mathematics of the
-[Two threads demonstration](https://protonk.github.io/a-pulso/).
-Section 10 is reserved for methodology.
-The manuscript contains the definitions and arguments. This directory
-also supplies a separate guide to the formal statements.
+The introduction (§0) gives three independent ways into *A pulso*.
+Start at §1 for the problem and proof, §2 for the
+[Two threads demonstration](https://protonk.github.io/a-pulso/) and
+library, or §3 for practical verification and replication. The sources
+are in §4. The abstract and methodology remain TBD.
+
+The first page of §1 is a map. Each subsequent page in §1 contains one
+numbered proof step. The PDF bookmarks and the blue section numbers
+lead to those pages. Search [Check.lean](Check.lean) for the same number
+or title. For instance, §1.9.18 leads to the speed bounds for the two
+lights. Where a single formal proof spans several steps, comments point
+to the relevant parts of the proof.
 
 ## Read the argument
 
 The first question concerns the future available at an attained state.
 The next question changes one earlier intervention and keeps the force
-on its original clock. In Section 5 the observer loses the history
-before learning which intervention will change. In Section 8 the observer
+on its original clock. In §1.5 the observer loses the history
+before learning which intervention will change. In §1.8 the observer
 can ask for derivatives at a single instant. On the first $m+1$ odd modes
 the value and the first $m$ derivatives at any positive instant suffice.
 The limiting amplitude $L$ saves one derivative if supplied. The scale
 calculation concerns the separate task of prescribing responses at $L=0$.
 
-Section 9 follows the original crest and trough through a common push.
+§1.9 follows the original crest and trough through a common push.
 At switch-off their blue vertical speeds are strictly below $-1$ and
 above $1$, respectively. `Thread.markers` checks the two speeds.
 `Thread.marked_window` keeps the strict bounds on both sides of
@@ -30,7 +36,7 @@ The figures reported by the [renderer](../site/threads.js) are numerical
 illustrations. The [generator](../examples/two_threads/build.py) checks
 their refinement independently of the proof.
 
-Section 9 closes with a separate experiment. The sign-changing profile
+§1.9.19 begins a separate experiment. The sign-changing profile
 and late release in `Erase.two_pulses` give equal velocities and a
 prescribed difference in heights. Start with the fields of
 [`Separation`](../APulso/EraseReturn.lean) for the full statement.
@@ -51,24 +57,33 @@ From the repository root run
 python3 paper/build.py
 ```
 
-Use Python 3.9 or later, Pandoc and XeLaTeX. The checked build used
+Use Python 3.9 or later, Pandoc, XeLaTeX and Poppler. The checked build used
 Pandoc 3.12.1 and TeX Live 2026 with the standard Pandoc packages,
 `float`, Latin Modern and the regular, bold, oblique and bold oblique
-DejaVu Sans Mono TrueType faces. Put `pandoc` and `xelatex` on `PATH`.
+DejaVu Sans Mono TrueType faces. Put `pandoc`, `xelatex` and
+`pdftotext` on `PATH`.
 If XeLaTeX cannot find the faces by filename, set `TTFONTS` to their
 directory followed by the path separator, for example
 `export TTFONTS="/path/to/fonts:"` on Unix.
 
-The Markdown file is the single manuscript. The builder sets the print
-clock, derives the document ID from the source and layout, and makes two
-passes in a temporary directory. It rejects missing glyphs, overfull
-boxes and unresolved references. Rebuilding at fixed tool and font
-versions should leave `git diff -- paper/A-PULSO.pdf` empty.
+The Markdown file is the single manuscript. Use `##` for sections,
+`###` for groups and `####` for proof steps. A group in §1 begins
+immediately with its first step. Give each step a title, the inputs it
+uses and its conclusion. Split a long argument at a mathematical
+transition. Keep the headings in `Check.lean` in step with the manuscript.
+
+The builder links references such as §1.9.18, fills in both opening
+maps and checks the number of each step against the final printed page.
+It sets the print clock, derives the document ID from the source and
+layout, and makes two passes in a temporary directory. It rejects
+missing glyphs, overfull boxes and unresolved references. Rebuilding
+at fixed tool and font versions should leave
+`git diff -- paper/A-PULSO.pdf` empty.
 
 ## Read the formal statements
 
 With the [project toolchain](../lean-toolchain) installed, run these
-commands from the root. The lattice estimate in Section 1 is imported
+commands from the root. The lattice estimate in §1.1.4 is imported
 explicitly by the client.
 
 ```sh
@@ -77,7 +92,7 @@ lake build Toromi.LifetimeLatticeBound
 lake env lean -DwarningAsError=true paper/Check.lean
 ```
 
-[Check.lean](Check.lean) prints signatures in section order. Use
+[Check.lean](Check.lean) prints signatures in proof order. Use
 go-to-definition on any entry to inspect the proof. For the assumptions
 of an individual result, use `#print axioms` in place of `#check`.
 Replay the local modules with
@@ -85,34 +100,35 @@ Replay the local modules with
 The client checks access to the declarations. Comparing the mathematical
 claims with their formal statements still requires reading both.
 
-| Section | Where to begin | What to check |
+| Proof steps | Where to begin | What to check |
 | --- | --- | --- |
-| 1. The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. `Arc.of_coast` connects the unforced flow to the arc estimates. `restart_domain` and `restart_agrees` give the translated times and velocities. |
-| 2. A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. |
-| 2. Equations (1)–(3) | [Coast comparison](../APulso/TrackCoast.lean), [terminal tests](../APulso/Payoff.lean) | `trajectory_stopped` applies up to contact. `ForcedOn.coast_of_residual` proves arrival. `StableTest.coast_residual` allows failure. |
-| 3. A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
-| 3. Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |
-| 4. Schedules | [Split cell](../APulso/EditedMesh.lean), [limits](../APulso/MeshLimit.lean), [budget](../APulso/MeshBudget.lean) | Use `Mesh.track_edited` and `Tracks.realized_tendsto` on the eventually attained tail. `Mesh.replay_tendsto` gives the budget case. |
-| 5. What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. |
-| 6. Fixed horizon | [Padding with rest](../APulso/FixedHorizon.lean) | `Modes.no_fresh_memory_at` fixes $H$ before the width. The initial coast is public and moves the cut after the second kick to position 4. The edit date can still vary. |
-| 6. Both clocks | [Interior edit](../APulso/FixedClocks.lean), [horizon edit](../APulso/Physical.lean) | `Modes.no_fresh_memory_between` fixes the physical time $0<\tau<H$ and tests the edited run after the final coast. At $\tau=H$, `History.room.fresh_at_end` gives the answer from $b,d$ alone. |
-| 6. What finite precision changes | [Obstruction](../APulso/Terminal.lean), [coarse bound](../APulso/Coarse.lean), [physical times](../APulso/Physical.lean), [continuous forces](../APulso/ContinuousMemory.lean) | `physical_reader` chooses the width before the history. `continuous_reader` only needs pointwise convergence for each question. The negative result concerns instantaneous kicks. |
-| 7. Vertical scaling | [Rescaling](../APulso/VerticalScale.lean), [replays](../APulso/VerticalReplay.lean) | `vertical_on` takes a global planar coast and a vertical change of initial data and force. `Nine.transverse_all` gives arrival and positivity for every kick amplitude. The estimate for the driven rows in this section still uses a small kick. |
-| 7. What a signed observation adds | [Strict comparison](../APulso/PlanarReading.lean), [return](../APulso/SignalReturn.lean), [trace](../APulso/SignalHistory.lean), [orders](../APulso/OneClock.lean) | The fixed profile cancels the direct vertical response. `Nine.simultaneous_return` chooses the profile after the kick to cancel the actual driven rows too. |
-| 7. When one profile starts ahead | [Transfer bounds](../APulso/StripBound.lean), [first difference](../APulso/FirstDifference.lean) | `Nine.high_orders_positive` compares late orders. `Nine.first_difference` separates the two profiles at every sufficiently small nonzero kick. |
-| 8. What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_finite` uses $m+1$ positive dates. `identify_mixed` trades one for $L$. Each repeated date supplies the next derivative. |
-| 8. Sharpness | [Global shear experiments](../APulso/BandGlobal.lean), [finite data](../APulso/DateIdentification.lean) | `release_global` removes any bound on the vertical input. `identify_at_time` and `miss_one_fewer` show that $m+1$ preselected scalar derivative readings suffice with the stated orders and that $m$ never suffice without $L$. |
-| 8. When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
-| 9. The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. [`early_readings`](../APulso/TwoThreads.lean) distinguishes the two dates. |
-| 9. A test before choosing the particles | [Curvature](../APulso/Clamped.lean), [row bound](../APulso/ThreadRows.lean), [separation](../APulso/ThreadSeparation.lean) | `zero_of_prefix_curvature` gives the sign. `Nine.four_center` detects the change in row zero alone if $19(H-s)^2<8$. `Nine.rotate_four_window` compares the fresh readings for a return to rest. |
-| 9. Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TwoThreads.lean) | `Thread.profile_opposite` allows arbitrary dates and heights. `Thread.terminal_tests` characterizes exact return to the shear by the rows, the thread or the fresh reading. `Thread.two_threads` follows them past switch-off. `rise_mirror` and `height_mirror` give the reflection throughout the replay. |
-| 9. The two lights | [Error](../APulso/ThreadDynamics.lean), [transfer](../APulso/ThreadBudget.lean), [tail](../APulso/RowBalance.lean), [quartics](../APulso/ThreadPolynomial.lean), [integral](../APulso/ThreadMoment.lean) | `row_balance` sums the inequalities over all rows. `Thread.departure_bound` gives the [weighted estimate](../APulso/ThreadDeparture.lean). |
-| 9. The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. `marked_window` keeps the unit bounds near release. `marked_coast` supplies the replay. No particular length of the interval is claimed. |
-| 9. A pulse in every row | [Weights](../APulso/EraseWeight.lean), [derivatives](../APulso/EraseJet.lean), [series](../APulso/EraseSeries.lean), [seed](../APulso/EraseBump.lean), [moments](../APulso/EraseMoment.lean) | `Erase.Seed.recursion` is (8) at $j=m+2$. `Erase.lower` and `Erase.upper` give (9) for the translated seed. Lean index $m$ represents $U_{m+1}$. |
-| 9. Closing the velocity | [Central rows](../APulso/EraseRows.lean), [identification](../APulso/EraseSystem.lean), [moving label](../APulso/EraseTrace.lean) | `Thread.rows_of_law` transfers bounded row solutions to the fluid. `Erase.System.follows` tests the velocity at the moving position in all three coordinates. |
-| 9. Two pulses | [Estimates](../APulso/EraseSignal.lean), [combination](../APulso/ErasePair.lean), [full paths](../APulso/EraseReturn.lean) | `Erase.opposite` compares the two retained heights after closure. `Erase.two_pulses` fixes the delay before prescribing the gap. `Erase.unit_gap` specializes to a visible separation on the torus. |
+| §1.1 The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. `Arc.of_coast` connects the unforced flow to the arc estimates. `restart_domain` and `restart_agrees` give the translated times and velocities. |
+| §1.2.1–3 A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. |
+| §1.2.4–6 Applying (1) to obtain (2) and (3) | [Coast comparison](../APulso/TrackCoast.lean), [terminal tests](../APulso/Payoff.lean) | `trajectory_stopped` applies up to contact. `ForcedOn.coast_of_residual` proves arrival. `StableTest.coast_residual` allows failure. |
+| §1.3.1–17 A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
+| §1.3.18–20 Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |
+| §1.4 Schedules | [Split cell](../APulso/EditedMesh.lean), [limits](../APulso/MeshLimit.lean), [budget](../APulso/MeshBudget.lean) | Use `Mesh.track_edited` and `Tracks.realized_tendsto` on the eventually attained tail. `Mesh.replay_tendsto` gives the budget case. |
+| §1.5 What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. |
+| §1.6.4 Fixed horizon | [Padding with rest](../APulso/FixedHorizon.lean) | `Modes.no_fresh_memory_at` fixes $H$ before the width. The initial coast is public and moves the cut after the second kick to position 4. The edit date can still vary. |
+| §1.6.5 Both clocks | [Interior edit](../APulso/FixedClocks.lean), [horizon edit](../APulso/Physical.lean) | `Modes.no_fresh_memory_between` fixes the physical time $0<\tau<H$ and tests the edited run after the final coast. At $\tau=H$, `History.room.fresh_at_end` gives the answer from $b,d$ alone. |
+| §1.6 What finite precision changes | [Obstruction](../APulso/Terminal.lean), [coarse bound](../APulso/Coarse.lean), [physical times](../APulso/Physical.lean), [continuous forces](../APulso/ContinuousMemory.lean) | `physical_reader` chooses the width before the history. `continuous_reader` only needs pointwise convergence for each question. The negative result concerns instantaneous kicks. |
+| §1.7.1–4 Vertical scaling | [Rescaling](../APulso/VerticalScale.lean), [replays](../APulso/VerticalReplay.lean) | `vertical_on` takes a global planar coast and a vertical change of initial data and force. `Nine.transverse_all` gives arrival and positivity for every kick amplitude. The estimate in §1.7.8 still uses a small kick. |
+| §1.7.5–7 Rows and symmetries | [Band uniqueness](../APulso/StripSilence.lean), [symmetries](../APulso/ThreadStrip.lean) | `Nine.RowSystem.unique` applies on a short interval. `Slice.Strip.silent` gives uniqueness for the bounded difference at any amplitude. `Thread.shape` applies this to the full vertical velocity. |
+| §1.7.8–15 What a signed observation adds | [Strict comparison](../APulso/PlanarReading.lean), [return](../APulso/SignalReturn.lean), [trace](../APulso/SignalHistory.lean), [orders](../APulso/OneClock.lean) | The fixed profile cancels the direct vertical response. `Nine.simultaneous_return` chooses the profile after the kick to cancel the actual driven rows too. |
+| §1.7.16–17 When one profile starts ahead | [Transfer bounds](../APulso/StripBound.lean), [first difference](../APulso/FirstDifference.lean) | `Nine.high_orders_positive` compares late orders. `Nine.first_difference` separates the two profiles at every sufficiently small nonzero kick. |
+| §1.8.1–10 What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_finite` uses $m+1$ positive dates. `identify_mixed` trades one for $L$. Each repeated date supplies the next derivative. |
+| §1.8.11 Sharpness | [Global shear experiments](../APulso/BandGlobal.lean), [finite data](../APulso/DateIdentification.lean) | `release_global` removes any bound on the vertical input. `identify_at_time` and `miss_one_fewer` show that $m+1$ preselected scalar derivative readings suffice with the stated orders and that $m$ never suffice without $L$. |
+| §1.8.12–15 When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
+| §1.9.1–3 The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. [`early_readings`](../APulso/TwoThreads.lean) distinguishes the two dates. |
+| §1.9.4–8 A test before choosing the particles | [Curvature](../APulso/Clamped.lean), [row bound](../APulso/ThreadRows.lean), [separation](../APulso/ThreadSeparation.lean) | `zero_of_prefix_curvature` gives the sign. For a profile nonnegative on $[s,H]$ and positive somewhere on $[s,H)$, `Nine.four_center` detects the change in row zero alone if $19(H-s)^2<8$. `Nine.rotate_four_window` compares the fresh readings for a return to rest. |
+| §1.9.9–11 Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TwoThreads.lean) | `Thread.profile_opposite` allows arbitrary dates and heights. `Thread.terminal_tests` characterizes exact return to the shear by the rows, the thread or the fresh reading. `Thread.two_threads` follows them past switch-off. `rise_mirror` and `height_mirror` give the reflection throughout the replay. |
+| §1.9.12–17 The two lights | [Error](../APulso/ThreadDynamics.lean), [transfer](../APulso/ThreadBudget.lean), [tail](../APulso/RowBalance.lean), [quartics](../APulso/ThreadPolynomial.lean), [integral](../APulso/ThreadMoment.lean) | `row_balance` sums the inequalities over all rows. `Thread.departure_bound` gives the [weighted estimate](../APulso/ThreadDeparture.lean). |
+| §1.9.18 The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. `marked_window` keeps the unit bounds near release. `marked_coast` supplies the replay. No particular length of the interval is claimed. |
+| §1.9.19–24 A pulse in every row | [Weights](../APulso/EraseWeight.lean), [derivatives](../APulso/EraseJet.lean), [series](../APulso/EraseSeries.lean), [seed](../APulso/EraseBump.lean), [moments](../APulso/EraseMoment.lean) | `Erase.Seed.recursion` is (8) at $j=m+2$. `Erase.lower` and `Erase.upper` give (9) for the translated seed. Lean index $m$ represents $U_{m+1}$. |
+| §1.9.25–26 Closing the velocity | [Central rows](../APulso/EraseRows.lean), [identification](../APulso/EraseSystem.lean), [moving label](../APulso/EraseTrace.lean) | `Thread.rows_of_law` transfers bounded row solutions to the fluid. `Erase.System.follows` tests the velocity at the moving position in all three coordinates. |
+| §1.9.27–30 Two pulses | [Estimates](../APulso/EraseSignal.lean), [combination](../APulso/ErasePair.lean), [full paths](../APulso/EraseReturn.lean) | `Erase.opposite` compares the two retained heights after closure. `Erase.two_pulses` fixes the delay before prescribing the gap. `Erase.unit_gap` specializes to a visible separation on the torus. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
-particular Section 8 uses its own zero count. It does not assume a
+particular §1.8 uses its own zero count. It does not assume a
 general asymptotic expansion of the unforced flow.

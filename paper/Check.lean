@@ -5,8 +5,11 @@ import RestoreShear
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
 
--- 1. The question at a clock and the unforced inputs
+-- §1.1.1. The problem at an attained instant
+-- For the row equation defining an arc see §1.3.1.
 #check Toromi.SuccessorProcedure.State
+
+-- §1.1.2. Start a new clock at switch-off
 #check Toromi.Lifetime.observable
 #check Toromi.Lifetime.observable_pos_iff_global
 #check Toromi.Lifetime.weights_vanish_at_breakdown
@@ -15,36 +18,62 @@ Each check prints the statement including its hypotheses. -/
 #check Toromi.MaximalFourier.restart_agrees
 #check Toromi.Lifetime.action_split
 #check Toromi.Lifetime.observable_restart
+#check APulso.coast_h3
+#check APulso.observable_eq_one_iff
+
+-- §1.1.3. The price of a residual
 #check Toromi.Lifetime.observable_lipschitz
 #check Toromi.Lifetime.observable_residual
+
+-- §1.1.4. Pair the two transport terms
 #check Toromi.Lifetime.LatticeBound.lattice_sum
 #check Toromi.GlobalControl.wiener_interpolation
 #check Toromi.GlobalControl.wiener_mixed
-#check Toromi.GlobalControl.self_integrated
+
+-- §1.1.5. Integrate the difference of two arcs
+-- The first statement prices a residual against an unforced arc.
+-- The second covers two arcs under the same force (§1.3.5).
+#check Toromi.Lifetime.difference_integrated
+#check APulso.Arc.difference_integrated
+
+-- §1.1.6. Stop at the first contact
 #check Toromi.Lifetime.stopped_discount
 #check Toromi.Lifetime.trajectory_stopped
-#check APulso.coast_h3
-#check APulso.observable_eq_one_iff
+
+-- §1.1.7. Small initial mass pays for the entire coast
+#check Toromi.GlobalControl.self_integrated
 #check APulso.small_nonincreasing
 #check APulso.small_dissipation
 #check APulso.quadratic_tail
+
+-- §1.1.8. Calibrate the reading on one wave
 #check APulso.HeatLine.coast
 #check APulso.HeatLine.reading
 
--- 2. The accumulated price, the advance budget and tests at a join
+-- §1.2.1. Keep the signed changes
 #check APulso.History
 #check APulso.kick_bound
 #check APulso.History.balance
 #check APulso.History.bound_by_variation
 #check APulso.History.variation_le_cost
+
+-- §1.2.2. A guarantee before the first instruction
 #check APulso.History.switchOff
 #check APulso.History.extend_of_budget
 #check APulso.schedule_of_budget
+
+-- §1.2.3. Restore the photograph
 #check APulso.Example.restore
+
+-- §1.2.4. Ensure that a coast reaches its end
+#check APulso.ForcedOn.coast_of_residual
+
+-- §1.2.5. Test the far end even if arrival is uncertain
 #check APulso.StableTest
 #check APulso.coastValue
-#check APulso.ForcedOn.coast_of_residual
 #check APulso.StableTest.coast_residual
+
+-- §1.2.6. Carry the test backwards through a list
 #check APulso.StableTest.coast
 #check APulso.StableTest.kick
 #check APulso.payoff
@@ -52,184 +81,359 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.payoff_lipschitz
 #check APulso.payoff_residual
 
--- 3. Estimate an attained prefix, continue it, then edit it
+-- §1.3.1. Prescribe the force and choose the edit
 #check APulso.Arc
+
+-- §1.3.2. Price the part already travelled
 #check APulso.ForcedOn.increment
 #check APulso.ForcedOn.switchOff
+
+-- §1.3.3. Reserve a kick before choosing it
 #check APulso.Arc.reserve_of_budget
+
+-- §1.3.4. Recover the equation for a disturbance
 #check APulso.Arc.disturbance_iff
-#check APulso.Arc.difference_integrated
+
+-- §1.3.5. Compare two paths under the same force
 #check APulso.Arc.compare
 #check APulso.Arc.unique
+#check APulso.Disturbance.unique
+
+-- §1.3.6. A local time from bounds at order three
+-- The local theorem uses §§1.3.7–1.3.9.
+#check APulso.Forced.linear_bound
+#check APulso.forced_local
+
+-- §1.3.7. Integrate the smoothed product
 #check Toromi.MildRestart.kernel
 #check Toromi.TimeDuhamel.integrate_estimate
+
+-- §1.3.8. Construct the local solution at order three
 #check Toromi.TimeDuhamel.local_fixed_point
+
+-- §1.3.9. Restart from every point of the local solution
 #check APulso.Forced.persistence
 #check APulso.Forced.restart
-#check APulso.forced_local
+
+-- §1.3.10. Join two comparison estimates
 #check APulso.Tracks.append
+
+-- §1.3.11. Change the target discount for one coast
 #check APulso.ForcedOn.tracks_coast
+
+-- §1.3.12. Measure the impulse held for a cell
 #check APulso.Primitive.increment_bounds
+
+-- §1.3.13. Subtract the impulse still due
 #check APulso.Arc.track_segment
+
+-- §1.3.14. Approximate an attained arc by a schedule
+-- APulso.Arc.approximations supplies the histories used in §1.3.15.
+-- For convergence along those histories see APulso.Mesh.observations in §1.4.4.
+#check APulso.Arc.approximations
+
+-- §1.3.15. Bound the strong norm at an attained endpoint
 #check APulso.Mesh.h3_paid
 #check APulso.Arc.h3_paid
+
+-- §1.3.16. Continue under a uniform lower bound
 #check APulso.forced_of_discount
 #check APulso.forced_of_budget
+
+-- §1.3.17. Reach the horizon from an original arc
 #check APulso.Arc.replay
 #check APulso.Arc.response
-#check APulso.Disturbance.unique
+
+-- §1.3.18. Keep the attainment test separate
 #check APulso.forcedEndpoint
 #check APulso.forcedValue_pos_iff
 #check APulso.forcedSwitchOff_pos_iff
 #check APulso.forcedValue_restart
+
+-- §1.3.19. Transport a stable test under a force
+-- Arc.observable_gap compares the two discounted readings.
+-- Arc.weighted_observable_gap puts one discount on the difference of fresh readings.
 #check APulso.StableTest.force
-#check APulso.StableTest.edit_bound
 #check APulso.Arc.observable_gap
+#check APulso.Arc.weighted_observable_gap
+
+-- §1.3.20. Reserve one edit at any date
+#check APulso.StableTest.edit_bound
 #check APulso.replays_of_budget
 
--- 4. Integrated impulses and a prescribed physical clock
+-- §1.4.1. Insert an edit into the partition
 #check APulso.Mesh.edited
+
+-- §1.4.2. Carry the unpaid impulse through the edit
 #check APulso.offset_jump
 #check APulso.Mesh.track_edited
+
+-- §1.4.3. Convergence of the fresh reading
 #check APulso.Mesh.edited_rate
 #check APulso.Mesh.edited_limit
 #check APulso.Tracks.realized_tendsto
 #check APulso.Mesh.edited_tendsto
+
+-- §1.4.4. Read the action inside a cell
 #check APulso.Mesh.accrued_gap
 #check APulso.Mesh.observations
+
+-- §1.4.5. Run every partition under the budget
 #check APulso.Mesh.realize_budget
 #check APulso.Mesh.replay_tendsto
 
--- 5. The public record, a common intervention and a surviving low row
+-- §1.5.1. Recover exactly the velocity and the action
 #check APulso.History.probe_eq_weight_iff
 #check APulso.History.future_eq_iff
 #check APulso.History.recover_iff
+
+-- §1.5.2. Ask one question after erasing the instructions
+-- Modes.terminal_table in §1.5.7 gives the answers for this record.
 #check APulso.Modes.publicRecord
-#check APulso.Modes.longTurn_record
+
+-- §1.5.3. Give many directions the same record
 #check APulso.Modes.exists_oblique
+#check APulso.Modes.longTurn_record
+
+-- §1.5.4. Select one direction with a kick
+#check APulso.Modes.terminal_attained
 #check APulso.Modes.resonance_same
 #check APulso.Modes.resonance_other
+
+-- §1.5.5. Control the residual on the entire second coast
 #check APulso.Transfer.forced
+
+-- §1.5.6. Bound the price uniformly over continuations
+-- Use payoff_residual and payoff_lipschitz from §1.2.6.
+-- Modes.endpoint in §1.5.7 uses Modes.closing for the final kick.
+#check APulso.Modes.closing
+
+-- §1.5.7. Recover the fresh answer after any wait
 #check APulso.ForcedOn.fresh_wait
 #check APulso.Modes.endpoint
-#check APulso.Modes.terminal_attained
 #check APulso.Modes.terminal_table
 
--- 6. One message before every question
-#check APulso.approxWithBits_iff
+-- §1.6.1. Reserve an edit before writing the message
 #check APulso.History.room.attainedAt
 #check APulso.History.room.fresh_at_stamp
-#check APulso.History.room.fresh_at_end
+
+-- §1.6.2. Decide which histories can share a word
+#check APulso.approxWithBits_iff
+
+-- §1.6.3. Defeat every finite width at one tolerance
+-- The first half of Modes.fresh_scale gives the coarse bound of §1.6.6.
 #check APulso.Modes.no_fresh_memory
 #check APulso.Modes.fresh_scale
+
+-- §1.6.4. Fix the finishing time before the width
 #check APulso.Modes.ReturnsAt
 #check APulso.Modes.AfterRest.record
 #check APulso.Modes.AfterRest.fresh
 #check APulso.Modes.finish_at
 #check APulso.Modes.no_fresh_memory_at
+
+-- §1.6.5. Fix both the edit and the finish
 #check APulso.Modes.Around
 #check APulso.Modes.Around.edit_date
 #check APulso.Modes.Around.fresh_at
 #check APulso.Modes.wait_resolution
 #check APulso.Modes.no_fresh_memory_between
-#check APulso.Modes.coarse_memory
+#check APulso.History.room.fresh_at_end
+
+-- §1.6.6. Answer at coarser tolerance with one constant
 #check APulso.History.quadratic_edit
+#check APulso.Modes.coarse_memory
 #check APulso.Modes.return_concentration
+
+-- §1.6.7. Bound the action on every short interval
+-- See physical_reader in §1.6.16 for the positive assertion.
+#check APulso.History.concentration_of_no_memory
+
+-- §1.6.8. Keep the exact time of the intervention
 #check APulso.Modes.clock_gap
+
+-- §1.6.9. Remove the discount from a comparison
 #check APulso.probe_fresh_gap
+
+-- §1.6.10. Move a fixed kick through the schedule
 #check APulso.commute_coast_param
 #check APulso.History.insertedQ_displacement_tail
+
+-- §1.6.11. Let the kick evolve by itself
 #check APulso.History.mixed
+
+-- §1.6.12. Choose a time from the kick alone
 #check APulso.regularizing_time
+
+-- §1.6.13. Decide what the message must supply
 #check APulso.History.replacement
+
+-- §1.6.14. Make a finite catalogue of kicks
 #check APulso.wiener_catalogue
+
+-- §1.6.15. Encode the marked cuts in one finite word
 #check APulso.window_reader
+
+-- §1.6.16. Use the same reader at all physical times
 #check APulso.message_of_finite_tests
 #check APulso.physical_reader
-#check APulso.History.concentration_of_no_memory
+
+-- §1.6.17. Transfer the action bound to fine schedules
 #check APulso.History.eventually_window
+
+-- §1.6.18. Choose the message before taking the limit
 #check APulso.StableReader.limit_partial
 #check APulso.continuous_reader
+
+-- §1.6.19. Supply a common modulus from the force budget
 #check APulso.Arc.action_modulus
 #check APulso.reader_of_budget
 
--- 7. A vanishing observation and its transferred effect
+-- §1.7.1. Keep the difference vertical
 #check APulso.Arc.planar
 #check APulso.Arc.vertical_difference
 #check APulso.Vertical.nonlinear_eq
+
+-- §1.7.2. Scale only the vertical input
 #check APulso.Arc.vertical_scale
 #check APulso.observable_pos_of_arcs
 #check APulso.observable_pos_verticalScale
 #check APulso.forced_of_vertical
 #check APulso.vertical_on
+
+-- §1.7.3. Compare fresh readings by orthogonality
 #check APulso.observable_pos_of_planar
 #check APulso.observable_lt_of_planar
+
+-- §1.7.4. Replay one push in two orientations
 #check APulso.Nine.parallel
 #check APulso.Nine.parallel_positive
 #check APulso.Nine.transverse_all
+
+-- §1.7.5. Identify the two driven rows
 #check APulso.Nine.change_system
 #check APulso.Nine.test_fourier
-#check APulso.Nine.test_accuracy
+
+-- §1.7.6. Uniqueness in a whole band of rows
+-- RowSystem.unique assumes |ε| (H − τ) < 1. At arbitrary amplitude the
+-- bounded difference vanishes by Slice.Strip.silent. See also Thread.rows_of_law in §1.9.26.
+#check APulso.Slice.Strip.silent
 #check APulso.Nine.RowSystem.unique
+
+-- §1.7.7. Recover two complex coefficients from one real number
+-- The smallness condition in driven_rows is absent from Thread.shape below.
 #check APulso.Nine.driven_rows
+#check APulso.Thread.shape
+
+-- §1.7.8. Bound the difference from direct heat response
+#check APulso.Nine.test_accuracy
+
+-- §1.7.9. Read the transferred signal in rows zero and two
 #check APulso.Nine.return_identity
 #check APulso.Nine.return_accuracy
 #check APulso.Nine.side_accuracy
+
+-- §1.7.10. Cancel the direct response while retaining a transfer
 #check APulso.Nine.returnPulse_moment
 #check APulso.Nine.returnPulse_separation
 #check APulso.Nine.independent_rows
+
+-- §1.7.11. Cancel both actual driven rows at a prescribed kick
 #check APulso.Nine.simultaneous_return
+
+-- §1.7.12. What the shared observations cannot determine
 #check APulso.Nine.no_reader_with_rows
+
+-- §1.7.13. Recover the profile from a signed trace
 #check APulso.Nine.test_history_iff
+
+-- §1.7.14. Read the coefficients by varying the kick
 #check APulso.Nine.RowSystem.order_error
 #check APulso.Nine.one_clock_iff
-#check APulso.Nine.high_orders_positive
-#check APulso.Nine.first_difference
+
+-- §1.7.15. Defeat a finite list of terminal experiments
 #check APulso.Nine.Pulse.miss_finite_tests
 
--- 8. Finite silence, recovery with multiplicities and the collapsing scale
+-- §1.7.16. Bound what a later crossing can undo
+-- Nine.Spread.late_bound supplies the upper bound in the proof of high_orders_positive (§1.7.17).
+#check APulso.Nine.Spread.late_bound
+
+-- §1.7.17. Preserve the sign of the earlier signal at high orders
+#check APulso.Nine.high_orders_positive
+#check APulso.Nine.first_difference
+
+-- §1.8.1. What the slabs measure
+-- In still_example (§1.8.2) set K = N = 1 and use m for the distance to the initial rows.
+
+-- §1.8.2. Delay the first visible derivative
 #check APulso.Slice.Chain.quiet_iff
 #check APulso.Slice.Chain.jet_formula
 #check APulso.Slice.still_example
-#check APulso.Slice.Band.current
+
+-- §1.8.3. Fix the wind before choosing the input modes
 #check APulso.Slice.Band.shear_global
 #check APulso.Slice.Band.pair_global
 #check APulso.Slice.Late.release_global
-#check APulso.SlowMode.center_limit
+
+-- §1.8.4. Prove that the limiting amplitude exists
+#check APulso.Slice.Band.current
 #check APulso.Slice.Current.unique
+#check APulso.SlowMode.center_limit
+
+-- §1.8.5. Write the observations as linear functions of the input
 #check APulso.Slice.Exact.evolves
 #check APulso.Slice.Exact.auxiliary
+#check APulso.Slice.Late.release_derivative
+
+-- §1.8.6. Invert every leading square block
 #check APulso.Slice.Current.across_gap
-#check APulso.Slice.Current.pivot_bound
+
+-- §1.8.7. Turn a stationary fitted coefficient into a zero
 #check APulso.Slice.Exact.Frame.transfer
+
+-- §1.8.8. Read the zeros supplied by the endpoints
+#check APulso.Slice.Current.pivot_bound
+
+-- §1.8.9. Carry a repeated date through the fits
 #check APulso.Slice.Exact.Evolves.rows_of_jets
 #check APulso.Slice.Exact.Frame.fit_zeros
+
+-- §1.8.10. Count the zeros and recover the input
 #check APulso.Slice.Exact.Transfer.odd_zero_with_repeats
 #check APulso.Slice.Exact.Transfer.odd_zero_finite
 #check APulso.Slice.Exact.zero_test_with_repeats
-#check APulso.Slice.Late.identify_mixed
 #check APulso.Slice.Exact.zero_test_finite
+#check APulso.Slice.Late.identify_mixed
 #check APulso.Slice.Late.identify_finite
 #check APulso.Slice.Late.identify_at_time
-#check APulso.Slice.Late.release_derivative
+
+-- §1.8.11. Fit a nonzero invisible input inside the budget
+#check APulso.Slice.Late.release_price
+#check APulso.Slice.Late.release_box
+#check APulso.Slice.Late.coeff_bound
 #check APulso.Slice.Late.miss_one_fewer
+
+-- §1.8.12. Choose one scale for every target at fixed dates
 #check APulso.Slice.Late.table_det
 #check APulso.Slice.Late.at_dates
-#check APulso.Slice.Late.release_price
 #check APulso.Slice.Late.explicit_dates
+
+-- §1.8.13. Turn nearby dates into derivatives
 #check APulso.Slice.Late.jet_det
 #check APulso.Coalescing.weights_limit
 #check APulso.Coalescing.scaled_iff
+
+-- §1.8.14. Find the surviving direction in the inverse
 #check APulso.Slice.Late.design_limit
 #check APulso.Slice.Late.design_coordinates
 #check APulso.Slice.Late.design_iff
-#check APulso.Slice.Late.release_box
-#check APulso.Slice.Late.coeff_bound
+
+-- §1.8.15. Prove the sharp power of the spacing
 #check APulso.Slice.Late.commonScales
 #check APulso.Slice.Late.scale_bounds
 #check APulso.Slice.Late.scale_order
 
--- 9. Two threads
+-- §1.9.1. Two drives give the same labeled motion
 #check APulso.Thread.P_deriv
 #check APulso.Thread.a_deriv
 #check APulso.Thread.a'_cont
@@ -238,83 +442,147 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.original_follows
 #check APulso.Thread.original_returns
 #check APulso.Thread.position_at_push
+
+-- §1.9.2. Integrating the paths after the push
 #check APulso.Thread.blue_at_push
 #check APulso.Thread.gold_follows
 #check APulso.Thread.blue_follows
 #check APulso.Thread.same_overhead
+
+-- §1.9.3. Cutting both drives at the push
 #check APulso.Thread.early_arc
 #check APulso.Thread.early_follows
 #check APulso.Thread.same_velocity
 #check APulso.Thread.different_heights
 #check APulso.Thread.gold_eq_early_iff
 #check APulso.Thread.early_readings
+
+-- §1.9.4. The equation for the central coefficient
+-- In ThreadRows.lean, dF and dD give the equations used in four_negative (§1.9.8).
+
+-- §1.9.5. Removing the unknown slope
+-- See tail_bound and prefix_bound in the same proof in ThreadRows.lean.
+
+-- §1.9.6. How far away a negative peak must be
 #check APulso.chord_bound
+
+-- §1.9.7. A clamped start forces a positive finish or silence
 #check APulso.zero_of_prefix_curvature
+
+-- §1.9.8. One coefficient orders the two fresh readings
 #check APulso.Nine.RowSystem.four_negative
 #check APulso.Nine.four_center
 #check APulso.Nine.rotate_four_window
 #check APulso.Nine.RowSystem.four_detect
 #check APulso.Nine.rotate_four
 #check APulso.Thread.separation
-#check APulso.Thread.shape
+
+-- §1.9.9. Can the thread miss the field?
+#check APulso.Thread.Shape.opposite
+#check APulso.Thread.profile_opposite
+#check APulso.Thread.blue_opposite
+#check APulso.Thread.at_switch
+
+-- §1.9.10. Three tests for return to the shear
+#check APulso.Thread.terminal_tests
+
+-- §1.9.11. Recover one half of the moving thread from the other
 #check APulso.Thread.blue_mirror
 #check APulso.Thread.rise_mirror
 #check APulso.Thread.height_mirror
-#check APulso.Thread.Shape.opposite
-#check APulso.Thread.profile_opposite
-#check APulso.Thread.terminal_tests
-#check APulso.Thread.blue_opposite
-#check APulso.Thread.blue_coasts
-#check APulso.Thread.at_switch
-#check APulso.Thread.two_threads
+
+-- §1.9.12. Locating the two lights in phase
+-- ThreadLights.lean uses this estimate in positioning.
+#check APulso.Thread.decay_bounds
+
+-- §1.9.13. The error seen from the trough
+-- See weighted_error and error_estimate in ThreadLights.lean (§1.9.18).
 #check APulso.Thread.blue_trough
+
+-- §1.9.14. Moving the observation weights back through the rows
+-- ThreadBudget.lean uses the differential inequality in row_cost.
 #check APulso.Thread.departure_law
+
+-- §1.9.15. Summing without a boundary term
 #check APulso.row_balance
+#check APulso.Thread.transfer_budget
+
+-- §1.9.16. Two polynomial weights
 #check APulso.Thread.u_bound
 #check APulso.Thread.v_bound
 #check APulso.Thread.q_bound
-#check APulso.Thread.transfer_budget
+
+-- §1.9.17. Evaluating the weighted impulse
 #check APulso.Thread.moment
+
+-- §1.9.18. The signs persist through switch-off
 #check APulso.Thread.departure_bound
 #check APulso.Thread.lights_of_departure
+#check APulso.Thread.blue_coasts
+#check APulso.Thread.two_threads
 #check APulso.Thread.markers
 #check APulso.Thread.marked_window
 #check APulso.Thread.marked_coast
 
--- Exact pulses in the infinite transverse system
+-- §1.9.19. One velocity and two permanent heights
+-- For the recurrence (8) see Seed.recursion in §1.9.23. The result is two_pulses in §1.9.30.
+
+-- §1.9.20. Weights for the infinite descent
 #check APulso.Erase.W_next
 #check APulso.Erase.W_drop
+
+-- §1.9.21. Paying for a time derivative
 #check APulso.Erase.link_bound
+#check APulso.Erase.Controlled.step
+
+-- §1.9.22. Starting with one smooth pulse
 #check APulso.Erase.valid
+
+-- §1.9.23. Solving all the row equations at once
+-- Lean index m represents U at index m+1.
 #check APulso.Erase.Seed.solved
 #check APulso.Erase.Seed.recursion
+
+-- §1.9.24. The moments survive every correction
 #check APulso.Erase.mass_pos
 #check APulso.Erase.lower
 #check APulso.Erase.upper
 
+-- §1.9.25. The original wave left by a single pulse
 #check APulso.Erase.row_law
 #check APulso.Erase.zero_law
+#check APulso.Erase.wave_der
 #check APulso.Erase.wave_late
 #check APulso.Erase.remnant_pos
 #check APulso.Erase.remnant_cap
+
+-- §1.9.26. Identifying the constructed rows with the fluid
 #check APulso.Thread.rows_of_law
 #check APulso.Erase.System.rows
-#check APulso.Erase.System.combine
-#check APulso.Thread.Shape.at_zero
 #check APulso.Erase.System.follows
 #check APulso.Erase.System.terminal
+#check APulso.Erase.System.replay
+
+-- §1.9.27. What gold retains
 #check APulso.Erase.centre_lower
-#check APulso.Erase.blue_estimate
 #check APulso.Erase.gold_estimate
 #check APulso.Erase.displacement_late
+
+-- §1.9.28. What blue retains
+#check APulso.Thread.Shape.at_zero
+#check APulso.Erase.blue_estimate
+
+-- §1.9.29. Closing both velocities with the same two pulses
+#check APulso.Erase.System.combine
+#check APulso.Erase.closed
+#check APulso.Erase.Separation.coast
+#check APulso.Erase.Separation.fresh
+
+-- §1.9.30. Fix the dates before prescribing the distance
 #check APulso.Erase.dominates
 #check APulso.Erase.opposite
-#check APulso.Erase.closed
 #check APulso.Erase.heights
 #check APulso.Erase.prescribe
 #check APulso.Erase.changes_sign
-#check APulso.Erase.System.replay
-#check APulso.Erase.Separation.coast
-#check APulso.Erase.Separation.fresh
 #check APulso.Erase.two_pulses
 #check APulso.Erase.unit_gap

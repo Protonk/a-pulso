@@ -83,7 +83,7 @@
       <p>At release take the current velocity as the initial state of a new, unforced motion. Its lifetime reading <i>G</i> is positive exactly when that motion lasts forever. When we keep the drives until <i>t</i> = 1, both fluids reach that time and both unforced futures are global. Their readings at 1 satisfy</p>
       <p class="formula">0 &lt; <i>G</i><sub>blue</sub> &lt; <i>G</i><sub>gold</sub> = e<sup>−8/e</sup>.</p>
       <p>Cut at the push instead. Both fluids now start their coast with the same shear. Their common reading is e<sup>−8</sup> just after the push and e<sup>−8/e</sup> at <i>t</i> = 1. At that time the velocity agrees with the first gold replay. The height of the original trough still differs by 8/5.</p>
-      <p>The argument begins with one push. It follows a continuous force, asks what we can still learn after erasing the history, and ends with what a single instant can reveal.</p>
+      <p>Start with §1 for the proof, §2 for a guide to the film and library, or §3 to reproduce the experiment. Each step of the proof has its own page. In §1.9 the two lights lead to a further question. If the velocities agree forever after release, how far apart can the particles be?</p>
       <p class="citation"><cite>A pulso: What if we turned the force off?</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf">PDF</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">Manuscript</a></p>
     </section>
 
@@ -105,7 +105,7 @@
       <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/TwoThreads.lean">reflection</a> pairs each label <i>r</i> with π − <i>r</i> throughout the replay. They have opposite heights and opposite vertical speeds, so half the labels determine the thread.</p>
       <p>Could every light on the line miss the motion? For this family, all vertical speeds on the line vanish exactly when the whole velocity field has returned to the horizontal shear. The same condition characterizes equality with the shear’s fresh <i>G</i>. A <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadSeparation.lean">single signed Fourier coefficient</a> rules out that return here.</p>
       <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadLabels.lean">last statement</a> compares the two gold replays. From the old finishing time onward, even the complete velocities agree.</p>
-      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements by section</a></p>
+      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements by proof step</a></p>
     </section>
 
     <section id="reproduce">
