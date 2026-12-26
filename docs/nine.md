@@ -202,7 +202,7 @@ are numerical illustrations. The proofs above give the strict order.
 ## When the direct response cancels
 
 Can we prescribe a nontrivial excursion with both $\int_s^H a=0$ and
-$R=0$ and still separate the fresh readings? The present error bound
-then straddles zero. Start with [the row equations](../APulso/Crossing.lean).
-Trace the path from $m=0$ to $\pm1$ and back to $0$ or onward to $\pm2$.
-A single surviving second-order row would let us reuse planar comparison.
+$R=0$ and still separate the fresh readings? **Yes.** The
+[second-order response](signal-return.md) detects a surviving row
+at the original frequency. For each sufficiently small nonzero kick we
+can even arrange for both directly driven rows to vanish at the horizon.

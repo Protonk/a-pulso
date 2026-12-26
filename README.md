@@ -56,6 +56,19 @@ order of the two fresh readings.
 The forces can even vanish through the kick and have zero net impulse
 after it. Run `python3 -B examples/nine.py` for all three examples.
 
+## Can a signal vanish after it has moved something else?
+
+**Yes.** [After the signal returns to zero](docs/signal-return.md)
+follows a wave into two other Fourier rows. One fixed profile erases
+the direct heat response. For each sufficiently small nonzero kick,
+we can also choose a profile that erases both actual driven rows at
+the horizon. The fresh readings still differ.
+
+Keep the whole signed measurement through the replay and, within the
+transverse family, it identifies the original amplitude at every clock.
+Run `python3 -B examples/signal_return.py` to see the difference between
+the peak measurement and what comes home.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -231,6 +244,9 @@ The names below are in the `APulso` namespace.
 | [PlanarReading.lean](APulso/PlanarReading.lean) and [ReadingOrder.lean](APulso/ReadingOrder.lean) | `observable_lt_of_planar` strictly orders fresh readings from opening data. `observable_gap_of_wiener` retains a finite action gap. |
 | [Nine.lean](APulso/Nine.lean) and [Balanced.lean](APulso/Balanced.lean) | `Nine.pulse_separation` and `Nine.balanced_separation` exhibit attained replays with strictly different positive fresh readings. |
 | [NineRecord.lean](APulso/NineRecord.lean) | `Nine.no_reader` rules out exact recovery even with the signed suffix impulse and the entire prefix. |
+| [ReturnSignal.lean](APulso/ReturnSignal.lean) and [ReturnLimit.lean](APulso/ReturnLimit.lean) | `Nine.return_identity` gives the exact integral of the measured signal. `Nine.return_limit` and `Nine.side_limit` identify two second-order responses. |
+| [ReceivingRows.lean](APulso/ReceivingRows.lean) and [SignalReturn.lean](APulso/SignalReturn.lean) | `Nine.returnPulse_separation` fixes the profile first. `Nine.simultaneous_return` cancels the direct and measured signals for a given kick. |
+| [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
 | [MeshValue.lean](APulso/MeshValue.lean) | `Mesh.edited_uniform` proves convergence of discounted responses uniformly over finite continuations. |
@@ -288,6 +304,16 @@ import RestoreShear
 #check APulso.Nine.pulse_separation
 #check APulso.Nine.balanced_separation
 #check APulso.Nine.no_reader
+#check APulso.Nine.return_identity
+#check APulso.Nine.return_limit
+#check APulso.Nine.side_limit
+#check APulso.Nine.returnPulse_separation
+#print APulso.Nine.SignalReturn
+#print APulso.Nine.Simultaneous
+#check APulso.Nine.simultaneous_return
+#check APulso.Nine.no_reader_with_rows
+#check APulso.Nine.test_history_iff
+#check APulso.Nine.quiet_iff_carrier
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -322,6 +348,14 @@ import RestoreShear
 #print axioms APulso.Nine.pulse_separation
 #print axioms APulso.Nine.balanced_separation
 #print axioms APulso.Nine.no_reader
+#print axioms APulso.Nine.return_identity
+#print axioms APulso.Nine.return_limit
+#print axioms APulso.Nine.side_limit
+#print axioms APulso.Nine.returnPulse_separation
+#print axioms APulso.Nine.simultaneous_return
+#print axioms APulso.Nine.no_reader_with_rows
+#print axioms APulso.Nine.test_history_iff
+#print axioms APulso.Nine.quiet_iff_carrier
 EOF
 ```
 
@@ -331,9 +365,10 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-Can a kick still separate the fresh readings when the signed impulse
-and the [direct heat response](docs/nine.md#when-the-direct-response-cancels)
-both vanish? Look for a surviving row after two steps of transport.
+Fix one transverse profile and read its sine measurement only at the
+horizon. If the reading vanishes for [every sufficiently small signed
+kick](docs/signal-return.md#one-clock-and-many-kicks), must the profile
+vanish throughout the replay interval?
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
