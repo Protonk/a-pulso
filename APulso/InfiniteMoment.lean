@@ -29,8 +29,37 @@ structure FlatPair (t : ℝ) (x y : State) : Prop where
     observable (PeriodicIVP.flow.value x s) = observable (PeriodicIVP.flow.value y s) ∧
     meanRow 1 y s = -meanRow 1 x s
   signal : 0 < (meanRow 1 x t).im ∧ (meanRow 1 y t).im < 0
-  test : ∃ c : ℝ, 0 < c ∧ ∀ d : ℝ, |d| ≤ 1/8 →
-    AfterProbe x d (-(d*c)) ∧ AfterProbe y d (d*c)
+  test : ∃ c : ℝ, 0 < c ∧
+    (x.val (1,1,0) 2).im = -c ∧ (y.val (1,1,0) 2).im = c ∧
+    ∀ d : ℝ, |d| ≤ 1/8 → AfterProbe x d (-(d*c)) ∧ AfterProbe y d (d*c)
+
+theorem AfterProbe.ratio {x : State} {w d : ℝ} (h : AfterProbe x d w) :
+    Tendsto (fun s => (meanRow 1 (addKick x (probe d)) s).im / s) (𝓝[>] 0) (𝓝 w) := by
+  let f := meanRow 1 (addKick x (probe d))
+  have z : f 0 = 0 := h.2.1
+  have law : HasDerivWithinAt (fun s => (f s).im) w (Ici 0) 0 := by
+    apply (Complex.imCLM.hasFDerivAt.comp_hasDerivWithinAt 0 h.2.2).congr_deriv
+    change (Complex.I * (w:ℂ)).im = w
+    simp
+  rw [hasDerivWithinAt_iff_tendsto_slope] at law
+  have eq : Ici (0:ℝ) \ {0} = Ioi 0 := by ext; simp
+  rw [eq] at law
+  refine law.congr' (Eventually.of_forall fun s => ?_)
+  change slope (fun x => (f x).im) 0 s = (f s).im / s
+  rw [slope_def_field,z,Complex.zero_im,sub_zero,sub_zero]
+
+/-- Any sufficiently short positive delay works after the single probe.
+The clock may depend on the kick size. -/
+theorem FlatPair.after {x y : State} {t d : ℝ} (p : FlatPair t x y) (hd : 0 < d) (le : d ≤ 1/8) :
+    ∀ᶠ s : ℝ in 𝓝[>] 0, (meanRow 1 (addKick x (probe d)) s).im < 0 ∧
+      0 < (meanRow 1 (addKick y (probe d)) s).im := by
+  obtain ⟨c,cp,_,_,test⟩ := p.test
+  obtain ⟨a,b⟩ := test d (by rwa [abs_of_pos hd])
+  filter_upwards [self_mem_nhdsWithin,a.ratio.eventually (gt_mem_nhds (neg_lt_zero.mpr
+    (mul_pos hd cp))),b.ratio.eventually (lt_mem_nhds (mul_pos hd cp))]
+    with s hs left right
+  have sp : 0 < s := hs
+  exact ⟨by simpa using (div_lt_iff₀ sp).mp left,by simpa using (lt_div_iff₀ sp).mp right⟩
 
 namespace Band
 variable {f g : ℤ → ℂ} {hf : Band f} {hg : Band g} {t r : ℝ}
@@ -44,9 +73,12 @@ theorem flat_pair (sep : Apart f g) (small : minusOne (pair hf hg).val ≤ 5*(1/
   have rev := (price_ceiling (r := 1/64) le_rfl size).1
   have other := negative sep
   refine ⟨ht,quiet live sep,quiet rev other,same_price _ _,
-    fun _ h => reflect live rev h,⟨wave,?_⟩,-(g 1).im,neg_pos.mpr sign,fun d hd => ?_⟩
+    fun _ h => reflect live rev h,⟨wave,?_⟩,-(g 1).im,neg_pos.mpr sign,?_,?_,fun d hd => ?_⟩
   · rw [(reflect live rev ht.le).2.2,Complex.neg_im]
     exact neg_neg_of_pos wave
+  · simpa [rows,key,PeriodicIVP.flow.initial] using congrArg Complex.im (init hf hg 1 1)
+  · simpa [rows,key,PeriodicIVP.flow.initial] using
+      congrArg Complex.im (init hf (hg.scale (-1)) 1 1)
   have ax := probe_live _ small hd
   have ay := probe_live _ size hd
   have px := probed sep ax
