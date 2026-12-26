@@ -14,6 +14,11 @@ structure Arc (v : ℝ → State) (f : ℝ → Coeffs) (L U : ℝ) : Prop where
   equation : ∀ t ∈ Ico L U, ∀ k, HasDerivWithinAt (fun s => (v s).val k)
     (vectorField 1 (v t).val k + f t k) (Ici t) t
 
+theorem Arc.restrict {v : ℝ → State} {f : ℝ → Coeffs} {L H s t : ℝ}
+    (hv : Arc v f L H) (hs : L ≤ s) (ht : t ≤ H) : Arc v f s t :=
+  ⟨hv.regular.mono (Icc_subset_Icc hs ht),
+    fun x hx => hv.equation x ⟨hs.trans hx.1,hx.2.trans_le ht⟩⟩
+
 /-- Remove the impulse not yet delivered by the cell's closing kick. -/
 def offset (v P : ℝ → State) (c t : ℝ) : State :=
   stateDifference (v t) (stateDifference (P t) (P c))

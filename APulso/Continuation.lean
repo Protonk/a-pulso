@@ -82,7 +82,7 @@ theorem forced_of_discount (hs : s ∈ Icc 0 H)
         rw [← min_add_add_right]
         push_cast at near
         exact le_min (by linarith only [hδ]) (by linarith only [near])
-      obtain ⟨w,start,hw⟩ := hu.glue (hv.subarc le_rfl (le_min short ht.2)) cb bt meet.symm
+      obtain ⟨w,start,hw⟩ := hu.glue (hv.restrict le_rfl (le_min short ht.2)) cb bt meet.symm
       exact ⟨w,start.trans init,hw⟩
   obtain ⟨n,hn⟩ := exists_nat_gt ((H-s)/δ)
   exact run n H (right_mem_Icc.mpr hs.2) (by linarith only [(div_lt_iff₀ hδ).mp hn])

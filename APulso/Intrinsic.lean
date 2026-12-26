@@ -29,7 +29,7 @@ theorem Arc.nearby (hu : Arc u (fun x => (g x).val) τ H)
     ∃ v : ℝ → State, v τ = a ∧ Arc v (fun x => (g x).val) τ H := by
   apply forced_of_discount hτ cg a (sub_pos.mpr small)
   intro t ht v init hv
-  have e := (hu.subarc le_rfl ht.2).weight_lower hv ht.1
+  have e := (hu.restrict le_rfl ht.2).weight_lower hv ht.1
   rw [init] at e
   exact (sub_le_sub (hu.weight_prefix ht) le_rfl).trans e
 
@@ -39,7 +39,7 @@ theorem Arc.replay (hu : Arc u (fun x => (g x).val) 0 H)
     (cg : ContinuousOn (fun x => hilbert5 (g x)) (Icc 0 H)) (hτ : τ ∈ Icc 0 H)
     (d : State) (small : 3 * minusOne d.val < arcWeight u τ H) :
     ∃ v : ℝ → State, v τ = addKick (u τ) d ∧ Arc v (fun x => (g x).val) τ H := by
-  apply (hu.subarc hτ.1 le_rfl).nearby cg hτ
+  apply (hu.restrict hτ.1 le_rfl).nearby cg hτ
   simpa only [addKick,add_sub_cancel_left] using small
 
 /-- The disturbance exists on the entire suffix, with a bound at
@@ -52,14 +52,14 @@ theorem Arc.response (hu : Arc u (fun x => (g x).val) 0 H)
         |arcWeight (fun x => addKick (u x) (w x)) τ t - arcWeight u τ t| +
           3 * arcWeight u τ t * minusOne (w t).val ≤ 3 * minusOne d.val := by
   obtain ⟨v,init,hv⟩ := hu.replay cg hτ d small
-  have orig := hu.subarc hτ.1 le_rfl
+  have orig := hu.restrict hτ.1 le_rfl
   have e : (v τ).val - (u τ).val = d.val := by rw [init]; exact add_sub_cancel_left _ _
   refine ⟨fun x => stateDifference (v x) (u x), Subtype.ext e, orig.disturbance hv, ?_⟩
   intro t ht
   have eq : (fun x => addKick (u x) (stateDifference (v x) (u x))) = v :=
     funext fun _ => Subtype.ext (add_sub_cancel _ _)
   rw [eq]
-  have cmp := (orig.subarc le_rfl ht.2).compare (hv.subarc le_rfl ht.2) ht.1
+  have cmp := (orig.restrict le_rfl ht.2).compare (hv.restrict le_rfl ht.2) ht.1
     (by rw [e]; exact small.trans_le (orig.weight_prefix ht))
   rw [e] at cmp
   exact cmp

@@ -45,7 +45,7 @@ theorem Arc.replay_of_reserve (hu : Arc u (fun x => (g x).val) 0 H)
     lt_of_lt_of_le (by linarith only [high, hm, size]) (hu.weight_suffix hτ)
   obtain ⟨v,init,hv⟩ := hu.replay cg hτ d small
   refine ⟨v, init, hv, ?_⟩
-  have e := (hu.subarc hτ.1 le_rfl).observable_gap hv hτ.2
+  have e := (hu.restrict hτ.1 le_rfl).observable_gap hv hτ.2
   rw [init, show (addKick (u τ) d).val - (u τ).val = d.val from add_sub_cancel_left _ _] at e
   have gap := mul_le_mul_of_nonneg_left (abs_le.mp e).1 (arcWeight_pos u 0 τ).le
   have loss := mul_le_of_le_one_left (mul_nonneg (by norm_num : (0:ℝ) ≤ 3)

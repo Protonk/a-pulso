@@ -106,8 +106,8 @@ theorem forcedValue_restart (g : ℝ → State) (st : s ≤ t) (ht : t ≤ H) (�
     forcedValue g s H φ a = forcedValue g s t (forcedValue g t H φ) a := by
   by_cases live : ∃ u : ℝ → State, u s = a ∧ Arc u (fun x => (g x).val) s H
   · obtain ⟨u,init,hu⟩ := live
-    rw [hu.value (st.trans ht) init, (hu.subarc le_rfl ht).value st init,
-      (hu.subarc st le_rfl).value ht rfl, ← mul_assoc, hu.weight_mul le_rfl st ht le_rfl]
+    rw [hu.value (st.trans ht) init, (hu.restrict le_rfl ht).value st init,
+      (hu.restrict st le_rfl).value ht rfl, ← mul_assoc, hu.weight_mul le_rfl st ht le_rfl]
   rw [forcedValue_of_failure _ live]
   by_cases pre : ∃ u : ℝ → State, u s = a ∧ Arc u (fun x => (g x).val) s t
   · obtain ⟨u,init,hu⟩ := pre

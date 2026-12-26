@@ -78,7 +78,7 @@ theorem Arc.unique (hu : Arc u f s t) (hv : Arc v f s t) (init : u s = v s) :
   have zero : 3 * minusOne ((v s).val - (u s).val) = 0 := by
     rw [(minusOne_sub_eq_zero_iff _ _).mpr init.symm, mul_zero]
   have pos : 0 < arcWeight u s x := Real.exp_pos _
-  have cmp := (hu.subarc le_rfl hx.2).compare (hv.subarc le_rfl hx.2) hx.1 (zero.trans_lt pos)
+  have cmp := (hu.restrict le_rfl hx.2).compare (hv.restrict le_rfl hx.2) hx.1 (zero.trans_lt pos)
   have bound := (le_add_of_nonneg_left (abs_nonneg _)).trans (cmp.trans_eq zero)
   have le := nonpos_of_mul_nonpos_right bound (mul_pos (by norm_num) pos)
   exact ((minusOne_sub_eq_zero_iff _ _).mp (le_antisymm le (minusOne_nonneg _))).symm

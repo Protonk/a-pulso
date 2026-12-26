@@ -33,7 +33,7 @@ theorem h3_bound (hv : Arc v (fun x => (g x).val) 0 H)
     ‖hilbert3 (v x)‖ ≤ (A + K*H) / m^32 := by
   have lower := floor.trans (hv.weight_prefix hx)
   have sub : Icc 0 x ⊆ Icc 0 H := Icc_subset_Icc_right hx.2
-  have paid := (hv.subarc le_rfl hx.2).h3_paid hx.1 (cg.mono sub) (fun y hy => bound y (sub hy))
+  have paid := (hv.restrict le_rfl hx.2).h3_paid hx.1 (cg.mono sub) (fun y hy => bound y (sub hy))
   rw [sub_zero] at paid
   rw [le_div_iff₀ (pow_pos hm _), mul_comm]
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hm.le lower 32) (norm_nonneg _)).trans

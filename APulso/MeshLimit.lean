@@ -23,11 +23,6 @@ theorem meshError_tendsto (H F M t : ℝ) (fine : Tendsto size l (𝓝 0)) :
   simpa only [meshError,mul_zero,zero_mul] using
     (((fine.const_mul (cellRate H F M)).const_mul 5).mul_const t)
 
-theorem Arc.restrict {s t : ℝ} (hv : Arc v f 0 H) (hs : 0 ≤ s) (ht : t ≤ H) :
-    Arc v f s t :=
-  ⟨hv.regular.mono (Icc_subset_Icc hs ht),
-    fun x hx => hv.equation x ⟨hs.trans hx.1,hx.2.trans_le ht⟩⟩
-
 namespace Mesh
 
 theorem edited_limit (p : ∀ i, Mesh (size i) H) (fine : Tendsto size l (𝓝 0))

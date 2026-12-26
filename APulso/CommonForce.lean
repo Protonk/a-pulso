@@ -12,10 +12,6 @@ noncomputable section
 
 variable {u v : ℝ → State} {f : ℝ → Coeffs} {s t T : ℝ}
 
-theorem subarc (hu : Arc u f s t) {a b : ℝ} (ha : s ≤ a) (hb : b ≤ t) : Arc u f a b :=
-  ⟨hu.regular.mono (Icc_subset_Icc ha hb), fun x hx =>
-    hu.equation x ⟨ha.trans hx.1, hx.2.trans_le hb⟩⟩
-
 theorem shift (hu : Arc u f s t) : Arc (fun x => u (s+x)) (fun x => f (s+x)) 0 (t-s) := by
   have sub : MapsTo (fun x => s+x) (Icc 0 (t-s)) (Icc s t) :=
     fun x hx => ⟨le_add_of_nonneg_right hx.1, by linarith only [hx.2]⟩
@@ -96,7 +92,7 @@ private theorem compare_stopped (hu : Arc u f 0 T) (hv : Arc v f 0 T) (hT : 0 �
     dp.2 dq.2 (by
       intro a b ha ab hb
       simp only [add_zero]
-      exact (hu.subarc ha hb).difference_integrated (hv.subarc ha hb) ab)
+      exact (hu.restrict ha hb).difference_integrated (hv.restrict ha hb) ab)
   rw [abs_sub_comm]
   simp only [mul_zero, intervalIntegral.integral_zero, add_zero] at bound
   exact bound
@@ -115,7 +111,7 @@ private theorem compare_zero (hu : Arc u f 0 T) (hv : Arc v f 0 T) (hT : 0 ≤ T
   · have init : arcWeight u 0 0 = 1 := by simp [arcWeight]
     linarith only [small, lower 0 (left_mem_Icc.mpr hT), init]
   · intro x hx stop
-    have bound := (hu.subarc le_rfl hx.2).compare_stopped (hv.subarc le_rfl hx.2) hx.1 stop
+    have bound := (hu.restrict le_rfl hx.2).compare_stopped (hv.restrict le_rfl hx.2) hx.1 stop
     apply (mul_lt_mul_iff_right₀ (show 0 < arcWeight u 0 x from Real.exp_pos _)).mp
     linarith only [bound, small, lower x hx, abs_nonneg (arcWeight v 0 x - arcWeight u 0 x)]
 
