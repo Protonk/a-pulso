@@ -8,7 +8,71 @@ Adam (adam@adampunk.com)
 > \- Calvin, experimenting on boundary conditions.\
 > Bill Watterson, *Calvin and Hobbes*. October 7th, 1986
 
-## 1. The question at a clock
+## 0. Introduction
+
+Sections 1, 2 and 3 can be read independently. Begin with the
+question and its proof, the experiment and its library, or the
+instructions for reproducing the work.
+
+§1 The Navier–Stokes problem and proof
+
+§2 Demonstration and library
+
+§3 Methodology and replication
+
+§4 Sources
+
+**One step, one page.** The first page of §1 gives the problem
+and a map of the argument. Each subsequent page in §1 carries exactly
+one numbered step. For example, §1.3.2 means the second step of the
+third group. A longer proof continues under a new number at the
+next mathematical step. A short step leaves the rest of its page
+free.
+
+The numbers in the text lead to the corresponding pages. Numbers in
+parentheses refer to equations.
+
+## 1. The Navier–Stokes problem and proof
+
+At an instant of a forced motion, what would happen if we turned
+the force off?
+
+Take a regular velocity on the periodic three-dimensional domain.
+Prescribe a force as a function of the clock. At a specified time
+add a velocity increment and continue with that same force. Fix a
+time $H$ at which we want to make the observation.
+
+**The two questions.** Does the edited motion reach $H$? If so,
+what is the lifetime reading of the unforced motion started from
+the velocity there?
+
+We give conditions for reaching the observation, estimates for
+the change in the reading and a construction by discrete kicks.
+We then ask which of the answers survive the loss of the original
+history. In the last group we follow the particles, even after
+two velocity fields agree.
+
+§1.1 The question at a clock
+
+§1.2 A coast and a kick
+
+§1.3 A force and a change of history
+
+§1.4 From schedules to the forced experiment
+
+§1.5 What the future remembers
+
+§1.6 What finite precision changes
+
+§1.7 What a signed observation adds
+
+§1.8 What one instant can supply
+
+§1.9 Two threads and their velocities at release
+
+### 1.1. The question at a clock
+
+#### 1.1.1. The problem at an attained instant
 
 Stop the film at a frame in which the water is still. If we leave it alone from here on, it will stay still. Wind back a little. Give the water one push, let everything that was going to act on it act on it again, and stop at the same clock time. What will the water do if we leave it alone **now**?
 
@@ -16,20 +80,18 @@ We can answer the first question with a photograph of the velocity. We shall fin
 
 Fix a time $H\geq0$. Our prescription for the force uses the clock. We can play it twice, even when the second velocity differs from the first. We make no assumption that a strong solution continues to every requested date. For each run we first ask **did it reach $H$?** If so we can ask **would the unforced flow from there last forever?** A single real number at the attained state will answer the second question. Our separating examples will distinguish the *sizes* of the readings in cases where both unforced flows last forever.
 
-We start with a coast and a kick. Sections 3 and 4 let us keep a prescribed force running while we change one kick. In Sections 5 and 6 the film is taken away *before* we are told where to make that change. In Sections 7 and 8 we follow the motion of a single signed Fourier coefficient to see what one frame can hide and what one instant can reveal. Section 9 returns to the film. We follow the particles themselves through the push and into the unforced motion.
-
-### The velocity and the two clocks
-
 Work on $(\mathbb R/2\pi\mathbb Z)^3$ with normalized volume and viscosity one. A state is a real, mean-zero, divergence-free velocity of class $H^5$. Write $\xi=(x,y,z)$ and use $e_x,e_y,e_z$ for the coordinate unit vectors. In the expansion $u(\xi)=\sum_{k\in\mathbb Z^3}\widehat u(k)e^{ik\cdot\xi}$ call $k$ a key and its term a Fourier row. Opposite keys have conjugate coefficients and $k\cdot\widehat u(k)=0$. Count both members of each pair. Use Euclidean length for keys and coefficients. Write
 $$
  \|u\|_s^2=\sum_{k\ne0}|k|^{2s}|\widehat u(k)|^2,\qquad
  W_j(u)=\sum_{k\ne0}|k|^j|\widehat u(k)|.
 $$
-Thus $\|u\|_0$ is the root mean square speed. The mass $W_0$ is the sum of the coefficient lengths. Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. With projected force $f$ the equation is
+Thus $\|u\|_0$ is the root mean square speed. The mass $W_0$ is the sum of the coefficient lengths. Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. With projected force $f$ the Navier–Stokes equation is
 $$
  u'=\Delta u+B(u,u)+f,\qquad B(u,v)=-\Pi[(u\cdot\nabla)v].
 $$
 An **arc** on $[s,t]$ takes state values, is continuous there in $\|\cdot\|_3$, and satisfies this equation in every row by right derivatives on $[s,t)$. We can therefore join arcs that meet. A jump requires us to specify two states at the join.
+
+#### 1.1.2. Start a new clock at switch-off
 
 Use $t$ for the clock on the film. From a state $a$ let $S_h a$ be its unforced evolution for elapsed time $h$. This second clock starts at zero every time we pose the question. Write $T_a$ for the maximal unforced lifetime. The attained times are $0\leq h<T_a$. Put
 $$
@@ -44,15 +106,10 @@ Call $A$ the **action** and $q$ the **discount**. Actions add across successive 
 $$
  Q(t)=q_u(0,t)G(u(t)).
 $$
-On a path with jumps sum the actions of the pieces and keep the two fresh readings at a jump separate. A missing endpoint has no reading. A **terminal test** is a real function of the endpoint state. For estimates we shall sometimes multiply its value by the discount on arrival and assign zero on failure. We shall always retain the attainment question.
 
-### What we take from the unforced theory
+On a path with jumps sum the actions of the pieces and keep the two fresh readings at a jump separate. A missing endpoint has no reading.
 
-We use Toromi's *A two-sided certificate for a Navier–Stokes lifetime observable*\
-[at revision `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
-Here are the facts we need and the form of the comparison argument that will travel with us.
-
-Every state starts a unique maximal strong flow of positive lifetime. On each attained prefix it is an arc with $f=0$. For $0\le h<T_a$ and $s\ge0$, the restarted flow from $S_h a$ reaches $s$ exactly when $h+s<T_a$. In that case
+We use the following unforced laws from Toromi (§4). Every state starts a unique maximal strong flow of positive lifetime. On each attained prefix it is an arc with $f=0$. For $0\le h<T_a$ and $s\ge0$, the restarted flow from $S_h a$ reaches $s$ exactly when $h+s<T_a$. In that case
 $$
  S_s(S_h a)=S_{h+s}a,\qquad I_a(h+s)=I_a(h)+I_{S_h a}(s).
 $$
@@ -65,24 +122,34 @@ $$
 $$
 In particular the discount tends to zero at a finite maximal endpoint. At rest $G(0)=1$. Any nonzero state has positive $W_0$ on a short interval by continuity, so its reading is strictly below one.
 
-For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. The residual $\rho$ need only be given by its coefficients. Require a continuous nonnegative $r$ on $[0,h]$ that bounds every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. We call a bound on the error in the reading a **price**. The **residual price** $r$ bounds $W_{-1}(\rho)$ and must cover even frequencies missing from $V$. With $p(t)=q_V(0,t)$ the comparison laws are
+#### 1.1.3. The price of a residual
+
+Toromi's comparison laws (§4) allow us to use a reference motion even when we do not yet know how far the unforced motion will go. A bound on the error in the reading will be called a **price**.
+
+For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. The residual $\rho$ need only be given by its coefficients. Require a continuous nonnegative $r$ on $[0,h]$ that bounds every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. The **residual price** $r$ bounds $W_{-1}(\rho)$ and must cover even frequencies missing from $V$. With $p(t)=q_V(0,t)$ the comparison laws are
 $$
  \begin{aligned}
  |G(a)-G(b)|&\le 3W_{-1}(a-b),\\
  |G(a)-p(h)G(V(h))|&\le 3W_{-1}(a-V(0))+3\int_0^h p(t)r(t)\,dt.
  \end{aligned}
 $$
-Only the reference needs to reach $h$ in the second inequality. At a join where we change the next reference state, the first inequality charges three times the size of the change in $W_{-1}$, multiplied by the discount up to that join.
+Only the reference needs to reach $h$ in the second inequality.
 
-### What pays for the comparison
+Suppose one piece has ended with state $b$ and discount $p_*$, and the next piece starts from $c$. The first inequality charges for the change at the join,
+$$
+ p_* |G(c)-G(b)|\le 3p_* W_{-1}(c-b).
+$$
+The rest of the estimate on the second piece also carries the factor $p_*$, since successive discounts multiply. This is the price we shall pay when a kick separates the end of one piece from the beginning of the next.
 
-We give the local estimate in some detail because we shall change both the terminal question and the force. Toromi's lattice bound $\sum_{k\ne0}|k|^{-4}\le2519/150$ and Cauchy–Schwarz give $W_j(u)\le5\|u\|_{j+2}$ whenever the right side is finite. In particular $W_{-1},W_0,W_1$ are continuous on arcs and $W_0^2\le W_{-1}W_1$. The heat operator $e^{t\Delta}$ multiplies row $k$ by $e^{-t|k|^2}$. It contracts each of these norms and gains one Sobolev derivative at cost at most $t^{-1/2}$ for $t>0$, by bounding $\sqrt t\,|k|e^{-t|k|^2}$ by one.
+#### 1.1.4. Pair the two transport terms
 
-In row $k=l+m$ we can replace $m\cdot\widehat u(l)$ by $k\cdot\widehat u(l)$. Hence $W_{-1}(B(u,v))\le W_0(u)W_0(v)$. There is a useful saving when we take both orders together. Split the two input vectors into components parallel and perpendicular to $k$. After projection and division by $|k|$ the two terms have total length bounded by
+Toromi's lattice bound $\sum_{k\ne0}|k|^{-4}\le2519/150$ and Cauchy–Schwarz give $W_j(u)\le5\|u\|_{j+2}$ whenever the right side is finite. In particular $W_{-1},W_0,W_1$ are continuous on arcs and $W_0^2\le W_{-1}W_1$. The heat operator $e^{t\Delta}$ multiplies row $k$ by $e^{-t|k|^2}$. It contracts each of these norms and gains one Sobolev derivative at cost at most $t^{-1/2}$ for $t>0$, by bounding $\sqrt t\,|k|e^{-t|k|^2}$ by one.
+
+To price the nonlinearity, consider a row $k=l+m\ne0$. Since $l\cdot\widehat u(l)=0$, we can replace $m\cdot\widehat u(l)$ by $k\cdot\widehat u(l)$. Hence $W_{-1}(B(u,v))\le W_0(u)W_0(v)$. There is a useful saving when we take both orders together. Split the two input vectors into components parallel and perpendicular to $k$. After projection and division by $|k|$ the two terms have total length bounded by
 $$
  |u_\parallel||v_\perp|+|v_\parallel||u_\perp|\le |u||v|.
 $$
-Here the letters on the right denote the individual input vectors. Sum over the pairs. In particular
+Here the letters on the right denote the individual input vectors $\widehat u(l),\widehat v(m)$. Summing over the pairs gives the first bound below. Setting the two inputs equal gains a factor of one half for the self-interaction, which gives the second bound.
 $$
  \begin{aligned}
  W_{-1}(B(u,v)+B(v,u))&\le W_0(u)W_0(v),\\
@@ -90,47 +157,87 @@ $$
  \end{aligned}
 $$
 
-Suppose two arcs $U,V$ are defined on a common interval starting at zero. Their forces may share any common part. Let $r$ bound the remaining difference as above. Write
+#### 1.1.5. Integrate the difference of two arcs
+
+Suppose two arcs $U,V$ are defined on a common interval starting at zero. Their forces may share any common part. Let $r$ bound the remaining difference in the sense of §1.1.3. Write
 $$
  x=W_{-1}(U-V),\quad y=W_0(U-V),\quad z=W_1(U-V),\quad a=W_0(V).
 $$
-For all $s\le t$ in the interval,
+We claim that for all $s\le t$ in the interval
 $$
  x(t)+\int_s^t z\le x(s)+\int_s^t (ay+y^2/2+r).
 $$
-Indeed the heat term contributes $-|k|^2$ times each coefficient length to its right derivative. At a zero coefficient the derivative of the length from the right is the length of the derivative. Apply the preceding bounds to a finite sum, integrate its upper derivative inequality and increase the finite sets to all rows. The continuous masses dominate the integrals. This argument uses only the row equations for the difference.
+
+Write $w=U-V$ and let $b_k$ be the coefficient of the difference of the two nonlinear terms plus the difference of the forces. For $k\ne0$,
+$$
+ \partial^+ |\widehat w(k)|\le -|k|^2 |\widehat w(k)|+|b_k|.
+$$
+At a zero of the coefficient the derivative of the length from the right is the length of the derivative. Divide by $|k|$, take a finite sum and use §1.1.4 to bound the contribution of the $b_k$ by $ay+y^2/2+r$.
+
+A continuous function with upper right derivative bounded by a continuous $g$ increases by at most the integral of $g$. Subtract that primitive and an arbitrarily small positive linear slope. The result decreases immediately to the right of each clock before the endpoint, so its minimum on any closed subinterval occurs at the right endpoint. Now let the slope decrease to zero.
+
+Integrate the finite inequality this way and increase the finite sets to all rows. The continuous masses dominate the integrals. This proves the claim using only the row equations for the difference.
+
+#### 1.1.6. Stop at the first contact
+
+The estimate on the difference of the velocities must cover the change in the discount as well. Keep $x,y,z,a,r$ from §1.1.5.
 
 Let $q(t)=q_U(0,t)$ and $p(t)=q_V(0,t)$. While $x\le1/3$ throughout $[0,t]$, Toromi's stopped comparison gives
 $$
  |p(t)-q(t)|+3p(t)x(t)
  \le 3x(0)+3\int_0^t p r. \tag{1}
 $$
-To see the constant, put $D=|p-q|$. Its upper right derivative is at most $p(2ay+y^2)$ by the equations for the weights and $|W_0(U)-a|\le y$. The increment inequality for $x$ gives an upper right derivative bound for $D+3px$ of
-$$
- p(-3z+5ay+\tfrac52 y^2-3a^2x+3r)\le p(-z/12+3r),
-$$
-since $5ay\le3a^2x+25z/12$ and $y^2\le xz\le z/3$. Integrating proves (1). For clarity, a continuous function with upper right derivative bounded by a continuous $g$ increases by at most the integral of $g$. Subtract that primitive and an arbitrarily small positive linear slope. The result decreases immediately to the right of each clock before the endpoint, so its minimum on any closed subinterval occurs at the right endpoint. Now let the slope decrease to zero.
 
-For a single unforced flow put $X=W_{-1}$ and $Z=W_1$. Comparison with rest before discounting gives
+To see the constant, put $D=|p-q|$. Since $p'=-a^2p$ and $q'=-W_0(U)^2q$,
+$$
+ (p-q)'=-W_0(U)^2(p-q)+p\big(W_0(U)^2-a^2\big).
+$$
+The first term cannot increase $D$. The inequality $|W_0(U)-a|\le y$ bounds the upper right derivative of $D$ by $p(2ay+y^2)$, including at a zero of $D$. The increment bound of §1.1.5 gives the upper right derivative bound $-z+ay+y^2/2+r$ for $x$. Thus the upper right derivative of $D+3px$ is at most
+$$
+ p(-3z+5ay+\tfrac52 y^2-3a^2x+3r)\le p(-z/12+3r).
+$$
+Indeed $y^2\le xz\le z/3$ and $5ay\le5a\sqrt{xz}\le3a^2x+25z/12$. Integrating as in §1.1.5 proves (1), including the clock of first contact with $1/3$.
+
+#### 1.1.7. Small initial mass pays for the entire coast
+
+For a single unforced flow put $X=W_{-1}$ and $Z=W_1$. Use §1.1.5 with $U=S_\cdot a$, $V=0$ and $r=0$. Before discounting, comparison with rest gives
 $$
  X(t)+\int_s^t Z\le X(s)+\tfrac12\int_s^t W_0^2.
 $$
-If $X(0)=b\le1/3$, then up to first contact with one we have $X(t)+\frac12\int_0^t Z\le b$. This excludes contact, bounds the integral of $Z$ by $2b$ and gives $I(t)\le2b^2$ since $W_0^2\le bZ$. These estimates on attained prefixes imply globality and $1-G\le2b^2$. The same argument starting at any later time gives monotonicity of $X$.
 
-### A calibration
+Suppose $X(0)=b\le1/3$. Up to a first contact of $X$ with one, interpolation gives $W_0^2\le XZ\le Z$. Consequently
+$$
+ X(t)+\tfrac12\int_s^t Z\le X(s).
+$$
+Taking $s=0$ excludes contact. The inequality now holds on every attained prefix. It makes $X$ nonincreasing and gives $\int_0^t Z\le2b$. Interpolate again, now using $X\le b$, to obtain
+$$
+ I_a(t)=\int_0^t W_0^2\le b\int_0^t Z\le2b^2.
+$$
+By §1.1.2 the uniform action bound excludes finite breakdown. Taking the infimum of the discounts then gives
+$$
+ 1-G(a)\le 1-e^{-2b^2}\le 2b^2.
+$$
+We shall use the quadratic loss near rest when a linear price would be too large.
 
-A single pair of opposite keys $\pm k$ has zero self-transport. Both polarizations are perpendicular to $k$. The solution simply decays by $e^{-|k|^2h}$. Thus for a field $b$ supported on this pair,
+#### 1.1.8. Calibrate the reading on one wave
+
+Consider a state $b$ supported on a single pair of opposite keys $\pm k$. Both coefficient vectors are perpendicular to $k$. Every product in $(b\cdot\nabla)b$ therefore vanishes. The same holds after heat evolution, so the exact unforced solution for all $h\ge0$ is
+$$
+ S_h b=e^{-|k|^2h}b.
+$$
+The mass $W_0$ decays by this same factor. Integrate its square and use $W_{-1}(b)=W_0(b)/|k|$ to obtain
 $$
  I_b(h)=\frac{W_0(b)^2}{2|k|^2}(1-e^{-2|k|^2h}),\qquad
  G(b)=e^{-W_{-1}(b)^2/2}.
 $$
-For a cosine with real vector amplitude $c$ the sum of the two coefficient lengths is $|c|$. The same is true for a sine. The formula for $G$ also covers a combination of polarizations on the same pair.
 
-## 2. A coast and a kick
+For a cosine with real vector amplitude $c$, each coefficient is $c/2$. A sine has the same two lengths. Thus $W_0=|c|$ in either case, and the formula for $G$ also covers a combination of polarizations on the same pair.
+
+### 1.2. A coast and a kick
+
+#### 1.2.1. Keep the signed changes
 
 There are two instructions. To **coast** for $h\ge0$ from $u$, check $h<T_u$, move to $S_h u$ and add $I_u(h)$ to the action. To **kick** by a state $d$, add it to $u$ at the current clock and leave the action unchanged. A list is a prescription. A history is a list that has actually run from its initial state. A cut records a position in the list, even if several instructions share a clock.
-
-### A balance and a guarantee
 
 Start at $a$ with zero action. End at $b$ with action $A$ and discount $p=e^{-A}$. At kick $i$ call the two states $u_i^-,u_i^+$, the increment $d_i$ and the discount $p_i$. It includes every coast up to the kick. Write $\Delta_i=p_i(G(u_i^+)-G(u_i^-))$. Then
 $$
@@ -140,27 +247,57 @@ $$
  C=3\sum_i p_i W_{-1}(d_i).
  \end{aligned}
 $$
-Indeed the fresh reading grows by the reciprocal of the new discount factor on a coast, by restart. Thus $Q$ stays constant there. Telescope over the kicks and apply the Lipschitz estimate. A kick and its immediate inverse cancel in the signed sum. The price charges for both.
+Indeed a coast from $u$ with prior discount $p_*$ gives
+$$
+ p_* e^{-I_u(h)}G(S_h u)=p_*G(u)
+$$
+by restart (§1.1.2). Thus $Q$ stays constant there. At each kick it changes by exactly $\Delta_i$. Telescope over the kicks and apply §1.1.3 with $u_i^+-u_i^-=d_i$. A kick and its immediate inverse cancel in the signed sum. The price charges for both.
 
-If $m=G(a)-C>0$, then $pG(b)\ge m$ and the entire unforced future from $b$ is available. For **every** $\sigma\ge0$,
+#### 1.2.2. A guarantee before the first instruction
+
+The price $C$ in §1.2.1 uses all the discounts along a history. First see what it buys at the end of an **attained** history from $a$ to $b$, of total action $A$ and discount $p=e^{-A}$.
+
+If $m=G(a)-C>0$, then $pG(b)\ge m$ by the balance. Hence $G(b)>0$ and the entire unforced future from $b$ is available. For **every** $\sigma\ge0$,
 $$
  m\le pG(b)\le e^{-A-I_b(\sigma)},\qquad A+I_b(\sigma)\le-\log m.
 $$
-This pays for the action already spent as well. There is a useful advance guarantee. If $3\sum_i W_{-1}(d_i)<G(a)$, every prescribed finite list with those kicks and nonnegative coast lengths runs to completion. Each attained prefix has paid at most this sum with the factor three, since its discounts are at most one. So at any stage a next coast is available by the preceding bound. Induction starts with the empty prefix.
 
-### Restore the photograph
+Now start with just a list of instructions. Suppose the kicks satisfy
+$$
+ 3\sum_i W_{-1}(d_i)<G(a).
+$$
+For any nonnegative coast lengths the finite list runs to completion. Indeed every attained prefix has paid at most the displayed sum, since its discounts are at most one. The argument above gives a global unforced future at the end of that prefix. Thus any next coast is available, and a kick can always be added. Induction starts with the empty prefix.
 
-Let $a=e_y\cos x$. Its fresh reading is $e^{-1/2}$. Coast for $h>0$. The amplitude is now $e^{-h}$ and the discount is
+#### 1.2.3. Restore the photograph
+
+Let $a=e_y\cos x$. By §1.1.8 its fresh reading is $e^{-1/2}$. Coast for $h>0$. The amplitude is now $e^{-h}$ and the discount is
 $$
  p=\exp[-(1-e^{-2h})/2].
 $$
-Add $(1-e^{-h})a$. The photograph is exactly the initial one. The discounted reading is now $p e^{-1/2}$. In particular
+Just before the kick, the fresh reading is $\exp(-e^{-2h}/2)$, whose product with $p$ is the initial reading.
+
+Now add $(1-e^{-h})a$. The photograph is exactly the initial one. The discounted reading is now $p e^{-1/2}$. The kick has $W_{-1}$ size $1-e^{-h}$. Its signed change is $(p-1)e^{-1/2}$ and its price is $3p(1-e^{-h})$. By §1.2.1,
 $$
  0<(1-p)e^{-1/2}\le3p(1-e^{-h}).
 $$
 We can see both readings in one return. Fresh $G$ has come back. Discounted $Q$ has lost the amount on the left.
 
-### Testing at the far end of a coast
+#### 1.2.4. Ensure that a coast reaches its end
+
+Take $V,p,r$ as in §1.1.3 on $[0,h]$ and start a true coast at $a$. Put $x(t)=W_{-1}(S_t a-V(t))$ where defined and $q(t)=e^{-I_a(t)}$. Define the price
+$$
+ E=3x(0)+3\int_0^h p r.
+$$
+If the price is less than the discount retained by the reference, the coast exists all the way to $h$ and we can compare both velocities there.
+$$
+ E<p(h)\quad\Longrightarrow\quad
+ h<T_a,\qquad |q(h)-p(h)|+3p(h)x(h)\le E. \tag{2}
+$$
+Indeed $3x(0)\le E<p(h)\le1$. Apply §1.1.6 while $x\le1/3$, using the residual of the reference to bound the difference of forces. At a first contact with $1/3$ on the common interval, the left side of (1) would be at least the reference discount there, hence at least $p(h)$. Its right side is at most $E$. So (1) holds throughout the common interval and $q\ge p(h)-E>0$. Failure at or before $h$ would force $q$ to tend to zero by §1.1.2. This proves (2).
+
+#### 1.2.5. Test the far end even if arrival is uncertain
+
+A **terminal test** is a real function of the endpoint state. For estimates we discount its value on arrival and assign zero on failure. We always retain the attainment question.
 
 Call a test $\phi$ **stable** if it takes values in $[0,1]$ and
 $|\phi(a)-\phi(b)|\le3W_{-1}(a-b)$. Both $G$ and the constant one qualify. For $h\ge0$ define
@@ -171,26 +308,30 @@ $$
  0,&h\ge T_a .
  \end{cases}
 $$
-Take $V,p,r$ as in Section 1 on $[0,h]$ and start a true coast at $a$. Put $x(t)=W_{-1}(S_t a-V(t))$ where defined and $q(t)=e^{-I_a(t)}$. Define the price
-$$
- E=3x(0)+3\int_0^h p r.
-$$
-The following is the reason we can use a comparison path to build the very next piece of a history.
-$$
- E<p(h)\quad\Longrightarrow\quad
- h<T_a,\qquad |q(h)-p(h)|+3p(h)x(h)\le E. \tag{2}
-$$
-Indeed $x(0)<1/3$. At a first contact with $1/3$ on the common interval, the left side of (1) would be at least the reference discount there, hence at least $p(h)$. Its right side is at most $E$. So (1) holds throughout the common interval and $q\ge p(h)-E>0$. Failure at or before $h$ would force $q$ to tend to zero. This proves (2).
 
-**Residual comparison with a terminal test.** Without any smallness condition,
+Use the reference $V$ and $p,r,x,q,E$ of §1.2.4. For **every** stable test, with no smallness condition on the price,
 $$
  |K_h\phi(a)-p(h)\phi(V(h))|\le E. \tag{3}
 $$
-At a first contact with $1/3$, (1) bounds *both* current weights by $E$, since $|p-q|+p\ge\max(p,q)$. The same is true at the start if $x(0)\ge1/3$. Subsequent answers lie between zero and those weights. With no contact and a missing endpoint, pass to the limit at failure in (1) to obtain $p(h)\le E$. Otherwise both fields arrive and the left side of (3) is at most $|q(h)-p(h)|+3p(h)x(h)$, by adding and subtracting $p(h)\phi(S_h a)$.
+At a first contact with $1/3$, (1) bounds *both* current weights by $E$, since $|p-q|+p\ge\max(p,q)$. The same is true at the start if $x(0)\ge1/3$. Subsequent answers lie between zero and those weights. With no contact and a missing endpoint, pass to the limit at failure in (1) to obtain $p(h)\le E$. With no contact and both fields present, the left side of (3) is at most $|q(h)-p(h)|+3p(h)x(h)$, by adding and subtracting $p(h)\phi(S_h a)$.
 
-It follows that $K_h\phi$ is itself stable. Compare with the coast from the other input if it arrives, interchanging the inputs as needed. Two failures give equal extended values. A common kick preserves stability by translation. For any finite remaining list $C$, let $J_C(a)$ be its final discounted $G$ starting from $a$ with discount one, extended by zero on failure. Start with $G$ at the end of the list. Reading backwards, a coast applies $K_h$ to the current test and a kick translates its input. Thus $J_C$ is stable **for every list**. In (3) we can use $J_C$ as the terminal test. A long sequence of later interventions still costs just three times the original discrepancy. This is where we use a price for a join to reason about changing the past.
+#### 1.2.6. Carry the test backwards through a list
 
-## 3. A force and a change of history
+Given a stable $\phi$, the test $K_h\phi$ is itself stable. It takes values in $[0,1]$. To compare two initial states $a,b$, suppose the coast from $b$ reaches $h$. Use that coast as $V$ in (3) of §1.2.5. Its residual is zero, so
+$$
+ |K_h\phi(a)-K_h\phi(b)|\le3W_{-1}(a-b).
+$$
+If only the coast from $a$ arrives, interchange the inputs. Two failures give equal extended values. A common kick preserves stability by translation.
+
+For any finite remaining list $C$, let $J_C(a)$ be its final discounted $G$ starting from $a$ with discount one, extended by zero on failure. Start with $G$ at the end of the list. Reading backwards, a coast applies $K_h$ to the current test and a kick translates its input. Thus $J_C$ is stable **for every list**. In particular,
+$$
+ |J_C(a)-J_C(b)|\le3W_{-1}(a-b).
+$$
+In (3) we can use $J_C$ as the terminal test. A long sequence of later interventions still costs just three times the original discrepancy. This is where we use a price for a join to reason about changing the past.
+
+### 1.3. A force and a change of history
+
+#### 1.3.1. Prescribe the force and choose the edit
 
 Let $H\geq 0$ and prescribe a state-valued force $f$ on $[0,H]$,
 continuous in $H^5$. The force at any date is fixed before we
@@ -198,7 +339,7 @@ choose an intervention. Write
 $$
 \mathcal N(a)=\Delta a+B(a,a),\qquad X(a)=W_{-1}(a).
 $$
-As in Section 1 an arc $u$ takes state values on its closed
+As in §1.1.1 an arc $u$ takes state values on its closed
 interval $[s,t]$, is continuous in $\|\cdot\|_3$ and satisfies
 $\partial_r^+ u_k(r)=\mathcal N(u(r))_k+f_k(r)$ for $s\leq r<t$,
 where $u_k(r)=\widehat{u(r)}(k)$ and likewise for the other
@@ -218,7 +359,7 @@ We first derive two estimates on intervals already reached. One
 will let us construct $u$ from a budget. The other will let us
 construct $v$ given $u$.
 
-### The price on an attained prefix
+#### 1.3.2. Price the part already travelled
 
 Suppose $u$ has reached $b\leq H$ from $x$ at zero. For
 $0\leq s\leq t\leq b$,
@@ -226,7 +367,7 @@ $$
 |Q_u(t)-Q_u(s)|
 \leq 3\int_s^t q_u(0,r)X(f(r))\,dr.
 $$
-Indeed, use the residual comparison of Section 1 starting from
+Indeed, use the residual comparison of §1.1.3 starting from
 $u(s)$ with reference path $h\mapsto u(s+h)$ on $[0,t-s]$.
 The initial error is zero. The residual is $f(s+h)$ and its price
 $X(f(s+h))$ is continuous, nonnegative and bounds every finite sum
@@ -246,11 +387,15 @@ $$
 A_u(0,t)+I_{u(t)}(h)\leq-\log(G(x)-C_t).
 $$
 
+#### 1.3.3. Reserve a kick before choosing it
+
+Before constructing a solution we can bound the discount of every prefix that does exist. Let $x$ be the initial state at time zero and let $f$ be the force prescribed through $H$.
+
 Fix $m>0$ and $R\geq0$. We will call
 $$
 3\left(\int_0^H X(f(r))\,dr+R\right)\leq G(x)-m
 $$
-the *force budget*. On every attained prefix the preceding estimate
+the *force budget*. On every attained prefix the price in §1.3.2
 gives
 $$
 q_u(0,t)\ \geq\ Q_u(t)\ \geq\ m+3R .
@@ -260,10 +405,12 @@ nonnegativity of the price let us use the full force integral in
 the second. This gives a single lower bound before we know whether
 $H$ is attained.
 
-### What the original velocity does
+The term $3R$ will be available for one kick with $X(d)\le R$ at a date of our choosing. We have yet to show that the forced evolution can reach that date.
+
+#### 1.3.4. Recover the equation for a disturbance
 
 Let $u,v$ be two arcs on $[s,t]$ receiving the same force. Subtract
-their equations. For $w=v-u$ we obtain
+their equations. For the disturbance $w=v-u$ we obtain
 $$
 \partial_r^+ w=\Delta w+B(u,w)+B(w,u)+B(w,w)
 $$
@@ -274,12 +421,18 @@ The original velocity transports $w$, and $w$ transports the
 original velocity. These terms retain the signs of the fields
 after the prescribed force has cancelled.
 
+In particular we may pose the replay problem using just $u$ on $[\tau,H]$ and the increment $d$. Every solution of the disturbance equation with the indicated regularity gives an edited path, and subtracting $u$ recovers that solution. The size of $u$ will control the comparison of the two paths. To calculate $w$ the equation uses $u$ itself.
+
+#### 1.3.5. Compare two paths under the same force
+
+Take $u,v$ on $[s,t]$ with the same force and put $w=v-u$ as in §1.3.4.
+
 Set $p(r)=q_u(s,r)$ and $q(r)=q_v(s,r)$. Whenever
 $3X(w(s))<p(t)$, we have for all $r\in[s,t]$
 $$
 |q(r)-p(r)|+3p(r)X(w(r))\leq3X(w(s)).
 $$
-To see this, apply the stopped estimate (1) to the difference
+To see this, apply the stopped estimate (1) of §1.1.6 to the difference
 equation. The two arcs have the required continuity and their
 common force contributes zero residual to the difference. In
 particular, the nonlinear term in the difference has price at
@@ -290,18 +443,18 @@ be at least $p(r)\geq p(t)$, a contradiction. Continuity of
 $X(w)$ excludes a crossing without contact. With equal initial
 values this proves uniqueness on the common interval, since
 $X$ sees all nonzero modes and the mean is fixed. The converse
-above then gives uniqueness of the disturbance as well.
+in §1.3.4 then gives uniqueness of the disturbance as well.
 
-### A uniform time for the next step
+#### 1.3.6. A local time from bounds at order three
 
 We need two facts to turn a lower bound on the discount into
 existence. The first is a local construction from any state $a$
-at any start time $s$. Put $K=\sup_{[0,H]}\|f\|_3$. If
+at any start time $s\in[0,H]$. Put $K=\sup_{[0,H]}\|f\|_3$. If
 $\|a\|_3\leq L$ with $L\geq0$, let
 $$
 D=L+K,\qquad \delta=\frac{1}{[512(1+D)]^2}.
 $$
-An arc from $a$ reaches $\min(s+\delta,H)$. The length $\delta$
+Our goal through §1.3.9 is an arc from $a$ reaching $\min(s+\delta,H)$. The length $\delta$
 uses only the indicated bounds of order three, including when
 the norm of order five of $a$ is large.
 
@@ -322,8 +475,13 @@ since these conditions hold for all approximating sums.
 Work in the space of continuous paths in this subspace at order
 three, with norm $\|z\|_*=\sup_h\|z(h)\|_3$. This space is complete
 by uniform convergence and completeness of weighted square sums.
-We use Toromi's estimate for the ordered heat-smoothed product.
-For $b,c$ in this subspace and $\ell>0$, the product
+
+It remains to include the nonlinear term in a ball of this space without changing $\delta$.
+
+#### 1.3.7. Integrate the smoothed product
+
+We need Toromi's estimate (§4) for the ordered heat-smoothed product to work in the path space of §1.3.6.
+For real, mean-zero, divergence-free $b,c$ in $H^3$ and $\ell>0$, the product
 $E_\ell B(b,c)$ belongs to the same subspace, depends continuously
 on $(\ell,b,c)$, has the Fourier coefficients given by the
 projected product followed by heat, and satisfies
@@ -335,7 +493,7 @@ Here is a derivation of the bound. For a finite Fourier sum use transversality t
 $$
  \|B(b,c)\|_2\le4\big(\|b\|_3 W_0(c)+W_0(b)\|c\|_3\big).
 $$
-Indeed each of the two convolutions is a sum of translates of a square-summable sequence, with the sum of the absolute multipliers given by the other mass. Apply the triangle inequality and then the lattice bound of Section 1. The missing derivative costs at most $1/(2\sqrt\ell)$, since $e^{x^2}\ge1+x^2\ge2x$ for $x\ge0$. This suffices for the displayed constant. Approximate by finite sums in order three. The bounds give convergence locally uniformly for positive lags, and continuity follows from the finite sums and bilinearity.
+Indeed each of the two convolutions is a sum of translates of a square-summable sequence, with the sum of the absolute multipliers given by the other mass. Apply the triangle inequality and then the lattice bound of §1.1.4. The missing derivative costs at most $1/(2\sqrt\ell)$, since $e^{x^2}\ge1+x^2\ge2x$ for $x\ge0$. This suffices for the displayed constant. Approximate by finite sums in order three. The bounds give convergence locally uniformly for positive lags, and continuity follows from the finite sums and bilinearity.
 
 In particular the bilinear map
 $$
@@ -349,12 +507,20 @@ $64\sqrt{\epsilon}\|z\|_*\|y\|_*$. Away from zero lag the
 integrand is continuous. Cutting off small lags and passing to
 the uniform limit gives continuity also at $h=0$.
 
+#### 1.3.8. Construct the local solution at order three
+
+Let $g$ be the linear path of §1.3.6, $\mathcal K$ the bilinear integral of §1.3.7. Their bounds were
+$$
+ \|g\|_*\le D,\qquad \|\mathcal K(z,y)\|_*\le c_\delta\|z\|_*\|y\|_*,
+ \qquad c_\delta=64\sqrt{\delta}=\frac{1}{8(1+D)}.
+$$
+
 On the ball of radius $J=2(1+D)$, the map
 $z\mapsto g+\mathcal K(z,z)$ has norm at most
 $D+c_\delta J^2\leq J$ and Lipschitz constant at most
 $2c_\delta J=1/2$ by bilinearity. Iteration from zero has
 successive differences bounded by a geometric sequence and
-converges to a fixed point $z$. At each mode, multiplication of
+converges to a fixed point $z$. Thus $z=g+\mathcal K(z,z)$ in the path space. At each mode, multiplication of
 the fixed point equation by $e^{|k|^2h}$ gives
 $$
 e^{|k|^2h}z_k(h)=a_k+\int_0^h e^{|k|^2r}
@@ -365,7 +531,11 @@ the continuous smoothed product at lag one and undoing that fixed
 multiplier on this one coefficient. Differentiation gives the
 required equation and $z(0)=a$.
 
-It remains to verify that *every* value can be used to restart.
+We have obtained the equation mode by mode and continuity at order three. To get an arc in the sense of §1.1.1 we still need state values of order five at all times.
+
+#### 1.3.9. Restart from every point of the local solution
+
+Take $z=g+\mathcal K(z,z)$ on $[0,\delta]$ as in §1.3.8. Recall $\|z\|_*\le J$ and $2c_\delta J=1/2$.
 Let $T$ translate by $\xi$ in coordinate $j$, and set
 $\nabla_\xi=T-1$. Translation preserves the norm and commutes
 with heat and the projection. In the convolution the two phases
@@ -400,17 +570,17 @@ $|k|^4\leq3\sum_j k_j^4$ to bound all finite sums at order five.
 This proves the state condition. Returning to physical time and
 restricting to $[s,\min(s+\delta,H)]$ proves local existence.
 
-### The norm at an attained endpoint
+#### 1.3.10. Join two comparison estimates
 
-The second fact needed for continuation is the estimate
+The next goal for continuation is the estimate
 $$
 q_u(s,t)^{32}\|u(t)\|_3\leq\|u(s)\|_3+K(t-s)
 $$
-on any supplied arc. We prove it by approximating just that arc
-with coasts and kicks. The estimate for a single coast in Section 1
+on any supplied arc. In §1.3.15 we will get it by approximating just that arc
+with coasts and kicks. The estimate for a single coast in §1.1.2
 then applies without differentiating the strong norm along the
 forced arc. We give the comparison in a form that also permits a
-jump inside a cell in Section 4.
+jump inside a cell in §1.4.2.
 
 For a piece of a schedule fix two reference states, one at each
 end, a target discount $p\in(0,1]$ and an allowance $E\geq0$.
@@ -437,8 +607,12 @@ since $\alpha_2\leq1$. Adding the first estimate and $p_1$
 times the second cancels the intermediate distance and gives
 the claimed allowance since $p_1\leq1$.
 
+#### 1.3.11. Change the target discount for one coast
+
+To use §1.3.10, we need a coast to follow given reference states while aiming for a discount $p$ that may differ from the discount along the reference path. Write $D_0,D_1$ for the endpoint distances in $X$ and $\alpha$ for the actual coast discount.
+
 Consider a coast of length $\ell$ with reference path $y$ of the
-regularity in Section 1, residual price bounded by $C\geq0$, and
+regularity in §1.1.3, residual price bounded by $C\geq0$, and
 reference discount $\beta=q_y(0,\ell)$ in elapsed time.
 Suppose $|\beta-p|\leq C\ell$. Then $E=5C\ell$ works. In fact
 $$
@@ -446,15 +620,19 @@ $$
 \quad\Longrightarrow\quad
 3D_0+3C\ell<\beta .
 $$
-The left side of the latter inequality bounds the price in (2),
+The left side of the latter inequality bounds the price in (2) of §1.2.4,
 since every intermediate discount is at most one. Thus the coast is
 attained and $|\alpha-\beta|+3\beta D_1\leq3D_0+3C\ell<\beta$.
 In particular $3D_1<1$. Replacing $\beta$ by $p$ in the absolute
 difference costs at most $C\ell$, and replacing it in the field
-term costs at most $3D_1 C\ell\leq C\ell$. This proves the
-implication.
+term costs at most $3D_1 C\ell\leq C\ell$. Thus the coast reaches the end and
+$$
+ |\alpha-p|+3pD_1\le 3D_0+5C\ell.
+$$
 
-We next supply $y$. Form the primitive
+#### 1.3.12. Measure the impulse held for a cell
+
+An integrated kick can deliver the force of a whole cell at once. First we need bounds on the part of that impulse already due at an intermediate clock. For the force $f$ of §1.3.1 put $K=\sup_{[0,H]}\|f\|_3$ and form the primitive
 $$
 P(r)=\int_0^r f(\sigma)\,d\sigma
 $$
@@ -474,6 +652,12 @@ W_j(P_c(r))&\leq F(r-c)\qquad(j=0,1).
 \end{aligned}
 $$
 
+Thus the same primitive controls the increase in the strong norm at a kick, its price in $X$, and the masses of the undelivered impulse inside the cell.
+
+#### 1.3.13. Subtract the impulse still due
+
+Use $P_c$ and $F$ from §1.3.12. We will apply §1.3.11 to a reference path that has the impulse for this cell subtracted from it.
+
 Let $[c,b]$ be a cell of length at most $h$. On any subinterval
 of the cell with a supplied arc $z$, let $M$ bound $W_0(z)$ and
 set $y(r)=z(r)-P_c(r)$. The reference $y$ has state values,
@@ -482,7 +666,7 @@ $$
 \partial_r^+ y=\mathcal N(y)+\rho,\qquad
 \rho=\mathcal N(z)-\mathcal N(y).
 $$
-The order $-1$ product bounds from Section 1 and
+The order $-1$ product bounds from §1.1.4 and
 $X(\Delta P_c)=W_1(P_c)$ give, writing $P_c=P_c(r)$,
 $$
 X(\rho)\leq W_1(P_c)+M W_0(P_c)+\tfrac12 W_0(P_c)^2 .
@@ -503,11 +687,15 @@ tracks the endpoints of $y$ with **the discount of $z$** and
 allowance $5C_h\ell$. The anchor $c$ can precede the start of
 the subinterval.
 
+#### 1.3.14. Approximate an attained arc by a schedule
+
+Let $u$ be an arc on $[s,t]\subseteq[0,H]$ with the prescribed force. We have made no assumption on its unforced future. Use the primitive $P$ and the estimate of §1.3.13.
+
 Partition the attained interval $[s,t]$ with cell lengths at most
 $h$ and take $z=u$ throughout, using one bound $M$ on this compact
-interval. On $[c,b]$ coast for $b-c$ and add $P_c(b)$.
+interval. Thus $C_h=(1+2M+FH)Fh$ is common to all the cells. On $[c,b]$ coast for $b-c$ and add $P_c(b)$.
 The corrected reference starts at $u(c)$ and ends after the kick
-at $u(b)$. Composition from the exact start gives, for all
+at $u(b)$. Composition (§1.3.10) from the exact start gives, for all
 sufficiently small $h$, an attained schedule ending at $b_h$ with
 discount $\alpha_h$ and
 $$
@@ -518,11 +706,21 @@ Indeed $p>0$ is fixed and the allowance tends to zero.
 Equal subdivisions already give such a sequence when $s<t$.
 For $s=t$ use the empty schedule.
 
+Since $p>0$ and $C_h\to0$, both $\alpha_h\to p$ and $X(b_h-u(t))\to0$. This is enough to pass a strong norm **bound** to the endpoint.
+
+#### 1.3.15. Bound the strong norm at an attained endpoint
+
+Let $K=\sup_{[0,H]}\|f\|_3$. For every attained arc $u$ with this force, we claim
+$$
+ q_u(s,t)^{32}\|u(t)\|_3\leq\|u(s)\|_3+K(t-s).
+$$
+Use the schedules of §1.3.14, ending at $b_h$ with discounts $\alpha_h$ tending to $p=q_u(s,t)$.
+
 On each attained coast its discount raised to power $32$ times
 the final norm of order three is at most the initial norm, by
-Section 1. At the following kick the increase of the norm times
+§1.1.2. At the following kick the increase of the norm times
 the accumulated discount to that power is at most
-$\|P_c(b)\|_3\leq K(b-c)$. Summing gives
+$\|P_c(b)\|_3\leq K(b-c)$ by §1.3.12. Summing gives
 $$
 \alpha_h^{32}\|b_h\|_3\leq \|u(s)\|_3+K(t-s).
 $$
@@ -533,39 +731,43 @@ limit there, using also $\alpha_h\to p$. Taking the supremum over
 finite sets proves the claimed endpoint estimate. This argument
 uses no strong convergence at order three.
 
-### Reaching the requested horizon
+#### 1.3.16. Continue under a uniform lower bound
 
-Fix a state $a$ at $s$. Suppose some $\eta>0$ satisfies
+Fix a state $a$ at $s\in[0,H]$. Suppose some $\eta>0$ satisfies
 $q_z(s,t)\geq\eta$ for every $t\in[s,H]$ and every arc $z$
-from $a$ at $s$ that reaches $t$. Each such endpoint obeys
+from $a$ at $s$ that reaches $t$. By §1.3.15 each such endpoint obeys
 $$
 \|z(t)\|_3\leq\frac{\|a\|_3+K(H-s)}{\eta^{32}} .
 $$
-Use the right hand side as $L$ in the local construction.
+Use the right hand side as $L$ in the local construction of §1.3.6 through §1.3.9.
 Starting with the singleton at $s$, extend by the same positive
 $\delta$ at each join, shortening the last step to end at $H$.
 Each joined arc is another prefix to which the bound applies.
 Finitely many joins suffice. This proves the continuation test.
 
 **Construction from the force budget.** Given $x,f,H,m,R$
-satisfying the force budget, the attained-prefix inequality
-supplies $\eta=m+3R$ at $s=0$. Hence there is a unique original
+satisfying the force budget, §1.3.3
+supplies $\eta=m+3R$ at $s=0$. Continuation and uniqueness (§1.3.5) give a unique original
 arc $u$ through $H$ with $Q_u(H)\geq m+3R$.
 
-**Construction from an original arc.** Now suppose an original
+In particular its fresh reading is positive, so the unforced flow from $u(H)$ lasts forever. The lower bound on all shorter attained prefixes was obtained before using this endpoint.
+
+#### 1.3.17. Reach the horizon from an original arc
+
+Suppose an original
 $u$ through $H$ is given. For any $\tau\in[0,H]$ a sufficient
 condition for the edited arc to reach $H$ is
 $$
 3X(d)<q_u(\tau,H).
 $$
 In fact on every already attained edited prefix the comparison
-with $u$ on $[\tau,t]$ applies since $q_u(\tau,t)\geq q_u(\tau,H)$.
+of §1.3.5 with $u$ on $[\tau,t]$ applies since $q_u(\tau,t)\geq q_u(\tau,H)$.
 It gives
 $$
 q_v(\tau,t)\geq q_u(\tau,H)-3X(d)>0 .
 $$
 This is the required common lower bound at $s=\tau$ with
-$a=u(\tau)+d$. Continuation constructs the replay, and uniqueness
+$a=u(\tau)+d$. Continuation (§1.3.16) constructs the replay, and uniqueness
 and the comparison now give a unique disturbance with
 $$
 |q_v(\tau,t)-q_u(\tau,t)|
@@ -577,9 +779,9 @@ condition. It gives attainment even without a hypothesis on
 $G(u(H))$. The duration of a local step may depend on the
 stronger norm $\|u(\tau)+d\|_3$.
 
-### Two terminal tests
+#### 1.3.18. Keep the attainment test separate
 
-Record the forced endpoint from $a$ at $s$ as the pair
+Fix the prescribed force $f$ and $0\leq s\leq t\leq H$. Uniqueness (§1.3.5) lets us record the forced endpoint from $a$ at $s$ as the pair
 $(q_z(s,t),z(t))$ when the arc exists, and as absent otherwise.
 For a real-valued terminal test $\phi$, define
 $T^f_{s,t}\phi(a)=q_z(s,t)\phi(z(t))$ on attainment and use
@@ -591,7 +793,7 @@ to attainment with a global unforced future from that endpoint.
 On attainment the fresh reading is
 $T^f_{s,t}G(a)/T^f_{s,t}1(a)$.
 
-For $s\leq t\leq H$ we have
+The resulting tests satisfy
 $$
 T^f_{s,H}\phi=T^f_{s,t}(T^f_{t,H}\phi).
 $$
@@ -600,14 +802,15 @@ full arc. If there is no full arc, either the first piece fails
 or its unique endpoint admits no second piece, since matching
 pieces would join. In either case both sides vanish.
 
-Suppose $\phi$ is stable in the sense of Section 2. The transported
+#### 1.3.19. Transport a stable test under a force
+
+Suppose $\phi$ is stable in the sense of §1.2.5. The transported
 test $T^f_{s,t}\phi$ is stable too. Its range lies in $[0,1]$
 since $q_z\leq1$. To bound the loss from $a$ to $b$, a missing arc
 from $a$ gives a nonpositive loss. If $a$ reaches $t$ with
 discount $p\leq3X(b-a)$, its whole answer is at most this
-allowance. Otherwise the nearby start $b$ reaches $t$ by the
-same continuation argument with horizon $t$ and initial change
-$b-a$. Write $q$ for its discount and $a',b'$ for the two
+allowance. Otherwise the nearby start $b$ reaches $t$ by §1.3.17 applied on the translated interval
+$[s,t]$ with initial change $b-a$. Write $q$ for its discount and $a',b'$ for the two
 endpoints. Then
 $$
 |p\phi(a')-q\phi(b')|
@@ -618,11 +821,13 @@ two-sided bound. Also, when both paths exist,
 $p|G(a')-G(b')|\leq3X(b-a)$, using the range if
 $p\leq3X(b-a)$ and the field term of the comparison otherwise.
 
+#### 1.3.20. Reserve one edit at any date
+
 The discounted test with an edit at $\tau$ is
 $$
-T^f_{0,\tau}\big(a\mapsto T^f_{\tau,H}\phi(a+d)\big)(x).
+T^f_{0,\tau}\big(a\mapsto (T^f_{\tau,H}\phi)(a+d)\big)(x).
 $$
-By restart and the bound for the inner test, it differs from
+For a stable test $\phi$, restart (§1.3.18) and the bound for the inner test (§1.3.19) show that this differs from
 $T^f_{0,H}\phi(x)$ by at most $3T^f_{0,\tau}1(x)X(d)$.
 If the prefix fails both answers are zero. On a supplied original
 and an attained replay the preceding fresh estimate gives
@@ -635,20 +840,22 @@ $m>0$ and $R\geq0$. For every $X(d)\leq R$ and every $\tau$,
 $$
 3X(d)<Q_u(H)\leq q_u(0,H)\leq q_u(\tau,H).
 $$
-The replay therefore exists. The discounted test bound for $G$
+The replay therefore exists by §1.3.17. The discounted test bound for $G$
 gives
 $$
 q_u(0,\tau)q_v(\tau,H)G(v(H))
  \geq Q_u(H)-3q_u(0,\tau)X(d)\geq m.
 $$
 Thus the edited endpoint also has a global unforced future.
-In particular the force budget constructs **one original arc**
+In particular the force budget (§1.3.16) constructs **one original arc**
 before the date or the increment is chosen. Its reserve works
 for every one of these later choices.
 
-## 4. From schedules to the forced experiment
+### 1.4. From schedules to the forced experiment
 
-Fix $x,f,H$ as in Section 3 and one edit $(\tau,d)$. Suppose we
+#### 1.4.1. Insert an edit into the partition
+
+Fix $x,f,H$ as in §1.3.1 and one edit $(\tau,d)$. Suppose we
 have the two arcs needed for this experiment,
 $$
 \begin{aligned}
@@ -664,10 +871,8 @@ $$
 We ask whether a sequence of schedules answers the same fresh
 question at $H$.
 
-### The impulse still due at the edit
-
 Take a partition $0=t_0\leq\cdots\leq t_n=H$ with all widths at
-most $h$. Use the primitive $P$ of Section 3. On each cell $[c,b]$
+most $h$. Use the primitive $P$ of §1.3.12. On each cell $[c,b]$
 coast for $b-c$ and add $P(b)-P(c)$ at $b$. Insert the edit
 at its prescribed time. At $\tau=0$ the edit comes first.
 For $c<\tau\leq b$ the instructions on that cell become
@@ -679,22 +884,16 @@ If $\tau=b$ the last two additions at that date commute.
 Zero-width cells contribute zero time and zero impulse. For
 $H=0$ the edit alone suffices.
 
-Choose $F$ bounding $W_0(f),W_1(f)$ and $M$ bounding $W_0$ on
+#### 1.4.2. Carry the unpaid impulse through the edit
+
+On the partition of §1.4.1 with maximum width at most $h$, choose $F$ bounding $W_0(f),W_1(f)$ and $M$ bounding $W_0$ on
 both supplied arcs. Compactness and continuity give finite
 nonnegative choices. Set
 $$
 C_h=(1+2M+FH)Fh,\qquad E_h=5C_h H .
 $$
-**If $E_h<p$, every coast in the edited schedule is attained.**
-For terminal field $b_h$ and total action $A_h$ we have
-$$
-\begin{aligned}
-|e^{-A_h}-p|+3pX(b_h-v(H))&\leq E_h,\\
-|G(b_h)-G(v(H))|&\leq E_h/p .
-\end{aligned}
-$$
 
-Indeed, on an ordinary cell the comparison of Section 3 follows
+On an ordinary cell the comparison of §1.3.13 follows
 the corrected reference $z(r)-P_c(r)$, where $z$ is the applicable
 arc and $P_c(r)=P(r)-P(c)$. The reference regains $z(b)$ upon
 delivery of the impulse. The allowance is $5C_h(b-c)$ with
@@ -708,7 +907,7 @@ $$
 The first coast tracks the corrected $u$ and the edit is exactly
 the same addition in the two fields being compared. The second
 coast tracks $v(r)-P_c(r)$ starting at $\tau$. The estimate of
-Section 3 applies here because $r-c\leq h$ throughout and the
+§1.3.13 applies here because $r-c\leq h$ throughout and the
 corrected derivative cancels $f$ even with this earlier anchor.
 At $b$ the full scheduled impulse restores the reference to
 $v(b)$. Thus the target discount is $q_u(c,\tau)q_v(\tau,b)$,
@@ -717,10 +916,22 @@ $$
 5C_h(\tau-c)+5C_h(b-\tau)=5C_h(b-c).
 $$
 For an initial edit the common kick has discount one and allowance
-zero. Now multiply the target discounts and add the allowances.
-The implication of Section 3 with initial distance zero proves
-attainment and the first bound. The second follows from the
-$3$-Lipschitz estimate for $G$.
+zero.
+
+#### 1.4.3. Convergence of the fresh reading
+
+Keep $p=e^{-A_*}$ from §1.4.1 and $E_h=5C_hH$ from §1.4.2.
+
+**If $E_h<p$, every coast in the edited schedule is attained.**
+For terminal field $b_h$ and total action $A_h$ we have
+$$
+\begin{aligned}
+|e^{-A_h}-p|+3pX(b_h-v(H))&\leq E_h,\\
+|G(b_h)-G(v(H))|&\leq E_h/p .
+\end{aligned}
+$$
+
+Multiply the target discounts and add the allowances from §1.4.2. The products give exactly $p$ because the two target arcs run on their own intervals. The sum is $E_h$ because each unit of time is charged once. With initial distance zero the implication of §1.3.10 proves attainment and the first bound. The second follows from the $3$-Lipschitz estimate for $G$ of §1.1.3.
 
 For any partitions with maximum width tending to zero the
 hypothesis $E_h<p$ eventually holds. Then
@@ -733,12 +944,12 @@ positive limit $p$. The argument includes the case $G(v(H))=0$.
 The partitions may miss $\tau$ at every stage. The bound uses the actual arcs for this edit,
 so the threshold for the mesh size may depend on $(\tau,d)$.
 
-### A common sequence for the original observations
+#### 1.4.4. Read the action inside a cell
 
 Suppose now that $u$ is given on the whole of $[0,H]$.
 Use unedited schedules from $u(0)$ and write $A_h(t)$ for the
 action spent through time $t$, including the elapsed part of any
-unfinished coast. The unedited estimate of Section 3 gives
+unfinished coast. The unedited estimate of §1.3.14 gives
 eventual attainment and $X(b_h-u(H))\to0$, where now $b_h$ is
 the unedited endpoint. For each fixed $t\in[0,H]$ we also have
 $$
@@ -757,29 +968,29 @@ At a node the same estimate uses complete cells and the
 instantaneous additions contribute no action. Taking the negative
 logarithm proves the claim. The same original schedules serve
 every fixed observation date. When we later fix an edit admitting
-a replay, inserting it into these lists gives the preceding
-fresh limit as well.
+a replay, inserting it into these lists gives the
+fresh limit of §1.4.3 as well.
 
-### Every partition under the budget
+#### 1.4.5. Run every partition under the budget
 
-Take $m>0$ and assume
+The comparison in §1.4.3 guarantees arrival for sufficiently fine partitions. A budget on the force gives us arrival even on the coarsest partition. Take $m>0$ and assume
 $$
 3\left(\int_0^H X(f(r))\,dr+X(d)\right)\leq G(x)-m.
 $$
-Section 3 with $R=X(d)$ constructs the two continuous arcs.
+§1.3.20 with $R=X(d)$ constructs the two continuous arcs.
 For each cell the integrated kick has size at most
 $\int_c^b X(f(r))\,dr$. Thus three times the sum of all kick
 sizes, including the edit, is at most $G(x)-m$. By the advance
-guarantee of Section 2 each attained prefix leaves a positive
+guarantee of §1.2.2 each attained prefix leaves a positive
 discounted reading and hence a global unforced future for the
 next coast. Every partition runs to completion, with final
 discounted reading at least $m$. Omitting the edit leaves at
 least $m+3X(d)$. As the widths tend to zero the actual edited
-histories have the three limits proved above.
+histories have the three limits of §1.4.3.
 
-## 5. What the future remembers
+### 1.5. What the future remembers
 
-### All continuation answers
+#### 1.5.1. Recover exactly the velocity and the action
 
 Stop an attained finite history at a cut with velocity $u$ and accumulated
 action $A$. Allow a reader to propose any finite list of kicks and coasts
@@ -794,12 +1005,9 @@ one-kick answers suffice. For every admissible $d$ they give
 $$
 R(d)=e^{-A}G(u+d).
 $$
-Indeed $G(v)=1$ exactly at rest. If $G(v)=1$, the unforced flow is
-global. A nonzero coefficient of $v$ would stay nonzero for a short
-interval by continuity, giving positive action and a prefix discount
-strictly below one, an upper bound for $G(v)$. Conversely the zero
-solution stays zero. Hence $R$ attains its maximum $e^{-A}$ uniquely
-at $d=-u$. These tests allow unrestricted admissible kicks. In the
+Indeed $G(v)=1$ exactly at rest by §1.1.2. Hence $R$ attains
+its maximum $e^{-A}$ uniquely at $d=-u$. The maximizing kick
+recovers the velocity. The value there recovers the action. These tests allow unrestricted admissible kicks. In the
 other direction, matching pairs $(u,A)$ continue to match after each
 instruction. A kick adds the same field, and a coast has the same
 attainment status and, if attained, the same endpoint and action
@@ -812,7 +1020,7 @@ sufficiency assign the common answer to each realized record. The
 answer itself may be a function of a question named later. We impose
 no computational restriction on the reader.
 
-### Opening the past to one edit
+#### 1.5.2. Ask one question after erasing the instructions
 
 Give the reader still more information. After **each** operation retain
 the physical time, $W_{-1}$ and $W_0$ of the current field, $G$, the
@@ -827,12 +1035,12 @@ and any extra message, remove the signed instructions from the reader's
 view. Only then specify an additional kick $d$ at a marked cut. Its
 answer is defined by the original history kept for replay. Insert $d$,
 keep all subsequent durations and signed increments, and recompute the
-velocities. Ask for fresh $G$ of the new endpoint. The next construction
-ensures attainment and positive $G$ for every allowed edit.
+velocities. Ask for fresh $G$ of the new endpoint. We will arrange
+attainment and positive $G$ for every allowed edit.
 
-**Matching records.** Fix a time ceiling $T>0$ and a radius
+**Claim.** Fix a time ceiling $T>0$ and a radius
 $0<R\le 1/24$. Given any positive integer $n$ and any $\eta>0$, there
-are $n$ histories from rest to rest of the same duration $H=2h\le T$,
+are $n$ histories from rest to rest of the same duration $0<H=2h\le T$,
 with kicks at $0,h,2h$, and $n$ test kicks $d_j$ of size at most $R$
 in $W_{-1}$. All histories have the same public record, zero net impulse
 and total kick size at most $1/4$. Insert $d_j$ immediately after the
@@ -845,11 +1053,14 @@ $$
 g_R(s)&=\exp\!\left[-\tfrac12(e^{-2s}R/128)^2\right].
 \end{aligned}
 $$
-In particular, at any preassigned finite wait, sufficiently small
-$\eta$ separates each history from all the others by one common test
-on that pair.
+In particular, at any preassigned finite wait, choose $2\eta<1-g_R(s)$.
+Then $d_i$ separates history $i$ from every other history.
 
-### An equal return in many directions
+#### 1.5.3. Give many directions the same record
+
+To realize §1.5.2, hide the choice of a wave direction in a return
+to rest. We need the same heat rate in each direction and room
+between wavevectors for a later test.
 
 Choose $n$ distinct rational
 unit vectors with positive first coordinate in the $xz$ plane, for
@@ -866,8 +1077,8 @@ at least $2M$ in some coordinate.
 
 In history $i$ use multiples of $U_i=N e_y\cos(p_i\cdot\xi)$.
 A multiple $\alpha U_i$ has $W_{-1}=|\alpha|$, $W_0=N|\alpha|$
-and $G=e^{-\alpha^2/2}$ by the plane-wave calculation. During a coast
-its coefficient decays at rate $N^2$. Put $\delta=e^{-N^2 h}$ and
+and $G=e^{-\alpha^2/2}$ by §1.1.8. During a coast
+its coefficient decays at rate $N^2$. Take $h>0$ for now. Put $\delta=e^{-N^2 h}$ and
 choose the three increments in units of $U_i$ to be
 $$
 -\frac1{16},\qquad \frac{1+\delta}{16},\qquad -\frac{\delta}{16}.
@@ -880,9 +1091,13 @@ $$
 A_u(0,2h)=\frac{1-\delta^2}{256}.
 $$
 All scalar rows and the signed net impulse match. Equality of the
-endpoint pair gives the remaining part of the record.
+endpoint pair gives all continuation answers by §1.5.1.
+We are free to choose $h$ and $M$ together at the end.
 
-### A difference frequency survives
+#### 1.5.4. Select one direction with a kick
+
+We seek a low frequency in the second coast of §1.5.3 only when the
+probe index $j$ matches the hidden index $i$.
 
 Write $\ell=(1,1,0)$, $q_j=p_j+\ell$ and $\gamma=R/2$. Use
 $$
@@ -892,7 +1107,7 @@ $$
 Here $v_j\cdot q_j=0$, $|v_j|\le2$ and
 $|q_j|^2=N^2+2x_j+2\ge N^2$. Thus $W_{-1}(d_j)\le R$.
 For every kick of this allowed size the price bound from rest is
-$3(1/4+R)\le 1-1/8$. By Section 2 the edited run is attained and
+$3(1/4+R)\le 1-1/8$. By §1.2.2 the edited run is attained and
 its final $Q$ is at least $1/8$. This also pays for the entire
 unforced future at the endpoint.
 
@@ -930,7 +1145,10 @@ W_{-1}\big(B(a,a)-2N^2 b\big)\le E,\qquad
 E=\frac{N^2(2+D)}{M}.
 $$
 
-### Controlling the complete second coast
+#### 1.5.5. Control the residual on the entire second coast
+
+We have isolated one term $2N^2b$ in the initial interaction.
+We must still let the fluid evolve for $h$ units of time.
 
 On the elapsed clock $0\le t\le h$ compare the true coast from $a$
 with the smooth finite Fourier sum
@@ -938,22 +1156,39 @@ $$
 V(t)=\lambda(t)a+(1-\lambda(t)^2)b,\qquad
 \lambda(t)=e^{-N^2t}.
 $$
-Its residual against the unforced equation has $W_{-1}$ at most
-$7N+E$. Indeed, in comparing $V'$ with the vector field at
-$\lambda a$, the term $2N^2\lambda^2 b$ cancels the low part of the
-interaction up to the error $\lambda^2 E$. The common heat rate on
+Here $a=U_i/16+d_j$, and $b$ is the sine or the zero field of §1.5.4.
+The reference starts at $a$. To bound its residual, first compare
+$V'$ with the vector field at $\lambda a$. We have
+$$
+ V'=-N^2\lambda a+2N^2\lambda^2 b.
+$$
+By §1.5.4 the second term cancels the low part of the interaction
+up to an error at most $\lambda^2 E$ in $W_{-1}$. The common heat rate on
 the two opening waves costs at most
 $$
 \lambda\big||q_j|^2-N^2\big| W_{-1}(d_j)\le 4N,
 $$
 since $2x_j+2\le4N$. Moving the vector field from $\lambda a$ to
-$V$ costs at most $1+N+1/2\le3N$ by the field difference bound in
-Section 1. Indeed $W_0(a)\le N(1/16+2\gamma)\le N$,
-$W_0(b)\le1$ and $W_1(b)\le1$. This comparison includes all further
-interactions in the true solution.
+$V$ costs at most $1+N+1/2\le3N$ by the Laplacian term $W_1(b)$ and the mixed and self bounds of
+§1.1.4. Indeed $W_0(a)\le N(1/16+2\gamma)\le N$,
+$W_0(b)\le1$ and $W_1(b)\le1$. Thus
+$$
+ W_{-1}(V'-\Delta V-B(V,V))\le 7N+E.
+$$
+The bound covers every row. We can compare the true solution with
+this reference without making a truncation assumption on the true
+solution.
+
+#### 1.5.6. Bound the price uniformly over continuations
+
+The closing kick cancels the scheduled high wave exactly in the
+reference. We need a bound that will still apply after a further wait,
+however long.
 
 Let $u_*$ be the edited endpoint after the closing kick, and let $v_*$
-be the endpoint obtained by applying that same kick to $V(h)$. Then
+be the endpoint obtained by applying that same kick to $V(h)$.
+By §1.5.3 the final increment is $-\delta U_i/16$, and
+$V(h)=\delta(U_i/16+d_j)+(1-\delta^2)b$. Hence
 $$
 v_*-b=\delta d_j-\delta^2 b,\qquad
 48W_{-1}(v_*-b)\le 9\delta
@@ -962,30 +1197,45 @@ by $W_{-1}(b)\le1/8$ and $R\le1/24$. Write $p$ and $q$ for the
 discounts along the true second coast and the reference respectively,
 each starting at one. For any common continuation $C$ let $J_C$ be
 its discounted reply with initial discount one, extended by zero on
-failure for this estimate. Section 2 gives
+failure for this estimate. By §1.2.5 and §1.2.6,
 $$
 |pJ_C(u_*)-qJ_C(b)|\le
 3h(7N+E)+3W_{-1}(v_*-b)=:\rho.
 $$
-In fact the residual comparison with the closing kick followed by $C$
-gives the first term with $v_*$ in place of $b$, since $V(0)=a$ and
-the reference discount never exceeds one. The second term uses the
-$3$-Lipschitz bound for $J_C$ and $q\le1$.
+Indeed, use the closing kick followed by $C$ as the terminal test
+in (3), with the residual bound of §1.5.5. Since $V(0)=a$ and the
+reference discount never exceeds one, this gives
+$$
+ |pJ_C(u_*)-qJ_C(v_*)|\le3h(7N+E).
+$$
+The second term follows by the $3$-Lipschitz bound for $J_C$ and $q\le1$.
 
-Take $C$ to be a wait of length $s$ followed by any single kick.
+No part of $\rho$ depends on $C$. This is a bound on discounted
+answers. In particular we still have to remove the cost of the
+second coast to answer the question of §1.5.2.
+
+#### 1.5.7. Recover the fresh answer after any wait
+
+In §1.5.6 take $C$ to be a wait of length $s$ followed by any single kick.
 Both waits are attained, by the price margin for $u_*$ and the
-plane-wave formula for $b$. Write $p_s,q_s$ for the discounts
+plane-wave formula for $b$. Put $b_s=e^{-2s}b$. Write $p_s,q_s$ for the discounts
 including these waits. Restart gives $p_s\ge pG(u_*)\ge1/8$,
 since including the earlier part of the edited run can only reduce
-the discounted reply. Maximizing over the last kick as at the start
-of this section gives $|p_s-q_s|\le\rho$. Using the zero kick and
-$G\le1$ now gives
+the discounted reply. Maximizing over the last kick as in §1.5.1 gives
+$|p_s-q_s|\le\rho$. Thus with the zero kick,
 $$
-p_s\,|F_{ij}(s)-G(b_s)|\le2\rho,
+ |p_s F_{ij}(s)-q_sG(b_s)|\le\rho.
 $$
-where $b_s=e^{-2s}b$. The plane-wave formula gives $G(b_s)=g_R(s)$
-on the diagonal and $1$ elsewhere. The error is therefore bounded by
-$48h(7N+E)+9\delta$.
+Adding and subtracting $p_sG(b_s)$ and using $G\le1$ now gives
+$$
+p_s\,|F_{ij}(s)-G(b_s)|\le2\rho.
+$$
+The plane-wave formula gives $G(b_s)=g_R(s)$
+on the diagonal and $1$ elsewhere. Thus the
+error in either case is at most
+$$
+ 16\rho\le48h(7N+E)+9\delta.
+$$
 
 Finally take $h=c/N^2$. The bound becomes
 $$
@@ -993,16 +1243,17 @@ $$
 $$
 Choose $c>0$ large enough to put the last term below $\eta/2$,
 then $M$ large enough for the first term to be below $\eta/2$ and
-$2h\le T$. The action can thus be spent in an arbitrarily short
+$2h\le T$. This proves the claim of §1.5.2.
+The action can thus be spent in an arbitrarily short
 interval while the separation at a chosen finite wait persists.
 
-## 6. What finite precision changes
+### 1.6. What finite precision changes
 
-How much of the difference in Section 5 survives a fixed tolerance? We will
+#### 1.6.1. Reserve an edit before writing the message
+
+How much of the difference in §1.5 survives a fixed tolerance? We will
 see why the original velocity's action during the first moments of
 the edit matters.
-
-### The message precedes the question
 
 Fix a time ceiling $T>0$, a radius $R\ge0$, a margin $m>0$ and an
 absolute error $\varepsilon>0$. Consider an attained finite schedule
@@ -1011,7 +1262,7 @@ We use the reserve
 $$
 Q=q_u(0,H)G(b)\ge m+3R.
 $$
-By Section 2 this holds, in particular, if the scheduled increments $d_j$
+By §1.2.2 this holds, in particular, if the scheduled increments $d_j$
 satisfy $3(\sum_j W_{-1}(d_j)+R)\le G(u_0)-m$.
 
 Initially take the class of all such schedules with the stated
@@ -1035,7 +1286,7 @@ simultaneously for every allowed question on that history. We count
 only additional bits. The public data and question are exact, and the
 reader may solve unforced equations.
 
-To see that every answer exists, use Section 2 on the suffix from $\tau$.
+To see that every answer exists, use §1.2.6 on the suffix from $\tau$.
 Its discounted terminal value, extended by zero on failure, takes
 values in $[0,1]$ and is $3$-Lipschitz in $W_{-1}$. Multiplication by
 the common prefix discount can only decrease the difference. Thus the
@@ -1043,25 +1294,48 @@ edited discounted value is at least $Q-3W_{-1}(d)\ge m$. This proves
 attainment and a global unforced future there. The reader estimates
 the fresh $G$ alone.
 
-For any fixed public data, two histories given the same word must
-have answers within $2\varepsilon$ at every question. This follows
-by the triangle inequality and also suffices. For each question the
-midpoint between the infimum and supremum of the compatible answers
-has error at most $\varepsilon$. Unused words can be assigned any
-value. A gap greater than $2\varepsilon$ on just one question
-forces different words for the pair.
+#### 1.6.2. Decide which histories can share a word
 
-### Two tolerances for the same returns
+Fix the public data in §1.6.1. The writer partitions all compatible
+histories into at most $2^n$ classes according to the word sent.
+A reader with error at most $\varepsilon$ exists for this partition
+exactly when, for each class and each question, the possible answers
+have diameter at most $2\varepsilon$.
+
+For necessity, the same public data, word and question give the same
+prediction. Two answers within $\varepsilon$ of that prediction must
+lie within $2\varepsilon$ of each other.
+
+For sufficiency let $\mathcal F$ be the set of answers compatible
+with one combination of public data, word and question. On each
+nonempty such set use
+$$
+ \operatorname{read}=\tfrac12(\inf\mathcal F+\sup\mathcal F).
+$$
+Indeed $\mathcal F\subset[0,1]$ and the diameter assumption gives
+$\sup\mathcal F-\inf\mathcal F\le2\varepsilon$. Thus every answer
+lies within $\varepsilon$ of this midpoint. Empty sets admit any
+reply.
+
+Consequently, to force two histories with the same public data
+to take different words, we need only one late question on which
+their answers differ by more than $2\varepsilon$. The question can
+depend on the pair.
+
+#### 1.6.3. Defeat every finite width at one tolerance
+
+Apply the criterion of §1.6.2 with the reader receiving even more
+exact data than in §1.6.1.
 
 Take $0<R\le1/24$. Start and end at rest, use three kicks at
 $0,h,2h=H\le T$ with $h>0$, zero net impulse and
 $\sum_j W_{-1}(d_j)\le1/4$. Then $Q\ge1/4$, so $m=1/8$ works.
-Give the reader the entire additional record in Section 5, including the
+Give the reader the entire additional record in §1.5.2, including the
 scalar data at every operation, the net impulse and every future
 reply. Fix the cut just after the second kick, at $\tau=h$. The
 query now consists of $d$ alone.
 
-**At error $R^2/100000$ no finite width suffices.** Put
+At error $R^2/100000$ **no finite width suffices**. Put
 $x=(R/128)^2/2$. The inequality $e^x\ge1+x$ and $0<x\le1/2$ give
 $$
 1-e^{-x}\ge\frac{x}{1+x}\ge\frac{2x}{3}>
@@ -1069,45 +1343,68 @@ $$
 $$
 Indeed, take any $\varepsilon$ with $2\varepsilon<1-e^{-x}$.
 Choose $\beta>0$ with $2\beta+2\varepsilon<1-e^{-x}$. For a
-proposed width $n$, Section 5 at wait zero gives $2^n+1$ such returns sharing the
+proposed width $n$, §1.5.2 at wait zero gives $2^n+1$ such returns sharing the
 same record and equally many allowed probes. For probe $i$ the
 fresh answer on return $i$ is within $\beta$ of $e^{-x}$, and on
 any other return it is within $\beta$ of $1$. Two returns must share
 a word. The probe of either separates them by more than
-$2\varepsilon$.
+$2\varepsilon$, contradicting §1.6.2.
 
-**One fixed finishing time.** In that argument the duration $2h$
+#### 1.6.4. Fix the finishing time before the width
+
+In §1.6.3 the duration $2h$
 can shrink as the proposed width grows. Now fix any $H>0$ in advance
-and allow one visible coast at rest before the first kick. Use the
-same construction with $2h\le H$ and put all the spare time first.
-The kicks are at $H-2h,H-h,H$. The public record gains one common
-row and all the old dates shift by $H-2h$. The initial coast spends
-zero action and the fluid is still at its end. The cut after the
-second kick moves from position three to position four. Every
-edited answer is unchanged. Thus the same fine tolerance fails at
-this fixed $H$. The time of the edit can still depend on the family.
+and allow one visible coast at rest before the first kick. For a proposed
+width $n$, use §1.5.2 with ceiling $H$ and $2^n+1$ histories, at
+the accuracy $\beta$ chosen in §1.6.3. Put all the spare time first.
+The new schedule has the form
+$$
+ \text{rest for } H-2h,\quad d_1,\quad
+ \text{coast for } h,\quad d_2,\quad \text{coast for } h,\quad d_3.
+$$
+Here $d_1,d_2,d_3$ are the original increments. The kicks fall at
+$H-2h,H-h,H$.
 
-**Both clocks fixed.** Prescribe $0<\tau<H$ before choosing the
+The public record
+gains one common row. The initial coast spends zero action and the
+fluid is still at its end. Thus all later dates shift by $H-2h$,
+while all other entries agree with the old ones. In particular the
+endpoint and final action are unchanged, so all the continuation
+answers agree by §1.5.1.
+
+The cut after the second kick moves from position three to position
+four. In the edited program too, this extra coast is completed before
+any kick, so every edited answer is unchanged. The same separation
+as in §1.6.3 forces $2^n+1$ different words of $n$ bits. Hence
+the same fine tolerance $R^2/100000$ fails at this fixed $H$.
+
+The position of the cut is fixed here. Its physical time $H-h$
+can still depend on the family.
+
+#### 1.6.5. Fix both the edit and the finish
+
+Keep $0<R\le1/24$ and prescribe $0<\tau<H$ before choosing the
 width. Allow visible coasts at rest on both sides of the original
 return. No finite width guarantees error
 $$
 \varepsilon=\frac{R^2 e^{-4(H-\tau)}}{100000}.
 $$
-Indeed use Section 5 with time ceiling $\min(\tau,H-\tau)$
+Indeed use §1.5.2 with time ceiling $\min(\tau,H-\tau)$
 and put the three kicks at $\tau-h,\tau,\tau+h$. The second
 kick now falls exactly at the prescribed edit time. The original
 waits at rest up to the first kick and from the last kick to $H$.
 The two extra coasts preserve equality of the public records.
 
 The edited fluid must travel the last $s=H-\tau-h$ units of time
-under its own motion. Section 5 controls this wait with the same
+under its own motion. §1.5.7 controls this wait with the same
 error $\beta$ as at wait zero. Since $0\le s\le H-\tau$,
 $$
 1-g_R(s)\ge 1-g_R(H-\tau)>2\varepsilon.
 $$
-The last inequality is the previous calculation with radius
+The last inequality is the calculation of §1.6.3 with radius
 $R e^{-2(H-\tau)}$. Thus we can choose
 $2\beta<1-g_R(H-\tau)-2\varepsilon$ before constructing the family.
+Given $n$ bits, take $2^n+1$ returns with this accuracy $\beta$.
 As before, two returns sharing a word give answers more than
 $2\varepsilon$ apart on a single question.
 
@@ -1115,10 +1412,16 @@ This conclusion stops at the horizon itself. When $\tau=H$ the
 reader knows $b$ and the exact answer is $G(b+d)$. No extra bits
 are needed.
 
+#### 1.6.6. Answer at coarser tolerance with one constant
+
+Keep $0<R\le1/24$ and consider the returns of §1.6.3 through
+§1.6.5, with any of the allowed waiting times at rest. The total size of the scheduled
+kicks is at most $1/4$, so the reserve satisfies $Q\ge 1/4$.
+
 **At error $16R^2$ the constant $1-16R^2$ suffices.** To prove this
 bound for all these families of returns, consider the field difference after
 insertion and let $X(t)$ be its $W_{-1}$ norm. The two runs are
-attained. While $X\le1/3$, the stopped comparison of Section 1 with the
+attained. While $X\le1/3$, the stopped comparison of §1.1.6 with the
 original coast as reference and zero residual gives
 $$
 q_u(\tau,t)X(t)\le W_{-1}(d).
@@ -1131,19 +1434,19 @@ $1/3$ by continuity. At the terminal rest of the original run it
 gives $W_{-1}(x_{\tau,d})\le R/Q\le4R$.
 
 This is at most $1/3$, so the small-data bound
-$1-G(y)\le2W_{-1}(y)^2$ of Section 1 gives
+$1-G(y)\le2W_{-1}(y)^2$ of §1.1.7 gives
 $1-32R^2\le F(\tau,d)\le1$, proving the claim.
 The argument also works at other insertion times.
 
 These bounds leave a gap between the tolerances. In the
-separating family one can keep the heat factor $\delta$ fixed and
+separating family of §1.5.3 one can keep the heat factor $\delta$ fixed and
 small while $2h$ tends to zero by dilating the frequencies. The
 action $(1-\delta^2)/256$ is spent entirely in this shrinking
 interval.
 
-### A common bound on short intervals
+#### 1.6.7. Bound the action on every short interval
 
-Return to the general experiment with reserve $Q\ge m+3R$. Fix
+Return to the general experiment of §1.6.1 with reserve $Q\ge m+3R$. Fix
 $$
 \chi=\frac{m\varepsilon}{68},\qquad \eta=\min(\chi^2,\chi).
 $$
@@ -1158,7 +1461,7 @@ two at any physical time preserves these conditions. A reader for
 this full class serves any family with the same bounds, including a
 family that does not itself contain the split schedules.
 
-**One finite width suffices at error $\varepsilon$.** It can
+**Claim.** One finite width suffices at error $\varepsilon$. It can
 be chosen from $T,R,m,\varepsilon,\delta_0$ before choosing even $u_0$.
 For each $u_0$ one reader serves every such schedule, using only the
 word and $H,b,\tau,d$. Every physical time is allowed, including
@@ -1174,10 +1477,16 @@ spends more than $\eta$ in an interval of length at most $\delta_0$.
 The original can depend on $\delta_0$. This implication alone gives
 no test for failure from concentration.
 
-Why retain the exact time? Let the original stay at rest until
+To prove the claim we must first decide how to handle the time
+named by the reader. Even for an original at rest, the answer need
+not vary slowly over a short interval.
+
+#### 1.6.8. Keep the exact time of the intervention
+
+Let the original stay at rest until
 $H>0$ and take $R>0$ with $m+3R\le1$. Insert
 $d=NR e_y\cos(Nx)$, $N$ a positive integer. After a wait $h$
-the coefficient has fallen by the factor $e^{-N^2h}$, so Section 1
+the coefficient has fallen by the factor $e^{-N^2h}$, so §1.1.8
 gives
 $$
 F(H-h,d)=\exp\!\left[-R^2e^{-2N^2h}/2\right].
@@ -1185,12 +1494,24 @@ $$
 For $h=(\log 2)/N^2<H$ the difference from $F(H,d)$ is
 $e^{-R^2/8}-e^{-R^2/2}>0$, independent of $N$. Even with zero
 original action there is no uniform continuity in time over these
-kicks. We will let the reader handle very short waits directly.
+kicks. In particular, the hypothesis of §1.6.7 controls the original
+on short intervals, yet a kick allowed under that very hypothesis
+can lose half its velocity amplitude in a time tending to zero.
 
-### Comparing fresh readings
+An approximation that simply rounds the date of every intervention
+would need to account for this loss. We will instead use the exact
+time when the wait is short enough. When it is longer, we will
+first replace the inserted field by a smoother one whose response
+admits a common time estimate.
+
+#### 1.6.9. Remove the discount from a comparison
+
+We prove §1.6.7. The common lower bound on the edited discount
+will convert all our comparisons of discounted tests into estimates
+for fresh $G$.
 
 Let $p_{\tau,d}$ be the discount accumulated by the edited run up
-to $H$, so $p_{\tau,d}\ge m$. As in Section 5, append an arbitrary
+to $H$, so $p_{\tau,d}\ge m$. As in §1.5.7, append an arbitrary
 terminal kick $g$ in the proof and put
 $$
 P_{\tau,d}(g)=p_{\tau,d}G(x_{\tau,d}+g).
@@ -1207,13 +1528,19 @@ m|G(x)-G(y)|\le E+|p-q|G(y)\le2E.
 $$
 The second weight $q$ may include a further factor.
 
-Apply the suffix bound of Section 2 to two allowed kicks at the same
+Apply the suffix bound of §1.2.6 to two allowed kicks at the same
 time. It gives
 $$
 |P_{\tau,d}(g)-P_{\tau,e}(g)|\le3 W_{-1}(d-e).
 $$
-It follows that
-$m|F(\tau,d)-F(\tau,e)|\le6W_{-1}(d-e)$.
+Removing the weights yields a comparison at one date,
+$$
+ m|F(\tau,d)-F(\tau,e)|\le6W_{-1}(d-e).
+$$
+We can therefore replace a kick by a nearby one. The estimate says
+nothing yet about changing the date of the kick.
+
+#### 1.6.10. Move a fixed kick through the schedule
 
 We also need a bound for moving one fixed allowed kick $e$
 through an interval $[s,t]$. For every $\lambda>0$ put
@@ -1235,10 +1562,10 @@ $W_{-1}$ majorant
 $$
 W_1(e)+UV+V^2/2\le W_1(e)+M/2
 $$
-by the mixed and self bounds of Section 1. Also
+by the mixed and self bounds of §1.1.4. Also
 $|W_0(u+e)^2-U^2|\le2UV+V^2\le M$ by the triangle inequality.
 Use the discounted reply of the remaining schedule, including $g$,
-as the terminal test in Section 2. The residual costs at most
+as the terminal test in (3) of §1.2.5. The residual costs at most
 $3\int_s^t(W_1(e)+M/2)$ since the reference discount is at most
 one. Replacing that discount by the original costs at most
 $\int_s^t M$, since the test is bounded by one and $a\mapsto e^{-a}$
@@ -1248,11 +1575,15 @@ $s,t$ if needed. At common kicks the two orders of addition agree.
 Each step carries a common prefix weight at most one, so the bounds
 add to the stated estimate.
 
-### Letting the kick evolve first
+#### 1.6.11. Let the kick evolve by itself
+
+The coefficient $c_\lambda(e)$ in §1.6.10 involves $W_1(e)$ and
+$W_0(e)$. The allowed kicks have only a common $W_{-1}$ bound.
+Let a copy of a kick coast from the insertion time on its own.
 
 For a nonempty class the reserve implies $R\le1/3$. Start the
 unforced solution $z$ at $d$ on its own elapsed clock. The
-small-data estimates of Section 1 give globality, $W_{-1}(z)\le R$ and
+small-data estimates of §1.1.7 give globality, $W_{-1}(z)\le R$ and
 $D(h)=A_z(0,h)\le2R^2\le1$.
 
 Consider $0\le h\le\min(\delta_0,H-\tau)$. We claim, for every $g$,
@@ -1274,7 +1605,7 @@ coast. Also
 $$
 |W_0(u+z)^2-(U^2+Z^2)|\le2UZ,
 $$
-since $|U-Z|\le W_0(u+z)\le U+Z$. As above the residual comparison
+since $|U-Z|\le W_0(u+z)\le U+Z$. As in §1.6.10 the residual comparison
 costs $3\int UZ$, and changing to the product of the two discounts
 costs $2\int UZ$. Now $5UZ\le3(LU^2+Z^2/L)$. Move the insertion
 across one coast at a time, carrying the new value of $z$ and its
@@ -1284,30 +1615,49 @@ are at most one. Adding gives the claim. The factor $q_z(0,h)$
 keeps track of the action the kick can spend even where the
 original spends very little.
 
+#### 1.6.12. Choose a time from the kick alone
+
+We need a time at which moving the evolved kick back through the
+schedule costs little. It must also be late enough that the new
+field has a common $W_0$ bound.
+
+Keep the parameters $\chi=m\varepsilon/68$ and $\delta_0>0$
+of §1.6.7. Write $z$ for the coast from $d$ used in §1.6.11.
+
 For each $d$ fix in advance an elapsed time $s=s(d)$ such that
 $$
 a=\delta_0 e^{-1/\chi}\le s\le\delta_0,\qquad
 sW_1(z(s))\le\chi.
 $$
-Such a time exists since Section 1 gives $\int_0^{\delta_0} W_1(z)\le2/3$
-while $\int_a^{\delta_0} \chi/t\,dt=1$. Thus $e=z(s)$ still satisfies
-$W_{-1}(e)\le R$, and interpolation gives
+Such a time exists since §1.1.7 gives $\int_0^{\delta_0} W_1(z)\le2/3$
+while $\int_a^{\delta_0} \chi/t\,dt=1$. Indeed, if
+$tW_1(z(t))>\chi$ on $[a,\delta_0]$, integrating would give
+$\int_0^{\delta_0} W_1(z)>1$. Thus $e=z(s)$ still satisfies
+$W_{-1}(e)\le R$, and $sW_1(e)\le\chi$. Interpolation from §1.1.4 gives
 $$
 sW_0(e)^2\le\chi,\qquad W_0(e)\le K=\sqrt{\chi/a}.
 $$
 The time and the new kick depend only on the question and fixed
-parameters. There are two cases.
+parameters. In particular $K$ is independent of $d$ and of the original
+history. Waiting until this time could take us past $H$. That is
+why the reader will have two ways to answer.
 
-**If $H-\tau\le s$**, use $h=H-\tau$ in the comparison above. Its
+#### 1.6.13. Decide what the message must supply
+
+For each question $(\tau,d)$ use $s=s(d)$ and $e=z(s)$ from
+§1.6.12. The comparisons are with respect to the same original
+schedule and apply to every auxiliary terminal kick $g$.
+
+**If $H-\tau\le s$**, use $h=H-\tau$ in §1.6.11. Its
 second term is $q_z(0,h)q_u(0,H)G(b+z(h)+g)$. Removing the two
-weights by the terminal tests gives
+weights by §1.6.9 gives
 $$
 |F(\tau,d)-G(b+z(h))|\le12\chi/m\le\varepsilon/2.
 $$
 This costs no message.
 
 **If $H-\tau>s$**, use $h=s$ and then move $e=z(s)$ back to
-$\tau$ by the fixed-kick estimate with $\lambda=1$. This costs
+$\tau$ by §1.6.10 with $\lambda=1$. This costs
 at most
 $$
 3sW_1(e)+5sW_0(e)^2+\tfrac52 A_u(\tau,\tau+s)
@@ -1320,11 +1670,14 @@ Removing the weights gives
 $$
 |F(\tau,d)-F(\tau,e)|\le34\chi/m=\varepsilon/2.
 $$
-It remains to store answers for a family with bounded $W_0$.
+It remains to store answers for the family $e=z(s(d))$ with
+$W_0(e)\le K$. The message has half the error allowance left.
 
-### Writing one finite word
+#### 1.6.14. Make a finite catalogue of kicks
 
-First allow insertions at the marked cuts of the schedule.
+First allow insertions only at marked cuts of the schedule.
+For the longer waits in §1.6.13 we can replace the whole family
+of evolved kicks by finitely many representatives.
 Approximate the kicks $e=z(s(d))$ by a finite list of actual
 members of this family within $W_{-1}$ distance
 $\rho=m\varepsilon/24$. Indeed, outside the frequency cube
@@ -1338,8 +1691,17 @@ where $M$ counts the frequencies in the cube. The zero row vanishes
 and the other weights $|k|^{-1}$ are at most one. Pick one family
 member per occupied box. This gives the desired list before the
 history is chosen. Every representative is an allowed kick.
-The same-time comparison bounds the change in $F$ by
+The same-time comparison of §1.6.9 bounds the change in $F$ by
 $6\rho/m=\varepsilon/4$.
+
+For each proposed $d$, its replacement from §1.6.12 determines a box
+and therefore a representative. The reader can use this rule before
+consulting the message.
+
+#### 1.6.15. Encode the marked cuts in one finite word
+
+For each representative of §1.6.14 we will record a table of
+answers. Its size must be independent of the number of marks.
 
 For each representative $e$ put
 $$
@@ -1349,9 +1711,9 @@ Group marks by the intervals of width $m\varepsilon/16$ containing
 $c_\lambda(e)\tau$, starting at zero and including each left
 endpoint. There are at most
 $1+\lfloor16c_\lambda(e)T/(m\varepsilon)\rfloor$ bins. For two
-marks in one bin the time term in the fixed-kick estimate is at
+marks in one bin the time term in §1.6.10 is at
 most $m\varepsilon/16$. The action term is at most this much too,
-since $A_u(0,H)\le-\log m$ by the reserve. Removing the weights,
+since $A_u(0,H)\le-\log m$ by the reserve. By §1.6.9, after removing the weights,
 the answers for $e$ in this bin differ by at most $\varepsilon/4$.
 
 In each occupied bin take the midpoint of the extreme answers
@@ -1365,35 +1727,49 @@ $\varepsilon/8$. All these finite tables can be encoded in one
 word. For long waits the total error is at most
 $\varepsilon/2+\varepsilon/4+\varepsilon/4=\varepsilon$.
 For short waits the reader uses $G(b+z(H-\tau))$. This branch is
-$3$-Lipschitz in $b$ by Section 1. The other branch is independent of $b$,
+$3$-Lipschitz in $b$ by §1.1.3. The other branch is independent of $b$,
 as is the choice of branch.
 
-Finally, split coasts at any finite collection of physical times.
-Restart preserves the endpoint, action on every interval and
-the answer at each requested insertion. The same reader and
-width work on this refinement. If every word failed on the
-original history, one could select a violating question for each
+#### 1.6.16. Use the same reader at all physical times
+
+Turn the reader of §1.6.15 into one for every $\tau\in[0,H]$.
+Its inputs are already physical times. The only issue is whether
+one message works on the whole interval.
+
+Fix an original schedule. For each finite set of questions we can
+find a single word that works on that set.
+
+Split coasts at all the proposed insertion times. By restart, subdivision
+preserves the endpoint, the action on each interval and the answer
+at each requested insertion. The short-interval bound of §1.6.7 still
+holds. The refined schedule therefore admits a word for all its marks, with
+the very same reader and width. The reader receives neither the
+number nor the positions of the additional marks, and the public
+inputs $u_0,H,b$ are unchanged.
+
+If every word failed on the original history, one could select a violating question for each
 word and mark all their times in a single refinement. Its word
-would answer all those questions, a contradiction. This proves
-the assertion for the entire interval.
+would answer all those questions, a contradiction.
+This proves §1.6.7, including the endpoints and any clock with
+several consecutive kicks.
 
-### The same question under a continuous force
+#### 1.6.17. Transfer the action bound to fine schedules
 
-Fix $H\ge0$. Use the prescribed continuous forces of Section 3 and
+Fix $H\ge0$. Use the prescribed continuous forces of §1.3 and
 suppose each original is supplied on $[0,H]$ with
 $q_u(0,H)G(u(H))\ge m+3R$ and a common action modulus $\omega$
-as above. The writer sees the original and the force. After
+as in §1.6.7. The writer sees the original and the force. After
 erasure the reader has the same data as before, with $b=u(H)$.
 The answer is fresh $G$ after the kick at $\tau$ and replay under
-the original force. Section 3 gives attainment and edited $Q\ge m$
+the original force. §1.3.20 gives attainment and edited $Q\ge m$
 for every allowed question. **One finite width again suffices**,
 chosen from $H,R,m,\varepsilon,\omega$ before the initial state and
 force.
 
 At $H=0$ the answer is simply $G(u_0+d)$. For $H>0$ take the
-integrated schedules of Section 4 along meshes tending to zero.
+integrated schedules of §1.4 along meshes tending to zero.
 Write $b_i,A_i,F_i$ for the original endpoint, original action and
-edited fresh answer on the schedules. Section 4 gives
+edited fresh answer on the schedules. §1.4.3 and §1.4.4 give
 $$
 W_{-1}(b_i-b)\to0,\quad A_i(0,t)\to A_u(0,t),\quad
 F_i(\tau,d)\to F(\tau,d)
@@ -1413,68 +1789,89 @@ most $\delta_0$ lies in such a grid interval by rounding outwards.
 By nonnegativity of the action density the required bound follows
 there too.
 
-Thus the finite-schedule reader with $T=H$ and margin $m/2$ works
-eventually for these schedules. Some word recurs infinitely often. Choose
-it before fixing any question. Along that subsequence the reader's
-answer converges by its Lipschitz dependence on $b$, and the
-edited value converges for the chosen question. The closed error
-bound passes to the limit and holds for every question with that
-same word.
+#### 1.6.18. Choose the message before taking the limit
 
-For example, take common bounds $\|u_0\|_3\le L$ and
+For a fixed $u_0$ we can use §1.6.7 with $T=H>0$, margin $m/2$
+and the scale chosen in §1.6.17. All the sufficiently fine schedules
+use the same reader and width. The choice of fine enough schedules
+may depend on the original arc.
+
+Give each such schedule a word. Since there are only finitely
+many words, some word recurs infinitely often. Choose
+it before fixing any question. Along that subsequence the reader's
+answer converges by its Lipschitz dependence on $b$,
+$$
+\begin{aligned}
+&|\operatorname{read}(u_0,H,b_i,w,\tau,d)
+ -\operatorname{read}(u_0,H,b,w,\tau,d)|\\
+&\qquad\le3W_{-1}(b_i-b)\longrightarrow0.
+\end{aligned}
+$$
+For the chosen question the edited value converges too, by §1.4.3.
+The bound
+$$
+ |\operatorname{read}(u_0,H,b_i,w,\tau,d)-F_i(\tau,d)|\le\varepsilon
+$$
+passes to the limit. The question was arbitrary, so this same word
+works for every question.
+
+Thus the mesh threshold for a particular edit can depend on the
+edit. No common bound on the regularity of the edited arcs was
+needed.
+
+#### 1.6.19. Supply a common modulus from the force budget
+
+Finally start with the initial field and the force alone. Keep
+$H,m,R,\varepsilon$ fixed as in §1.6.17. Take common bounds $\|u_0\|_3\le L$ and
 $\sup_{[0,H]}\|f\|_3\le K$ and assume
 $$
 3\left(\int_0^H W_{-1}(f(t))\,dt+R\right)\le G(u_0)-m.
 $$
-Section 3 supplies the original, the reserve and all replays.
+By §1.3.16 the original exists with the required reserve. By
+§1.3.20 all the allowed replays exist.
 Every original prefix has discount at least $m$. Hence the
-estimate of Section 3 gives $\|u(t)\|_3\le(L+KH)/m^{32}$. Using the weaker
-bound $W_0(u)\le8\|u\|_3$ implied by Section 1 and integrating its square gives the
+estimate of §1.3.15 gives $\|u(t)\|_3\le(L+KH)/m^{32}$. Using the weaker
+bound $W_0(u)\le8\|u\|_3$ implied by §1.1.4 and integrating its square gives the
 common modulus
 $$
 \omega(h)=\left(\frac{8(L+KH)}{m^{32}}\right)^2h.
 $$
-This proves the positive result under the displayed budget. The
-obstruction above concerns returns made with instantaneous kicks.
+The width in §1.6.18 can now be chosen from
+$H,R,m,\varepsilon,L,K$ before choosing even the initial field.
+One reader for that field serves every force within these bounds.
+The obstruction of §1.6.3 concerns returns made with instantaneous
+kicks.
 
-## 7. What a signed observation adds
+### 1.7. What a signed observation adds
 
-An intervention may produce a new Fourier coefficient, transport its
-effect elsewhere, then leave that coefficient exactly zero. We will
-arrange such a return for **both** coefficients directly driven at
-longitudinal frequency one. A different coefficient will certify a strict inequality of
-fresh $G$. In the transverse experiment a single small nonzero kick
-and the whole signed trace will instead determine the scalar profile
-from the kick through the horizon.
+#### 1.7.1. Keep the difference vertical
 
-### Transport in the full equation
+An intervention may produce a Fourier coefficient, carry its effect
+elsewhere, then leave that coefficient exactly zero. We first isolate
+a geometry in which we can follow the transfer.
 
 Call a field **planar** if it is independent of $z$ and horizontal,
 and **vertical** if it is independent of $z$ and points along $e_z$.
-Two invariance facts hold on any common interval on which the arcs are defined.
+Two invariances hold on each common interval of existence.
 
 * Planar initial velocity and planar force give a planar velocity.
 * If a reference velocity is independent of $z$, a vertical difference
   of initial data and a vertical difference of forces give a vertical
   velocity difference throughout.
 
-Here is a proof that also applies to the unforced futures. The
-orthogonal projections onto the two classes act separately on each
-Fourier coefficient. Both delete all frequencies with $k_z\ne0$.
+Both orthogonal projections delete frequencies with $k_z\ne0$.
 On the remaining plane they keep respectively the horizontal or
 vertical components. They preserve reality, the divergence condition
 and mean zero, contract all the norms in use and commute with heat.
-A planar field has planar self-interaction, since adding the
-frequencies stays in the plane and pressure projection there preserves
-horizontality. Adding a vertical field to a field independent of $z$
+Planar fields have planar self-interaction because frequency addition
+stays in the plane and pressure projection preserves horizontality there. Adding a vertical field to a field independent of $z$
 changes the self-interaction only by transport of the added field.
 The latter cannot differentiate either field in its own direction,
 and pressure projection preserves its vertical component.
 
-For the first assertion let $e$ be the part of the velocity $v$
-outside the planar class. For the second let $e$ be the part of the
-difference from the reference outside the vertical class. In either
-case put $w=v-e$. The preceding identities give
+Let $e$ be the part of the velocity $v$ outside the planar class in
+the first case, or the part of the difference from the reference
+outside the vertical class in the second. Put $w=v-e$. We get
 $$
 e_t=\Delta e+n,\qquad
 n=P^\perp\big(B(v,v)-B(w,w)\big),
@@ -1482,7 +1879,7 @@ $$
 where $P^\perp$ projects onto the corresponding complementary space. In
 the second case $w$ is the reference plus a vertical field, so the
 reference self-interaction cancels after projection. The force term
-also cancels in both cases. By the nonlinear estimate of Section 1,
+also cancels in both cases. By the nonlinear estimate of §1.1.4,
 $$
 W_{-1}(n)\le \big(W_0(w)+W_0(e)/2\big)W_0(e)\le K W_0(e)
 $$
@@ -1494,12 +1891,11 @@ initial time $s$ with $e(s)=0$,
 $$
 X(t)+\int_s^t Z\le\int_s^t(K^2X+Z).
 $$
-Equivalently one may first sum over finitely many rows and then
-increase the sets to all rows, using the same integrable source
-bound. Thus $Y(t)=\int_s^t X$ has $Y'\le K^2Y$ and $Y(s)=0$.
+One can first sum over finite sets and increase them to all rows
+using the same integrable bound. Thus $Y(t)=\int_s^t X$ has $Y'\le K^2Y$ and $Y(s)=0$.
 Multiplication by $e^{-K^2(t-s)}$ gives $Y=0$, hence $e=0$.
 
-### Scaling only the vertical input
+#### 1.7.2. Scale only the vertical input
 
 Let $h$ be planar with $G(h)>0$. Add **any** admissible vertical field
 $w$ and prescribe **any** continuous $H^5$ vertical force $f$ up to
@@ -1510,13 +1906,13 @@ Indeed choose $\lambda>0$ so small that
 $$
 3\lambda\left(W_{-1}(w)+\int_0^H W_{-1}(f(t))\,dt\right)<G(h).
 $$
-By the Lipschitz law,
+By the Lipschitz law of §1.1.3,
 $G(h+\lambda w)\ge G(h)-3\lambda W_{-1}(w)$.
 This leaves a strictly positive margin in the force budget of
-Section 3 for $\lambda f$. We obtain a run $v$ from $h+\lambda w$
+§1.3.16 for $\lambda f$. We obtain a run $v$ from $h+\lambda w$
 through $H$ and a global unforced coast from $v(H)$. Write $u(t)=S_t h$.
 On both pieces $u$ stays planar and $z=v-u$ stays vertical by the
-two invariance facts. Its equation up to switch-off is
+two invariances in §1.7.1. Its equation up to switch-off is
 $$
 z'=\Delta z+B(u,z)+\lambda f,
 $$
@@ -1525,26 +1921,49 @@ since $B(z,u)=B(z,z)=0$. After switch-off the last term drops out.
 Consequently $u+z/\lambda$ is an arc from $h+w$ driven by $f$, with
 unforced arcs of every finite length after $H$. Linear combination
 preserves the required regularity. On each such unforced arc use
-(2) with its own starting state and zero residual. The price is
+(2) of §1.2.4 with its own starting state and zero residual. The price is
 zero and the reference discount is positive, so the maximal coast
 reaches its far end. This proves globality. The same argument works
 from any initial date by translating the clock. It transfers existence
 without transferring the numerical margin from the small experiment.
 
-**Strict comparison.** Take the initial date itself as the horizon.
-We have just proved $G(h+w)>0$. If $w\ne0$ then
+#### 1.7.3. Compare fresh readings by orthogonality
+
+Let $h$ be planar with $G(h)>0$ and let $w\ne0$ be vertical. We claim
 $$
 0<G(h+w)<G(h).
 $$
-At each clock the first invariance assertion keeps the reference
-horizontal and the second keeps the difference vertical. In every
-Fourier row the two components are orthogonal. Summing the row
-norms gives ordered $W_0$ values, strictly ordered at time zero
-since at least one row of $w$ is nonzero. By continuity the excess
-action is positive on a short prefix and can only increase thereafter.
-Taking limits of the prefix discounts proves the claim.
+This gives a test for strict ordering that will require us to find
+just one surviving Fourier coefficient.
 
-### Two orientations of the same excursion
+Take the initial date itself as the horizon in §1.7.2. Both unforced
+futures exist for all time, in particular $G(h+w)>0$. Write
+$$
+ u(t)=S_t h,\qquad z(t)=S_t(h+w)-S_t h.
+$$
+By §1.7.1 the first field stays horizontal and the second stays
+vertical. Thus in each Fourier row,
+$$
+ |\widehat u(k)+\widehat z(k)|
+   =\sqrt{|\widehat u(k)|^2+|\widehat z(k)|^2}
+   \ge |\widehat u(k)|.
+$$
+At time zero some row of $w$ is nonzero, so the sum is strictly
+larger then. By continuity there is a short prefix $[0,\eta]$ with
+positive excess action
+$$
+ D=I_{h+w}(\eta)-I_h(\eta)>0.
+$$
+The excess can only increase thereafter by the same row inequality.
+Consequently
+$$
+ e^{-I_{h+w}(t)}\le e^{-D}e^{-I_h(t)}\qquad(t\ge\eta).
+$$
+Taking limits proves the strict comparison, since $G(h)>0$. Among
+terminal velocities differing from $h$ by a vertical field, equality of
+the fresh readings therefore characterizes equality of the whole fields.
+
+#### 1.7.4. Replay one push in two orientations
 
 Take $0\le\tau<H$ and a real $C^1$ profile $a$ on the line. The two velocities
 $$
@@ -1554,25 +1973,35 @@ are sustained by replacing $a$ with $a'+a$ in the respective formulas.
 These forces are continuous in the required spatial regularity.
 Each wave has zero self-advection, heat rate one, action density
 $a(t)^2$, fresh value $\exp(-a(t)^2/2)$ and force size $|a'(t)+a(t)|$
-in $W_{-1}$. Insert the same kick
+in $W_{-1}$.
+Insert the same kick
 $d=\varepsilon e_x\cos y$ at $\tau$, taking $\varepsilon\ne0$.
 Each replay keeps its own original force. At $\tau$ take $d$ as
 the planar datum. Its fresh reading is $e^{-\varepsilon^2/2}>0$.
 Both original velocities at the kick are vertical, as are their
-forces. Vertical scaling therefore gives both replays $v^X,v^Y$
+forces. Vertical scaling in §1.7.2 therefore gives both replays $v^X,v^Y$
 through $H$ with positive terminal readings at every amplitude.
 For $a(H)=0$ the original terminal reading is one. The comparison
-of Section 3 also gives a quantitative bound in either orientation,
+of §1.3.20 also gives a quantitative bound in either orientation,
 $$
 G(v(H))\ge 1-3|\varepsilon|\exp\!\left(\int_\tau^H a(t)^2\,dt\right).
 $$
 
-Write $p(t)=e^{-(t-\tau)}$ and $h(t)=\varepsilon p(t)e_x\cos y$.
+The suffix criterion of §1.3.17 applies when the right side is positive.
+When it is nonpositive the inequality follows from $G\ge0$, while
+vertical scaling still gives arrival and positivity.
+
+#### 1.7.5. Identify the two driven rows
+
+In §1.7.4 let $p(t)=e^{-(t-\tau)}$ and $h(t)=\varepsilon p(t)e_x\cos y$.
 The parallel replay is exactly $v^Y=u^Y+h$, since neither field
 transports the other. In the transverse replay the initial difference
 from $h$ and the force difference are vertical. Thus
 $v^X=u^X+h+w e_z$ for a scalar $w(x,y,t)$ starting at zero.
-Using the full projected equation gives
+
+Subtract the equations for $u^X$ and $h$ from that for $v^X$.
+Only $h$ transports a vertical field, and pressure projection leaves
+the result unchanged. We get
 $$
 w_t=\Delta w-\varepsilon p(t)\cos y\,\partial_x w
             +\varepsilon p(t)a(t)\sin x\cos y.
@@ -1599,7 +2028,70 @@ evolves separately. All these selected rows are bounded uniformly
 in $m,t$ by regularity on the compact interval and fixed nonzero
 $\varepsilon$.
 
-### What returns and what remains
+#### 1.7.6. Uniqueness in a whole band of rows
+
+The row system of §1.7.5 has at most one solution among those that are
+continuous in time in each row and uniformly bounded in row and time on $[\tau,H]$. Let $D_m$ be the difference
+of two such solutions. On a subinterval $[u,v]$ where the initial
+differences vanish, integration gives
+$$
+ D_m(t)=-\frac{i\varepsilon}{2}
+   \int_u^t e^{-(1+m^2)(t-b)}p(b)(D_{m-1}+D_{m+1})(b)\,db.
+$$
+The integrating factor applies also to a continuous row with the
+stated continuous right derivative. Indeed subtract the integral
+of that derivative and use the zero right derivative criterion of §1.1.5
+componentwise.
+
+As $0<p\le1$, the supremum of $|D_m(t)|$ over all rows and this
+interval is at most itself times $|\varepsilon|(v-u)$. Subdivide
+$[\tau,H]$ so that this factor is below one and apply the argument
+on successive intervals. The differences vanish throughout.
+
+The same uniqueness argument applies to the total vertical rows.
+At longitudinal frequency $k$ replace the heat rate by $k^2+m^2$
+and the coupling by $-ik\varepsilon p/2$, so the factor on each
+interval becomes $|k\varepsilon|(v-u)$. Thus every longitudinal frequency
+has its own uniqueness statement. In particular this argument
+covers arbitrary finite kick amplitudes. The length of each
+subinterval may depend on the frequency.
+
+Superposition in $a$ for the vertical response follows by adding
+the row equations at a fixed kick. The common kick is applied once
+in each run.
+
+#### 1.7.7. Recover two complex coefficients from one real number
+
+The observation of §1.7.5 is the real number
+$$
+ \Theta_a=-\tfrac12\operatorname{Im}(w_1+w_{-1}).
+$$
+We can use it in place of the two coefficients because of two
+symmetries. Recall $z_m=w_m/\varepsilon$ at nonzero amplitude.
+
+Reflection $z_m\mapsto z_{-m}$ and the map
+$z_m\mapsto(-1)^m\overline{z_m}$ both preserve the equations and
+initial data. For the second map conjugation reverses the sign of
+$i$ and adjacent rows have opposite parity. Uniqueness in §1.7.6 gives
+$$
+ z_m=z_{-m}=(-1)^m\overline{z_m},
+ \qquad w_1=w_{-1}=-i\Theta_a .
+$$
+
+For the total vertical field we may argue directly at each
+longitudinal frequency $k$, without dividing by $\varepsilon$.
+The source and initial data
+are zero unless $k=\pm1$, where they are real and confined to row
+zero. Thus the total vertical field is supported on these two longitudinal
+bands and has the same symmetries. The zero source outside the
+bands forces zero rows by §1.7.6. Inside either band reflection
+and conjugation still preserve the equations. This also works for
+$\varepsilon=0$.
+
+#### 1.7.8. Bound the difference from direct heat response
+
+How much of the observation in §1.7.5 would we obtain by letting
+the driven rows diffuse without carrying their effect any further?
 
 Use the heat integral
 $$
@@ -1610,6 +2102,11 @@ Suppressing transport of $w$ gives just the direct vertical response
 with $z_{\pm1}=-iR_a$ and all other selected rows zero. The horizontal
 heat evolution $h$ remains present throughout the experiment.
 
+With transport the equation of §1.7.5 gives
+$$
+ z_m=-i\mathbf1_{|m|=1}R_a
+     -i\varepsilon\mathcal H_m\!\left(p\,\frac{z_{m-1}+z_{m+1}}2\right).
+$$
 Set $\gamma=|\varepsilon|(H-\tau)<1$ for the following estimates.
 Integrating each row with its heat factor costs at most
 $J=\int_\tau^H |pa/4|$ for the source. The neighbor term costs at
@@ -1619,22 +2116,20 @@ $$
 \sup_{m,t}\left|z_m(t)+i\,\mathbf1_{|m|=1}R_a(t)\right|
 \le E,\qquad E=\frac{\gamma J}{1-\gamma}.
 $$
-These integrations follow by the scalar integrating factor, also
-for a continuous row with the stated continuous right derivative.
-Indeed subtract the integral of that derivative and apply the
-zero right derivative criterion componentwise.
+The supremum is finite before this estimate by the regularity of
+the replay. In row one, §1.7.7 gives $w_1=-i\Theta_a$ and so
+$$
+ \left|\Theta_a/\varepsilon-R_a\right|\le E .
+$$
+At fixed $a$ this error tends to zero with $|\varepsilon|$. The
+smallness restriction enters here, after arrival and uniqueness
+have been secured.
 
-The same estimate on differences with zero source gives uniqueness
-among bounded row solutions. Thus superposition in $a$ holds at fixed
-kick under the displayed restriction on $\gamma$. The common kick is
-applied once in each run. Reflection $z_m\mapsto z_{-m}$ and the map
-$z_m\mapsto(-1)^m\overline{z_m}$ both preserve the equations and initial
-data. For the second map conjugation reverses the sign of $i$ and
-adjacent rows have opposite parity. Uniqueness gives
-$$
-w_1=w_{-1}=-i\Theta_a,\qquad
-\left|\Theta_a/\varepsilon-R_a\right|\le E.
-$$
+#### 1.7.9. Read the transferred signal in rows zero and two
+
+Keep the notation of §1.7.8. Even when the response in the two
+driven rows vanishes at $H$, the neighboring rows can record its
+past.
 
 A row at the original frequency receives both driven rows. Integrating
 its real part gives the exact identity
@@ -1644,14 +2139,18 @@ $$
 $$
 Indeed $e^{-(H-t)}p(t)=p(H)$, and the sum of imaginary parts in the
 two neighbors is $-2\Theta_a$. This identity holds even without the bound
-on $\gamma$, since it uses just the equation in row zero. Let
+on $\gamma$, since it uses just the equation in row zero.
+
+To compare the two receiving rows put
 $$
 M_k(a)=\int_\tau^H e^{k(t-H)} R_a(t)\,dt .
 $$
 The row at $m=2$ has heat rate five and receives rows one and three.
 In its real part, after division by $-\varepsilon^2/2$, the integrand
 is $p(H)e^{4(t-H)}(-\operatorname{Im}z_1-\operatorname{Im}z_3)$.
-The two source estimates therefore yield
+With $\gamma<1$, use §1.7.8 in rows one and three, where the
+direct signals are respectively $-iR_a$ and zero. Since $p(H)\le1$,
+we obtain
 $$
 \begin{aligned}
 \left|-\frac{\operatorname{Re}w_0(H)}{\varepsilon^2}
@@ -1662,7 +2161,7 @@ $$
 $$
 For a fixed profile both errors tend to zero with the kick magnitude.
 
-### An exact return in the driven rows
+#### 1.7.10. Cancel the direct response while retaining a transfer
 
 Take $\tau=1/2$, $H=1$ and define
 $$
@@ -1684,13 +2183,12 @@ M_k(a_*)&=(1-k)\int_\tau^H e^{k(t-H)}p(t)P(t)\,dt,\\
 M_k(a_*')&=(1-k)M_k(a_*).
 \end{aligned}
 $$
-The integral on the first line is positive. In particular one
+The integral on the first line is positive. In particular by §1.7.9 one
 **fixed** profile $a_*$ gives $\operatorname{Re}w_0(H)<0$ for every
 sufficiently small nonzero kick of either sign even as $R_{a_*}(H)=0$.
 
-We can also set the actual terminal test to zero if we choose the
-profile **after** the kick is specified. For sufficiently small
-nonzero $\varepsilon$, the two estimates above and the signs at
+To prepare for cancellation in the actual flow, compare both profiles. For sufficiently small
+nonzero $\varepsilon$, the two estimates of §1.7.9 and the signs at
 $k=0,4$ give the following signs of the actual terminal coefficients.
 $$
 \begin{array}{c|cc}
@@ -1699,13 +2197,21 @@ $$
 \operatorname{Re} w_2(H)&+&-
 \end{array}
 $$
-The determinant is strictly positive.
+The matrix of these real coefficients has strictly positive determinant.
+Hence a nontrivial linear combination of these profiles must leave
+a signal in at least one of the two receiving rows.
+
+#### 1.7.11. Cancel both actual driven rows at a prescribed kick
+
+This time choose the profile **after** the kick. Use $\tau=1/2$,
+$H=1$ and the two profiles of §1.7.10.
 
 Choose $\delta>0$ in advance so small that
 $3\delta(1+J_1+J_2)<1$, where $J_1,J_2$ are the integrals on
 $[0,1]$ of the absolute sustaining amplitudes for the two profiles.
-Restrict further to $0<|\varepsilon|<\delta$. Let $X,Y$ be the
-two terminal tests at this kick. Choose $\alpha,\beta$ so that
+Restrict to $0<|\varepsilon|<\delta$ sufficiently small for the
+determinant in §1.7.10 to be positive. Let $X,Y$ be the terminal
+values of $\Theta$ at this kick for $a_*,a_*'$ respectively. Choose $\alpha,\beta$ so that
 $$
 |\alpha|+|\beta|=\delta,\qquad \alpha X+\beta Y=0 .
 $$
@@ -1715,13 +2221,14 @@ $$
 3\left(\int_0^1 |a'+a|+|\varepsilon|\right)<1.
 $$
 Both orientations start from rest. Thus even the strict force
-budget in Section 3 holds for the mixed experiments.
-Row uniqueness identifies the selected rows of the transverse
+budget in §1.3.20 holds for the mixed experiments.
+
+Row uniqueness in §1.7.6 identifies the selected rows of the transverse
 change with the same linear combination of the basis rows. Consequently
 $R_a(H)=\Theta_a(H,\varepsilon)=w_1(H)=w_{-1}(H)=0$.
 The determinant forces a nonzero real part in $w_0(H)$ or $w_2(H)$.
 The original vertical wave vanishes there. Strict comparison with
-the horizontal reference now gives
+the horizontal reference in §1.7.3 now gives
 $$
 0<G(v^X(H))<G(v^Y(H))=G(h(H))
    =\exp\!\left(-\frac{\varepsilon^2}{2e}\right).
@@ -1735,25 +2242,66 @@ the neighbor term in its heat integral, so the supremum bound with
 zero source would force all rows zero. Both possibilities contradict
 the surviving coefficient.
 
-In these two runs the original velocities and forces agree through
-the kick and at the horizon, and the remaining signed impulses are
-zero. The original profiles of force size, accumulated action and
-fresh $G$ agree at every clock. One could even supply the terminal
-direct response computed from the original vertical $x$ wave and
-both complex driven rows of the edited terminal field. These three
-data vanish also in the parallel run, which has no such original
-wave and ends at $h(H)$. Thus no exact function of this information
-can return the edited fresh $G$, even for this prescribed kick.
+#### 1.7.12. What the shared observations cannot determine
 
-### Changing the clock or changing the kick
+Consider the two orientations in §1.7.11. Could one recover the
+edited fresh $G$ from observations of the originals, supplemented
+by the two driven rows at the end of the edited run?
+
+In these two runs the original velocities and forces agree through
+the kick and at the horizon. Both start from rest and both are at
+rest again at $H$. Each profile in §1.7.10 and hence the combination
+has zero signed impulse on the remaining interval. With the common
+$a$ the two records of
+$$
+ |a'+a|,\qquad \int_0^t a(b)^2\,db,\qquad
+ e^{-a(t)^2/2}
+$$
+agree at every clock by §1.7.4. These give the original force size,
+accumulated action and fresh reading.
+
+Even if one adds the terminal direct response computed from the
+original vertical $x$ wave and both complex driven rows of the
+edited terminal field, all three new entries agree. In the transverse
+replay they vanish by construction. In the parallel replay there is
+no original $x$ wave and the terminal field is $h(H)$.
+
+Yet the two edited fresh readings are strictly ordered. Thus no
+exact function of this information can return the edited fresh $G$,
+even for this prescribed kick.
+
+#### 1.7.13. Recover the profile from a signed trace
+
+The preceding obstruction used the terminal values of the two
+driven rows. What if we keep the same scalar observation throughout
+the replay?
 
 Return to general $0\le\tau<H$ in the transverse geometry. Fix one
-nonzero kick with $\gamma<1$ and compare two profiles $a,b$. Their **whole signed traces** agree on $[\tau,H]$
-exactly when the profiles agree there. Indeed subtract the row systems.
-Equality of the traces sets both driven differences to zero throughout.
-All remaining differences then vanish by the same supremum argument.
-The equation in row one forces $p(a-b)=0$ up to $H$, and continuity
-includes $H$. Conversely equal profiles give equal rows by uniqueness.
+nonzero kick with $\gamma<1$ and compare two profiles $a,b$. Then
+$$
+ \Theta_a(t,\varepsilon)=\Theta_b(t,\varepsilon)
+ \quad(\tau\le t\le H)
+ \quad\Longleftrightarrow\quad
+ a=b\text{ on }[\tau,H].
+$$
+Indeed subtract the row systems of §1.7.5. Write $D_m=z_m^a-z_m^b$.
+Equality of the traces gives $D_1=D_{-1}=0$ throughout by
+§1.7.7. On every other row integration bounds the difference by
+$\gamma$ times the common supremum of all differences. Since the
+two omitted differences vanish, that supremum is at most itself
+times $\gamma<1$. Hence all rows agree.
+
+The equation in row one now gives
+$$
+ 0=D_1'=-i\,p(a-b)/4\qquad(\tau\le t<H).
+$$
+The factor $p$ is positive and continuity includes the last clock.
+Conversely equal profiles give equal rows by uniqueness.
+
+What the whole trace supplies is the derivative on the left.
+We next keep just the final clock and vary the kick instead.
+
+#### 1.7.14. Read the coefficients by varying the kick
 
 Now fix the observation clock $H$ and vary the kick amplitude. Each
 profile and its prescribed force stay fixed across its own replays.
@@ -1771,7 +2319,7 @@ $$
 \left|z_m(t)-\sum_{j=0}^n(-i)^{j+1}\varepsilon^j K^a_{j,m}(t)\right|
 \le \gamma^n E.
 $$
-The case $n=0$ is the direct estimate, and each subsequent error
+The case $n=0$ is the direct estimate of §1.7.8, and each subsequent error
 comes from the previous error through a transfer of norm at most
 $\gamma$. Each step changes the row index by one, so $K^a_{j,m}$
 vanishes unless $m+j$ is odd. Taking row one yields
@@ -1783,40 +2331,66 @@ $$
 Two profiles agree in this test along nonzero amplitudes accumulating
 at zero exactly when every $K^{a-b}_{2k,1}(H)$ vanishes. Indeed, if
 a first nonzero coefficient exists, divide the difference through that
-order by $\varepsilon^{2k+1}$. The remaining error tends to zero by
-the displayed estimate at $n=2k$, contradicting agreement. Conversely
+order by $\varepsilon^{2k+1}$. The remaining error is bounded after division by
+$(H-\tau)^{2k}E$ for the difference profile. This tends to zero,
+contradicting agreement. Conversely
 if every coefficient vanishes, the series gives equality at every
 nonzero amplitude with $\gamma<1$.
 
-Even a finite list of these tests and coefficients can miss a nonzero
-profile. For a bound $|a|\le C$ with $C>0$, restrict the listed
+#### 1.7.15. Defeat a finite list of terminal experiments
+
+In §1.7.14 the observer can vary amplitude at a fixed date. Suppose
+only finitely many values $\Theta_a(H,\varepsilon)$ and coefficients
+$K^a_{2j,1}(H)$ are requested. We will match all their values for the zero profile with a
+nonzero one.
+
+For a bound $|a|\le C$ with $C>0$, restrict the listed
 nonzero kicks to $\gamma<1$ and $3|\varepsilon|<e^{-(H-\tau)C^2}$.
 The second inequality keeps even the general suffix criterion
-of Section 3 available on the entire cap. With $n$ listed numbers choose $n+1$ nonzero $C^1$ pulses of magnitude at most
+of §1.3.17 available on the entire cap.
+
+With $n$ listed numbers choose $n+1$ nonzero $C^1$ pulses of magnitude at most
 $C$ in disjoint subintervals of $(\tau,H)$, for example squared
 products of the distances to the endpoints inside each interval,
-scaled down and extended by zero. The $n$ homogeneous linear
-equations for their coefficients admit a nonzero solution. Normalize
+scaled down and extended by zero. Call these pulses $f_1,\ldots,f_{n+1}$ and the listed measurements
+$\ell_i$. Each $\ell_i$ is linear by §1.7.6 or the recursion of §1.7.14.
+Consequently the $n$ equations
+$$
+ \sum_{j=1}^{n+1}\lambda_j\ell_i(f_j)=0,\qquad 1\le i\le n,
+$$
+admit a nonzero vector $\lambda$. Normalize
 its sum of absolute coefficients to one. The combined pulse is
 nonzero, respects the cap and gives zero in every listed test by
 linearity and uniqueness.
 
-**When one profile starts ahead.** Suppose $a\ge b$ on
+Here the profile is chosen after the finite list. A profile that
+evaded a whole sequence of kicks accumulating at zero would face
+all the coefficient conditions at once.
+
+#### 1.7.16. Bound what a later crossing can undo
+
+Suppose $a\ge b$ on
 $[\tau,d]$ for some $d\le H$, with $a(x)>b(x)$ at some $x<d$
 in this interval. Allow arbitrarily many crossings after $d$. Then
 $K^{a-b}_{2j,1}(H)>0$ for every sufficiently large $j$. In particular,
 every sufficiently small nonzero kick separates the two profiles
 at the single clock $H$.
 
-To see this split $a-b=f-g$ into its positive and negative parts.
-For either input $h$ put $P^h_{j,m}=K^h_{j,m}+K^h_{j+1,m}$. These
-pairs obey the same positive recursion and reach both parities.
+We first bound the contribution of the later crossings. Split $a-b=f-g$ into its positive and negative parts.
+For either input $h$ put $P^h_{j,m}=K^h_{j,m}+K^h_{j+1,m}$. By §1.7.14 the recursion preserves nonnegativity even for
+these merely continuous inputs. Adding adjacent orders gives
+$$
+ P^h_{j+1,m}=\mathcal H_m\!\left(
+ p\,\frac{P^h_{j,m-1}+P^h_{j,m+1}}2\right),
+$$
+with both parities represented.
 Use the clock
 $$
  C(u,t)=\int_u^t p(y)\,dy,\qquad V_n(u,t)=C(u,t)^n/n!.
 $$
 Choose $x<B<d$ and then an integer $M>1$ so large that
 $\rho C(B,H)>C(d,H)$, where $\rho=1-1/M$.
+This is possible since $p>0$ and $B<d$.
 
 For $g$ every pair vanishes through $d$. Bound $P^g_{M,m}$ by
 a common constant $A$ on $[d,H]$. Only finitely many rows are
@@ -1824,9 +2398,21 @@ occupied at this order. Dropping the heat factors gives
 $P^g_{M+n,m}(t)\le A V_n(d,t)$ there by induction, since integrating
 $p(t)V_n(d,t)$ from $d$ gives $V_{n+1}(d,t)$.
 
-For $f$ use $w_m=\max(M-|m|,0)$. Its neighbor average is at least
-$\rho w_m$. Every row with $w_m>0$ can be reached from a driven
-row by $M$ or $M+1$ steps. Since $f(x)>0$, the positive heat kernels
+The upper bound charges only the clock from $d$ onward. We
+must still show that the earlier signal can use the longer clock
+despite the heat lost at every transfer.
+
+#### 1.7.17. Preserve the sign of the earlier signal at high orders
+
+Keep the split $a-b=f-g$ and $x<B<d$ of §1.7.16. The positive
+part $f$ has already been felt by time $B$.
+
+For $f$ use $w_m=\max(M-|m|,0)$. Its neighbor average equals $w_m$
+at $0<|m|<M$ and is $M-1$ at zero. Thus everywhere it is at
+least $\rho w_m$. Every row with $w_m>0$ can be reached from a driven
+row by $M$ or $M+1$ steps. The shorter path to the nearest
+driven row has length at most $M$, and we can add pairs of opposite
+steps to reach the required length of matching parity. Since $f(x)>0$, the positive heat kernels
 give $P^f_{M,m}(t)>0$ on $[B,H]$ on each such row. Taking finitely
 many minima gives $P^f_{M,m}(t)\ge c w_m$ there for some $c>0$.
 With $D=1+M^2$ the next transfers give
@@ -1835,10 +2421,16 @@ $$
 $$
 Indeed keep just the integral from $B$ and use
 $e^{-(1+m^2)(t-y)} e^{-D(y-B)}\ge e^{-D(t-B)}$ under the tent.
-The heat cost is paid once over the elapsed time. At $m=1,t=H$
-the lower bound eventually exceeds the upper bound for $g$, since
-the factorials cancel. Taking $M+n$ even removes the second term of
-each pair by parity. Subtract and apply the coefficient criterion.
+The heat cost is paid once over the elapsed time.
+
+At $m=1,t=H$ the difference of pairs, multiplied by $n!$, is
+bounded below by
+$$
+ c w_1 e^{-D(H-B)}(\rho C(B,H))^n-A C(d,H)^n.
+$$
+This is eventually positive by the choice of $M$. Taking $M+n$ even removes the second term of
+each pair by parity. Thus $K^{a-b}_{2j,1}(H)>0$ for all large $j$. By §1.7.14
+every sufficiently small nonzero kick separates the two profiles.
 
 A time trace lets us use the derivative in a driven row. Varying
 amplitude at one date combines all transfers of each order into a
@@ -1847,7 +2439,9 @@ together identify every $C^1$ transverse profile remains open here.
 The next experiment restricts the unknown to finitely many modes at
 release and observes its unforced evolution.
 
-## 8. What one instant can supply
+### 1.8. What one instant can supply
+
+#### 1.8.1. What the slabs measure
 
 Look again at the still photograph. Suppose it was made by cutting the domain into slabs perpendicular to $x$ and adding up the momentum in each slab. Even all possible cuts give only the transverse mean
 $$
@@ -1855,31 +2449,43 @@ $$
 $$
 Integrating this function between two cuts gives the corresponding slab integral up to the volume normalization. A continuous function is recovered from its averages on shrinking intervals. Can successive time derivatives fill in the missing information?
 
-### Silence at release
-
 Set the elapsed time to zero when the force is switched off. Launch from rest by one kick with velocity
 $$
  b e_x\cos y+c e_z\cos x\cos(Ny),\qquad
  N\ge1,\quad bc\ne0,\quad 3(|b|+|c|)<1
 $$
-for an integer $N$. The bound on the price is independent of $N$, since the four vertical coefficients each have length $|c|/4$ and all key lengths are at least one. Hence we have a global coast. By Section 7 the horizontal part simply decays and the vertical part obeys a linear transport and heat equation. At longitudinal frequency one its rows $z_j(t)=\widehat u_z(1,j,0;t)$ satisfy
+for an integer $N$. The bound on the price is independent of $N$, since the four vertical coefficients each have length $|c|/4$ and all key lengths are at least one. Hence §1.2.2 gives a global coast. By §1.7.1 the horizontal part simply decays and the vertical part obeys a linear transport and heat equation. At longitudinal frequency one its rows $z_j(t)=\widehat u_z(1,j,0;t)$ satisfy
 $$
  z_j'=-(1+j^2)z_j-\frac{ib}{2}e^{-t}(z_{j-1}+z_{j+1}).
 $$
-Only longitudinal frequencies $\pm1$ occur in the vertical velocity. Indeed every other longitudinal frequency obeys its own homogeneous system with zero initial data. On each short interval its heat integrals bound the supremum by itself times the interval length times the absolute longitudinal frequency times $|b|$. Subdivide until that factor is below one. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
+Only longitudinal frequencies $\pm1$ occur in the vertical velocity. Indeed every other longitudinal frequency obeys its own homogeneous system with zero initial data. As in §1.7.6, on each short interval its heat integrals bound the supremum by itself times the interval length times the absolute longitudinal frequency times $|b|$. Subdivide until that factor is below one. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
 
-At release $z_N=z_{-N}=c/4$ and all other $z_j$ vanish. Each row has continuous right derivatives of every order at release by repeated use of the equation. Each differentiation can bring a signal at most one row nearer. In particular
+At longitudinal frequency one the observation sees row zero while
+the two initial vertical rows are $N$ places away.
+
+#### 1.8.2. Delay the first visible derivative
+
+In the velocity of §1.8.1 at release $z_N=z_{-N}=c/4$ and all
+other $z_j$ vanish. Each row has continuous right derivatives of
+every order at release by repeated use of the equation
+$$
+ z_j'=-(1+j^2)z_j-\frac{ib}{2}e^{-t}(z_{j-1}+z_{j+1}).
+$$
+Each differentiation can bring a signal at most one row nearer.
+In particular
 $$
  z_0^{(k)}(0^+)=0\quad(0\le k<N),\qquad
  z_0^{(N)}(0^+)=(-ib/2)^N c/2.
 $$
-To verify the coefficient, expand each derivative by the product rule and the row equations. A term involving initial row $N$ at order $N$ must take the upper neighbor at every step. Differentiating a scalar factor or taking the diagonal would leave too few steps. The lower neighbor gives the single other path, starting from $-N$. Both have the displayed multiplier. Project the last derivative onto its direction at zero. That real projection stays positive for a short time by continuity. Integrating $N$ times from zero shows that $z_0(t)$ is nonzero throughout a short open interval after release.
+To verify the coefficient, expand each derivative by the product rule and the row equations. A term involving initial row $N$ at order $N$ must take the upper neighbor at every step. Differentiating a scalar factor or taking the diagonal would leave too few steps. The lower neighbor gives the single other path, starting from $-N$. Each path contributes $(-ib/2)^N c/4$.
+
+Project the last derivative onto its direction at zero. That real projection stays positive for a short time by continuity. Integrating $N$ times from zero shows that $z_0(t)$ is nonzero throughout a short open interval after release.
 
 Replace $c$ by $-c$. The vertical motion changes sign, so every sufficiently short positive delay separates the means. The opposite vertical components have equal lengths and are orthogonal to the horizontal components row by row. Thus $W_0$, the action and the fresh $G$ agree at all elapsed times, the last by taking the infimum on each suffix. One can prescribe any finite depth of silence by choosing $N$ large enough. The pair can depend on the depth.
 
-### Fix the wind and the dates
+#### 1.8.3. Fix the wind before choosing the input modes
 
-We now fix the number of available input modes. Replace the cosine wind by a sine, with a sign chosen so the coupling coefficients are real. Write $B_*>0$ for a budget and fix $r$ with
+We now limit the number of available input modes. Replace the cosine wind by a sine, with a sign chosen so the coupling coefficients are real. Write $B_*>0$ for a budget and fix $r$ with
 $$
  0<|r|<1/4,\qquad 6|r|<\min(B_*,1-e^{-B_*}).
 $$
@@ -1894,52 +2500,96 @@ $$
  S(t)=\langle u_z(t),\sin x\rangle=-\operatorname{Im}z_0(t),
  \qquad C(t)=e^t S(t),\qquad L=\lim_{t\to\infty} C(t).
 $$
-The brackets denote the normalized spatial integral of the product. Every release starts with $S(0)=0$. The horizontal wind is a single wave with a global coast, and the rest of the input is vertical. Thus Section 7 gives a global coast for every $b$. We shall prove that $L$ exists and ask what it saves the observer.
+The brackets denote the normalized spatial integral of the product. Every release starts with $S(0)=0$. The horizontal wind is a single wave with a global coast, and the rest of the input is vertical. Thus §1.7.2 gives a global coast for every $b$. We shall prove that $L$ exists and ask what it saves the observer.
 
-**Recovery.** Give the observer any $m+1$ positive dates in nondecreasing order. A block of $p$ copies of a date $T$ means the $p$ observations
+Give the observer any $m+1$ positive dates in nondecreasing order. A block of $p$ copies of a date $T$ means the $p$ observations
 $$
  S(T),\, S'(T),\,\ldots,\, S^{(p-1)}(T).
 $$
 These observations determine $b$ uniquely. In particular, **the value and the first $m$ derivatives at one positive instant suffice**. If $L$ is supplied separately, any $m$ dates suffice under the same rule. We will prove both assertions by counting the positive zeros of $S$ with multiplicity. A nonzero $b$ has at most $m$ such zeros, at most $m-1$ if $L=0$.
 
-The number of observations without $L$ is sharp. Any $m$ scalar readings fixed in advance, each a derivative of $S$ of any chosen order (including zero) at a positive date, can miss a nonzero input even within the budget below.
+The number of observations without $L$ is sharp. Any $m$ scalar readings fixed in advance, each a derivative of $S$ of any chosen order (including zero) at a positive date, can miss a nonzero input even under the budget of §1.8.11.
 
-**Prescription.** For $0<d_1<\cdots<d_m$ there is one scale $c>0$ such that for every $y\in[-1,1]^m$ there is a unique input with
-$$
- L=0,\qquad C(d_i)=c y_i,\qquad
- 3 W_{-1}(u(0))< B_*,\qquad G(u(0))>e^{-B_*}.
-$$
-The price and the action of the whole coast are both below $B_*$. The wind can be fixed before $m$ is chosen. A target of alternating signs puts a zero in every intervening gap, exhausting the count. For $m\ge2$ one can place a sign change arbitrarily late by choosing the input after the dates, even though each such input has only finitely many changes.
+We shall also run the question backwards. Once we have the
+dates, which lists of readings can we prescribe under the budget?
 
-### Follow the signed rows
+#### 1.8.4. Prove that the limiting amplitude exists
 
-The horizontal velocity is $-2re^{-t}e_x\sin y$. The vertical component evolves by heat and transport in this velocity. In the same notation for its rows as above, multiplication by $2r\sin y$ after $\partial_x$ gives
+Use the finite input of §1.8.3, keeping **all** the rows generated
+by the evolution. The limit $L$ will follow from a uniform estimate
+on those rows.
+
+The horizontal velocity is $-2re^{-t}e_x\sin y$. The vertical component evolves by heat and transport in this velocity. Writing $z_j(t)=\widehat u_z(1,j,0;t)$ as in §1.8.1, multiplication by $2re^{-t}\sin y$ after $\partial_x$ gives
 $$
  z_j'=-(1+j^2)z_j+r e^{-t}(z_{j-1}-z_{j+1}),\qquad j\in\mathbb Z. \tag{4}
 $$
-There is no truncation. On any $[0,T]$ the rows are bounded uniformly by continuity in $\|\cdot\|_3$. Multiply them by $e^t$, integrate with heat rates $j^2$ and take the supremum $M_T$ of these rescaled lengths. Writing $M_0$ for the initial supremum, we have
+There is no truncation. On any $[0,T]$ the rows are bounded uniformly by continuity in $\|\cdot\|_3$. Multiply them by $e^t$ and put $Z_j=e^t z_j$.
+The common heat decay cancels, giving
+$$
+ Z_j(t)=e^{-j^2t}Z_j(0)+r\int_0^t
+ e^{-j^2(t-s)}e^{-s}(Z_{j-1}-Z_{j+1})(s)\,ds .
+$$
+Take the supremum $M_T$ of the magnitudes of the rescaled rows
+on $[0,T]$. Writing $M_0$ for the initial supremum, we have
 $$
  M_T\le M_0+2|r|M_T\int_0^T e^{-t}\,dt,\qquad M_T\le2M_0.
 $$
-The same estimate on differences proves uniqueness for bounded rows on compact intervals. At $j=0$ the rescaled derivative is bounded by $4|r|M_0 e^{-t}$, proving existence of $L$.
+Here $2|r|<1/2$. The same estimate with $M_0=0$ proves
+uniqueness among solutions uniformly bounded in row and time on
+compact intervals.
 
-Initially $z_{2j+1}(0)=i(2j+1)b_j$ for $0\le j\le m$. The other positive rows and row zero vanish. Negating the index multiplies the initial row by $(-1)^j$ at index $j$. The transformations $z_j\mapsto-\overline{z_j}$ and $z_j\mapsto(-1)^j z_{-j}$ preserve (4) and the data. Thus the rows stay imaginary with this reflection law. Put $v_j=\operatorname{Im}z_j$ for $j\ge0$. The equation at zero is $v_0'=-v_0-2r e^{-t}v_1$. In every row the coefficient of the next row is nonzero. All rows are smooth for $t>0$ by induction on derivative order in (4).
+At $j=0$ there is no heat decay left. Hence
+$$
+ |Z'_0(t)|\le 4|r|M_0 e^{-t}.
+$$
+This bound is integrable on $[0,\infty)$ and
+$C(t)=-\operatorname{Im} Z_0(t)$ has a finite limit $L$.
 
-### A fit that can always be made
+#### 1.8.5. Write the observations as linear functions of the input
 
-For each $k\ge0$ let $U_{jk}(t)$ be the solution on the half-line of indices starting with a unit entry at $k$ and zeros elsewhere. To get these columns, use the same wind and specify the vertical coefficients at $(1,k,0)$ and $(1,-k,0)$ to be $i$ and $(-1)^k i$, using a single entry for $k=0$. Complete by conjugacy at opposite keys. These vertical fields are admissible. By vertical scaling every such coast is global. Take the imaginary parts of the vertical rows to get the desired columns. Finite linear combinations of columns satisfy the same equation. By uniqueness they give the solution with the corresponding initial rows. In particular
+Initially $z_{2j+1}(0)=i(2j+1)b_j$ for $0\le j\le m$. The other positive rows and row zero vanish. Negating the index multiplies the initial row by $(-1)^j$ at index $j$. The transformations $z_j\mapsto-\overline{z_j}$ and $z_j\mapsto(-1)^j z_{-j}$ preserve (4) and the data. By uniqueness in §1.8.4 the rows stay imaginary with this reflection law. Put $v_j=\operatorname{Im}z_j$ for $j\ge0$. The equation at zero is $v_0'=-v_0-2r e^{-t}v_1$. In every row the coefficient of the next row is nonzero. All rows are smooth for $t>0$ by induction on derivative order in (4).
+
+For each $k\ge0$ let $U_{jk}(t)$ be the solution on the half-line of indices starting with a unit entry at $k$ and zeros elsewhere. To get these columns, use the same wind and specify the vertical coefficients at $(1,k,0)$ and $(1,-k,0)$ to be $i$ and $(-1)^k i$, using a single entry for $k=0$. Complete by conjugacy at opposite keys. These vertical fields are admissible. By vertical scaling in §1.7.2 every such coast is global. The two symmetries hold for these initial rows too. Take the imaginary parts of the vertical rows to get the desired columns. Finite linear combinations of columns satisfy the same equation. By uniqueness they give the solution with the corresponding initial rows. In particular
 $$
  v_i(t)=\sum_{j=0}^{m}(2j+1)b_j U_{i,2j+1}(t).
 $$
 Thus $S=-v_0$, each of its derivatives at a positive date and the limit $L$ are linear in $b$.
 
-**Every leading square block $(U_{jk}(T))_{0\le j,k\le J}$ is invertible at every $T\ge0$.** A vector in its kernel gives a solution $w$ by taking the corresponding linear combination of the first $J+1$ columns. All rows above $J$ are zero initially. All rows through $J$ vanish at $T$. Put
+#### 1.8.6. Invert every leading square block
+
+At a date $T$ we want to reproduce the first $J+1$ rows of a
+solution using only the first $J+1$ columns of §1.8.5. Why should
+such a fit be possible when arbitrarily high rows can feed back
+into the observed ones?
+
+Take $T\ge0$ and consider the square matrix
+$$
+ U^J(T)=(U_{jk}(T))_{0\le j,k\le J}.
+$$
+A vector in its kernel gives a solution $w$ by taking the corresponding linear combination of the first $J+1$ columns. All rows above $J$ are zero initially. All rows through $J$ vanish at $T$. Put
 $$
  \mu=1+J^2+1/2,\qquad M=\sup_{j\ge0,\ 0\le t\le T}e^{\mu t}|w_j(t)|.
 $$
-This is finite for fixed $T$. In the weighted equation the diagonal is $\mu-1-j^2$. It is at least $1/2$ through $J$, at most $-1/2$ above $J$. Integrate the first group backwards from $T$ and the second forwards from zero. Each exponential kernel has integral at most two. The sum of absolute neighbor coefficients is at most $2|r|$, including at zero. Thus $M\le4|r|M$, forcing $M=0$. The initial vector must vanish.
+This is finite for fixed $T$. In the weighted equation the diagonal is $\mu-1-j^2$. It is at least $1/2$ through $J$, at most $-1/2$ above $J$. For the rescaled rows $q_j=e^{\mu t}w_j$, write
+$q'_j=\lambda_j q_j+F_j$ with $\lambda_j=\mu-1-j^2$ and
+$F_j$ the neighbor term. Use the known zeros at the two ends,
+integrating the first group backwards and the second forwards,
+$$
+ q_j(t)=
+ \begin{cases}
+ -\int_t^T e^{-\lambda_j(s-t)} F_j(s)\,ds & j\le J,\\
+ \phantom{-}\int_0^t e^{\lambda_j(t-s)}F_j(s)\,ds & j>J .
+ \end{cases}
+$$
+Each exponential kernel has integral at most two. The sum of absolute neighbor coefficients is at most $2|r|$, including at zero. Thus $M\le4|r|M$, forcing $M=0$. The initial vector must vanish.
+Thus $U^J(T)$ is invertible at every date, including release.
 
-At each clock solve for $a^J(t)$ and denote the last fitted coefficient by $f_J(t)$,
+#### 1.8.7. Turn a stationary fitted coefficient into a zero
+
+With §1.8.6 available we can fit the first $J+1$ rows at every
+clock. How does the fit change when we include one more row?
+
+Solve for $a^J(t)$ and denote the last fitted coefficient by $f_J(t)$,
 $$
  \sum_{k=0}^J U_{ik}(t)a^J_k(t)=v_i(t)\quad(0\le i\le J),
  \qquad f_J=a^J_J.
@@ -1948,74 +2598,203 @@ The coefficients are continuous up to release and smooth afterwards by the deter
 $$
  f'_J(t)=0\quad\Longrightarrow\quad f_{J+1}(t)=0. \tag{5}
 $$
-Differentiate the equations for $i<J$. Terms differentiating a column cancel the derivative of the fitted row because every neighbor used in that row already agrees. Thus the first $J$ rows of the matrix annihilate $(a^J)'$. If the last component of this derivative is zero, invert the smaller block to conclude that every component is zero. For $J=0$ this is immediate. The differentiated equation for $i=J$ now forces agreement at $J+1$ because its coefficient is nonzero. Appending zero solves the next fit, proving (5).
+Differentiate the equations for $i<J$. Terms differentiating a column cancel the derivative of the fitted row because every neighbor used in that row already agrees. Thus the first $J$ rows of the matrix annihilate $(a^J)'$. If the last component of this derivative is zero, invert the smaller block to conclude that every component is zero. For $J=0$ this is immediate.
 
-Two endpoint facts matter. At release $f_J(0)=v_J(0)$, so **each even fit starts at zero**. Also $f_0=v_0/U_{00}$. Applied to column zero, the rescaled bound for (4) gives
+The differentiated equation for $i=J$ now forces agreement at $J+1$ because its coefficient is nonzero. Appending zero solves the next fit, proving (5).
+
+The step advances by one row without needing the magnitude or sign
+of the next coefficient. In particular between two positive zeros
+of $f_J$ there is a zero of $f_{J+1}$ by Rolle's theorem.
+
+#### 1.8.8. Read the zeros supplied by the endpoints
+
+We need two boundary values for the fitted coefficients of §1.8.7.
+The first comes from the initial support of the input. At release
+the column matrix is the identity and
+$$
+ f_J(0)=v_J(0),
+$$
+so **each even fit starts at zero**. Consequently if $J$ is even
+and $f_J$ vanishes at $T>0$, we can use Rolle's theorem also on
+$[0,T]$ to get a positive zero of $f_{J+1}$ before $T$.
+
+The second boundary value comes from the extra observation $L$.
+The fit at level zero reads
+$$
+ f_0(t)=\frac{v_0(t)}{U_{00}(t)}
+       =\frac{-C(t)}{e^t U_{00}(t)} .
+$$
+Apply the rescaled derivative bound of §1.8.4 to column zero,
+whose initial supremum is one. We obtain
 $$
  |e^t U_{00}(t)-1|\le 4|r|\int_0^t e^{-s}\,ds\le4|r|<1.
 $$
-Thus $L=0$ gives $\lim_{t\to\infty} f_0(t)=0$. This is what the extra limiting datum buys.
+Thus $L=0$ gives $\lim_{t\to\infty} f_0(t)=0$.
 
-### Count the zeros, including repeated dates
+Suppose $f_0$ vanishes at a positive date $T$ and $L=0$. We can
+now use one more gap, from $T$ to infinity. If $f_0$ is identically
+zero there, any interior point works in (5). Otherwise choose a
+point with nonzero value and go far enough that the absolute value
+has fallen below that one. On the closed interval from $T$ to this
+far point the absolute maximum is nonzero and interior. Hence
+$f'_0$ vanishes there. In either case (5) gives a zero of $f_1$
+after $T$.
 
-Suppose $b\ne0$. Assume either that $S$ has $m+1$ positive zeros or that $L=0$ and $S$ has $m$ positive zeros, in both cases counted with multiplicity. A block of $p$ vanishing observations at $T$ means that $v_0$ vanishes through order $p-1$ there. Solving the equation in row zero for $v_1$ gives vanishing through order $p-2$ if $p>1$. Continue along the rows. At step $j$ the term $v_j'$ consumes one derivative, both lower terms have the required vanishing, and division by the smooth nonzero upper coefficient preserves it. Thus $v_i(T)=0$ for $0\le i<p$. Inverting the successive leading blocks gives
+#### 1.8.9. Carry a repeated date through the fits
+
+A positive zero of $S$ counts $p$ times if the first $p$ readings
+at that date in §1.8.3 vanish. We need to know what remains of
+these $p$ zeros after a step of (5).
+
+A block of $p$ vanishing observations at $T$ means that $v_0$ vanishes through order $p-1$ there. Solving the equation in row zero for $v_1$ gives vanishing through order $p-2$ if $p>1$. Indeed
+$$
+ v_1= -\frac{e^t}{2r}(v_0'+v_0),\qquad
+ v_{j+1}=v_{j-1}-\frac{e^t}{r}\big(v'_j+(1+j^2)v_j\big)
+ \quad (j\ge1).
+$$
+Continue along the rows. At step $j$ the term $v_j'$ consumes one derivative, both lower terms have the required vanishing, and division by the smooth nonzero upper coefficient preserves it. Thus $v_i(T)=0$ for $0\le i<p$. Inverting the successive leading blocks gives
 $$
  f_0(T)=f_1(T)=\cdots=f_{p-1}(T)=0.
 $$
 
-Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. Thus $k$ positive entries give $k-1$ at the next level. At an even level we can prepend the zero at release and gain one more positive entry if $k\ge1$.
+Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. Thus $k\ge1$ positive entries give $k-1$ at the next level.
 
-Start with $m+1$ positive entries. The release zero gives $m+1$ positive entries at level one. This step uses only finite times.
+To see the count explicitly, let the $k$ entries occupy $q$ distinct
+dates. There are $k-q$ retained entries and $q-1$ new ones in the
+gaps. The endpoint contributions of §1.8.8 are additional to this
+count.
 
-If we start with just $m$ entries and $L=0$, we get $m$ at level one in the same way. Now $f_0$ tends to zero, so we can use one more gap from the last date to infinity. If $f_0$ is identically zero there, any interior point works in (5). Otherwise choose a point with nonzero value and go far enough that the absolute value has fallen below that one. On the closed interval from the last date to this far point, the absolute maximum is nonzero and interior. Hence $f'_0$ vanishes there. This gives an extra positive entry at level one.
+#### 1.8.10. Count the zeros and recover the input
 
-Either way we have $m+1$ positive entries at level one. Each pair of further steps loses only one, since the intervening even level contributes the release zero. At level $2j+1$ there are at least $m+1-j$ entries for $0\le j\le m$. If the largest initially occupied row is $J$, it is one of these odd indices. Yet the fit through $J$ uses exactly the initial coefficients at every clock by linearity and uniqueness. Its last coefficient is a nonzero constant. This contradiction proves both zero counts. Apply them to the difference of two inputs. Equal finite observations supply the positive zeros. Equal limiting amplitudes, when supplied, give the zero limit needed for the second count.
+Suppose $b\ne0$. Assume either that $S$ has $m+1$ positive zeros
+or that $L=0$ and $S$ has $m$ positive zeros, counting multiplicity.
+We have that many entries at level zero by §1.8.9.
 
-### How large a response can we prescribe?
+Apply the counting rule of §1.8.9 and the endpoint gains of §1.8.8.
+For $m+1$ entries, the gaps and retained entries supply $m$ at
+level one. The release zero supplies one more. For $m$ entries and
+$L=0$, we get $m-1$ and gain one from release and one from infinity.
 
-The linear map from $b$ to $L$ and the $m$ readings of $C$ at distinct positive dates is square. Multiplication by $e^t$ preserves zero multiplicity by the product rule and its inverse. The zero count gives trivial kernel, hence invertibility. The same holds with derivatives in place of repeated dates. The remaining constraint on the size of these targets comes from the budget.
+Either way we have $m+1$ positive entries at level one. Each pair of further steps loses only one, since the intervening even level contributes the release zero. At level $2j+1$ there are at least $m+1-j$ entries for $0\le j\le m$. If the largest initially occupied row is $J$, it is one of these odd indices. Yet the fit through $J$ uses exactly the initial coefficients at every clock by linearity and uniqueness. Its last coefficient is a nonzero constant. This contradiction proves both zero counts.
+
+Apply the counts to the difference of two inputs, using linearity in §1.8.5. Equal finite observations supply the positive zeros. Equal limiting amplitudes, when supplied, give the zero limit needed for the second count.
+
+This proves the recovery assertions of §1.8.3, including the case
+where all dates coincide. With $m+1$ copies of one positive date
+we read $S$ and its first $m$ derivatives. Knowing $L$ lets us
+stop one derivative earlier.
+
+#### 1.8.11. Fit a nonzero invisible input inside the budget
+
+Fix the wind and modes of §1.8.3. The two budget requirements are
+$$
+ 3W_{-1}(u(0))<B_*,\qquad G(u(0))>e^{-B_*}.
+$$
+Can some other choice of $m$
+scalar observations recover the input without $L$? We will allow
+any $m$ preassigned derivatives of $S$ at positive dates, of any
+orders including zero, with no condition on repeated dates.
 
 Each odd mode $k=2j+1$ contributes four coefficients of length $k|b_j|$ at keys of length $\sqrt{1+k^2}$. Thus
 $$
  3W_{-1}(u(0))\le6|r|+12\sum_j|b_j|.
 $$
-A whole cube $\max_j|b_j|\le\delta$ with $\delta>0$ fits strictly below $\min(B_*,1-e^{-B_*})$ in this estimate. Section 2 then gives $G(u(0))>e^{-B_*}$. Conversely the price bound alone implies $|b_j|\le B_*$ by retaining a single key and using $\sqrt{1+k^2}\le3k$.
+Choose $\delta>0$ so that
+$$
+ 6|r|+12(m+1)\delta<\min(B_*,1-e^{-B_*}).
+$$
+The strict inequality for $r$ allows this choice. Thus the whole
+cube $\max_j|b_j|\le\delta$ has price below $B_*$ and below
+$1-e^{-B_*}$. §1.2.2 then gives $G(u(0))>e^{-B_*}$. Conversely the price bound alone implies $|b_j|\le B_*$ by retaining a single key and using $\sqrt{1+k^2}\le3k$.
 
-This cube also proves sharpness of recovery without $L$. Any $m$ prescribed derivative readings impose only $m$ linear equations on $m+1$ coefficients. Give all of them target zero and choose a nonzero vector in the kernel. Scale it into the cube. The zero profile and this nonzero profile now give identical answers and both meet the budget.
+By §1.8.5 the $m$ derivative readings impose only $m$ linear equations on $m+1$ coefficients. Give all of them target zero and choose a nonzero vector in the kernel. Scale it into the cube. The zero profile and this nonzero profile now give identical answers and both meet the budget.
 
-For prescription at fixed distinct dates, apply the inverse to $(0,y)$ and take one positive scale small enough to put the whole image of the target cube inside the first cube. This proves the claim, including the order of choices.
+Thus even under both restrictions on size, omitting one reading
+from the count in §1.8.10 can lose uniqueness.
 
-### When the dates become one
+#### 1.8.12. Choose one scale for every target at fixed dates
 
-Fix $T>0$ and $m$ distinct real offsets $s_i$. Set $d_i=T+h s_i$ for small $h>0$, so the dates are positive. Let $c_*(h)$ be the supremum of the positive scales in the prescription, requiring **every** target in the cube at that scale. Put $n=m-1$. There are constants $\alpha,\beta>0$, independent of $h$, such that for all sufficiently small $h>0$,
+We can reverse the recovery argument and prescribe the responses.
+Keep the wind fixed as in §1.8.3.
+
+For $0<d_1<\cdots<d_m$ there is one scale $c>0$ such that for every $y\in[-1,1]^m$ there is a unique input with
+$$
+ L=0,\qquad C(d_i)=c y_i,\qquad
+ 3 W_{-1}(u(0))< B_*,\qquad G(u(0))>e^{-B_*}.
+$$
+The price and the action of the whole coast are both below $B_*$. The wind can be fixed before $m$ is chosen.
+
+The linear map from $b$ to $L$ and the $m$ readings of $C$ at distinct positive dates is square. Multiplication by $e^t$ preserves zero multiplicity by the product rule and its inverse. The zero count of §1.8.10 gives trivial kernel, hence invertibility. The same holds with derivatives in place of repeated dates. The remaining constraint on the size of these targets comes from the budget.
+
+For fixed distinct dates apply the inverse to $(0,y)$. As the target
+ranges over the compact cube, these inputs have a common bound $D>0$
+in maximum norm. Choose $0<c\le\delta/D$ with $\delta$ from §1.8.11.
+The input obtained by multiplying by $c$ belongs to the admissible
+cube, has $L=0$ and realizes the requested readings. Uniqueness comes
+from the inverse. The fresh reading at release bounds the whole
+action since the unforced motion is global and the action is
+$-\log G(u(0))$.
+
+A target of alternating signs puts a zero in every intervening gap, exhausting the count of $m-1$ when $L=0$. For $m\ge2$ one can place a sign change arbitrarily late by choosing the input after the dates, even though each such input has only finitely many changes.
+
+#### 1.8.13. Turn nearby dates into derivatives
+
+Fix $T>0$ and $m$ distinct real offsets $s_i$, ordered increasingly by relabeling. Set $d_i=T+h s_i$ for small $h>0$, so the dates are positive. Let $c_*(h)$ be the supremum of the positive scales in the prescription of §1.8.12, requiring **every** target in the cube at that scale. Put $n=m-1$. There are constants $\alpha,\beta>0$, independent of $h$, such that for all sufficiently small $h>0$,
 $$
  \alpha h^{m-1}\le c_*(h)\le\beta h^{m-1}.
 $$
 The argument does not require the supremum to be attained.
 
-To prove this, let $J$ send $b$ to $L$ followed by the $m$ entries $C^{(k)}(T)/k!$, $0\le k\le n$. Recovery makes $J$ invertible. The matrix $V_{ik}=s_i^k$ is invertible too, since a polynomial of degree at most $n$ vanishing at $n+1$ distinct points is zero. For $w_i=C(T+h s_i)$, Taylor expansion gives
+The first step is to obtain a nonsingular limit for the measurements. Let $J$ send $b$ to $L$ followed by the $m$ entries $C^{(k)}(T)/k!$, $0\le k\le n$. Recovery in §1.8.10 for repeated dates and the product rule make $J$ invertible. The matrix $V_{ik}=s_i^k$ is invertible too, since a polynomial of degree at most $n$ vanishing at $n+1$ distinct points is zero. For $w_i=C(T+h s_i)$, Taylor expansion gives
 $$
  w_i=\sum_{k=0}^n s_i^k h^k C^{(k)}(T)/k!+o(h^n).
 $$
 Indeed, for $n>0$ integrate the continuous $n$th derivative $n$ times from $T$. Replacing it by its value there leaves error bounded by $|hs_i|^n/n!$ times its oscillation over that interval. For $n=0$ use continuity.
 
-Keep $L$ and transform $w$ to the entries $h^{-k}(V^{-1}w)_k$. Applying the expansion to each input basis column shows that the transformed measurement matrix tends to $J$. Its inverse tends to $J^{-1}$ by the determinant formula.
+Keep $L$ and transform $w$ to the entries $h^{-k}(V^{-1}w)_k$. Applying the expansion to each input basis column shows that the transformed measurement matrix tends to $J$. Indeed the error in coordinate $k$ is $o(h^{n-k})$ and $0\le k\le n$. Its inverse tends to $J^{-1}$ by the determinant formula.
 
-Write $P_h y$ for the linear solution with $L=0$ and $w=h^n y$. Its transformed targets after the first coordinate are $h^{n-k}(V^{-1}y)_k$. Only the last can survive. Consequently, as a limit of matrices,
+#### 1.8.14. Find the surviving direction in the inverse
+
+Let $n=m-1$ and let $J,V$ be the matrices of §1.8.13. We want
+a common bound on the inputs that realize every target in a cube
+of side $2h^n$.
+
+Write $P_h y$ for the linear solution with $L=0$ and $w=h^n y$. Its transformed targets after the first coordinate are $h^{n-k}(V^{-1}y)_k$. Only the last can survive as $h$ tends to zero. More precisely,
+$$
+ \big(0,(h^{n-k}(V^{-1}y)_k)_{k=0}^n\big)
+ \longrightarrow (V^{-1}y)_n e_{\rm last}.
+$$
+The inverse of the transformed measurement matrix tends to $J^{-1}$
+by §1.8.13. Consequently, as a limit of matrices,
 $$
  P_h y\longrightarrow (V^{-1}y)_n\,J^{-1}e_{\rm last},
 $$
 where $e_{\rm last}$ is the last coordinate vector. The last row of $V^{-1}$ and the last column of $J^{-1}$ are both nonzero. The limiting map has rank one.
 
-In particular the entries of $P_h$ are bounded. For some fixed $\alpha>0$, $\alpha P_h y$ fits inside the small admissible cube for all $y$ in the target cube and all sufficiently small $h$. This gives the lower bound. Conversely some entry of $P_h$ has magnitude bounded below by a fixed $\kappa>0$. Choose the coordinate target selecting its column. At any successful scale $c$ the input has to be $(c/h^n)$ times that column by uniqueness. The coefficient bound gives $c\le B_*h^n/\kappa$. Taking the supremum proves the upper bound.
+For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. The second difference selects precisely the coordinate that survives the limit. For these four input modes, a value, a slope and a curvature at $T$ recover the input if we know $L$. If we can also measure the third derivative, we can finish at $T$ without observing the distant future.
 
-For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. Asking the signal to go down and come back up can cost two powers of the spacing. For these four input modes, a value, a slope and a curvature at $T$ recover the input if we know $L$. If we can also measure the third derivative, we can finish at $T$ without observing the distant future.
+#### 1.8.15. Prove the sharp power of the spacing
+
+We can now bound the supremum $c_*(h)$ of §1.8.13 from both sides.
+The rank-one limit in §1.8.14 is enough. Recall that $P_h y$
+produces the samples $h^n y$ with $L=0$, where $n=m-1$.
+
+By convergence the entries of $P_h$ are bounded. For some fixed $\alpha>0$, $\alpha P_h y$ fits inside the small admissible cube of §1.8.11 for all $y$ in the target cube and all sufficiently small $h$. This gives $c_*(h)\ge\alpha h^n$.
+
+Conversely some entry of $P_h$ has magnitude bounded below by a fixed $\kappa>0$. Choose the coordinate target selecting its column. At any successful scale $c$ the input has to be $(c/h^n)$ times that column by uniqueness. The coefficient bound of §1.8.11 gives $c\le B_*h^n/\kappa$. Taking the supremum proves the upper bound.
+
+We have proved
+$$
+ \alpha h^{m-1}\le c_*(h)\le (B_*/\kappa)h^{m-1}.
+$$
+For the three dates $T-h,T,T+h$, asking the signal to go down and
+come back up can thus cost two powers of the spacing.
 
 The first photograph in this paper specified the entire velocity. The photograph here gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
 
-## 9. Demonstration
+### 1.9. Two threads and their velocities at release
 
-### Two threads
+#### 1.9.1. Two drives give the same labeled motion
 
 Lay a line of tracers along the diagonal of a horizontal square. Film
 the same line in two fluids. In each, a crest rises, a trough falls
@@ -2035,9 +2814,7 @@ including a lower bound on their vertical speeds at switch-off. Along
 the way we give a test for an entire class of drives which needs no
 such localization.
 
-### The two exposures
-
-Use the two orientations in Section 7, blue for $X$ and gold for $Y$.
+Use the two orientations in §1.7.4, blue for $X$ and gold for $Y$.
 The fluid is periodic. The square only selects the tracers. There
 are no walls, free surface or gravity waves. Put
 $$
@@ -2045,6 +2822,11 @@ $$
  P(t)=-\tfrac85\sin^4(\pi t)\quad(0\le t\le1),\qquad a=P',
 $$
 extending $P$ by zero. The first two derivatives vanish at both ends.
+The two original velocities are
+$$
+ u^X(t)=a(t)\cos x\,e_z,\qquad
+ u^Y(t)=a(t)\cos y\,e_z.
+$$
 The drives have vertical components $(a'+a)\cos x$ in blue and
 $(a'+a)\cos y$ in gold. At $s$ we have $P=-8/5$, $a=0$ and
 $a'+a=32\pi^2/5$. The distinction between a velocity and a drive
@@ -2057,8 +2839,15 @@ $$
  (r,r,P(t)\cos r).
 $$
 Indeed the first two coordinates stay fixed, so both vertical
-velocities there are $a(t)\cos r$. Label $0$ occupies the trough
+velocities there are $a(t)\cos r$. The initial positions agree because $P(0)=0$, and the same identity
+at $1$ brings every tracer home. Label $0$ occupies the trough
 at $s$ and label $\pi$ the crest.
+
+#### 1.9.2. Integrating the paths after the push
+
+At $s=1/2$ every particle in either fluid has stopped. Its position
+on the labeled thread is $(r,r,-\tfrac85\cos r)$.
+We now let both prescribed drives continue to $H=1$.
 
 At $s$ add $4\cos y\,e_x$ in both films. This changes the velocity
 instantaneously. The positions are continuous. With $p(t)=e^{s-t}$
@@ -2071,20 +2860,33 @@ Integration of the horizontal velocity gives exactly these two
 coordinates. Both pushes carry the tracers along lines of constant
 $y$. In gold this preserves the spatial factor $\cos y$ of the
 drive. Each height follows its unedited history $P(t)\cos r$.
-In blue the moving tracers cross the bands of the drive $\cos x$.
+In blue the tracers with nonzero horizontal speed cross the bands of the drive $\cos x$.
 If $V$ denotes the blue vertical velocity, its height is
 $$
  Z_r(t)=P(s)\cos r+\int_s^t V(x_r(b),r,b)\,db.
 $$
-Section 7 supplies the replays and their global coasts even for
+§1.7.4 supplies the replays and their global coasts even for
 this kick of four. The vertical velocity is independent of height.
 It is continuous along the horizontal path by continuity in $H^3$
-and the bound on $W_0$ in Section 1. Thus the integral solves the
+and the bound on $W_0$ in §1.1.4. Thus the integral solves the
 tracer equation and the successive integrations give uniqueness.
 
-**Cut at the push.** If we stop both drives at $s$ and give the same
-push, both heights stay at $P(s)\cos r$. The horizontal motion is
-unchanged. From $H$ onward even the whole velocity field in this
+Thus the projection $(x_r,y_r)$ agrees for every label through the
+whole replay. To distinguish these motions by position we need the
+third coordinate.
+
+#### 1.9.3. Cutting both drives at the push
+
+Compare §1.9.2 with a second intervention at the same clock.
+Keep the original history up to $s=1/2$, so that $P(s)=-8/5$ and
+the velocity before the push is zero. Write $H=1$ for the old finish.
+
+If we stop both drives at $s$ and give the same
+push, both heights stay at $P(s)\cos r$. Indeed the post-kick velocity is now just
+$$
+ h(t)=4e^{s-t}\cos y\,e_x,\qquad t\ge s,
+$$
+a single unforced wave. The horizontal motion is unchanged. From $H$ onward even the whole velocity field in this
 experiment agrees with gold in the preceding one. Yet label $0$
 is at height $-8/5$ in one film and zero in the other. The two
 positions agree exactly at the labels with $\cos r=0$. A photograph
@@ -2092,46 +2894,43 @@ of the velocity can settle every question about its unforced future
 and leave this question about its tracers unanswered.
 
 There are two clocks here. The fresh reading of either early cut is
-$e^{-8}$ just after the push and $e^{-8/e}$ at the old finish. Indeed
+$e^{-8}$ just after the push and $e^{-8/e}$ at the old finish. Indeed by §1.1.8
 the shear of amplitude $b$ has reading $\exp(-b^2/2)$, and its
 amplitude decays from $4$ to $4e^{-1/2}$ between these dates.
 
-### A test before choosing the particles
+The gold replay with the drive retained has this same velocity
+at $H$ because $a(H)=0$. At the same fresh reading we see a height difference of $8/5$
+at label zero.
 
-In Section 7 the estimate for a small kick used
+#### 1.9.4. The equation for the central coefficient
+
+The estimate in §1.7.8 for a small kick used
 $|\varepsilon|(H-s)<1$. Here the product is two. We first give
 a different argument. Allow $0\le s<H$ to vary with
 $$
  19(H-s)^2<8.
 $$
 Use the same kick of four with **any** $C^1$ profile nonnegative
-on $[s,H]$ and positive somewhere before $H$. Our profile qualifies
+on $[s,H]$ and positive at some $t\in[s,H)$. Our profile qualifies
 since $P$ increases strictly between $s$ and $H$. We use $a(H)=0$
 to turn a change from the original wave into a difference from the
 bare shear.
 
-Use the rows $z_m$ of Section 7, so $4z_m$ is the coefficient of
+Use the rows $z_m$ of §1.7.5 and write $p=e^{s-t}$, so $4z_m$ is the coefficient of
 the blue vertical excess over $a\cos x$ at $(1,m,0)$. All start
 at zero and obey
 $$
  z'_m=-(1+m^2)z_m-2ip(z_{m-1}+z_{m+1})+\tfrac14pa\,d_m,
  \qquad d_m=-i\,\mathbf1_{|m|=1}.
 $$
-Transport preserves each longitudinal frequency $k$. Within that
-frequency there is at most one solution of the row equations for
-given initial rows and source among solutions uniformly bounded
-in row and time. Indeed, starting with zero difference, the heat
-integral bounds the supremum of the row differences by itself
-times $4|k|$ times the length of the interval. Subdivide to make
-that factor less than one. Section 7 supplies the uniform bound.
-Thus only longitudinal frequencies $\pm1$ occur in the vertical
-field. Applying the same uniqueness to $z_{-m}$ and
-$(-1)^m\overline{z_m}$ gives
+By §1.7.7, only
+longitudinal frequencies $\pm1$ occur in the vertical field. Reflection
+and conjugation give
 $$
  z_{-m}=z_m,\qquad z_m=(-1)^m\overline{z_m}.
 $$
 
-**One signed coefficient suffices.** We claim $\operatorname{Re}z_0(H)<0$.
+We seek $\operatorname{Re}z_0(H)<0$.
 Write
 $R_j=\operatorname{Re} z_j$ at even $j$ and
 $I_j=\operatorname{Im} z_j$ at odd $j$. Put
@@ -2147,28 +2946,51 @@ so
 $$
  F'=F-I_1/p,\qquad F''=(1-8p^2)F+2R_2+a/4 .
 $$
+
+The input enters the curvature with its own sign. The difficulty is
+the term $2R_2$, which can have either sign.
+
+#### 1.9.5. Removing the unknown slope
+
+In §1.9.4 we wrote $F=-R_0/(4p^2)$, $M=\max|F|$ and
+$Y=\sup_{j\ge2,t}|z_j(t)|$. The supremum is finite by §1.7.5.
 We need to control $R_2$ without knowing the slope of $F$.
-The combination $R_2-R_0/2$ cancels $I_1$ exactly. It has heat rate
-five and source $-2R_0+2p I_3$. The heat integral bounds its magnitude
-by $(8M+2Y)/5$, since $|R_0|\le4M$. Thus $|R_2|\le(18M+2Y)/5$.
+The equation for $R_2$ also contains $I_1$. Subtract half the
+central equation. We get
+$$
+ (R_2-R_0/2)'=-5(R_2-R_0/2)-2R_0+2pI_3.
+$$
+The unknown $I_1$ has canceled exactly. The heat integral bounds
+$|R_2-R_0/2|$ by $(8M+2Y)/5$, since $|R_0|\le4M$. Thus $|R_2|\le(18M+2Y)/5$.
 For $j\ge3$ the row has heat rate at least ten and source
 bounded by $4Y$, hence magnitude at most $2Y/5$. Taking the supremum
-gives $Y\le6M$ and therefore $F''\ge-19M$.
+gives
+$$
+ Y\le\max\{(18M+2Y)/5,2Y/5\},\qquad Y\le6M.
+$$
+Since $0<p\le1$ gives $|1-8p^2|\le7$, the equation of §1.9.4
+with $a\ge0$ yields $F''\ge-7M-12M=-19M$.
 
-**Why a lower bound gives a sign.** We can stop the estimate at
-any $b\in[s,H]$. Thus, with $M_b=\max_{[s,b]}|F|$,
+Nothing used the last date. On every prefix $[s,b]$ the very same
+argument bounds the curvature there by $-19\max_{[s,b]}|F|$ from
+below. This dependence on the prefix will matter.
+
+#### 1.9.6. How far away a negative peak must be
+
+Isolate the consequence of the prefix estimate. In §1.9.5 we have
+for every $b\in[s,H]$, with $M_b=\max_{[s,b]}|F|$,
 $$
  F(s)=F'(s)=0,\qquad F''\ge-19M_b\quad\text{on }[s,b).
 $$
-More generally replace $19$ by $K\ge0$ and put $L=H-s$. We show
-that if $KL^2<8$ and $F(H)\le0$, then $F$ vanishes throughout.
+More generally replace $19$ by $K\ge0$ and put $L=H-s$. Assume
+$KL^2<8$. We first locate a possible negative peak.
 
 Take any prefix ending with $F(b)\le0$ and $M_b>0$. The function
 $F(t)+KM_bt^2/2$ is convex there. Its chord gives
 $$
  F(t)\le KM_b(t-s)(b-t)/2\le KM_b L^2/8<M_b.
 $$
-So the absolute maximum is attained at a **negative** peak,
+Thus the absolute maximum is attained at a **negative** peak,
 $F(x)=-M_b$. If $u\le x$ on this prefix and $F(u),F'(u)\ge0$,
 the supporting tangent at $u$ gives
 $$
@@ -2180,37 +3002,72 @@ continuous function with nonnegative right derivative is nondecreasing.
 Add a strictly positive slope, take the maximum on any subinterval
 and let the added slope tend to zero.
 
-Put $c=s+L/2$. Taking $u=s$ rules out $F(c)<0$. Let $b$ be the
-first date at or after $c$ with $F(b)\le0$, which exists if
-$F(H)\le0$. If $M_b>0$, its negative peak must occur after $c$.
+Indeed $1\le K(x-u)^2/2$ rules out $x-u\le L/2$ since
+$KL^2/8<1$. A point with nonnegative height and slope must lie
+more than half an interval before such a peak if it precedes it.
+
+#### 1.9.7. A clamped start forces a positive finish or silence
+
+Continue under the assumptions of §1.9.6, including the curvature
+bound on **every** prefix. We claim
+$$
+ F(H)\le0\quad\Longrightarrow\quad F=0\ \text{on }[s,H].
+$$
+Suppose $F(H)\le0$. As before $L=H-s>0$.
+
+Put $c=s+L/2$. If $F(c)<0$, apply the preceding peak estimate to
+the prefix ending at $c$. Taking $u=s$ puts the negative peak
+strictly after $c$, an impossibility. Thus $F(c)\ge0$. Let $b$ be the
+first date at or after $c$ with $F(b)\le0$, which exists by the assumed endpoint sign. If $M_b>0$, its negative peak must occur after $c$.
 Continuity would give a zero between $c$ and that peak, earlier
-than $b$. Thus $F$ vanishes through $c$ and $F'(c)=0$. Now apply
+than $b$. Hence $M_b=0$. Thus $F$ vanishes through $c$ and $F'(c)=0$. Now apply
 the same argument to the whole interval. A negative peak must come after $c$, and taking
 $u=c$ places it more than half an interval beyond $c$. This is
 impossible.
 
-In our case $F\equiv0$ would give $Y=0$ and then $a=0$ by the
+We have proved that the only way to finish nonpositive is to vanish
+on the whole interval. The estimate on the shorter prefix is essential
+to the argument at $c$.
+
+#### 1.9.8. One coefficient orders the two fresh readings
+
+Return to a kick of four. Take $a\ge0$ on $[s,H]$, positive
+at some $t\in[s,H)$, and $19(H-s)^2<8$. The normalized central
+coefficient $F$ of §1.9.4 starts with zero value and slope because
+the excess rows start at zero. Its curvature satisfies the hypothesis
+of §1.9.6 by §1.9.5.
+
+Apply §1.9.7. In this system $F\equiv0$ would give $Y=0$ and then $a=0$ by the
 equation for $F''$. Hence $F(H)>0$ and
 $\operatorname{Re}z_0(H)=-4p(H)^2F(H)<0$. At wavevector $(1,0,0)$
 the real vertical coefficient has dropped strictly below $a(H)/2$.
 
 Now take $a(H)=0$. The edited blue field differs from the gold
-shear by a nonzero vertical field. By the strict comparison in Section 7, for
+shear by a nonzero vertical field. By the strict comparison in §1.7.3, for
 the two films with $s=1/2$ and $H=1$ we have
 $$
  0<G(v^X(1))<G(v^Y(1))=\exp(-8/e).
 $$
 These readings concern the unforced futures starting at the end
 of the drives.
+The attainment and positivity in blue follow from
+§1.7.4. It is the orthogonality argument of §1.7.3 that supplies the strict
+upper inequality.
 
-### Can the thread miss the field?
+#### 1.9.9. Can the thread miss the field?
+
+Knowing that the **field** has changed leaves a further question.
+The diagonal only tests one horizontal point at each transverse
+coordinate $y$. We use a reflected label with the same complex
+amplitude to recover the missing component.
 
 At $H$ write the blue vertical velocity as
 $$
  V(x,y,H)=2\operatorname{Re}\big(e^{ix}L(y)\big),\qquad
  L(y)=\sum_{m\in\mathbb Z} 4z_m(H)e^{imy}.
 $$
-The series converges absolutely and uniformly. The two row
+Here $a(H)=0$, so the excess supplies the entire vertical field.
+The series converges absolutely and uniformly by the $W_0$ bound. The two row
 symmetries give $L(-r)=L(r)$
 and $L(\pi-r)=\overline{L(r)}$.
 
@@ -2219,18 +3076,20 @@ would give this for all real labels. Consider $r$ and $-r$. They
 sample the same $L(r)$ with phases differing by $2r$. Whenever
 $\sin(2r)\ne0$, the two vanishing real parts force $L(r)=0$.
 By continuity $L$ vanishes everywhere. Integrating against each
-exponential gives zero for every row, contrary to the preceding test.
+exponential gives zero for every row, contrary to §1.9.8.
 The argument works for any displacement $x_r=r+d\cos r$, since
 the phases at $r$ and $-r$ still differ by $2r$. In particular it
 works for $d=4(1-e^{s-H})$. Moreover $x_{\pi-r}(H)=\pi-x_r(H)$,
 so the two labels $r,\pi-r$
 have opposite vertical speeds. This reflection preserves the
-displayed interval. Thus the thread itself must rise somewhere
-and fall somewhere, whatever the choice of profile in the test.
+interval $[-\pi/2,3\pi/2]$. Thus for every profile in the test with
+$a(H)=0$, the thread itself must rise somewhere and fall somewhere.
 
-**Three tests for return to the shear.** Consider any attained
-transverse replay of Section 7, allowing a signed profile and any
-kick amplitude. At $H$ each of the following is equivalent to
+#### 1.9.10. Three tests for return to the shear
+
+Consider any attained transverse replay of §1.7.4, allowing a signed profile and any
+kick amplitude, including zero. If the push is at $s$, the diagonal
+has displacement parameter $d=\varepsilon(1-e^{s-H})$. At $H$ each of the following is equivalent to
 equality of the whole velocity field with the horizontal shear
 $h(H)$.
 
@@ -2238,34 +3097,51 @@ $h(H)$.
 2. Every label on the transported diagonal has zero vertical speed.
 3. The fresh reading equals $G(h(H))$.
 
-Indeed the longitudinal support and the two symmetries above use
-only the row equations, with $2p$ replaced in the transport term by
-$\varepsilon p/2$. Apply them to the total vertical field, whose
-source is in row zero. Reality supplies longitudinal frequency $-1$,
+Indeed use the longitudinal support and the two symmetries of the
+total vertical field in §1.7.7. No division by $\varepsilon$ is
+needed. At $\varepsilon=0$ the transport term vanishes. Reality supplies longitudinal frequency $-1$,
 so the first test removes the entire vertical field. The calculation
-with $r,-r$ gives the first test from the second, whatever heights
+in §1.9.9 with $r,-r$ gives the first test from the second, whatever heights
 the particles have reached. Any surviving vertical field strictly
-lowers the reading by Section 7. Conversely the shear passes all
+lowers the reading by §1.7.3. Conversely the shear passes all
 three tests.
 
-For our two films the reflection works throughout the replay. Stop
-the row argument at any $t\ge s$. The vertical field still has the two
-symmetries, including the background $a(t)\cos x$. Since
-$x_{\pi-r}(t)=\pi-x_r(t)$, the vertical speeds are opposite at every
-such time. The heights were opposite at the push, so integration gives
+This is a test of speeds. A record of the heights at release
+involves the integral of the speeds at earlier dates. It can still
+depend on the whole trip, as in §1.9.3.
+
+#### 1.9.11. Recover one half of the moving thread from the other
+
+We used reflection to locate two opposite speeds at release.
+Can we carry the reflection through the whole motion?
+
+For a push of four at $s$, the horizontal coordinate in §1.9.2 is
+$$
+ x_r(t)=r+4(1-e^{s-t})\cos r.
+$$
+Replacing $r$ by $\pi-r$ negates the last term and sends the first
+to its reflection. The two phases are therefore supplementary.
+The total vertical field has the form
+$2\operatorname{Re}(e^{ix}L_t(y))$ with
+$L_t(\pi-r)=\overline{L_t(r)}$ by §1.7.7.
+
+This assertion includes the background $a(t)\cos x$. Consequently
+$$
+  e^{ix_{\pi-r}(t)} L_t(\pi-r)
+   =-\overline{e^{ix_r(t)}L_t(r)} .
+$$
+Taking the real parts shows that the vertical speeds are opposite
+at every such time. The heights were opposite at the push, so integration gives
 $Z_{\pi-r}(t)=-Z_r(t)$. Half the labels determine the entire thread.
 
-### The two lights
+#### 1.9.12. Locating the two lights in phase
 
-We return to the specified excursion. Its two lights are the labels
-$0$ and $\pi$. We claim
+The two lights in §1.9.1 are the labels
+$0$ and $\pi$. We aim to prove
 $$
  Z'_0(1)>1,\qquad Z'_\pi(1)<-1 .
 $$
-The velocity is continuous through switch-off. Hence the same
-strict bounds hold on an open interval about $1$, with
-$Z'_\pi(t)=-Z'_0(t)$ throughout. The argument gives no specified
-duration for this interval.
+The reflection in §1.9.11 reduces both inequalities to the one at zero.
 
 What makes the first light convenient is the distance it travels
 sideways. Its phase $\theta=x_0(1)=4(1-e^{-1/2})$ is within $0.004$
@@ -2278,6 +3154,16 @@ $\pi/4=4\arctan(1/5)-\arctan(1/239)$ by the tangent addition
 formula. Integrate the geometric series for $1/(1+x^2)$, keeping
 through $x^7$ in each arctangent with error at most $x^9/9$.
 
+In particular the phase is close enough to $\pi/2$ to give
+different error allowances for even and odd rows.
+
+#### 1.9.13. The error seen from the trough
+
+At release the original wave is zero. The formula in §1.9.9 gives
+$$
+ Z'_0(1)=2\operatorname{Re}\left(e^{i\theta}\sum_m4z_m(1)\right),
+ \qquad\theta=4(1-e^{-1/2}).
+$$
 At $r=0$ all transverse phases are one. Even rows are real, so
 their contribution to the vertical speed is suppressed by the small
 cosine. Odd rows are imaginary. To exploit this, remove the common
@@ -2301,7 +3187,13 @@ after multiplication by $e^{i\theta}$ costs at most the indicated
 weight on each error. The problem is to estimate this particular
 sum over the entire chain.
 
-**Weights running back from the observation.** Since $D'=-D+a$,
+In particular the positions of the two directly excited indices
+matter. Their phases $d_1=d_{-1}=-i$ give the same positive real
+part $\sin\theta$ after multiplication by $e^{i\theta}$.
+
+#### 1.9.14. Moving the observation weights back through the rows
+
+Take $E_m,X_m,D,d_m$ as in §1.9.13. Since $D'=-D+a$,
 the equation for $E_m$ has damping $m^2$ and source
 $-2ip\sum_{j=m\pm1}(E_j+Dd_j)$. We have $D\ge0$, $X_m(s)=0$ and
 $$
@@ -2337,17 +3229,44 @@ $$
  0\le\omega_m X_m(1)\le
  (b_{m-1}+b_{m+1})/2-b_m+C|d_m|.
 $$
-There is no boundary cost at infinity. The $b_m$ are bounded.
+
+#### 1.9.15. Summing without a boundary term
+
+The single-row inequality of §1.9.14 is
+$$
+ 0\le\omega_m X_m(1)
+ \le(b_{m-1}+b_{m+1})/2-b_m+C|d_m|.
+$$
+To use it for the whole field, we must account for the
+terms across the ends of a finite sum.
+
+The $b_m$ are bounded since the $X_m$ are uniformly bounded and
+the integrals use just two continuous weights on a compact interval.
 For $m\ge2$ their successive differences are nondecreasing, so
 $b_{m+1}\le b_m$ for $m\ge1$. A positive difference would persist
 and violate boundedness. The same holds on the other tail read
 outwards. Summing from $-N$ to $N$ for any $N\ge1$ therefore leaves
-a nonpositive boundary contribution. Passing to the limit gives
+a nonpositive boundary contribution
+$$
+ \tfrac12(b_{N+1}-b_N)+\tfrac12(b_{-N-1}-b_{-N}).
+$$
+The source adds $2C$ since $|d_m|$ is one just at $\pm1$.
+Passing to the limit in the nonnegative partial sums gives
 $$
  \sum_m\omega_m|E_m(1)|+2D(1)\le2C .
 $$
 
-**A check of the weights.** The following two quartics suffice.
+Here we removed $D(1)$ once for each directly excited row, both
+having weight one. We needed no summability assumption on $b_m$.
+
+#### 1.9.16. Two polynomial weights
+
+For (7) in §1.9.14 we need nonnegative functions with $U(0)=1$,
+$B(0)=0.004$ and
+$$
+ U'+U-qB\ge0,\qquad B'-qU\ge0,\qquad q=2.44+3.12x
+$$
+throughout $0\le x\le1/2$. The following two quartics suffice.
 All terminating decimals in the argument denote exact rationals.
 $$
  \begin{aligned}
@@ -2366,6 +3285,17 @@ $$
 $$
 Expansion verifies the identities and all the terms are nonnegative.
 
+Every basis function has a known sign over the full interval.
+Thus §1.9.15 applies to these weights all the way back to the push.
+
+#### 1.9.17. Evaluating the weighted impulse
+
+By (6), §1.9.12 and §1.9.15, the lower bound we need depends
+on just one integral,
+$$
+ 1.999D(1)-C=\int_s^1\big(1.999 e^{t-1}-U(1-t)\big)a(t)\,dt,
+$$
+where $s=1/2$ and $U$ is the quartic of §1.9.16.
 It remains to show $1.999D(1)-C\ge0.42$. Use the tangent bound
 $e^{-x}\ge e^{-0.3}(1.3-x)\ge0.74(1.3-x)$, where the cubic
 alternating sum suffices. Put $J(x)=1.999\cdot0.74(1.3-x)-U(x)$.
@@ -2388,7 +3318,21 @@ $$
 with all polynomials evaluated at $1-t$. Substitution gives the
 displayed value. Use $0.1\le\pi^{-2}\le0.103$ for the inequality.
 
-Finally (6) gives
+In the last estimate take $0.1$ in the positive term and
+$0.103^2$ in the negative quartic term. The bounds on $\pi$ in
+§1.9.12 justify both substitutions.
+
+#### 1.9.18. The signs persist through switch-off
+
+Observe the moving label at the trough.
+The error in (6) costs at most $2C-2D(1)$ by §1.9.15. Since
+$D(1)\ge0$ and $\sin\theta\ge0.999$,
+$$
+ \frac{Z'_0(1)}{2p(1)}\ge2D(1)\sin\theta+2D(1)-2C
+ \ge 2\big(1.999D(1)-C\big).
+$$
+The last bracket exceeds $0.42$ by §1.9.17.
+Substitution gives
 $$
  Z'_0(1)\ge4e^{-1/2}\big(1.999D(1)-C\big)
  \ge4\cdot0.6065\cdot0.42>1.
@@ -2399,7 +3343,14 @@ Look along the push and the whole gold thread appears to have
 stopped. Turn the exposure and we can see how much motion was
 hidden in that view.
 
-### One velocity and two permanent heights
+The velocity is continuous along both paths through release by
+§1.9.2. There is therefore an open interval about $1$ on which
+$$
+ Z'_0(t)>1,\qquad Z'_\pi(t)=-Z'_0(t)<-1.
+$$
+This conclusion gives no specified duration for that interval.
+
+#### 1.9.19. One velocity and two permanent heights
 
 Can the entire vertical velocity disappear while a particle still
 carries a record of it? Keep the two orientations and the kick of
@@ -2424,13 +3375,14 @@ in blue. It leaves a small residual wave in the original. The issue is
 whether closing that wave with the second pulse also closes the gap
 between the particles.
 
-**A pulse in every row.** Write $p=e^{-t}$ and $D=d/dt$.
+Write $p=e^{-t}$ and $D=d/dt$.
 Construct the **total** blue vertical coefficients at $(1,\pm j,0)$ in the form
 $$
  (-i)^j pY_j,\qquad
  Y_j=\frac{(2p)^j j}{(j!)^2}U_j\quad(j\ge1).
 $$
-Use $pY_0$ at zero. The row equations are
+Use $pY_0$ at zero. The total field has its source at zero, so
+the equations of §1.7.7 become
 $$
  Y'_0=-4pY_1+g/(2p),\qquad
  Y'_j=-j^2Y_j+2p(Y_{j-1}-Y_{j+1})\quad(j\ge1).
@@ -2448,6 +3400,11 @@ $$
 A last occupied row would immediately excite its neighbor. We need
 an infinite family even to make a single pulse.
 
+A pulse solving (8) still has to satisfy rows one and zero. These
+will determine the original profile.
+
+#### 1.9.20. Weights for the infinite descent
+
 **Descent lemma.** For each delay $d\ge0$ there are smooth solutions
 of (8) vanishing with every derivative off $(d,d+1)$. For every $n$
 there is a common bound $M_n$ on $|D^nU_j|$, independent of $j,d$.
@@ -2458,7 +3415,9 @@ $$
  \tag{9}
 $$
 
-**Proof.** Set $S_0=1$, $S_{n+1}=k^2 S_n/256$ with $k=n+512$.
+**The two comparisons.** The point of a row weight is to let one
+decrease in row index pay for one more time derivative.
+Set $S_0=1$, $S_{n+1}=k^2 S_n/256$ with $k=n+512$.
 For row $m+1$ use the weight
 $$
  W_{m,n}=S_n\left(\frac{m!(m+2k)!}{(m+k)!^2}\right)^2.
@@ -2474,14 +3433,28 @@ $$
 Increasing $k$ by one multiplies the unsquared factorial ratio by
 $(m+2k+1)(m+2k+2)/(m+k+1)^2$, between one and four.
 For the second comparison put $x=m+1$. The ratio of the two
-weights is $((x+k)^2/(x(x+2k)))^2$. Clearing denominators gives
-the bound.
+weights is $((x+k)^2/(x(x+2k)))^2$. To see the bound, multiply out
+$$
+ 4(x+k)^4-(4x^2+k^2)(x+2k)^2
+ =7x^2 k^2+12xk^3\ge0.
+$$
 
-Suppose $|D^n V_{m+1}|\le B W_{m,n}$ and all rows vanish off the
-indicated interval. Then $|D^n(p^2 V_{m+1})|\le 2B W_{m,n}$.
-Indeed the term with $l$ derivatives on $p^2$ costs at most
-$2^{-l}/l!$ times $B W_{m,n}$ by the first comparison and the
-product rule. Consequently
+#### 1.9.21. Paying for a time derivative
+
+We want to add the differences $L_j V$ of (8) from a given
+row to infinity. The two comparisons in §1.9.20 let the estimate
+telescope. Fix $d\ge0$ and write $k=n+512$.
+
+Suppose the rows $V_j$ are smooth, vanish off $(d,d+1)$ and
+satisfy $|D^n V_{m+1}|\le B W_{m,n}$ for every $m,n\ge0$. Then $|D^n(p^2 V_{m+1})|\le 2B W_{m,n}$.
+Indeed $p^2=e^{-2t}$ and $t\ge0$ on the support. The term
+with $l$ derivatives on $p^2$ costs at most
+$$
+ \binom{n}{l}2^l B W_{m,n-l}
+ \le \frac{2^{-l}}{l!} B W_{m,n}
+$$
+by §1.9.20. Summing gives the factor two. In the notation of (8),
+$\alpha_{m+2}\le 1/(m+1)^2$ and $\kappa_{m+2}\le4/(m+1)^2$. Consequently
 $$
  \begin{aligned}
  |D^n L_{m+2}V|
@@ -2493,33 +3466,93 @@ Thus $(TV)_{m+1}=\sum_{j\ge m+2} L_jV$ has the same bounds with
 $B$ halved, by telescoping. Every derivative series converges
 uniformly.
 
+Moreover the new functions and all their derivatives still vanish
+off $(d,d+1)$. We can repeat this operation without enlarging
+the time interval.
+
+#### 1.9.22. Starting with one smooth pulse
+
+For the operator of §1.9.21 we need an initial family with
+$B=1$. We will take the same nonnegative function at each
+row and use its translations for every delay $d$.
+
 For the initial family put $V_j(t)=\beta(t-d)$ in **every** row.
 On $0<x<1$ use
 $$
  \beta(x)=\exp\big(-4096(1/x+1/(1-x))\big)
 $$
-and extend smoothly by zero. For $\delta=\min(x,1-x)$ the analytic
+and extend by zero. This is smooth at each endpoint. Each
+derivative on the interior is a rational function with poles
+only at the endpoints times $\beta$, which kills every pole. For $\delta=\min(x,1-x)$ the analytic
 formula has modulus at most $e^{-512/\delta}$ on the circle of
 radius $\delta/2$ about $x$. Indeed for $|z-b|\le b/2$ with $b>0$,
-$\operatorname{Re}(1/z)\ge 1/(8b)$. Apply this at both distances
-to the endpoints. Cauchy's estimate gives
+$\operatorname{Re}(1/z)\ge 1/(8b)$. Indeed $\operatorname{Re} z\ge b/2$ and $|z|\le 2b$.
+Apply this to the variable and its reflection about $1/2$,
+using the nearer endpoint for the exponential gain. Cauchy's estimate gives
 $$
  |D^n\beta|\le n!(2/\delta)^n e^{-512/\delta}
  \le (n!)^2/256^n\le S_n.
 $$
+
+Here $(512/\delta)^n/n!\le e^{512/\delta}$ gives the middle
+inequality. The last one follows by multiplying the factors
+of $S_n$ in §1.9.20. Since $S_n\le W_{m,n}$, the same bound
+works in every row. The pulse is positive throughout $(d,d+1)$.
+
+#### 1.9.23. Solving all the row equations at once
+
+Start with $V$ from §1.9.22. For fixed $n$ the $i$th iterate
+of the operator in §1.9.21 satisfies
+$$
+ \left|D^n (T^iV)_{m+1}\right|\le 2^{-i}W_{m,n}
+ \le 2^{-i} W_{0,n}.
+$$
+This bound is uniform in time and row. The geometric sum
+converges, so we can differentiate the series term by term
+at every order. Every summand vanishes with all its derivatives
+off the open interval, including at its two endpoints.
+
 Now take $U=\sum_{i\ge0}T^iV$. The bounds hold with $M_n=2W_{0,n}$.
 Subtract consecutive rows. The initial terms cancel, and the
 difference in each subsequent term is the first summand of its
-tail. This gives (8).
+tail. Explicitly, for $j\ge2$,
+$$
+ (T^{i+1}V)_{j-1}-(T^{i+1}V)_j=L_j(T^i V).
+$$
+Summing gives $U_{j-1}-U_j=L_j U$, which is (8).
 
-Finally integrate against $e^{-rt}$. Integration by parts replaces
+We have solved the infinite recurrence. It remains possible at
+this point in the proof that the corrections have canceled the
+initial pulse. We test this by integration.
+
+#### 1.9.24. The moments survive every correction
+
+Let $\ell_r(w)=\int_d^{d+1}e^{-rt}w(t)\,dt$ for $r\ge0$.
+We will verify (9) for the rows just constructed. The values of a
+row can change sign, so we test the whole family of moments.
+
+Integrate against $e^{-rt}$. Integration by parts replaces
 $D$ by $r$, and multiplication by $p^2$ replaces $r$ by $r+2$.
-Hence every iterate has nonnegative integrals at every $r\ge0$.
+In particular the equations defining the correction give
+$$
+ \ell_r(L_j V)=\alpha_j r\ell_r(V_j)+\kappa_j\ell_{r+2}(V_{j+1}).
+$$
+Thus nonnegative integrals for all rows and all $r\ge0$
+pass to the next iterate. The family in §1.9.22 has this property.
 Uniform convergence justifies each summation. The initial term
 alone gives (9) with $c_r=\int_0^1 e^{-rx}\beta(x)\,dx>0$.
 The upper bound follows from $M_0$.
 
-### Closing the velocity
+This proves the descent lemma of §1.9.20. In particular
+every $U_j$ is nonzero as a function. The lower bounds can be used with
+**different** exponents on the same construction.
+
+#### 1.9.25. The original wave left by a single pulse
+
+In §1.9.19 we set out to make the blue velocity return to
+the bare shear. The higher rows are now available. For the fixed
+delay $d$ use $U_j$ from §1.9.23 and
+$Y_j=(2p)^j j U_j/(j!)^2$ for $j\ge1$, with $p=e^{-t}$.
 
 We still have to satisfy the equations at one and zero. Write a
 subscript $d$ on quantities for one pulse when needed. Put
@@ -2531,30 +3564,60 @@ $$
 $$
 Indeed $Y_1=2pU_1$ and $Y_2=2p^2U_2$, so the formula for
 $Y_0$ gives the row at one. The row at zero and $g_d=a_d'+a_d$
-follow by differentiation. Both $a_d$ and $g_d$ start at zero.
+follow by differentiation. Indeed $4pY_1=8p^2U_1=I'$, so
+$$
+ Y_0'=-4pY_1+g_d/(2p),\qquad
+ a_d'+a_d=2p(Y_0'+I')=g_d.
+$$ Both $a_d$ and $g_d$ start at zero.
 After $d+1$ the drive and all the blue vertical rows vanish.
 The original still has amplitude $2p(t)J_d$, where
 $$
  J_d=8\int_d^{d+1}p^2 U_1,\qquad 0<J_d\le 8M_0 e^{-2d}
 $$
-by (9).
+by (9). Thus the cost of closing the original wave is concentrated in
+a single scalar $J_d$. We have its sign and its decay with delay.
 
-These are the rows of the fluid. To see this, Section 7 supplies the
+#### 1.9.26. Identifying the constructed rows with the fluid
+
+We have solved equations for the total vertical rows
+$(-i)^j pY_j$ with drive $g_d$. At negative transverse
+indices use the same values as at the opposite positive indices.
+Reflection then supplies their equations, and both neighbors
+enter at zero.
+
+The constructed rows agree with the fluid. Indeed §1.7.4 supplies the
 strong replay to every finite time. Uniqueness on overlaps gives a
 single path. Its initial vertical rows are all zero. The constructed
-ones are bounded, since $2^j j/(j!)^2\le4(1/2)^{j-1}$ for $j\ge1$.
+ones are uniformly bounded in row and time by §1.9.23 and
+the formula for $Y_0$ in §1.9.25. In fact
+$$
+ \frac{2^j j}{(j!)^2}\le4(1/2)^{j-1},\qquad j\ge1,
+$$
+since the first two coefficients are both two, and the
+ratio $2/(j(j+1))$ is at most $1/2$ for $j\ge2$.
 Subtract the two systems. The source cancels and bounded row
-uniqueness gives equality. The test for return to the shear now
-applies. The same argument works for any linear combination of
+uniqueness in §1.7.6 gives equality. The test of §1.9.10
+now applies. From $d+1$ onward the transverse replay has
+exactly the horizontal velocity $4p\cos y\,e_x$. The same argument works for any linear combination of
 these inputs and their rows, keeping **one** copy of the horizontal
-wind.
+wind. The vertical equation is linear once that wind is fixed.
+The common push is applied just once.
 
-**What gold retains.** Write $R_j=pY_j$ and put
-$C_d=\int_d^{d+1}R_0$. Integration by parts gives
+#### 1.9.27. What gold retains
+
+Consider label zero in the parallel replay. It moves along $y=0$,
+where the vertical velocity is $a_d$ even after the push. To
+find a contribution which survives closing the original wave,
+we estimate the time integral of the drive.
+
+Write $R_j=pY_j$ and put
+$C_d=\int_d^{d+1}R_0$. The formulas in §1.9.25 give
+$R_0=pU_1'+2p^3U_2$. Since $p'=-p$ and the endpoints of
+$U_1$ vanish, integration by parts gives
 $$
  C_d=\int_d^{d+1}(p U_1+2p^3 U_2)\ge c_1 e^{-d}.
 $$
-For the impulse $A_d=\int_d^{d+1}g_d$ we obtain, again by parts,
+For the impulse $A_d=\int_d^{d+1}g_d$ we obtain, again by parts using $Y_0=0$ at the two endpoints,
 $$
  A_d=2C_d+16\int_d^{d+1}p^3 U_1\ge 2c_1 e^{-d}.
 $$
@@ -2563,7 +3626,12 @@ this equals $A_d-a_d(t)$ by the drive equation. Thus when we close
 the original wave the combined impulse will be precisely the gold
 height.
 
-**What blue retains.** Label zero moves along $y=0$ with
+Both signs here come from (9). The lower bound for $A_d$ has just
+one factor $e^{-d}$, whereas $J_d$ is at most $8M_0e^{-2d}$.
+
+#### 1.9.28. What blue retains
+
+Label zero in the transverse replay moves along $y=0$ with
 $x=X(t)=4(1-p(t))$. Its vertical speed is
 $$
  V_d(t)=2\operatorname{Re}\left[
@@ -2571,12 +3639,12 @@ $$
 $$
 The factor of two inside the brackets accounts for the two
 transverse frequencies. The one outside includes the conjugate
-longitudinal band. This is a
-material observation since the vertical velocity is independent of
+longitudinal band. This is a material observation since the vertical velocity is independent of
 height. The horizontal path stays fixed as the drive varies, so
 this speed too is linear in the input.
 
-For $t\ge0$ write $K=M_1+2M_0$. The formulas give
+Using the coefficient bound in §1.9.26 and $R_j=pY_j$, for
+$t\ge0$ write $K=M_1+2M_0$. The formulas give
 $$
  |R_0|\le Kp,\qquad \sum_{j\ge1}|R_j|\le 8 M_0 p^2.
 $$
@@ -2590,18 +3658,44 @@ $$
  B_d=\int_d^{d+1} V_d
  \le 2\cos(4)c_1 e^{-d}+(8K+32M_0)e^{-2d},
 $$
-where we used $\cos 4<0$. The particle has already crossed into a
-band with the opposite sign by the time a late pulse arrives.
+where we used $\cos 4<0$ and $C_d\ge c_1e^{-d}$ from §1.9.27. The particle has already crossed into a
+band with the opposite sign by the time a late pulse arrives. The leading term is negative for late pulses and
+its magnitude exceeds the error for every sufficiently large delay.
 
-**Two pulses.** Take $d=H-1>1$. For every quantity linear in the
+#### 1.9.29. Closing both velocities with the same two pulses
+
+For one pulse the original still has vertical amplitude $2pJ_d$
+after release. Let the early pulse have delay zero and the late
+pulse have delay $d$. The two positive numbers $J_0$ and $J_d$
+are determined by the delay and the fixed wind.
+
+Take $d=H-1>1$. For every quantity linear in the
 input form the difference
 $$
  [Q]_d=J_0 Q_d-J_d Q_0.
 $$
 In particular $[J]_d=0$. Use $a=[a]_d$ and $g=[g]_d$.
-From $H$ onward both are zero. Both fluids reach every clock
+For $t\ge H$ the amplitude in §1.9.25 therefore becomes
+$$
+ [a]_d(t)=2p(t)(J_0J_d-J_dJ_0)=0.
+$$
+The early drive $g_0$ vanishes off $(0,1)$ and the late drive
+$g_d$ off $(d,d+1)$. Their combination vanishes from $H$ onward. In blue every vertical row after $H$ was
+zero already in each summand by §1.9.26. In gold the vertical
+velocity is just $[a]_d(t)\cos y$. Both fluids reach every clock
 and at $t\ge H$ have exactly the stated shear, with common fresh
 reading $\exp(-8e^{-2t})$.
+
+The horizontal coordinates of the two particles starting at the
+origin still coincide at $(4(1-e^{-t}),0)$. Their vertical speeds
+are now zero. What heights did they reach?
+
+#### 1.9.30. Fix the dates before prescribing the distance
+
+With $[Q]_d=J_0 Q_d-J_d Q_0$ as in §1.9.29, we must keep a
+record of the excursion in two heights while canceling the residual
+$[J]_d$. The distinct decay rates in §1.9.25, §1.9.27 and §1.9.28
+let us do so.
 
 For all sufficiently large $d$ we have
 $$
@@ -2611,7 +3705,9 @@ Indeed the late contributions, multiplied by the fixed $J_0>0$,
 have the indicated signs with magnitudes bounded below by a
 positive constant times $e^{-d}$ for large $d$. The early
 contributions cost at most $8M_0e^{-2d}$ times their fixed
-magnitudes. These differences give the two permanent heights.
+magnitudes. By §1.9.27 the permanent gold height is $[A]_d$, since
+the original wave has closed. By §1.9.28 the blue height is $[B]_d$.
+
 At time one the combined profile equals $-2p(1)J_dJ_0<0$.
 Its integral up to release is positive, so it changes sign.
 
@@ -2626,6 +3722,167 @@ the velocity from release onward cannot give the distance between
 the two particles. The choice of profile used the prescribed kick.
 Changing that kick changes the equations we solved in (8).
 
-## 10. Methodology
+## 2. Demonstration and library
 
-This section awaits the account of our methods.
+### 2.1. How to watch the two threads
+
+Open [*Two threads*](https://protonk.github.io/a-pulso/).
+The square selects one period of a fluid that repeats in space.
+The bright line joins the current positions of the same labeled
+particles. The fainter lines show where they have been. Turn
+**Exposure** down to zero to isolate a single instant.
+
+**Play film.** Both lines begin on the diagonal. Watch the two
+lights. One rises to a crest, one falls to a trough and both
+come home. The views are initially separated so that we can see
+both. The two films of the particles would agree even if we could
+measure every position exactly.
+
+**Push both.** The film rewinds to $t=1/2$, when every particle
+has stopped but the drives are still acting. The same sideways
+push changes both velocities instantly. Each drive keeps its old
+program until $t=1$. In gold the push is along the stripes of the
+drive. In blue it carries the lights across the stripes.
+
+**Above.** Watch a light through the replay. Its horizontal
+coordinates coincide with those of its partner in the other fluid.
+This view discards the very coordinate in which the two motions
+can differ.
+
+**Side.** Choose **At switch-off** and look along the push.
+The light that occupied the blue trough is rising faster than one
+unit of height per unit time. The other is falling just as fast.
+The gold line is now flat. Switch to **Oblique** to see the
+horizontal motion that the side view hides. A change of screen
+height in this last view can come from horizontal motion alone.
+
+**Cut at the push.** Keep the push but stop both drives immediately.
+Then choose **Old finish**. Compare the gold height of the former
+trough with its height at the same date in the preceding replay.
+It is now $-8/5$ instead of zero. The entire gold velocity at this
+date agrees in the two experiments. A particle can tell us something
+about the past which the velocity no longer tells us.
+
+### 2.2. From a moving light to a library statement
+
+The [Lean library](https://github.com/Protonk/a-pulso) lets us ask
+what the equations guarantee for a marked particle. Give a point
+on the original diagonal the label $r$ when it starts at $(r,r,0)$.
+Its unedited height is $P(t)\cos r$, where $P(t)=-\tfrac85\sin^4(\pi t)$
+for $0\le t\le1$. The trough at the push has label $0$, the crest
+has label $\pi$. After the push the horizontal coordinates are
+$$
+ \big(r+4(1-e^{1/2-t})\cos r,\ r\big).
+$$
+Reading a speed at the initial position would sample the wrong
+part of the blue drive. The point moves while we are measuring it.
+
+**A path.** Open `APulso/ThreadMotion.lean`. In the namespace
+`APulso.Thread`, `blue_follows` says that each coordinate
+derivative of the path equals the corresponding fluid velocity at
+the moving point. The vertical integral specifies its height.
+
+**A speed.** In `APulso/ThreadMarkers.lean`, `markers` evaluates
+the two vertical speeds at $t=1$. The signs and strict bounds
+$>1$ and $<-1$ are mathematical statements. The stored frames
+approximate the motion with a finite set of Fourier modes.
+`marked_window` keeps the signs and bounds for a time on both
+sides of release. It gives no particular duration.
+
+**A future.** The theorem `marked_coast` supplies an actual replay
+through release and as far beyond it as we ask. From a state already
+reached, the fresh reading $G$ is positive exactly when the unforced
+motion starting there lasts forever. At release with the drives
+kept until $1$ the theorem gives
+$$
+ 0<G_{\rm blue}<G_{\rm gold}=e^{-8/e}.
+$$
+In `APulso/TwoThreads.lean`, `early_readings` gives $e^{-8}$ at
+the early cut and $e^{-8/e}$ at the old finish. The two numbers
+start the unforced clock at different states.
+
+**Changing the question.** The film fixes the vertical input.
+`APulso.Erase.two_pulses` in `APulso/EraseReturn.lean` changes it.
+For sufficiently late release, one can prescribe the separation
+of the two lifted heights at label zero even while the entire
+velocities agree forever after release.
+
+## 3. Methodology and replication
+
+**Methodology.** TBD
+
+**Reproduce the proof.** The repository contains the Lean library,
+a client that prints the formal statements in the order of the
+argument, the demonstration and this manuscript. With Git and
+Elan installed, start in a directory where you want a fresh copy.
+
+~~~
+git clone https://github.com/Protonk/a-pulso.git
+cd a-pulso
+lake update
+lake build
+lake build Toromi.LifetimeLatticeBound
+lake env lean -DwarningAsError=true paper/Check.lean
+~~~
+
+Allow network access on the first run. The toolchain file specifies
+Lean 4.33.1. Lake fetches the pinned unforced library. The first
+build checks the proofs in the local modules. The separate lattice
+bound is imported directly by the paper client.
+
+**Verify a claim.** For example, does the proof of a speed bound
+assume that the replay gets to the time of observation? Open
+`paper/Check.lean` at the group on two threads. Compare the
+statements of `APulso.Thread.markers` and `APulso.Thread.marked_coast`.
+The first takes a replay as input. The second supplies one.
+Follow either name to its definition to read the proof. To see its
+axiom dependencies, replace `#check` by `#print axioms` on that
+line in a local copy. A successful build checks the formal statements.
+Comparing their hypotheses and conclusions with the printed claim
+is a separate part of verification.
+
+**Reproduce the demonstration.** From the repository root, run
+the following with uv and Python 3.11 to 3.14.
+
+~~~
+uv run --script examples/two_threads/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+~~~
+
+The first command recomputes the motion and compares it with the
+distributed data. Open `http://127.0.0.1:8000/` in a browser to
+play the local copy. The numerical calculation illustrates the
+movement. The speed inequalities concern the exact fluid.
+
+**Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
+XeLaTeX and Poppler installed. The font and package requirements
+are in `paper/README.md`.
+
+## 4. Sources
+
+**Unforced theory.** Adam, [*A two-sided certificate for a
+Navier–Stokes lifetime observable*](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
+Toromi, revision
+`21497d2c5f175259ac7baea1776362e619e45592`.
+
+The first four sections of that paper give the reading on attained
+times, the criterion for positivity, the price of a residual and the
+charge at a join. The unforced inputs to this paper are stated in
+§1.1. The comparison with a reference uses its discount even when
+the unknown solution might fail to reach the end of the reference.
+
+The [formal library at the same revision](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592/formal)
+supplies the periodic state and maximal flow, the restart laws and
+the comparison estimates. Its [lifetime interface](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean)
+gives the public statements. The local construction in §1.3 uses
+the heat equation and [restart estimates](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/MildRestart.lean)
+from that library.
+
+**Materials accompanying this paper.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
+The [statement guide](https://github.com/Protonk/a-pulso/blob/main/paper/README.md)
+connects the printed steps to the source files. The interactive
+figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
+[numerical calculation](https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py)
+accompany the first experiment of §1.9.
+
+**Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

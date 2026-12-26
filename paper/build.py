@@ -1,4 +1,4 @@
-"""Build the standalone reading copy from A-PULSO.md with Pandoc and XeLaTeX."""
+"""Build the standalone reading copy from A-PULSO.md with Pandoc, XeLaTeX and Poppler."""
 
 from hashlib import sha256
 import json
@@ -20,6 +20,110 @@ def run(*cmd, data=None, **kwargs):
     return result.stdout
 
 
+def numbered_pages(blocks):
+    """The printed number is also the link target. Group titles sit with step one."""
+    laid_out, pages, labels = [], [], {}
+    next_number = {(): 0}
+    group = None
+    current, previous = (), None
+    for block in blocks:
+        if group is not None and block["t"] != "Header":
+            raise ValueError(f"Put the first step immediately after {group}")
+        if block["t"] == "Header":
+            level, attrs, words = block["c"]
+            number = words[0].get("c", "")
+            if not re.fullmatch(r"(?:\d+\.){1,3}", number) or len(words) < 3:
+                raise ValueError(f"Expected a numbered heading, got {number!r}")
+            key = number[:-1]
+            parts = tuple(map(int, key.split(".")))
+            parent = parts[:-1]
+            if key in labels or ".".join(map(str, parts)) != key:
+                raise ValueError(f"Duplicate or noncanonical heading {number}")
+            if (level != len(parts) + 1 or parts[-1] != next_number.get(parent)
+                    or (parent and parts[:-1] != current[:len(parent)])):
+                raise ValueError(f"Out of sequence or wrong heading level at {number}")
+            if len(current) == 3 and previous == "Header":
+                raise ValueError(f"Empty proof step {current}")
+            if len(parts) == 3 and parts[0] != 1:
+                raise ValueError(f"Proof step outside §1 at {number}")
+            next_number[parent] += 1
+            next_number[parts] = 1
+            if group and parent != group:
+                raise ValueError(f"Missing first step under {group}")
+            current = parts
+            group = parts if len(parts) == 2 and parts[0] == 1 else None
+            # The introduction shares the title page. Give the proof map
+            # its own page, followed by one page for each individual step.
+            if len(parts) == 1 or group or parts[-1] > 1:
+                if pages:
+                    laid_out.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
+                pages.append([])
+            pages[-1].append(number)
+            labels[key] = len(pages)
+            block["c"][0] = level - 1
+            attrs[0] = "s-" + key.replace(".", "-")
+        laid_out.append(block)
+        previous = block["t"]
+    if next_number[()] != 5 or next_number.get((1,), 0) <= 1 or group:
+        raise ValueError("Expected §§0–4 with numbered proof steps in §1")
+    return laid_out, pages, labels
+
+
+def references(blocks, labels):
+    """Link prose references without interpreting mathematical or program text."""
+    def link(target):
+        if target not in labels:
+            raise ValueError(f"Missing reference to §{target}")
+        return r"\hyperref[s-" + target.replace(".", "-") + r"]{\S" + target + "}"
+
+    def visit(item):
+        if isinstance(item, list):
+            for child in item:
+                visit(child)
+        elif isinstance(item, dict):
+            if item.get("t") == "Str" and "§" in item["c"]:
+                pieces = re.split(r"(§\d+(?:\.\d+)*)", item["c"])
+                item.update(t="Span", c=[["", [], []], [
+                    {"t": "RawInline", "c": ["latex", link(s[1:])]}
+                    if i % 2 else {"t": "Str", "c": s}
+                    for i, s in enumerate(pieces) if s]])
+            else:
+                visit(item.get("c"))
+
+    opening = False
+    for block in blocks:
+        if block["t"] == "Header":
+            opening = block["c"][1][0] in {"s-0", "s-1"}
+        # A directory entry in the introduction or the proof map starts with §.
+        if opening and block["t"] == "Para" and block["c"][0]["t"] == "Str":
+            entry = re.fullmatch(r"§(\d+(?:\.\d+)?)", block["c"][0]["c"])
+            if entry:
+                block["c"].append({"t": "RawInline", "c": [
+                    "latex", r"\nobreak\dotfill\hyperref[s-" + entry[1].replace(".", "-")
+                    + "]{" + str(labels[entry[1]]) + "}"]})
+        visit(block)
+
+
+def check_pages(pdf, pages):
+    """Check the printed folios and proof numbers before replacing the PDF."""
+    actual = run("pdftotext", "-layout", "-", "-", data=pdf).decode().rstrip().split("\f")
+    errors = []
+    for n, (titles, text) in enumerate(zip(pages, actual), 1):
+        if not text.strip() or text.strip().splitlines()[-1].strip() != str(n):
+            errors.append(f"Missing folio {n}")
+        for title in titles:
+            if not re.search(r"^\s*" + re.escape(title) + r"\s+", text, re.M):
+                errors.append(f"Expected {title} on page {n}")
+        if re.findall(r"^\s*(1\.\d+\.\d+\.)\s+", text, re.M) != [
+                x for x in titles if x.count(".") == 3]:
+            errors.append(f"Unexpected proof step on page {n}")
+    if len(actual) != len(pages) or errors:
+        raise ValueError(f"Expected {len(pages)} pages, found {len(actual)}. "
+                         + ". ".join(errors[:4]))
+    steps = sum(title.count(".") == 3 for page in pages for title in page)
+    print(f"Checked {steps} proof steps on {steps} separate pages, {len(pages)} pages in all.")
+
+
 def manuscript():
     doc = json.loads(run("pandoc", "--from=markdown", "--to=json", "--fail-if-warnings",
                          data=SOURCE.read_bytes()))
@@ -35,11 +139,13 @@ def manuscript():
         *words[split + 2:], {"t": "RawInline", "c": ["latex", "}"]},
     ]}
     doc["meta"]["title"] = {"t": "MetaInlines", "c": words[:split + 1]}
-    return json.dumps(doc).encode(), title
+    doc["blocks"], pages, labels = numbered_pages(doc["blocks"])
+    references(doc["blocks"], labels)
+    return json.dumps(doc).encode(), title, pages
 
 
 def reading_copy():
-    data, title = manuscript()
+    data, title, pages = manuscript()
     layout = [
         "-V", r"header-includes=\makeatletter\renewcommand{\@maketitle}{"
               r"\begin{center}{\LARGE\@title\par}\end{center}\vspace{.5em}}\makeatother",
@@ -75,7 +181,9 @@ def reading_copy():
                     line = int(match[1]) - 1
                     print("\n".join(lines[line:line + 3]))
             raise SystemExit("Check the typesetting diagnostics above.")
-        return source.with_suffix(".pdf").read_bytes()
+        pdf = source.with_suffix(".pdf").read_bytes()
+        check_pages(pdf, pages)
+        return pdf
 
 
 if __name__ == "__main__":
