@@ -7,6 +7,7 @@ import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
 import APulso.CrossingCoast
+import APulso.ExactDates
 import APulso.FeedbackReplay
 import APulso.FiniteKicks
 import APulso.ForceMemory
@@ -32,6 +33,7 @@ import APulso.Pointwise
 import APulso.Reciprocity
 import APulso.Repair
 import APulso.ReversalExample
+import APulso.ScaleBounds
 import APulso.ShearAccuracy
 import APulso.SignalHistory
 import APulso.SignalRecord
