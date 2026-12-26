@@ -218,6 +218,10 @@ under arbitrarily small ceilings on both quantities.
 
 ## The next question
 
+*The [fixed-accuracy result](fixed-accuracy.md) now answers the first
+question below for general finite histories. It answers the frequency
+question for a single shear.*
+
 The upper bound on $|\Delta L|$ shrinks with the lower bound. What if a
 question must distinguish an effect of **fixed size**?
 

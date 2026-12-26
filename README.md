@@ -36,8 +36,20 @@ with the same subsequent interventions. The time and action of the original
 runs can both be arbitrarily small.
 
 Run `python3 -B examples/archaeology.py` to see how one record permits
-all eight answer patterns on three loops. The [new account](docs/causal-archaeology.md)
-links each result to its Lean proof.
+all eight answer patterns on three loops.
+
+## How much must we remember at fixed accuracy?
+
+**One finite message suffices, however many times we intervened.**
+Fix the extra kick, horizon, strict budget margin and error tolerance.
+Once the signed schedule is gone, choose any mark. From the message
+and a time bin alone the reader can estimate the change in $-\log Q$
+if we insert the kick there and replay all later interventions.
+
+[How much of a flow must we remember?](docs/fixed-accuracy.md) gives the
+bound for general finite histories and a frequency-independent bound
+for a single shear. Run `python3 -B examples/fixed_accuracy.py` to test
+the shear estimate against every marked replay using rational arithmetic.
 
 ## See it happen
 
@@ -97,6 +109,12 @@ The names below are in the `APulso` namespace.
 | [ActionLoop.lean](examples/ActionLoop.lean) | `Example.loop` and `Example.short_loop` check the three-kick histories. |
 | [Repair.lean](APulso/Repair.lean) | `DoubleLoop.recover_iff` and `estimate_iff` give the exact and approximate answers possible after withholding a kick. |
 | [Menu.lean](APulso/Menu.lean) | `Loops.menu_iff` gives the exact number of bits. `Loops.short_comparisons` puts the obstruction inside arbitrary time and action ceilings. |
+| [Accuracy.lean](APulso/Accuracy.lean) | `approxWithBits_iff` characterizes which histories can share a message. |
+| [Payoff.lean](APulso/Payoff.lean) | `payoff_lipschitz` and `payoff_residual` allow an arbitrary common continuation. |
+| [Transport.lean](APulso/Transport.lean) and [Drift.lean](APulso/Drift.lean) | `commute_coast_param` moves an insertion past one coast. `History.insertedQ_displacement` compares any two cuts. |
+| [Clock.lean](APulso/Clock.lean) | `History.insertion_memory` proves the fixed-accuracy bound. `History.clock_memory` needs only a time bin with the message. |
+| [ShearAccuracy.lean](APulso/ShearAccuracy.lean) | `Shear.lossFrom_accuracy` gives a width independent of shear frequency and duration. |
+| [Catalogue.lean](APulso/Catalogue.lean) | `History.catalogue_memory` allows a late choice of kick given a finite set of sufficiently close representatives. |
 
 To inspect the statements and axioms, run
 
@@ -109,9 +127,15 @@ import ActionLoop
 #check APulso.History.recover_iff
 #check APulso.Loops.menu_iff
 #check APulso.Loops.short_comparisons
+#check APulso.History.clock_memory
+#check APulso.History.insertion_memory
+#check APulso.History.catalogue_memory
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
+#print axioms APulso.History.insertion_memory
+#print axioms APulso.Shear.lossFrom_accuracy
+#print axioms APulso.History.catalogue_memory
 EOF
 ```
 
@@ -121,9 +145,9 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-What changes when the retrospective answer only needs to meet a
-[fixed tolerance](docs/causal-archaeology.md#the-next-question)?
-The sign experiments distinguish effects whose sizes tend to zero.
+Can the reader [choose both the kick and the mark after erasure](docs/fixed-accuracy.md#who-chooses-the-kick-and-when)
+if only the kick's $W_{-1}$ budget is announced? First try a single
+mark and a family of shears in different directions.
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
