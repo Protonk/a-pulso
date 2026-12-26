@@ -21,6 +21,24 @@ continuous force in $H^5$ under a strict budget. A separate
 [stability estimate](docs/stability.md) compares cumulative impulses.
 Both arguments are on paper.
 
+## What can we learn about the past?
+
+[Causal archaeology of a flow](docs/causal-archaeology.md) asks which
+questions survive the loss of the signed intervention history. For
+arbitrary Toromi states, the full table of future discounted switch-off
+answers identifies exactly the current field and accumulated action.
+
+Now give the observer that table, the net impulse and a scalar record at
+every kick. On a family of returning shears, answering even **one yes-or-no
+question** about a past intervention selected later from $k$ possibilities
+requires exactly $k$ additional bits. The proof compares two actual runs
+with the same subsequent interventions. The time and action of the original
+runs can both be arbitrarily small.
+
+Run `python3 -B examples/archaeology.py` to see how one record permits
+all eight answer patterns on three loops. The [new account](docs/causal-archaeology.md)
+links each result to its Lean proof.
+
 ## See it happen
 
 Run these from the repository root with Python 3.6 or later. They use
@@ -74,9 +92,13 @@ The names below are in the `APulso` namespace.
 | [Budget.lean](APulso/Budget.lean) | `History.switchOff` bounds the unforced tail. `ForcedOn.increment` and `ForcedOn.switchOff` work along a supplied regular path. |
 | [Limits.lean](APulso/Limits.lean) | Given converging endpoints with positive limiting $G$, `History.tendsto_iff_action` relates convergence of $Q$ to convergence of action. `History.limit_bound` uses the limiting price. |
 | [RestoreShear.lean](examples/RestoreShear.lean) | `Example.restore` and `Example.stationary` check one restoration and the limiting forced equation. |
-| [ActionLoop.lean](examples/ActionLoop.lean) | `Example.wave_flow` identifies the full unforced field. `Example.loop` and `Example.short_loop` check the three-kick histories. |
+| [Response.lean](APulso/Response.lean) and [Observation.lean](APulso/Observation.lean) | `History.future_eq_iff` characterizes future agreement. `History.recover_iff` gives the criterion for recovering earlier facts. |
+| [Shear.lean](APulso/Shear.lean) and [ShearHistory.lean](APulso/ShearHistory.lean) | `Shear.wave_flow` identifies the full unforced field. `Shear.execute` realizes a whole schedule. |
+| [ActionLoop.lean](examples/ActionLoop.lean) | `Example.loop` and `Example.short_loop` check the three-kick histories. |
+| [Repair.lean](APulso/Repair.lean) | `DoubleLoop.recover_iff` and `estimate_iff` give the exact and approximate answers possible after withholding a kick. |
+| [Menu.lean](APulso/Menu.lean) | `Loops.menu_iff` gives the exact number of bits. `Loops.short_comparisons` puts the obstruction inside arbitrary time and action ceilings. |
 
-To see the first result with its hypotheses and axioms, run
+To inspect the statements and axioms, run
 
 ```sh
 lake env lean --stdin <<'EOF'
@@ -84,8 +106,12 @@ import ActionLoop
 #check APulso.History.balance
 #check APulso.History.switchOff
 #check APulso.Example.short_loop
+#check APulso.History.recover_iff
+#check APulso.Loops.menu_iff
+#check APulso.Loops.short_comparisons
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
+#print axioms APulso.Loops.short_comparisons
 EOF
 ```
 
@@ -93,7 +119,11 @@ These proofs use only `propext`, `Classical.choice` and `Quot.sound`.
 To replay the project declarations in the Lean kernel, run
 `lake env leanchecker -v APulso RestoreShear ActionLoop`.
 
-## Next question
+## Next questions
+
+What changes when the retrospective answer only needs to meet a
+[fixed tolerance](docs/causal-archaeology.md#the-next-question)?
+The sign experiments distinguish effects whose sizes tend to zero.
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)
