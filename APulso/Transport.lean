@@ -23,7 +23,7 @@ def shifted (u d : State) (s : ℝ) : State := addKick (PeriodicIVP.flow.value u
 def defect (u d : State) (s : ℝ) : Coeffs :=
   vectorField 1 (PeriodicIVP.flow.value u s).val - vectorField 1 (shifted u d s).val
 
-private theorem young (x y : ℝ) {l : ℝ} (hl : 0 < l) :
+theorem young (x y : ℝ) {l : ℝ} (hl : 0 < l) :
     2*x*y ≤ l*x^2 + 1/l*y^2 := by
   field_simp
   nlinarith only [sq_nonneg (l*x - y)]
@@ -112,7 +112,7 @@ theorem residual_bound (u d : State) {t l : ℝ} (live : t ∈ (flowPrefix u).at
         intervalIntegral.integral_const, intervalIntegral.integral_div, sub_zero, smul_eq_mul,
         mul_comm t]
 
-private theorem exp_gap {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+theorem exp_gap {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     |Real.exp (-x) - Real.exp (-y)| ≤ |x - y| := by
   have one (a b : ℝ) (ha : 0 ≤ a) : Real.exp (-a) - Real.exp (-b) ≤ |a - b| := by
     have h := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (a-b)) (Real.exp_pos (-a)).le
