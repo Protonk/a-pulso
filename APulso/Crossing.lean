@@ -59,7 +59,7 @@ private theorem transport (b : ℝ) (y : Coeffs) (m : ℤ) :
     show key m - -hMode.k = key (m+1) by ext <;> simp [key,hMode],
     dot, mul_one, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, mul_add]
 
-private theorem x_row (a : ℝ → ℝ) (t : ℝ) (m : ℤ) :
+theorem x_row (a : ℝ → ℝ) (t : ℝ) (m : ℤ) :
     row (ux a t) m = if m = 0 then (a t:ℂ)/2 else 0 := by
   by_cases h : m = 0
   · subst m
