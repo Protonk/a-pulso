@@ -3,7 +3,8 @@
 Iterate the Duhamel equation by number of wind interactions. Each finite
 iterate has rational coefficients in the basis t^d exp(-k t). Solve at
 one order and test at a higher order. This illustrates the calibration
-in docs/exact-dates.md. Lean proves the theorem for the full evolution.
+in docs/exact-dates.md and docs/coalescing.md. Lean proves the theorems
+for the full evolution.
 """
 
 from collections import defaultdict
@@ -85,6 +86,67 @@ def experiment(low, high, dates):
         print(f"  ({y:>3},{z:2})   b = {profile}   max error / scale {error:.1e}")
 
 
+def inverse(matrix):
+    """Gauss-Jordan elimination on a small Decimal matrix."""
+    size = len(matrix)
+    rows = [row + [D(int(i == j)) for j in range(size)] for i, row in enumerate(matrix)]
+    for k in range(size):
+        pivot = max(range(k, size), key=lambda i: abs(rows[i][k]))
+        rows[k], rows[pivot] = rows[pivot], rows[k]
+        rows[k] = [x / rows[k][k] for x in rows[k]]
+        for i in range(size):
+            if i != k:
+                rows[i] = [x - rows[i][k] * y for x, y in zip(rows[i], rows[k])]
+    return [row[size:] for row in rows]
+
+
+def derivative(col):
+    """Differentiate a finite iterate exactly up to Decimal rounding."""
+    result = defaultdict(D)
+    for (k, d), c in col.items():
+        result[k, d] -= k * c
+        if d:
+            result[k, d - 1] += d * c
+    return result
+
+
+def collapse(t):
+    """Three dates with offsets -1, 0, 1. Only curvature survives."""
+    modes = (1, 3, 5, 7)
+    columns = [column(p, 23) for p in modes]
+    check = [column(p, 27) for p in modes]
+    jet = table(check, [t])
+    first = [derivative(col) for col in check]
+    second = [derivative(col) for col in first]
+    jet += [table(first, [t])[1], [x / 2 for x in table(second, [t])[1]]]
+    # The top interpolation coefficient is (y_left - 2 y_middle + y_right)/2.
+    last = [row[-1] for row in inverse(jet)]
+    reference = [[x / 2, -x, x / 2] for x in last]
+
+    def norm(a):
+        return sum(abs(x) for row in a for x in row)
+
+    print(f"\nT = {t}, modes {modes}, dates T-h, T, T+h. Fit at 23, check at 27.")
+    print("       h             scale       scale / h^2     relative matrix error")
+    for power in range(1, 8):
+        h = D(10) ** -power
+        dates = [t - h, t, t + h]
+        # h^2 times the three columns solving for unit dated targets with L = 0.
+        response = [[h*h*x for x in row[1:]] for row in inverse(table(columns, dates))]
+        size = norm(response)
+        scale = h*h / (64 * size)
+        error = norm([[x - y for x, y in zip(u, v)] for u, v in zip(response, reference)])
+        relative = error / norm(reference)
+        print(f"{h:8.1e}     {scale:.6e}     {scale/(h*h):.6e}      {relative:.3e}")
+        # Sum the column errors to check the entire target cube.
+        for i, row in enumerate(table(check, dates)):
+            errors = [dot(row, col) / (h*h) - int(i == j + 1)
+                      for j, col in enumerate(zip(*response))]
+            assert sum(map(abs, errors)) < D("1e-13")
+    assert relative < D("1e-6")
+    print(f"The predicted limit of scale / h^2 for this calibration is {1/(64*norm(reference)):.6e}")
+
+
 if __name__ == "__main__":
     with localcontext() as ctx:
         ctx.prec = 50
@@ -93,3 +155,4 @@ if __name__ == "__main__":
         test = [column(p, 19) for p in MODES]
         for gap in ("0.8", "0.08", "0.008", "0.0008"):
             experiment(fit, test, (D("0.4"), D("0.4") + D(gap)))
+        collapse(D("0.4"))

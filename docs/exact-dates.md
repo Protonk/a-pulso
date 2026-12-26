@@ -232,11 +232,9 @@ EOF
 
 ## How fast does the scale disappear?
 
-Fix $m\ge2$, the budget and wind. Let $d_i=t_*+h s_i$ with $t_*>0$
-and fixed strictly increasing offsets. As $h\downarrow0$, is the
-supremum of admissible common scales in this family comparable
-to $h^{m-1}$?
-Start by replacing the rows of dated readings by successive divided
-differences. The limiting matrix would use $L$ and the derivatives
-of $C$ through order $m-1$ at $t_*$. Can the fit argument count
-zeros **with multiplicity** there?
+For $d_i=T+h s_i$ with $T>0$ and fixed distinct offsets, the supremum
+of admissible common scales is **of order $h^{m-1}$**. The fit
+argument counts zeros with multiplicity. In particular one can trade
+$m$ distinct readings for the value and $m-1$ successive derivatives
+at a single instant. [When the dates become one](coalescing.md)
+gives the proof and the limiting shape of the required profile.
