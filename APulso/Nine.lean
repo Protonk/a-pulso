@@ -15,8 +15,11 @@ noncomputable section
 variable {a a' : ℝ → ℝ} {s H ε b : ℝ}
 
 /-- Both forced runs and both edited continuations are attained.
-The comparison uses only the *fresh* readings of the edited endpoints. -/
-structure Separation (a g : ℝ → ℝ) (s H ε : ℝ) : Prop where
+The comparison uses only the *fresh* readings of the edited endpoints.
+The default witness detects the signed test at H. A different witness
+can record an earlier detection followed by exact cancellation. -/
+structure Separation (a g : ℝ → ℝ) (s H ε : ℝ)
+    (witness : (ℝ → State) → Prop := fun v => 0 < test (v H) / ε) : Prop where
   start : (ux a 0).val = 0 ∧ (uy a 0).val = 0
   finish : (ux a H).val = 0 ∧ (uy a H).val = 0
   continuous_x : Continuous (fun t => hilbert5 (ux g t))
@@ -31,7 +34,7 @@ structure Separation (a g : ℝ → ℝ) (s H ε : ℝ) : Prop where
     w s = addKick (uy a s) (kick ε) ∧ Arc w (fun t => (uy g t).val) s H ∧
     (∀ t ∈ Icc s H, Vertical ((v t).val - (carrier ε s t).val)) ∧
     w = (fun t => addKick (uy a t) (carrier ε s t)) ∧
-    w H = carrier ε s H ∧ 0 < test (v H) / ε ∧ test (w H) = 0 ∧
+    w H = carrier ε s H ∧ witness v ∧ test (w H) = 0 ∧
     0 < observable (v H) ∧ observable (v H) < observable (w H) ∧
     observable (w H) = Real.exp (-(speed ε s H)^2 / 2)
 
@@ -40,12 +43,15 @@ theorem rest {t : ℝ} (ht : a t = 0) :
   simp only [ux, uy, ht, Wave.cosine_scaled xMode 0, Wave.cosine_scaled yMode 0, zero_smul,
     and_self]
 
-private theorem rotate_of_test (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+/-- Any evidence of a surviving vertical difference gives strict order.
+The proof can also retain information about the path to the endpoint. -/
+theorem rotate_of_witness {witness : (ℝ → State) → Prop}
+    (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
     (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H)
     (small : 3 * |ε| < arcWeight (ux a) s H)
     (detect : ∀ v : ℝ → State, Arc v (fun t => (ux (a'+a) t).val) s H →
-      v s = addKick (ux a s) (kick ε) → 0 < test (v H) / ε) :
-    Separation a (a'+a) s H ε := by
+      v s = addKick (ux a s) (kick ε) → witness v ∧ v H ≠ carrier ε s H) :
+    Separation a (a'+a) s H ε witness := by
   have x := x_arc a a' da 0 H
   have cx := x_force a a' da ca'
   refine ⟨rest h0, rest hH, cx, y_force a a' da ca', x, y_arc a a' da 0 H,
@@ -60,7 +66,7 @@ private theorem rotate_of_test (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Contin
     change (uy a H).val + _ = _
     rw [(rest hH).2, zero_add]
   have base := x.restrict hs le_rfl
-  have signal := detect v hv jump
+  obtain ⟨signal, distinct⟩ := detect v hv jump
   have vertical := vertical_replay hv jump
   refine ⟨v,w,jump,hv,by unfold w; rw [carrier_start],
     parallel a a' da ε s H (carrier_arc ε s H), vertical, rfl, finish, signal, ?_, ?_, ?_, ?_⟩
@@ -75,10 +81,22 @@ private theorem rotate_of_test (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Contin
   · rw [finish, carrier]
     apply observable_lt_of_planar (by rw [kick_G]; exact Real.exp_pos _)
       (kick_plane _) (kick_flat _) (vertical H (right_mem_Icc.mpr st.le))
-    intro eq
-    rw [eq,test_kick,zero_div] at signal
-    exact (lt_irrefl _ signal)
+    exact distinct
   · rw [finish]; exact kick_G _
+
+private theorem rotate_of_test (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+    (h0 : a 0 = 0) (hH : a H = 0) (hs : 0 ≤ s) (st : s < H)
+    (small : 3 * |ε| < arcWeight (ux a) s H)
+    (detect : ∀ v : ℝ → State, Arc v (fun t => (ux (a'+a) t).val) s H →
+      v s = addKick (ux a s) (kick ε) → 0 < test (v H) / ε) :
+    Separation a (a'+a) s H ε := by
+  apply rotate_of_witness da ca' h0 hH hs st small
+  intro v hv jump
+  have signal := detect v hv jump
+  refine ⟨signal, ?_⟩
+  intro eq
+  rw [eq,carrier,test_kick,zero_div] at signal
+  exact (lt_irrefl _ signal)
 
 /-- A positive part anywhere on a short nonnegative suffix suffices.
 The suffix discount certifies existence and positivity of the edited reading. -/
