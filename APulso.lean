@@ -9,9 +9,9 @@ import APulso.Concentration
 import APulso.CrossingCoast
 import APulso.FeedbackReplay
 import APulso.FiniteKicks
-import APulso.FixedWave
 import APulso.ForceMemory
 import APulso.IndependentOrders
+import APulso.InteriorMoment
 import APulso.LateKick
 import APulso.Limits
 import APulso.LiveTilt
