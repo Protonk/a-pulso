@@ -15,6 +15,7 @@ import APulso.InfiniteMoment
 import APulso.LateClock
 import APulso.LateDomain
 import APulso.LateKick
+import APulso.LateOneWind
 import APulso.Limits
 import APulso.LiveTilt
 import APulso.LossPrecision
