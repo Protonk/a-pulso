@@ -130,20 +130,32 @@ theorem pulse_separation (ne : ε ≠ 0) (small : 3 * |ε| < Real.exp (-(3/16)))
   rotate pulse_deriv pulse_cont pulse_zero pulse_one (by norm_num) (by norm_num)
     (by norm_num) pulse_nonneg pulse_pos ne (by rwa [x_pulse_weight])
 
+/-- On a returning unit-frequency wave, an integrated force budget
+pays for the kick at any clock on the excursion. -/
+theorem discount_of_budget (da : ∀ t, HasDerivAt a (a' t) t) (ca' : Continuous a')
+    (h0 : a 0 = 0) (hH : a H = 0) (hs : s ∈ Icc 0 H)
+    (budget : 3 * ((∫ t in (0:ℝ)..H, |(a'+a) t|) + |ε|) < 1) :
+    3 * |ε| < arcWeight (ux a) s H := by
+  have x := x_arc a a' da 0 H
+  have cont := x_force a a' da ca'
+  obtain ⟨m,hm,h⟩ := exists_between budget
+  have reserve := x.reserve_of_budget (r := |ε|) (m := 1-m) (hs.1.trans hs.2) cont.continuousOn
+    (by rw [observable_at_zero _ (rest h0).1]
+        simp only [ux,Wave.cosine_size,xLength,xNorm,inv_one,one_mul,mul_one]
+        linarith only [hm])
+  rw [observable_at_zero _ (rest hH).1, mul_one] at reserve
+  exact lt_of_lt_of_le (by linarith only [reserve,h]) (x.weight_suffix hs)
+
 /-- Both originals also vanish at the kick, and their forces have
 zero total signed impulse. See loop_half and x_loop_impulse, y_loop_impulse. -/
 theorem loop_separation (hb : 0 < b) (small : b ≤ 1/32) (ne : ε ≠ 0) (he : |ε| ≤ 1/32) :
     Separation (loop b) (loop' b + loop b) (1/2) 1 ε := by
   apply rotate (loop_deriv b) (loop_cont b) (loop_zero b) (loop_one b) (by norm_num)
     (by norm_num) (by norm_num) (loop_nonneg hb) (loop_pos hb) ne
-  have x := x_arc (loop b) (loop' b) (loop_deriv b) 0 1
-  have cont := x_force (loop b) (loop' b) (loop_deriv b) (loop_cont b)
-  obtain ⟨m,hm,h⟩ := exists_between (x_loop_budget hb small he)
-  have reserve := x.reserve_of_budget (r := |ε|) (m := 1-m) (by norm_num) cont.continuousOn
-    (by rw [observable_at_zero _ (rest (loop_zero b)).1]; linarith only [hm])
-  rw [observable_at_zero _ (rest (loop_one b)).1, mul_one] at reserve
-  exact lt_of_lt_of_le (by linarith only [reserve,h])
-    (x.weight_suffix (show (1/2:ℝ) ∈ Icc 0 1 by constructor <;> norm_num))
+  apply discount_of_budget (loop_deriv b) (loop_cont b) (loop_zero b) (loop_one b)
+    (by constructor <;> norm_num)
+  simpa only [ux,Wave.cosine_size,xLength,xNorm,inv_one,one_mul,mul_one] using
+    x_loop_budget hb small he
 
 end
 end APulso.Nine

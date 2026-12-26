@@ -226,16 +226,8 @@ theorem balanced_separation (hb : 0 < b) (small : b ≤ 1/32) (ne : ε ≠ 0) (h
   apply rotate_signed (balanced_deriv b) (balanced_cont b) h0 h1 (by norm_num) (by norm_num)
     ne _ (by linarith) ((balanced_feedback hb he).trans_lt
       (lt_of_lt_of_le (by linarith only [hb]) (balanced_response hb)))
-  have x := x_arc (balanced b) (balanced' b) (balanced_deriv b) 0 1
-  have cont := x_force (balanced b) (balanced' b) (balanced_deriv b) (balanced_cont b)
-  obtain ⟨m,hm,h⟩ := exists_between (balanced_budget hb small he)
-  have reserve := x.reserve_of_budget (r := |ε|) (m := 1-m) (by norm_num) cont.continuousOn
-    (by rw [observable_at_zero _ (rest h0).1]
-        simp only [ux,Wave.cosine_size,xLength,xNorm,inv_one,one_mul,mul_one]
-        linarith only [hm])
-  rw [observable_at_zero _ (rest h1).1, mul_one] at reserve
-  exact lt_of_lt_of_le (by linarith only [reserve,h])
-    (x.weight_suffix (show (1/2:ℝ) ∈ Icc 0 1 by constructor <;> norm_num))
+  exact discount_of_budget (balanced_deriv b) (balanced_cont b) h0 h1 (by constructor <;> norm_num)
+    (balanced_budget hb small he)
 
 end
 end APulso.Nine
