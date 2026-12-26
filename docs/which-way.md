@@ -148,8 +148,8 @@ inside that interval, and a finite run of inconclusive readings does
 not establish $L=0$.
 
 **Can a nontrivial first-shell reading with $L=0$ change sign
-arbitrarily late?** Start with the transport term feeding $k=(1,0,0)$.
-Separate the contributions from each pair $p,k-p$ and look for the
-first surviving decay rate after the leading amplitude cancels.
-Landfall's alternating tape suggests the test. Whether the unforced
-equation permits such a tape is a separate question.
+arbitrarily late?** [How late can a sign change?](late-sign.md)
+separates two questions. One fixed coast settles, by an argument
+using classical time analyticity and long-time asymptotics. Allow the
+release to vary and every finite alternating list can occur as late
+as we please. A drop in rescaled energy pays for each reversal.

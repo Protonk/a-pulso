@@ -158,6 +158,21 @@ can cancel that warning. A common modulus of accumulated action still
 allows the example. Run `python3 -B examples/still.py` with Python 3.8
 or later to check the cancellations in exact arithmetic.
 
+## When neither lamp ever lights
+
+If $L=\lim e^tS(t)=0$, can the signed reading keep reversing?
+[One release and many releases](docs/late-sign.md) give different answers.
+For a fixed global regular coast a nontrivial reading eventually keeps
+one sign. The Lean proof states the classical expansion and analytic
+continuation it needs as hypotheses.
+
+**Every finite sign list is possible**, even at arbitrarily late dates
+and under any positive budget. Lean checks this directly for the flow.
+One fixed horizontal sine wind works for every length if we can choose
+one date inside each prescribed open window. The readings can be very
+small. Run `python3 -B examples/late_sign.py` for exact bounds on a
+three-tone reversal.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -352,6 +367,9 @@ The names below are in the `APulso` namespace.
 | [Separate.lean](APulso/Separate.lean) and [DisjointProfiles.lean](APulso/DisjointProfiles.lean) | `Slice.Current.heat_jet` identifies the release derivatives. `Slice.CircleData.caps_apart` supplies two explicit profiles. |
 | [OverlapLimit.lean](APulso/OverlapLimit.lean) and [InfiniteMoment.lean](APulso/InfiniteMoment.lean) | `Slice.Band.sine_limit` computes the quadratic response. `Slice.persistent_moment` keeps one pair for all orders and a whole late interval. |
 | [CoastSign.lean](APulso/CoastSign.lean), [Peg.lean](APulso/Peg.lean) and [WhichWay.lean](APulso/WhichWay.lean) | `SlowMode.lamp` turns a single noisy reading into a certificate. `Slice.which_way` proves that both directions can be recorded before a meter loses them. |
+| [SecondRate.lean](APulso/SecondRate.lean) and [TurnCost.lean](APulso/TurnCost.lean) | `SlowMode.second_remainder` improves the energy envelope. `SlowMode.turn_count` bounds reversals above a chosen threshold. |
+| [LateSign.lean](APulso/LateSign.lean) and [LateDomain.lean](APulso/LateDomain.lean) | `SlowMode.late_sign_of_zero_amplitude` gives a first surviving term and eventual sign under explicit analytic hypotheses. |
+| [LateClock.lean](APulso/LateClock.lean) and [LateOneWind.lean](APulso/LateOneWind.lean) | `Slice.Late.clock` prescribes exact dates in arithmetic progression. `Slice.Late.one_wind` fixes one wind for arbitrary windows. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -445,6 +463,10 @@ import RestoreShear
 #check APulso.SlowMode.lamp
 #check APulso.SlowMode.joined_lamp
 #check APulso.Slice.which_way
+#check APulso.SlowMode.turn_count
+#check APulso.SlowMode.late_sign_of_zero_amplitude
+#check APulso.Slice.Late.one_wind
+#check APulso.Slice.Late.reversal
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -527,6 +549,10 @@ import RestoreShear
 #print axioms APulso.Slice.FlatPair.after
 #print axioms APulso.SlowMode.joined_lamp
 #print axioms APulso.Slice.which_way
+#print axioms APulso.SlowMode.turn_count
+#print axioms APulso.SlowMode.late_sign_of_zero_amplitude
+#print axioms APulso.Slice.Late.one_wind
+#print axioms APulso.Slice.Late.reversal
 EOF
 ```
 
@@ -536,8 +562,9 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-[When neither lamp ever lights](docs/which-way.md#when-neither-lamp-ever-lights),
-can a nontrivial slow-mode reading change sign arbitrarily late?
+[Can we fix both the wind and the dates?](docs/late-sign.md#can-we-fix-both-the-wind-and-the-dates)
+For one sine wind and the first $m+1$ odd sine profiles, do the limiting
+amplitude and any $m$ distinct positive-time readings determine the profile?
 
 [Move the switch earlier](docs/moment.md#move-the-switch-earlier).
 Can a fixed later signal still escape every finite derivative test
