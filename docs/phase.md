@@ -8,7 +8,9 @@ output depends on a relative sign.
 
 The [terminal experiment](terminal.md) uses a related interaction to
 test a hidden direction. It gives a Lean-checked residual bound for
-that experiment. The asymptotic calculation below remains on paper.
+that experiment. [Rotating a forced excursion](nine.md) uses the same
+transport geometry and controls the entire family of coupled rows in
+Lean. The asymptotic calculation below remains on paper.
 
 ## An exact reduction
 

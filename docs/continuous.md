@@ -222,5 +222,5 @@ constructs the regular arcs from the strict budget. It uses the
 partition-independent $\dot H^3$ bound and lower semicontinuity.
 The stronger [uniform $\dot H^3$ mesh rate](cells.md#compare-two-meshes)
 and convergence of the intervention price still have paper proofs.
-The [next question about the background](background.md#what-the-scalar-record-misses)
-asks what the signed dynamics can reveal in a fresh reading.
+[A pair of returning flows](nine.md) shows why the original scalar
+profiles alone cannot determine even one fixed edited reading exactly.
