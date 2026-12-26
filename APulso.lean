@@ -9,7 +9,7 @@ import APulso.Concentration
 import APulso.CrossingCoast
 import APulso.DateIdentification
 import APulso.DateScale
-import APulso.EraseMoment
+import APulso.EraseReturn
 import APulso.ExactDates
 import APulso.ExactScale
 import APulso.FeedbackReplay

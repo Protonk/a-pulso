@@ -129,6 +129,28 @@ private theorem forced (hv : Transverse a g s H ε v) (K : ℕ) :
   simp [speed,coupling,u]
   ring
 
+/-- An independently constructed bounded solution of the driven row
+equations agrees with the strong replay. Time in the row system starts
+at the push. -/
+theorem rows_of_law (hv : Transverse a g 0 H ε v) (ha : a 0 = 0)
+    (bound : ∃ M : ℝ, ∀ j t, 0 ≤ t → ‖z j t‖ ≤ M)
+    (init : ∀ j, z j 0 = 0)
+    (law : ∀ j t, HasDerivAt (z j)
+      (-(1+(j:ℂ)^2) * z j t +
+        (-I * ((ε:ℂ)/2) * (Real.exp (-t) : ℂ)) * (z (j-1) t + z (j+1) t) +
+        if j = 0 then (g t:ℂ)/2 else 0) t) :
+    ∀ j, ∀ t ∈ Icc 0 H, row (v t) j = z j t := by
+  obtain ⟨M,cap⟩ := bound
+  have sol : Driven z 1 (a 0) ε (H-0) (fun t => g (0+t)) := by
+    refine ⟨fun j t _ => (law j t).continuousAt.continuousWithinAt,
+      ⟨M,fun j t ht => cap j t ht.1⟩,fun j => by simp [init,source,ha],?_⟩
+    intro j t _
+    apply (law j t).hasDerivWithinAt.congr_deriv
+    simp [Complex.real_smul,coupling,source]
+  intro j t ht
+  simpa [Slice.rows,Slice.key,row,key] using
+    unique (forced hv 1) sol j t (by simpa using ht)
+
 theorem shape (hv : Transverse a g s H ε v) (st : s ≤ H) : Shape (v H) := by
   have h : H-s ∈ Icc 0 (H-s) := right_mem_Icc.mpr (sub_nonneg.mpr st)
   have off (K : ℕ) (ne : K ≠ 1) (j : ℤ) : (v H).val (K,j,0) 2 = 0 := by

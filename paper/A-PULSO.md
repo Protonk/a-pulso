@@ -2399,15 +2399,33 @@ Look along the push and the whole gold thread appears to have
 stopped. Turn the exposure and we can see how much motion was
 hidden in that view.
 
-### A pulse in every row
+### One velocity and two permanent heights
 
 Can the entire vertical velocity disappear while a particle still
-carries a record of it? Keep the transverse geometry and the kick
-of four. We now start the clock at the kick, from rest, allow a
-signed profile and leave the release date free. Write $p=e^{-t}$
-and $D=d/dt$. The force has vertical amplitude $g=a'+a$.
-To obtain exact silence we will construct the **total** vertical
-coefficients at $(1,\pm j,0)$ in the form
+carries a record of it? Keep the two orientations and the kick of
+four. Start the clock at the kick, from rest. We will change the
+profile and the date of release.
+
+**Claim.** Fix any sufficiently large $H$. Now specify a distance
+$L>0$. There is a signed $C^1$ velocity profile $a$, common to the
+two orientations, with $a(0)=0$. Both $a$ and its drive $g=a'+a$
+vanish from $H$ onward. In the originals the labeled diagonals agree
+at all times. In the replays, at every $t\ge H$, the **entire velocity**
+in both fluids is
+$$
+ 4e^{-t}\cos y\,e_x .
+$$
+Yet the particle starting at the origin has permanent lifted heights
+$B<0$ in blue and $A>0$ in gold, with $A-B=L$. Taking $L=1$ makes
+the positions distinct even modulo the period.
+
+We will make two pulses. Each by itself erases the vertical velocity
+in blue. It leaves a small residual wave in the original. The issue is
+whether closing that wave with the second pulse also closes the gap
+between the particles.
+
+**A pulse in every row.** Write $p=e^{-t}$ and $D=d/dt$.
+Construct the **total** blue vertical coefficients at $(1,\pm j,0)$ in the form
 $$
  (-i)^j pY_j,\qquad
  Y_j=\frac{(2p)^j j}{(j!)^2}U_j\quad(j\ge1).
@@ -2445,7 +2463,7 @@ For row $m+1$ use the weight
 $$
  W_{m,n}=S_n\left(\frac{m!(m+2k)!}{(m+k)!^2}\right)^2.
 $$
-It is at least $S_n$. We need two comparisons,
+It is at least $S_n$ and satisfies
 $$
  \begin{aligned}
  4(n+1)&\le W_{m,n+1}/W_{m,n}\le k^2/16,\\
@@ -2500,6 +2518,113 @@ Hence every iterate has nonnegative integrals at every $r\ge0$.
 Uniform convergence justifies each summation. The initial term
 alone gives (9) with $c_r=\int_0^1 e^{-rx}\beta(x)\,dx>0$.
 The upper bound follows from $M_0$.
+
+### Closing the velocity
+
+We still have to satisfy the equations at one and zero. Write a
+subscript $d$ on quantities for one pulse when needed. Put
+$$
+ \begin{aligned}
+ Y_0&=DU_1+2p^2U_2,\qquad I(t)=8\int_0^t p^2 U_1,\\
+ a_d&=2p(Y_0+I),\qquad g_d=2p(DY_0+8p^2U_1).
+ \end{aligned}
+$$
+Indeed $Y_1=2pU_1$ and $Y_2=2p^2U_2$, so the formula for
+$Y_0$ gives the row at one. The row at zero and $g_d=a_d'+a_d$
+follow by differentiation. Both $a_d$ and $g_d$ start at zero.
+After $d+1$ the drive and all the blue vertical rows vanish.
+The original still has amplitude $2p(t)J_d$, where
+$$
+ J_d=8\int_d^{d+1}p^2 U_1,\qquad 0<J_d\le 8M_0 e^{-2d}
+$$
+by (9).
+
+These are the rows of the fluid. To see this, Section 7 supplies the
+strong replay to every finite time. Uniqueness on overlaps gives a
+single path. Its initial vertical rows are all zero. The constructed
+ones are bounded, since $2^j j/(j!)^2\le4(1/2)^{j-1}$ for $j\ge1$.
+Subtract the two systems. The source cancels and bounded row
+uniqueness gives equality. The test for return to the shear now
+applies. The same argument works for any linear combination of
+these inputs and their rows, keeping **one** copy of the horizontal
+wind.
+
+**What gold retains.** Write $R_j=pY_j$ and put
+$C_d=\int_d^{d+1}R_0$. Integration by parts gives
+$$
+ C_d=\int_d^{d+1}(p U_1+2p^3 U_2)\ge c_1 e^{-d}.
+$$
+For the impulse $A_d=\int_d^{d+1}g_d$ we obtain, again by parts,
+$$
+ A_d=2C_d+16\int_d^{d+1}p^3 U_1\ge 2c_1 e^{-d}.
+$$
+The gold height at label zero is $\int_0^t a_d$. At $t\ge d+1$
+this equals $A_d-a_d(t)$ by the drive equation. Thus when we close
+the original wave the combined impulse will be precisely the gold
+height.
+
+**What blue retains.** Label zero moves along $y=0$ with
+$x=X(t)=4(1-p(t))$. Its vertical speed is
+$$
+ V_d(t)=2\operatorname{Re}\left[
+ e^{iX(t)}\left(R_0(t)+2\sum_{j\ge1}(-i)^j R_j(t)\right)\right].
+$$
+The factor of two inside the brackets accounts for the two
+transverse frequencies. The one outside includes the conjugate
+longitudinal band. This is a
+material observation since the vertical velocity is independent of
+height. The horizontal path stays fixed as the drive varies, so
+this speed too is linear in the input.
+
+For $t\ge0$ write $K=M_1+2M_0$. The formulas give
+$$
+ |R_0|\le Kp,\qquad \sum_{j\ge1}|R_j|\le 8 M_0 p^2.
+$$
+As $|\cos X-\cos 4|\le 4p$, we get
+$$
+ |V_d-2\cos(4) R_0|\le (8K+32M_0)p^2.
+$$
+The speed vanishes off the pulse. Its entire contribution to
+height is therefore
+$$
+ B_d=\int_d^{d+1} V_d
+ \le 2\cos(4)c_1 e^{-d}+(8K+32M_0)e^{-2d},
+$$
+where we used $\cos 4<0$. The particle has already crossed into a
+band with the opposite sign by the time a late pulse arrives.
+
+**Two pulses.** Take $d=H-1>1$. For every quantity linear in the
+input form the difference
+$$
+ [Q]_d=J_0 Q_d-J_d Q_0.
+$$
+In particular $[J]_d=0$. Use $a=[a]_d$ and $g=[g]_d$.
+From $H$ onward both are zero. Both fluids reach every clock
+and at $t\ge H$ have exactly the stated shear, with common fresh
+reading $\exp(-8e^{-2t})$.
+
+For all sufficiently large $d$ we have
+$$
+ [B]_d<0<[A]_d .
+$$
+Indeed the late contributions, multiplied by the fixed $J_0>0$,
+have the indicated signs with magnitudes bounded below by a
+positive constant times $e^{-d}$ for large $d$. The early
+contributions cost at most $8M_0e^{-2d}$ times their fixed
+magnitudes. These differences give the two permanent heights.
+At time one the combined profile equals $-2p(1)J_dJ_0<0$.
+Its integral up to release is positive, so it changes sign.
+
+Finally multiply the vertical input in both orientations by
+$L/([A]_d-[B]_d)$. This gives the prescribed separation with the
+same push and the same dates. The unedited diagonal still follows
+$(r,r,\cos r\int_0^t a)$ in either original, with $a$ now including
+this multiplier.
+
+All three tests for return to the shear succeed. Even a film of
+the velocity from release onward cannot give the distance between
+the two particles. The choice of profile used the prescribed kick.
+Changing that kick changes the equations we solved in (8).
 
 ## 10. Methodology
 

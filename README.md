@@ -144,10 +144,20 @@ It also shows that a family of **full terminal velocities at $H$**
 already identifies the profile. The signed test at $H$ alone remains open.
 
 Can one **fixed** kick miss the entire terminal vertical field?
-[An experiment with signed profiles](docs/signed-profile.md) constructs
-inputs by descending the rows and checks them with a forward solve.
-Run `uv run --script examples/two_threads/signed.py`. The small residual
-leaves exact cancellation in the full system to be checked.
+[Yes, with a signed profile](APulso/EraseReturn.lean). Section 9 ends
+with a second experiment. Start from rest, give the push of four at
+time zero, and fix any sufficiently late release. In both orientations
+the full velocity from release onward is exactly the same horizontal
+shear. The particle starting at the origin ends below its starting
+plane in blue and above it in gold. **Choose the gap after fixing the
+dates.** Any positive gap in lifted heights is possible. A gap of one
+is visible even modulo the period.
+
+[Two pulses](docs/signed-profile.md) explain how this works. Delaying
+one by $d$ leaves a displacement of order $e^{-d}$ and an original
+wave remainder of order $e^{-2d}$. The proof uses every Fourier row.
+Run `uv run --script examples/two_threads/signed.py` for the separate
+finite experiment on a half-unit interval.
 
 ## Can the flow itself lose information?
 
@@ -438,6 +448,7 @@ The names below are in the `APulso` namespace.
 | [OneClock.lean](APulso/OneClock.lean) and [FirstDifference.lean](APulso/FirstDifference.lean) | `Nine.one_clock_iff` characterizes equality on accumulating amplitudes. `Nine.first_difference` separates profiles with a one-sided start to their difference. |
 | [FiniteKicks.lean](APulso/FiniteKicks.lean) and [IndependentOrders.lean](APulso/IndependentOrders.lean) | `Nine.Pulse.miss_finite_tests` cancels any finite menu in a common small range. `Nine.Pulse.independent_orders` proves linear independence on bounded pulses. |
 | [CoastTrace.lean](APulso/CoastTrace.lean) and [CoastMoments.lean](APulso/CoastMoments.lean) | `Nine.coast_moment_of_finite_trace` recovers one earlier moment from finitely many coefficient traces. |
+| [EraseSeries.lean](APulso/EraseSeries.lean), [EraseSignal.lean](APulso/EraseSignal.lean) and [EraseReturn.lean](APulso/EraseReturn.lean) | `Erase.Seed.recursion` descends the infinite row system. `Erase.opposite` separates two material readings. `Erase.two_pulses` closes both velocities with a prescribed gap between the particles. |
 | [CoastReplay.lean](APulso/CoastReplay.lean) and [CoastRecord.lean](APulso/CoastRecord.lean) | `Nine.small_afterOff` supplies actual replays. `Nine.terminal_state_iff` identifies a profile from the family of full terminal velocities. |
 | [CoastSchedule.lean](APulso/CoastSchedule.lean) | `Nine.delayed_record_iff` gives exact identification with one predetermined amplitude per delay. |
 | [LossBarrier.lean](APulso/LossBarrier.lean) and [LossArc.lean](APulso/LossArc.lean) | `Arc.backward_unique` rules out a merger with a common prescribed force. `Arc.collision_cost` gives a necessary condition for merger. |
@@ -474,6 +485,9 @@ import RestoreShear
 #check APulso.History.balance
 #check APulso.History.switchOff
 #check APulso.Example.short_loop
+#check APulso.Erase.two_pulses
+#check APulso.Erase.Separation.coast
+#print axioms APulso.Erase.unit_gap
 #check APulso.History.recover_iff
 #check APulso.Loops.menu_iff
 #check APulso.Loops.short_comparisons

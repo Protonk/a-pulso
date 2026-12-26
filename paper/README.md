@@ -30,6 +30,12 @@ The figures reported by the [renderer](../site/threads.js) are numerical
 illustrations. The [generator](../examples/two_threads/build.py) checks
 their refinement independently of the proof.
 
+Section 9 closes with a separate experiment. The sign-changing profile
+and late release in `Erase.two_pulses` give equal velocities and a
+prescribed difference in heights. Start with the fields of
+[`Separation`](../APulso/EraseReturn.lean) for the full statement.
+The figure on the home page uses the earlier profile.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
@@ -103,6 +109,8 @@ claims with their formal statements still requires reading both.
 | 9. The two lights | [Error](../APulso/ThreadDynamics.lean), [transfer](../APulso/ThreadBudget.lean), [tail](../APulso/RowBalance.lean), [quartics](../APulso/ThreadPolynomial.lean), [integral](../APulso/ThreadMoment.lean) | `row_balance` sums the inequalities over all rows. `Thread.departure_bound` gives the [weighted estimate](../APulso/ThreadDeparture.lean). |
 | 9. The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. `marked_window` keeps the unit bounds near release. `marked_coast` supplies the replay. No particular length of the interval is claimed. |
 | 9. A pulse in every row | [Weights](../APulso/EraseWeight.lean), [derivatives](../APulso/EraseJet.lean), [series](../APulso/EraseSeries.lean), [seed](../APulso/EraseBump.lean), [moments](../APulso/EraseMoment.lean) | `Erase.Seed.recursion` is (8) at $j=m+2$. `Erase.lower` and `Erase.upper` give (9) for the translated seed. Lean index $m$ represents $U_{m+1}$. |
+| 9. Closing the velocity | [Central rows](../APulso/EraseRows.lean), [identification](../APulso/EraseSystem.lean), [moving label](../APulso/EraseTrace.lean) | `Thread.rows_of_law` transfers bounded row solutions to the fluid. `Erase.System.follows` tests the velocity at the moving position in all three coordinates. |
+| 9. Two pulses | [Estimates](../APulso/EraseSignal.lean), [combination](../APulso/ErasePair.lean), [full paths](../APulso/EraseReturn.lean) | `Erase.opposite` compares the two retained heights after closure. `Erase.two_pulses` fixes the delay before prescribing the gap. `Erase.unit_gap` specializes to a visible separation on the torus. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

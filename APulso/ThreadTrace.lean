@@ -106,6 +106,14 @@ private theorem full_formula (h : Shape v) (x y z : ℝ) :
   change series (right v) ![x,y,z] + star (series (right v) ![x,y,z]) = _
   rw [right_formula]
 
+/-- Vertical speed at any height in the plane where the horizontal
+push is maximal. -/
+theorem Shape.at_zero (h : Shape v) (x z : ℝ) :
+    (velocity v.val 2 ![x,0,z]).re =
+      2 * (Complex.exp ((x:ℂ) * Complex.I) * ∑' j : ℤ, row v j).re := by
+  rw [full_formula h]
+  simp [phase,envelope,show Complex.I * (x:ℂ) = x * Complex.I by ring,two_mul]
+
 private theorem envelope_detect (all : ∀ r, envelope v r = 0) (m : ℤ) : row v m = 0 := by
   have e := TorusExtraction.extract _ (right_sum v) (key m)
   simp_rw [TorusExtraction.point,right_formula,all,mul_zero] at e
