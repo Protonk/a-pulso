@@ -22,6 +22,13 @@ $$
 $G(a)\in[0,1]$ is positive exactly when $T_a=\infty$. Thus $G(v(t))$
 answers the switch-off question independently of any later force.
 
+Before asking that question at a requested horizon, did the forced
+flow get there? For the [two terminal tests](background.md#two-questions-at-the-horizon),
+the constant one gives a positive discounted answer exactly on
+attainment. Testing with $G$ gives a positive answer exactly on
+attainment followed by a global unforced future. An absent endpoint
+has no fresh switch-off reading.
+
 ## What a kick can change
 
 Start at $a$ with action $A=0$. A **coast** of duration $h$ from $u$
@@ -114,8 +121,13 @@ every switch-off value remains $e^{-1/2}$.
 ## Constructing the forced path
 
 For one projected $f\in C([0,H];\dot H^5)$ taking state values, suppose
-$G(a)-3\int_0^H W_{-1}(f)>0$. Integrate $f$ over each cell and kick by
-that increment at the right endpoint. The [mesh argument](cells.md)
+$G(a)-3\int_0^H W_{-1}(f)>0$. The [local restart and continuation
+argument](background.md#why-the-replay-exists) now gives existence and
+uniqueness through $H$ in Lean. A [separate estimate](background.md)
+gives nearby replays even outside that budget.
+
+Integrate $f$ over each cell and kick by that increment at the right
+endpoint. The [mesh argument](cells.md)
 proves on paper that the histories converge in the uniform $\dot H^3$
 norm with error at most a constant times the mesh size. It recovers
 $\dot H^5$ states and identifies the equation, action and price.

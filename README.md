@@ -16,11 +16,33 @@ the action already spent **plus** the action of the entire unforced future.
 
 [Read the short account](docs/switch-off.md) for the definitions, the signed
 balance law and the corresponding estimate on an existing forced path.
-[Replaying a jump under a continuous force](docs/continuous.md) proves
-mesh convergence in Lean given a regular path on each side of the jump.
-The [construction of a forced path](docs/cells.md) under a strict budget
-and a separate [stability estimate](docs/stability.md) for cumulative
-impulses remain on paper.
+[The original flow as the environment for a kick](docs/background.md)
+gives the continuous theory and its Lean proofs.
+
+## Did the run reach the horizon?
+
+A forced run has to reach $H$ before we can ask about switching off
+there. [Two terminal tests](docs/background.md#two-questions-at-the-horizon)
+keep the distinction explicit. The first returns the discount on
+attainment and zero otherwise. The second returns the discounted $G$
+on attainment and zero otherwise. This second answer is positive
+exactly when the run reaches $H$ **and** the unforced future there is global.
+
+For a continuous projected $\dot H^5$ force, a strict integrated budget
+constructs the original regular path and every replay in the allowed
+kick ball. Given the original path $u$, a different test suffices.
+Insert a kick $d$ at time $\tau$ and keep applying the same force.
+A unique replay reaches $H$ whenever
+
+$$
+3W_{-1}(d)<\exp\left(-\int_\tau^H W_0(u(t))^2\,dt\right).
+$$
+
+Only the original action **after the kick** enters this test. What the
+kick actually does depends on the signed velocity. Run
+`python3 -B examples/background.py` for two stationary shears with
+identical action and $G$. The same kick sends a new Fourier row in
+opposite directions.
 
 ## What can we learn about the past?
 
@@ -93,16 +115,20 @@ rounding the insertion time.
 
 ## Does a continuous force give the same replay?
 
-**Yes, given a regular solution before and after the jump.** Integrate
-a continuous projected $H^5$ force over each cell and deliver its impulse
-at the right endpoint. Insert one extra kick at the exact requested time.
-Even when the jump falls inside a cell, [the fresh terminal reading](docs/continuous.md)
-converges with error at most a constant times the maximum cell length.
-The constant can depend on the chosen intervention.
+**Yes on an attained replay.** Integrate the force over each cell and
+deliver its impulse at the right endpoint. Insert one extra kick at
+the exact requested time. Even inside a cell, the [fresh terminal
+reading](docs/continuous.md) converges with error at most a constant
+times the maximum cell length. The constant can depend on the edit.
 
-This verifies all three inputs to the limit theorem. With the common
-action modulus and reserve, [one finite message](docs/continuous.md#a-message-before-the-question)
-works for every late intervention admitting a regular continuation.
+For [discounted answers](docs/continuous.md#discounted-questions-without-an-existence-assumption),
+no existence or budget premise is needed. For each fixed intervention
+the convergence is uniform over every finite program appended after $H$,
+using the zero extension at failure.
+
+With the common action modulus and reserve, [one finite message](docs/continuous.md#a-message-before-the-question)
+works for every allowed late intervention. Common $\dot H^3$ bounds
+on the initial velocities and forces supply the modulus.
 
 Run `python3 -B examples/forced_replay.py` to compare mesh replays
 with a continuously sustained shear. The jump lies strictly inside
@@ -186,6 +212,12 @@ The names below are in the `APulso` namespace.
 | [Track.lean](APulso/Track.lean) and [EditedMesh.lean](APulso/EditedMesh.lean) | `Tracks.append` composes joint velocity and discount estimates. `Mesh.straddling` handles the cell containing the jump. |
 | [MeshLimit.lean](APulso/MeshLimit.lean) and [Observations.lean](APulso/Observations.lean) | `Mesh.edited_tendsto` proves convergence of fresh readings. `Mesh.replay_tendsto` also gives the terminal field and action. `Mesh.observations` covers the original action at every clock. |
 | [ContinuousMemory.lean](APulso/ContinuousMemory.lean) | `continuous_reader` serves all regular replays with one word per continuously forced run. |
+| [CommonForce.lean](APulso/CommonForce.lean) and [Disturbance.lean](APulso/Disturbance.lean) | `Arc.compare` bounds discount and velocity together. `Arc.disturbance_iff` gives the equation on a background. |
+| [LocalForced.lean](APulso/LocalForced.lean) and [H3Limit.lean](APulso/H3Limit.lean) | `forced_local` supplies a common restart time. `Arc.h3_paid` controls the Sobolev norm with the discount. |
+| [Intrinsic.lean](APulso/Intrinsic.lean) and [Background.lean](APulso/Background.lean) | `Arc.response` constructs the disturbance. `Background.witness` separates the signed responses. |
+| [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
+| [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
+| [MeshValue.lean](APulso/MeshValue.lean) | `Mesh.edited_uniform` proves convergence of discounted responses uniformly over finite continuations. |
 
 To inspect the statements and axioms, run
 
@@ -221,6 +253,17 @@ import RestoreShear
 #check APulso.Mesh.replay_tendsto
 #check APulso.continuous_reader
 #check APulso.Example.edited_shear_tendsto
+#check APulso.Arc.response
+#check APulso.Disturbance.unique
+#check APulso.replays_of_budget
+#check APulso.reader_of_budget
+#check APulso.forcedValue_pos_iff
+#check APulso.forcedSwitchOff_pos_iff
+#check APulso.forcedValue_peak
+#check APulso.StableTest.edit_bound
+#check APulso.Mesh.edited_uniform
+#check APulso.Background.witness
+#check APulso.Background.outside_budget
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -241,6 +284,15 @@ import RestoreShear
 #print axioms APulso.Mesh.replay_tendsto
 #print axioms APulso.continuous_reader
 #print axioms APulso.Example.edited_shear_tendsto
+#print axioms APulso.Arc.response
+#print axioms APulso.replays_of_budget
+#print axioms APulso.reader_of_budget
+#print axioms APulso.forcedSwitchOff_pos_iff
+#print axioms APulso.forcedValue_peak
+#print axioms APulso.StableTest.edit_bound
+#print axioms APulso.Mesh.edited_uniform
+#print axioms APulso.Background.witness
+#print axioms APulso.Background.outside_budget
 EOF
 ```
 
@@ -250,10 +302,10 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-Can we [construct the required regular paths](docs/continuous.md#what-remains)
-from the continuous force and the strict budget alone? Start with the
-[common $\dot H^3$ bound](docs/cells.md#a-bound-common-to-all-partitions)
-for all partitions.
+Can two continuously forced runs agree at both endpoints and on
+the entire action and switch-off profiles, yet answer the same small
+retrospective kick differently in **fresh terminal $G$**? Start with
+the [signed row that sees the background](docs/background.md#what-the-scalar-record-misses).
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

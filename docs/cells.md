@@ -4,15 +4,16 @@ The [short shear loop](action-loop.md) concentrates action on finer and
 finer time scales. Does this still happen when every subdivision integrates
 **the same force**? Here is a paper proof for the continuous inputs of the
 [opening note](switch-off.md), using its notation for $B$, $W_j$ and $G$.
-This note aims to construct the limiting path and prove convergence
-in $\dot H^3$. Those steps remain on paper.
+Lean now [constructs the path](background.md#why-the-replay-exists)
+by local restart and continuation. The direct construction below also
+aims at a uniform rate in $\dot H^3$ and convergence of the price.
+Those stronger convergence claims remain on paper.
 
-The [checked mesh comparison](continuous.md) starts with a supplied
-regular path. It proves convergence of the terminal field in $W_{-1}$,
-action and switch-off readings, including after an extra kick inside
-a cell. [Mesh.realize_mass](../APulso/MeshBudget.lean) also proves
-attainment of all partitions under the budget below without any
-supplied forced path.
+The [checked mesh comparison](continuous.md) proves convergence
+of the terminal field in $W_{-1}$, action and switch-off readings,
+including after an extra kick inside a cell under the corresponding
+budget. [Mesh.realize_mass](../APulso/MeshBudget.lean) proves
+attainment of all partitions under the budget below.
 
 ## Claim
 
@@ -49,6 +50,10 @@ $$
 \|u_\pi(t)\|_3\le M:=m^{-32}
  \left(\|a\|_3+\int_0^H\|f(t)\|_3\,dt\right).
 $$
+
+[Mesh.h3_paid](../APulso/PaidMesh.lean) verifies the estimate at
+mesh nodes with $H\sup\|f\|_3$ in place of the integral. This form
+suffices for [Arc.h3_paid](../APulso/H3Limit.lean).
 
 ## Compare two meshes
 

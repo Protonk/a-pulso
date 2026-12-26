@@ -201,10 +201,13 @@ cell length tend to zero.
 converge, independently of the partitions, to the result of jumping
 by $d$ at $t$ and continuing with the same force until $T$?**
 
-**Yes, given regular paths on either side.** [The mesh comparison](continuous.md)
+**Yes for every $W_{-1}(d)\le r$ under this budget.**
+[The construction](background.md#where-the-force-budget-enters)
+gives the original and edited paths. [The mesh comparison](continuous.md)
 proves all three convergences. Splitting the coast leaves the old
 cell impulse at its scheduled endpoint. Subtracting the same pending
 impulse on either side of the jump preserves its size and timing.
-[The resulting reader](../APulso/ContinuousMemory.lean) works for every
-available regular continuation. Constructing such paths from the
-force and budget alone is the [next verification problem](continuous.md#what-remains).
+[The reader](../APulso/ContinuousMemory.lean) works for every
+such question with a common original action modulus. Uniform
+$\dot H^3$ bounds on initial fields and forces
+[supply one](../APulso/ForceMemory.lean).

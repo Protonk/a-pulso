@@ -1,11 +1,12 @@
 # Replaying a jump under a continuous force
 
-**Yes, for a supplied regular forced path on each side of the jump.**
 Take any sequence of partitions with maximum cell length tending to
 zero. Deliver the integral of the force over each cell as one kick at
 its right endpoint. Insert an extra kick at its prescribed time.
-The fresh terminal $G$ converges to the switch-off value of the
-continuously forced replay.
+If the regular replay reaches the horizon, its **fresh** terminal $G$
+is the limit of the mesh readings. The [strict budget](background.md#where-the-force-budget-enters)
+or a [test on the original path](background.md) can guarantee this.
+For **discounted** responses, a limit theorem also covers failure.
 
 The jump time need never be a partition node. The partitions need
 neither be nested nor have comparable cell lengths.
@@ -91,7 +92,38 @@ then every edited mesh reaches $H$ with discounted reading at least $m$.
 from the force without requiring a supplied solution.
 [Mesh.replay_tendsto](../APulso/MeshLimit.lean) gives convergence
 of the actual histories' terminal fields in $W_{-1}$, their actions
-to $A_*$ and their fresh readings to $G(u(H))$ when the paths are supplied.
+to $A_*$ and their fresh readings to $G(u(H))$. Under this same
+budget [replays_of_budget](../APulso/ForceBudget.lean) constructs
+the two continuous pieces, taking $r=W_{-1}(d)$.
+
+## Discounted questions without an existence assumption
+
+Fix $a,f,H,\tau,d$. Follow the edited program with **any** finite
+list $C$ of further kicks and coasts. Write $P_C$ for its discounted
+switch-off payoff, extended by zero on failure. Using the
+[terminal tests](background.md#two-questions-at-the-horizon), set
+
+$$
+R_C=T^f_{0,\tau}\big(x\mapsto T^f_{\tau,H} P_C(x+d)\big)(a).
+$$
+
+For each $\varepsilon>0$, eventually **all** choices of $C$ give
+discounted mesh payoffs within $\varepsilon$ of $R_C$.
+[Mesh.edited_uniform](../APulso/MeshValue.lean) requires neither
+a supplied path nor a strict budget. The threshold can depend on
+the inserted kick and its clock.
+
+On attainment the joint estimate above pays for the whole tail,
+since $0\le P_C\le1$ and $P_C$ is $3$-Lipschitz in $W_{-1}$.
+If a required arc does not exist through its requested horizon,
+[forced_of_discount](../APulso/Continuation.lean) gives actual
+prefixes with arbitrarily small discounts. Cut the mesh at one
+such prefix. Inside a cell we can close the cut with a partial
+impulse and immediately undo it in the remaining program.
+[The two cut lemmas](../APulso/EditedFailure.lean) handle failure
+before or after the jump. The remaining payoff is at most one,
+so the total tends to zero. This argument gives no fresh reading
+at an absent endpoint and asserts no instance of breakdown.
 
 ## The impulse still pending at the jump
 
@@ -145,9 +177,18 @@ from the integrated budget with radius $r$ in place of $W_{-1}(d)$.
 [continuous_reader](../APulso/ContinuousMemory.lean) chooses the bit
 width before the force and the reader before the original run, given
 the opening state. The writer can leave one word that works for every
-time and every $W_{-1}(d)\le r$ for which a regular continuation exists.
-The reader uses the word, the original terminal field, the kick and
-the exact clocks. No uniform bound on the edited paths is required.
+time and every $W_{-1}(d)\le r$. Under the reserve assumption
+[Arc.replay_of_reserve](../APulso/ForceBudget.lean) guarantees
+all these continuations. The reader uses the word, the original
+terminal field, the kick and the exact clocks.
+
+Alternatively, fix bounds $\|a\|_3\le L$ and $\sup\|f\|_3\le K$
+in addition to the integrated budget. The [action estimate](../APulso/ActionModulus.lean)
+gives a common modulus
+$\omega(h)=(8(L+KH)/m^{32})^2 h$.
+[reader_of_budget](../APulso/ForceMemory.lean) gives the whole
+statement from these inputs. No common $\dot H^3$ bound on the
+kicks or edited paths is required.
 
 For the proof, approximate the original once. The
 [endpoint and action limits](../APulso/Observations.lean) include
@@ -176,14 +217,10 @@ endpoint jumps and jumps at existing nodes.
 
 ## What remains
 
-**Can we construct the regular forced arcs from the force and the
-strict budget alone?** The [mesh construction on paper](cells.md)
-compares two approximate paths to each other. The comparison here
-uses an existing path. Its constant $M$ depends on that path.
-
-A first Lean target is the partition-independent $\dot H^3$ bound
-in [the common estimate](cells.md#a-bound-common-to-all-partitions).
-Then compare two corrected schedules. At a prescribed jump the same
-increment enters both, so the comparison should continue on the
-second interval. Passing to admissible $\dot H^5$ states remains
-part of the construction.
+The [continuation theorem](background.md#why-the-replay-exists)
+constructs the regular arcs from the strict budget. It uses the
+partition-independent $\dot H^3$ bound and lower semicontinuity.
+The stronger [uniform $\dot H^3$ mesh rate](cells.md#compare-two-meshes)
+and convergence of the intervention price still have paper proofs.
+The [next question about the background](background.md#what-the-scalar-record-misses)
+asks what the signed dynamics can reveal in a fresh reading.
