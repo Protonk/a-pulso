@@ -70,23 +70,33 @@ end Band
 
 open CircleData
 
-/-- Choose any sufficiently late test time first. At any positive
-release clock and under any small positive budget the same two runs
-pass every finite inspection, simultaneously. -/
-theorem infinite_moment :
-    ∀ᶠ t : ℝ in atTop, ∀ H : ℝ, 0 < H → ∀ r : ℝ, 0 < r → r ≤ 1/64 →
-      ∃ x y u F v G, FlatPair t x y ∧
-        ∀ m, Moment m r H x u F ∧ Moment m r H y v G := by
+/-- A single pair works for every order of inspection and every
+sufficiently late reading. The delay threshold can be chosen before
+the clock and the budget. Only the amplitude depends on the budget. -/
+theorem persistent_moment :
+    ∃ T : ℝ, 0 < T ∧ ∀ H : ℝ, 0 < H → ∀ r : ℝ, 0 < r → r ≤ 1/64 →
+      ∃ x y u F v G c, 0 < c ∧
+        (∀ m, Moment m r H x u F ∧ Moment m r H y v G) ∧
+        ∀ t, T ≤ t → FlatPair t x y ∧
+          c * Real.exp (-t) < (reading H u t).im ∧
+          (reading H v t).im < -(c * Real.exp (-t)) := by
   let a := (cap 1).coeff
   let b := (cap (-1)).coeff
   have ha : Rapid a := (cap 1).rapid
   have hb : Rapid b := (cap (-1)).rapid
   have hf : Band (grad a) := Band.gradient ha (cap_real 1)
   have hg : Band (grad b) := Band.gradient hb (cap_real (-1))
-  filter_upwards [eventually_gt_atTop (0:ℝ),Overlap.late ha hb caps_positive] with t ht hp H pos r hr sm
+  let L := (a 0 * b 0).re / 2
+  have lp : 0 < L := half_pos caps_positive
+  have large : ∀ᶠ t : ℝ in atTop, L < (overlap a b t).re :=
+    (Complex.continuous_re.continuousAt.tendsto.comp (Overlap.limit ha hb)).eventually
+      (lt_mem_nhds (half_lt_self caps_positive))
+  obtain ⟨T,delay⟩ := eventually_atTop.1 ((eventually_gt_atTop (0:ℝ)).and large)
+  refine ⟨T,(delay T le_rfl).1,?_⟩
+  intro H pos r hr sm
   obtain ⟨s,hs,low,wave⟩ := ((show ∀ᶠ s : ℝ in 𝓝[>] 0, 0 < s from self_mem_nhdsWithin).and
     ((Band.price_small hf hg (show 0 < 5*r by positivity)).and
-      (Overlap.visible ha hb caps_apart ht.le hp))).exists
+      (Overlap.visible_uniform ha hb caps_apart lp))).exists
   have sp : 0 < s := hs
   have size := low.trans (mul_le_mul_of_nonneg_left sm (by norm_num : (0:ℝ) ≤ 5))
   have live := (price_ceiling (r := 1/64) le_rfl size).1
@@ -99,9 +109,29 @@ theorem infinite_moment :
   have sense : ((s:ℂ) * grad b 1).im < 0 := by
     rw [Complex.mul_im,Complex.ofReal_im,Complex.ofReal_re,zero_mul,add_zero]
     exact mul_neg_of_pos_of_neg sp CircleData.sense
-  have q := Band.flat_pair (hf := hf.scale s) (hg := hg.scale s) sep size sense ht (wave _ hz init)
-  obtain ⟨u,F,v,G,e⟩ := Band.prepare_pair q sep hr low pos
-  exact ⟨_,_,u,F,v,G,q,e⟩
+  let c := s^2 * L / 4
+  have cp : 0 < c := by unfold c; positivity
+  let x := Band.pair (hf.scale s) (hg.scale s)
+  let y := Band.pair (hf.scale s) ((hg.scale s).scale (-1))
+  have signal (t : ℝ) (ht : T ≤ t) : c * Real.exp (-t) < (meanRow 1 x t).im :=
+    wave _ hz init t (delay t ht).1.le (delay t ht).2.le
+  have q (t : ℝ) (ht : T ≤ t) : FlatPair t x y :=
+    Band.flat_pair (hf := hf.scale s) (hg := hg.scale s) sep size sense (delay t ht).1
+      (lt_trans (by positivity) (signal t ht))
+  obtain ⟨u,F,v,G,e⟩ := Band.prepare_pair (q T le_rfl) sep hr low pos
+  refine ⟨x,y,u,F,v,G,c,cp,e,fun t ht => ⟨q t ht,?_⟩⟩
+  have nn := (delay t ht).1.le
+  rw [(e 0).1.read nn,(e 0).2.read nn,((q t ht).reflected t nn).2.2,Complex.neg_im]
+  exact ⟨signal t ht,neg_lt_neg (signal t ht)⟩
+
+theorem infinite_moment :
+    ∀ᶠ t : ℝ in atTop, ∀ H : ℝ, 0 < H → ∀ r : ℝ, 0 < r → r ≤ 1/64 →
+      ∃ x y u F v G, FlatPair t x y ∧
+        ∀ m, Moment m r H x u F ∧ Moment m r H y v G := by
+  obtain ⟨T,_,theorem'⟩ := persistent_moment
+  filter_upwards [eventually_ge_atTop T] with t ht H pos r hr sm
+  obtain ⟨x,y,u,F,v,G,_,_,history,later⟩ := theorem' H pos r hr sm
+  exact ⟨x,y,u,F,v,G,(later t ht).1,history⟩
 
 end
 end APulso.Slice

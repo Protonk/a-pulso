@@ -1,5 +1,5 @@
 import APulso.Overlap
-import APulso.CurrentBound
+import APulso.CurrentDecay
 
 /-! The first interaction is an overlap of heat evolutions. The full
 transport equation differs by at most a cubic error on fixed intervals. -/
@@ -76,13 +76,15 @@ private theorem remainder (hz : Current z (wind r a) 1)
   rw [← w.tsum_sub v]
   simp only [mul_sub,le_refl]
 
-/-- The leading term captures the actual mean with an explicit error
-of order r³, at every frequency scale in the two profiles. -/
-theorem error (hz : Current z (wind r a) 1)
-    (init : ∀ j, z j 0 = r * grad b j) (hr : 0 ≤ r) (ha : Rapid a) (hb : Rapid b)
-    (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) * t ≤ 1/2) :
-    ‖z 0 t - lead r a b t‖ ≤
-      r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b) * t^2) := by
+private def defect (z : ℤ → ℝ → ℂ) (r : ℝ) (a b : ℤ → ℂ) (s : ℝ) :=
+  mix (wind r a) (fun j => z j s) 0 s - mix (wind r a) (free r b s) 0 s
+
+private theorem residual (hz : Current z (wind r a) 1)
+    (init : ∀ j, z j 0 = r * grad b j) (ha : Rapid a) (hb : Rapid b)
+    (sep : Apart a b) (t : ℝ) :
+    let v s := z 0 s - lead r a b s
+    ContinuousOn v (Icc 0 t) ∧ z 0 0 - lead r a b 0 = 0 ∧ ∀ s ∈ Ico 0 t,
+      HasDerivWithinAt v (-((1:ℝ):ℂ) * v s + defect z r a b s) (Ici s) s := by
   let v s := z 0 s - lead r a b s
   let d s := mix (wind r a) (fun j => z j s) 0 s - mix (wind r a) (free r b s) 0 s
   have law (s : ℝ) (hs : s ∈ Ico 0 t) :
@@ -94,44 +96,97 @@ theorem error (hz : Current z (wind r a) 1)
     ((hz.cont 0).mono Icc_subset_Ici_self).sub
       ((show Continuous (fun t => Complex.I * (r:ℂ)^2 / 2 * damp 1 t) by
         unfold damp; fun_prop).continuousOn.mul ((cont ha hb).mono Icc_subset_Ici_self))
+  exact ⟨c,by simp [lead,init,grad,start sep],law⟩
+
+/-- The leading term captures the actual mean with an explicit error
+of order r³, at every frequency scale in the two profiles. -/
+theorem error (hz : Current z (wind r a) 1)
+    (init : ∀ j, z j 0 = r * grad b j) (hr : 0 ≤ r) (ha : Rapid a) (hb : Rapid b)
+    (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) * t ≤ 1/2) :
+    ‖z 0 t - lead r a b t‖ ≤
+      r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b) * t^2) := by
+  obtain ⟨c,start0,law⟩ := residual hz init ha hb sep t
   have e := damped zero_le_one ht c law
     (fun s hs => remainder hz init hr hb small (show s ∈ Icc 0 t from ⟨hs.1,hs.2.le⟩))
-  have start0 : v 0 = 0 := by simp [v,lead,init,grad,start sep]
   rw [start0,mul_zero,sub_zero] at e
   exact e.trans_eq (by ring)
 
 
-/-- Once the heat overlap is positive, its sign survives every higher
-transport order for sufficiently small amplitude. -/
-theorem visible (ha : Rapid a) (hb : Rapid b) (sep : Apart a b)
-    (ht : 0 ≤ t) (pos : 0 < (overlap a b t).re) :
+/-- Uniform in time even after division by the longitudinal heat
+factor. The extra decay comes from the wind's missing constant mode. -/
+theorem uniform_error (hz : Current z (wind r a) 1)
+    (init : ∀ j, z j 0 = r * grad b j) (hr : 0 ≤ r) (ha : Rapid a) (hb : Rapid b)
+    (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) ≤ 1/2) :
+    ‖z 0 t - lead r a b t‖ ≤
+      r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b)) * Real.exp (-t) := by
+  let A := Current.mass (wind r a)
+  let B := r * Current.mass (grad b)
+  have an : 0 ≤ A := mass_nn _
+  have bn : 0 ≤ B := mul_nonneg hr (mass_nn _)
+  have zero : wind r a 0 = 0 := by simp [wind,grad]
+  have cap (i : ℤ) (s : ℝ) (hs : 0 ≤ s) : ‖z i s‖ ≤ 2*B * Real.exp (-s) := by
+    apply hz.decay zero (by rw [cost hr]; exact small) _ i hs
+    intro j
+    rw [init,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr]
+    exact mul_le_mul_of_nonneg_left (one_le_mass hb.grad _) hr
+  obtain ⟨c,start0,law⟩ := residual hz init ha hb sep t
+  have e := driven le_rfl ht c law (show 0 ≤ A * (A * (2*B)) by positivity)
+  have bound (s : ℝ) (hs : s ∈ Ico 0 t) :
+      ‖defect z r a b s‖ ≤ Real.exp (-s) * (A * (A * (2*B)) * Real.exp (-s)) := by
+    have gap (i : ℤ) : ‖z i s - free r b s i‖ ≤ A * (2*B) * Real.exp (-s) := by
+      have h := hz.heat_decay zero hs.1 (show 0 ≤ 2*B by positivity) (fun k x hx => cap k x hx.1) i
+      rw [init] at h
+      exact h
+    have w := (mix_bound hz.rapid hs.1 (fun j => cap j s hs.1) 0).1
+    have v := (mix_bound hz.rapid hs.1 (free_cap hr hb hs.1) 0).1
+    unfold defect mix
+    rw [← w.tsum_sub v]
+    simpa only [mix,mul_sub] using mix_decay hz.rapid zero hs.1 gap 0
+  specialize e bound
+  rw [start0,mul_zero,sub_zero] at e
+  apply e.trans_eq
+  unfold A B
+  rw [cost hr]
+  ring
+
+/-- One amplitude suffices on the entire set of times with the given
+positive lower bound on heat overlap. -/
+theorem visible_uniform (ha : Rapid a) (hb : Rapid b) (sep : Apart a b)
+    {L : ℝ} (lp : 0 < L) :
     ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ z, Current z (wind r a) 1 →
-      (∀ j, z j 0 = r * grad b j) → 0 < (z 0 t).im := by
+      (∀ j, z j 0 = r * grad b j) → ∀ t, 0 ≤ t → L ≤ (overlap a b t).re →
+        r^2 * L / 4 * Real.exp (-t) < (z 0 t).im := by
   let A := Current.mass (grad a)
-  let B := 2 * A^2 * Current.mass (grad b) * t^2
-  let L := Real.exp (-t) * (overlap a b t).re / 2
-  have lp : 0 < L := by unfold L; positivity
-  have low : ∀ᶠ r : ℝ in 𝓝 0, r*A*t < 1/2 :=
-    (show Continuous (fun r => r*A*t) by fun_prop).continuousAt.eventually
+  let B := 2 * A^2 * Current.mass (grad b)
+  have low : ∀ᶠ r : ℝ in 𝓝 0, r*A < 1/2 :=
+    (show Continuous (fun r => r*A) by fun_prop).continuousAt.eventually
       (gt_mem_nhds (by norm_num))
-  have high : ∀ᶠ r : ℝ in 𝓝 0, r*B < L :=
+  have high : ∀ᶠ r : ℝ in 𝓝 0, r*B < L/4 :=
     (show Continuous (fun r => r*B) by fun_prop).continuousAt.eventually
-      (gt_mem_nhds (by simpa using lp))
+      (gt_mem_nhds (by simpa using (show 0 < L/4 by positivity)))
   filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds low,
-    mem_nhdsWithin_of_mem_nhds high] with r hr h1 h2 z hz init
+    mem_nhdsWithin_of_mem_nhds high] with r hr h1 h2 z hz init t ht pos
   have rp : 0 < r := hr
-  have e : ‖z 0 t - lead r a b t‖ ≤ r^3 * B := error hz init rp.le ha hb sep ht h1.le
+  have e : ‖z 0 t - lead r a b t‖ ≤ r^3 * B * Real.exp (-t) :=
+    uniform_error hz init rp.le ha hb sep ht h1.le
   have gap := (abs_le.mp ((Complex.abs_im_le_norm _).trans e)).1
   rw [Complex.sub_im] at gap
-  have eq : (lead r a b t).im = r^2 * L := by
-    unfold lead damp L
-    rw [div_eq_mul_inv,show ((2:ℂ))⁻¹ = (((2:ℝ)⁻¹:ℝ):ℂ) by norm_num,
-      ← Complex.ofReal_pow]
+  have eq : (lead r a b t).im = r^2 * (Real.exp (-t) * (overlap a b t).re / 2) := by
+    unfold lead damp
+    rw [div_eq_mul_inv,show ((2:ℂ))⁻¹ = (((2:ℝ)⁻¹:ℝ):ℂ) by norm_num,← Complex.ofReal_pow]
     simp only [Complex.mul_im,Complex.mul_re,Complex.I_re,Complex.I_im,Complex.ofReal_re,
       Complex.ofReal_im,neg_mul,one_mul]
     ring
   rw [eq] at gap
-  nlinarith only [gap,mul_lt_mul_of_pos_left h2 (sq_pos_of_pos rp)]
+  have pm : 0 < r^2 * Real.exp (-t) := by positivity
+  nlinarith only [gap,mul_lt_mul_of_pos_left h2 pm,mul_le_mul_of_nonneg_left pos pm.le]
+
+theorem visible (ha : Rapid a) (hb : Rapid b) (sep : Apart a b)
+    (ht : 0 ≤ t) (pos : 0 < (overlap a b t).re) :
+    ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ z, Current z (wind r a) 1 →
+      (∀ j, z j 0 = r * grad b j) → 0 < (z 0 t).im := by
+  filter_upwards [visible_uniform ha hb sep pos] with r h z hz init
+  exact lt_of_le_of_lt (by positivity) (h _ hz init t ht le_rfl)
 
 theorem late (ha : Rapid a) (hb : Rapid b) (positive : 0 < (a 0 * b 0).re) :
     ∀ᶠ t : ℝ in atTop, 0 < (overlap a b t).re :=
