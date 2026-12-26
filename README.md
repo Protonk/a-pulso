@@ -130,7 +130,21 @@ $1/128$.
 
 ## Can every slice look still before a wave?
 
-**Yes, even through any prescribed finite number of time derivatives.**
+**Yes. One fixed pair of flows fools every time derivative at once.**
+[Two motions in one flow](docs/two-strips.md) puts a horizontal
+current and a vertical oscillation in separate strips. Diffusion
+brings them together. A single horizontal sine kick at release
+distinguishes their signs in the first derivative.
+
+[Which way does it reach zero?](docs/which-way.md) gives a passive
+test as well. One sufficiently accurate observation above a threshold
+set by the clock and budget certifies the direction for the rest of
+the coast. The meter can later lose the signal entirely. Run
+`python3 -B examples/which_way.py` for a numerical illustration.
+
+The earlier [finite experiment](docs/moment.md) has an explicit
+signal threshold chosen before the number of derivatives.
+
 Two regular flows start at rest. Their mean velocities across every
 section perpendicular to $x$ stay zero until the same release clock.
 The continuous forces have reached zero there. Throughout a fixed
@@ -335,6 +349,9 @@ The names below are in the `APulso` namespace.
 | [StillExample.lean](APulso/StillExample.lean) and [WarningCoast.lean](APulso/WarningCoast.lean) | `Slice.still_example` delays the first derivative that detects a wave. `Slice.uniform_warning` bounds the later signal for a single transporting cosine. |
 | [ClusterLimit.lean](APulso/ClusterLimit.lean) and [FixedWave.lean](APulso/FixedWave.lean) | `Slice.Cluster.entry_limit` gives the limiting matrix. `Slice.fixed_wave` cancels the exact derivatives while preserving a signal on a fixed interval. |
 | [InteriorMoment.lean](APulso/InteriorMoment.lean) and [MomentAction.lean](APulso/MomentAction.lean) | `Slice.interior_wave` places the moment inside a continuous forced history. `Slice.common_windows` keeps one action modulus across unbounded orders. |
+| [Separate.lean](APulso/Separate.lean) and [DisjointProfiles.lean](APulso/DisjointProfiles.lean) | `Slice.Current.heat_jet` identifies the release derivatives. `Slice.CircleData.caps_apart` supplies two explicit profiles. |
+| [OverlapLimit.lean](APulso/OverlapLimit.lean) and [InfiniteMoment.lean](APulso/InfiniteMoment.lean) | `Slice.Band.sine_limit` computes the quadratic response. `Slice.persistent_moment` keeps one pair for all orders and a whole late interval. |
+| [CoastSign.lean](APulso/CoastSign.lean), [Peg.lean](APulso/Peg.lean) and [WhichWay.lean](APulso/WhichWay.lean) | `SlowMode.lamp` turns a single noisy reading into a certificate. `Slice.which_way` proves that both directions can be recorded before a meter loses them. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -421,6 +438,13 @@ import RestoreShear
 #check APulso.Slice.interior_wave
 #check APulso.Slice.common_windows
 #check APulso.Slice.example_moment
+#check APulso.Slice.Current.heat_jet
+#check APulso.Slice.Band.sine_limit
+#check APulso.Slice.persistent_moment
+#check APulso.Slice.FlatPair.after
+#check APulso.SlowMode.lamp
+#check APulso.SlowMode.joined_lamp
+#check APulso.Slice.which_way
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -499,6 +523,10 @@ import RestoreShear
 #print axioms APulso.Slice.interior_wave
 #print axioms APulso.Slice.common_windows
 #print axioms APulso.Slice.example_moment
+#print axioms APulso.Slice.Band.sine_limit
+#print axioms APulso.Slice.FlatPair.after
+#print axioms APulso.SlowMode.joined_lamp
+#print axioms APulso.Slice.which_way
 EOF
 ```
 
@@ -507,6 +535,9 @@ To replay the project declarations in the Lean kernel, run
 `lake env leanchecker -v APulso RestoreShear ActionLoop`.
 
 ## Next questions
+
+[When neither lamp ever lights](docs/which-way.md#when-neither-lamp-ever-lights),
+can a nontrivial slow-mode reading change sign arbitrarily late?
 
 [Move the switch earlier](docs/moment.md#move-the-switch-earlier).
 Can a fixed later signal still escape every finite derivative test

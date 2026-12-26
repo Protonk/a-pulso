@@ -245,24 +245,12 @@ EOF
 
 ## Move the switch earlier
 
-The order of choice matters. Each finite inspection gets a field
-constructed for that inspection. A single field invisible to every
-order would require another argument. The second team's Luna proposed
-an experiment with nonnegative smooth bumps $\phi,\psi$ in disjoint strips
-of the $y$ circle. Start a coast at
-$\varepsilon(e_x \phi'(y)+e_z\cos x\,\psi'(y))$. Test whether every time
-derivative of the transverse mean vanishes while diffusion still
-allows a later signal. A specific quantity to check is the proposed
-limit at fixed $s>0$, with $D_s$ the one-dimensional heat operator
-and brackets denoting the normalized mean in $y$,
-
-$$
-\lim_{\varepsilon\to0}\varepsilon^{-2}S(u(s))
-\ \stackrel{?}{=}\ -\tfrac14 e^{-s}\langle(D_s\phi)(D_s\psi)\rangle .
-$$
-
-Both the proposed limit and silence to every order remain open here.
-The finite matrix proof uses only finitely many initial frequencies.
+The order of choice matters in this proof. Each finite inspection
+gets a field constructed for that inspection. In [Two motions in one
+flow](two-strips.md) we take up Luna's proposal of disjoint smooth
+strips. It gives one field for **every** derivative order and verifies
+the proposed heat overlap limit. [Which way does it reach zero?](which-way.md)
+uses one later measurement to certify the sign on the remaining coast.
 
 There is a sharper test of the role of release. **If the force has
 already been off for a fixed positive time when the photograph is
