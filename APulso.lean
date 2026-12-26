@@ -11,6 +11,9 @@ import APulso.ForceMemory
 import APulso.IndependentOrders
 import APulso.LateKick
 import APulso.Limits
+import APulso.LossFeedback
+import APulso.LossPrecision
+import APulso.LossTransport
 import APulso.Menu
 import APulso.MeshBudget
 import APulso.MeshLimit
