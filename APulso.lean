@@ -6,12 +6,12 @@ import APulso.ClockGap
 import APulso.Coarse
 import APulso.CoastRecord
 import APulso.Concentration
+import APulso.FeedbackReplay
 import APulso.FiniteKicks
 import APulso.ForceMemory
 import APulso.IndependentOrders
 import APulso.LateKick
 import APulso.Limits
-import APulso.LossFeedback
 import APulso.LossPrecision
 import APulso.LossTransport
 import APulso.Menu
