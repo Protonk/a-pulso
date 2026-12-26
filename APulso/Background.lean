@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.ExponentialBounds
 import APulso.Intrinsic
 import APulso.Interaction
 
@@ -136,6 +137,32 @@ theorem witness (hH : 0 < H) (hy : 0 < y) (small : 3*y < Real.exp (-H)) :
   obtain ⟨v, hv, iv⟩ := realized (x := -1) hH (by norm_num) hy small
   exact ⟨by simp [action], by simp [reading], u, v, hu, iu, hv, iv,
     separate hH hy hu iu hv iv⟩
+
+/-- After an arbitrarily long sustained run the raw integrated force
+test can fail by a large amount. The last unit of time still admits
+every kick of negative Wiener mass at most one ninth. -/
+theorem outside_budget (hH : 1 ≤ H) :
+    observable (shear 1 0) < 3 * (∫ x in (0:ℝ)..H, minusOne (shear 1 x).val) ∧
+    ∀ τ ∈ Icc (H-1) H, ∀ d : State, minusOne d.val ≤ 1/9 →
+      ∃ v : ℝ → State, v τ = addKick (shear 1 τ) d ∧ Arc v (fun x => (shear 1 x).val) τ H := by
+  constructor
+  · have price : (∫ x in (0:ℝ)..H, minusOne (shear 1 x).val) = H := by
+      simp [shear,Wave.cosine_size,base_length,base_norm]
+    rw [price]
+    have upper : observable (shear 1 0) ≤ 1 := G_le_one _
+    linarith
+  · intro τ ht d hd
+    have hτ : τ ∈ Icc 0 H := ⟨(sub_nonneg.mpr hH).trans ht.1,ht.2⟩
+    have cg : ContinuousOn (fun x => hilbert5 (shear 1 x)) (Icc 0 H) := by
+      unfold shear
+      exact continuousOn_const
+    apply (stationary 1 H).replay cg hτ d
+    rw [arcWeight, action, one_pow, mul_one]
+    have e : (1:ℝ)/3 < Real.exp (-1) := by
+      rw [Real.exp_neg, one_div]
+      exact (inv_lt_inv₀ (by norm_num) (Real.exp_pos _)).mpr Real.exp_one_lt_three
+    exact (show 3 * minusOne d.val < Real.exp (-1) by linarith only [e, hd]).trans_le
+      (Real.exp_le_exp.mpr (by linarith only [ht.1]))
 
 end
 end APulso.Background
