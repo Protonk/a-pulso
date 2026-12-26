@@ -8,6 +8,17 @@ c[0] = c[half] = c[intervals] = 0;
 const rise = t => t <= 0 || t >= 1 ? 0 : -1.6 * sin(PI*t)**4;
 const drift = t => -4 * expm1(.5-t);
 
+export const angles = {angle:[.27,-.56], side:[0,0], above:[PI/4,-PI/2]};
+
+// Screen right and screen up. Their cross product points toward the
+// observer, so the xy determinant must be positive when seen from above.
+export function axes(azimuth, tilt) {
+  const ux = sin(azimuth), uy = cos(azimuth);
+  const vx = uy*sin(tilt), vy = -ux*sin(tilt);
+  const vz = abs(tilt) === PI/2 ? 0 : cos(tilt);
+  return {ux,uy,vx,vy,vz};
+}
+
 export async function loadFilm() {
   const response = await fetch(new URL("data/blue.f32", import.meta.url));
   if (!response.ok) throw Error(response.statusText);
@@ -27,13 +38,17 @@ export function decodeFilm(buffer) {
   return samples;
 }
 
-// Cubic Hermite interpolation. Both sides of every knot use the same
+// Hermite interpolation. Both sides of every knot use the same
 // physical velocity, even where the time step changes. Reflect about π/2.
 export function excess(samples, t, out, stride=1) {
   const rate = t < 1 ? 60 : 20;
-  const x = min(last, max(0, stop + rate*(t-1))), k = min(last-1, floor(x)), u = x-k;
+  const x = t < 1 ? max(0, rate*(t-.5)) : min(last, stop+rate*(t-1));
+  const k = min(last-1, floor(x)), u = x-k;
   const a = (1+2*u)*(1-u)**2, b = u*(1-u)**2/rate;
-  const d = (3-2*u)*u**2, e = (u-1)*u**2/rate;
+  // Initially the excess height, speed and acceleration all vanish.
+  // A cubic with just the first two zeros can start in the wrong direction.
+  const d = k===0 ? (4-3*u)*u**3 : (3-2*u)*u**2;
+  const e = (u-1)*(k===0 ? u**3 : u**2)/rate;
   for (let i = 0; i <= half; i += stride) {
     const j = 2*k*cols + i;
     const h = a*samples[j] + b*samples[j+cols] + d*samples[j+2*cols] + e*samples[j+3*cols];
@@ -89,9 +104,7 @@ export function makePlate(canvas, samples) {
       ink[0].fill(0);
       ink[1].fill(0);
     }
-    ux = sin(azimuth); uy = cos(azimuth);
-    vx = uy*sin(tilt); vy = -ux*sin(tilt);
-    vz = abs(tilt) === PI/2 ? 0 : cos(tilt);
+    ({ux,uy,vx,vy,vz} = axes(azimuth, tilt));
     // Fit a whole take, never just the current curve. Use one common
     // framing from the end of rewind through both possible replays.
     scale = 1;

@@ -1,4 +1,4 @@
-import {loadFilm, makePlate, marks} from "./threads.js";
+import {angles, loadFilm, makePlate, marks} from "./threads.js";
 
 const $ = selector => document.querySelector(selector);
 const canvas = $("canvas"), plate = $(".plate"), slider = $("#clock"), play = $("#play");
@@ -7,7 +7,6 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (x, a=0, b=1) => Math.max(a,Math.min(b,x));
 const ease = x => clamp(x)**2 * (3-2*clamp(x));
 const gap = .78;
-const angles = {angle:[.27,-.56], side:[0,0], above:[Math.PI/4,Math.PI/2]};
 const finalAngle = [.61,-.64];
 const icons = {
   play: "M6 4l13 8-13 8Z",
@@ -70,7 +69,12 @@ function start(samples) {
       if (u===1) { manual=transition.to; transition=null; }
     }
     let angle=manual || angles.angle;
-    if (!manual && !original() && !reduce.matches) {
+    if (!manual && reduce.matches) {
+      angle = angles.side;
+      view = "side";
+    } else if (!manual && original()) {
+      view = "angle";
+    } else if (!manual) {
       const toSide = 1-ease((elapsed-1)/2.6), turn = ease((elapsed-8.6)/4.25);
       angle=angles.angle.map((v,i)=>v*toSide+finalAngle[i]*turn);
       view = toSide===0 && turn===0 ? "side" : "angle";
@@ -111,12 +115,15 @@ function start(samples) {
     slider.setAttribute("aria-valuetext", cues[phase][0]+", t "+relation+" "+date);
     progress(slider);
     camera(now);
-    const message = state.run==="cut" && view==="side"
+    const message = transition ? "Turning the view."
+      : state.run==="cut" && view==="side"
       ? "The motion is straight toward or away from you. Try Oblique."
-      : state.run==="push" && phase==="stop" && view==="above"
+      : state.run==="push" && (phase==="stop" || phase==="coast") && view==="above"
       ? "The drives are off. The lights overlap from above. Try Side."
       : !original() && elapsed===end() && view==="above"
       ? "From above the two threads coincide. Try Side."
+      : (phase==="stop" || phase==="coast") && view!=="side"
+      ? "The drives are off. Choose Side to isolate the change in height."
       : phase==="end" && view==="side" ? "Choose Oblique to see how far gold has moved."
       : cues[phase][1];
     setText($("#cue"),message);

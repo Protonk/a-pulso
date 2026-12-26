@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.integrate import cumulative_simpson, solve_ivp
-from scipy.interpolate import CubicHermiteSpline
+from scipy.interpolate import BPoly, CubicHermiteSpline
 
 
 ASSET = Path(__file__).resolve().parents[2] / "site/data/blue.f32"
@@ -94,12 +94,22 @@ def drawing_error(samples, z, velocity):
     """Check positions and derivatives against the full calculation."""
     time = np.arange(len(z))/RATE
     spline = CubicHermiteSpline(time[KNOTS], samples[:, 0], samples[:, 1])
+    # At the push the two vertical velocities vanish. Their material
+    # derivatives agree there as well. Use that third datum on the first span.
+    first = BPoly.from_derivatives(time[KNOTS[:2]], [
+        [*samples[0], np.zeros_like(samples[0, 0])], samples[1]
+    ])
+    assert not samples[0].any()
 
     def error(reference, values):
         return max(np.max(abs(values-reference[:, :481])),
                    np.max(abs(values+reference[:, :479:-1])))
 
-    return error(z, spline(time)), error(velocity, spline(time, nu=1))
+    positions, speeds = spline(time), spline(time, nu=1)
+    start = slice(None, KNOTS[1])
+    positions[start] = first(time[start])
+    speeds[start] = first(time[start], nu=1)
+    return error(z, positions), error(velocity, speeds)
 
 
 def main():
