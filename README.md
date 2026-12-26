@@ -2,6 +2,13 @@
 
 **At any instant in a forced Navier–Stokes evolution, what would happen if we turned the force off?**
 
+[**Read the paper**](paper/A-PULSO.pdf) · [Editable manuscript](paper/A-PULSO.md)
+
+*A pulso* is a first reading draft. Sections 1–8 follow one question from
+a single change of velocity through continuous forcing, memory after
+erasure and recovery from signed observations. The abstract is **TBD**.
+Sections 9 and 10 are reserved for the demonstration and methodology.
+
 Read the current velocity $u$ as initial data for a fresh, unforced flow.
 [Toromi's lifetime observable](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.pdf)
 $G(u)$ is positive exactly when that flow lasts forever. It says nothing
@@ -590,9 +597,6 @@ To replay the project declarations in the Lean kernel, run
 `lake env leanchecker -v APulso RestoreShear ActionLoop`.
 
 ## Next questions
-
-The [manuscript plan](PAPER-PLAN.md) sets out the mathematical argument,
-the first proof handoff and the two sections reserved for later work.
 
 [What sets the constant?](docs/coalescing.md#what-sets-the-constant)
 For $m$ dates collapsing to one positive time at spacing $h$, does

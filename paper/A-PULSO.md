@@ -16,6 +16,8 @@ We can answer the first question with a photograph of the velocity. We shall fin
 
 Fix a time $H\geq0$. Our prescription for the force uses the clock. We can play it twice, even when the second velocity differs from the first. For each run we first ask **did it reach $H$?** If so we can ask **would the unforced flow from there last forever?** A single real number at the attained state will answer the second question. Its size can distinguish two flows even when both answers are yes.
 
+We start with a coast and a kick. Sections 3 and 4 let us keep a prescribed force running while we change one kick. In Sections 5 and 6 the film is taken away *before* we are told where to make that change. In Sections 7 and 8 we follow the motion of a single signed Fourier coefficient to see what one frame can hide and what one instant can reveal.
+
 ### The velocity and the two clocks
 
 Work on $(\mathbb R/2\pi\mathbb Z)^3$ with normalized volume and viscosity one. A state is a real, mean-zero, divergence-free velocity of class $H^5$. In the expansion $u(\xi)=\sum_k\widehat u(k)e^{ik\cdot\xi}$ the coefficients at opposite keys are complex conjugates and $k\cdot\widehat u(k)=0$. Count both members of each pair. Use Euclidean length for keys and coefficients. Write
@@ -329,6 +331,12 @@ $$
 \|E_\ell B(b,c)\|_3
 \leq \frac{32}{\sqrt{\ell}}\|b\|_3\|c\|_3.
 $$
+Here is a derivation of the bound. For a finite Fourier sum use transversality to put the derivative on the output $k=l+m$. The inequality $|k|^3\le4(|l|^3+|m|^3)$ then gives
+$$
+ \|B(b,c)\|_2\le4\big(\|b\|_3 W_0(c)+W_0(b)\|c\|_3\big).
+$$
+Indeed each of the two convolutions is a sum of translates of a square-summable sequence, with the sum of the absolute multipliers given by the other mass. Apply the triangle inequality and then the lattice bound of Section 1. The missing derivative costs at most $1/(2\sqrt\ell)$, since $e^{x^2}\ge1+x^2\ge2x$ for $x\ge0$. This suffices for the displayed constant. Approximate by finite sums in order three. The bounds give convergence locally uniformly for positive lags, and continuity follows from the finite sums and bilinearity.
+
 In particular the bilinear map
 $$
 \mathcal K(z,y)(h)=\int_0^h E_{h-r}B(z(r),y(r))\,dr
@@ -1382,3 +1390,504 @@ $$
 $$
 This proves the positive result under the displayed budget. The
 obstruction above concerns returns made with instantaneous kicks.
+
+## 7. What a signed observation adds
+
+An intervention may produce a new Fourier coefficient, transport its
+effect elsewhere, then leave that coefficient exactly zero. We will
+arrange such a return for **both** coefficients directly driven at
+longitudinal frequency one. A different coefficient will certify a strict inequality of
+fresh $G$. Keeping the signed observation throughout the replay will
+allow recovery of the entire scalar profile that drove it.
+
+### Transport in the full equation
+
+Call a field **planar** if it is independent of $z$ and horizontal,
+and **vertical** if it is independent of $z$ and points along $e_z$.
+Two invariance facts hold on any common regular interval.
+
+* Planar initial velocity and planar force give a planar velocity.
+* If a reference velocity is independent of $z$, a vertical difference
+  of initial data and a vertical difference of forces give a vertical
+  velocity difference throughout.
+
+Here is a proof that also applies to the unforced futures. The
+orthogonal projections onto the two classes act separately on each
+Fourier coefficient. Both delete all frequencies with $k_z\ne0$.
+On the remaining plane they keep respectively the horizontal or
+vertical components. They preserve reality, the divergence condition
+and mean zero, contract all the norms in use and commute with heat.
+A planar field has planar self-interaction, since adding the
+frequencies stays in the plane and pressure projection there preserves
+horizontality. Adding a vertical field to a field independent of $z$
+changes the self-interaction only by transport of the added field.
+The latter cannot differentiate either field in its own direction,
+and pressure projection preserves its vertical component.
+
+For the first assertion let $e$ be the part of the velocity $v$
+outside the planar class. For the second let $e$ be the part of the
+difference from the reference outside the vertical class. In either
+case put $w=v-e$. The preceding identities give
+$$
+e_t=\Delta e+n,\qquad
+n=P^\perp\big(B(v,v)-B(w,w)\big),
+$$
+where $P^\perp$ projects onto the corresponding complementary space. In
+the second case $w$ is the reference plus a vertical field, so the
+reference self-interaction cancels after projection. The force term
+also cancels in both cases. By the nonlinear estimate of Section 1,
+$$
+W_{-1}(n)\le \big(W_0(w)+W_0(e)/2\big)W_0(e)\le K W_0(e)
+$$
+with $K$ finite on the compact interval by continuity. Write
+$X=W_{-1}(e)$ and $Z=W_1(e)$. Since $W_0(e)^2\le XZ$, the source
+costs at most $K^2X+Z$. Integrating the norm inequality for each
+heat equation and summing with weight $|k|^{-1}$ gives, from the
+initial time $s$ with $e(s)=0$,
+$$
+X(t)+\int_s^t Z\le\int_s^t(K^2X+Z).
+$$
+Equivalently one may first sum over finitely many rows and then
+increase the sets to all rows, using the same integrable source
+bound. Thus $Y(t)=\int_s^t X$ has $Y'\le K^2Y$ and $Y(s)=0$.
+Multiplication by $e^{-K^2(t-s)}$ gives $Y=0$, hence $e=0$.
+
+**Strict comparison.** If $h$ is planar with $G(h)>0$ and $w$ is
+a nonzero admissible vertical field, then
+$$
+G(h+w)<G(h).
+$$
+If $G(h+w)=0$ this follows immediately. Otherwise both coasts are
+global. At each clock the first assertion keeps the reference
+horizontal and the second keeps the difference vertical. In every
+Fourier row the two components are orthogonal. Summing the row
+norms gives ordered $W_0$ values, strictly ordered at time zero
+since at least one row of $w$ is nonzero. By continuity the excess
+action is positive on a short prefix and can only increase thereafter.
+Taking limits of the prefix discounts proves the claim.
+
+### Two orientations of the same excursion
+
+Take $0\le\tau<H$ and a real $C^1$ profile $a$ on the line. The two velocities
+$$
+u^X(t)=a(t)e_z\cos x,\qquad u^Y(t)=a(t)e_z\cos y
+$$
+are sustained by replacing $a$ with $a'+a$ in the respective formulas.
+These forces are continuous in the required spatial regularity.
+Each wave has zero self-advection, heat rate one, action density
+$a(t)^2$, fresh value $\exp(-a(t)^2/2)$ and force size $|a'(t)+a(t)|$
+in $W_{-1}$. Insert the same kick
+$d=\varepsilon e_x\cos y$ at $\tau$, taking $\varepsilon\ne0$.
+Each replay keeps its own original force. Section 3 ensures both
+replays $v^X,v^Y$ reach $H$ when
+$$
+3|\varepsilon|<\exp\!\left(-\int_\tau^H a(t)^2\,dt\right).
+$$
+This suffices for all sufficiently small amplitudes for any fixed
+profile. If $a(H)=0$, the original terminal $G$ is one and the
+same suffix comparison ensures positive edited terminal $G$.
+
+Write $p(t)=e^{-(t-\tau)}$ and $h(t)=\varepsilon p(t)e_x\cos y$.
+The parallel replay is exactly $v^Y=u^Y+h$, since neither field
+transports the other. In the transverse replay the initial difference
+from $h$ and the force difference are vertical. Thus
+$v^X=u^X+h+w e_z$ for a scalar $w(x,y,t)$ starting at zero.
+Using the full projected equation gives
+$$
+w_t=\Delta w-\varepsilon p(t)\cos y\,\partial_x w
+            +\varepsilon p(t)a(t)\sin x\cos y.
+$$
+The signed observation $\mathcal T_a(t,\varepsilon)$ is the normalized spatial
+mean of $v^X_z\sin x\cos y$. Put $w_m(t)=\widehat w(1,m,0;t)$.
+Expanding the sines and cosines and pairing conjugate rows gives
+$$
+\mathcal T_a(t,\varepsilon)=-\tfrac12\operatorname{Im}(w_1(t)+w_{-1}(t)).
+$$
+The original transverse wave makes no contribution. For
+$z_m=w_m/\varepsilon$, $m\in\mathbb Z$, the closed equations are
+$$
+\begin{aligned}
+z_m'&=-(1+m^2)z_m-i\,\mathbf1_{|m|=1}\,p a/4\\
+    &\hspace{2em}-i\varepsilon p(z_{m-1}+z_{m+1})/2,\qquad
+z_m(\tau)=0 .
+\end{aligned}
+$$
+Indeed the factor $\partial_x$ contributes $i$, multiplication by
+$\cos y$ averages the neighbors, and $\sin x\cos y$ has coefficient
+$1/(4i)$ at each driven row. Every other longitudinal frequency
+evolves separately. All these selected rows are bounded uniformly
+in $m,t$ by regularity on the compact interval and fixed nonzero
+$\varepsilon$.
+
+### What returns and what remains
+
+Use the heat integral
+$$
+(\mathcal H_m b)(t)=\int_\tau^t e^{-(1+m^2)(t-u)} b(u)\,du,\qquad
+R_a=\mathcal H_1(pa/4).
+$$
+Suppressing transport of $w$ gives just the direct vertical response
+with $z_{\pm1}=-iR_a$ and all other selected rows zero. The horizontal
+heat evolution $h$ remains present throughout the experiment.
+
+Set $\gamma=|\varepsilon|(H-\tau)<1$ for the following estimates.
+Integrating each row with its heat factor costs at most
+$J=\int_\tau^H |pa/4|$ for the source. The neighbor term costs at
+most $\gamma$ times the supremum of all row magnitudes. That
+supremum is therefore at most $J/(1-\gamma)$. In particular
+$$
+\sup_{m,t}\left|z_m(t)+i\,\mathbf1_{|m|=1}R_a(t)\right|
+\le E,\qquad E=\frac{\gamma J}{1-\gamma}.
+$$
+These integrations follow by the scalar integrating factor, also
+for a continuous row with the stated continuous right derivative.
+Indeed subtract the integral of that derivative and apply the
+zero right derivative criterion componentwise.
+
+The same estimate on differences with zero source gives uniqueness
+among bounded row solutions. Thus superposition in $a$ holds at fixed
+kick wherever the participating replays exist. The common kick is
+applied once in each run. Reflection $z_m\mapsto z_{-m}$ and the map
+$z_m\mapsto(-1)^m\overline{z_m}$ both preserve the equations and initial
+data. For the second map conjugation reverses the sign of $i$ and
+adjacent rows have opposite parity. Uniqueness gives
+$$
+w_1=w_{-1}=-i\mathcal T_a,\qquad
+\left|\mathcal T_a/\varepsilon-R_a\right|\le E.
+$$
+
+A row at the original frequency receives both driven rows. Integrating
+its real part gives the exact identity
+$$
+\operatorname{Re}w_0(H)
+=-\varepsilon p(H)\int_\tau^H \mathcal T_a(t,\varepsilon)\,dt .
+$$
+Indeed $e^{-(H-t)}p(t)=p(H)$, and the sum of imaginary parts in the
+two neighbors is $-2\mathcal T_a$. This identity holds even without the bound
+on $\gamma$ for any attained replay. Let
+$$
+M_k(a)=\int_\tau^H e^{k(t-H)} R_a(t)\,dt .
+$$
+The row at $m=2$ has heat rate five and receives rows one and three.
+In its real part, after division by $-\varepsilon^2/2$, the integrand
+is $p(H)e^{4(t-H)}(-\operatorname{Im}z_1-\operatorname{Im}z_3)$.
+The two source estimates therefore yield
+$$
+\begin{aligned}
+\left|-\frac{\operatorname{Re}w_0(H)}{\varepsilon^2}
+      -p(H)M_0(a)\right|&\le p(H)(H-\tau)E,\\
+\left|-\frac{2\operatorname{Re}w_2(H)}{\varepsilon^2}
+      -p(H)M_4(a)\right|&\le 2(H-\tau)E .
+\end{aligned}
+$$
+For a fixed profile both errors tend to zero with the kick magnitude.
+
+### An exact return in the driven rows
+
+Take $\tau=1/2$, $H=1$ and define
+$$
+P(t)=\max\{0,(t-\tau)(H-t)\}^{5},\qquad
+a_*(t)=4(P''(t)+P'(t)).
+$$
+The fifth-order zeros at the joins make $P$ four times continuously
+differentiable. Use $a_*$ and $a_*'$ as the two profiles. Each profile
+and its sustaining force vanish through $\tau$ and again at $H$.
+Each force has zero signed impulse on $[\tau,H]$, since each profile
+integrates to zero and has zero boundary values.
+
+The direct responses are $pP'$ and $pP''$ respectively, by
+differentiation and the zero initial conditions. Both vanish at $H$.
+Integration by parts, with no boundary contributions, gives
+$$
+\begin{aligned}
+M_k(a_*)&=(1-k)\int_\tau^H e^{k(t-H)}p(t)P(t)\,dt,\\
+M_k(a_*')&=(1-k)M_k(a_*).
+\end{aligned}
+$$
+The integral on the first line is positive. In particular one
+**fixed** profile $a_*$ gives $\operatorname{Re}w_0(H)<0$ for every
+sufficiently small nonzero kick of either sign even as $R_{a_*}(H)=0$.
+
+We can also set the actual terminal test to zero if we choose the
+profile **after** the kick is specified. For sufficiently small
+nonzero $\varepsilon$, both basis replays exist by the suffix
+criterion. The two estimates above and the signs at $k=0,4$ give
+the following signs of the actual terminal coefficients.
+$$
+\begin{array}{c|cc}
+ &a_*&a_*'\\ \hline
+\operatorname{Re} w_0(H)&-&-\\
+\operatorname{Re} w_2(H)&+&-
+\end{array}
+$$
+The determinant is strictly positive.
+
+Choose $\delta>0$ in advance so small that
+$3\delta(1+J_1+J_2)<1$, where $J_1,J_2$ are the integrals on
+$[0,1]$ of the absolute sustaining amplitudes for the two profiles.
+Restrict further to $0<|\varepsilon|<\delta$. Let $X,Y$ be the
+two terminal tests at this kick. Choose $\alpha,\beta$ so that
+$$
+|\alpha|+|\beta|=\delta,\qquad \alpha X+\beta Y=0 .
+$$
+Rescale $(Y,-X)$ if nonzero, and take $(\delta,0)$ otherwise.
+The combination $a=\alpha a_*+\beta a_*'$ satisfies
+$$
+3\left(\int_0^1 |a'+a|+|\varepsilon|\right)<1.
+$$
+Both orientations start from rest. Thus the budget in Section 3
+supplies the mixed replays and positive fresh terminal readings.
+Row uniqueness identifies the selected rows of the transverse
+change with the same linear combination of the basis rows. Consequently
+$R_a(H)=\mathcal T_a(H,\varepsilon)=w_1(H)=w_{-1}(H)=0$.
+The determinant forces a nonzero real part in $w_0(H)$ or $w_2(H)$.
+The original vertical wave vanishes there. Strict comparison with
+the horizontal reference now gives
+$$
+0<G(v^X(H))<G(v^Y(H))=G(h(H))
+   =\exp\!\left(-\frac{\varepsilon^2}{2e}\right).
+$$
+
+Both the direct and actual tests were nonzero somewhere in the
+open interval. Identical vanishing of $R_a$ would force $pa/4=0$
+by its differential equation. Identical vanishing of $\mathcal T_a$ would
+keep both driven rows zero. Every remaining row would have only
+the neighbor term in its heat integral, so the supremum bound with
+zero source would force all rows zero. Both possibilities contradict
+the surviving coefficient.
+
+In these two runs the original velocities and forces agree through
+the kick and at the horizon, and the remaining signed impulses are
+zero. The original profiles of force size, accumulated action and
+fresh $G$ agree at every clock. One could even supply the terminal
+direct response computed from the original vertical $x$ wave and
+both complex driven rows of the edited terminal field. These three
+data vanish also in the parallel run, which has no such original
+wave and ends at $h(H)$. Thus no exact function of this information
+can return the edited fresh $G$, even for this prescribed kick.
+
+### Changing the clock or changing the kick
+
+Return to general $0\le\tau<H$ in the transverse geometry. Fix one
+nonzero kick with $\gamma<1$ and compare two profiles $a,b$ whose
+replays exist. Their **whole signed traces** agree on $[\tau,H]$
+exactly when the profiles agree there. Indeed subtract the row systems.
+Equality of the traces sets both driven differences to zero throughout.
+All remaining differences then vanish by the same supremum argument.
+The equation in row one forces $p(a-b)=0$ up to $H$, and continuity
+includes $H$. Conversely equal profiles give equal rows by uniqueness.
+
+Now fix the observation clock $H$ and vary the kick amplitude. Each
+profile and its prescribed force stay fixed across its own replays.
+For each sufficiently small nonzero amplitude the suffix criterion
+ensures attainment. Define real functions
+$$
+\begin{aligned}
+K^a_{0,m}&=\mathbf1_{|m|=1}R_a,\\
+K^a_{j+1,m}&=\mathcal H_m\!\left(
+p\,\frac{K^a_{j,m-1}+K^a_{j,m+1}}2\right).
+\end{aligned}
+$$
+Iterating the row integrals gives
+$$
+\left|z_m(t)-\sum_{j=0}^n(-i)^{j+1}\varepsilon^j K^a_{j,m}(t)\right|
+\le \gamma^n E.
+$$
+The case $n=0$ is the direct estimate, and each subsequent error
+comes from the previous error through a transfer of norm at most
+$\gamma$. Each step changes the row index by one, so $K^a_{j,m}$
+vanishes unless $m+j$ is odd. Taking row one yields
+$$
+\mathcal T_a(H,\varepsilon)
+=\varepsilon\sum_{k\ge0}(-1)^k\varepsilon^{2k} K^a_{2k,1}(H).
+$$
+
+Two profiles agree in this test along nonzero amplitudes accumulating
+at zero exactly when every $K^{a-b}_{2k,1}(H)$ vanishes. Indeed, if
+a first nonzero coefficient exists, divide the difference through that
+order by $\varepsilon^{2k+1}$. The remaining error tends to zero by
+the displayed estimate at $n=2k$, contradicting agreement. Conversely
+if every coefficient vanishes, the series gives equality at every
+common attained replay with $\gamma<1$.
+
+Even a finite list of these tests and coefficients can miss a nonzero
+profile. For a bound $|a|\le C$ with $C>0$, restrict the listed
+nonzero kicks to $\gamma<1$ and $3|\varepsilon|<e^{-(H-\tau)C^2}$.
+This guarantees all needed replays by the suffix bound. With $n$
+listed numbers choose $n+1$ nonzero $C^1$ pulses of magnitude at most
+$C$ in disjoint subintervals of $(\tau,H)$, for example squared
+products of the distances to the endpoints inside each interval,
+scaled down and extended by zero. The $n$ homogeneous linear
+equations for their coefficients admit a nonzero solution. Normalize
+its sum of absolute coefficients to one. The combined pulse is
+nonzero, respects the cap and gives zero in every listed test by
+linearity and uniqueness.
+
+A time trace lets us use the derivative in a driven row. Varying
+amplitude at one date combines all transfers of each order into a
+single integral measurement. Whether all these terminal measurements
+together identify every $C^1$ transverse profile remains open here.
+The next experiment restricts the unknown to finitely many modes at
+release and observes its unforced evolution.
+
+## 8. What one instant can supply
+
+Look again at the still photograph. Suppose it was made by cutting the domain into slabs perpendicular to $x$ and adding up the momentum in each slab. Even all possible cuts give only the transverse mean
+$$
+ Pu(x)=\frac{1}{(2\pi)^2}\int u(x,y,z)\,dy\,dz .
+$$
+Integrating this function between two cuts gives the corresponding slab integral up to the volume normalization. A continuous function is recovered from its averages on shrinking intervals. Can successive time derivatives fill in the missing information?
+
+### Silence at release
+
+Set the elapsed time to zero when the force is switched off. Launch from rest by one kick with velocity
+$$
+ b e_x\cos y+c e_z\cos x\cos(Ny),\qquad
+ N\ge1,\quad bc\ne0,\quad 3(|b|+|c|)<1
+$$
+for an integer $N$. The bound on the price is independent of $N$, since the four vertical coefficients each have length $|c|/4$ and all key lengths are at least one. Hence we have a global coast. By Section 7 the horizontal part simply decays and the vertical part obeys a linear transport and heat equation. At longitudinal frequency one its rows $z_j(t)=\widehat u_z(1,j,0;t)$ satisfy
+$$
+ z_j'=-(1+j^2)z_j-\frac{ib}{2}e^{-t}(z_{j-1}+z_{j+1}).
+$$
+Only longitudinal frequencies $\pm1$ occur in the vertical velocity. Indeed every other longitudinal frequency obeys its own homogeneous system with zero initial data. On each short interval its heat integrals bound the supremum by itself times the interval length times the absolute longitudinal frequency times $|b|$. Subdivide until that factor is below one. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
+
+At release $z_N=z_{-N}=c/4$ and all other $z_j$ vanish. Each row has continuous right derivatives of every order at release by repeated use of the equation. Each differentiation can bring a signal at most one row nearer. In particular
+$$
+ z_0^{(k)}(0^+)=0\quad(0\le k<N),\qquad
+ z_0^{(N)}(0^+)=(-ib/2)^N c/2.
+$$
+To verify the coefficient, expand each derivative by the product rule and the row equations. A term involving initial row $N$ at order $N$ must take the upper neighbor at every step. Differentiating a scalar factor or taking the diagonal would leave too few steps. The lower neighbor gives the single other path, starting from $-N$. Both have the displayed multiplier. Project the last derivative onto its direction at zero. That real projection stays positive for a short time by continuity. Integrating $N$ times from zero shows that $z_0(t)$ is nonzero throughout a short open interval after release.
+
+Replace $c$ by $-c$. The vertical motion changes sign, so every sufficiently short positive delay separates the means. The opposite vertical components have equal lengths and are orthogonal to the horizontal components row by row. Thus $W_0$, the action and the fresh $G$ agree at all elapsed times, the last by taking the infimum on each suffix. One can prescribe any finite depth of silence by choosing $N$ large enough. The pair can depend on the depth.
+
+### Fix the wind and the dates
+
+We now fix the number of available input modes. Replace the cosine wind by a sine, with a sign chosen so the coupling coefficients are real. Write $B_*>0$ for a budget and fix $r$ with
+$$
+ 0<|r|<1/4,\qquad 6|r|<\min(B_*,1-e^{-B_*}).
+$$
+For example $(1-e^{-B_*})/12$ works. Fix an integer $m\ge1$. One kick from rest launches the horizontal wind and the variable vertical profile
+$$
+ u_x(0)=-2r\sin y,\quad u_y(0)=0,\quad
+ u_z(0)=-4\cos x\sum_{j=0}^{m} (2j+1)b_j\sin((2j+1)y).
+$$
+
+The coefficients $b_j$ are real. No further force acts. We will read a single signed number and its rescaling,
+$$
+ S(t)=\langle u_z(t),\sin x\rangle=-\operatorname{Im}z_0(t),
+ \qquad C(t)=e^t S(t),\qquad L=\lim_{t\to\infty} C(t).
+$$
+The brackets denote the normalized spatial integral of the product. Every release starts with $S(0)=0$. We will prove that $L$ exists for global releases. It is a separate piece of data.
+
+**Recovery.** Give the observer $L$ and any $m$ positive dates in nondecreasing order. A block of $p$ copies of a date $T$ means the $p$ observations
+$$
+ S(T),\, S'(T),\,\ldots,\, S^{(p-1)}(T).
+$$
+These data determine $b$ uniquely among global releases in this family. In fact, if $L=0$, a nonzero $b$ has at most $m-1$ positive zeros of $S$, counted with multiplicity.
+
+**Prescription.** For $0<d_1<\cdots<d_m$ there is one scale $c>0$ such that for every $y\in[-1,1]^m$ there is a unique input with
+$$
+ L=0,\qquad C(d_i)=c y_i,\qquad
+ 3 W_{-1}(u(0))< B_*,\qquad G(u(0))>e^{-B_*}.
+$$
+The price and the action of the whole coast are both below $B_*$. The wind can be fixed before $m$ is chosen. A target of alternating signs puts a zero in every intervening gap, exhausting the count. For $m\ge2$ one can place a sign change arbitrarily late by choosing the input after the dates, even though each such input has only finitely many changes.
+
+### Follow the signed rows
+
+The horizontal velocity is $-2re^{-t}e_x\sin y$. The vertical component evolves by heat and transport in this velocity. In the same notation for its rows as above, multiplication by $2r\sin y$ after $\partial_x$ gives
+$$
+ z_j'=-(1+j^2)z_j+r e^{-t}(z_{j-1}-z_{j+1}),\qquad j\in\mathbb Z. \tag{4}
+$$
+There is no truncation. On any $[0,T]$ the rows are bounded uniformly by continuity in $\|\cdot\|_3$. Multiply them by $e^t$, integrate with heat rates $j^2$ and take the supremum $M_T$ of these rescaled lengths. Writing $M_0$ for the initial supremum, we have
+$$
+ M_T\le M_0+2|r|M_T\int_0^T e^{-t}\,dt,\qquad M_T\le2M_0.
+$$
+The same estimate on differences proves uniqueness for bounded rows on compact intervals. At $j=0$ the rescaled derivative is bounded by $4|r|M_0 e^{-t}$, proving existence of $L$.
+
+Initially $z_{2j+1}(0)=i(2j+1)b_j$ for $0\le j\le m$. The other positive rows and row zero vanish. Negating the index multiplies the initial row by $(-1)^j$ at index $j$. The transformations $z_j\mapsto-\overline{z_j}$ and $z_j\mapsto(-1)^j z_{-j}$ preserve (4) and the data. Thus the rows stay imaginary with this reflection law. Put $v_j=\operatorname{Im}z_j$ for $j\ge0$. The equation at zero is $v_0'=-v_0-2r e^{-t}v_1$. In every row the coefficient of the next row is nonzero. All rows are smooth for $t>0$ by induction on derivative order in (4).
+
+### A fit that can always be made
+
+For each $k\ge0$ let $U_{jk}(t)$ be the solution on the half-line of indices starting with a unit entry at $k$ and zeros elsewhere. To get these columns, use the same wind and specify the vertical coefficients at $(1,k,0)$ and $(1,-k,0)$ to be $i$ and $(-1)^k i$, using a single entry for $k=0$. Complete by conjugacy at opposite keys. These vertical fields are admissible. The wind alone costs $6|r|<1$, so a sufficiently small positive multiple of each vertical field added to it still gives a global release by Section 2. Divide the resulting vertical rows by that multiple and take their imaginary parts. This constructs the desired columns. Finite linear combinations of columns satisfy the same equation. Uniqueness identifies the linear combination with any global release having those initial rows. This lets us do linear algebra before imposing the two budget tests on an input.
+
+**Every leading square block $(U_{jk}(T))_{0\le j,k\le J}$ is invertible at every $T\ge0$.** A vector in its kernel gives a solution $w$ by taking the corresponding linear combination of the first $J+1$ columns. All rows above $J$ are zero initially. All rows through $J$ vanish at $T$. Put
+$$
+ \mu=1+J^2+1/2,\qquad M=\sup_{j\ge0,\ 0\le t\le T}e^{\mu t}|w_j(t)|.
+$$
+This is finite for fixed $T$. In the weighted equation the diagonal is $\mu-1-j^2$. It is at least $1/2$ through $J$, at most $-1/2$ above $J$. Integrate the first group backwards from $T$ and the second forwards from zero. Each exponential kernel has integral at most two. The sum of absolute neighbor coefficients is at most $2|r|$, including at zero. Thus $M\le4|r|M$, forcing $M=0$. The initial vector must vanish.
+
+At each clock solve for $a^J(t)$ and denote the last fitted coefficient by $f_J(t)$,
+$$
+ \sum_{k=0}^J U_{ik}(t)a^J_k(t)=v_i(t)\quad(0\le i\le J),
+ \qquad f_J=a^J_J.
+$$
+The coefficients are continuous up to release and smooth afterwards by the determinant formula. For $t>0$ the crucial implication is
+$$
+ f'_J(t)=0\quad\Longrightarrow\quad f_{J+1}(t)=0. \tag{5}
+$$
+Differentiate the equations for $i<J$. Terms differentiating a column cancel the derivative of the fitted row because every neighbor used in that row already agrees. Thus the first $J$ rows of the matrix annihilate $(a^J)'$. If the last component of this derivative is zero, invert the smaller block to conclude that every component is zero. For $J=0$ this is immediate. The differentiated equation for $i=J$ now forces agreement at $J+1$ because its coefficient is nonzero. Appending zero solves the next fit, proving (5).
+
+Two endpoint facts matter. At release $f_J(0)=v_J(0)$, so **each even fit starts at zero**. Also $f_0=v_0/U_{00}$. Applied to column zero, the rescaled bound for (4) gives
+$$
+ |e^t U_{00}(t)-1|\le 4|r|\int_0^t e^{-s}\,ds\le4|r|<1.
+$$
+Thus $L=0$ gives $\lim_{t\to\infty} f_0(t)=0$. This is what the extra limiting datum buys.
+
+### Count the zeros, including repeated dates
+
+Suppose $L=0$ and $S$ vanishes at $m$ positive dates counted with multiplicity. A block of $p$ vanishing observations at $T$ means that $v_0$ vanishes through order $p-1$ there. Solving the equation in row zero for $v_1$ gives vanishing through order $p-2$ if $p>1$. Continue along the rows. At step $j$ the term $v_j'$ consumes one derivative, both lower terms have the required vanishing, and division by the smooth nonzero upper coefficient preserves it. Thus $v_i(T)=0$ for $0\le i<p$. Inverting the successive leading blocks gives
+$$
+ f_0(T)=f_1(T)=\cdots=f_{p-1}(T)=0.
+$$
+
+Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. Thus $k$ positive entries give $k-1$ at the next level. At an even level we can prepend the zero at release and gain one more positive entry if $k\ge1$.
+
+The first step also has a gap from the last date to infinity. If $f_0$ is identically zero there, any interior point works in (5). Otherwise choose a point with nonzero value and go far enough that the absolute value has fallen below that one. On the closed interval from the last date to this far point, the absolute maximum is nonzero and interior. Hence $f'_0$ vanishes there. This gives an extra positive entry at level one.
+
+We therefore have $m+1$ positive entries at level one. Each pair of further steps loses only one, since the intervening even level contributes the release zero. At level $2j+1$ there are at least $m+1-j$ entries for $0\le j\le m$. If the largest initially occupied row is $J$, it is one of these odd indices. Yet the fit through $J$ uses exactly the initial coefficients at every clock by linearity and uniqueness. Its last coefficient is a nonzero constant. This contradiction proves the zero count. Apply the same argument to the difference of the rows of two global releases with equal observations, including $L$, to prove recovery.
+
+### How large a response can we prescribe?
+
+The linear map from $b$ to $L$ and the $m$ readings of $C$ at distinct positive dates is square. Multiplication by $e^t$ preserves zero multiplicity by the product rule and its inverse. The zero count gives trivial kernel, hence invertibility. The same holds with derivatives in place of repeated dates. Here and below the map on all coefficient vectors is the one defined by the columns. We still have to check that a proposed input produces a global physical release.
+
+Each odd mode $k=2j+1$ contributes four coefficients of length $k|b_j|$ at keys of length $\sqrt{1+k^2}$. Thus
+$$
+ 3W_{-1}(u(0))\le6|r|+12\sum_j|b_j|.
+$$
+A whole cube $\max_j|b_j|\le\delta$ with $\delta>0$ fits strictly below $\min(B_*,1-e^{-B_*})$ in this estimate. Section 2 then gives $G(u(0))>e^{-B_*}$. Conversely the price bound alone implies $|b_j|\le B_*$ by retaining a single key and using $\sqrt{1+k^2}\le3k$. For fixed distinct dates, apply the inverse to $(0,y)$ and take one positive scale small enough to put the whole image of the target cube inside the first cube. This proves prescription, including the order of choices.
+
+### When the dates become one
+
+Fix $T>0$ and $m$ distinct real offsets $s_i$. Set $d_i=T+h s_i$ for small $h>0$, so the dates are positive. Let $c_*(h)$ be the supremum of the positive scales in the prescription, requiring **every** target in the cube at that scale. Put $n=m-1$. There are constants $\alpha,\beta>0$, independent of $h$, such that for all sufficiently small $h>0$,
+$$
+ \alpha h^{m-1}\le c_*(h)\le\beta h^{m-1}.
+$$
+The argument does not require the supremum to be attained.
+
+To prove this, let $J$ send $b$ to $L$ followed by the $m$ entries $C^{(k)}(T)/k!$, $0\le k\le n$. Recovery makes $J$ invertible. The matrix $V_{ik}=s_i^k$ is invertible too, since a polynomial of degree at most $n$ vanishing at $n+1$ distinct points is zero. For $w_i=C(T+h s_i)$, Taylor expansion gives
+$$
+ w_i=\sum_{k=0}^n s_i^k h^k C^{(k)}(T)/k!+o(h^n).
+$$
+Indeed, for $n>0$ integrate the continuous $n$th derivative $n$ times from $T$. Replacing it by its value there leaves error bounded by $|hs_i|^n/n!$ times its oscillation over that interval. For $n=0$ use continuity.
+
+Keep $L$ and transform $w$ to the entries $h^{-k}(V^{-1}w)_k$. Applying the expansion to each input basis column shows that the transformed measurement matrix tends to $J$. Its inverse tends to $J^{-1}$ by the determinant formula.
+
+Write $P_h y$ for the linear solution with $L=0$ and $w=h^n y$. Its transformed targets after the first coordinate are $h^{n-k}(V^{-1}y)_k$. Only the last can survive. Consequently, as a limit of matrices,
+$$
+ P_h y\longrightarrow (V^{-1}y)_n\,J^{-1}e_{\rm last},
+$$
+where $e_{\rm last}$ is the last coordinate vector. The last row of $V^{-1}$ and the last column of $J^{-1}$ are both nonzero. The limiting map has rank one.
+
+In particular the entries of $P_h$ are bounded. For some fixed $\alpha>0$, $\alpha P_h y$ fits inside the small admissible cube for all $y$ in the target cube and all sufficiently small $h$. This gives the lower bound. Conversely some entry of $P_h$ has magnitude bounded below by a fixed $\kappa>0$. Choose the coordinate target selecting its column. At any successful scale $c$ the input has to be $(c/h^n)$ times that column by uniqueness. The coefficient bound gives $c\le B_*h^n/\kappa$. Taking the supremum proves the upper bound.
+
+For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. Asking the signal to go down and come back up can cost two powers of the spacing. At one positive instant we can trade the three dates for a value, a slope and a curvature, provided we also keep $L$ and know the input family.
+
+The first photograph in this paper specified the entire velocity. The last one gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
+
+## 9. Demonstration
+
+This section awaits the demonstration.
+
+## 10. Methodology
+
+This section awaits the account of our methods.
