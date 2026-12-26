@@ -10,22 +10,22 @@ Adam (adam@adampunk.com)
 
 ## 1. The question at a clock
 
-Stop the film at a frame in which the water is still. If we leave it alone from here on, it will stay still. Wind back a little. Give the water one push, let everything that was going to act on it act on it again, and stop at the same frame. What will the water do if we leave it alone **now**?
+Stop the film at a frame in which the water is still. If we leave it alone from here on, it will stay still. Wind back a little. Give the water one push, let everything that was going to act on it act on it again, and stop at the same clock time. What will the water do if we leave it alone **now**?
 
 We can answer the first question with a photograph of the velocity. We shall find out how much of the film the second question can require.
 
-Fix a time $H\geq0$. Our prescription for the force uses the clock. We can play it twice, even when the second velocity differs from the first. For each run we first ask **did it reach $H$?** If so we can ask **would the unforced flow from there last forever?** A single real number at the attained state will answer the second question. Its size can distinguish two flows even when both answers are yes.
+Fix a time $H\geq0$. Our prescription for the force uses the clock. We can play it twice, even when the second velocity differs from the first. We make no assumption that a strong solution continues to every requested date. For each run we first ask **did it reach $H$?** If so we can ask **would the unforced flow from there last forever?** A single real number at the attained state will answer the second question. Our separating examples will distinguish the *sizes* of the readings in cases where both unforced flows last forever.
 
 We start with a coast and a kick. Sections 3 and 4 let us keep a prescribed force running while we change one kick. In Sections 5 and 6 the film is taken away *before* we are told where to make that change. In Sections 7 and 8 we follow the motion of a single signed Fourier coefficient to see what one frame can hide and what one instant can reveal.
 
 ### The velocity and the two clocks
 
-Work on $(\mathbb R/2\pi\mathbb Z)^3$ with normalized volume and viscosity one. A state is a real, mean-zero, divergence-free velocity of class $H^5$. In the expansion $u(\xi)=\sum_k\widehat u(k)e^{ik\cdot\xi}$ the coefficients at opposite keys are complex conjugates and $k\cdot\widehat u(k)=0$. Count both members of each pair. Use Euclidean length for keys and coefficients. Write
+Work on $(\mathbb R/2\pi\mathbb Z)^3$ with normalized volume and viscosity one. A state is a real, mean-zero, divergence-free velocity of class $H^5$. Write $\xi=(x,y,z)$ and use $e_x,e_y,e_z$ for the coordinate unit vectors. In the expansion $u(\xi)=\sum_{k\in\mathbb Z^3}\widehat u(k)e^{ik\cdot\xi}$ call $k$ a key and its term a Fourier row. Opposite keys have conjugate coefficients and $k\cdot\widehat u(k)=0$. Count both members of each pair. Use Euclidean length for keys and coefficients. Write
 $$
  \|u\|_s^2=\sum_{k\ne0}|k|^{2s}|\widehat u(k)|^2,\qquad
  W_j(u)=\sum_{k\ne0}|k|^j|\widehat u(k)|.
 $$
-Thus $\|u\|_0$ is the root mean square speed. The mass $W_0$ adds lengths before squaring. Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. With projected force $f$ the equation is
+Thus $\|u\|_0$ is the root mean square speed. The mass $W_0$ is the sum of the coefficient lengths. Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. With projected force $f$ the equation is
 $$
  u'=\Delta u+B(u,u)+f,\qquad B(u,v)=-\Pi[(u\cdot\nabla)v].
 $$
@@ -40,11 +40,11 @@ $$
  G(a)&=\inf_{0\leq h<T_a}\exp[-I_a(h)].
  \end{aligned}
 $$
-Call $A$ the **action** and $q$ the **discount**. Actions add across successive pieces and discounts multiply. At an attained clock $t$ the **fresh reading** is $G(u(t))$. Starting the account at zero, the **discounted reading** is
+Call $A$ the **action** and $q$ the **discount**. Actions add across successive pieces and discounts multiply. At an attained clock $t$ the **fresh reading** is $G(u(t))$. If we start measuring action at time zero, the **discounted reading** is
 $$
  Q(t)=q_u(0,t)G(u(t)).
 $$
-On a path with jumps sum the actions of the pieces and keep the two fresh readings at a jump separate. A missing endpoint has no reading. When estimating answers we shall sometimes extend a discounted test by zero on failure. We shall always retain the attainment question.
+On a path with jumps sum the actions of the pieces and keep the two fresh readings at a jump separate. A missing endpoint has no reading. A **terminal test** is a real function of the endpoint state. For estimates we shall sometimes multiply its value by the discount on arrival and assign zero on failure. We shall always retain the attainment question.
 
 ### What we take from the unforced theory
 
@@ -52,11 +52,11 @@ We use Toromi's *A two-sided certificate for a Navier–Stokes lifetime observab
 [at revision `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 Here are the facts we need and the form of the comparison argument that will travel with us.
 
-The maximal strong flow is unique and restarts from its full state at each attained time. It obeys the energy identity
+Every state starts a unique maximal strong flow of positive lifetime. On each attained prefix it is an arc with $f=0$. For $0\le h<T_a$ and $s\ge0$, the restarted flow from $S_h a$ reaches $s$ exactly when $h+s<T_a$. In that case
 $$
- \|S_h a\|_0^2+2\int_0^h\|S_r a\|_1^2\,dr=\|a\|_0^2
+ S_s(S_h a)=S_{h+s}a,\qquad I_a(h+s)=I_a(h)+I_{S_h a}(s).
 $$
-and $\|S_h a\|_3\le e^{32 I_a(h)}\|a\|_3$. Bounded action excludes finite breakdown. The lifetime and restart laws are
+On each attained prefix $\|S_h a\|_3\le e^{32 I_a(h)}\|a\|_3$. Bounded action excludes finite breakdown. The lifetime and restart laws for the reading are
 $$
  \begin{aligned}
  0\le G(a)\le 1,\qquad &G(a)>0\ \Longleftrightarrow\ T_a=\infty,\\
@@ -65,7 +65,7 @@ $$
 $$
 In particular the discount tends to zero at a finite maximal endpoint. At rest $G(0)=1$. Any nonzero state has positive $W_0$ on a short interval by continuity, so its reading is strictly below one.
 
-For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. Let a continuous nonnegative $r$ majorize every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. The price includes frequencies missing from $V$. With $p(t)=q_V(0,t)$ the comparison laws are
+For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. The residual $\rho$ need only be given by its coefficients. Require a continuous nonnegative $r$ on $[0,h]$ that bounds every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. We call a bound on the error in the reading a **price**. The **residual price** $r$ bounds $W_{-1}(\rho)$ and must cover even frequencies missing from $V$. With $p(t)=q_V(0,t)$ the comparison laws are
 $$
  \begin{aligned}
  |G(a)-G(b)|&\le 3W_{-1}(a-b),\\
@@ -150,11 +150,11 @@ This pays for the action already spent as well. There is a useful advance guaran
 
 ### Restore the photograph
 
-Let $a=e_y\cos x$, where $e_y$ is the unit vector in the second coordinate direction. Its fresh reading is $e^{-1/2}$. Coast for $h>0$. The amplitude is now $e^{-h}$ and the discount is
+Let $a=e_y\cos x$. Its fresh reading is $e^{-1/2}$. Coast for $h>0$. The amplitude is now $e^{-h}$ and the discount is
 $$
  p=\exp[-(1-e^{-2h})/2].
 $$
-Add $(1-e^{-h})a$. The photograph is exactly the initial one. The new account reads $p e^{-1/2}$. In particular
+Add $(1-e^{-h})a$. The photograph is exactly the initial one. The discounted reading is now $p e^{-1/2}$. In particular
 $$
  0<(1-p)e^{-1/2}\le3p(1-e^{-h}).
 $$
@@ -188,7 +188,7 @@ $$
 $$
 At a first contact with $1/3$, (1) bounds *both* current weights by $E$, since $|p-q|+p\ge\max(p,q)$. The same is true at the start if $x(0)\ge1/3$. Subsequent answers lie between zero and those weights. With no contact and a missing endpoint, pass to the limit at failure in (1) to obtain $p(h)\le E$. Otherwise both fields arrive and the left side of (3) is at most $|q(h)-p(h)|+3p(h)x(h)$, by adding and subtracting $p(h)\phi(S_h a)$.
 
-It follows that $K_h\phi$ is itself stable. Compare with the coast from the other input if it arrives, interchanging the inputs as needed. Two failures give equal extended values. A common kick preserves stability by translation. Thus for **any** common remaining list $C$, its discounted reply $J_C$ from initial discount one with final test $G$ is stable, by backward induction. In (3) we can use $J_C$ as the terminal test. A long sequence of later interventions still costs just three times the original discrepancy. This is where we use a price for a join to reason about changing the past.
+It follows that $K_h\phi$ is itself stable. Compare with the coast from the other input if it arrives, interchanging the inputs as needed. Two failures give equal extended values. A common kick preserves stability by translation. For any finite remaining list $C$, let $J_C(a)$ be its final discounted $G$ starting from $a$ with discount one, extended by zero on failure. Start with $G$ at the end of the list. Reading backwards, a coast applies $K_h$ to the current test and a kick translates its input. Thus $J_C$ is stable **for every list**. In (3) we can use $J_C$ as the terminal test. A long sequence of later interventions still costs just three times the original discrepancy. This is where we use a price for a join to reason about changing the past.
 
 ## 3. A force and a change of history
 
@@ -313,8 +313,8 @@ g(h)=E_h a+\int_0^h E_{h-r}f(s+r)\,dr,\qquad 0\leq h\leq\delta .
 $$
 The Fourier multipliers of $E_h$ have modulus at most one and
 are continuous in $h$. Finite sums followed by a bound on the
-remaining squared norm give strong continuity in each of the
-two Sobolev spaces. Thus $g$ is continuous in $H^5$ and has
+remaining squared norm give strong continuity in each of $H^3$ and
+$H^5$. Thus $g$ is continuous in $H^5$ and has
 $\sup_h\|g(h)\|_3\leq L+\delta K\leq D$. The integrals lie in
 the closed real subspace with zero mean and divergence zero,
 since these conditions hold for all approximating sums.
@@ -463,35 +463,35 @@ convergent sums there, and each Fourier coefficient commutes with
 the integral. The difference quotient of $P$ is an average of
 $f$, so $P'=f$ with the appropriate one-sided derivative at the
 ends. Choose $F\geq0$ bounding both $W_0(f)$ and $W_1(f)$ on
-$[0,H]$. For $0\leq c\leq r\leq H$, put $R_c(r)=P(r)-P(c)$.
+$[0,H]$. For $0\leq c\leq r\leq H$, put $P_c(r)=P(r)-P(c)$.
 The triangle inequality in the Hilbert space, and in each
 finite weighted sum before taking its supremum, gives
 $$
 \begin{aligned}
-\|R_c(r)\|_3&\leq K(r-c),\\
-X(R_c(r))&\leq\int_c^r X(f(\sigma))\,d\sigma,\\
-W_j(R_c(r))&\leq F(r-c)\qquad(j=0,1).
+\|P_c(r)\|_3&\leq K(r-c),\\
+X(P_c(r))&\leq\int_c^r X(f(\sigma))\,d\sigma,\\
+W_j(P_c(r))&\leq F(r-c)\qquad(j=0,1).
 \end{aligned}
 $$
 
 Let $[c,b]$ be a cell of length at most $h$. On any subinterval
 of the cell with a supplied arc $z$, let $M$ bound $W_0(z)$ and
-set $y(r)=z(r)-R_c(r)$. The reference $y$ has state values,
+set $y(r)=z(r)-P_c(r)$. The reference $y$ has state values,
 is continuous in $H^3$ and satisfies
 $$
 \partial_r^+ y=\mathcal N(y)+\rho,\qquad
 \rho=\mathcal N(z)-\mathcal N(y).
 $$
 The order $-1$ product bounds from Section 1 and
-$X(\Delta R_c)=W_1(R_c)$ give, writing $R_c=R_c(r)$,
+$X(\Delta P_c)=W_1(P_c)$ give, writing $P_c=P_c(r)$,
 $$
-X(\rho)\leq W_1(R_c)+M W_0(R_c)+\tfrac12 W_0(R_c)^2 .
+X(\rho)\leq W_1(P_c)+M W_0(P_c)+\tfrac12 W_0(P_c)^2 .
 $$
 The density error satisfies
 $$
-|W_0(y)^2-W_0(z)^2|\leq 2M W_0(R_c)+W_0(R_c)^2 .
+|W_0(y)^2-W_0(z)^2|\leq 2M W_0(P_c)+W_0(P_c)^2 .
 $$
-Use $W_j(R_c)\leq Fh$ for one factor and $W_0(R_c)\leq FH$
+Use $W_j(P_c)\leq Fh$ for one factor and $W_0(P_c)\leq FH$
 for the other. Both errors are bounded by
 $$
 C_h=(1+2M+FH)Fh .
@@ -505,7 +505,7 @@ the subinterval.
 
 Partition the attained interval $[s,t]$ with cell lengths at most
 $h$ and take $z=u$ throughout, using one bound $M$ on this compact
-interval. On $[c,b]$ coast for $b-c$ and add $R_c(b)$.
+interval. On $[c,b]$ coast for $b-c$ and add $P_c(b)$.
 The corrected reference starts at $u(c)$ and ends after the kick
 at $u(b)$. Composition from the exact start gives, for all
 sufficiently small $h$, an attained schedule ending at $b_h$ with
@@ -522,7 +522,7 @@ On each attained coast its discount raised to power $32$ times
 the final norm of order three is at most the initial norm, by
 Section 1. At the following kick the increase of the norm times
 the accumulated discount to that power is at most
-$\|R_c(b)\|_3\leq K(b-c)$. Summing gives
+$\|P_c(b)\|_3\leq K(b-c)$. Summing gives
 $$
 \alpha_h^{32}\|b_h\|_3\leq \|u(s)\|_3+K(t-s).
 $$
@@ -695,19 +695,19 @@ $$
 $$
 
 Indeed, on an ordinary cell the comparison of Section 3 follows
-the corrected reference $z(r)-R_c(r)$, where $z$ is the applicable
-arc and $R_c(r)=P(r)-P(c)$. The reference regains $z(b)$ upon
+the corrected reference $z(r)-P_c(r)$, where $z$ is the applicable
+arc and $P_c(r)=P(r)-P(c)$. The reference regains $z(b)$ upon
 delivery of the impulse. The allowance is $5C_h(b-c)$ with
 target discount $q_z(c,b)$.
 
 On the split cell the impulse already accumulated at $\tau$ is
 still due. Subtract it on **both** sides of the edit. Then
 $$
-v(\tau)-R_c(\tau)=u(\tau)-R_c(\tau)+d .
+v(\tau)-P_c(\tau)=u(\tau)-P_c(\tau)+d .
 $$
 The first coast tracks the corrected $u$ and the edit is exactly
 the same addition in the two fields being compared. The second
-coast tracks $v(r)-R_c(r)$ starting at $\tau$. The estimate of
+coast tracks $v(r)-P_c(r)$ starting at $\tau$. The estimate of
 Section 3 applies here because $r-c\leq h$ throughout and the
 corrected derivative cancels $f$ even with this earlier anchor.
 At $b$ the full scheduled impulse restores the reference to
@@ -747,7 +747,7 @@ $$
 To prove this, cut the list at $t$. Use all complete cells
 before $t$ and, if $c<t<b$ in the next cell, its coast through
 $t$. This is the actual prefix by unforced restart. Its last
-reference value before any impulse at $t$ is $u(t)-R_c(t)$.
+reference value before any impulse at $t$ is $u(t)-P_c(t)$.
 The comparison on that part costs $5C_h(t-c)$ with target
 discount $q_u(c,t)$. Thus whenever $5C_h t<q_u(0,t)$ we have
 $$
@@ -785,8 +785,9 @@ Stop an attained finite history at a cut with velocity $u$ and accumulated
 action $A$. Allow a reader to propose any finite list of kicks and coasts
 from the cut. Each proposal begins afresh there. Report the final $Q$,
 including the action already spent before the cut. Give a separate
-failure symbol if any requested duration is unattained. In particular,
-the number zero is a possible answer at an attained endpoint.
+failure symbol if any requested duration is unattained. If an attained
+state had a finite unforced lifetime, we would report the number zero
+there. We do not assume such a state exists.
 
 **The continuation answers determine exactly $(u,A)$.** Even the
 one-kick answers suffice. For every admissible $d$ they give
@@ -850,7 +851,7 @@ on that pair.
 
 ### An equal return in many directions
 
-Use spatial coordinates $\xi=(x,y,z)$. Choose $n$ distinct rational
+Choose $n$ distinct rational
 unit vectors with positive first coordinate in the $xz$ plane, for
 example
 $$
@@ -1013,6 +1014,8 @@ $$
 By Section 2 this holds, in particular, if the scheduled increments $d_j$
 satisfy $3(\sum_j W_{-1}(d_j)+R)\le G(u_0)-m$.
 
+Initially take the class of all such schedules with the stated
+reserve. We will also consider families within this class.
 A writer inspects the schedule and leaves a word of $n$ bits.
 Erase the schedule. The reader knows $u_0,H,b$ and the word. Only
 now choose $\tau\in[0,H]$ and an admissible $d$ with $W_{-1}(d)\le R$.
@@ -1073,8 +1076,47 @@ any other return it is within $\beta$ of $1$. Two returns must share
 a word. The probe of either separates them by more than
 $2\varepsilon$.
 
+**One fixed finishing time.** In that argument the duration $2h$
+can shrink as the proposed width grows. Now fix any $H>0$ in advance
+and allow one visible coast at rest before the first kick. Use the
+same construction with $2h\le H$ and put all the spare time first.
+The kicks are at $H-2h,H-h,H$. The public record gains one common
+row and all the old dates shift by $H-2h$. The initial coast spends
+zero action and the fluid is still at its end. The cut after the
+second kick moves from position three to position four. Every
+edited answer is unchanged. Thus the same fine tolerance fails at
+this fixed $H$. The time of the edit can still depend on the family.
+
+**Both clocks fixed.** Prescribe $0<\tau<H$ before choosing the
+width. Allow visible coasts at rest on both sides of the original
+return. No finite width guarantees error
+$$
+\varepsilon=\frac{R^2 e^{-4(H-\tau)}}{100000}.
+$$
+Indeed use Section 5 with time ceiling $\min(\tau,H-\tau)$
+and put the three kicks at $\tau-h,\tau,\tau+h$. The second
+kick now falls exactly at the prescribed edit time. The original
+waits at rest up to the first kick and from the last kick to $H$.
+The two extra coasts preserve equality of the public records.
+
+The edited fluid must travel the last $s=H-\tau-h$ units of time
+under its own motion. Section 5 controls this wait with the same
+error $\beta$ as at wait zero. Since $0\le s\le H-\tau$,
+$$
+1-g_R(s)\ge 1-g_R(H-\tau)>2\varepsilon.
+$$
+The last inequality is the previous calculation with radius
+$R e^{-2(H-\tau)}$. Thus we can choose
+$2\beta<1-g_R(H-\tau)-2\varepsilon$ before constructing the family.
+As before, two returns sharing a word give answers more than
+$2\varepsilon$ apart on a single question.
+
+This conclusion stops at the horizon itself. When $\tau=H$ the
+reader knows $b$ and the exact answer is $G(b+d)$. No extra bits
+are needed.
+
 **At error $16R^2$ the constant $1-16R^2$ suffices.** To prove this
-bound on the whole class, consider the field difference after
+bound for all these families of returns, consider the field difference after
 insertion and let $X(t)$ be its $W_{-1}$ norm. The two runs are
 attained. While $X\le1/3$, the stopped comparison of Section 1 with the
 original coast as reference and zero residual gives
@@ -1105,12 +1147,16 @@ Return to the general experiment with reserve $Q\ge m+3R$. Fix
 $$
 \chi=\frac{m\varepsilon}{68},\qquad \eta=\min(\chi^2,\chi).
 $$
-Suppose a single $\delta_0>0$ works for the whole class, in the sense that
+Fix $\delta_0>0$. Take **all** schedules with the stated time ceiling
+and reserve that also satisfy
 $$
 A_u(s,t)\le\eta\qquad
 (0\le s\le t\le H,\ t-s\le\delta_0).
 $$
-This hypothesis concerns only the originals.
+This hypothesis concerns only the originals. Splitting a coast into
+two at any physical time preserves these conditions. A reader for
+this full class serves any family with the same bounds, including a
+family that does not itself contain the split schedules.
 
 **One finite width suffices at error $\varepsilon$.** It can
 be chosen from $T,R,m,\varepsilon,\delta_0$ before choosing even $u_0$.
@@ -1397,14 +1443,15 @@ An intervention may produce a new Fourier coefficient, transport its
 effect elsewhere, then leave that coefficient exactly zero. We will
 arrange such a return for **both** coefficients directly driven at
 longitudinal frequency one. A different coefficient will certify a strict inequality of
-fresh $G$. Keeping the signed observation throughout the replay will
-allow recovery of the entire scalar profile that drove it.
+fresh $G$. In the transverse experiment a single small nonzero kick
+and the whole signed trace will instead determine the scalar profile
+from the kick through the horizon.
 
 ### Transport in the full equation
 
 Call a field **planar** if it is independent of $z$ and horizontal,
 and **vertical** if it is independent of $z$ and points along $e_z$.
-Two invariance facts hold on any common regular interval.
+Two invariance facts hold on any common interval on which the arcs are defined.
 
 * Planar initial velocity and planar force give a planar velocity.
 * If a reference velocity is independent of $z$, a vertical difference
@@ -1452,13 +1499,44 @@ increase the sets to all rows, using the same integrable source
 bound. Thus $Y(t)=\int_s^t X$ has $Y'\le K^2Y$ and $Y(s)=0$.
 Multiplication by $e^{-K^2(t-s)}$ gives $Y=0$, hence $e=0$.
 
-**Strict comparison.** If $h$ is planar with $G(h)>0$ and $w$ is
-a nonzero admissible vertical field, then
+### Scaling only the vertical input
+
+Let $h$ be planar with $G(h)>0$. Add **any** admissible vertical field
+$w$ and prescribe **any** continuous $H^5$ vertical force $f$ up to
+$H$. The run from $h+w$ reaches $H$ and has a global unforced future
+there. Here $h$ evolves by unforced motion throughout.
+
+Indeed choose $\lambda>0$ so small that
 $$
-G(h+w)<G(h).
+3\lambda\left(W_{-1}(w)+\int_0^H W_{-1}(f(t))\,dt\right)<G(h).
 $$
-If $G(h+w)=0$ this follows immediately. Otherwise both coasts are
-global. At each clock the first assertion keeps the reference
+By the Lipschitz law,
+$G(h+\lambda w)\ge G(h)-3\lambda W_{-1}(w)$.
+This leaves a strictly positive margin in the force budget of
+Section 3 for $\lambda f$. We obtain a run $v$ from $h+\lambda w$
+through $H$ and a global unforced coast from $v(H)$. Write $u(t)=S_t h$.
+On both pieces $u$ stays planar and $z=v-u$ stays vertical by the
+two invariance facts. Its equation up to switch-off is
+$$
+z'=\Delta z+B(u,z)+\lambda f,
+$$
+since $B(z,u)=B(z,z)=0$. After switch-off the last term drops out.
+
+Consequently $u+z/\lambda$ is an arc from $h+w$ driven by $f$, with
+unforced arcs of every finite length after $H$. Linear combination
+preserves the required regularity. On each such unforced arc use
+(2) with its own starting state and zero residual. The price is
+zero and the reference discount is positive, so the maximal coast
+reaches its far end. This proves globality. The same argument works
+from any initial date by translating the clock. It transfers existence
+without transferring the numerical margin from the small experiment.
+
+**Strict comparison.** Take the initial date itself as the horizon.
+We have just proved $G(h+w)>0$. If $w\ne0$ then
+$$
+0<G(h+w)<G(h).
+$$
+At each clock the first invariance assertion keeps the reference
 horizontal and the second keeps the difference vertical. In every
 Fourier row the two components are orthogonal. Summing the row
 norms gives ordered $W_0$ values, strictly ordered at time zero
@@ -1478,14 +1556,16 @@ Each wave has zero self-advection, heat rate one, action density
 $a(t)^2$, fresh value $\exp(-a(t)^2/2)$ and force size $|a'(t)+a(t)|$
 in $W_{-1}$. Insert the same kick
 $d=\varepsilon e_x\cos y$ at $\tau$, taking $\varepsilon\ne0$.
-Each replay keeps its own original force. Section 3 ensures both
-replays $v^X,v^Y$ reach $H$ when
+Each replay keeps its own original force. At $\tau$ take $d$ as
+the planar datum. Its fresh reading is $e^{-\varepsilon^2/2}>0$.
+Both original velocities at the kick are vertical, as are their
+forces. Vertical scaling therefore gives both replays $v^X,v^Y$
+through $H$ with positive terminal readings at every amplitude.
+For $a(H)=0$ the original terminal reading is one. The comparison
+of Section 3 also gives a quantitative bound in either orientation,
 $$
-3|\varepsilon|<\exp\!\left(-\int_\tau^H a(t)^2\,dt\right).
+G(v(H))\ge 1-3|\varepsilon|\exp\!\left(\int_\tau^H a(t)^2\,dt\right).
 $$
-This suffices for all sufficiently small amplitudes for any fixed
-profile. If $a(H)=0$, the original terminal $G$ is one and the
-same suffix comparison ensures positive edited terminal $G$.
 
 Write $p(t)=e^{-(t-\tau)}$ and $h(t)=\varepsilon p(t)e_x\cos y$.
 The parallel replay is exactly $v^Y=u^Y+h$, since neither field
@@ -1497,11 +1577,11 @@ $$
 w_t=\Delta w-\varepsilon p(t)\cos y\,\partial_x w
             +\varepsilon p(t)a(t)\sin x\cos y.
 $$
-The signed observation $\mathcal T_a(t,\varepsilon)$ is the normalized spatial
+The signed observation $\Theta_a(t,\varepsilon)$ is the normalized spatial
 mean of $v^X_z\sin x\cos y$. Put $w_m(t)=\widehat w(1,m,0;t)$.
 Expanding the sines and cosines and pairing conjugate rows gives
 $$
-\mathcal T_a(t,\varepsilon)=-\tfrac12\operatorname{Im}(w_1(t)+w_{-1}(t)).
+\Theta_a(t,\varepsilon)=-\tfrac12\operatorname{Im}(w_1(t)+w_{-1}(t)).
 $$
 The original transverse wave makes no contribution. For
 $z_m=w_m/\varepsilon$, $m\in\mathbb Z$, the closed equations are
@@ -1546,25 +1626,25 @@ zero right derivative criterion componentwise.
 
 The same estimate on differences with zero source gives uniqueness
 among bounded row solutions. Thus superposition in $a$ holds at fixed
-kick wherever the participating replays exist. The common kick is
+kick under the displayed restriction on $\gamma$. The common kick is
 applied once in each run. Reflection $z_m\mapsto z_{-m}$ and the map
 $z_m\mapsto(-1)^m\overline{z_m}$ both preserve the equations and initial
 data. For the second map conjugation reverses the sign of $i$ and
 adjacent rows have opposite parity. Uniqueness gives
 $$
-w_1=w_{-1}=-i\mathcal T_a,\qquad
-\left|\mathcal T_a/\varepsilon-R_a\right|\le E.
+w_1=w_{-1}=-i\Theta_a,\qquad
+\left|\Theta_a/\varepsilon-R_a\right|\le E.
 $$
 
 A row at the original frequency receives both driven rows. Integrating
 its real part gives the exact identity
 $$
 \operatorname{Re}w_0(H)
-=-\varepsilon p(H)\int_\tau^H \mathcal T_a(t,\varepsilon)\,dt .
+=-\varepsilon p(H)\int_\tau^H \Theta_a(t,\varepsilon)\,dt .
 $$
 Indeed $e^{-(H-t)}p(t)=p(H)$, and the sum of imaginary parts in the
-two neighbors is $-2\mathcal T_a$. This identity holds even without the bound
-on $\gamma$ for any attained replay. Let
+two neighbors is $-2\Theta_a$. This identity holds even without the bound
+on $\gamma$, since it uses just the equation in row zero. Let
 $$
 M_k(a)=\int_\tau^H e^{k(t-H)} R_a(t)\,dt .
 $$
@@ -1610,9 +1690,8 @@ sufficiently small nonzero kick of either sign even as $R_{a_*}(H)=0$.
 
 We can also set the actual terminal test to zero if we choose the
 profile **after** the kick is specified. For sufficiently small
-nonzero $\varepsilon$, both basis replays exist by the suffix
-criterion. The two estimates above and the signs at $k=0,4$ give
-the following signs of the actual terminal coefficients.
+nonzero $\varepsilon$, the two estimates above and the signs at
+$k=0,4$ give the following signs of the actual terminal coefficients.
 $$
 \begin{array}{c|cc}
  &a_*&a_*'\\ \hline
@@ -1635,11 +1714,11 @@ The combination $a=\alpha a_*+\beta a_*'$ satisfies
 $$
 3\left(\int_0^1 |a'+a|+|\varepsilon|\right)<1.
 $$
-Both orientations start from rest. Thus the budget in Section 3
-supplies the mixed replays and positive fresh terminal readings.
+Both orientations start from rest. Thus even the strict force
+budget in Section 3 holds for the mixed experiments.
 Row uniqueness identifies the selected rows of the transverse
 change with the same linear combination of the basis rows. Consequently
-$R_a(H)=\mathcal T_a(H,\varepsilon)=w_1(H)=w_{-1}(H)=0$.
+$R_a(H)=\Theta_a(H,\varepsilon)=w_1(H)=w_{-1}(H)=0$.
 The determinant forces a nonzero real part in $w_0(H)$ or $w_2(H)$.
 The original vertical wave vanishes there. Strict comparison with
 the horizontal reference now gives
@@ -1650,7 +1729,7 @@ $$
 
 Both the direct and actual tests were nonzero somewhere in the
 open interval. Identical vanishing of $R_a$ would force $pa/4=0$
-by its differential equation. Identical vanishing of $\mathcal T_a$ would
+by its differential equation. Identical vanishing of $\Theta_a$ would
 keep both driven rows zero. Every remaining row would have only
 the neighbor term in its heat integral, so the supremum bound with
 zero source would force all rows zero. Both possibilities contradict
@@ -1669,8 +1748,7 @@ can return the edited fresh $G$, even for this prescribed kick.
 ### Changing the clock or changing the kick
 
 Return to general $0\le\tau<H$ in the transverse geometry. Fix one
-nonzero kick with $\gamma<1$ and compare two profiles $a,b$ whose
-replays exist. Their **whole signed traces** agree on $[\tau,H]$
+nonzero kick with $\gamma<1$ and compare two profiles $a,b$. Their **whole signed traces** agree on $[\tau,H]$
 exactly when the profiles agree there. Indeed subtract the row systems.
 Equality of the traces sets both driven differences to zero throughout.
 All remaining differences then vanish by the same supremum argument.
@@ -1679,8 +1757,8 @@ includes $H$. Conversely equal profiles give equal rows by uniqueness.
 
 Now fix the observation clock $H$ and vary the kick amplitude. Each
 profile and its prescribed force stay fixed across its own replays.
-For each sufficiently small nonzero amplitude the suffix criterion
-ensures attainment. Define real functions
+We use $\gamma<1$ for a geometric bound on the remainder.
+Define real functions
 $$
 \begin{aligned}
 K^a_{0,m}&=\mathbf1_{|m|=1}R_a,\\
@@ -1698,7 +1776,7 @@ comes from the previous error through a transfer of norm at most
 $\gamma$. Each step changes the row index by one, so $K^a_{j,m}$
 vanishes unless $m+j$ is odd. Taking row one yields
 $$
-\mathcal T_a(H,\varepsilon)
+\Theta_a(H,\varepsilon)
 =\varepsilon\sum_{k\ge0}(-1)^k\varepsilon^{2k} K^a_{2k,1}(H).
 $$
 
@@ -1708,13 +1786,13 @@ a first nonzero coefficient exists, divide the difference through that
 order by $\varepsilon^{2k+1}$. The remaining error tends to zero by
 the displayed estimate at $n=2k$, contradicting agreement. Conversely
 if every coefficient vanishes, the series gives equality at every
-common attained replay with $\gamma<1$.
+nonzero amplitude with $\gamma<1$.
 
 Even a finite list of these tests and coefficients can miss a nonzero
 profile. For a bound $|a|\le C$ with $C>0$, restrict the listed
 nonzero kicks to $\gamma<1$ and $3|\varepsilon|<e^{-(H-\tau)C^2}$.
-This guarantees all needed replays by the suffix bound. With $n$
-listed numbers choose $n+1$ nonzero $C^1$ pulses of magnitude at most
+The second inequality keeps even the general suffix criterion
+of Section 3 available on the entire cap. With $n$ listed numbers choose $n+1$ nonzero $C^1$ pulses of magnitude at most
 $C$ in disjoint subintervals of $(\tau,H)$, for example squared
 products of the distances to the endpoints inside each interval,
 scaled down and extended by zero. The $n$ homogeneous linear
@@ -1777,13 +1855,15 @@ $$
  S(t)=\langle u_z(t),\sin x\rangle=-\operatorname{Im}z_0(t),
  \qquad C(t)=e^t S(t),\qquad L=\lim_{t\to\infty} C(t).
 $$
-The brackets denote the normalized spatial integral of the product. Every release starts with $S(0)=0$. We will prove that $L$ exists for global releases. It is a separate piece of data.
+The brackets denote the normalized spatial integral of the product. Every release starts with $S(0)=0$. The horizontal wind is a single wave with a global coast, and the rest of the input is vertical. Thus Section 7 gives a global coast for every $b$. We shall prove that $L$ exists and ask what it saves the observer.
 
-**Recovery.** Give the observer $L$ and any $m$ positive dates in nondecreasing order. A block of $p$ copies of a date $T$ means the $p$ observations
+**Recovery.** Give the observer any $m+1$ positive dates in nondecreasing order. A block of $p$ copies of a date $T$ means the $p$ observations
 $$
  S(T),\, S'(T),\,\ldots,\, S^{(p-1)}(T).
 $$
-These data determine $b$ uniquely among global releases in this family. In fact, if $L=0$, a nonzero $b$ has at most $m-1$ positive zeros of $S$, counted with multiplicity.
+These observations determine $b$ uniquely. In particular, **the value and the first $m$ derivatives at one positive instant suffice**. If $L$ is supplied separately, any $m$ dates suffice under the same rule. We will prove both assertions by counting the positive zeros of $S$ with multiplicity. A nonzero $b$ has at most $m$ such zeros, at most $m-1$ if $L=0$.
+
+The number of observations without $L$ is sharp. Any $m$ scalar readings fixed in advance, each a derivative of $S$ of any chosen order (including zero) at a positive date, can miss a nonzero input even within the budget below.
 
 **Prescription.** For $0<d_1<\cdots<d_m$ there is one scale $c>0$ such that for every $y\in[-1,1]^m$ there is a unique input with
 $$
@@ -1808,7 +1888,11 @@ Initially $z_{2j+1}(0)=i(2j+1)b_j$ for $0\le j\le m$. The other positive rows an
 
 ### A fit that can always be made
 
-For each $k\ge0$ let $U_{jk}(t)$ be the solution on the half-line of indices starting with a unit entry at $k$ and zeros elsewhere. To get these columns, use the same wind and specify the vertical coefficients at $(1,k,0)$ and $(1,-k,0)$ to be $i$ and $(-1)^k i$, using a single entry for $k=0$. Complete by conjugacy at opposite keys. These vertical fields are admissible. The wind alone costs $6|r|<1$, so a sufficiently small positive multiple of each vertical field added to it still gives a global release by Section 2. Divide the resulting vertical rows by that multiple and take their imaginary parts. This constructs the desired columns. Finite linear combinations of columns satisfy the same equation. Uniqueness identifies the linear combination with any global release having those initial rows. This lets us do linear algebra before imposing the two budget tests on an input.
+For each $k\ge0$ let $U_{jk}(t)$ be the solution on the half-line of indices starting with a unit entry at $k$ and zeros elsewhere. To get these columns, use the same wind and specify the vertical coefficients at $(1,k,0)$ and $(1,-k,0)$ to be $i$ and $(-1)^k i$, using a single entry for $k=0$. Complete by conjugacy at opposite keys. These vertical fields are admissible. By vertical scaling every such coast is global. Take the imaginary parts of the vertical rows to get the desired columns. Finite linear combinations of columns satisfy the same equation. By uniqueness they give the solution with the corresponding initial rows. In particular
+$$
+ v_i(t)=\sum_{j=0}^{m}(2j+1)b_j U_{i,2j+1}(t).
+$$
+Thus $S=-v_0$, each of its derivatives at a positive date and the limit $L$ are linear in $b$.
 
 **Every leading square block $(U_{jk}(T))_{0\le j,k\le J}$ is invertible at every $T\ge0$.** A vector in its kernel gives a solution $w$ by taking the corresponding linear combination of the first $J+1$ columns. All rows above $J$ are zero initially. All rows through $J$ vanish at $T$. Put
 $$
@@ -1835,26 +1919,32 @@ Thus $L=0$ gives $\lim_{t\to\infty} f_0(t)=0$. This is what the extra limiting d
 
 ### Count the zeros, including repeated dates
 
-Suppose $L=0$ and $S$ vanishes at $m$ positive dates counted with multiplicity. A block of $p$ vanishing observations at $T$ means that $v_0$ vanishes through order $p-1$ there. Solving the equation in row zero for $v_1$ gives vanishing through order $p-2$ if $p>1$. Continue along the rows. At step $j$ the term $v_j'$ consumes one derivative, both lower terms have the required vanishing, and division by the smooth nonzero upper coefficient preserves it. Thus $v_i(T)=0$ for $0\le i<p$. Inverting the successive leading blocks gives
+Suppose $b\ne0$. Assume either that $S$ has $m+1$ positive zeros or that $L=0$ and $S$ has $m$ positive zeros, in both cases counted with multiplicity. A block of $p$ vanishing observations at $T$ means that $v_0$ vanishes through order $p-1$ there. Solving the equation in row zero for $v_1$ gives vanishing through order $p-2$ if $p>1$. Continue along the rows. At step $j$ the term $v_j'$ consumes one derivative, both lower terms have the required vanishing, and division by the smooth nonzero upper coefficient preserves it. Thus $v_i(T)=0$ for $0\le i<p$. Inverting the successive leading blocks gives
 $$
  f_0(T)=f_1(T)=\cdots=f_{p-1}(T)=0.
 $$
 
 Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. Thus $k$ positive entries give $k-1$ at the next level. At an even level we can prepend the zero at release and gain one more positive entry if $k\ge1$.
 
-The first step also has a gap from the last date to infinity. If $f_0$ is identically zero there, any interior point works in (5). Otherwise choose a point with nonzero value and go far enough that the absolute value has fallen below that one. On the closed interval from the last date to this far point, the absolute maximum is nonzero and interior. Hence $f'_0$ vanishes there. This gives an extra positive entry at level one.
+Start with $m+1$ positive entries. The release zero gives $m+1$ positive entries at level one. This step uses only finite times.
 
-We therefore have $m+1$ positive entries at level one. Each pair of further steps loses only one, since the intervening even level contributes the release zero. At level $2j+1$ there are at least $m+1-j$ entries for $0\le j\le m$. If the largest initially occupied row is $J$, it is one of these odd indices. Yet the fit through $J$ uses exactly the initial coefficients at every clock by linearity and uniqueness. Its last coefficient is a nonzero constant. This contradiction proves the zero count. Apply the same argument to the difference of the rows of two global releases with equal observations, including $L$, to prove recovery.
+If we start with just $m$ entries and $L=0$, we get $m$ at level one in the same way. Now $f_0$ tends to zero, so we can use one more gap from the last date to infinity. If $f_0$ is identically zero there, any interior point works in (5). Otherwise choose a point with nonzero value and go far enough that the absolute value has fallen below that one. On the closed interval from the last date to this far point, the absolute maximum is nonzero and interior. Hence $f'_0$ vanishes there. This gives an extra positive entry at level one.
+
+Either way we have $m+1$ positive entries at level one. Each pair of further steps loses only one, since the intervening even level contributes the release zero. At level $2j+1$ there are at least $m+1-j$ entries for $0\le j\le m$. If the largest initially occupied row is $J$, it is one of these odd indices. Yet the fit through $J$ uses exactly the initial coefficients at every clock by linearity and uniqueness. Its last coefficient is a nonzero constant. This contradiction proves both zero counts. Apply them to the difference of two inputs. Equal finite observations supply the positive zeros. Equal limiting amplitudes, when supplied, give the zero limit needed for the second count.
 
 ### How large a response can we prescribe?
 
-The linear map from $b$ to $L$ and the $m$ readings of $C$ at distinct positive dates is square. Multiplication by $e^t$ preserves zero multiplicity by the product rule and its inverse. The zero count gives trivial kernel, hence invertibility. The same holds with derivatives in place of repeated dates. Here and below the map on all coefficient vectors is the one defined by the columns. We still have to check that a proposed input produces a global physical release.
+The linear map from $b$ to $L$ and the $m$ readings of $C$ at distinct positive dates is square. Multiplication by $e^t$ preserves zero multiplicity by the product rule and its inverse. The zero count gives trivial kernel, hence invertibility. The same holds with derivatives in place of repeated dates. The remaining constraint on the size of these targets comes from the budget.
 
 Each odd mode $k=2j+1$ contributes four coefficients of length $k|b_j|$ at keys of length $\sqrt{1+k^2}$. Thus
 $$
  3W_{-1}(u(0))\le6|r|+12\sum_j|b_j|.
 $$
-A whole cube $\max_j|b_j|\le\delta$ with $\delta>0$ fits strictly below $\min(B_*,1-e^{-B_*})$ in this estimate. Section 2 then gives $G(u(0))>e^{-B_*}$. Conversely the price bound alone implies $|b_j|\le B_*$ by retaining a single key and using $\sqrt{1+k^2}\le3k$. For fixed distinct dates, apply the inverse to $(0,y)$ and take one positive scale small enough to put the whole image of the target cube inside the first cube. This proves prescription, including the order of choices.
+A whole cube $\max_j|b_j|\le\delta$ with $\delta>0$ fits strictly below $\min(B_*,1-e^{-B_*})$ in this estimate. Section 2 then gives $G(u(0))>e^{-B_*}$. Conversely the price bound alone implies $|b_j|\le B_*$ by retaining a single key and using $\sqrt{1+k^2}\le3k$.
+
+This cube also proves sharpness of recovery without $L$. Any $m$ prescribed derivative readings impose only $m$ linear equations on $m+1$ coefficients. Give all of them target zero and choose a nonzero vector in the kernel. Scale it into the cube. The zero profile and this nonzero profile now give identical answers and both meet the budget.
+
+For prescription at fixed distinct dates, apply the inverse to $(0,y)$ and take one positive scale small enough to put the whole image of the target cube inside the first cube. This proves the claim, including the order of choices.
 
 ### When the dates become one
 
@@ -1880,7 +1970,7 @@ where $e_{\rm last}$ is the last coordinate vector. The last row of $V^{-1}$ and
 
 In particular the entries of $P_h$ are bounded. For some fixed $\alpha>0$, $\alpha P_h y$ fits inside the small admissible cube for all $y$ in the target cube and all sufficiently small $h$. This gives the lower bound. Conversely some entry of $P_h$ has magnitude bounded below by a fixed $\kappa>0$. Choose the coordinate target selecting its column. At any successful scale $c$ the input has to be $(c/h^n)$ times that column by uniqueness. The coefficient bound gives $c\le B_*h^n/\kappa$. Taking the supremum proves the upper bound.
 
-For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. Asking the signal to go down and come back up can cost two powers of the spacing. At one positive instant we can trade the three dates for a value, a slope and a curvature, provided we also keep $L$ and know the input family.
+For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. Asking the signal to go down and come back up can cost two powers of the spacing. For these four input modes, a value, a slope and a curvature at $T$ recover the input if we know $L$. If we can also measure the third derivative, we can finish at $T$ without observing the distant future.
 
 The first photograph in this paper specified the entire velocity. The last one gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
 

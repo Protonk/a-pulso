@@ -10,6 +10,10 @@ Each check prints the statement including its hypotheses. -/
 #check Toromi.Lifetime.observable
 #check Toromi.Lifetime.observable_pos_iff_global
 #check Toromi.Lifetime.weights_vanish_at_breakdown
+#check APulso.Arc.of_coast
+#check Toromi.Lifetime.restart_domain
+#check Toromi.MaximalFourier.restart_agrees
+#check Toromi.Lifetime.action_split
 #check Toromi.Lifetime.observable_restart
 #check Toromi.Lifetime.observable_lipschitz
 #check Toromi.Lifetime.observable_residual
@@ -43,6 +47,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.StableTest.coast_residual
 #check APulso.StableTest.coast
 #check APulso.StableTest.kick
+#check APulso.payoff
+#check APulso.stable_payoff
 #check APulso.payoff_lipschitz
 #check APulso.payoff_residual
 
@@ -112,7 +118,20 @@ Each check prints the statement including its hypotheses. -/
 -- 6. One message before every question
 #check APulso.approxWithBits_iff
 #check APulso.History.room.attainedAt
+#check APulso.History.room.fresh_at_stamp
+#check APulso.History.room.fresh_at_end
 #check APulso.Modes.no_fresh_memory
+#check APulso.Modes.fresh_scale
+#check APulso.Modes.ReturnsAt
+#check APulso.Modes.AfterRest.record
+#check APulso.Modes.AfterRest.fresh
+#check APulso.Modes.finish_at
+#check APulso.Modes.no_fresh_memory_at
+#check APulso.Modes.Around
+#check APulso.Modes.Around.edit_date
+#check APulso.Modes.Around.fresh_at
+#check APulso.Modes.wait_resolution
+#check APulso.Modes.no_fresh_memory_between
 #check APulso.Modes.coarse_memory
 #check APulso.History.quadratic_edit
 #check APulso.Modes.return_concentration
@@ -137,8 +156,17 @@ Each check prints the statement including its hypotheses. -/
 -- 7. A vanishing observation and its transferred effect
 #check APulso.Arc.planar
 #check APulso.Arc.vertical_difference
+#check APulso.Vertical.nonlinear_eq
+#check APulso.Arc.vertical_scale
+#check APulso.observable_pos_of_arcs
+#check APulso.observable_pos_verticalScale
+#check APulso.forced_of_vertical
+#check APulso.vertical_on
+#check APulso.observable_pos_of_planar
 #check APulso.observable_lt_of_planar
 #check APulso.Nine.parallel
+#check APulso.Nine.parallel_positive
+#check APulso.Nine.transverse_all
 #check APulso.Nine.change_system
 #check APulso.Nine.test_fourier
 #check APulso.Nine.test_accuracy
@@ -162,6 +190,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Slice.Chain.jet_formula
 #check APulso.Slice.still_example
 #check APulso.Slice.Band.current
+#check APulso.Slice.Band.shear_global
+#check APulso.Slice.Band.pair_global
+#check APulso.Slice.Late.release_global
 #check APulso.SlowMode.center_limit
 #check APulso.Slice.Current.unique
 #check APulso.Slice.Exact.evolves
@@ -172,8 +203,14 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Slice.Exact.Evolves.rows_of_jets
 #check APulso.Slice.Exact.Frame.fit_zeros
 #check APulso.Slice.Exact.Transfer.odd_zero_with_repeats
+#check APulso.Slice.Exact.Transfer.odd_zero_finite
 #check APulso.Slice.Exact.zero_test_with_repeats
 #check APulso.Slice.Late.identify_mixed
+#check APulso.Slice.Exact.zero_test_finite
+#check APulso.Slice.Late.identify_finite
+#check APulso.Slice.Late.identify_at_time
+#check APulso.Slice.Late.release_derivative
+#check APulso.Slice.Late.miss_one_fewer
 #check APulso.Slice.Late.table_det
 #check APulso.Slice.Late.at_dates
 #check APulso.Slice.Late.release_price

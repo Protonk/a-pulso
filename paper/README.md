@@ -14,8 +14,10 @@ The first question concerns the future available at an attained state.
 The next question changes one earlier intervention and keeps the force
 on its original clock. In Section 5 the observer loses the history
 before learning which intervention will change. In Section 8 the observer
-can ask for derivatives at a single instant. The information available to
-the observer changes between experiments.
+can ask for derivatives at a single instant. On the first $m+1$ odd modes
+the value and the first $m$ derivatives at any positive instant suffice.
+The limiting amplitude $L$ saves one derivative if supplied. The scale
+calculation concerns the separate task of prescribing responses at $L=0$.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -68,16 +70,20 @@ claims with their formal statements still requires reading both.
 
 | Section | Where to begin | What to check |
 | --- | --- | --- |
-| 1. The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. |
+| 1. The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. `Arc.of_coast` connects the unforced flow to the arc estimates. `restart_domain` and `restart_agrees` give the translated times and velocities. |
 | 2. A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. |
 | 2. Equations (1)–(3) | [Coast comparison](../APulso/TrackCoast.lean), [terminal tests](../APulso/Payoff.lean) | `trajectory_stopped` applies up to contact. `ForcedOn.coast_of_residual` proves arrival. `StableTest.coast_residual` allows failure. |
 | 3. A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
 | 3. Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |
 | 4. Schedules | [Split cell](../APulso/EditedMesh.lean), [limits](../APulso/MeshLimit.lean), [budget](../APulso/MeshBudget.lean) | Use `Mesh.track_edited` and `Tracks.realized_tendsto` on the eventually attained tail. `Mesh.replay_tendsto` gives the budget case. |
 | 5. What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. |
+| 6. Fixed horizon | [Padding with rest](../APulso/FixedHorizon.lean) | `Modes.no_fresh_memory_at` fixes $H$ before the width. The initial coast is public and moves the cut after the second kick to position 4. The edit date can still vary. |
+| 6. Both clocks | [Interior edit](../APulso/FixedClocks.lean), [horizon edit](../APulso/Physical.lean) | `Modes.no_fresh_memory_between` fixes the physical time $0<\tau<H$ and tests the edited run after the final coast. At $\tau=H$, `History.room.fresh_at_end` gives the answer from $b,d$ alone. |
 | 6. What finite precision changes | [Obstruction](../APulso/Terminal.lean), [coarse bound](../APulso/Coarse.lean), [physical times](../APulso/Physical.lean), [continuous forces](../APulso/ContinuousMemory.lean) | `physical_reader` chooses the width before the history. `continuous_reader` only needs pointwise convergence for each question. The negative result concerns instantaneous kicks. |
+| 7. Vertical scaling | [Rescaling](../APulso/VerticalScale.lean), [replays](../APulso/VerticalReplay.lean) | `vertical_on` takes a global planar coast and a vertical change of initial data and force. `Nine.transverse_all` gives arrival and positivity for every kick amplitude. The sign estimates still require a small kick. |
 | 7. What a signed observation adds | [Strict comparison](../APulso/PlanarReading.lean), [return](../APulso/SignalReturn.lean), [trace](../APulso/SignalHistory.lean), [orders](../APulso/OneClock.lean) | The fixed profile cancels the direct vertical response. `Nine.simultaneous_return` chooses the profile after the kick to cancel the actual driven rows too. |
-| 8. What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_mixed` requires positive dates and equal limiting readings. Each repeated date supplies the next derivative. |
+| 8. What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_finite` uses $m+1$ positive dates. `identify_mixed` trades one for $L$. Each repeated date supplies the next derivative. |
+| 8. Sharpness | [Global shear experiments](../APulso/BandGlobal.lean), [finite data](../APulso/DateIdentification.lean) | `release_global` removes any bound on the vertical input. `identify_at_time` and `miss_one_fewer` show that $m+1$ preselected scalar derivative readings suffice with the stated orders and that $m$ never suffice without $L$. |
 | 8. When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
 
 The project also studies feedback forces, general eventual signs and
