@@ -214,4 +214,4 @@ Fix **one** transverse profile and the kick time. Suppose we can read
 only $T(H)$, but we can repeat the replay for every sufficiently small
 signed kick amplitude. If every terminal reading is zero, must the
 profile vanish on $[s,H]$? The construction above chooses its mixture
-after the kick is known. It leaves this order of choices open.
+after the kick is known. [One clock and many kicks](one-clock.md) takes up this order of choices.
