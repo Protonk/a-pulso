@@ -67,15 +67,12 @@ theorem last_limit (cols : ∀ k, Column r k (u k)) (hr : r ≠ 0)
     ← mul_div_mul_left _ _ (exp_pos t).ne',abs_div,abs_of_pos (gap.trans_le bound)]
   exact div_le_div_of_nonneg_left (abs_nonneg _) gap bound
 
-/-- A profile with zero leading amplitude and m positive zeros counted
-with multiplicity must vanish if it uses only the first m+1 odd modes.
-For a block of equal dates i through k, test order k-i at that date. -/
-theorem zero_test_with_repeats {d : Fin m → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
+private theorem zero_of_observations {n : ℕ} {d : Fin n → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
     (cheap : 3 * minusOne (Late.wind r).shear.val < 1)
     (hz : Current z (sineWind r) 1) (s : OddSines (fun j => z j 0))
     (even : ∀ i : ℕ, z ((2*i:ℕ):ℤ) 0 = 0)
     (high : ∀ j : ℕ, 2*m+1 < j → z j 0 = 0)
-    (top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0))
+    (enough : n = m+1 ∨ n = m ∧ Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0))
     (ord : Monotone d) (pos : ∀ i, 0 < d i)
     (jets : ∀ i k, i ≤ k → d i = d k →
       iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0)
@@ -90,8 +87,12 @@ theorem zero_test_with_repeats {d : Fin m → ℝ} (hr : r ≠ 0) (small : |r| <
   have zeros := basis.fit_zeros hv ord pos jets
   have clear (k : ℕ) (hk : k ≤ m) (off : ∀ i : ℕ, 2*k+1 < i → z i 0 = 0) :
       ∀ i : ℕ, 2*k ≤ i → z i 0 = 0 := by
-    obtain ⟨t,ht,hit⟩ := (basis.transfer hv).odd_zero_with_repeats first
-      (last_limit cols hr small hz s top) pos zeros k hk
+    obtain ⟨t,ht,hit⟩ : ∃ t : ℝ, 0 < t ∧ f (2*k+1) t = 0 := by
+      rcases enough with rfl | ⟨rfl,top⟩
+      · exact (basis.transfer hv).odd_zero_finite first pos zeros k hk
+      exact (basis.transfer hv).odd_zero_with_repeats first
+        (last_limit cols hr small hz s top) pos zeros k hk
+    unfold f at hit
     rw [last_top cols hr small hz s _ off ht.le] at hit
     intro i hi
     rcases hi.eq_or_lt with rfl|lt
@@ -110,6 +111,34 @@ theorem zero_test_with_repeats {d : Fin m → ℝ} (hr : r ≠ 0) (small : |r| <
   have other : z (-j) 0 = 0 := by
     simpa only [Int.natAbs_of_nonneg (neg_nonneg.mpr hj)] using all (-j).natAbs
   simpa [other] using s.reflect (-j)
+
+/-- A profile with zero leading amplitude and m positive zeros counted
+with multiplicity must vanish if it uses only the first m+1 odd modes.
+For a block of equal dates i through k, test order k-i at that date. -/
+theorem zero_test_with_repeats {d : Fin m → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (Late.wind r).shear.val < 1)
+    (hz : Current z (sineWind r) 1) (s : OddSines (fun j => z j 0))
+    (even : ∀ i : ℕ, z ((2*i:ℕ):ℤ) 0 = 0)
+    (high : ∀ j : ℕ, 2*m+1 < j → z j 0 = 0)
+    (top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0))
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (jets : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0)
+    (j : ℤ) : z j 0 = 0 := by
+  exact zero_of_observations hr small cheap hz s even high (.inr ⟨rfl,top⟩) ord pos jets j
+
+/-- On the first m+1 odd sines, m+1 positive zeros counted with
+multiplicity force zero input, whatever the limiting amplitude. -/
+theorem zero_test_finite {d : Fin (m+1) → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (Late.wind r).shear.val < 1)
+    (hz : Current z (sineWind r) 1) (s : OddSines (fun j => z j 0))
+    (even : ∀ i : ℕ, z ((2*i:ℕ):ℤ) 0 = 0)
+    (high : ∀ j : ℕ, 2*m+1 < j → z j 0 = 0)
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (jets : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0)
+    (j : ℤ) : z j 0 = 0 := by
+  exact zero_of_observations hr small cheap hz s even high (.inl rfl) ord pos jets j
 
 /-- On the first m+1 odd sines a nonzero profile with zero leading
 amplitude cannot have m distinct positive zeros of its mean reading. -/

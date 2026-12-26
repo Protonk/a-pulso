@@ -56,6 +56,12 @@ $S,S',\ldots,S^{(p-1)}$ there. [`identify_mixed`](../APulso/DateIdentification.l
 allows all such mixtures. A second copy of the same value would add
 no information.
 
+We can also finish the experiment at a finite clock. Use $m+1$ positive
+dates with the same rule for repetitions. [`identify_finite` and
+`identify_at_time`](../APulso/DateIdentification.lean) recover the
+coefficients without $L$, even when all the dates coincide. In the
+latter case the last observation is $S^{(m)}(T)$.
+
 Here is the reason. Take a difference of two currents with matching
 data. At a $p$-fold zero, the tridiagonal equations force the first
 $p$ rows to vanish. Indeed, differentiating the equation of row $j$
@@ -69,8 +75,11 @@ Write $f_j$ for the last fitted coefficient. The zero rows imply
 $f_0=\cdots=f_{p-1}=0$ at this date. Ordinary gaps between zeros give
 zeros of the next fit by Rolle's theorem. A block of $p$ equal dates
 now contributes $p-1$ copies of the same date to the next fit, using
-the remaining zero rows. The counts at release and infinity stay
-unchanged. This would force a zero in the highest occupied fit,
+the remaining zero rows. In the first step we prepend the zero at
+release. We have $m+1$ positive gaps counted with repetitions if
+we start with $m+1$ dates. With only $m$ dates the common limiting
+amplitude supplies a final gap to infinity. Either way we obtain
+$m+1$ entries at level one. This would force a zero in the highest occupied fit,
 which is a nonzero constant. See [the counting argument](../APulso/RowRolle.lean)
 and [`zero_test_with_repeats`](../APulso/SineZeros.lean).
 
@@ -153,6 +162,8 @@ import APulso
 open APulso APulso.Slice
 #check Exact.zero_test_with_repeats
 #check Late.identify_mixed
+#check Late.identify_finite
+#check Late.identify_at_time
 #check Late.jet_det
 #check Coalescing.weights_limit
 #check Late.design_coordinates

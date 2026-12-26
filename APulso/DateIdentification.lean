@@ -24,13 +24,12 @@ private theorem symmetry (r : ℝ) (x : Fin (m+1) → ℝ) :
   simp_rw [initial]
   exact Exact.combine_symm (w := fun i j _ => row 1 i j) x (row_symmetry 1)
 
-/-- Each occurrence after the first at a given date measures one
-additional derivative. The observations are of the raw meter S. -/
-theorem identify_mixed (hr : r ≠ 0) (small : |r| < 1/4)
+private theorem identify_of_observations {n : ℕ} {d : Fin n → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
     (cheap : 3 * minusOne (wind r).shear.val < 1)
     (ord : Monotone d) (pos : ∀ i, 0 < d i)
     (lx : 0 < observable (release r x)) (ly : 0 < observable (release r y))
-    (lim : sineMode.amplitude (release r x) = sineMode.amplitude (release r y))
+    (enough : n = m+1 ∨ n = m ∧
+      sineMode.amplitude (release r x) = sineMode.amplitude (release r y))
     (same : ∀ i k, i ≤ k → d i = d k →
       iteratedDeriv (k.val-i.val) (sineMode.signal (release r x)) (d i) =
       iteratedDeriv (k.val-i.val) (sineMode.signal (release r y)) (d i)) : x = y := by
@@ -47,15 +46,7 @@ theorem identify_mixed (hr : r ≠ 0) (small : |r| < 1/4)
     simp only [z,initial,row_even,mul_zero,sub_self]
   have high (j : ℕ) (hj : 2*m+1 < j) : z j 0 = 0 := by
     simp [z,initial,fun i => row_high 1 i j hj]
-  have top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0) := by
-    have l := (sineMode.center_limit ((exactWeight _).global_of_pos lx)).sub
-      (sineMode.center_limit ((exactWeight _).global_of_pos ly))
-    rw [lim,sub_self] at l
-    apply l.congr
-    intro t
-    simp [SlowMode.center,sineMode_signal,meanRow,z,field,mul_sub]
-    ring
-  have jets (i k : Fin m) (ik : i ≤ k) (eq : d i = d k) :
+  have jets (i k : Fin n) (ik : i ≤ k) (eq : d i = d k) :
       iteratedDeriv (k.val-i.val) (fun t => (z 0 t).im) (d i) = 0 := by
     have smooth (v : Fin (m+1) → ℝ) (law : Current (field r v) (Current.sineWind r) 1) :
         ContDiffAt ℝ (↑(k.val-i.val) : ℕ∞ω) (fun t => (field r v 0 t).im) (d i) :=
@@ -65,13 +56,58 @@ theorem identify_mixed (hr : r ≠ 0) (small : |r| < 1/4)
       (fun t => -(field r v 0 t).im) from fun v => funext fun _ => sineMode_signal _ _,
       iteratedDeriv_fun_neg,neg_inj] at hit
     simp only [z,Complex.sub_im,iteratedDeriv_fun_sub (smooth y Y) (smooth x X),hit,sub_self]
-  have zero := Exact.zero_test_with_repeats hr small cheap (Y.sub X) symm even high top ord pos jets
+  have zero (j : ℤ) : z j 0 = 0 := by
+    rcases enough with rfl | ⟨rfl,lim⟩
+    · exact Exact.zero_test_finite hr small cheap (Y.sub X) symm even high ord pos jets j
+    have top : Tendsto (fun t => exp t * (z 0 t).im) atTop (𝓝 0) := by
+      have l := (sineMode.center_limit ((exactWeight _).global_of_pos lx)).sub
+        (sineMode.center_limit ((exactWeight _).global_of_pos ly))
+      rw [lim,sub_self] at l
+      apply l.congr
+      intro t
+      simp [SlowMode.center,sineMode_signal,meanRow,z,field,mul_sub]
+      ring
+    exact Exact.zero_test_with_repeats hr small cheap (Y.sub X) symm even high top ord pos jets j
   apply Eq.symm
   apply sub_eq_zero.mp
   apply funext
   apply row_separate one_ne_zero
   intro j
   simpa [z,initial,sub_mul,Finset.sum_sub_distrib] using zero j
+
+/-- Each occurrence after the first at a given date measures one
+additional derivative. The observations are of the raw meter S. -/
+theorem identify_mixed (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (wind r).shear.val < 1)
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (lx : 0 < observable (release r x)) (ly : 0 < observable (release r y))
+    (lim : sineMode.amplitude (release r x) = sineMode.amplitude (release r y))
+    (same : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r x)) (d i) =
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r y)) (d i)) : x = y := by
+  exact identify_of_observations hr small cheap ord pos lx ly (.inr ⟨rfl,lim⟩) same
+
+/-- One additional finite observation replaces the limiting amplitude.
+Read the value at each new clock and a further derivative on each repetition. -/
+theorem identify_finite {d : Fin (m+1) → ℝ} (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (wind r).shear.val < 1)
+    (ord : Monotone d) (pos : ∀ i, 0 < d i)
+    (lx : 0 < observable (release r x)) (ly : 0 < observable (release r y))
+    (same : ∀ i k, i ≤ k → d i = d k →
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r x)) (d i) =
+      iteratedDeriv (k.val-i.val) (sineMode.signal (release r y)) (d i)) : x = y := by
+  exact identify_of_observations hr small cheap ord pos lx ly (.inl rfl) same
+
+/-- At a single positive time, the value and the first m derivatives
+of the raw signed reading recover all m+1 coefficients. -/
+theorem identify_at_time (hr : r ≠ 0) (small : |r| < 1/4)
+    (cheap : 3 * minusOne (wind r).shear.val < 1)
+    {t : ℝ} (ht : 0 < t)
+    (lx : 0 < observable (release r x)) (ly : 0 < observable (release r y))
+    (same : ∀ k ≤ m, iteratedDeriv k (sineMode.signal (release r x)) t =
+      iteratedDeriv k (sineMode.signal (release r y)) t) : x = y :=
+  identify_finite hr small cheap (d := fun _ => t) monotone_const (fun _ => ht) lx ly
+    (fun i k _ _ => same (k.val-i.val) (by omega))
 
 end
 end APulso.Slice.Late

@@ -179,7 +179,8 @@ continuation it needs as hypotheses.
 **Fix both the wind and the exact dates.** Under any positive budget
 one horizontal sine wind works for every finite list of distinct
 positive dates, however late. On the first $m+1$ odd vertical modes,
-$L$ and any $m$ such readings identify the initial profile. Conversely
+any $m+1$ such readings identify the initial profile. If we already
+know the limiting amplitude $L$, then $m$ readings suffice. Conversely
 we can keep $L=0$ and prescribe all $m$ readings up to one common scale.
 Only the vertical coefficients change with the target. For $m\ge1$,
 even alternating signs are impossible with just the first $m$ odd modes.
@@ -188,8 +189,8 @@ even alternating signs are impossible with just the first $m$ odd modes.
 the scale too. [When the dates become one](docs/coalescing.md)
 shows that at $T+h s_i$ with $T>0$ and fixed distinct offsets, the
 supremum of the common scales is of order $h^{m-1}$. At $T$ itself,
-the value and derivatives through order $m-1$ together with $L$ still
-identify the profile. Run `python3 -B examples/exact_dates.py` to see
+the value and derivatives through order $m$ identify the profile
+without waiting for $L$. Knowing $L$ saves the last derivative. Run `python3 -B examples/exact_dates.py` to see
 two and three dates coalesce. The earlier `python3 -B examples/late_sign.py`
 gives exact bounds on a three-tone reversal with a different wind.
 

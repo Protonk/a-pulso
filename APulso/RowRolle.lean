@@ -176,17 +176,12 @@ private theorem pair (law : Transfer f) (start : f (j+1) 0 = 0)
 
 end RowZeros
 
-/-- A nondecreasing list of positive dates counts with multiplicity
-when each repetition supplies a zero of the next row at the same
-date. The two endpoint conditions are imposed only on the first
-step, then the even rows contribute their zeros at release. -/
-theorem Transfer.odd_zero_with_repeats {d : Fin m → ℝ} (h : Transfer f)
-    (even : ∀ i : ℕ, f (2*i) 0 = 0) (top : Tendsto (f 0) atTop (𝓝 0))
-    (pos : ∀ i, 0 < d i) (zeros : RowZeros f 0 d)
+private theorem odd_zero_from_first (h : Transfer f)
+    (even : ∀ i : ℕ, f (2*i) 0 = 0) (first : RowZeros.Count f 1 (m+1))
     (k : ℕ) (hk : k ≤ m) : ∃ t : ℝ, 0 < t ∧ f (2*k+1) t = 0 := by
   have count (i : ℕ) (hi : i ≤ m) : RowZeros.Count f (2*i+1) (m-i+1) := by
     induction i with
-    | zero => simpa using zeros.first pos h (even 0) top
+    | zero => simpa using first
     | succ i ih =>
       have prev := ih (by omega)
       rw [show m-i+1 = (m-(i+1)+1)+1 by omega] at prev
@@ -197,6 +192,25 @@ theorem Transfer.odd_zero_with_repeats {d : Fin m → ℝ} (h : Transfer f)
       exact RowZeros.pair h origin prev
   obtain ⟨s,w,p⟩ := count k hk
   exact ⟨s 0,p 0,w.here 0⟩
+
+/-- A nondecreasing list of positive dates counts with multiplicity
+when each repetition supplies a zero of the next row at the same
+date. The two endpoint conditions are imposed only on the first
+step, then the even rows contribute their zeros at release. -/
+theorem Transfer.odd_zero_with_repeats {d : Fin m → ℝ} (h : Transfer f)
+    (even : ∀ i : ℕ, f (2*i) 0 = 0) (top : Tendsto (f 0) atTop (𝓝 0))
+    (pos : ∀ i, 0 < d i) (zeros : RowZeros f 0 d)
+    (k : ℕ) (hk : k ≤ m) : ∃ t : ℝ, 0 < t ∧ f (2*k+1) t = 0 := by
+  exact odd_zero_from_first h even (zeros.first pos h (even 0) top) k hk
+
+/-- One more positive observation replaces the return at infinity.
+Prepending the release zero pays for the first application of Rolle. -/
+theorem Transfer.odd_zero_finite {d : Fin (m+1) → ℝ} (h : Transfer f)
+    (even : ∀ i : ℕ, f (2*i) 0 = 0)
+    (pos : ∀ i, 0 < d i) (zeros : RowZeros f 0 d)
+    (k : ℕ) (hk : k ≤ m) : ∃ t : ℝ, 0 < t ∧ f (2*k+1) t = 0 := by
+  obtain ⟨e,g,inside⟩ := (zeros.prepend pos (even 0)).gaps h (by simp) (by simpa using pos)
+  exact odd_zero_from_first h even ⟨e,g,fun i => (inside i).1⟩ k hk
 
 /-- Even rows start at zero. If row zero also vanishes at m distinct
 positive dates and tends to zero, each of the first m+1 odd rows has
