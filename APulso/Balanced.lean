@@ -18,7 +18,7 @@ def balanced (b t : ℝ) := b * coord t * (max 0 (1 - coord t ^ 2)) ^ 2
 def balanced' (b t : ℝ) :=
   4*b * max 0 (1 - coord t ^ 2) * (max 0 (1 - coord t ^ 2) - 4 * coord t ^ 2)
 
-private theorem square_pos_part (x : ℝ) :
+theorem square_pos_part (x : ℝ) :
     HasDerivAt (fun y : ℝ => (max 0 y)^2) (2 * max 0 x) x := by
   have sq (y : ℝ) : HasDerivAt (fun t : ℝ => t^2) (2 * y) y := by
     simpa using (hasDerivAt_id' y).fun_pow 2

@@ -9,35 +9,44 @@ noncomputable section
 
 variable {a b : ℝ → ℝ} {s t d H : ℝ}
 
-theorem order_sub (ca : Continuous a) (cb : Continuous b) (s : ℝ) (n : ℕ) (m : ℤ) (t : ℝ) :
-    order (a-b) s n m t = order a s n m t - order b s n m t := by
+private theorem response_of_mix (ca : Continuous a) (cb : Continuous b) (p q r s t : ℝ) :
+    response r s t (mix p q a b) = p * response r s t a + q * response r s t b := by
+  have cc (k : ℝ) {f : ℝ → ℝ} (cf : Continuous f) :
+      Continuous (fun x => k * (Real.exp (r*(x-t)) * f x)) := by fun_prop
+  unfold response
+  rw [← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
+      ← intervalIntegral.integral_add ((cc p ca).intervalIntegrable _ _) ((cc q cb).intervalIntegrable _ _)]
+  apply intervalIntegral.integral_congr
+  intro x _
+  unfold mix
+  ring
+
+theorem order_mix (ca : Continuous a) (cb : Continuous b) (p q s : ℝ) (n : ℕ) (m : ℤ) (t : ℝ) :
+    order (mix p q a b) s n m t = p * order a s n m t + q * order b s n m t := by
   induction n generalizing m t with
   | zero =>
-    simp only [order]
-    split
-    · unfold response
-      have cc (f : ℝ → ℝ) (cf : Continuous f) :
-          Continuous (fun x => Real.exp ((1+(m:ℝ)^2)*(x-t)) * input f s x) := by
-        unfold input
-        fun_prop
-      rw [← intervalIntegral.integral_sub ((cc a ca).intervalIntegrable s t)
-        ((cc b cb).intervalIntegrable s t)]
-      apply intervalIntegral.integral_congr
-      intro x _
-      simp only [input, Pi.sub_apply]
+    have eq : input (mix p q a b) s = mix p q (input a s) (input b s) := by
+      funext x
+      unfold input mix
       ring
-    · simp
+    simp only [order,eq]
+    split
+    · exact response_of_mix (by unfold input; fun_prop) (by unfold input; fun_prop) _ _ _ _ _
+    · ring
   | succ n ih =>
-    simp only [order, response]
-    have cc (f : ℝ → ℝ) (cf : Continuous f) :
-        Continuous (fun x => Real.exp ((1+(m:ℝ)^2)*(x-t)) * transfer s (order f s n) m x) :=
-      Continuous.mul (by fun_prop) (transfer_cont (order_cont cf s n) m)
-    rw [← intervalIntegral.integral_sub ((cc a ca).intervalIntegrable s t)
-      ((cc b cb).intervalIntegrable s t)]
-    apply intervalIntegral.integral_congr
-    intro x _
-    simp only [transfer, ih]
-    ring
+    have eq : transfer s (order (mix p q a b) s n) m =
+        mix p q (transfer s (order a s n) m) (transfer s (order b s n) m) := by
+      funext x
+      simp only [mix,transfer,ih]
+      ring
+    simp only [order,eq]
+    exact response_of_mix (transfer_cont (order_cont ca s n) _)
+      (transfer_cont (order_cont cb s n) _) _ _ _ _ _
+
+theorem order_sub (ca : Continuous a) (cb : Continuous b) (s : ℝ) (n : ℕ) (m : ℤ) (t : ℝ) :
+    order (a-b) s n m t = order a s n m t - order b s n m t := by
+  have eq : mix 1 (-1) a b = a-b := by funext x; simp [mix, sub_eq_add_neg]
+  simpa [eq,sub_eq_add_neg] using order_mix ca cb 1 (-1) s n m t
 
 theorem order_nonneg (ha : ∀ x, 0 ≤ a x) (st : s ≤ t) (n : ℕ) (m : ℤ) :
     0 ≤ order a s n m t := by

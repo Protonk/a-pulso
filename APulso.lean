@@ -5,7 +5,7 @@ import APulso.Catalogue
 import APulso.ClockGap
 import APulso.Coarse
 import APulso.Concentration
-import APulso.FirstDifference
+import APulso.FiniteKicks
 import APulso.ForceMemory
 import APulso.LateKick
 import APulso.Limits

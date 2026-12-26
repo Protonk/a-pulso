@@ -229,3 +229,62 @@ The Lean proof proceeds through
 [StripBound](../APulso/StripBound.lean) (the tent comparison), and
 [FirstDifference](../APulso/FirstDifference.lean)
 (`Nine.high_orders_positive` and `Nine.first_difference`).
+
+## Every finite menu can miss
+
+Fix $0\le s<H$ and a cap $A>0$ on the absolute background amplitude.
+Choose any finite list of nonzero kicks satisfying
+
+$$
+|\varepsilon|(H-s)<1,\qquad
+3|\varepsilon|<e^{-(H-s)A^2},
+$$
+
+and any finite list of coefficient indices $j$. There is **one**
+nonzero $C^1$ profile $a$ with $|a|\le A$, vanishing with its derivative
+outside $(s,H)$, such that
+
+* the original force is $a'+a$ in the vertical wave and vanishes at
+  both ends,
+* the replay reaches $H$ and $T_a(H;\varepsilon)=0$ for every listed kick,
+* $L^a_{2j,1}(H)=0$ for every listed index,
+* every sufficiently small nonzero kick gives $T_a(H;\varepsilon)\ne0$.
+
+The zero profile gives zero on the same menu. These bounds give
+a common domain of existence and uniqueness for the row calculation.
+For any finite list satisfying $3|\varepsilon|<1$ and the first
+inequality one can take $A$ small enough.
+
+**Construction.** For any prescribed start $r<H$ with $r\ge s$,
+construct a profile zero through $r$ with a positive first departure.
+For the empty menu take a positive multiple of
+$\max(0,(t-r)(H-t))^2$. To add a test, take a solution $f$ of the
+shorter list and another solution $g$ starting after a positive
+value of $f$ but before its first possible opposing sign. If the
+new readings are $x,y$ and $y=0$, use $g$. Otherwise use
+
+$$
+\frac{f-(x/y)g}{1+|x/y|}.
+$$
+
+The cap holds, the first departure stays positive and every test
+in the longer list vanishes. At a fixed kick the normalized row
+depends linearly on the profile. Combine the row solutions, then
+use uniqueness to identify the resulting row with that of the
+actual replay. The common cap gives
+$e^{-\int_s^H a(t)^2\,dt}\ge e^{-(H-s)A^2}$ in the suffix existence
+test. Finally apply the high-order theorem to this **fixed** pulse.
+
+[FiniteReadings](../APulso/FiniteReadings.lean) isolates finite
+elimination for linear readings on bounded pulses.
+[FiniteKicks](../APulso/FiniteKicks.lean) proves the joint result
+`Nine.Pulse.miss_finite_tests`. The threshold below which a given
+pair separates can depend on the whole pair. There is no universal
+small kick that identifies all such pulses.
+
+This rules out factorization through a finite selection of readings.
+It also rules out a finite-dimensional **linear** summary of the
+profile sufficient for the whole family. Apply the same elimination
+to its coordinates and compare with zero. In particular the even
+coefficient functionals have infinite-dimensional span. This rank
+statement alone gives no completeness theorem.
