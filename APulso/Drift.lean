@@ -86,26 +86,36 @@ private theorem step (w : History a b) (d : State) (hl : 0 < l) (cs : List Instr
         comm, sub_self, abs_zero, le_refl]
     · exact beyond _ _ _ (by simp only [events, List.length_append, List.length_singleton]; omega)
 
-/-- Telescope through all intervening operations. Both meter readings
-use just the unedited evolution. -/
-theorem insertedQ_displacement (w : History a b) (d : State) (hl : 0 < l)
-    {i j : ℕ} (hij : i ≤ j) :
-    |w.insertedQ d i - w.insertedQ d j| ≤ w.meter d l j - w.meter d l i := by
+/-- Telescope through all intervening operations with any common tail.
+Both meter readings use just the unedited evolution. -/
+theorem insertedQ_displacement_tail (w : History a b) (d : State) (hl : 0 < l)
+    (tail : List Instruction) {i j : ℕ} (hij : i ≤ j) :
+    |payoff (w.edited d i ++ tail) a - payoff (w.edited d j ++ tail) a| ≤
+      w.meter d l j - w.meter d l i := by
   induction j, hij using Nat.le_induction with
   | base => simp
   | succ j _ ih =>
-    have h := step w d hl [] j
-    simp only [List.append_nil] at h
-    apply (abs_sub_le _ (w.insertedQ d j) _).trans
-    exact (add_le_add ih h).trans (le_of_eq (by ring))
+    apply (abs_sub_le _ (payoff (w.edited d j ++ tail) a) _).trans
+    exact (add_le_add ih (step w d hl tail j)).trans (le_of_eq (by ring))
+
+theorem insertedQ_meter_tail (w : History a b) (d : State) (hl : 0 < l)
+    (tail : List Instruction) (i j : ℕ) :
+    |payoff (w.edited d i ++ tail) a - payoff (w.edited d j ++ tail) a| ≤
+      |w.meter d l i - w.meter d l j| := by
+  rcases le_total i j with h|h
+  · rw [abs_sub_comm (w.meter d l i)]
+    exact (w.insertedQ_displacement_tail d hl tail h).trans (le_abs_self _)
+  · rw [abs_sub_comm (payoff (w.edited d i ++ tail) a)]
+    exact (w.insertedQ_displacement_tail d hl tail h).trans (le_abs_self _)
+
+theorem insertedQ_displacement (w : History a b) (d : State) (hl : 0 < l)
+    {i j : ℕ} (hij : i ≤ j) :
+    |w.insertedQ d i - w.insertedQ d j| ≤ w.meter d l j - w.meter d l i := by
+  simpa only [List.append_nil, insertedQ] using w.insertedQ_displacement_tail d hl [] hij
 
 theorem insertedQ_meter (w : History a b) (d : State) (hl : 0 < l) (i j : ℕ) :
     |w.insertedQ d i - w.insertedQ d j| ≤ |w.meter d l i - w.meter d l j| := by
-  rcases le_total i j with h|h
-  · rw [abs_sub_comm (w.meter d l i)]
-    exact (w.insertedQ_displacement d hl h).trans (le_abs_self _)
-  · rw [abs_sub_comm (w.insertedQ d i)]
-    exact (w.insertedQ_displacement d hl h).trans (le_abs_self _)
+  simpa only [List.append_nil, insertedQ] using w.insertedQ_meter_tail d hl [] i j
 
 /-- On the common positive floor logarithmic loss costs at most a factor 1/m. -/
 theorem log_gap {x y : ℝ} (hm : 0 < m) (hx : m ≤ x) (hy : m ≤ y) :
