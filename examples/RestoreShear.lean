@@ -54,4 +54,69 @@ theorem stationary (H : ℝ) :
       (norm_nonneg _))).trans
     exact (shear_distance 1).le.trans (by norm_num)
 
+open Toromi Toromi.SuccessorProcedure Toromi.EndpointConversion Filter Set
+open scoped Topology
+
+/-- For the unit force, a cell from s to t delivers amplitude t − s.
+The canonical primitive is the shear with amplitude equal to the clock. -/
+theorem unit_primitive {H : ℝ} (hH : 0 ≤ H) :
+    Primitive.path (fun _ => shearState 1) hH = shearState := by
+  funext t
+  apply Subtype.ext
+  funext k
+  change Primitive.read k (∫ _ in (0 : ℝ)..t, Primitive.encode (shearState 1)) =
+    t • coefficients shearTable k
+  rw [intervalIntegral.integral_const, sub_zero, map_smul, Primitive.read_encode]
+  change t • (1 : ℝ) • coefficients shearTable k = _
+  rw [one_smul]
+
+theorem stationary_arc (τ : ℝ) :
+    Arc (fun _ => shearState 1) (fun _ => (shearState 1).val) 0 τ :=
+  ⟨(stationary τ).regular, (stationary τ).equation⟩
+
+/-- At the instant of insertion only the extra amplitude jumps. -/
+theorem shear_jump (τ z : ℝ) :
+    shearState (1 + z * exp (-(τ - τ))) = addKick (shearState 1) (shearState z) := by
+  rw [sub_self, neg_zero, exp_zero, mul_one]
+  apply Subtype.ext
+  exact add_smul (1 : ℝ) z (coefficients shearTable)
+
+/-- After the insertion the same unit force sustains the background,
+while the excess amplitude decays at rate one. -/
+theorem shear_after_kick (τ z H : ℝ) :
+    Arc (fun t => shearState (1 + z * exp (-(t - τ)))) (fun _ => (shearState 1).val) τ H where
+  regular := by
+    have linear (x : ℝ) : hilbert3 (shearState x) = x • hilbert3 (shearState 1) := by
+      apply lp.ext
+      funext k
+      change Sobolev.length k ^ 3 • x • coefficients shearTable k =
+        x • Sobolev.length k ^ 3 • (1 : ℝ) • coefficients shearTable k
+      rw [one_smul, smul_comm]
+    apply ContinuousOn.congr (f := fun t => (1 + z * exp (-(t - τ))) • hilbert3 (shearState 1))
+    · fun_prop
+    · exact fun _ _ => linear _
+  equation := by
+    intro t _ k
+    rw [shear_vector]
+    have de : HasDerivAt (fun s => exp (-(s - τ))) (-exp (-(t - τ))) t := by
+      simpa using (((hasDerivAt_id' t).sub_const τ).neg.exp)
+    have dr : HasDerivAt (fun s => 1 + z * exp (-(s - τ))) (-(1 + z * exp (-(t - τ))) + 1) t := by
+      rw [show -(1 + z * exp (-(t - τ))) + 1 = z * -exp (-(t - τ)) by ring]
+      exact (de.const_mul z).const_add 1
+    change HasDerivWithinAt _ (_ + (1 : ℝ) • coefficients shearTable k) (Ici t) t
+    rw [← add_smul]
+    exact (dr.smul_const (coefficients shearTable k)).hasDerivWithinAt
+
+/-- For any vanishing mesh, insert the signed shear at a fixed physical
+time. The fresh switch-off reading converges even at the two endpoints. -/
+theorem edited_shear_tendsto {ι : Type*} {l : Filter ι} {size : ι → ℝ} {H τ : ℝ}
+    (p : ∀ i, Mesh (size i) H) (fine : Tendsto size l (𝓝 0)) (ht : τ ∈ Icc 0 H) (z : ℝ) :
+    Tendsto (fun i => fresh ((p i).edited shearState (shearState z) τ) (shearState 1)) l
+      (𝓝 (exp (-(1 + z * exp (-(H - τ))) ^ 2 / 2))) := by
+  have result := Mesh.edited_tendsto (g := fun _ => shearState 1)
+    (v := fun _ => shearState 1) (u := fun t => shearState (1 + z * exp (-(t - τ))))
+    (d := shearState z) p fine (ht.1.trans ht.2) continuousOn_const ht
+    (stationary_arc τ) (shear_after_kick τ z H) (shear_jump τ z)
+  simpa only [unit_primitive, shear_observable] using result
+
 end APulso.Example

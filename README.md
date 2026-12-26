@@ -16,10 +16,11 @@ the action already spent **plus** the action of the entire unforced future.
 
 [Read the short account](docs/switch-off.md) for the definitions, the signed
 balance law and the corresponding estimate on an existing forced path.
-The [mesh argument](docs/cells.md) treats cell integrals of one fixed
-continuous force in $H^5$ under a strict budget. A separate
-[stability estimate](docs/stability.md) compares cumulative impulses.
-Both arguments are on paper.
+[Replaying a jump under a continuous force](docs/continuous.md) proves
+mesh convergence in Lean given a regular path on each side of the jump.
+The [construction of a forced path](docs/cells.md) under a strict budget
+and a separate [stability estimate](docs/stability.md) for cumulative
+impulses remain on paper.
 
 ## What can we learn about the past?
 
@@ -90,6 +91,23 @@ convergence for each fixed replay. Run `python3 -B examples/clock_gap.py`
 to see why asking for uniformity over kicks can be too strong when
 rounding the insertion time.
 
+## Does a continuous force give the same replay?
+
+**Yes, given a regular solution before and after the jump.** Integrate
+a continuous projected $H^5$ force over each cell and deliver its impulse
+at the right endpoint. Insert one extra kick at the exact requested time.
+Even when the jump falls inside a cell, [the fresh terminal reading](docs/continuous.md)
+converges with error at most a constant times the maximum cell length.
+The constant can depend on the chosen intervention.
+
+This verifies all three inputs to the limit theorem. With the common
+action modulus and reserve, [one finite message](docs/continuous.md#a-message-before-the-question)
+works for every late intervention admitting a regular continuation.
+
+Run `python3 -B examples/forced_replay.py` to compare mesh replays
+with a continuously sustained shear. The jump lies strictly inside
+a cell on every displayed grid.
+
 ## See it happen
 
 Run these from the repository root with Python 3.6 or later. They use
@@ -142,7 +160,7 @@ The names below are in the `APulso` namespace.
 | [Pulse.lean](APulso/Pulse.lean) | `History.balance` sums signed jumps. `History.variation_le_cost` bounds their total variation. |
 | [Budget.lean](APulso/Budget.lean) | `History.switchOff` bounds the unforced tail. `ForcedOn.increment` and `ForcedOn.switchOff` work along a supplied regular path. |
 | [Limits.lean](APulso/Limits.lean) | Given converging endpoints with positive limiting $G$, `History.tendsto_iff_action` relates convergence of $Q$ to convergence of action. `History.limit_bound` uses the limiting price. |
-| [RestoreShear.lean](examples/RestoreShear.lean) | `Example.restore` and `Example.stationary` check one restoration and the limiting forced equation. |
+| [RestoreShear.lean](examples/RestoreShear.lean) | `Example.restore` and `Example.stationary` check one restoration and the limiting forced equation. `Example.edited_shear_tendsto` gives the exact limit after a jump. |
 | [Response.lean](APulso/Response.lean) and [Observation.lean](APulso/Observation.lean) | `History.future_eq_iff` characterizes future agreement. `History.recover_iff` gives the criterion for recovering earlier facts. |
 | [Shear.lean](APulso/Shear.lean) and [ShearHistory.lean](APulso/ShearHistory.lean) | `Shear.wave_flow` identifies the full unforced field. `Shear.execute` realizes a whole schedule. |
 | [ActionLoop.lean](examples/ActionLoop.lean) | `Example.loop` and `Example.short_loop` check the three-kick histories. |
@@ -164,12 +182,17 @@ The names below are in the `APulso` namespace.
 | [WindowMemory.lean](APulso/WindowMemory.lean) and [Concentration.lean](APulso/Concentration.lean) | `History.controlled_memory` answers every late kick and mark. `History.concentration_of_no_memory` proves the necessity of concentration for failure. |
 | [Physical.lean](APulso/Physical.lean) and [ClockGap.lean](APulso/ClockGap.lean) | `physical_reader` allows arbitrary times. `Modes.clock_gap` quantifies the error of rounding to the terminal time. |
 | [Pointwise.lean](APulso/Pointwise.lean) | `limit_reader` passes the result to pointwise limits of the edited answers given convergence of the original endpoint and action. |
+| [Primitive.lean](APulso/Primitive.lean) and [MeshBudget.lean](APulso/MeshBudget.lean) | `Primitive.increment` identifies the integrated force in every row. `Mesh.replay_budget` realizes every partition under the integrated budget. |
+| [Track.lean](APulso/Track.lean) and [EditedMesh.lean](APulso/EditedMesh.lean) | `Tracks.append` composes joint velocity and discount estimates. `Mesh.straddling` handles the cell containing the jump. |
+| [MeshLimit.lean](APulso/MeshLimit.lean) and [Observations.lean](APulso/Observations.lean) | `Mesh.edited_tendsto` proves convergence of fresh readings. `Mesh.replay_tendsto` also gives the terminal field and action. `Mesh.observations` covers the original action at every clock. |
+| [ContinuousMemory.lean](APulso/ContinuousMemory.lean) | `continuous_reader` serves all regular replays with one word per continuously forced run. |
 
 To inspect the statements and axioms, run
 
 ```sh
 lake env lean --stdin <<'EOF'
 import ActionLoop
+import RestoreShear
 #check APulso.History.balance
 #check APulso.History.switchOff
 #check APulso.Example.short_loop
@@ -193,6 +216,11 @@ import ActionLoop
 #check APulso.physical_reader
 #check APulso.Modes.clock_gap
 #check APulso.limit_reader
+#check APulso.Mesh.track_edited
+#check APulso.Mesh.edited_tendsto
+#check APulso.Mesh.replay_tendsto
+#check APulso.continuous_reader
+#check APulso.Example.edited_shear_tendsto
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -209,6 +237,10 @@ import ActionLoop
 #print axioms APulso.Modes.return_concentration
 #print axioms APulso.Modes.clock_gap
 #print axioms APulso.limit_reader
+#print axioms APulso.Mesh.edited_tendsto
+#print axioms APulso.Mesh.replay_tendsto
+#print axioms APulso.continuous_reader
+#print axioms APulso.Example.edited_shear_tendsto
 EOF
 ```
 
@@ -218,9 +250,10 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-For a fixed continuous force, do [cell-integral schedules](docs/cells.md)
-give the same switch-off answer in the limit after an extra kick at
-any prescribed time? Start with [the cell containing the jump](docs/window.md#the-next-question).
+Can we [construct the required regular paths](docs/continuous.md#what-remains)
+from the continuous force and the strict budget alone? Start with the
+[common $\dot H^3$ bound](docs/cells.md#a-bound-common-to-all-partitions)
+for all partitions.
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

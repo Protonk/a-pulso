@@ -4,13 +4,15 @@ The [short shear loop](action-loop.md) concentrates action on finer and
 finer time scales. Does this still happen when every subdivision integrates
 **the same force**? Here is a paper proof for the continuous inputs of the
 [opening note](switch-off.md), using its notation for $B$, $W_j$ and $G$.
-The Lean results used below concern
-individual coasts and finite histories. The mesh argument is analytic.
+This note aims to construct the limiting path and prove convergence
+in $\dot H^3$. Those steps remain on paper.
 
-For the separate question of replaying an extra kick at a prescribed
-time, [the pointwise limit theorem](window.md#a-limit-at-a-fixed-horizon)
-specifies which convergences would transfer the finite memory result.
-This note treats the original schedule.
+The [checked mesh comparison](continuous.md) starts with a supplied
+regular path. It proves convergence of the terminal field in $W_{-1}$,
+action and switch-off readings, including after an extra kick inside
+a cell. [Mesh.realize_mass](../APulso/MeshBudget.lean) also proves
+attainment of all partitions under the budget below without any
+supplied forced path.
 
 ## Claim
 

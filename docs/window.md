@@ -201,12 +201,10 @@ cell length tend to zero.
 converge, independently of the partitions, to the result of jumping
 by $d$ at $t$ and continuing with the same force until $T$?**
 
-Begin with a supplied regular path on each side of the jump. Keep
-$t$ exact, even inside a cell. Splitting that coast leaves the old
-cell impulse at its scheduled endpoint. Moving part of that impulse
-to $t$ would require its own comparison. The [mesh argument](cells.md)
-for the original run is on paper. The first verification target is
-the three convergences above for these specified paths, including
-the cell straddling $t$. A class of forces also needs a shared action
-modulus. The limit theorem supplies the memory conclusion once these
-hypotheses are available.
+**Yes, given regular paths on either side.** [The mesh comparison](continuous.md)
+proves all three convergences. Splitting the coast leaves the old
+cell impulse at its scheduled endpoint. Subtracting the same pending
+impulse on either side of the jump preserves its size and timing.
+[The resulting reader](../APulso/ContinuousMemory.lean) works for every
+available regular continuation. Constructing such paths from the
+force and budget alone is the [next verification problem](continuous.md#what-remains).

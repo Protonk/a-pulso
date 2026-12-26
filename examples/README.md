@@ -60,3 +60,16 @@ to prove $0<Q_1^{-}-Q_1^{+}\le 3p_1\delta$ for any $h>0$.
 `APulso.Example.stationary` verifies the limiting equation and unit price
 rate at the level of signed Fourier rows. The mesh limit above is an
 analytic calculation for this shear.
+
+## A prescribed jump under the same force
+
+Run `python3 -B examples/forced_replay.py`. The unit force now
+delivers its actual cell integral, a kick of amplitude $h$ at the end
+of each cell of length $h$. An extra increment $z=-1/24$ arrives at
+$\tau=1/24$ while the force keeps acting until $H=1/8$.
+
+The continuous amplitude after the jump is $1+ze^{-(t-\tau)}$.
+[Example.edited_shear_tendsto](RestoreShear.lean) checks convergence
+to the corresponding fresh $G$ for any vanishing mesh. The
+[calculation](../docs/continuous.md#try-it) compares field, action
+and reading errors on grids whose nodes all miss $\tau$.
