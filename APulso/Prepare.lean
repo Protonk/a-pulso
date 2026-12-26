@@ -187,20 +187,26 @@ private theorem action {C : ℝ} (pos : 0 < T) (x v : State)
 end Preparation
 open Preparation
 
-/-- Reach a given trigonometric polynomial from rest in arbitrarily
-little time, with a continuous projected force that starts and ends
-at zero. The integrated inverse-frequency mass is at most that of
-one kick plus the chosen allowance. Every row absent from both the
-target and its unforced derivative stays absent throughout. -/
-theorem prepare {x : State} (hx : FiniteField x) {ε : ℝ} (he : 0 < ε) :
+/-- The vector field is H⁵-valued and continuous on the plane of
+the target and its unforced tangent. -/
+def Preparable (x : State) : Prop :=
+  ∃ v : State, v.val = vectorField 1 x.val ∧ ∃ F : ℝ × ℝ → State,
+    (∀ p, (F p).val = vectorField 1 (p.1 • x.val + p.2 • v.val)) ∧
+    Continuous (fun p => hilbert5 (F p))
+
+theorem FiniteField.preparable {x : State} (hx : FiniteField x) : Preparable x := by
+  obtain ⟨v,hv,h⟩ := hx.field
+  exact ⟨v,hv,hx.continuous_field h⟩
+
+/-- Reach a target in arbitrarily little time along its tangent plane. -/
+theorem Preparable.prepare {x : State} (hx : Preparable x) {ε : ℝ} (he : 0 < ε) :
     ∃ T : ℝ, 0 < T ∧ T < ε ∧ ∃ u g : ℝ → State,
       u 0 = Modes.still ∧ u T = x ∧ g 0 = Modes.still ∧ g T = Modes.still ∧
       ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 T) ∧ Arc u (fun t => (g t).val) 0 T ∧
       (∫ t in 0..T, minusOne (g t).val) ≤ minusOne x.val + ε ∧
       (∫ t in 0..T, wiener (u t).val ^ 2) ≤ ε ∧
       ∀ k, x.val k = 0 → vectorField 1 x.val k = 0 → ∀ t ∈ Icc 0 T, (u t).val k = 0 := by
-  obtain ⟨v,hv,finite⟩ := hx.field
-  obtain ⟨F,law,cv⟩ := hx.continuous_field finite
+  obtain ⟨v,hv,F,law,cv⟩ := hx
   obtain ⟨C,nn,control⟩ := uniform x v cv
   obtain ⟨T,pos,small⟩ := exists_between (show 0 < min 1 (ε/(C+1)) by positivity)
   obtain ⟨short,cost⟩ := lt_min_iff.mp small
@@ -214,6 +220,20 @@ theorem prepare {x : State} (hx : FiniteField x) {ε : ℝ} (he : 0 < ε) :
   · exact (action pos x v (fun t ht => (cap t ht).2)).trans spent
   · intro k empty flat t _
     exact hidden empty (by rw [hv,flat]) T t
+
+/-- Reach a given trigonometric polynomial from rest in arbitrarily
+little time, with a continuous projected force that starts and ends
+at zero. The integrated inverse-frequency mass is at most that of
+one kick plus the chosen allowance. Every row absent from both the
+target and its unforced derivative stays absent throughout. -/
+theorem prepare {x : State} (hx : FiniteField x) {ε : ℝ} (he : 0 < ε) :
+    ∃ T : ℝ, 0 < T ∧ T < ε ∧ ∃ u g : ℝ → State,
+      u 0 = Modes.still ∧ u T = x ∧ g 0 = Modes.still ∧ g T = Modes.still ∧
+      ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 T) ∧ Arc u (fun t => (g t).val) 0 T ∧
+      (∫ t in 0..T, minusOne (g t).val) ≤ minusOne x.val + ε ∧
+      (∫ t in 0..T, wiener (u t).val ^ 2) ≤ ε ∧
+      ∀ k, x.val k = 0 → vectorField 1 x.val k = 0 → ∀ t ∈ Icc 0 T, (u t).val k = 0 := by
+  exact hx.preparable.prepare he
 
 end
 end APulso.Slice

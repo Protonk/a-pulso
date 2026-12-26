@@ -68,11 +68,11 @@ structure Moment (m : ℕ) (r H : ℝ) (x : State) (u g : ℝ → State) : Prop 
   quiet : ∀ n ≤ m, iteratedDeriv n (reading H u) 0 = 0
   derivatives : ∀ n < m, HasDerivAt (iteratedDeriv n (reading H u)) 0 0
 
-theorem Quiet.interior_near (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
+theorem Quiet.prepared_near (hx : Quiet m x) (hm : 1 ≤ m) (ready : Preparable x)
     (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) {ε : ℝ} (he : 0 < ε) :
     ∃ u g, Moment m r H x u g ∧ arcAction u H ≤ ε := by
   obtain ⟨u,g,rest,finish,on,off,cg,hu,cost,spent,hidden⟩ :=
-    prepare_at finite pos (lt_min (show 0 < r/3 by positivity) he)
+    ready.prepare_at pos (lt_min (show 0 < r/3 by positivity) he)
   let v := PeriodicIVP.flow.value x
   let w := release H u v
   let f := release H g (fun _ => Modes.still)
@@ -109,6 +109,11 @@ theorem Quiet.interior_near (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteFiel
       exact fun t ht => congrArg (fun z : State => minusOne z.val) (source t ht.2)
     rw [eq]
     linarith only [cost,size,min_le_left (r/3) ε]
+
+theorem Quiet.interior_near (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
+    (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) {ε : ℝ} (he : 0 < ε) :
+    ∃ u g, Moment m r H x u g ∧ arcAction u H ≤ ε := by
+  exact hx.prepared_near hm finite.preparable hr size pos he
 
 theorem Quiet.interior (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
     (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) :

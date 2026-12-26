@@ -60,7 +60,7 @@ private theorem rest_arc (T : ℝ) :
   exact (hasDerivAt_const t (0:CVec)).hasDerivWithinAt
 
 /-- Continuous preparation at a prescribed positive clock. -/
-theorem prepare_at {x : State} (hx : FiniteField x) (hH : 0 < H) {ε : ℝ} (he : 0 < ε) :
+theorem Preparable.prepare_at {x : State} (hx : Preparable x) (hH : 0 < H) {ε : ℝ} (he : 0 < ε) :
     ∃ u g : ℝ → State,
       u 0 = Modes.still ∧ u H = x ∧ g 0 = Modes.still ∧ g H = Modes.still ∧
       ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 H) ∧ Arc u (fun t => (g t).val) 0 H ∧
@@ -68,7 +68,7 @@ theorem prepare_at {x : State} (hx : FiniteField x) (hH : 0 < H) {ε : ℝ} (he 
       (∫ t in 0..H, wiener (u t).val ^ 2) ≤ ε ∧
       ∀ k, x.val k = 0 → vectorField 1 x.val k = 0 → ∀ t ∈ Icc 0 H, (u t).val k = 0 := by
   obtain ⟨T,pos,short,u,g,start,finish,on,off,cg,arc,cost,action,hidden⟩ :=
-    prepare hx (lt_min he hH)
+    hx.prepare (lt_min he hH)
   let d := H-T
   have hd : 0 ≤ d := sub_nonneg.mpr (short.trans_le (min_le_right _ _)).le
   have le : d ≤ H := sub_le_self _ pos.le
@@ -91,6 +91,16 @@ theorem prepare_at {x : State} (hx : FiniteField x) (hH : 0 < H) {ε : ℝ} (he 
   · rw [waiting start early,Modes.still_val]; rfl
   rw [waited late]
   exact hidden k empty flat _ ⟨sub_nonneg.mpr late,(sub_le_sub_right ht.2 d).trans_eq eq⟩
+
+/-- Continuous preparation at a prescribed positive clock. -/
+theorem prepare_at {x : State} (hx : FiniteField x) (hH : 0 < H) {ε : ℝ} (he : 0 < ε) :
+    ∃ u g : ℝ → State,
+      u 0 = Modes.still ∧ u H = x ∧ g 0 = Modes.still ∧ g H = Modes.still ∧
+      ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 H) ∧ Arc u (fun t => (g t).val) 0 H ∧
+      (∫ t in 0..H, minusOne (g t).val) ≤ minusOne x.val + ε ∧
+      (∫ t in 0..H, wiener (u t).val ^ 2) ≤ ε ∧
+      ∀ k, x.val k = 0 → vectorField 1 x.val k = 0 → ∀ t ∈ Icc 0 H, (u t).val k = 0 := by
+  exact hx.preparable.prepare_at hH he
 
 end
 end APulso.Slice
