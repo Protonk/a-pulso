@@ -17,7 +17,8 @@ import APulso.Pointwise
 import APulso.Reciprocity
 import APulso.Repair
 import APulso.ShearAccuracy
-import APulso.SignalReturn
+import APulso.SignalHistory
+import APulso.SignalRecord
 import APulso.Signs
 import APulso.Terminal
 import APulso.Uniform
