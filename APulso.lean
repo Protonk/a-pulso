@@ -1,8 +1,10 @@
 import APulso.Budget
+import APulso.Catalogue
 import APulso.Limits
 import APulso.Menu
 import APulso.Reciprocity
 import APulso.Repair
+import APulso.ShearAccuracy
 import APulso.Signs
 
 /-! Lifetime estimates, future equivalence and recovery from marked interventions. -/
