@@ -1,7 +1,7 @@
 import APulso.ActionModulus
 import APulso.Background
 import APulso.Budget
-import APulso.CarryRows
+import APulso.CarrySignal
 import APulso.CarryLipschitz
 import APulso.Catalogue
 import APulso.ClockGap
@@ -9,6 +9,7 @@ import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
 import APulso.DriftSolution
+import APulso.EraseCrossing
 import APulso.EraseUnique
 import APulso.FeedbackReplay
 import APulso.FiniteKicks

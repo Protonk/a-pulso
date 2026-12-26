@@ -43,7 +43,7 @@ end Wave
 
 namespace Nine
 
-private theorem cosine_cont (p : Wave.Mode) {a : ℝ → ℝ} (ca : Continuous a) :
+theorem cosine_cont (p : Wave.Mode) {a : ℝ → ℝ} (ca : Continuous a) :
     Continuous (fun t => hilbert5 (Wave.cosine p (a t))) := by
   apply (ca.smul (continuous_const (y := hilbert5 (Wave.cosine p 1)))).congr
   intro t
