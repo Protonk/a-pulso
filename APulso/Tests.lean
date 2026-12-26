@@ -7,28 +7,7 @@ namespace APulso
 open Toromi Toromi.GlobalControl Toromi.Lifetime Toromi.SuccessorProcedure Set
 noncomputable section
 
-structure StableTest (φ : State → ℝ) : Prop where
-  range : ∀ a, φ a ∈ Icc (0:ℝ) 1
-  lip : ∀ a b : State, |φ a - φ b| ≤ 3 * minusOne (a.val - b.val)
-
 variable {φ : State → ℝ} {g u : ℝ → State} {s t H : ℝ}
-
-theorem stable_one : StableTest (fun _ => 1) :=
-  ⟨fun _ => ⟨zero_le_one,le_rfl⟩, fun a b => by
-    rw [sub_self, abs_zero]
-    exact mul_nonneg (by norm_num) (minusOne_nonneg _)⟩
-
-theorem stable_payoff (tail : List Instruction) : StableTest (payoff tail) :=
-  ⟨payoff_mem tail,payoff_lipschitz tail⟩
-
-theorem stable_observable : StableTest observable := by
-  simpa only [show payoff [] = observable from funext (fun _ => by rw [payoff])]
-    using stable_payoff []
-
-theorem StableTest.kick (test : StableTest φ) (d : State) :
-    StableTest (fun a => φ (addKick a d)) := by
-  refine ⟨fun a => test.range _, fun a b => ?_⟩
-  simpa only [addKick,add_sub_add_right_eq_sub] using test.lip (addKick a d) (addKick b d)
 
 theorem StableTest.bound (test : StableTest φ) (g : ℝ → State) (st : s ≤ t) (a : State) :
     forcedValue g s t φ a ∈ Icc (0:ℝ) 1 := by

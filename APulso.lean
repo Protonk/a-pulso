@@ -39,6 +39,7 @@ import APulso.ReleasePrice
 import APulso.Repair
 import APulso.ReversalExample
 import APulso.ScaleBounds
+import APulso.ScheduleBudget
 import APulso.ShearAccuracy
 import APulso.SignalHistory
 import APulso.SignalRecord

@@ -79,7 +79,8 @@ One can also plan ahead.
 If $3\sum_i W_{-1}(d_i)<G(a)$, **every** prescribed finite sequence
 of nonnegative coast lengths and these kicks is feasible. Indeed $p_i\le1$,
 so every constructed prefix, starting with the empty one, has positive
-margin and can take the next coast. This induction is a paper corollary.
+margin and can take the next coast. [The advance guarantee](../APulso/ScheduleBudget.lean) proves this by
+induction, including zero-length coasts and consecutive kicks.
 
 ## When a forced path is given
 
