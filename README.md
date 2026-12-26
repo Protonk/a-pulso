@@ -239,7 +239,9 @@ a hidden direction in the fresh $G$ even after an unforced wait.
 
 Keep the same class of three-kick returns. Give the reader a kick
 budget $0<r\le1/24$ in $W_{-1}$. No finite message guarantees error
-$r^2/100000$ in $G$ for every kick in that budget.
+$r^2/100000$ in $G$ for every kick in that budget. This remains
+true at [any fixed horizon](APulso/FixedHorizon.lean) if the fluid
+may wait at rest before the first kick.
 At error $16r^2$ one constant answer works. The precise threshold
 is open. Run `python3 -B examples/terminal.py` to check the bounds
 on five directions using rational arithmetic.

@@ -28,6 +28,17 @@ unforced future is global. The question concerns its quantitative value.
 [`Modes.fresh_scale`](../APulso/Terminal.lean) checks both statements
 for this same experiment. The constants leave a large interval open.
 
+**Fixing the horizon.** Choose $H>0$ before the message width. Allow
+a visible coast at rest before the first kick. For each return of
+duration $2h\le H$, put the wait $H-2h$ first. The kicks now fall at
+$H-2h,H-h,H$. Every mark shifts by the same amount within each family
+of matching histories. The added coast costs zero action and the edit
+after the second kick still sees the whole second coast. The new cut
+is 4, counting the initial wait. A reader at this fixed $H$ would
+therefore work on the original family of duration at most $H$.
+[`Modes.no_fresh_memory_at`](../APulso/FixedHorizon.lean) rules this
+out at the same fine tolerance. The query time can still vary with $h$.
+
 ## Which direction was it?
 
 Take $n$ horizontal lattice vectors $p_i=(x_i,0,z_i)$ of common length

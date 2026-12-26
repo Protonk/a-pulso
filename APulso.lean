@@ -13,6 +13,7 @@ import APulso.ExactDates
 import APulso.ExactScale
 import APulso.FeedbackReplay
 import APulso.FiniteKicks
+import APulso.FixedHorizon
 import APulso.ForceMemory
 import APulso.IndependentOrders
 import APulso.InfiniteMoment
