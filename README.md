@@ -591,6 +591,9 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
+The [manuscript plan](PAPER-PLAN.md) sets out the mathematical argument,
+the first proof handoff and the two sections reserved for later work.
+
 [What sets the constant?](docs/coalescing.md#what-sets-the-constant)
 For $m$ dates collapsing to one positive time at spacing $h$, does
 the optimal scale divided by $h^{m-1}$ converge?
