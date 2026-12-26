@@ -10,7 +10,8 @@ namespace APulso.Arc
 open Toromi Toromi.Lifetime Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure Set
 noncomputable section
 
-private theorem dissipation (v u : State) :
+/-- The difference of two weighted H³ fields dissipates the H² difference. -/
+theorem dissipation (v u : State) :
     HasSum (fun k => length k ^ 2 * ‖weighted 2 (v.val - u.val) k‖ ^ 2)
       (‖hilbert3 v - hilbert3 u‖ ^ 2) := by
   have h : HasSum (fun k => ‖(hilbert3 v - hilbert3 u) k‖ ^ 2)
@@ -37,7 +38,8 @@ private theorem product_diff (x y : MildState.State) :
   exact (norm_add_le _ _).trans ((add_le_add
     (product_bound (x-y) x) (product_bound y (x-y))).trans_eq (by ring))
 
-private theorem difference_cost (v u : State) (S : Finset Lattice) :
+/-- H² cost of the nonlinear difference on any finite set of rows. -/
+theorem difference_cost (v u : State) (S : Finset Lattice) :
     (∑ k ∈ S, ‖weighted 2 (bilinear v.val v.val - bilinear u.val u.val) k‖ ^ 2) ≤
       (64 * (‖hilbert3 v‖ + ‖hilbert3 u‖)) ^ 2 * ‖hilbert3 v - hilbert3 u‖ ^ 2 := by
   let x := Forced.lower (Primitive.encode v)
@@ -71,7 +73,8 @@ private theorem add_cost (a b : Lattice → CVec) (S : Finset Lattice) :
   apply (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le _ _) 2).trans
   nlinarith only [sq_nonneg (‖a k‖ - ‖b k‖)]
 
-private theorem difference_law (hu : Arc u f s t) (hv : Arc v g s t)
+/-- Row equation for the H² difference with arbitrary applied forces. -/
+theorem difference_law (hu : Arc u f s t) (hv : Arc v g s t)
     {x : ℝ} (hx : x ∈ Ico s t) (k : Lattice) :
     HasDerivWithinAt (fun y => weighted 2 ((v y).val - (u y).val) k)
       ((-(length k ^ 2)) • weighted 2 ((v x).val - (u x).val) k +
