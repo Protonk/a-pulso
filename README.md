@@ -109,6 +109,25 @@ can survive in the discount alone.
 
 Run `python3 -B examples/switch_record.py` for both experiments.
 
+## What if the controller leaves transport alone?
+
+**The sign comes back through another mode.** Keep only the force
+along the original shear. With the same small transverse kick, two
+opposite shears now reach zero amplitude together *before* the
+unedited merger. They cross and exchange signs. The two forces vanish
+at the crossing, and the signs still reverse if we disconnect the
+controller at that instant.
+
+The signed mode that proves the fields differ also supplies the term
+that drives the reversal. The two action profiles and fresh $G$
+profiles agree all along. [Switch off at the crossing](docs/reversal.md)
+gives the theorem, the construction of both replays, and a necessary
+condition for a first merger at any kick size.
+
+Run `python3 -B examples/reversal.py` to estimate how early they cross.
+[Lean checks the example](APulso/ReversalExample.lean) with a kick of
+$1/128$.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -294,6 +313,9 @@ The names below are in the `APulso` namespace.
 | [LossBarrier.lean](APulso/LossBarrier.lean) and [LossArc.lean](APulso/LossArc.lean) | `Arc.backward_unique` rules out a merger with a common prescribed force. `Arc.collision_cost` gives a necessary condition for merger. |
 | [LossTransport.lean](APulso/LossTransport.lean) and [LossPrecision.lean](APulso/LossPrecision.lean) | `History.events_backward` identifies the start from the signed schedule and endpoint. `Shear.coast_fading` exhibits loss of precision. |
 | [FeedbackReplay.lean](APulso/FeedbackReplay.lean) and [LiveTilt.lean](APulso/LiveTilt.lean) | `Feedback.recorded_vs_live` compares recorded commands to a live controller. `Feedback.Live.tilt_iff` and `tilt_weight_iff` locate the two thresholds for tilted kicks. |
+| [DriftSolution.lean](APulso/DriftSolution.lean) and [TransportLoop.lean](APulso/TransportLoop.lean) | `Feedback.drift_solution` solves the scalar problem. `Feedback.Reserve.evolve` closes the loop and certifies positive fresh readings. |
+| [EraseUnique.lean](APulso/EraseUnique.lean) and [EraseMeeting.lean](APulso/EraseMeeting.lean) | `Feedback.Evolves.unique` gives forward uniqueness, and `first_contact_silent` requires a joint zero at a merger. |
+| [Reversal.lean](APulso/Reversal.lean) and [CrossingCoast.lean](APulso/CrossingCoast.lean) | `Feedback.reversal` gives the common crossing and equal scalar records. `Feedback.Reversal.switch` cuts the force at the crossing. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -367,6 +389,10 @@ import RestoreShear
 #check APulso.Arc.backward_of_cost
 #check APulso.Feedback.recorded_vs_live
 #check APulso.Feedback.Live.tilt_weight_iff
+#print APulso.Feedback.Reversal
+#check APulso.Feedback.Evolves.merger_requires_silence
+#check APulso.Feedback.Reversal.recovers
+#check APulso.Feedback.Reversal.switch
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -428,6 +454,16 @@ import RestoreShear
 #print axioms APulso.Feedback.Live.unique
 #print axioms APulso.Feedback.Live.tilt_iff
 #print axioms APulso.Feedback.Live.tilt_weight_iff
+#print axioms APulso.Feedback.Evolves.unique
+#print axioms APulso.Feedback.Evolves.first_contact_silent
+#print axioms APulso.Feedback.Reserve.evolve
+#print axioms APulso.Feedback.carry_accuracy
+#print axioms APulso.Feedback.carry_symmetry
+#print axioms APulso.Feedback.reversal
+#print axioms APulso.Feedback.Reversal.recovers
+#print axioms APulso.Feedback.Reversal.visible
+#print axioms APulso.Feedback.Reversal.switch
+#print axioms APulso.Feedback.example_reversal
 EOF
 ```
 
@@ -445,8 +481,9 @@ from the terminal sine measurement at accumulating kick amplitudes.
 Equivalently, does agreement at the switch predict
 [agreement after coasting](docs/coast-record.md#the-remaining-single-clock-problem)?
 
-Can a controller that [acts only on the original shear](docs/information-loss.md#what-does-the-cancellation-buy)
-erase its sign before a transverse kick carries it to another mode?
+[How early do the shears cross?](docs/reversal.md#how-early-does-the-crossing-occur)
+A logarithmic factor appears in the numerical experiment. Can the direct
+heat response at the original merger date predict its coefficient?
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

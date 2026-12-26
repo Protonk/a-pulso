@@ -204,10 +204,9 @@ proved in Lean.
 Remove the compensating term and leave only $F$ running. The original
 paths and commands are unchanged. Can the horizontal kick transport
 the sign into another row **before** the controller extinguishes the
-measured amplitude? The scalar equation now receives the projection of
-$B(u,u)$. Start with the equation for the driven rows in
-[RowSystem](../APulso/RowSystem.lean) and the decreasing drift in
-[LossFeedback](../APulso/LossFeedback.lean). One would need to justify
-existence through the merger region and control the effect of those
-rows on the measured amplitude. Neither the frozen replay nor the
-compensated calculation settles this case.
+measured amplitude?
+
+**Yes.** [Switch off at the crossing](reversal.md) constructs both
+replays through the original merger date. The receiving row sends
+the two measured amplitudes through zero in opposite directions,
+even if we disconnect the controller at their simultaneous zero.
