@@ -81,9 +81,9 @@ private def defect (z : ℤ → ℝ → ℂ) (r : ℝ) (a b : ℤ → ℂ) (s : 
 
 private theorem residual (hz : Current z (wind r a) 1)
     (init : ∀ j, z j 0 = r * grad b j) (ha : Rapid a) (hb : Rapid b)
-    (sep : Apart a b) (t : ℝ) :
+    (t : ℝ) :
     let v s := z 0 s - lead r a b s
-    ContinuousOn v (Icc 0 t) ∧ z 0 0 - lead r a b 0 = 0 ∧ ∀ s ∈ Ico 0 t,
+    ContinuousOn v (Icc 0 t) ∧ z 0 0 = 0 ∧ ∀ s ∈ Ico 0 t,
       HasDerivWithinAt v (-((1:ℝ):ℂ) * v s + defect z r a b s) (Ici s) s := by
   let v s := z 0 s - lead r a b s
   let d s := mix (wind r a) (fun j => z j s) 0 s - mix (wind r a) (free r b s) 0 s
@@ -96,7 +96,7 @@ private theorem residual (hz : Current z (wind r a) 1)
     ((hz.cont 0).mono Icc_subset_Ici_self).sub
       ((show Continuous (fun t => Complex.I * (r:ℂ)^2 / 2 * damp 1 t) by
         unfold damp; fun_prop).continuousOn.mul ((cont ha hb).mono Icc_subset_Ici_self))
-  exact ⟨c,by simp [lead,init,grad,start sep],law⟩
+  exact ⟨c,by simp [init,grad],law⟩
 
 /-- The leading term captures the actual mean with an explicit error
 of order r³, at every frequency scale in the two profiles. -/
@@ -105,19 +105,20 @@ theorem error (hz : Current z (wind r a) 1)
     (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) * t ≤ 1/2) :
     ‖z 0 t - lead r a b t‖ ≤
       r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b) * t^2) := by
-  obtain ⟨c,start0,law⟩ := residual hz init ha hb sep t
+  obtain ⟨c,start0,law⟩ := residual hz init ha hb t
   have e := damped zero_le_one ht c law
     (fun s hs => remainder hz init hr hb small (show s ∈ Icc 0 t from ⟨hs.1,hs.2.le⟩))
-  rw [start0,mul_zero,sub_zero] at e
+  rw [start0,show lead r a b 0 = 0 by simp [lead,start sep],sub_zero,mul_zero,sub_zero] at e
   exact e.trans_eq (by ring)
 
 
-/-- Uniform in time even after division by the longitudinal heat
-factor. The extra decay comes from the wind's missing constant mode. -/
-theorem uniform_error (hz : Current z (wind r a) 1)
+/-- The mean starts at zero even when the primitive overlap does not.
+Subtract the freely decaying initial overlap. The wind's missing
+constant mode keeps the rescaled error uniform for all time. -/
+theorem uniform_error_from_start (hz : Current z (wind r a) 1)
     (init : ∀ j, z j 0 = r * grad b j) (hr : 0 ≤ r) (ha : Rapid a) (hb : Rapid b)
-    (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) ≤ 1/2) :
-    ‖z 0 t - lead r a b t‖ ≤
+    (ht : 0 ≤ t) (small : r * Current.mass (grad a) ≤ 1/2) :
+    ‖z 0 t - (lead r a b t - damp 1 t * lead r a b 0)‖ ≤
       r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b)) * Real.exp (-t) := by
   let A := Current.mass (wind r a)
   let B := r * Current.mass (grad b)
@@ -129,7 +130,7 @@ theorem uniform_error (hz : Current z (wind r a) 1)
     intro j
     rw [init,norm_mul,Complex.norm_real,Real.norm_of_nonneg hr]
     exact mul_le_mul_of_nonneg_left (one_le_mass hb.grad _) hr
-  obtain ⟨c,start0,law⟩ := residual hz init ha hb sep t
+  obtain ⟨c,start0,law⟩ := residual hz init ha hb t
   have e := driven le_rfl ht c law (show 0 ≤ A * (A * (2*B)) by positivity)
   have bound (s : ℝ) (hs : s ∈ Ico 0 t) :
       ‖defect z r a b s‖ ≤ Real.exp (-s) * (A * (A * (2*B)) * Real.exp (-s)) := by
@@ -143,10 +144,29 @@ theorem uniform_error (hz : Current z (wind r a) 1)
     rw [← w.tsum_sub v]
     simpa only [mix,mul_sub] using mix_decay hz.rapid zero hs.1 gap 0
   specialize e bound
-  rw [start0,mul_zero,sub_zero] at e
+  rw [start0,zero_sub,mul_neg,sub_neg_eq_add] at e
+  rw [sub_sub_eq_add_sub,add_sub_right_comm]
   apply e.trans_eq
   unfold A B
   rw [cost hr]
+  ring
+
+/-- Uniform in time even after division by the longitudinal heat
+factor. The extra decay comes from the wind's missing constant mode. -/
+theorem uniform_error (hz : Current z (wind r a) 1)
+    (init : ∀ j, z j 0 = r * grad b j) (hr : 0 ≤ r) (ha : Rapid a) (hb : Rapid b)
+    (sep : Apart a b) (ht : 0 ≤ t) (small : r * Current.mass (grad a) ≤ 1/2) :
+    ‖z 0 t - lead r a b t‖ ≤
+      r^3 * (2 * Current.mass (grad a)^2 * Current.mass (grad b)) * Real.exp (-t) := by
+  simpa only [show lead r a b 0 = 0 by simp [lead,start sep],mul_zero,sub_zero] using
+    uniform_error_from_start hz init hr ha hb ht small
+
+theorem lead_im (r t : ℝ) (a b : ℤ → ℂ) :
+    (lead r a b t).im = r^2 * (Real.exp (-t) * (overlap a b t).re / 2) := by
+  unfold lead damp
+  rw [div_eq_mul_inv,show ((2:ℂ))⁻¹ = (((2:ℝ)⁻¹:ℝ):ℂ) by norm_num,← Complex.ofReal_pow]
+  simp only [Complex.mul_im,Complex.mul_re,Complex.I_re,Complex.I_im,Complex.ofReal_re,
+    Complex.ofReal_im,neg_mul,one_mul]
   ring
 
 /-- One amplitude suffices on the entire set of times with the given
@@ -171,13 +191,7 @@ theorem visible_uniform (ha : Rapid a) (hb : Rapid b) (sep : Apart a b)
     uniform_error hz init rp.le ha hb sep ht h1.le
   have gap := (abs_le.mp ((Complex.abs_im_le_norm _).trans e)).1
   rw [Complex.sub_im] at gap
-  have eq : (lead r a b t).im = r^2 * (Real.exp (-t) * (overlap a b t).re / 2) := by
-    unfold lead damp
-    rw [div_eq_mul_inv,show ((2:ℂ))⁻¹ = (((2:ℝ)⁻¹:ℝ):ℂ) by norm_num,← Complex.ofReal_pow]
-    simp only [Complex.mul_im,Complex.mul_re,Complex.I_re,Complex.I_im,Complex.ofReal_re,
-      Complex.ofReal_im,neg_mul,one_mul]
-    ring
-  rw [eq] at gap
+  rw [lead_im] at gap
   have pm : 0 < r^2 * Real.exp (-t) := by positivity
   nlinarith only [gap,mul_lt_mul_of_pos_left h2 pm,mul_le_mul_of_nonneg_left pos pm.le]
 
