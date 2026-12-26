@@ -7,6 +7,7 @@ import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
 import APulso.CrossingCoast
+import APulso.DateScale
 import APulso.ExactDates
 import APulso.ExactScale
 import APulso.FeedbackReplay
