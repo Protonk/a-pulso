@@ -25,7 +25,7 @@ theorem FixedRecord.record {x : State} {t y : Fin m → ℝ}
     (w : FixedRecord B c t y x) (hc : 0 < c) : Record B t y x :=
   ⟨w.price,w.floor,w.start,w.zero,c,hc,w.values⟩
 
-private def fit (b : Fin m → Fin n → ℝ) (a : Fin m → ℝ) (i : Fin n) :=
+def fit (b : Fin m → Fin n → ℝ) (a : Fin m → ℝ) (i : Fin n) :=
   ∑ l, a l * b l i
 
 private theorem test_fit (q : Fin n → ℝ) (b : Fin m → Fin n → ℝ) (a : Fin m → ℝ) :
@@ -34,7 +34,7 @@ private theorem test_fit (q : Fin n → ℝ) (b : Fin m → Fin n → ℝ) (a : 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
 
-private theorem cargo_fit (hg : ∀ i, Band (g i)) (b : Fin m → Fin n → ℝ) (a : Fin m → ℝ) :
+theorem cargo_fit (hg : ∀ i, Band (g i)) (b : Fin m → Fin n → ℝ) (a : Fin m → ℝ) :
     minusOne (Band.combine hg (fit b a)).cargo.val ≤
       ∑ l, |a l| * minusOne (Band.combine hg (b l)).cargo.val := by
   let u (l : Fin m) := Band.combine hg (b l)
