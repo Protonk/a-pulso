@@ -15,6 +15,38 @@ noncomputable section
 
 variable {T : ℝ} {v : ℝ → State}
 
+/-- At every attained time the two reflected labels have opposite
+vertical velocities. The argument also applies before switch-off. -/
+theorem rise_mirror (hv : Transverse a (a'+a) (1/2) T 4 v)
+    (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) : rise v (π-r) t = -rise v r t := by
+  have path : Transverse a (a'+a) (1/2) t 4 v := ⟨hv.path.restrict le_rfl ht.2,hv.jump⟩
+  rw [rise_eq hv _ _ ht, rise_eq hv _ _ ht]
+  exact blue_mirror (shape path ht.1) r
+
+/-- The other half of the blue film can be recovered by reflection. -/
+theorem height_mirror (hv : Transverse a (a'+a) (1/2) T 4 v)
+    (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) :
+    blue v (π-r) t 2 = -blue v r t 2 := by
+  have e : (∫ u in (1/2:ℝ)..t, rise v (π-r) u) = -(∫ u in (1/2:ℝ)..t, rise v r u) := by
+    rw [← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_congr
+    rw [uIcc_of_le ht.1]
+    exact fun u hu => rise_mirror hv r u ⟨hu.1,hu.2.trans ht.2⟩
+  change P (1/2) * cos (π-r) + (∫ u in (1/2:ℝ)..t, rise v (π-r) u) =
+    -(P (1/2) * cos r + ∫ u in (1/2:ℝ)..t, rise v r u)
+  rw [e,cos_pi_sub]
+  ring
+
+/-- For the early cut the fresh reading at release and the fresh reading
+at the old finish use the same unforced shear with two different clocks. -/
+theorem early_readings :
+    observable (earlyFlow (1/2)) = exp (-8) ∧
+    observable (earlyFlow 1) = observable (goldFlow 1) ∧
+    observable (earlyFlow 1) = exp (-8 / exp 1) := by
+  refine ⟨?_,congrArg observable (same_velocity le_rfl).symm,gold_reading⟩
+  rw [earlyFlow,carrier_start,kick_G]
+  norm_num
+
 /-- The marker result applies to every transverse replay, including one
 already continued through an arbitrary interval after switch-off. -/
 theorem at_switch (hv : Transverse a (a'+a) (1/2) T 4 v) (ht : 1 ≤ T) :

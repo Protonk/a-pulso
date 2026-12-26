@@ -244,12 +244,15 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.early_follows
 #check APulso.Thread.same_velocity
 #check APulso.Thread.different_heights
+#check APulso.Thread.early_readings
 #check APulso.clamped_bound
 #check APulso.Nine.RowSystem.four_detect
 #check APulso.Nine.rotate_four
 #check APulso.Thread.separation
 #check APulso.Thread.shape
 #check APulso.Thread.blue_mirror
+#check APulso.Thread.rise_mirror
+#check APulso.Thread.height_mirror
 #check APulso.Thread.blue_opposite
 #check APulso.Thread.blue_coasts
 #check APulso.Thread.at_switch
@@ -265,4 +268,5 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.departure_bound
 #check APulso.Thread.lights_of_departure
 #check APulso.Thread.markers
+#check APulso.Thread.marked_window
 #check APulso.Thread.marked_coast

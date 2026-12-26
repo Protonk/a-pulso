@@ -8,7 +8,8 @@ flow to the direct response in the full, infinite system. -/
 
 namespace APulso.Thread
 open Nine Toromi Toromi.SuccessorProcedure Toromi.TorusSeries Toromi.Lifetime
-open Set Real
+open Set Real Filter
+open scoped Topology
 noncomputable section
 
 variable {T : ℝ} {q : ℝ → State}
@@ -20,6 +21,21 @@ theorem markers (hq : Transverse a (a'+a) (1/2) T 4 q) (ht : 1 ≤ T) :
     (velocity (q 1).val 2 (blue q π 1)).re < -1 := by
   have path : Transverse a (a'+a) (1/2) 1 4 q := ⟨hq.path.restrict le_rfl ht, hq.jump⟩
   exact lights_of_departure path (departure_bound path)
+
+/-- In a neighborhood of switch-off the marked *height derivatives*
+are opposite. The strict unit bound holds on both sides of the join. -/
+theorem marked_window (hq : Transverse a (a'+a) (1/2) T 4 q) (ht : 1 < T) :
+    ∀ᶠ t in 𝓝 (1 : ℝ), 1 < deriv (fun u => blue q 0 u 2) t ∧
+      deriv (fun u => blue q π u 2) t = -deriv (fun u => blue q 0 u 2) t := by
+  have left : (1/2:ℝ) < 1 := by norm_num
+  have fast := (markers hq ht.le).1
+  rw [← rise_eq hq _ _ ⟨left.le,ht.le⟩] at fast
+  have cont := (rise_cont hq 0).continuousAt (Icc_mem_nhds left ht)
+  filter_upwards [Ioo_mem_nhds left ht,cont.tendsto.eventually_const_lt fast] with t mid up
+  have inside := Ioo_subset_Icc_self mid
+  have d (r : ℝ) := ((blue_rise hq r t inside).hasDerivAt (Icc_mem_nhds mid.1 mid.2)).deriv
+  rw [d,d]
+  exact ⟨up,by simpa only [sub_zero] using rise_mirror hq 0 t inside⟩
 
 /-- Both marked particles continue in those directions on a nonempty
 interval of the unforced coast. The same replay supplies the two
