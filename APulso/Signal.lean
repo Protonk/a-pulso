@@ -130,6 +130,15 @@ theorem row_signal (base : Arc (ux a) (fun x => (ux g x).val) s H)
 written using the two positive-x rows of a real field. -/
 def test (v : State) : ℝ := -((row v 1).im + (row v (-1)).im) / 2
 
+/-- The four coefficients of the Fourier pairing with sin x cos y.
+Reality reduces this complex sum to our real test. -/
+theorem test_fourier (v : State) :
+    Complex.I / 4 * (v.val (key 1) 2 + v.val (key (-1)) 2 -
+      v.val (-(key 1)) 2 - v.val (-(key (-1))) 2) = (test v : ℂ) := by
+  rw [v.property.1.2.1, v.property.1.2.1]
+  apply Complex.ext <;> simp [conjVec, test, row]
+  ring
+
 theorem test_kick (b : ℝ) : test (kick b) = 0 := by simp [test, row, kick_flat]
 
 theorem test_x (a : ℝ → ℝ) (t : ℝ) : test (ux a t) = 0 := by simp [test, x_row]
