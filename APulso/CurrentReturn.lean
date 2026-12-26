@@ -56,7 +56,7 @@ private theorem passage (hz : Current z f a) (cap : Weighted z H L M)
     _ ≤ _ := mul_le_mul_of_nonneg_right gap (exp_pos _).le
 
 private theorem low (hz : Current z f a) (cap : Weighted z H L M)
-    (endpt : ∀ j, z j H = 0) (j : ℤ) (ht : t ∈ Icc 0 H) {c : ℝ}
+    (j : ℤ) (endpt : z j H = 0) (ht : t ∈ Icc 0 H) {c : ℝ}
     (cn : 0 ≤ c) (gap : mass f * M ≤ c * (L-(a+(j:ℝ)^2))) :
     exp (L*t) * ‖z j t‖ ≤ c := by
   let A := a+(j:ℝ)^2
@@ -89,13 +89,15 @@ private theorem high (hz : Current z f a) (cap : Weighted z H L M)
   unfold A
   linarith only [cn,h]
 
-/-- Use one weight in the gap above J² for the whole strip. The same
-source estimate controls both directions, with gain 1/J. -/
-private theorem across_gap (hz : Current z f a) (ht : 0 ≤ H)
-    (endpt : ∀ j, z j H = 0) {C : ℝ} (init : ∀ i, ‖z i 0‖ ≤ C)
-    (J : ℕ) (jp : 0 < (J:ℝ)) (large : 2 * mass f ≤ J) (j : ℤ) (hj : j.natAbs ≤ J) :
-    ‖z j 0‖ * J ≤ 2 * mass f * C := by
-  let L := a+(J:ℝ)^2+J
+/-- Place a weight δ above the rate at J, no higher than the midpoint
+of the gap. If the low rows vanish at H, their initial values are
+controlled by the initial size C of the high rows alone. -/
+theorem across_gap (hz : Current z f a) (ht : 0 ≤ H) {J : ℕ} {δ C : ℝ}
+    (endpt : ∀ i : ℤ, i.natAbs ≤ J → z i H = 0)
+    (init : ∀ i : ℤ, J < i.natAbs → ‖z i 0‖ ≤ C)
+    (large : mass f < δ) (gap : δ ≤ (J:ℝ)+1/2) (j : ℤ) (hj : j.natAbs ≤ J) :
+    ‖z j 0‖ * (δ - mass f) ≤ mass f * C := by
+  let L := a+(J:ℝ)^2+δ
   let values : Set ℝ := {v | ∃ i, ∃ s ∈ Icc 0 H, exp (L*s) * ‖z i s‖ = v}
   have bounded : BddAbove values := by
     obtain ⟨D,_,cap⟩ := hz.cap H ht
@@ -107,10 +109,11 @@ private theorem across_gap (hz : Current z f a) (ht : 0 ≤ H)
   have cap : Weighted z H L M := fun i s hs => le_csSup bounded ⟨i,s,hs,rfl⟩
   have mn : 0 ≤ M := (by positivity : 0 ≤ exp (L*0) * ‖z j 0‖).trans
     (cap j 0 (left_mem_Icc.mpr ht))
-  let c := mass f * M / J
+  let c := mass f * M / δ
   have nn := mass_nn f
+  have pos := nn.trans_lt large
   have cn : 0 ≤ c := by unfold c; positivity
-  have price : c * J = mass f * M := div_mul_cancel₀ _ jp.ne'
+  have price : c * δ = mass f * M := div_mul_cancel₀ _ pos.ne'
   have lo (i : ℤ) (h : i.natAbs ≤ J) :
       mass f * M ≤ c * (L-(a+(i:ℝ)^2)) := by
     rw [← price]
@@ -122,23 +125,19 @@ private theorem across_gap (hz : Current z f a) (ht : 0 ≤ H)
     refine csSup_le ⟨_,j,0,left_mem_Icc.mpr ht,rfl⟩ ?_
     rintro _ ⟨i,s,hs,rfl⟩
     by_cases h : i.natAbs ≤ J
-    · exact (hz.low cap endpt i hs cn (lo i h)).trans
-        (le_add_of_nonneg_right ((norm_nonneg _).trans (init i)))
+    · have cp := (norm_nonneg _).trans (init ((J:ℤ)+1) (by omega))
+      exact (hz.low cap i (endpt i h) hs cn (lo i h)).trans (le_add_of_nonneg_right cp)
     have le : (J:ℝ)+1 ≤ |(i:ℝ)| := by exact_mod_cast (show (J:ℤ)+1 ≤ |i| by rw [abs_eq_max_neg]; omega)
-    have gap : (J:ℝ) ≤ a+(i:ℝ)^2-L := by
+    have hi : δ ≤ a+(i:ℝ)^2-L := by
       unfold L
-      nlinarith only [sq_abs (i:ℝ),pow_le_pow_left₀ (by positivity) le 2]
-    exact (hz.high cap i hs cn (by linarith only [gap,jp])
-      (price.symm.le.trans (mul_le_mul_of_nonneg_left gap cn))).trans
-        (add_le_add le_rfl (init i))
-  have half : 2*c ≤ M := by
-    apply le_of_mul_le_mul_right _ jp
-    nlinarith only [price,mul_le_mul_of_nonneg_right large mn]
-  have first := hz.low cap endpt j (left_mem_Icc.mpr ht) cn (lo j hj)
+      nlinarith only [gap,sq_abs (i:ℝ),pow_le_pow_left₀ (by positivity) le 2]
+    exact (hz.high cap i hs cn (by linarith only [hi,pos])
+      (price.symm.le.trans (mul_le_mul_of_nonneg_left hi cn))).trans
+        (add_le_add le_rfl (init i (lt_of_not_ge h)))
+  have first := hz.low cap j (endpt j hj) (left_mem_Icc.mpr ht) cn (lo j hj)
   rw [mul_zero,exp_zero,one_mul] at first
-  have bound : M ≤ 2*C := by linarith only [total,half]
-  refine (mul_le_mul_of_nonneg_right first jp.le).trans (price.le.trans ?_)
-  linarith only [mul_le_mul_of_nonneg_left bound nn]
+  refine (mul_le_mul_of_nonneg_right first (sub_nonneg.mpr large.le)).trans ?_
+  linarith only [price,mul_le_mul_of_nonneg_left total nn]
 
 /-- Backward uniqueness from the whole terminal profile. No smallness
 assumption on the wind or support restriction on the cargo is needed. -/
@@ -148,12 +147,15 @@ theorem backwards (hz : Current z f a) (ht : 0 ≤ H)
   by_contra ne
   have pos := norm_pos_iff.mpr ne
   obtain ⟨J,large⟩ := exists_nat_gt
-    (max (max (j.natAbs:ℝ) (2 * mass f)) (2 * mass f * C / ‖z j 0‖))
+    (max (max (j.natAbs:ℝ) (mass f)) (mass f + mass f * C / ‖z j 0‖))
   obtain ⟨l,h⟩ := max_lt_iff.mp large
   obtain ⟨idx,wind⟩ := max_lt_iff.mp l
-  have e := hz.across_gap ht endpt (fun i => cap i 0 (left_mem_Icc.mpr ht))
-    J (lt_of_le_of_lt (by positivity) idx) wind.le j (by exact_mod_cast idx.le)
-  exact (not_lt_of_ge e) (by rw [mul_comm ‖z j 0‖]; exact (div_lt_iff₀ pos).mp h)
+  have e := hz.across_gap ht (J := J) (fun i _ => endpt i)
+    (fun i _ => cap i 0 (left_mem_Icc.mpr ht)) wind
+    (le_add_of_nonneg_right (by norm_num)) j (by exact_mod_cast idx.le)
+  exact (not_lt_of_ge e) (by
+    rw [mul_comm ‖z j 0‖]
+    exact (div_lt_iff₀ pos).mp (by linarith only [h]))
 
 end
 end APulso.Slice.Current

@@ -20,7 +20,7 @@ structure OddSines (g : ℤ → ℂ) : Prop where
 /-- The ordinary real-space horizontal velocity is -2r sin y. -/
 theorem wind (r : ℝ) : Band (fun j => (r:ℂ) * grad (tones 1 1) j) := (band 1 1).scale r
 
-private theorem multiplier (r : ℝ) :
+theorem multiplier (r : ℝ) :
     (fun p => -Complex.I * (1:ℂ) * ((r:ℂ) * grad (tones 1 1) p)) =
       Current.sineWind r := by
   funext p

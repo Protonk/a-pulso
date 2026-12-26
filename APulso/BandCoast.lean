@@ -107,12 +107,13 @@ theorem init (hf : Band f) (hg : Band g) (K : ℕ) (j : ℤ) :
   simp only [rows,PeriodicIVP.flow.initial,pair,addKick,Pi.add_apply,PiLp.add_apply,flat,
     zero_add,cargo_row]
 
-variable {hf : Band f} {hg : Band g}
-
-theorem current (live : 0 < observable (pair hf hg)) (K : ℕ) :
-    Current (rows K 1 (PeriodicIVP.flow.value (pair hf hg)))
+/-- The same row equation holds for any vertical perturbation of the
+shear. The two horizontal Fourier lines need not carry the same profile. -/
+theorem current_of_vertical (hf : Band f) (live : 0 < observable x)
+    (h : Vertical (x.val - (drift hf 0).val)) (K : ℕ) :
+    Current (rows K 1 (PeriodicIVP.flow.value x))
       (fun p => -Complex.I * K * f p) ((K:ℝ)^2) := by
-  let u := PeriodicIVP.flow.value (pair hf hg)
+  let u := PeriodicIVP.flow.value x
   have arc (H : ℝ) (hH : 0 ≤ H) : Arc u (fun _ => 0) 0 H :=
     Arc.of_coast ((exactWeight _).global_of_pos live H hH)
   refine ⟨hf.rapid.scale _,?_,?_,?_⟩
@@ -132,7 +133,7 @@ theorem current (live : 0 < observable (pair hf hg)) (K : ℕ) :
   have hu := arc (s+1) (by linarith)
   have vd := hu.vertical_difference (hf.coast _) (fun _ _ => hf.drift_plane _)
     (fun _ _ => Vertical.zero.sub Vertical.zero)
-    (by simpa only [u,PeriodicIVP.flow.initial] using gap hf hg)
+    (by simpa only [u,PeriodicIVP.flow.initial] using h)
     s ⟨hs,(lt_add_one _).le⟩
   have eq := vd.nonlinear_eq (hf.drift_plane s)
   rw [parallel,sub_zero] at eq
@@ -145,6 +146,13 @@ theorem current (live : 0 < observable (pair hf hg)) (K : ℕ) :
   simp only [vectorField,eq,add_zero,PeriodicStability.laplacian,one_smul,PiLp.add_apply,
     PiLp.smul_apply,key_sq,Nat.cast_one,mul_one,tr,Complex.real_smul,Complex.ofReal_neg,
     Complex.ofReal_add,Complex.ofReal_pow,Complex.ofReal_natCast,Complex.ofReal_intCast,rows,u]
+
+variable {hf : Band f} {hg : Band g}
+
+theorem current (live : 0 < observable (pair hf hg)) (K : ℕ) :
+    Current (rows K 1 (PeriodicIVP.flow.value (pair hf hg)))
+      (fun p => -Complex.I * K * f p) ((K:ℝ)^2) :=
+  current_of_vertical hf live (gap hf hg) K
 
 theorem only (live : 0 < observable (pair hf hg)) (ht : 0 ≤ t) :
     Only 1 (PeriodicIVP.flow.value (pair hf hg) t) := by

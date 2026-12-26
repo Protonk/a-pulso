@@ -91,6 +91,27 @@ theorem equal_neighbors (hz : Current z (sineWind r) 1) (hr : r ≠ 0) (ha : 0 �
     mul_ne_zero (ofReal_ne_zero.mpr hr) (ofReal_ne_zero.mpr (Real.exp_pos _).ne')
   exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_left pos)
 
+/-- The two symmetries used in the measurement propagate independently. -/
+theorem reflect_at (hz : Current z (sineWind r) 1)
+    (reflect : ∀ j, z (-j) 0 = (if Even j then (1:ℂ) else -1) * z j 0)
+    (ht : 0 ≤ t) (j : ℤ) :
+    z (-j) t = (if Even j then (1:ℂ) else -1) * z j t := by
+  have h : z (-j) t = signAt (-j) * z (- -j) t := by
+    apply hz.unique hz.flip_rows zero_le_one _ _ ht
+    intro k
+    rw [reflect]
+    unfold signAt
+    split <;> simp
+  simpa [signAt] using h
+
+theorem imaginary_at (hz : Current z (sineWind r) 1)
+    (imag : ∀ j, (z j 0).re = 0) (ht : 0 ≤ t) (j : ℤ) : (z j t).re = 0 := by
+  have e : z j t = -conj (z j t) := by
+    apply hz.unique hz.negate_conj zero_le_one _ _ ht
+    intro k
+    apply Complex.ext <;> simp [imag]
+  exact neg_eq_self.mp (by simpa using congrArg Complex.re e.symm)
+
 /-- Imaginary initial rows with alternating reflection symmetry include
 all odd sine profiles. For this class any open window of exact mean
 readings detects a nonzero profile. -/
@@ -100,19 +121,9 @@ theorem window (hz : Current z (sineWind r) 1) (hr : r ≠ 0)
     (ha : 0 ≤ a) (silent : ∀ t ∈ Ioo a b, (z 0 t).im = 0)
     (t : ℝ) (ht : t ∈ Ioo a b) (j : ℤ) : z j t = 0 := by
   have symm (i : ℤ) (s : ℝ) (hs : s ∈ Ioo a b) : z i s = signAt i * z (-i) s := by
-    apply hz.unique hz.flip_rows zero_le_one _ i (ha.trans hs.1.le)
-    intro k
-    rw [reflect]
-    unfold signAt
-    split <;> simp
-  have re (s : ℝ) (hs : s ∈ Ioo a b) : (z 0 s).re = 0 := by
-    have e : z 0 s = -conj (z 0 s) := by
-      apply hz.unique hz.negate_conj zero_le_one _ 0 (ha.trans hs.1.le)
-      intro k
-      apply Complex.ext <;> simp [imag]
-    exact neg_eq_self.mp (by simpa using congrArg Complex.re e.symm)
+    simpa [signAt] using hz.reflect_at reflect (ha.trans hs.1.le) (-i)
   have zero : ∀ s ∈ Ioo a b, z 0 s = 0 :=
-    fun s hs => Complex.ext (re s hs) (silent s hs)
+    fun s hs => Complex.ext (hz.imaginary_at imag (ha.trans hs.1.le) 0) (silent s hs)
   have one (s : ℝ) (hs : s ∈ Ioo a b) : z 1 s = 0 := by
     have e : z (-1) s = z 1 s := by simpa using hz.equal_neighbors hr ha zero s hs
     have h : z 1 s = -z (-1) s := by simpa [signAt] using symm 1 s hs
