@@ -69,6 +69,21 @@ transverse family, it identifies the original amplitude at every clock.
 Run `python3 -B examples/signal_return.py` to see the difference between
 the peak measurement and what comes home.
 
+## One clock and many kicks
+
+Fix the transverse profile and read only the signed test at the
+horizon. [Vary the kick amplitude](docs/one-clock.md) from run to
+run. Each odd power gives a new, independent linear measurement.
+Every finite list of small kicks can miss a nonzero pulse. A sequence
+of nonzero amplitudes approaching zero separates any two profiles
+whose difference begins on one side of zero, even if they cross
+arbitrarily often later.
+
+Run `python3 -B examples/one_clock.py` for a pulse whose first
+surviving term is seventh order. [The first-room experiment](docs/first-room.md)
+shows how a whole family of terminal interventions can instead lose
+the same information at every setting.
+
 ## What can we learn about the past?
 
 [Causal archaeology of a flow](docs/causal-archaeology.md) asks which
@@ -246,6 +261,8 @@ The names below are in the `APulso` namespace.
 | [NineRecord.lean](APulso/NineRecord.lean) | `Nine.no_reader` rules out exact recovery even with the signed suffix impulse and the entire prefix. |
 | [ReturnSignal.lean](APulso/ReturnSignal.lean) and [ReturnLimit.lean](APulso/ReturnLimit.lean) | `Nine.return_identity` gives the exact integral of the measured signal. `Nine.return_limit` and `Nine.side_limit` identify two second-order responses. |
 | [ReceivingRows.lean](APulso/ReceivingRows.lean) and [SignalReturn.lean](APulso/SignalReturn.lean) | `Nine.returnPulse_separation` fixes the profile first. `Nine.simultaneous_return` cancels the direct and measured signals for a given kick. |
+| [OneClock.lean](APulso/OneClock.lean) and [FirstDifference.lean](APulso/FirstDifference.lean) | `Nine.one_clock_iff` characterizes equality on accumulating amplitudes. `Nine.first_difference` separates profiles with a one-sided start to their difference. |
+| [FiniteKicks.lean](APulso/FiniteKicks.lean) and [IndependentOrders.lean](APulso/IndependentOrders.lean) | `Nine.Pulse.miss_finite_tests` cancels any finite menu in a common small range. `Nine.Pulse.independent_orders` proves linear independence on bounded pulses. |
 | [SignalHistory.lean](APulso/SignalHistory.lean) and [SignalRecord.lean](APulso/SignalRecord.lean) | `Nine.test_history_iff` recovers the transverse profile from the trace. `Nine.no_reader_with_rows` proves terminal measurements can miss the edited fresh reading. |
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
@@ -356,6 +373,12 @@ import RestoreShear
 #print axioms APulso.Nine.no_reader_with_rows
 #print axioms APulso.Nine.test_history_iff
 #print axioms APulso.Nine.quiet_iff_carrier
+#print axioms APulso.Nine.RowSystem.order_error
+#print axioms APulso.Nine.one_clock_iff
+#print axioms APulso.Nine.high_orders_positive
+#print axioms APulso.Nine.first_difference
+#print axioms APulso.Nine.Pulse.miss_finite_tests
+#print axioms APulso.Nine.Pulse.independent_orders
 EOF
 ```
 
@@ -365,10 +388,11 @@ To replay the project declarations in the Lean kernel, run
 
 ## Next questions
 
-Fix one transverse profile and read its sine measurement only at the
-horizon. If the reading vanishes for [every sufficiently small signed
-kick](docs/signal-return.md#one-clock-and-many-kicks), must the profile
-vanish throughout the replay interval?
+Can a nonzero $C^1$ profile that changes sign arbitrarily close to
+its onset annihilate [every transfer order](docs/one-clock.md#what-is-still-hidden)?
+Start from the [backward kernels and compact moment representation](docs/transfer-kernels.md).
+This is the remaining case for identifying a transverse profile
+from the terminal sine measurement at accumulating kick amplitudes.
 
 How much can a short burst change the velocity for a given amount of
 concentrated action? Start with the [low Fourier row](docs/phase.md#the-surviving-mode)

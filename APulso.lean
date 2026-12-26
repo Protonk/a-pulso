@@ -7,6 +7,7 @@ import APulso.Coarse
 import APulso.Concentration
 import APulso.FiniteKicks
 import APulso.ForceMemory
+import APulso.IndependentOrders
 import APulso.LateKick
 import APulso.Limits
 import APulso.Menu

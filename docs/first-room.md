@@ -54,8 +54,12 @@ extra in squared vertical distance. Since $h\ge5$, the disk works.
 In particular $2Y'_j(0^+)=b_j$. Even the finite difference
 $2(Y_j(\varepsilon)-1)/\varepsilon$ is exact for **every** positive
 lift in range. All bits are available on the same modified trip.
-This changes what must be enclosed, as in the omission experiment
-in Doors. Processing the original recordings again cannot do this.
+Sensing first omits visit 1 and samples at $13+4j$ to obtain a
+linear encoding of the bits. The lift at $14+4j$ supplies another
+way to produce that encoding, now with adjustable gain. In both
+cases the experiment changes what must be enclosed. Counters or
+sparse recovery can operate downstream of that change. Processing
+the original recordings again cannot do this.
 
 ## The terminal experiment is constant across words
 

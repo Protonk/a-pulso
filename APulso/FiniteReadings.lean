@@ -46,8 +46,8 @@ def Begins (a : Pulse s H A) (r : ℝ) : Prop :=
   (∀ t ≤ r, a.f t = 0) ∧ ∃ d < H, (∀ t ∈ Icc s d, 0 ≤ a.f t) ∧
     ∃ x ∈ Ico s d, 0 < a.f x
 
-private theorem bump (pos : 0 < A) {r : ℝ} (sr : s ≤ r) (rh : r < H) :
-    ∃ a : Pulse s H A, a.Begins r := by
+theorem bump (pos : 0 < A) {r : ℝ} (sr : s ≤ r) (rh : r < H) :
+    ∃ a : Pulse s H A, (∀ x, 0 ≤ a.f x) ∧ a.Begins r := by
   let u (t : ℝ) := (t-r) * (H-t)
   let c := A / ((H-s)^2)^2
   have sh := sr.trans_lt rh
@@ -73,7 +73,8 @@ private theorem bump (pos : 0 < A) {r : ℝ} (sr : s ≤ r) (rh : r < H) :
       exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr (rh.le.trans h)) (sub_nonpos.mpr h)
     simp [a,a',max_eq_left h]
   refine ⟨⟨a,a',da,by unfold a' u; fun_prop,bound,fun t ht =>
-    off t (ht.imp_left (fun h => h.trans sr))⟩,fun t ht => (off t (.inl ht)).1,?_⟩
+    off t (ht.imp_left (fun h => h.trans sr))⟩,
+    (fun t => show 0 ≤ a t by unfold a; positivity),fun t ht => (off t (.inl ht)).1,?_⟩
   obtain ⟨d,rd,dh⟩ := exists_between rh
   obtain ⟨x,rx,xd⟩ := exists_between rd
   refine ⟨d,dh,fun t _ => show 0 ≤ a t by unfold a; positivity,x,⟨sr.trans rx.le,xd⟩,?_⟩
@@ -108,7 +109,7 @@ theorem finite_silence (pos : 0 < A) (tests : List (Reading s H A)) {r : ℝ}
     ∃ a : Pulse s H A, a.Begins r ∧ ∀ R ∈ tests, R.gives a 0 := by
   induction tests generalizing r with
   | nil =>
-    obtain ⟨a,h⟩ := bump pos sr rh
+    obtain ⟨a,_,h⟩ := bump pos sr rh
     exact ⟨a,h,by simp⟩
   | cons R rs ih =>
     obtain ⟨a,⟨off,d,dh,nonneg,x,hx,h⟩,ha⟩ := ih sr rh

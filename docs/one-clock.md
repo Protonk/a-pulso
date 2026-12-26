@@ -8,16 +8,23 @@ Use a fresh run of **the same profile** each time. Can this family
 determine $a$ on $[s,H]$?
 
 [Signal return](signal-return.md) gives a different profile in the
-kernel for each fixed small kick. At a single amplitude the whole
+kernel for each fixed small kick. At a single small nonzero amplitude the whole
 trace determines the profile. Neither result decides the question here.
 The observable is the signed row test at an attained endpoint. This
 experiment does not measure the switch-off lifetime $G$.
+
+**Answer so far.** Each odd power of kick amplitude supplies a new
+linear measurement. [Every finite menu](#every-finite-menu-can-miss)
+in a common small range can be silent on a nonzero profile. [An accumulating set of kicks](#a-head-start-is-enough)
+separates any pair whose difference begins on one side of zero.
+The [remaining question](#what-is-still-hidden) concerns differences
+which take both signs arbitrarily close to their onset.
 
 ## What the pulse experiment uses
 
 [Sontag, Wang and Megretski, *Input Classes for Identifiability of
 Bilinear Systems*](https://sontaglab.org/FTPDIR/sontag_wang_megretski_inputs_tac_54_195_207.pdf)
-(IEEE TAC 54, 195–207, 2009, Theorems 3 and 4 and ``V–VI)
+(IEEE TAC 54, 195–207, 2009, Theorems 3 and 4, Sections V–VI)
 treat a finite-dimensional unknown system, with output $cx$.
 In type I, $\dot x=(A+uN)x+bu$ starts at zero. In type II,
 $\dot x=(A+uN)x$ starts at $b$. At fixed nonzero pulse height
@@ -47,18 +54,19 @@ steps explain what the two variables buy.
    Both cases now give $e^{B\tau}b$. Successive derivatives yield
    $B^k b$. Controllability of $(B,b)$ makes these vectors span,
    determining $B$, hence $N$. The paper also discusses finite
-   experimental designs in `III.A. The continuum is a convenient
+   experimental designs in Section III.A. The continuum is a convenient
    route to the proof.
 
-The sampling counterexample in `VI puts the widths and sample times
+The sampling counterexample in Section VI puts the widths and sample times
 on a grid of spacing $\Delta$. In real coordinates for a conjugate
 eigenvalue pair write $B=pI+\omega J$ with $J^2=-I$.
-Take $B'=B+(2\pi\ell/\Delta)J$ with a different frequency magnitude,
+For an integer $\ell$ take $B'=B+(2\pi\ell/\Delta)J$ with a different nonzero frequency magnitude,
 keep $A,c$, and set $N'=(B'-A)/\alpha$, $b'=B'B^{-1}b$ in type I.
-The step exponentials agree. So do the integrated input terms since
-$B'^{-1}b'=B^{-1}b$. This hides the frequency shift at every on-grid
+The step exponentials agree. So do the integrated input terms
+$\alpha(e^{B\Delta}-I)B^{-1}b$ since $B'^{-1}b'=B^{-1}b$. This hides the frequency shift at every on-grid
 step and leaves even the continuous off-tail identical for grid widths.
-The intervening on-dynamics differ. The grid supplies no widths
+The intervening outputs during the pulse differ for the observable
+oscillations in the example. The grid supplies no widths
 accumulating at a finite point.
 
 With one height parameter, a derivative typically combines many ordered
@@ -288,3 +296,71 @@ profile sufficient for the whole family. Apply the same elimination
 to its coordinates and compare with zero. In particular the even
 coefficient functionals have infinite-dimensional span. This rank
 statement alone gives no completeness theorem.
+
+## Each even order adds information
+
+There is a stronger rank result. **All** the functionals
+$a\mapsto L^a_{2j,1}(H)$ are linearly independent even on the
+bounded pulses of the preceding section. The two ends of the
+time interval play different roles in our proofs. To detect an
+early difference we let the order grow. To compare fixed orders
+we move a positive source up to the final clock.
+
+For $a\ge0$ zero through $r$, set $\delta=H-r$. For each $j$ there
+is a constant $C_j$ depending only on $s,H,j$ with
+
+$$
+0\le L^a_{2j+k,m}(t)
+\le \delta^k C_j L^a_{2j,1}(H),
+\qquad s\le t\le H,\quad m\in\mathbb Z,\quad k\ge0.
+$$
+
+For $k=0$, compare all paths with one path alternating between
+rows 1 and 0. At each step its heat factor is at least
+$e^{-2(H-s)}$ and its share of the neighbor average is at least
+half the value at the preceding chosen row. More precisely,
+inductively bound every row through time $x$ by a constant times
+the chosen row at $x$. The two neighbor values in the next
+integral then obey that same bound at each integration time.
+The chosen row at the next step has one of these chosen predecessors.
+This costs at most a factor $2e^{2(H-s)}$ per step. For $k>0$
+each additional integral has length at most $\delta$ and its
+multipliers are at most one.
+
+In a nontrivial finite relation take the least index $j$ with nonzero
+coefficient. Use nonnegative pulses supported on $[r,H]$, positive
+somewhere inside. At the horizon $L^a_{2j,1}$ is strictly positive
+by propagation and parity. Divide by it and let $r\uparrow H$.
+Every higher term tends to zero. This contradicts the choice of $j$.
+
+See `Nine.Spread.short_bounds` in
+[OrderComparison](../APulso/OrderComparison.lean) and
+`Nine.Pulse.independent_orders` in
+[IndependentOrders](../APulso/IndependentOrders.lean).
+The [kernel calculation](transfer-kernels.md) constructs pulses
+whose first nonzero term is cubic, quintic or seventh order.
+
+## What is still hidden?
+
+For $h=a-b$ nonzero on the interval, let
+$\sigma=\inf\{t\in[s,H]:h(t)\ne0\}$. Any invisible difference
+must take **both signs in every right neighborhood of $\sigma$**.
+For example a smooth onset with a flat envelope and infinitely
+many sign changes evades the head-start argument. This observation
+does not make such an onset invisible.
+
+The exact remaining question is whether the common kernel of the
+measurements on $C^1([s,H])$ is trivial. Independence tests finite
+relations **between the measurements**. Completeness tests for a
+source killed by **all of them**. The first property leaves the
+second open. The [backward kernels](transfer-kernels.md) give a
+specific integral transform to investigate next.
+
+At a single nonzero kick the [time trace](signal-return.md#how-much-of-the-measurement-matters)
+lets us use a time derivative in the driven row equation. At one
+clock amplitude variation counts transfers, combining all paths of
+a given length. The nested integrations preserve information about
+the time remaining. This explains both the gain over a finite menu
+and the difficulty of turning that gain into full identification.
+There is no analogue here of the common hull erasing **all** choices
+of a finite word encoded by pulses with separated onsets.
