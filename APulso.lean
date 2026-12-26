@@ -1,4 +1,8 @@
 import APulso.Budget
 import APulso.Limits
+import APulso.Menu
+import APulso.Reciprocity
+import APulso.Repair
+import APulso.Signs
 
-/-! Switch-off estimates for finite interventions and supplied forced paths. -/
+/-! Lifetime estimates, future equivalence and recovery from marked interventions. -/
