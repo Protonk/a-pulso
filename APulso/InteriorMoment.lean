@@ -68,11 +68,11 @@ structure Moment (m : ℕ) (r H : ℝ) (x : State) (u g : ℝ → State) : Prop 
   quiet : ∀ n ≤ m, iteratedDeriv n (reading H u) 0 = 0
   derivatives : ∀ n < m, HasDerivAt (iteratedDeriv n (reading H u)) 0 0
 
-theorem Quiet.interior (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
-    (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) :
-    ∃ u g, Moment m r H x u g := by
+theorem Quiet.interior_near (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
+    (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) {ε : ℝ} (he : 0 < ε) :
+    ∃ u g, Moment m r H x u g ∧ arcAction u H ≤ ε := by
   obtain ⟨u,g,rest,finish,on,off,cg,hu,cost,spent,hidden⟩ :=
-    prepare_at finite pos (show 0 < r/3 by positivity)
+    prepare_at finite pos (lt_min (show 0 < r/3 by positivity) he)
   let v := PeriodicIVP.flow.value x
   let w := release H u v
   let f := release H g (fun _ => Modes.still)
@@ -94,19 +94,27 @@ theorem Quiet.interior (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
     rw [reading,future t ht]
     simp [meanRow,rows,key,v]
   have rates := glue pos hx.rates hx.cont hx.quiet zero coast
-  refine ⟨w,f,(left 0 pos.le).trans rest,(source 0 pos.le).trans on,
-    fun t ht => release_right _ _ ht,joined.1,joined.2,?_,?_,past,future,rates.1,rates.2⟩
+  have small : arcAction w H ≤ min (r/3) ε := by
+    apply le_trans _ spent
+    apply le_of_eq
+    apply intervalIntegral.integral_congr
+    rw [uIcc_of_le pos.le]
+    exact fun t ht => congrArg (fun z : State => wiener z.val ^ 2) (left t ht.2)
+  refine ⟨w,f,⟨(left 0 pos.le).trans rest,(source 0 pos.le).trans on,
+    fun t ht => release_right _ _ ht,joined.1,joined.2,?_,(le_min_iff.mp small).1,
+    past,future,rates.1,rates.2⟩,(le_min_iff.mp small).2⟩
   · have eq : (∫ t in 0..H, minusOne (f t).val) = ∫ t in 0..H, minusOne (g t).val := by
       apply intervalIntegral.integral_congr
       rw [uIcc_of_le pos.le]
       exact fun t ht => congrArg (fun z : State => minusOne z.val) (source t ht.2)
     rw [eq]
-    linarith only [cost,size]
-  · apply le_trans _ spent
-    apply le_of_eq
-    apply intervalIntegral.integral_congr
-    rw [uIcc_of_le pos.le]
-    exact fun t ht => congrArg (fun z : State => wiener z.val ^ 2) (left t ht.2)
+    linarith only [cost,size,min_le_left (r/3) ε]
+
+theorem Quiet.interior (hx : Quiet m x) (hm : 1 ≤ m) (finite : FiniteField x)
+    (hr : 0 < r) (size : minusOne x.val ≤ 5*r) (pos : 0 < H) :
+    ∃ u g, Moment m r H x u g := by
+  obtain ⟨u,g,p,_⟩ := hx.interior_near hm finite hr size pos hr
+  exact ⟨u,g,p⟩
 
 theorem Moment.read {u g : ℝ → State} (a : Moment m r H x u g) {t : ℝ} (ht : 0 ≤ t) :
     reading H u t = meanRow 1 x t := by
