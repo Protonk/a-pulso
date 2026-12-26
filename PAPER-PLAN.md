@@ -126,7 +126,8 @@ fixed horizon also remains open. Neither is a premise of this draft.
   after the amplitude is known. Keep both separate from the finite
   family of initial profiles in Section 8.
 * In Section 8 count a repeated date only if a new derivative is supplied.
-  The limiting amplitude is a separate input to identification.
+  Count the limiting amplitude separately when supplied. It saves
+  one finite observation. The prescription problem still fixes $L=0$.
 
 The [importing client](paper/Check.lean) follows all eight sections.
 Maintain it alongside the proof guide when a statement or its public

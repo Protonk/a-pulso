@@ -63,6 +63,12 @@ One edited run carries a vertical wave home. A single Fourier row
 certifies its presence and a planar comparison theorem gives strict
 order of the two fresh readings.
 
+[Why do the replays exist?](APulso/VerticalScale.lean) Above a global
+planar coast, any vertical input and continuous vertical force can be
+scaled down together until the budget applies. The difference equation
+is linear in that vertical part. Restoring its amplitude gives arrival
+and a global switch-off future for the original inputs.
+
 The forces can even vanish through the kick and have zero net impulse
 after it. Run `python3 -B examples/nine.py` for all three examples.
 
@@ -190,7 +196,9 @@ the scale too. [When the dates become one](docs/coalescing.md)
 shows that at $T+h s_i$ with $T>0$ and fixed distinct offsets, the
 supremum of the common scales is of order $h^{m-1}$. At $T$ itself,
 the value and derivatives through order $m$ identify the profile
-without waiting for $L$. Knowing $L$ saves the last derivative. Run `python3 -B examples/exact_dates.py` to see
+without waiting for $L$. Knowing $L$ saves the last derivative.
+Without it, [any $m$ prescribed derivative readings](APulso/DateIdentification.lean)
+can miss a nonzero profile within budget. Run `python3 -B examples/exact_dates.py` to see
 two and three dates coalesce. The earlier `python3 -B examples/late_sign.py`
 gives exact bounds on a three-tone reversal with a different wind.
 

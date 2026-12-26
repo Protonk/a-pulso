@@ -49,7 +49,7 @@ modes, the wind and the budget.
 ## What does a repeated date mean?
 
 With $L$ known, the value and derivatives of $S$ through order $m-1$
-at $T$ uniquely determine $b$ among global releases in this family.
+at $T$ uniquely determine $b$. [Every release in this family is global](../APulso/BandGlobal.lean).
 More generally use any list of $m$ positive dates in increasing order
 with repetitions allowed. In each block of $p$ equal dates read
 $S,S',\ldots,S^{(p-1)}$ there. [`identify_mixed`](../APulso/DateIdentification.lean)
@@ -61,6 +61,13 @@ dates with the same rule for repetitions. [`identify_finite` and
 `identify_at_time`](../APulso/DateIdentification.lean) recover the
 coefficients without $L$, even when all the dates coincide. In the
 latter case the last observation is $S^{(m)}(T)$.
+
+Withhold $L$ and specify just $m$ readings. Even if each reading can
+use any derivative order at any positive date, these give only $m$
+linear equations in $m+1$ unknowns. A nonzero null vector can be
+scaled to fit both strict budget constraints and still gives the same
+answers as zero vertical input. [`miss_one_fewer`](../APulso/DateIdentification.lean)
+checks this for every such list fixed in advance.
 
 Here is the reason. Take a difference of two currents with matching
 data. At a $p$-fold zero, the tridiagonal equations force the first
@@ -164,6 +171,8 @@ open APulso APulso.Slice
 #check Late.identify_mixed
 #check Late.identify_finite
 #check Late.identify_at_time
+#check Late.release_global
+#check Late.miss_one_fewer
 #check Late.jet_det
 #check Coalescing.weights_limit
 #check Late.design_coordinates

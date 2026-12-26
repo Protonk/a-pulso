@@ -37,7 +37,10 @@ $$
 0<G(v_x(H))<G(v_y(H))=\exp\!\left(-\frac{\varepsilon^2}{2e}\right).
 $$
 
-The action before switch-off enters the existence and positivity checks.
+The comparison gives a quantitative lower bound under that restriction.
+[Vertical scaling](../APulso/VerticalScale.lean) also proves arrival
+and positivity for every amplitude in [both orientations](../APulso/VerticalReplay.lean).
+The test that finds a surviving row still uses a small kick.
 **The strict comparison starts a new clock at $H$.**
 
 ## Which part travels?
@@ -101,7 +104,7 @@ $z$, with $G(p)>0$. Add any nonzero admissible vertical velocity $q$
 independent of $z$. Then
 
 $$
-G(p+q)<G(p).
+0<G(p+q)<G(p).
 $$
 
 [`observable_lt_of_planar`](../APulso/PlanarReading.lean) needs only
@@ -127,10 +130,22 @@ $$
 G(p+q)\exp\!\big(A_{p+q}(0,r)-A_p(0,r)\big)\le G(p)
 $$
 
-where the actions are for the new unforced flows. If the larger field
-has zero reading, strictness already follows. Otherwise its global
-future allows the action comparison at every later time. We never
-have to solve for the vertical tail.
+where the actions are for the new unforced flows. To see why both
+coasts are global, first shrink $q$ until $3W_{-1}(q)<G(p)$. The
+Lipschitz bound now guarantees globality. The vertical difference
+evolves linearly over the planar coast, so we can restore its full
+amplitude on every attained interval.
+
+The same argument allows any continuous vertical force $f$ through
+a finite horizon. Choose $\lambda>0$ such that
+$$
+3\lambda\left(W_{-1}(q)+\int_0^H W_{-1}(f(t))\,dt\right)<G(p).
+$$
+The force budget gives the arc from $p+\lambda q$ driven by $\lambda f$
+and its whole unforced future. Multiply just the vertical difference
+by $1/\lambda$ before and after switch-off. [`vertical_on`](../APulso/VerticalScale.lean)
+allows an arbitrary starting date. Positivity alone gives no uniform
+margin for the restored field.
 
 ## What the reader gets
 

@@ -48,6 +48,7 @@ import APulso.Signs
 import APulso.Terminal
 import APulso.TurnCost
 import APulso.Uniform
+import APulso.VerticalReplay
 import APulso.WarningCoast
 import APulso.WhichWay
 
