@@ -8,14 +8,13 @@ open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 open Toromi.Sobolev Toromi.PeriodicStability Set MeasureTheory DrivenRows
 noncomputable section
 
-theorem DrivenRows.response_continuous (r s : ℝ) {b : ℝ → ℝ} (cb : Continuous b) :
-    Continuous fun t => response r s t b := by
+theorem DrivenRows.response_deriv (r s : ℝ) {b : ℝ → ℝ} (cb : Continuous b) (t : ℝ) :
+    HasDerivAt (fun x => response r s x b) (-r * response r s t b + b t) t := by
   let f x := Real.exp (r*x) * b x
   have cf : Continuous f := by unfold f; fun_prop
-  have ci : Continuous (fun t => ∫ x in s..t, f x) :=
-    continuous_iff_continuousAt.mpr fun t => (intervalIntegral.integral_hasDerivAt_right
+  have di := intervalIntegral.integral_hasDerivAt_right
       (cf.intervalIntegrable s t) cf.stronglyMeasurable.stronglyMeasurableAtFilter
-      cf.continuousAt).continuousAt
+      cf.continuousAt
   have eq (t : ℝ) : response r s t b = Real.exp (-r*t) * ∫ x in s..t, f x := by
     rw [response, ← intervalIntegral.integral_const_mul]
     apply intervalIntegral.integral_congr
@@ -24,7 +23,17 @@ theorem DrivenRows.response_continuous (r s : ℝ) {b : ℝ → ℝ} (cb : Conti
     rw [← mul_assoc, ← Real.exp_add]
     ring_nf
   simp only [eq]
-  exact Continuous.mul (by fun_prop) ci
+  have dp : HasDerivAt (fun x => Real.exp (-r*x)) (Real.exp (-r*t) * -r) t := by
+    simpa using ((hasDerivAt_id' t).const_mul (-r)).exp
+  apply (dp.mul di).congr_deriv
+  dsimp [f]
+  rw [← mul_assoc (Real.exp _) (Real.exp _), ← Real.exp_add, neg_mul, neg_add_cancel,
+    Real.exp_zero]
+  ring
+
+theorem DrivenRows.response_continuous (r s : ℝ) {b : ℝ → ℝ} (cb : Continuous b) :
+    Continuous fun t => response r s t b :=
+  continuous_iff_continuousAt.mpr fun t => (response_deriv r s cb t).continuousAt
 
 namespace Nine
 

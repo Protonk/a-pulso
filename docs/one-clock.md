@@ -76,3 +76,73 @@ The derivative at a suitable visit recovers one bit. Even arbitrary
 changes to the first room at the terminal visit cannot get past
 the common convex hull. There the loss comes from an exact
 factorization, independent of sampling density.
+
+## A complete description of the measurements
+
+Write $p(t)=e^{-(t-s)}$, $r_m=1+m^2$ and
+
+$$
+R_m f(t)=\int_s^t e^{-r_m(t-x)} f(x)\,dx.
+$$
+
+All coefficients below are real linear functionals of the profile.
+With $m\in\mathbb Z$ set
+
+$$
+L^a_{0,m}=\mathbf1_{|m|=1} R_m(pa/4),\qquad
+L^a_{k+1,m}=R_m\left(p\,\frac{L^a_{k,m-1}+L^a_{k,m+1}}{2}\right).
+$$
+
+Every order requires only finitely many rows. After $k$ steps a
+contributing row has $|m|\le k+1$ and $m+k$ odd. In particular
+the experiment gives
+
+$$
+T_a(H;\varepsilon)
+=\varepsilon\sum_{j\ge0}(-1)^j\varepsilon^{2j}L^a_{2j,1}(H).
+$$
+
+Here and below we use actual replays for sufficiently small kicks.
+For a continuously differentiable profile the baseline force has
+amplitude $a'+a$. The existence theorem `Nine.small_transverse`
+supplies the replays, and `Nine.change_system` gives their row equations.
+
+**Error control.** Write $z_m$ for the vertical Fourier change at
+$(1,m,0)$ divided by $\varepsilon$. Its direct source is
+$-i\,pa/4$ at $m=\pm1$. Its feedback is $-i\varepsilon$ times
+the weighted neighbor average in the recursion. For
+$\gamma=|\varepsilon|(H-s)<1$ the expansion through order $n$
+satisfies, simultaneously in $m$ and $s\le t\le H$,
+
+$$
+\left|z_m(t)-\sum_{k=0}^n (-i)^{k+1}\varepsilon^k L^a_{k,m}(t)\right|
+\le \gamma^n\frac{\gamma}{1-\gamma}\int_s^H |p(x)a(x)/4|\,dx.
+$$
+
+The order-zero bound comes from the bounded row system. Each subsequent
+error has zero initial value and is driven by the previous error
+through a transfer of norm at most $\gamma$. This proves convergence
+without a cutoff on Fourier modes. The measured row obeys
+$z_1(H)=-iT_a(H;\varepsilon)/\varepsilon$ by the reflection and phase
+symmetries proved in [RowSilence](../APulso/RowSilence.lean).
+
+**Identification criterion.** Two fixed profiles give the same readings
+along some nonzero amplitudes accumulating at zero if and only if
+
+$$
+L^{a-b}_{2j,1}(H)=0\qquad\text{for every }j\ge0.
+$$
+
+In that case they agree for every common replay with $\gamma<1$.
+Indeed, subtract the row equations. After the lower orders vanish,
+divide the bound by $|\varepsilon|^n$ and let the amplitudes approach
+zero. The surviving coefficient must vanish too. The reverse
+implication follows by sending $n$ to infinity at fixed kick.
+One sign of amplitude suffices. The opposite sign gives the negative
+test. This is exact information, with no assertion of stable numerical
+differentiation.
+
+See `Nine.order_parity` and `Nine.RowSystem.order_error` in
+[KickOrders](../APulso/KickOrders.lean), and `Nine.orders_of_zeros`,
+`Nine.RowSystem.zero_of_orders` and `Nine.one_clock_iff` in
+[OneClock](../APulso/OneClock.lean).
