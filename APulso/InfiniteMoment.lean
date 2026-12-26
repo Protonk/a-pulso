@@ -23,6 +23,7 @@ structure FlatPair (t : ℝ) (x y : State) : Prop where
   positive : 0 < t
   left : ∀ m, Quiet m x
   right : ∀ m, Quiet m y
+  size : minusOne x.val ≤ 5*(1/64)
   equal : minusOne y.val = minusOne x.val
   reflected : ∀ s, 0 ≤ s →
     flowAction x s = flowAction y s ∧
@@ -72,7 +73,7 @@ theorem flat_pair (sep : Apart f g) (small : minusOne (pair hf hg).val ≤ 5*(1/
   have live := (price_ceiling (r := 1/64) le_rfl small).1
   have rev := (price_ceiling (r := 1/64) le_rfl size).1
   have other := negative sep
-  refine ⟨ht,quiet live sep,quiet rev other,same_price _ _,
+  refine ⟨ht,quiet live sep,quiet rev other,small,same_price _ _,
     fun _ h => reflect live rev h,⟨wave,?_⟩,-(g 1).im,neg_pos.mpr sign,?_,?_,fun d hd => ?_⟩
   · rw [(reflect live rev ht.le).2.2,Complex.neg_im]
     exact neg_neg_of_pos wave

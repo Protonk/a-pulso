@@ -36,5 +36,6 @@ import APulso.Signs
 import APulso.Terminal
 import APulso.Uniform
 import APulso.WarningCoast
+import APulso.WhichWay
 
 /-! Lifetime estimates, future equivalence and recovery from marked interventions. -/
