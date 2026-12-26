@@ -280,3 +280,14 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.markers
 #check APulso.Thread.marked_window
 #check APulso.Thread.marked_coast
+
+-- Exact pulses in the infinite transverse system
+#check APulso.Erase.W_next
+#check APulso.Erase.W_drop
+#check APulso.Erase.link_bound
+#check APulso.Erase.valid
+#check APulso.Erase.Seed.solved
+#check APulso.Erase.Seed.recursion
+#check APulso.Erase.mass_pos
+#check APulso.Erase.lower
+#check APulso.Erase.upper

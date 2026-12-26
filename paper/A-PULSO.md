@@ -2399,6 +2399,108 @@ Look along the push and the whole gold thread appears to have
 stopped. Turn the exposure and we can see how much motion was
 hidden in that view.
 
+### A pulse in every row
+
+Can the entire vertical velocity disappear while a particle still
+carries a record of it? Keep the transverse geometry and the kick
+of four. We now start the clock at the kick, from rest, allow a
+signed profile and leave the release date free. Write $p=e^{-t}$
+and $D=d/dt$. The force has vertical amplitude $g=a'+a$.
+To obtain exact silence we will construct the **total** vertical
+coefficients at $(1,\pm j,0)$ in the form
+$$
+ (-i)^j pY_j,\qquad
+ Y_j=\frac{(2p)^j j}{(j!)^2}U_j\quad(j\ge1).
+$$
+Use $pY_0$ at zero. The row equations are
+$$
+ Y'_0=-4pY_1+g/(2p),\qquad
+ Y'_j=-j^2Y_j+2p(Y_{j-1}-Y_{j+1})\quad(j\ge1).
+$$
+Read the latter equations **towards** row zero. For $j\ge2$ they give
+$$
+ \begin{aligned}
+ U_{j-1}&=U_j+L_j U,\\
+ L_j U&=\alpha_j DU_j+\kappa_j p^2U_{j+1},\\
+ \alpha_j&=\frac1{j(j-1)},\qquad
+ \kappa_j=\frac4{j^2(j^2-1)} .
+ \end{aligned}
+ \tag{8}
+$$
+A last occupied row would immediately excite its neighbor. We need
+an infinite family even to make a single pulse.
+
+**Descent lemma.** For each delay $d\ge0$ there are smooth solutions
+of (8) vanishing with every derivative off $(d,d+1)$. For every $n$
+there is a common bound $M_n$ on $|D^nU_j|$, independent of $j,d$.
+Moreover for $r\ge0$ there is a $c_r>0$, also independent of $j,d$,
+such that
+$$
+ c_r e^{-rd}\le \int_d^{d+1} e^{-rt}U_j(t)\,dt\le M_0 e^{-rd}.
+ \tag{9}
+$$
+
+**Proof.** Set $S_0=1$, $S_{n+1}=k^2 S_n/256$ with $k=n+512$.
+For row $m+1$ use the weight
+$$
+ W_{m,n}=S_n\left(\frac{m!(m+2k)!}{(m+k)!^2}\right)^2.
+$$
+It is at least $S_n$. We need two comparisons,
+$$
+ \begin{aligned}
+ 4(n+1)&\le W_{m,n+1}/W_{m,n}\le k^2/16,\\
+ W_{m,n}-W_{m+1,n}&\ge
+ \frac{k^2}{4(m+1)^2} W_{m+1,n}.
+ \end{aligned}
+$$
+Increasing $k$ by one multiplies the unsquared factorial ratio by
+$(m+2k+1)(m+2k+2)/(m+k+1)^2$, between one and four.
+For the second comparison put $x=m+1$. The ratio of the two
+weights is $((x+k)^2/(x(x+2k)))^2$. Clearing denominators gives
+the bound.
+
+Suppose $|D^n V_{m+1}|\le B W_{m,n}$ and all rows vanish off the
+indicated interval. Then $|D^n(p^2 V_{m+1})|\le 2B W_{m,n}$.
+Indeed the term with $l$ derivatives on $p^2$ costs at most
+$2^{-l}/l!$ times $B W_{m,n}$ by the first comparison and the
+product rule. Consequently
+$$
+ \begin{aligned}
+ |D^n L_{m+2}V|
+ &\le \frac{k^2/16+8}{(m+1)^2} B W_{m+1,n}\\
+ &\le \tfrac12 B(W_{m,n}-W_{m+1,n}).
+ \end{aligned}
+$$
+Thus $(TV)_{m+1}=\sum_{j\ge m+2} L_jV$ has the same bounds with
+$B$ halved, by telescoping. Every derivative series converges
+uniformly.
+
+For the initial family put $V_j(t)=\beta(t-d)$ in **every** row.
+On $0<x<1$ use
+$$
+ \beta(x)=\exp\big(-4096(1/x+1/(1-x))\big)
+$$
+and extend smoothly by zero. For $\delta=\min(x,1-x)$ the analytic
+formula has modulus at most $e^{-512/\delta}$ on the circle of
+radius $\delta/2$ about $x$. Indeed for $|z-b|\le b/2$ with $b>0$,
+$\operatorname{Re}(1/z)\ge 1/(8b)$. Apply this at both distances
+to the endpoints. Cauchy's estimate gives
+$$
+ |D^n\beta|\le n!(2/\delta)^n e^{-512/\delta}
+ \le (n!)^2/256^n\le S_n.
+$$
+Now take $U=\sum_{i\ge0}T^iV$. The bounds hold with $M_n=2W_{0,n}$.
+Subtract consecutive rows. The initial terms cancel, and the
+difference in each subsequent term is the first summand of its
+tail. This gives (8).
+
+Finally integrate against $e^{-rt}$. Integration by parts replaces
+$D$ by $r$, and multiplication by $p^2$ replaces $r$ by $r+2$.
+Hence every iterate has nonnegative integrals at every $r\ge0$.
+Uniform convergence justifies each summation. The initial term
+alone gives (9) with $c_r=\int_0^1 e^{-rx}\beta(x)\,dx>0$.
+The upper bound follows from $M_0$.
+
 ## 10. Methodology
 
 This section awaits the account of our methods.
