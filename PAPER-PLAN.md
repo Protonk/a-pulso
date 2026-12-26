@@ -1,9 +1,9 @@
 # Editorial plan for the a-pulso manuscript
 
-The [first reading draft](paper/A-PULSO.pdf) now contains the eight
-mathematical sections below. The abstract remains TBD. **Demonstration**
-and **Methodology** each have a heading and a single status sentence.
-Keep conjectures, promises and pending proofs out of those sections.
+The [first reading draft](paper/A-PULSO.pdf) now contains the nine
+mathematical sections below. The abstract remains TBD. **Methodology**
+has a heading and a single status sentence. Keep conjectures, promises
+and pending proofs out of that section.
 This plan and the [proof guide](paper/README.md) stay outside the article.
 
 ## The question that holds the paper together
@@ -53,7 +53,7 @@ or source of evidence. Reconstruct arguments from the equations.
 Keep provenance and the claim-to-declaration map in the editorial
 material. An indispensable external result beyond the permitted
 foundation requires a self-contained proof and verification, a narrower
-claim or exclusion. The two future sections inherit these rules.
+claim or exclusion. The methodology section inherits these rules.
 
 ## Mathematical sequence
 
@@ -67,7 +67,7 @@ claim or exclusion. The two future sections inherit these rules.
 | 6. What finite precision changes | Specify the reader's retained data, allowed interventions and error. Prove the obstruction from concentrated histories and the positive result under common short-interval action control. Keep the exact and approximate questions distinct. |
 | 7. What a signed observation adds | Derive the transported vertical equation and its observation from the full velocity. Show how the direct heat response can cancel after transferring a signal. State precisely which experiments vary amplitude, which vary observation time and which hold the force fixed. |
 | 8. What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
-| 9. Demonstration | Reserved for the future demonstration. |
+| 9. Demonstration | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. |
 | 10. Methodology | Reserved for the future account of the method. |
 
 In section 3 prove the price inequality on an arbitrary **already
@@ -129,7 +129,7 @@ fixed horizon also remains open. Neither is a premise of this draft.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all eight sections.
+The [importing client](paper/Check.lean) follows all nine sections.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 
@@ -141,11 +141,12 @@ symbols, clipped mathematics and unresolved references. Limit the
 article build inputs to the manuscript sources and typography. Inspect
 the rendered links as well as the source. Maintain a separate library
 guide and statement index so a downstream user can
-import the results without reconstructing the proof order. Later, give
-the web page one complete experiment whose inputs, intervening motion
-and measured consequence correspond to a proved statement. A promising
-candidate is a flow that returns to rest and acquires a different fresh
-reading after a common intervention. The mathematical conclusion must
-already be secure before visualization. Leave the choice and production
-of the demonstration, the methodology text and the purpose of the
-additional artifact open.
+import the results without reconstructing the proof order.
+
+The [front page](https://protonk.github.io/a-pulso/) follows the two
+material threads of Section 9. Keep the [generator](examples/two_threads/build.py)
+and [drawing](site/threads.js) aligned with the two lights in
+[the statement](APulso/ThreadMarkers.lean). Test the exposure from
+above, along the push and at the instant of release. Keep numerical
+refinement separate from the proofs. Leave the methodology text and
+the purpose of the additional artifact open.

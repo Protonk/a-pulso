@@ -63,7 +63,7 @@
       <h2>0. The two threads</h2>
       <p>Put a line of weightless tracers across the diagonal of a square. Raise a crest and lower a trough. Bring every tracer home. We have two ways of doing this, and even a perfect film of the line cannot tell them apart.</p>
       <p>Stop halfway. Every particle in each fluid is at rest. The forces are still acting. Give both fluids the same sideways push and let each drive finish its original program.</p>
-      <p>In gold the push carries particles along lines of constant vertical drive. In blue it carries them across those lines. Turn both drives off at <i>t</i> = 1. Gold keeps moving in its plane. Blue rises in one place and falls in another.</p>
+      <p>The two drives have the same striped pattern, turned a quarter turn relative to one another. The push carries gold along its stripes and blue across its own. Turn both drives off at <i>t</i> = 1. Gold keeps moving in its plane. Blue rises in one place and falls in another.</p>
       <p>Look from above. The two threads coincide again, point for point, for the whole replay. Look from the side. Gold seems to stand still after switch-off. Turn the exposure to see how far it travels.</p>
       <p class="links shortcuts" hidden><button data-jump="side">Side at switch-off</button> <button data-jump="above">View from above</button> <button data-jump="cut">Cut at the push</button></p>
       <details id="calculation">
@@ -72,7 +72,7 @@
         <p>Write <i>P</i>(<i>t</i>) = −(8/5) sin<sup>4</sup>(π<i>t</i>) on [0, 1] and zero elsewhere. In blue the original vertical velocity is <i>P</i>′(<i>t</i>) cos <i>x</i>. In gold it is <i>P</i>′(<i>t</i>) cos <i>y</i>. On the diagonal the two agree. Before editing, every height is <i>P</i>(<i>t</i>) cos <i>r</i>.</p>
         <p>At <i>s</i> = 1/2 add 4 cos <i>y</i> to the horizontal velocity in the <i>x</i> direction. The push changes velocity instantly. Positions stay continuous. In both replays, for <i>t</i> ≥ <i>s</i>,</p>
         <p class="formula"><i>x</i> = <i>r</i> + 4(1 − e<sup><i>s</i>−<i>t</i></sup>) cos <i>r</i>, &emsp; <i>y</i> = <i>r</i>.</p>
-        <p>Gold keeps its original heights. The blue height requires solving a transport and heat equation. The film estimates that the original blue trough is already 0.293 above the plane at switch-off and is rising at 1.933 units per unit time. Its gold partner has horizontal speed 2.426, as does blue.</p>
+        <p>Each gold tracer keeps exactly the height history it had in the unedited film. The blue height requires solving a transport and heat equation. The film estimates that the original blue trough is already 0.293 above the plane at switch-off and is rising at 1.933 units per unit time. Its gold partner has horizontal speed 2.426, as does blue.</p>
         <p>Cut the drives at the push instead. Both threads keep the curved shape in height that they had at the push. At the old finishing time their velocity fields are identical to the field in the first gold replay, although the tracers occupy different positions.</p>
       </details>
     </section>
@@ -91,9 +91,11 @@
       <p>A pulso uses <a href="https://protonk.github.io/toromi/">Toromi</a> for the unforced motion. In Lean the comparison starts with a global horizontal flow independent of height. Adding a nonzero vertical velocity that is also independent of height strictly lowers its fresh reading.</p>
       <pre><code>import APulso
 
-#check APulso.Thread.two_threads
+#check APulso.Thread.markers
+#check APulso.Thread.marked_coast
 #check APulso.Thread.same_velocity</code></pre>
-      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/TwoThreads.lean">theorem for the film</a> locates two tracers that move in opposite vertical directions over a positive interval after switch-off. The second statement compares the two gold replays from the old finishing time onward.</p>
+      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadMarkers.lean">theorems for the lights</a> follow the very particles that occupied the trough and crest. At switch-off the blue trough rises faster than one unit per unit time. The crest falls faster than one. They continue in those directions for a positive interval. The proof accounts for every Fourier row.</p>
+      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadLabels.lean">last statement</a> compares the two gold replays. From the old finishing time onward, even the complete velocities agree.</p>
       <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements by section</a></p>
     </section>
 

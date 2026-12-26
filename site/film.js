@@ -108,12 +108,14 @@ function start(samples) {
     camera(now);
     const message = state.run==="cut" && view==="side"
       ? "The motion is straight toward or away from you. Try Oblique."
+      : state.run==="push" && phase==="stop" && view==="above"
+      ? "The drives are off. The lights overlap from above. Try Side."
       : !original() && elapsed===end() && view==="above"
       ? "From above the two threads coincide. Try Side."
       : phase==="end" && view==="side" ? "Turn the exposure to see how far gold has moved."
       : cues[phase][1];
     setText($("#cue"),message);
-    let guide="The two films are shown apart. Drag to turn the view.";
+    let guide=cover ? "The same motion, shown twice. Drag to turn the preview." : "The two films are shown apart. Drag to turn the view.";
     if (waiting) guide="The two films now coincide. The push changes velocity instantly.";
     else if (!original() && !showReadings) guide="The two films now share one frame. Side looks along the push.";
     else if (showReadings) {

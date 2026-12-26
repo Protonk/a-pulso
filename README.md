@@ -7,7 +7,8 @@
 *A pulso* is a first reading draft. Sections 1–8 follow one question from
 a single change of velocity through continuous forcing, memory after
 erasure and recovery from signed observations. The abstract is **TBD**.
-Sections 9 and 10 are reserved for the demonstration and methodology.
+Section 9 follows the two threads through switch-off. Section 10 is
+reserved for methodology.
 For the formal statements in paper order, open [the importing client](paper/Check.lean).
 
 ## Two threads
@@ -16,15 +17,19 @@ For the formal statements in paper order, open [the importing client](paper/Chec
 both fluids the same push. Look along the push and then from above.
 After switch-off, try cutting the drives at the push instead.
 
-[The proof](APulso/TwoThreads.lean) establishes that two points on the
-blue line move in opposite vertical directions for a positive interval
-after switch-off. Every gold point stays at height zero. The terminal
-states have strictly ordered, positive fresh readings.
+[The proof](APulso/ThreadMarkers.lean) follows the two lights on the
+blue thread. At switch-off the original trough has vertical velocity
+greater than $1$ and the original crest less than $-1$. The signs persist
+on a positive interval. Every gold point stays at height zero. The
+terminal states have strictly ordered, positive fresh readings.
 
 The figure is a numerical illustration. Run
 `uv run --script examples/two_threads/build.py` for the refinement check.
 See [the generator](examples/two_threads/build.py) and
 [the drawing](site/threads.js) for the sampling and exposure.
+To preview the page, run `python3 -m http.server --directory site`.
+[The Pages workflow](.github/workflows/pages.yml) adds the paper from the
+same revision to the published site.
 
 ## The switch-off reading
 

@@ -16,7 +16,7 @@ We can answer the first question with a photograph of the velocity. We shall fin
 
 Fix a time $H\geq0$. Our prescription for the force uses the clock. We can play it twice, even when the second velocity differs from the first. We make no assumption that a strong solution continues to every requested date. For each run we first ask **did it reach $H$?** If so we can ask **would the unforced flow from there last forever?** A single real number at the attained state will answer the second question. Our separating examples will distinguish the *sizes* of the readings in cases where both unforced flows last forever.
 
-We start with a coast and a kick. Sections 3 and 4 let us keep a prescribed force running while we change one kick. In Sections 5 and 6 the film is taken away *before* we are told where to make that change. In Sections 7 and 8 we follow the motion of a single signed Fourier coefficient to see what one frame can hide and what one instant can reveal.
+We start with a coast and a kick. Sections 3 and 4 let us keep a prescribed force running while we change one kick. In Sections 5 and 6 the film is taken away *before* we are told where to make that change. In Sections 7 and 8 we follow the motion of a single signed Fourier coefficient to see what one frame can hide and what one instant can reveal. Section 9 returns to the film. We follow the particles themselves through the push and into the unforced motion.
 
 ### The velocity and the two clocks
 
@@ -1972,11 +1972,327 @@ In particular the entries of $P_h$ are bounded. For some fixed $\alpha>0$, $\alp
 
 For the three dates $T-h,T,T+h$, the surviving functional is $(y_1-2y_2+y_3)/2$, the quadratic coefficient of the interpolating polynomial at $-1,0,1$. Asking the signal to go down and come back up can cost two powers of the spacing. For these four input modes, a value, a slope and a curvature at $T$ recover the input if we know $L$. If we can also measure the third derivative, we can finish at $T$ without observing the distant future.
 
-The first photograph in this paper specified the entire velocity. The last one gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
+The first photograph in this paper specified the entire velocity. The photograph here gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
 
 ## 9. Demonstration
 
-This section awaits the demonstration.
+### Two threads
+
+Lay a line of tracers along the diagonal of a horizontal square. Film
+the same line in two fluids. In each, a crest rises, a trough falls
+and every tracer comes home. Even with the position of every tracer
+in all three coordinates at every instant, **the two films agree**.
+
+Wind back to the greatest excursion. Both fluids are everywhere at
+rest. Give them the same push. Let each drive finish its own program
+and switch off at the old finishing time. In one fluid the whole
+thread now moves in its original horizontal plane. In the other,
+the particle that occupied the trough is rising and the one that
+occupied the crest is falling. Look down from above and the films
+still agree.
+
+We will prove these statements for the two particular particles,
+including a lower bound on their vertical speeds at switch-off. Along
+the way we give a test for an entire class of drives which needs no
+such localization.
+
+### The two exposures
+
+Use the two orientations in Section 7, blue for $X$ and gold for $Y$.
+The fluid is periodic. The square only selects the tracers. There
+are no walls, free surface or gravity waves. Put
+$$
+ s=\tfrac12,\qquad H=1,\qquad
+ P(t)=-\tfrac85\sin^4(\pi t)\quad(0\le t\le1),\qquad a=P',
+$$
+extending $P$ by zero. The first two derivatives vanish at both ends.
+The drives have vertical components $(a'+a)\cos x$ in blue and
+$(a'+a)\cos y$ in gold. At $s$ we have $P=-8/5$, $a=0$ and
+$a'+a=32\pi^2/5$. The distinction between a velocity and a drive
+is visible even at this instant of complete rest.
+
+A tracer moves with the velocity evaluated at its position. We follow
+one lifted period, $-\pi/2\le r\le3\pi/2$. In both originals the path
+from $(r,r,0)$ is exactly
+$$
+ (r,r,P(t)\cos r).
+$$
+Indeed the first two coordinates stay fixed, so both vertical
+velocities there are $a(t)\cos r$. Label $0$ occupies the trough
+at $s$ and label $\pi$ the crest.
+
+At $s$ add $4\cos y\,e_x$ in both films. This changes the velocity
+instantaneously. The positions are continuous. With $p(t)=e^{s-t}$
+the common horizontal velocity is $4p(t)\cos y\,e_x$. For $t\ge s$,
+including the entire unforced coast, write
+$$
+ x_r(t)=r+4(1-p(t))\cos r,\qquad y_r(t)=r.
+$$
+Integration of the horizontal velocity gives exactly these two
+coordinates. Both pushes carry the tracers along lines of constant
+$y$. In gold this preserves the spatial factor $\cos y$ of the
+drive. Each height follows its unedited history $P(t)\cos r$.
+In blue the moving tracers cross the bands of the drive $\cos x$.
+If $V$ denotes the blue vertical velocity, its height is
+$$
+ Z_r(t)=P(s)\cos r+\int_s^t V(x_r(b),r,b)\,db.
+$$
+Section 7 supplies the replays and their global coasts even for
+this kick of four. The vertical velocity is independent of height.
+It is continuous along the horizontal path by continuity in $H^3$
+and the bound on $W_0$ in Section 1. Thus the integral solves the
+tracer equation and the successive integrations give uniqueness.
+
+**Cut at the push.** If we stop both drives at $s$ and give the same
+push, both heights stay at $P(s)\cos r$. The horizontal motion is
+unchanged. From $H$ onward even the whole velocity field in this
+experiment agrees with gold in the preceding one. Yet label $0$
+is at height $-8/5$ in one film and zero in the other. A photograph
+of the velocity can settle every question about its unforced future
+and leave this question about its tracers unanswered.
+
+### A test before choosing the particles
+
+In Section 7 the estimate for a small kick used
+$|\varepsilon|(H-s)<1$. Here the product is two. We first give
+a different argument. Allow $0\le s<H$ to vary with $H-s\le1/2$.
+Use the same kick of four with **any** $C^1$ profile with $a(H)=0$
+and $a\ge0$ on $[s,H]$, positive somewhere. Our profile has these
+properties since $P$ increases strictly between $s$ and $H$.
+
+Use the rows $z_m$ of Section 7, so $4z_m$ is the coefficient of
+the blue vertical excess over $a\cos x$ at $(1,m,0)$. All start
+at zero and obey
+$$
+ z'_m=-(1+m^2)z_m-2ip(z_{m-1}+z_{m+1})+\tfrac14pa\,d_m,
+ \qquad d_m=-i\,\mathbf1_{|m|=1}.
+$$
+Transport preserves each longitudinal frequency $k$. Within that
+frequency there is at most one solution of the row equations for
+given initial rows and source among solutions uniformly bounded
+in row and time. Indeed, starting with zero difference, the heat
+integral bounds the supremum of the row differences by itself
+times $4|k|$ times the length of the interval. Subdivide to make
+that factor less than one. Section 7 supplies the uniform bound.
+Thus only longitudinal frequencies $\pm1$ occur in the vertical
+field. Applying the same uniqueness to $z_{-m}$ and
+$(-1)^m\overline{z_m}$ gives
+$$
+ z_{-m}=z_m,\qquad z_m=(-1)^m\overline{z_m}.
+$$
+
+**At least one of $z_0,z_1,z_{-1}$ is nonzero at $H$.** Write
+$R_j=\operatorname{Re} z_j$ at even $j$ and
+$I_j=\operatorname{Im} z_j$ at odd $j$. Put
+$$
+ F=-R_0/(4p^2),\quad M=\max_{[s,H]}|F|,\quad
+ Y=\sup_{j\ge2,\ s\le t\le H}|z_j(t)|.
+$$
+The first two equations give
+$$
+ R'_0=-R_0+4p I_1,\quad I'_1=-2I_1-2p(R_0+R_2)-pa/4,
+$$
+so
+$$
+ F'=F-I_1/p,\qquad F''=(1-8p^2)F+2R_2+a/4 .
+$$
+We need to control $R_2$ without knowing the slope of $F$.
+The combination $R_2-R_0/2$ cancels $I_1$ exactly. It has heat rate
+five and source $-2R_0+2p I_3$. The heat integral bounds its magnitude
+by $(8M+2Y)/5$, since $|R_0|\le4M$. Thus $|R_2|\le(18M+2Y)/5$.
+For $j\ge3$ the row has heat rate at least ten and source
+bounded by $4Y$, hence magnitude at most $2Y/5$. Taking the supremum
+gives $Y\le6M$ and therefore $F''\ge-19M$.
+
+If all three stated rows vanished at $H$, both $F$ and $F'$ would
+vanish at both ends. For a function so constrained with $F''\ge-K$,
+$$
+ |F(t)|\le K(H-s)^2/8.
+$$
+Indeed $F(t)+Kt^2/2$ is convex. Its chord gives the upper bound
+$K(t-s)(H-t)/2$ on $F$, and its tangent at the nearer end gives
+the lower bound $-K\min(t-s,H-t)^2/2$. The same proof uses right
+derivatives, since a continuous function with nonnegative right
+derivative is nondecreasing. To see this add a strictly positive
+slope. A maximum on any closed subinterval must then be at its
+right end. Let the added slope tend to zero. Here $M\le19M/32$,
+hence $F=0$.
+Now $R_2=0$ and the equation for $F''$ forces $a=0$, a contradiction.
+
+At switch-off the original vertical component is zero. We have just
+proved that the edited blue field differs from the gold shear by a
+nonzero vertical field. By the strict comparison in Section 7, for
+the two films with $s=1/2$ and $H=1$ we have
+$$
+ 0<G(v^X(1))<G(v^Y(1))=\exp(-8/e).
+$$
+These readings concern the unforced futures starting at the end
+of the drives.
+
+### Can the thread miss the field?
+
+At $H$ write the blue vertical velocity as
+$$
+ V(x,y,H)=2\operatorname{Re}\big(e^{ix}L(y)\big),\qquad
+ L(y)=\sum_{m\in\mathbb Z} 4z_m(H)e^{imy}.
+$$
+The series converges absolutely and uniformly. The two row
+symmetries give $L(-r)=L(r)$
+and $L(\pi-r)=\overline{L(r)}$.
+
+If every particle on the thread had zero vertical speed, periodicity
+would give this for all real labels. Consider $r$ and $-r$. They
+sample the same $L(r)$ with phases differing by $2r$. Whenever
+$\sin(2r)\ne0$, the two vanishing real parts force $L(r)=0$.
+By continuity $L$ vanishes everywhere. Integrating against each
+exponential gives zero for every row, contrary to the preceding test.
+Moreover $x_{\pi-r}(H)=\pi-x_r(H)$, so the two labels $r,\pi-r$
+have opposite vertical speeds. This reflection preserves the
+displayed interval. Thus the thread itself must rise somewhere
+and fall somewhere, whatever the choice of profile in the test.
+
+### The two lights
+
+We return to the specified excursion. Its two lights are the labels
+$0$ and $\pi$. We claim
+$$
+ Z'_0(1)>1,\qquad Z'_\pi(1)<-1 .
+$$
+Continuity then gives a positive interval of unforced motion on
+which the first rises and the second falls. No duration for this
+interval is assumed in drawing the film.
+
+What makes the first light convenient is the distance it travels
+sideways. Its phase $\theta=x_0(1)=4(1-e^{-1/2})$ is within $0.004$
+of $\pi/2$. Thus $|\cos\theta|\le0.004$ and $\sin\theta\ge0.999$.
+For the numerical inequalities here it suffices to use
+$0.6065\le e^{-1/2}\le0.6066$ and $3.1415<\pi<3.1416$.
+The alternating exponential series through degrees five and six
+gives the first pair. For the second use
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$ by the tangent addition
+formula. Integrate the geometric series for $1/(1+x^2)$, keeping
+through $x^7$ in each arctangent with error at most $x^9/9$.
+
+At $r=0$ all transverse phases are one. Even rows are real, so
+their contribution to the vertical speed is suppressed by the small
+cosine. Odd rows are imaginary. To exploit this, remove the common
+heat decay and separate the direct response. Set
+$$
+ \begin{aligned}
+ D(t)&=\int_s^t e^{b-t}a(b)\,db,\qquad
+ E_m=4z_m/p-Dd_m,\\
+ X_m&=|E_m|+D|d_m|,\qquad
+ \omega_m=\begin{cases}1&m\text{ odd},\\0.004&m\text{ even}.\end{cases}
+ \end{aligned}
+$$
+The two directly driven rows together give
+$$
+ \frac{Z'_0(1)}{2p(1)}
+ \ge 2D(1)\sin\theta-\sum_m\omega_m|E_m(1)|.
+ \tag{6}
+$$
+Indeed $4z_m(1)=p(1)(E_m(1)+D(1)d_m)$, and taking the real part
+after multiplication by $e^{i\theta}$ costs at most the indicated
+weight on each error. The problem is to estimate this particular
+sum over the entire chain.
+
+**Weights running back from the observation.** Since $D'=-D+a$,
+the equation for $E_m$ has damping $m^2$ and source
+$-2ip\sum_{j=m\pm1}(E_j+Dd_j)$. We have $D\ge0$, $X_m(s)=0$ and
+$$
+ X'_m\le -m^2 X_m+2p(X_{m-1}+X_{m+1})+a|d_m|.
+$$
+At a zero of $E_m$ take the right derivative of its modulus,
+which equals the modulus of the right derivative. The rows $X_m$
+are uniformly bounded on this interval.
+
+Use $x=1-t$ for time left. To bound the observation give the odd
+rows a weight $U(x)$ and the even ones $B(x)$. At zero we need
+$U(0)=1$, $B(0)=0.004$. For $0\le x\le1/2$ it suffices that both
+weights be nonnegative and
+$$
+ U'+U\ge qB,\qquad B'\ge qU,\qquad
+ q(x)=2.44+3.12x\ge 4e^{x-1/2}.
+ \tag{7}
+$$
+The last inequality follows from convexity and the two endpoint
+values. To see the use of the first two, let $W_m$ be the weight
+of row $m$. Each neighbor has the other weight. An odd row has
+damping at least one and an even row at least zero. Consequently
+$W'_m+m^2W_m\ge qW_{m+1}$. Define
+$$
+ b_m=\int_s^1 q(1-t)W_{m+1}(1-t)X_m(t)\,dt,\qquad
+ C=\int_s^1 U(1-t)a(t)\,dt.
+$$
+Multiply the differential inequality by $W_m(1-t)$ and differentiate
+the product. Its own row contributes at most $-qW_{m+1}X_m$.
+Each neighbor contributes at most half the corresponding quantity
+with positive sign for that neighbor. Integration gives
+$$
+ 0\le\omega_m X_m(1)\le
+ (b_{m-1}+b_{m+1})/2-b_m+C|d_m|.
+$$
+There is no boundary cost at infinity. The $b_m$ are bounded.
+For $m\ge2$ their successive differences are nondecreasing, so
+$b_{m+1}\le b_m$ for $m\ge1$. A positive difference would persist
+and violate boundedness. The same holds on the other tail read
+outwards. Summing from $-N$ to $N$ for any $N\ge1$ therefore leaves
+a nonpositive boundary contribution. Passing to the limit gives
+$$
+ \sum_m\omega_m|E_m(1)|+2D(1)\le2C .
+$$
+
+**A check of the weights.** The following two quartics suffice.
+All terminating decimals in the argument denote exact rationals.
+$$
+ \begin{aligned}
+ U(x)&=1-0.989x+3.951x^2-1.005x^3+7.52x^4,\\
+ B(x)&=0.004+2.441x+0.354x^2+2.185x^3+5.835x^4 .
+ \end{aligned}
+$$
+Both are positive by grouping the first two and next two terms
+of $U$. To check (7) put $y=1-2x$. In order of increasing $j$,
+the coefficients on $x^j y^{5-j}$, $0\le j\le5$, are
+$$
+ \begin{aligned}
+ 10^5(U'+U-qB)&:\quad 124,\ 95688,\ 6176,\ 14376,\ 1682028,\ 8400,\\
+ 10^5(B'-qU)&:\quad 100,\ 1116,\ 4952,\ 1357436,\ 3876712,\ 2400 .
+ \end{aligned}
+$$
+Expansion verifies the identities and all the terms are nonnegative.
+
+It remains to show $1.999D(1)-C\ge0.42$. Use the tangent bound
+$e^{-x}\ge e^{-0.3}(1.3-x)\ge0.74(1.3-x)$, where the cubic
+alternating sum suffices. Put $J(x)=1.999\cdot0.74(1.3-x)-U(x)$.
+Since $a\ge0$ on the suffix,
+$$
+ \begin{aligned}
+ 1.999D(1)-C
+ &\ge \int_s^1 J(1-t)a(t)\,dt\\
+ &= -\frac{501971}{5000000}
+   +\frac{585129}{80000\pi^2}-\frac{2256}{125\pi^4}>0.42 .
+ \end{aligned}
+$$
+For the equality, $a$ is the derivative of
+$(4/5)\cos(2\pi t)-(1/5)\cos(4\pi t)$. A primitive for
+$J(1-t)(\cos kt)'$ is
+$$
+ \left(J-\frac{J''}{k^2}+\frac{J^{(4)}}{k^4}\right)\cos kt
+ +\left(\frac{J'}{k}-\frac{J'''}{k^3}\right)\sin kt
+$$
+with all polynomials evaluated at $1-t$. Substitution gives the
+displayed value. Use $0.1\le\pi^{-2}\le0.103$ for the inequality.
+
+Finally (6) gives
+$$
+ Z'_0(1)\ge4e^{-1/2}\big(1.999D(1)-C\big)
+ \ge4\cdot0.6065\cdot0.42>1.
+$$
+Reflection gives the opposite speed at $\pi$. Gold has zero vertical
+speed and horizontal speed $4e^{-1/2}$ at both lights at switch-off.
+Look along the push and the whole gold thread appears to have
+stopped. Turn the exposure and we can see how much motion was
+hidden in that view.
 
 ## 10. Methodology
 
