@@ -28,7 +28,7 @@ def sample (q : SlowMode) (v : State) := q.read (v.val q.k)
 def signal (q : SlowMode) (x : State) (t : ℝ) := q.sample (PeriodicIVP.flow.value x t)
 def stock (x : State) (t : ℝ) := energy (PeriodicIVP.flow.value x t)
 
-private theorem l2 (v : State) : energy v = ∑' p, ‖v.val p‖^2 :=
+theorem l2 (v : State) : energy v = ∑' p, ‖v.val p‖^2 :=
   Real.sq_sqrt (tsum_nonneg fun _ => sq_nonneg _)
 
 theorem loss (v : State) : energy v ≤ sizeAt 1 v.val ^ 2 := by
@@ -60,7 +60,7 @@ theorem feedback (q : SlowMode) (v : State) :
   rw [tsum_mul_right,a.tsum_add b,e]
   ring
 
-private theorem decrease {f d : ℝ → ℝ} (st : s ≤ t)
+theorem decrease {f d : ℝ → ℝ} (st : s ≤ t)
     (c : ContinuousOn f (Icc s t))
     (h : ∀ r ∈ Ico s t, HasDerivWithinAt f (d r) (Ici r) r)
     (le : ∀ r ∈ Ico s t, d r ≤ 0) : f t ≤ f s :=
@@ -68,14 +68,14 @@ private theorem decrease {f d : ℝ → ℝ} (st : s ≤ t)
     (B := fun _ => f s) (B' := fun _ => 0) le_rfl continuousOn_const
     (fun r _ => (hasDerivAt_const r _).hasDerivWithinAt) le (right_mem_Icc.mpr st)
 
-private theorem stock_cont (live : t ∈ (flowPrefix x).attained) :
+theorem stock_cont (live : t ∈ (flowPrefix x).attained) :
     ContinuousOn (stock x) (Icc 0 t) := by
   have e (v : State) : ‖unweight (hilbert3 v)‖^2 = energy v :=
     congrArg (· ^ 2) (unweight_norm v.property.1.1 (fun _ => rfl))
   exact ((unweight.continuous.comp_continuousOn (Arc.of_coast live).regular).norm.pow 2).congr
     fun _ _ => (e _).symm
 
-private theorem stock_rate (live : t ∈ (flowPrefix x).attained) {r : ℝ} (hr : r ∈ Ico 0 t) :
+theorem stock_rate (live : t ∈ (flowPrefix x).attained) {r : ℝ} (hr : r ∈ Ico 0 t) :
     HasDerivWithinAt (stock x) (-2 * sizeAt 1 (PeriodicIVP.flow.value x r).val ^ 2) (Ici r) r :=
   FlowEnergy.kinetic_derivative x hr.1 (fun _ h => hr.2.trans (live.2 _ h))
 

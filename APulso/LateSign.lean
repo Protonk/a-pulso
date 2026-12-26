@@ -1,4 +1,4 @@
-import APulso.CoastSign
+import APulso.SecondRate
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.Polynomial.Basic
@@ -166,15 +166,16 @@ open Toromi.SuccessorProcedure LateSign
 
 variable {x : State}
 
-/-- A vanishing slow amplitude excludes both the constant scale and
-the first exponential scale from any surviving term. -/
+/-- A vanishing amplitude and the second-rate estimate exclude
+all terms up to and including the second exponential scale. -/
 theorem order_of_zero_amplitude (q : SlowMode) (live : Global x) (zero : q.amplitude x = 0)
-    {n d : ℕ} {c : ℝ} (lead : Leading (q.signal x) n d c) : 2 ≤ n := by
+    {n d : ℕ} {c : ℝ} (lead : Leading (q.signal x) n d c) : 3 ≤ n := by
   by_contra! h
   have vanish : Tendsto (fun t => exp t ^ n * q.signal x t) atTop (𝓝 0) := by
     interval_cases n
     · simpa using q.signal_limit live
-    simpa only [pow_one,zero] using! q.center_limit live
+    · simpa only [pow_one,zero] using! q.center_limit live
+    exact q.second_rate live zero
   exact lead.1 (tendsto_nhds_unique lead.2 (LateSign.divide_power d vanish))
 
 /-- On a global coast, one nonzero reading at any attained time,
@@ -184,7 +185,7 @@ theorem late_sign_of_zero_amplitude (q : SlowMode) (live : Global x)
     (zero : q.amplitude x = 0) (series : Expansion (q.signal x))
     (tail : HalfPlaneTail (q.signal x)) (analytic : AnalyticOnNhd ℝ (q.signal x) (Ioi 0))
     (active : ∃ t, 0 ≤ t ∧ q.signal x t ≠ 0) :
-    (∃ n d c, 2 ≤ n ∧ Leading (q.signal x) n d c) ∧
+    (∃ n d c, 3 ≤ n ∧ Leading (q.signal x) n d c) ∧
     ((∀ᶠ t in atTop, 0 < q.signal x t) ∨ (∀ᶠ t in atTop, q.signal x t < 0)) ∧
     ∀ a, 0 < a → {t | a ≤ t ∧ q.signal x t = 0}.Finite := by
   rcases series.leading_or_zero tail analytic with ⟨n,d,c,lead⟩ | silent
