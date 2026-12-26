@@ -38,7 +38,7 @@ theorem force_off (u : State) {k : Lattice}
     (hk : k ∉ ({xMode.k, -xMode.k} : Finset Lattice)) : (force u).val k = 0 :=
   Wave.rows_off _ _ hk
 
-private theorem project (w : CVec) (a : ℝ) :
+theorem project (w : CVec) (a : ℝ) :
     (inner ℂ w (((a:ℂ)/2) • xMode.v)).re = (w 2).re * a / 2 := by
   simp [PiLp.inner_apply,Fin.sum_univ_three,xMode,RCLike.inner_apply]
   ring
@@ -77,21 +77,19 @@ theorem force_gain (v u : State) (k : Lattice) :
 
 variable {u v : ℝ → State} {s t : ℝ}
 
-/-- Forward uniqueness from arbitrary data under a one-sided bound on
-the real work of the applied force difference at each key. -/
-theorem _root_.APulso.Arc.unique_of_gain {f g : ℝ → Coeffs}
-    (hu : Arc u f s t) (hv : Arc v g s t) (init : u s = v s)
-    (gain : ∀ x ∈ Ico s t, ∀ k : Lattice,
-      inner ℝ (weighted 2 ((v x).val - (u x).val) k) (weighted 2 (g x - f x) k)
-        ≤ ‖weighted 2 ((v x).val - (u x).val) k‖ ^ 2) : EqOn u v (Icc s t) := by
-  intro T hT
-  have h := hu.restrict le_rfl hT.2
-  have j := hv.restrict le_rfl hT.2
+/-- Uniform nonlinear cost and continuity of the weighted difference
+along any pair of regular arcs. -/
+theorem _root_.APulso.Arc.row_bounds {f g : ℝ → Coeffs} {T : ℝ}
+    (h : Arc u f s T) (j : Arc v g s T) :
+    (∀ k : Lattice, ContinuousOn (fun x => weighted 2 ((v x).val - (u x).val) k) (Icc s T)) ∧
+    ∃ K : ℝ, 0 < K ∧ ∀ x ∈ Ico s T, ∀ S : Finset Lattice,
+      (∑ k ∈ S, ‖weighted 2
+        (bilinear (v x).val (v x).val - bilinear (u x).val (u x).val) k‖ ^ 2)
+        ≤ K * ‖hilbert3 (v x) - hilbert3 (u x)‖ ^ 2 := by
   let z (k : Lattice) (x : ℝ) := weighted 2 ((v x).val - (u x).val) k
   let b (k : Lattice) (x : ℝ) := weighted 2
     (bilinear (v x).val (v x).val - bilinear (u x).val (u x).val) k
   let D (x : ℝ) := ‖hilbert3 (v x) - hilbert3 (u x)‖ ^ 2
-  have cd : ContinuousOn D (Icc s T) := (j.regular.sub h.regular).norm.pow 2
   have cz (k : Lattice) : ContinuousOn (z k) (Icc s T) := by
     let read := (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 k).comp PeriodicL2.unweight
     have c := read.continuous.comp_continuousOn (difference_cont j.regular h.regular)
@@ -109,8 +107,26 @@ theorem _root_.APulso.Arc.unique_of_gain {f g : ℝ → Coeffs}
       (∑ k ∈ S, ‖b k x‖ ^ 2) ≤ max 1 M * D x :=
     (Arc.difference_cost (v x) (u x) S).trans (mul_le_mul_of_nonneg_right
       ((hm (mem_image_of_mem _ ⟨hx.1,hx.2.le⟩)).trans (le_max_right _ _)) (sq_nonneg _))
+  exact ⟨cz,_,hk,cost⟩
+
+/-- Forward uniqueness from arbitrary data under a one-sided bound on
+the real work of the applied force difference at each key. -/
+theorem _root_.APulso.Arc.unique_of_gain {f g : ℝ → Coeffs}
+    (hu : Arc u f s t) (hv : Arc v g s t) (init : u s = v s)
+    (gain : ∀ x ∈ Ico s t, ∀ k : Lattice,
+      inner ℝ (weighted 2 ((v x).val - (u x).val) k) (weighted 2 (g x - f x) k)
+        ≤ ‖weighted 2 ((v x).val - (u x).val) k‖ ^ 2) : EqOn u v (Icc s t) := by
+  intro T hT
+  have h := hu.restrict le_rfl hT.2
+  have j := hv.restrict le_rfl hT.2
+  let z (k : Lattice) (x : ℝ) := weighted 2 ((v x).val - (u x).val) k
+  let b (k : Lattice) (x : ℝ) := weighted 2
+    (bilinear (v x).val (v x).val - bilinear (u x).val (u x).val) k
+  let D (x : ℝ) := ‖hilbert3 (v x) - hilbert3 (u x)‖ ^ 2
+  have cd : ContinuousOn D (Icc s T) := (j.regular.sub h.regular).norm.pow 2
+  obtain ⟨cz,K,hk,cost⟩ := h.row_bounds j
   have zero (k : Lattice) : z k s = 0 := by simp [z,init,weighted]
-  have vanish := Energy.terminal_zero (r := fun k => length k ^ 2)
+  have vanish := Energy.terminal_zero (b := b) (r := fun k => length k ^ 2)
     (h := fun k x => weighted 2 (g x - f x) k) hT.1 hk (fun _ => sq_nonneg _) cz cd
     (fun x _ => Arc.dissipation (v x) (u x)) (fun _ hx => h.difference_law j hx) cost
     (fun x hx => gain x ⟨hx.1,hx.2.trans_le hT.2⟩) zero
