@@ -250,6 +250,12 @@ budget $0<r\le1/24$ in $W_{-1}$. No finite message guarantees error
 $r^2/100000$ in $G$ for every kick in that budget. This remains
 true at [any fixed horizon](APulso/FixedHorizon.lean) if the fluid
 may wait at rest before the first kick.
+
+We can even [fix both dates](APulso/FixedClocks.lean) before choosing
+the message width. At any $0<\tau<H$ no finite width guarantees error
+$r^2 e^{-4(H-\tau)}/100000$ for every allowed kick at $\tau$.
+At $\tau=H$ the known endpoint $b$ gives the exact answer $G(b+d)$.
+
 At error $16r^2$ one constant answer works. The precise threshold
 is open. Run `python3 -B examples/terminal.py` to check the bounds
 on five directions using rational arithmetic.

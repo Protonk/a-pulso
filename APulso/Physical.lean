@@ -21,7 +21,33 @@ theorem message_of_finite_tests {M I : Type*} [Fintype M] (P : M → I → Prop)
   obtain ⟨msg, ok⟩ := finite (Finset.univ.image i)
   exact fails msg (ok (i msg) (Finset.mem_image_of_mem i (Finset.mem_univ _)))
 
+theorem fresh_eq_of_replies {cs ds : List Instruction} (hm : 0 < m)
+    (floor : m ≤ payoff ds a)
+    (same : ∀ tail, payoff (cs ++ tail) a = payoff (ds ++ tail) a) :
+    m ≤ payoff cs a ∧ fresh cs a = fresh ds a := by
+  have eq : payoff cs a = payoff ds a := by simpa using same []
+  have lower := floor.trans_eq eq.symm
+  refine ⟨lower,?_⟩
+  have gap := fresh_gap (E := 0) hm lower (hm.trans_le floor) zero_le_one
+    (fun tail => by rw [same,one_mul,sub_self,abs_zero])
+  rw [mul_zero] at gap
+  exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm
+    (nonpos_of_mul_nonpos_right gap hm) (abs_nonneg _)))
+
 namespace History
+
+/-- Physical insertion at a mark gives the same fresh reading even
+when several instructions share that mark's clock. -/
+theorem room.fresh_at_stamp {w : History a b} (r : w.room d m) (hm : 0 < m) (i : ℕ) :
+    fresh (w.editedAt d (w.stamp i).1) a = fresh (w.edited d i) a :=
+  (fresh_eq_of_replies hm (r.inserted_floor i) (w.payoff_editedAt_stamp d i)).2
+
+/-- At the horizon the known endpoint suffices, with no message. -/
+theorem room.fresh_at_end {w : History a b} (r : w.room d m) (hm : 0 < m) :
+    fresh (w.editedAt d w.elapsed) a = observable (addKick b d) := by
+  have h := r.fresh_at_stamp hm w.events.length
+  rw [stamp_last w le_rfl,edited_last w d le_rfl,w.fresh_events,fresh_kick,fresh_nil] at h
+  exact h
 
 /-- One refinement handles any finite collection of physical clocks.
 At each of those clocks, all admissible interventions agree with
@@ -40,18 +66,9 @@ theorem refine_answers (w : History a b) (s : Finset ℝ) :
   refine ⟨i,stamp,?_⟩
   intro d m hm r
   have room' : v.room d m := by rwa [room,eq]
-  have all (cs : List Instruction) :
-      payoff (w.editedAt d t ++ cs) a = payoff (v.edited d i ++ cs) a := by
-    rw [← tests t lo hi, ← stamp, payoff_editedAt_stamp]
-  have same : payoff (w.editedAt d t) a = payoff (v.edited d i) a := by
-    simpa using all []
-  have lower : m ≤ payoff (w.editedAt d t) a := same.symm ▸ room'.inserted_floor i
-  refine ⟨lower,?_⟩
-  have gap := fresh_gap (E := 0) hm lower (hm.trans_le (room'.inserted_floor i)) zero_le_one
-    (fun cs => by rw [all,one_mul,sub_self,abs_zero])
-  rw [mul_zero] at gap
-  exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm
-    (nonpos_of_mul_nonpos_right gap hm) (abs_nonneg _)))
+  apply fresh_eq_of_replies hm (room'.inserted_floor i)
+  intro cs
+  rw [← tests t lo hi, ← stamp, payoff_editedAt_stamp]
 
 /-- The actual edited path reaches the endpoint at any admissible clock. -/
 theorem room.attainedAt {w : History a b} (r : w.room d m) (hm : 0 < m)

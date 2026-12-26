@@ -39,6 +39,18 @@ therefore work on the original family of duration at most $H$.
 [`Modes.no_fresh_memory_at`](../APulso/FixedHorizon.lean) rules this
 out at the same fine tolerance. The query time can still vary with $h$.
 
+**Fixing both clocks.** Prescribe $0<\tau<H$ before the width. Use
+$2h\le\min(\tau,H-\tau)$ and put the three kicks at $\tau-h,\tau,\tau+h$.
+Every original run waits at rest before and after the return. The edited
+run coasts for $s=H-\tau-h$ after the last kick. The same table controls
+all waits, so even the smallest guaranteed separation, evaluated at
+$H-\tau$, rules out a fixed width at error $r^2 e^{-4(H-\tau)}/100000$.
+Only the direction and size of the probe are left to the reader.
+[`Modes.no_fresh_memory_between`](../APulso/FixedClocks.lean) uses
+the physical edit time. At $\tau=H$, [`History.room.fresh_at_end`](../APulso/Physical.lean)
+gives the exact answer $G(b+d)$ from the known endpoint $b$ and the
+probe $d$. No message is needed.
+
 ## Which direction was it?
 
 Take $n$ horizontal lattice vectors $p_i=(x_i,0,z_i)$ of common length

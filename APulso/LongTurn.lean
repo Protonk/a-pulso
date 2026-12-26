@@ -11,10 +11,10 @@ noncomputable section
 variable {N : ℕ}
 
 -- Relabelling the endpoint preserves the observations along the path.
-private def relabel {a b : State} (w : History still a) (e : a = b) :
+def relabel {a b : State} (w : History still a) (e : a = b) :
     History still b := e ▸ w
 
-private theorem relabel_data {a b : State} (w : History still a) (e : a = b) :
+theorem relabel_data {a b : State} (w : History still a) (e : a = b) :
     (relabel w e).events = w.events ∧ (relabel w e).elapsed = w.elapsed ∧
     (relabel w e).kickMass = w.kickMass ∧ (relabel w e).impulse = w.impulse ∧
     (relabel w e).action = w.action ∧ (∀ f, (relabel w e).kickSum f = w.kickSum f) ∧
