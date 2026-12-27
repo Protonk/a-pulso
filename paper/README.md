@@ -17,8 +17,10 @@ to the relevant parts of the proof.
 
 The [proof exercises](onboarding/) offer two three-page sequences.
 Work through a coast whose arrival is uncertain or follow a scalar
-estimate into a comparison of two fluids. You can read one step at a
-time and consult the worked answers separately.
+estimate into a comparison of two fluids. An optional two-page
+[continuation](onboarding/windows.md) asks what an observer can deduce
+from just half a moving thread. Read one step at a time and consult
+the worked answers separately.
 
 ## Read the argument
 

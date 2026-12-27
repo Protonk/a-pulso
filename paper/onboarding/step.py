@@ -6,11 +6,16 @@ import re
 
 
 HERE = Path(__file__).resolve().parent
+SEQUENCES = {
+    "coasts.md": ("1.2.4", "1.2.5", "1.2.6"),
+    "peaks.md": ("1.9.6", "1.9.7", "1.9.8"),
+    "windows.md": ("1.9.9", "1.9.10"),
+}
+GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
 
 def passage(step):
-    sequence = "coasts.md" if step.startswith("1.2.") else "peaks.md"
-    questions = (HERE / sequence).read_text(encoding="utf-8")
+    questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
     manuscript = (HERE.parent / "A-PULSO.md").read_text(encoding="utf-8")
     heading = re.escape(step)
     sections = re.findall(rf"^## §{heading}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
@@ -24,5 +29,5 @@ def passage(step):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=["1.2.4", "1.2.5", "1.2.6", "1.9.6", "1.9.7", "1.9.8"])
+    parser.add_argument("step", choices=GUIDE)
     print(passage(parser.parse_args().step))

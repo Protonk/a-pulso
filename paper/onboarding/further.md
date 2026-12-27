@@ -42,3 +42,24 @@ Keep the same blue replay through $1/2$. You now have the
    coefficient vanishes while differing from the original coefficient?
 3. Does the value of this one coefficient at that date suffice
    to decide whether the entire vertical field has vanished?
+
+## Which conclusions survive a change of hypotheses?
+
+After [the two windows](windows.md), try these two independent
+checks. Keep your earlier answers.
+
+1. Use only the field descriptions and strict comparison rule from
+   page 107. At one date, original blue has vertical field
+   $2e_z\cos x$. Edited blue has horizontal shear $h$ and an unknown
+   vertical field with longitudinal frequencies $\pm1$. You know
+   only that the change in its real coefficient at $(1,0,0)$ is
+   strictly negative. Here a cosine has coefficient $1/2$ at each
+   opposite key. What is the strongest comparison of the edited
+   reading with $G(h)$? Justify sharpness with explicit fields.
+   This asks what follows from the given data alone. You need not
+   realize any example by an actual replay.
+2. In the sampling problem of page 108 keep window $B$ and its zero
+   speed report. Suppose $L$ is continuous, even and $2\pi$-periodic,
+   with no further symmetry assumed. Which conclusions about $L$
+   remain valid on the window and outside it? Prove your answer,
+   giving an example for any lost conclusion.

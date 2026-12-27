@@ -1,4 +1,4 @@
-# Worked answers for the six proof pages
+# Worked answers for the proof pages
 
 Use the hints independently of the solutions. A reader who finds a
 different argument should be able to say which facts it uses and
@@ -156,3 +156,83 @@ $0<G(v^X)<G(v^Y)=G(h)=\exp(-8/e)$ at that date.
 The [further questions](further.md) revisit the earlier date with
 more information. See [the coefficient and survival theorems](../../APulso/ThreadSeparation.lean)
 and [strict comparison](../../APulso/PlanarReading.lean).
+
+## §1.9.9
+
+**Hint.** Compare the pairs $r,-r$ and $r,\pi-r$. Which pair
+gives two independent equations? On a window where you have just
+one equation, try making $e^{i(r+d\cos r)}L(r)$ purely imaginary.
+
+Put $x_r=r+d\cos r$. On $B$, write $L(r)=L(-r)=a+ib$ by evenness.
+For $0<r<\pi/2$ the two reports give
+
+$$
+ \begin{pmatrix}
+ \cos x_r&-\sin x_r\\
+ \cos x_{-r}&-\sin x_{-r}
+ \end{pmatrix}
+ \binom{a}{b}=0.
+$$
+
+The determinant is $\sin(x_r-x_{-r})=\sin(2r)\ne0$. This proves
+vanishing at both labels. Continuity fills in $0$ and $\pm\pi/2$.
+We now know $L=0$ on $B$. To cover the other half use
+$L(\pi-r)=\overline{L(r)}$, since $\pi-B=[\pi/2,3\pi/2]$.
+Together the halves cover a period.
+
+On $A$ the reflection $r\mapsto\pi-r$ stays inside the window.
+It gives $U(\pi-r)=-U(r)$, so a reported zero just repeats itself.
+For any real $d$, take
+
+$$
+ L(r)=(|\sin r|+i\cos r)e^{-id\cos r}.
+$$
+
+This continuous, even, periodic function has modulus one. Replacing
+$r$ by $\pi-r$ preserves $|\sin r|$ and negates $\cos r$, giving
+exactly $\overline{L(r)}$. On $A$, $|\sin r|+i\cos r=i e^{-ir}$,
+so $e^{ix_r}L(r)=i$ and the whole window is silent. Yet
+$U(-\pi/4)=2$. This example answers the question about continuous
+amplitudes. Whether a replay could produce such an amplitude is a
+separate question.
+
+See [the reflected labels in the proof](../../APulso/ThreadTrace.lean).
+The two windows are an exercise in using those symmetries.
+
+## §1.9.10
+
+**Hint.** What replaces $4z_m$ in the Fourier series on page 108
+when the original wave is still present? Which quantity is sampled?
+
+Use $L(y)=\sum_m c_m e^{imy}$, with the **total** coefficients.
+The same absolute convergence as on page 108 gives continuity.
+The field is real, so the other longitudinal band supplies the
+conjugate and the measured speed is again $2\operatorname{Re}(e^{ix_r}L(r))$.
+The two symmetries hold for this $L$. The argument for $B$ now
+gives $L=0$ everywhere. Integrating against each exponential gives
+$c_m=0$ for every $m$. The test on page 109 then
+gives the shear and its fresh reading $G(h(H))=\exp(-8e^{2(s-H)})$.
+In particular,
+
+$$
+ 0=c_0=\frac{a(H)}2+4z_0(H)=1+4z_0(H),
+ \qquad z_0(H)=-\frac14.
+$$
+
+This conclusion is conditional on the report. It concerns velocity
+at $H$. The change in height is an integral of earlier speeds. For
+example, if there is time before the kick, adding a smooth bump to
+$a$ supported between the start and $s$ leaves the velocity at $s$
+and the subsequent drive unchanged. Before the kick label $0$
+has $x=0$, so its height at $s$ changes by the integral of the bump.
+The subsequent speeds are independent of height, so this shift
+persists at $H$.
+
+With zero kick the replay is the original motion. The excess is
+zero, $h=0$ and $d=0$. The total vertical velocity is $2\cos x$,
+so label $0$ has vertical speed $2$. This nonzero field gives
+$0<G(v(H))<G(0)=G(h(H))$. The total coefficients and the speed
+test still apply. Dividing the excess by the kick amplitude would
+be undefined.
+
+See [the three terminal tests](../../APulso/TwoThreads.lean).
