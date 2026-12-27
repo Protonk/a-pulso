@@ -1,0 +1,158 @@
+# Worked answers for the six proof pages
+
+Use the hints independently of the solutions. A reader who finds a
+different argument should be able to say which facts it uses and
+where each quantity is defined. The links point to the formal
+results used in the paper. The exercises also ask for deductions
+from those results.
+
+## §1.2.4
+
+**Hint.** Up to which time can you compare the two motions? What
+would have to happen to the discount at a finite maximal time?
+
+On the common interval $x(0)\le E/3=1/10$. At a first contact
+with $1/3$, the left side of (1) would be at least $p(t)\ge3/5$,
+but the right side is at most $3/10$. Thus (1) continues to apply.
+It gives $q(t)\ge p(t)-E\ge3/10$. Breakdown at or before $h$
+would force $q$ to approach zero. Hence $h<T_a$, and
+
+$$
+ |q(h)-3/5|+(9/5)x(h)\le3/10.
+$$
+
+In particular $3/10\le q(h)\le9/10$ and $0\le x(h)\le1/6$.
+
+At $E=3/5$, $x(0)\le1/5$ still starts the comparison. A contact
+where $p(t)=E$ no longer gives a contradiction. Even without contact,
+$q(t)\ge p(h)-E=0$ permits the discount to tend to zero. The
+criterion leaves arrival undecided.
+
+See [the coast guarantee](../../APulso/TrackCoast.lean).
+
+## §1.2.5
+
+**Hint.** After contact, what interval contains both reports?
+
+At first contact $|p-q|+p\ge\max(p,q)$, so both weights are at
+most $E$. If $x(0)>1/3$ we already have $E>1$. Subsequent
+discounted tests, including the failure convention, lie in $[0,E]$.
+Two numbers in this interval differ by at most $E$.
+
+Without contact and with $T_a\le h$, let $t$ approach $T_a$ from
+below in (1). Then $p(h)\le p(t)\le E+q(t)$ and $q(t)\to0$.
+Thus the reference report is at most $E$ and the other report is
+zero. This includes $T_a=h$ without using a state at $T_a$.
+
+Given $K_hG(a)=0$, use the stable test $\phi=1$.
+
+| $K_h1(a)$ | Did the coast arrive? | What does the zero in the first test mean? |
+| --- | --- | --- |
+| $0$ | No | The extension on failure. There is no endpoint reading. |
+| Positive | Yes | $G(S_h a)=0$. The unforced future from the attained state has finite lifetime. |
+
+These are conditional interpretations. They give no example of
+finite-time breakdown.
+
+See [the terminal tests](../../APulso/Payoff.lean).
+
+## §1.2.6
+
+**Hint.** Choose a single test before you compare the two kicks.
+Which motion is certain to reach the join?
+
+Start with $\phi(u)=J_C(u+d)$. It is stable by translation.
+The coast from the arriving state can serve as a reference of
+zero residual when only one of two coasts arrives. When neither
+arrives, both extended values are zero. Thus each coast preserves
+stability, including inside $C$.
+
+Apply (3) to $\phi$ and multiply by $w$. Then use stability at the
+two states obtained by kicking the reference.
+
+$$
+ \begin{aligned}
+ |R_a-wp(h)J_C(V(h)+d)|&\le wE,\\
+ |wp(h)J_C(V(h)+d)-R_V|&\le3wp(h)D.
+ \end{aligned}
+$$
+
+Hence $B=w(E+3p(h)D)$ works for every $C$. We never evaluated a
+kick at a missing endpoint. If $R_V>B$, then $R_a\ge R_V-B>0$.
+Every requested instruction in the first experiment succeeded.
+Its final state has positive $G$ and therefore a global unforced future.
+
+See [stability and residual comparison for a list](../../APulso/Payoff.lean).
+
+## §1.9.6
+
+**Hint.** Name the endpoint of the prefix on which the maximum is
+taken. Where is the earliest point from which the tangent can be used?
+
+If $F(c)\le0$ and $M_c>0$, take $b=c$. The negative peak
+$x\in[s,c]$ and the tangent at $u=s$ give $x-s>L/2$, impossible.
+Thus $F(c)\ge0$, and equality forces the entire prefix to be zero.
+Both zero and a positive value can occur, for instance with $F=0$
+and $F(t)=(t-s)^2$ respectively.
+
+For the second question take $b=17/20$. If $M_b>0$, its negative
+peak must occur after $3/10$. At $u=3/10$ the value and slope
+are nonnegative. The bound $6(x-u)^2\ge2$ contradicts
+$x-u\le17/20-3/10=11/20$, since $6(11/20)^2<2$.
+Thus $F$ vanishes through $17/20$. The weaker $x-u>1/2$ alone
+would allow a peak in the last twentieth of this prefix.
+
+See [the chord and the distance bound](../../APulso/Clamped.lean).
+
+## §1.9.7
+
+**Hint.** For each application, write the maximum multiplying $K$.
+What happens to the direction of the bound when that maximum grows?
+
+The proof uses the prefixes ending at $c$, at the first
+$b\in[c,H]$ with $F(b)\le0$, and at $H$. These endpoints can
+coincide. The bounds for all endpoints in $[c,H]$ suffice, provided
+each bound holds on its entire prefix starting at $s$.
+
+The final maximum alone does not suffice. Take $F(t)=-t^2$.
+Then $F(0)=F'(0)=0$, $M_H=1/4$ and $F''=-2\ge-19/4$, yet
+$F(1/2)=-1/4$. At $c=1/4$ the required inequality would be
+$-2\ge-19/16$, which fails. This blocks the very first use of
+the shorter prefix.
+
+See [the proof by prefixes](../../APulso/Clamped.lean).
+
+## §1.9.8
+
+**Hint.** At which key does the original blue wave have its
+coefficient? What is the value at that key in the shear?
+
+The profile and its derivative vanish at the two ends of its
+support. It is nonnegative and positive at $1/6$, before both
+dates. The two values of $19H^2$ are $19/16$ and $19/4$, both
+below eight. If $F$ vanished on a whole prefix, $Y_H\le6M_H$
+would force $R_2=0$ there. The equation for $F''$ would give
+$a=0$ before $H$, contradicting $a(1/6)>0$. Thus $F(H)>0$.
+
+Write $C(H)$ for blue's edited real vertical coefficient at
+$(1,0,0)$. At this key the sign argument gives the following.
+
+| Date | Original blue | Edited blue | Edited gold | Shear |
+| --- | --- | --- | --- | --- |
+| $1/4$ | $1/4608$ | $C(1/4)<1/4608$ | $0$ | $0$ |
+| $1/2$ | $0$ | $C(1/2)<0$ | $0$ | $0$ |
+
+Gold carries its vertical wave at $(0,\pm1,0)$. At $1/4$ it has
+a nonzero vertical part, so $0<G(v^Y)<G(h)$. Substituting $C=0$
+passes the inequality $C<1/4608$. This inequality alone cannot
+certify a nonzero vertical field in blue. We have $0<G(v^X)\le G(h)$
+by considering whether the vertical part vanishes. These comparisons
+give no order between blue and gold.
+
+At $1/2$ the substitution fails. Blue has a nonzero vertical part
+and gold equals the shear. Therefore
+$0<G(v^X)<G(v^Y)=G(h)=\exp(-8/e)$ at that date.
+
+The [further questions](further.md) revisit the earlier date with
+more information. See [the coefficient and survival theorems](../../APulso/ThreadSeparation.lean)
+and [strict comparison](../../APulso/PlanarReading.lean).
