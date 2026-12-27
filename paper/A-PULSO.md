@@ -5217,6 +5217,121 @@ decides 24, with 21 reversals. These are numerical results.
 `Water.Spill.late_sign` proves the inference for a correctly
 labelled packet satisfying the stated laws and error bounds.
 
+### 2.15. Can the answer change back?
+
+**One more reading.** At zero contrast the surface in §2.4 moves
+at $\alpha m$, where $\alpha=\pi(\sqrt2-1)/2$. More generally
+$$
+ V(m,s)=\alpha m+\beta s,\qquad \beta=\pi\sqrt2/2.
+$$
+With errors $\mu,\nu$ on readings $M,U$ of $m,V$, the inequality
+$U-\nu>\alpha(M+\mu)$ certifies $s>0$. Reverse the comparison
+using $U+\nu$ and $\alpha(M-\mu)$ to certify $s<0$.
+
+At the first landing that decides a sign with the depths retained,
+sample the whole rim. Read the mean and the signed surface velocity
+along each face, the latter from the vertex supplied to the renderer.
+Round to mm/s, adding allowances of $10^{-12}$ and $2\cdot10^{-7}$
+m/s respectively to the half spacings.
+
+At tick 382 all 24 decided signs from §2.14 are reversed at their
+sources. At their own arrivals, 19 are reversed, three agree and
+two remain undecided by these meters. Lane 87 on the left gives
+$+$ at 275, $-$ at 382 and $+$ again at 456. A check of the two
+ends alone would miss the excursion.
+
+**Follow a mark.** A bright fleck has two tips. Each moves for
+$\Delta t_i$ seconds by the surface current sampled at its old
+position in the newly updated pool. Along either path, linearity gives
+$$
+ y_N-y_0=V\left(\sum_i m_i\Delta t_i,\sum_i s_i\Delta t_i\right).
+$$
+The same sign test works for the accumulated contrast.
+`Water.Surface.along` sums the increments. Centimetre rounding
+of the two ends costs at most one centimetre over the whole trip.
+
+Start two strokes at $x=5$, from $y=0.72$ and $4.28$ to $2$ and
+$3$ respectively in $0.2$ seconds. On a section near $x=4.87$
+one ridge retreats from $y=1.79$ to $1.30$ between ticks 67 and
+83. A tip on its back goes from $1.90$ to $1.94$ metres. With
+centimetre positions and mm/s means, the displacement is at least
+$3$ cm and the accumulated mean is $-1.925$ cm to within $0.007$ cm.
+Thus the accumulated contrast is positive.
+
+The script follows the mark by identity in the simulation. To see
+what passes the mark, start at tick 67 in the experiment of §2.3.
+
+~~~
+freeboard.replay([
+  [0,0,5,.72,true,0],  [0,.2,5,2,false,0],
+  [0,0,5,4.28,true,1], [0,.2,5,3,false,1]
+], 67/120)
+const before = freeboard.marks
+freeboard.advance(16/120)
+~~~
+
+Match the entries of `before` and `freeboard.marks` by `id`. Each
+has endpoints $a,b$ in pool coordinates. Reading positions from
+the picture alone would also require identifying the same tip.
+A single height per location allows the ridge to pass over the
+water. It cannot represent a surface folding back over itself.
+
+### 2.16. What fixed the direction of the surface?
+
+**The choice of profile.** Write $U=m+s$ for the upper average.
+Then $V=\pi(\sqrt2\,U-m)/2$. Both halves move forward on average
+and the top runs back exactly when $0<U<m/\sqrt2$. But add
+$$
+ q(3\cos 3z+5\cos 5z)
+$$
+to the profile in §2.4. Its primitive $q(\sin 3z+\sin 5z)$ vanishes
+at $0,\pi/4,\pi/2$. Both averages survive. The value at the surface
+changes by $8q$.
+
+Even matching the kinetic energy allows opposite directions. The
+coefficient triples $(12,-17,0)$ and $(12,-8,15)$ give the same
+two positive averages and surface velocities $-5$ and $19$.
+Orthogonality and $17^2=8^2+15^2$ give equal integrals of squared
+speed. In general take $q=-3b/17$ for this energy match.
+
+**A consequence.** Can the water distinguish the two
+preparations without another look at the surface?
+In the periodic shear each cosine coasts at
+its own rate. The third and fifth contributions that cancelled
+in the mean now give the correction
+$$
+ D=\frac{2q}{\pi}(e^{-25t}-e^{-9t}).
+$$
+Thus at every positive local time the two means differ if $q\ne0$.
+Add $(D,-(1+\sqrt2)D)$ to $S_t(m,s)$ and carry $qe^{-25t}$ into
+the next step. The fixed-depth calculation is exact.
+
+**In the pool.** At tick 67 in §2.15 change the $y$ profiles in
+a disk of radius $0.45$ metres about cell $(93,36)$ by this
+energy-preserving choice. At the centre the upper and lower
+averages are $-0.066$ and $-0.461$ m/s. The surface velocity goes
+from $+0.267$ to $-0.454$ m/s. Let the mass flux carry $q$ with
+the donor water. Hand and layer exchanges act on the two moments.
+This is an experimental transport law.
+
+Half a second later the change of mean at the centre is $+18.59$
+mm/s in isolation at fixed depth and $+7.13$ in the pool. Give
+both branches a further stroke from $(4.2,2.4)$ to $(5.7,1.5)$
+in $0.2$ seconds immediately after the edit. The change is now
+$+7.38$ mm/s. The gesture is common. Its delivered impulse can
+depend on the water. The numerical comparison supplies no energy
+balance for the extended pool.
+
+~~~
+const quiet = lab.fifth({push: false})
+const pushed = lab.fifth()
+console.table([quiet.finish.gap, pushed.finish.gap])
+~~~
+
+`Water.Fifth.report` gives the two corrections.
+`Water.Fifth.detected` concerns the isolated coast. Neither
+asserts a sign for the difference after horizontal transport.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -5264,16 +5379,15 @@ play the local copy. The numerical calculation illustrates the
 movement. The speed inequalities concern the exact fluid.
 
 **Freeboard.** With Node 24 the following checks the JavaScript
-formulas against Lean and runs §§2.3–14. The last command takes
+formulas against Lean and runs §§2.3–16. The last command takes
 the longest. Each process changes the grid in memory alone.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
-node examples/freeboard/station.mjs
-node examples/freeboard/exterior.mjs
-node examples/freeboard/touch.mjs
-node examples/freeboard/paired.mjs
-node examples/freeboard/spill.mjs
+for test in station exterior touch paired spill expiry crests traces fifth
+do
+  node examples/freeboard/"$test".mjs
+done
 for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
 ~~~
 
@@ -5312,6 +5426,6 @@ figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
 accompany the first experiment of §1.9.
 The [Freeboard solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and [station experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.3–14.
+supply the numerical examples in §§2.3–16.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

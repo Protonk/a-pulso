@@ -94,6 +94,13 @@ a landing. [Transit.lean](../examples/Water/Transit.lean) gives the sign
 test without either depth. The identified current belongs to the end of
 the release tick. The label and arrival time are part of the experiment.
 
+§§2.15–16 follow a [surface mark](../examples/freeboard/README.md#follow-the-water-as-the-ridge-passes).
+[Surface.lean](../examples/Water/Surface.lean) relates its displacement
+to the integrated contrast. [Fifth.lean](../examples/Water/Fifth.lean)
+lets a hidden vertical mode return to the mean. The optional
+[experiment](../site/freeboard/fifth.js) supplies the horizontal
+transport law for this comparison.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the

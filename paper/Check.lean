@@ -3,6 +3,7 @@ import APulso
 import RestoreShear
 import Water.Mirror
 import Water.Transit
+import Water.Fifth
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -819,3 +820,18 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Spill.threshold
 #check Water.Spill.sign_test
 #check Water.Spill.late_sign
+
+-- §2.15. A dated sign and the current along a moving mark
+#check Water.surface_eq
+#check Water.Surface.sign
+#check Water.Surface.along
+
+-- §2.16. Equal energies and two directions at the top
+#check Water.Surface.return_iff
+#check Water.Surface.prescribe
+#check Water.Surface.example_pair
+#check Water.Fifth.at_top
+#check Water.Fifth.equal_initial
+#check Water.Fifth.coast
+#check Water.Fifth.report
+#check Water.Fifth.detected
