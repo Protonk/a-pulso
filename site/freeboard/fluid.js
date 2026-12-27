@@ -1,6 +1,7 @@
 import { CREST, L, REST } from './dimensions.js';
 import {
   clock, tilt as strokeTilt, exchange, slow, fast, middle, crossWeight, meanStep, shearStep, flux, work as handWork,
+  strokeChange, massFlux, transportDepth,
 } from '../motion.js';
 
 export const NX = 192, NY = 96, DX = L / NX, DT = 1 / 120, G = 9.81;
@@ -106,6 +107,7 @@ export class Hand {
   }
   apply(pool, t) {
     const before = this.impulse, positive = this.supplied;
+    this.clipped = false;
     this.turn = 0;
     for (let i = 0; i < this.paths.length; i++) this.paths[i].apply(pool, t, this);
     this.totalImpulse += this.impulse - before;
@@ -117,11 +119,8 @@ export class Hand {
     this.impulse = max(0, this.impulse - recovered);
     this.supplied = max(0, this.supplied - recovered * 3.3 / 6.5);
   }
-  push(pool, x, y, nx, ny, ds, speed) {
-    if (this.impulse >= 6.5 || this.supplied >= 3.3) return;
-    const { h, mx, my, sx, sy } = pool;
-    const { tilt } = this;
-    const norm = 1 + tilt * tilt;
+  // Stroke geometry and gain are fixed before any water is touched.
+  footprint(speed) {
     const taper = min(1, (6.5 - this.impulse) / 2.3, (3.3 - this.supplied) / 1.3);
     // Small movements engage a fingertip. A fast stroke couples to
     // a broad front. As the reserve runs low keep a narrow wake alive.
@@ -131,6 +130,20 @@ export class Hand {
     const radius = 1.92 * width, reach = .82 * width;
     const target = 1.10 * speed / (3.8 + speed);
     const grip = taper * (1 + 3.1 * fine * fine + 5 * tail);
+    return { radius, reach, target: target / .34, grip };
+  }
+  strength(ds, grip, f) {
+    return -Math.expm1(-.34 * ds * grip * 1.9 * f * f * (1 + this.tilt * this.tilt));
+  }
+  push(pool, x, y, nx, ny, ds, speed) {
+    if (this.impulse >= 6.5 || this.supplied >= 3.3) {
+      this.clipped = true;
+      return;
+    }
+    const { h, mx, my, sx, sy } = pool;
+    const { tilt } = this;
+    const norm = 1 + tilt * tilt;
+    const { radius, reach, target, grip } = this.footprint(speed);
     const bottom = max(0, ceil((y - radius) / DX - .5)), top = min(NY - 1, floor((y + radius) / DX - .5));
     const left = max(0, ceil((x - radius) / DX - .5)), right = min(NX - 1, floor((x + radius) / DX - .5));
     for (let j = bottom; j <= top; j++) {
@@ -143,9 +156,12 @@ export class Hand {
         // in both layers' kinetic energy, including the existing shear.
         const k = j * NX + i;
         const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
-        const dv = -Math.expm1(-.34 * ds * grip * 1.9 * f * f * norm) * (target / .34 - v) / norm;
+        const dv = strokeChange(this.strength(ds, grip, f), target, v, norm);
         const impulse = h[k] * dv, work = area * handWork(impulse, v, norm, dv);
-        if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) return;
+        if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) {
+          this.clipped = true;
+          return;
+        }
         this.impulse += area * abs(impulse);
         this.work += work;
         this.supplied += max(0, work);
@@ -181,13 +197,13 @@ function sweep(from, to, alongX, ratio) {
       const A = h[l], B = wall ? -b : m[l], D = t[l], E = wall ? -e : r[l], F = s[l];
       const U = B / A, V = E / A, C = abs(U) + abs(V) + sqrt(G * A);
       const speed = max(c, C);
-      const q = .5 * (b + B - speed * (A - a)), w = .5 * (e + E);
+      const q = massFlux(b, B, speed, a, A), w = .5 * (e + E);
       const p = .5 * (flux(b, e, u, v) + flux(B, E, U, V) + .5 * G * (a * a + A * A) - speed * (B - b));
       const z = e * u + E * U - .5 * speed * (E - e);
       const upper = .5 * (q + w) * (q + w > 0 ? (d + f) / a : (D + F) / A);
       const lower = .5 * (q - w) * (q - w > 0 ? (d - f) / a : (D - F) / A);
       const y = upper + lower, x = upper - lower;
-      const H = a + ratio * (mass - q), M = b + ratio * (pressure - p), T = d + ratio * (across - y);
+      const H = transportDepth(a, ratio, mass, q), M = b + ratio * (pressure - p), T = d + ratio * (across - y);
       const R = e + ratio * (difference - z), S = f + ratio * (split - x);
       // After horizontal transport the layer depths are (H ± excess)/2.
       // Transfer the surplus with the donor's velocity to restore equal depths.
