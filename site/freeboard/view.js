@@ -209,27 +209,63 @@ export function scene(canvas, options = {}) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, COLS, ROWS, 0, gl.RED, gl.UNSIGNED_BYTE, null);
   gl.uniform1i(loc('wet'), 1);
   gl.activeTexture(gl.TEXTURE0);
-  const tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
-    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+  // The opaque pass shares the water shader. Give its sampler a separate
+  // texture while drawing into the tank. This also supplies a pale tile
+  // colour if the offscreen framebuffer is unavailable.
+  const tile = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tile);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+    new Uint8Array([178, 220, 226, 255]));
+  gl.uniform1i(loc('tank'), 0);
+  const frame = gl.createFramebuffer(), depth = gl.createRenderbuffer();
+  let color, ready = false;
+  function resizeTank(width, height) {
+    ready = false;
+    gl.bindTexture(gl.TEXTURE_2D, tile);
+    if (color) gl.deleteTexture(color);
+    color = gl.createTexture();
+    if (!frame || !depth || !color) return;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+    gl.bindTexture(gl.TEXTURE_2D, color);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+      gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+    }
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, color, 0);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, width, height);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+    ready = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, tile);
   }
   let drawn;
   const api = { draw, resize };
   function resize(cap = 2) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
+    if (!w || !h) return;
     const dpr = Math.min(devicePixelRatio, cap, Math.sqrt(4600000 / (w * h)));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     const { c, s, el, up, k, point, project, hit } = camera(w, h, () => drawn);
     Object.assign(api, { point, project, hit });
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+    gl.viewport(0, 0, width, height);
     gl.uniform4f(view, c, -s, el, up);
     gl.uniform2f(scale, 2 * k / w, 2 * k / h);
-    gl.uniform2f(loc('pixels'), canvas.width, canvas.height);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.uniform2f(loc('pixels'), width, height);
+    resizeTank(width, height);
+  }
+  function opaque({ x: bx, y: by, z: bz, angle }) {
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(move, 0, 0, 0, 0);
+    drawPool();
+    gl.uniform4f(move, bx, by, bz, angle);
+    drawBuoy();
+    gl.uniform4f(move, 0, 0, 0, 0);
   }
   function draw(t, sim, traces, extra) {
     const active = !!traces?.marks.length;
@@ -240,10 +276,9 @@ export function scene(canvas, options = {}) {
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.activeTexture(gl.TEXTURE0);
     }
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(clock, t);
     const puddles = sim.runoff.ground;
-    const { x: bx, y: by, z: bz, angle } = puddles.ring;
+    const { x: bx, y: by, z: bz } = puddles.ring;
     if (puddles.wet || hasPuddles) {
       hasPuddles = puddles.wet;
       for (let i = 0; i < wet.length; i++) wet[i] = Math.min(255, Math.sqrt(puddles.h[i]) * 2400);
@@ -252,12 +287,16 @@ export function scene(canvas, options = {}) {
       gl.activeTexture(gl.TEXTURE0);
     }
     gl.uniform3f(ring, bx, by, bz);
-    gl.uniform4f(move, 0, 0, 0, 0);
-    drawPool();
-    gl.uniform4f(move, bx, by, bz, angle);
-    drawBuoy();
-    gl.uniform4f(move, 0, 0, 0, 0);
-    gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, canvas.width, canvas.height);
+    // Render the underwater image directly at one sample per pixel.
+    // The visible scene keeps the canvas's antialiased edges.
+    if (ready) {
+      gl.bindTexture(gl.TEXTURE_2D, tile);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+      opaque(puddles.ring);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.bindTexture(gl.TEXTURE_2D, color);
+    }
+    opaque(puddles.ring);
     bind(dynamic);
     const data = waves(t, sim);
     drawn = data;
