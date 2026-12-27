@@ -42,6 +42,19 @@ field therefore differs from the bare horizontal shear.
 [Three tests](APulso/TwoThreads.lean) characterize exact return to that
 shear even when the profile changes sign.
 
+**What if we kept only the speeds?** In §1.10 the earlier blue
+profile is unknown. To recover the replay positions from exact
+vertical speeds on $-\pi/2<r<\pi/2$ throughout the replay,
+we need just one number, the displacement of label zero before the push.
+[One lifted height](APulso/ThreadHistory.lean) at any replay time
+fixes it if $\cos r\ne0$. Without a turn count,
+[two exact positions](APulso/ThreadTurns.lean) at $0$ and
+$\pi/4$ suffice. If the earlier displacement is unrestricted, any
+positive tolerance in the second reading can hide arbitrarily many
+turns. With a known displacement bound, [one carefully placed
+marker](APulso/ThreadRange.lean) gives stable recovery even without
+a turn count. The published film fixes the profile in advance.
+
 The figure is a numerical illustration. Run
 `uv run --script examples/two_threads/build.py` for the refinement check.
 With Node 22.7 or later, `node examples/two_threads/playback.mjs`

@@ -49,8 +49,9 @@ the velocity there?
 We give conditions for reaching the observation, estimates for
 the change in the reading and a construction by discrete kicks.
 We then ask which of the answers survive the loss of the original
-history. In the last group we follow the particles, even after
-two velocity fields agree.
+history. In the last two groups we follow the particles, even
+after two velocity fields agree, and ask how much of a movie
+we need to recover their positions.
 
 §1.1 The question at a clock
 
@@ -69,6 +70,8 @@ two velocity fields agree.
 §1.8 What one instant can supply
 
 §1.9 Two threads and their velocities at release
+
+§1.10 Half a movie and one height
 
 ### 1.1. The question at a clock
 
@@ -3148,7 +3151,9 @@ $$
 $$
 Taking the real parts shows that the vertical speeds are opposite
 at every such time. The heights were opposite at the push, so integration gives
-$Z_{\pi-r}(t)=-Z_r(t)$. Half the labels determine the entire thread.
+$Z_{\pi-r}(t)=-Z_r(t)$. For example, the heights on
+$[-\pi/2,\pi/2]$ determine those on $[\pi/2,3\pi/2]$.
+In §1.10 we ask what happens if we keep only the speeds.
 
 #### 1.9.12. Locating the two lights in phase
 
@@ -3738,6 +3743,298 @@ the velocity from release onward cannot give the distance between
 the two particles. The choice of profile used the prescribed kick.
 Changing that kick changes the equations we solved in (8).
 
+### 1.10. Half a movie and one height
+
+#### 1.10.1. Which labels suffice by reflection?
+
+In §1.9.11 we kept half the labels. Which half? And if we keep
+only their vertical **speeds**, how many heights must we remember
+to recover the motion?
+
+Use one lifted period $I=[-\pi/2,3\pi/2]$ and write $Rr=\pi-r$.
+For this step take any continuous record $f$ of the real label,
+with $f(Rr)=-f(r)$ and matching values at the ends of $I$.
+The observations on $S\subseteq I$ determine $f$ throughout $I$
+for every such record exactly when
+$$
+ I\subseteq\overline{S\cup R(S)}.
+$$
+Indeed two records agreeing on $S$ agree on its reflection, and
+by continuity on the closure of the union.
+
+Conversely, suppose this closure misses a point of $I$. It then
+misses an open interval in the interior. Choose $p$ there with
+$p\ne Rp$. Take $\eta>0$ small enough that the tent
+$$
+ g(r)=\max(0,\eta-|r-p|)
+$$
+vanishes on the closure, at $Rp$ and at both endpoints. Then
+$g(r)-g(Rr)$ obeys the symmetry, agrees with zero on $S$ and
+equals $\eta$ at $p$.
+
+In particular $B=[-\pi/2,\pi/2]$ works even with its endpoints
+removed. Its reflection covers the other half up to the endpoints.
+The equally long window $[0,\pi]$ reflects into itself and leaves
+a gap. The tent tests what reflection and continuity alone can
+recover. We have made no claim that such a tent occurs in a fluid.
+
+#### 1.10.2. What opposite speeds leave free
+
+Take the blue replay with the push of four at $s=1/2$. Allow any
+signed $C^1$ profile in §1.7.4. Work through $T>s$, and call the
+vertical speed at the moving label $U_r(t)$. As in §1.9.11,
+$U_{Rr}(t)=-U_r(t)$ throughout $[s,T]$.
+
+First let us place tracers at arbitrary lifted heights $z_r$ at
+the push. Their horizontal position is still $(x_r(t),r)$
+from §1.9.11. The vertical velocity is independent of height.
+Consequently the path with height
+$$
+ Z_r(t)=z_r+D_r(t),\qquad D_r(t)=\int_s^t U_r(u)\,du
+$$
+follows the fluid for every choice of $z_r$. Adding the two
+integrals gives
+$$
+ Z_r(t)+Z_{Rr}(t)=z_r+z_{Rr}.
+$$
+Thus a movie of heights on $B$ can be completed by supplying the
+initial sum for each pair. In particular, opposite initial heights
+make the sum zero.
+
+Now keep only speeds, even on the entire thread. Suppose we know
+the initial heights were opposite. Would one height measurement at
+label zero suffice? We could start all the tracers at height zero,
+or use the invisible record of §1.10.1 for $S=[0,\pi]$ as their
+initial heights. In the same fluid the speeds would agree, and so
+would the heights on $[0,\pi]$ at every clock. Elsewhere a height
+difference would persist.
+
+This freedom concerned the placement of tracers at the push.
+Our experiment places them **before** the push.
+
+#### 1.10.3. The single unknown in a blue movie
+
+Start at $(r,r,0)$ at time zero. Write the original velocity as
+$b(t)e_z\cos x$, sustained by $(b'+b)e_z\cos x$. The signed
+$C^1$ profile $b$ is unknown. Each replay reaches $T$ by §1.7.4.
+Before the push the horizontal position stays fixed, so at the
+push the height is $C_b\cos r$, where
+$$
+ C_b=\int_0^s b(u)\,du.
+$$
+The trajectory in §1.10.2 therefore joins the original one with
+$$
+ Z_r(t)=C_b\cos r+D_r(t),\qquad s\le t\le T.
+$$
+In the particular film of §1.9.1 we already know $C_b=-8/5$.
+
+At each clock the speed is continuous in the label by absolute
+summability of the Fourier series and continuity of the horizontal
+position. For the replay velocity $v$, summing absolute values
+and applying §1.1.4 gives $|U_r(t)|\le 8\|v(t)\|_3$ uniformly
+in the label. The right side is continuous in time. Dominated
+convergence on $[s,T]$ gives continuity of $D_r(t)$ in $r$.
+Since $\cos(Rr)=-\cos r$, the pair sum in §1.10.2 is zero.
+Thus the heights share the reflection law of the speeds.
+
+Let $S$ satisfy the condition of §1.10.1. A frame of heights on
+$S$ now determines the whole frame. A movie of speeds on $S$
+determines all the speeds, hence all the $D_r(t)$. Two replays
+with the same observed speeds can therefore differ in height
+only by
+$$
+ Z_r^{(2)}(t)-Z_r^{(1)}(t)=(C_{b_2}-C_{b_1})\cos r.
+$$
+The same number serves every label and every time. Can the
+equations themselves tell us that number?
+
+#### 1.10.4. Change the past and keep the replay
+
+Fix any one of the profiles in §1.10.3 and its replay. Prescribe
+any real number $L$. We will add $L\cos r$ to the lifted heights
+throughout the movie, while preserving the **entire velocity**
+from the push onward.
+
+Use the function $P$ of §1.9.1, extended by zero. This time put
+a copy of it into the original **velocity** profile. Set
+$$
+ p(t)=P(2t),\qquad M=\int_0^s p(t)\,dt,\qquad
+ \widetilde b(t)=b(t)+\frac{L}{M}p(t).
+$$
+We have $M<0$ since $p\le0$ and $p(1/4)=-8/5$. The pulse and
+its derivative vanish at zero and from $s$ onward. Thus
+$\widetilde b$ is $C^1$, the initial velocities agree and even
+the forces agree at time zero. Between zero and the push we
+allow the force to change.
+
+At $s$ the same kick acts on the same velocity. The sustaining
+forces agree throughout $[s,T]$, including the join. Consequently
+the original replay itself satisfies the new replay problem.
+The tracers sample exactly the same speeds because the field
+is independent of height.
+
+Yet $C_{\widetilde b}=C_b+L$. The formula of §1.10.3 gives the
+claimed change at every clock. Thus every value of the missing
+number occurs, even with the subsequent force fixed.
+
+#### 1.10.5. One lifted height at any clock
+
+Keep the speed observations of §1.10.3. Add a single measurement
+of $Z_q(\tau)$ at any $q\in I$ and any $\tau\in[s,T]$. Measure
+height on the lift, counting complete turns.
+
+**The entire movie of positions from the push through $T$ is
+determined exactly when $\cos q\ne0$.**
+
+Indeed we have already recovered the height increments $D$,
+even if $q$ is outside the observed set. Hence we can use
+$$
+ C_b=\frac{Z_q(\tau)-D_q(\tau)}{\cos q},\qquad
+ Z_r(t)=C_b\cos r+D_r(t).
+$$
+The horizontal coordinates are known from §1.9.11. If instead
+$\cos q=0$, the construction of §1.10.4 with $L=1$ preserves
+even the entire height trace at $q$ while changing the height at
+label zero by one.
+
+There is a price for measuring near such a label. With the speeds
+exact, an additive error $\delta$ in the one height changes the
+reconstructed height at $r$ by
+$$
+ \frac{\delta}{\cos q}\cos r.
+$$
+Its largest absolute value in **every** frame is
+$|\delta|/|\cos q|$, attained at $r=0$. The choice of label
+matters. The choice of clock does not.
+
+#### 1.10.6. Two positions without a turn count
+
+Now the instrument reports only a vertical position **modulo**
+$2\pi$. It cannot count turns. Keep the exact speeds from
+§1.10.3 and ask again for the lifted movie.
+
+One exact position at label zero and another at $\pi/4$ suffice.
+The clocks may be different. Subtract the known increments $D$
+modulo $2\pi$. This leaves the two residues
+$$
+ C_b\pmod{2\pi},\qquad C_b\cos(\pi/4)\pmod{2\pi}.
+$$
+If two profiles fit, their constants differ by $L=2\pi n$ with
+$L\cos(\pi/4)=2\pi m$ for integers $n,m$. Since
+$\cos(\pi/4)=\sqrt{2}/2$ is irrational, $n=0$. The same argument
+works with any second label whose cosine is irrational.
+These exact data single out a unique $C_b$.
+
+No single label $q$ suffices, even if we keep its **whole trace**
+modulo $2\pi$. In §1.10.4 choose
+$$
+ L=2\pi/\cos q\quad\text{if }\cos q\ne0,\qquad
+ L=1\quad\text{otherwise}.
+$$
+The position at $q$ agrees modulo $2\pi$ at every time. Since
+$L\ne0$, the positions at zero and $\pi/4$ cannot both agree
+modulo $2\pi$, by the calculation above. Thus one trace can miss
+even a difference visible on the torus.
+
+#### 1.10.7. How close can two different records be?
+
+The two exact readings in §1.10.6 determine the movie. What
+happens if we allow even a little error in the second one?
+
+Fix the original replay, a second label $q$, a tolerance $\epsilon>0$
+and a distance $K>0$. We will keep the vertical position at zero
+exact modulo $2\pi$ and change the position at $q$ by less than
+$\epsilon$ modulo $2\pi$. The **lifted** height at zero will
+change by more than $K$. All three statements hold throughout
+the movie, with every speed unchanged.
+
+Take a positive integer $d>K/(2\pi)$ and an integer
+$N>2\pi/\epsilon$. Divide $[0,1)$ into $N$ equal intervals.
+Two of the $N+1$ fractional parts of
+$$
+ j d\cos q,\qquad 0\le j\le N,
+$$
+lie in the same interval. Subtracting gives $n=kd$ with
+$1\le k\le N$ and an integer $m$ such that
+$$
+ |n\cos q-m|<1/N.
+$$
+Use §1.10.4 with $L=2\pi n>K$. At zero this adds exactly $n$
+turns. At $q$ it adds $2\pi n\cos q$, within $\epsilon$ of $m$
+turns. This proves the claim.
+
+The construction uses the freedom to change the drive before
+the push without a common bound on the earlier displacement.
+Even at the pair $0,\pi/4$, exact identification in this class
+gives no finite bound on the error in the recovered lift at
+any positive tolerance.
+
+#### 1.10.8. Fit the possible readings into a semicircle
+
+Suppose we know a bound $|C_b|\le M$ with $M>0$. The speed
+observations are still exact. Can we choose **one** label in
+advance so that a single reading modulo $2\pi$ suffices? How far
+apart could two lifted movies be if those readings are close?
+
+Put
+$$
+ K=\max\{1,2M/\pi\},\qquad q=\arccos(1/K).
+$$
+Read at $q$ at any clock $\tau\in[s,T]$. Subtracting $D_q(\tau)$
+on the circle leaves $C_b/K$ modulo $2\pi$. Its possible values
+lie in $[-M/K,M/K]\subseteq[-\pi/2,\pi/2]$. This interval fits
+inside a semicircle. Take the representative in $(-\pi,\pi]$
+and multiply by $K$. This recovers $C_b$, which determines the
+whole movie by §1.10.3.
+
+There is an exact distance formula. Compare two admissible
+movies with the same observed speeds. Let $d$ be the length
+of the shorter arc between their readings at $(q,\tau)$.
+Subtracting a common increment preserves this distance. Since
+the remaining values differ by at most $\pi$, we have
+$$
+ d=|C_b-C_c|/K.
+$$
+At any clock $t$ of the replay, the height difference is
+$(C_b-C_c)\cos r$. Hence
+$$
+ \max_{r\in I}|Z_r^{(b)}(t)-Z_r^{(c)}(t)|=K d.
+$$
+Label zero attains the maximum in every frame. The distance
+$d$ compares the readings of two possible movies.
+
+#### 1.10.9. No single marker can do better
+
+Keep the bound $|C_b|\le M$ and the exact speed observations.
+We want the smallest factor $K'\ge0$ such that for every pair
+consistent with those speeds, the largest lifted height
+difference is at most $K'$ times the circular distance between
+their readings at one chosen label and clock.
+
+Fix any replay in §1.10.3. In §1.10.4 use the two shifts
+$$
+ L_+=M-C_b,\qquad L_-=-M-C_b.
+$$
+These give two actual profiles at the ends of the permitted range.
+They start with the same velocity, receive the same push and
+have identical velocity fields from then on. Their lifted
+heights at label zero differ by $2M$ throughout the replay.
+
+At **any** label $r$, the lifted readings differ by $2M\cos r$.
+The circular distance $d_r$ is at most the absolute difference
+of the lifts and at most the diameter $\pi$ of the circle.
+Consequently a uniform bound requires
+$$
+ 2M\le K'd_r\le K'\min\{2M,\pi\},
+ \qquad K'\ge\max\{1,2M/\pi\}.
+$$
+The choice in §1.10.8 attains this lower bound.
+
+Up to $M=\pi/2$ we can measure at label zero. Beyond that,
+moving the marker towards $\pi/2$ compresses the possible
+readings into one semicircle. The factor $2M/\pi$ is the
+exact price of that compression.
+
 ## 2. Demonstration and library
 
 ### 2.1. How to watch the two threads
@@ -3822,6 +4119,12 @@ start the unforced clock at different states.
 For sufficiently late release, one can prescribe the separation
 of the two lifted heights at label zero even while the entire
 velocities agree forever after release.
+
+**A measurement.** If the earlier blue drive is unknown, how
+much information about height do we need in addition to speeds?
+In `APulso/ThreadHistory.lean`, `Covers.one_height_iff` uses
+one height including its turn count. In `APulso/ThreadTurns.lean`,
+`Covers.two_wrapped` uses two exact positions without turn counts.
 
 ## 3. Methodology and replication
 

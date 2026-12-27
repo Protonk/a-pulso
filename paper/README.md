@@ -49,6 +49,15 @@ prescribed difference in heights. Start with the fields of
 [`Separation`](../APulso/EraseReturn.lean) for the full statement.
 The figure on the home page uses the earlier profile.
 
+§1.10 starts from the reflection on page 110 and asks what a movie
+of **speeds** leaves undetermined. For arbitrary placements of the
+particles at the push, an entire function can be missing. Follow
+the blue particles from their original diagonal and only one number
+is missing. Pages 133–136 change that number without changing any
+subsequent velocity and test two ways of measuring it. This question
+allows the drive before the push to vary. Pages 137–138 choose
+the best single marker when we know a bound on that number.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
@@ -104,6 +113,9 @@ go-to-definition on any entry to inspect the proof. For the assumptions
 of an individual result, use `#print axioms` in place of `#check`.
 Replay the local modules with
 `lake env leanchecker -v APulso RestoreShear ActionLoop`.
+For a smaller replay, select individual modules. For example,
+`lake env leanchecker -v APulso.ThreadHistory APulso.ThreadTurns`
+checks those two modules against their imports.
 The client checks access to the declarations. Comparing the mathematical
 claims with their formal statements still requires reading both.
 
@@ -135,6 +147,10 @@ claims with their formal statements still requires reading both.
 | §1.9.19–24 A pulse in every row | [Weights](../APulso/EraseWeight.lean), [derivatives](../APulso/EraseJet.lean), [series](../APulso/EraseSeries.lean), [seed](../APulso/EraseBump.lean), [moments](../APulso/EraseMoment.lean) | `Erase.Seed.recursion` is (8) at $j=m+2$. `Erase.lower` and `Erase.upper` give (9) for the translated seed. Lean index $m$ represents $U_{m+1}$. |
 | §1.9.25–26 Closing the velocity | [Central rows](../APulso/EraseRows.lean), [identification](../APulso/EraseSystem.lean), [moving label](../APulso/EraseTrace.lean) | `Thread.rows_of_law` transfers bounded row solutions to the fluid. `Erase.System.follows` tests the velocity at the moving position in all three coordinates. |
 | §1.9.27–30 Two pulses | [Estimates](../APulso/EraseSignal.lean), [combination](../APulso/ErasePair.lean), [full paths](../APulso/EraseReturn.lean) | `Erase.opposite` compares the two retained heights after closure. `Erase.two_pulses` fixes the delay before prescribing the gap. `Erase.unit_gap` specializes to a visible separation on the torus. |
+| §1.10.1–2 Reflection and placement | [Windows](../APulso/ThreadWindow.lean), [motion](../APulso/ThreadMotion.lean), [pair sums](../APulso/TwoThreads.lean) | `Covers.determine` and `invisible_with_endpoints` test reflection and continuity alone. `tracer_pair` preserves the initial sum. `free_heights` in [the history file](../APulso/ThreadHistory.lean) allows independent placement at the push. |
+| §1.10.3–5 Recovering the lift | [Prefix](../APulso/ThreadPrefix.lean), [history](../APulso/ThreadHistory.lean) | `Covers.height_gap` gives the cosine ambiguity. `shift_movie` realizes every coefficient. `Covers.one_height_iff` tests the measuring label, and `readHeight_max` gives the sharp error. |
+| §1.10.6–7 Losing the turn count | [Positions modulo the period](../APulso/ThreadTurns.lean) | `one_wrapped` defeats a whole trace. `Covers.two_wrapped` suffices with an irrational second cosine. `wrapped_unbounded` keeps the first reading exact while allowing any positive tolerance in the second. |
+| §1.10.8–9 A known displacement bound | [Marker placement](../APulso/ThreadRange.lean) | `recover_displacement` recovers the coefficient from one circular reading. `Covers.calibrated_max` gives the exact distance between frames. `sharp_marker` constructs two admissible profiles forcing the lower bound at every marker. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

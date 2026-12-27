@@ -588,3 +588,67 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Erase.changes_sign
 #check APulso.Erase.two_pulses
 #check APulso.Erase.unit_gap
+
+-- §1.10.1. Which labels suffice by reflection?
+#check APulso.Thread.Covers
+#check APulso.Thread.Covers.determine
+#check APulso.Thread.covers_half
+#check APulso.Thread.covers_open_half
+#check APulso.Thread.not_covers_middle
+#check APulso.Thread.invisible_with_endpoints
+
+-- §1.10.2. What opposite speeds leave free
+#check APulso.Thread.tracer_follows
+#check APulso.Thread.rise_at_tracer
+#check APulso.Thread.rise_mirror
+#check APulso.Thread.tracer_pair
+#check APulso.Thread.free_heights
+
+-- §1.10.3. The single unknown in a blue movie
+#check APulso.Nine.transverse_all
+#check APulso.Erase.unedited
+#check APulso.Thread.movie_at_push
+#check APulso.Thread.movie_follows
+#check APulso.Thread.movie_blue
+#check APulso.Thread.movie_height
+#check APulso.Thread.movie_mirror
+#check APulso.Thread.rise_label_cont
+#check APulso.Thread.rise_integral_cont
+#check APulso.Thread.movie_cont
+#check APulso.Thread.Covers.frame
+#check APulso.Thread.SameSpeeds
+#check APulso.Thread.Covers.speeds
+#check APulso.Thread.Covers.height_gap
+
+-- §1.10.4. Change the past and keep the replay
+#check APulso.Thread.shift_prefix
+#check APulso.Thread.shift_movie
+
+-- §1.10.5. One lifted height at any clock
+#check APulso.Thread.Covers.one_height_iff
+#check APulso.Thread.readHeight
+#check APulso.Thread.readHeight_error
+#check APulso.Thread.readHeight_max
+
+-- §1.10.6. Two positions without a turn count
+#check APulso.Thread.wrapped
+#check APulso.Thread.wrapped_eq
+#check APulso.Thread.quarter_irrational
+#check APulso.Thread.Covers.two_wrapped
+#check APulso.Thread.one_wrapped
+
+-- §1.10.7. How close can two different records be?
+#check APulso.Thread.near_turns
+#check APulso.Thread.wrapped_unbounded
+
+-- §1.10.8. Fit the possible readings into a semicircle
+#check APulso.Thread.circularGap
+#check APulso.Thread.gain
+#check APulso.Thread.marker
+#check APulso.Thread.marker_spec
+#check APulso.Thread.recover_displacement
+#check APulso.Thread.Covers.calibrated
+#check APulso.Thread.Covers.calibrated_max
+
+-- §1.10.9. No single marker can do better
+#check APulso.Thread.sharp_marker
