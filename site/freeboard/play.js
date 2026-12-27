@@ -54,7 +54,7 @@ function sample(e) {
   return [e.pointerId, sampleTime(pool.time, elapsed, last, stamp), e.clientX, e.clientY];
 }
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0 || about.getClientRects().length || !contacts.down(...sample(e))) return;
+  if (e.button !== 0 || about.getClientRects().length || !contacts.down(...sample(e), e.timeStamp / 1000)) return;
   keyboard = null;
   if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
   canvas.style.cursor = 'grabbing';
@@ -70,8 +70,8 @@ canvas.addEventListener('pointermove', (e) => {
 });
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(event, (e) => {
-    if (event === 'pointerup') contacts.move(...sample(e));
-    contacts.end(e.pointerId);
+    if (event === 'pointerup') contacts.up(...sample(e), e.timeStamp / 1000);
+    else contacts.end(e.pointerId);
     if (!contacts.slots.some(Boolean)) canvas.style.cursor = '';
   });
 }

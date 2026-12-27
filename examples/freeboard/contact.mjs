@@ -182,6 +182,35 @@ function flick(wait) {
 assert.ok(Math.abs(flick(1) - flick(0)) < 1e-8);
 console.log('Two fingers, surface currents, speed response, parked thumb and hold-then-flick passed');
 
+// A tap costs work on release. A hold (even across a stalled frame)
+// and cancelled contact do nothing. Replay needs no wall clock.
+for (const release of ['tap', 'hold', 'cancel']) {
+  const { pool, controls, view, step, events } = rig(1100, 760);
+  const point = view.project(5, 2.5);
+  controls.down(8, 0, ...point, 0);
+  for (let i = 0; i < 8; i++) step();
+  assert.equal(pool.hand.totalImpulse, 0);
+  if (release === 'cancel') controls.end(8);
+  else controls.up(8, .08, ...point, release === 'tap' ? .08 : .6);
+  for (let i = 0; i < 12; i++) step();
+  if (release !== 'tap') {
+    assert.equal(pool.hand.totalImpulse, 0);
+    continue;
+  }
+  assert.equal(events.at(-1)[4], 'tap');
+  assert.ok(pool.hand.totalImpulse > 0 && pool.hand.totalImpulse < .1);
+  assert.ok(pool.hand.totalSupplied > 0 && pool.hand.totalSupplied < .02);
+  assert.ok(Math.abs(pool.inspect().mass - 50 * REST) < 1e-9);
+  const replay = new Pool();
+  for (let i = 0; i < pool.tick; i++) {
+    for (const [tick, ...event] of events) if (tick === i) replay.hand.feed(...event);
+    replay.step();
+  }
+  assert.deepEqual(replay.h, pool.h);
+  assert.equal(replay.hand.totalSupplied, pool.hand.totalSupplied);
+}
+console.log('Tap, replay, hold and cancellation passed');
+
 // The rendered mesh and contact raycast use the solver surface without a
 // decorative height offset, both at rest and after a uniform displacement.
 const atRest = new Pool();

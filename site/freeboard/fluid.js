@@ -35,6 +35,11 @@ class Path {
       const a = path[this.start], b = path[this.start + 1];
       if (a.t >= t) break;
       if (b.begin) {
+        if (b.begin === 'tap') {
+          if (b.t > t) break;
+          hand.tap(pool, b.x, b.y);
+          hand.lastMotion = t;
+        }
         this.start++;
         continue;
       }
@@ -127,13 +132,51 @@ export class Hand {
     const fine = max(0, 1 - speed / 6);
     const tail = max(0, min(1, (this.impulse - 5.95) / .32));
     const width = 1 - .72 * max(fine, tail);
-    const radius = 1.92 * width, reach = .82 * width;
+    // When only the last .15 of impulse remains, draw the footprint
+    // in around the fingertip. Keep the pressure local as it fades.
+    const remaining = max(0, 6.5 - this.impulse);
+    const narrow = max(0, min(1, (.15 - remaining) / .03));
+    const radius = 1.92 * (width - .20 * narrow), reach = .82 * (width - .16 * narrow);
     const target = 1.10 * speed / (3.8 + speed);
-    const grip = taper * (1 + 3.1 * fine * fine + 5 * tail);
+    const broad = taper * (1 + 3.1 * fine * fine + 5 * tail);
+    const tip = min(1, (3.3 - this.supplied) / .5) * 1.6 * (remaining / .15)**.25;
+    const grip = broad + narrow * (tip - broad);
     return { radius, reach, target: target / .34, grip };
   }
   strength(ds, grip, f) {
     return -Math.expm1(-.34 * ds * grip * 1.9 * f * f * (1 + this.tilt * this.tilt));
+  }
+  // A brief press and release displaces water radially. Holding still
+  // costs nothing. The ripple uses the same two-layer work and impulse
+  // account as a drag, including work against any existing current.
+  tap(pool, x, y) {
+    const radius = .25, { h, mx, my, sx, sy } = pool;
+    const { tilt } = this, norm = 1 + tilt * tilt;
+    for (let j = max(0, floor((y - radius) / DX)); j < min(NY, ceil((y + radius) / DX)); j++) {
+      for (let i = max(0, floor((x - radius) / DX)); i < min(NX, ceil((x + radius) / DX)); i++) {
+        const a = (i + .5) * DX - x, b = (j + .5) * DX - y, r = Math.hypot(a, b);
+        if (!r || r >= radius) continue;
+        const k = j * NX + i, nx = a / r, ny = b / r;
+        const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
+        const f = r / radius, dv = .92 * f * (1 - f * f)**2;
+        if (!this.charge(pool, k, nx, ny, v, norm, dv)) return;
+      }
+    }
+  }
+  charge(pool, k, nx, ny, v, norm, dv) {
+    const impulse = pool.h[k] * dv, work = area * handWork(impulse, v, norm, dv);
+    if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) {
+      this.clipped = true;
+      return false;
+    }
+    this.impulse += area * abs(impulse);
+    this.work += work;
+    this.supplied += max(0, work);
+    pool.mx[k] += impulse * nx;
+    pool.my[k] += impulse * ny;
+    pool.sx[k] += this.tilt * impulse * nx;
+    pool.sy[k] += this.tilt * impulse * ny;
+    return true;
   }
   push(pool, x, y, nx, ny, ds, speed) {
     if (this.impulse >= 6.5 || this.supplied >= 3.3) {
@@ -157,18 +200,7 @@ export class Hand {
         const k = j * NX + i;
         const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
         const dv = strokeChange(this.strength(ds, grip, f), target, v, norm);
-        const impulse = h[k] * dv, work = area * handWork(impulse, v, norm, dv);
-        if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) {
-          this.clipped = true;
-          return;
-        }
-        this.impulse += area * abs(impulse);
-        this.work += work;
-        this.supplied += max(0, work);
-        mx[k] += impulse * nx;
-        my[k] += impulse * ny;
-        sx[k] += tilt * impulse * nx;
-        sy[k] += tilt * impulse * ny;
+        if (!this.charge(pool, k, nx, ny, v, norm, dv)) return;
       }
     }
   }

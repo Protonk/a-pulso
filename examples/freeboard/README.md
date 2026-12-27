@@ -49,7 +49,7 @@ The tests allow an absolute discrepancy of 10⁻⁹ m³. The largest measured
 discrepancy was below 4 × 10⁻¹² m³.
 
 Run `node examples/freeboard/contact.mjs` to exercise the projection,
-entry and exit, two concurrent contacts, held flicks, and replay of samples
+entry and exit, taps, two concurrent contacts, held flicks and replay of samples
 delivered at frame boundaries. This second check uses the moving mesh,
 including a crest above the resting hit plane, at desktop and phone sizes.
 
@@ -316,14 +316,17 @@ supplies no energy balance for the extended system.
   stroke at tick boundaries and integrate velocity relaxation along each
   chord under a smooth elliptical footprint. The push follows the first
   cosine in depth, so its upper increment is larger. The work calculation
-  charges both layers. Slow motions and the tail
-  of a long push have a narrower reach. A straight sweep from rest has
+  charges both layers. Slow motions have a narrower reach. At the
+  end of a long sweep the remaining impulse acts close to the fingertip,
+  leaving a narrow wake. A straight sweep from rest has
   at most 6.5 absolute impulse and 3.3 positive work per unit density.
   The shared reserve recovers after 75 ms of rest, or progressively as
   the path turns away from its recent heading. Lifting gives no extra
   strength. In T seconds even repeated reversals can use at most
-  6.5 + 12T impulse and 3.3 × (1 + 12T/6.5) positive work. A stationary
-  finger injects no energy.
+  6.5 + 12T impulse and 3.3 × (1 + 12T/6.5) positive work. Holding a
+  finger still adds no energy. A quick tap (at most 250 ms and two CSS
+  pixels of travel) gives a small outward push on release within a
+  radius of 25 cm. It draws on the same reserve as a drag.
 - **Wall.** Mirror the normal momentum, then remove only the discharge over
   the 1.46 m crest. For excess depth H > 0, critical depth is 2H/3 and
   outgoing speed is √(2gH/3). Their product gives volume flux per metre.
@@ -338,8 +341,12 @@ supplies no energy balance for the extended system.
   accelerates the packet across this slope before horizontal launch and
   ballistic flight. Landing transfers volume and
   horizontal momentum to a 10 cm donor-cell grid with gravity, friction
-  and a pinned film. Its closed outer boundary is about 4 m from the pool.
-  Reset is the only refill.
+  and a pinned film. A centred pressure gradient misses alternating
+  deep and shallow rows. Each cell also sends mobile water and its
+  momentum to shallower neighbours across their shared faces. This
+  uses at most 12% of the mobile depth, reserved in the donor step.
+  The closed outer boundary is about 4 m from the pool. Reset is the
+  only refill.
 - **Picture.** Each edge of the irregular 48 × 24 mesh has a shared
   midpoint. In calm water it lies on the edge. As the slope or bend
   increases it approaches the bilinear depth sample. Extra triangles
@@ -349,7 +356,9 @@ supplies no energy balance for the extended system.
   and bulk motion. Both endpoints follow the signed horizontal surface
   velocity each tick. Their positions survive redraws. Their density,
   shape, initial orientation and fading are visual choices. They carry
-  no water or momentum.
+  no water or momentum. Over the rim, [the falling sheet](../../site/freeboard/sheets.js)
+  joins nearby packet trajectories. Its tears and drop shapes are
+  drawing choices. The packets determine where the water lands.
 
 This hydrostatic approximation smooths short waves. It omits vertical
 acceleration, overturning, submerged weirs and feedback from puddles. It
@@ -371,8 +380,10 @@ left. Compare `?dev&mesh=alternate` and `?dev&mesh=grid` for coarser meshes.
 After dragging, save `const path = freeboard.record` before Reset.
 `freeboard.replay(path)` runs it again from rest. An optional second argument
 advances to a time in seconds and pauses. Each event contains its arrival
-tick, simulation time, x, y, a flag for a new path segment and an optional
-contact slot (0 or 1). Both contacts share one reserve. The fields `impulse`
+tick, simulation time, x, y, an action and an optional contact slot
+(0 or 1). The action is `true` to start a path, `false` to extend it or
+`'tap'` for the quick release of an existing contact. Both contacts
+share one reserve. The fields `impulse`
 and `supplied` report used capacity, while `totalImpulse` and `totalSupplied`
 accumulate absolute impulse and positive work since Reset.
 

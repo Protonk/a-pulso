@@ -104,7 +104,7 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true) {
       const span = 2 * DX;
       const bend = depth - .25 * (sim.height(x-span, y) + sim.height(x+span, y) +
         sim.height(x, y-span) + sim.height(x, y+span));
-      p.foam = Math.min(1, Math.max(0, bend * 120)) * Math.min(1, Math.max(0, (depth - REST) * 12));
+      p.foam = Math.min(1, Math.max(0, bend * 275)) * Math.min(1, Math.max(0, (depth - REST) * 78));
       p.z = depth;
       if (p.a) {
         const flat = (p.a.z + p.b.z) / 2;

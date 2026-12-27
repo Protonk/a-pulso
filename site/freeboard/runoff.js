@@ -4,6 +4,7 @@ import { DT, DX, firstLane, G, NX, NY, Pool } from './fluid.js';
 
 const { abs, min, max, sqrt, exp, floor, cos, sin } = Math;
 export const CELL = .1, MARGIN = 4, COLS = 180, ROWS = 130;
+const neighbours = [-1, 1, -COLS, COLS];
 const cells = COLS * ROWS, patch = CELL * CELL;
 const field = () => new Float64Array(cells);
 const index = (x, y) => floor((x + MARGIN) / CELL) + COLS * floor((y + MARGIN) / CELL);
@@ -54,7 +55,22 @@ class Ground {
       if (solid[c]) v = 0;
       const mobile = max(0, d - .00024);
       const share = mobile * min(dt / CELL, .88 / max(.001, abs(u) + abs(v)));
-      const x = share * abs(u), y = share * abs(v), stay = d - x - y;
+      const x = share * abs(u), y = share * abs(v);
+      let stay = d - x - y;
+      // A centred pressure gradient cannot see alternating deep and
+      // shallow rows. Exchange mobile water across each face at a
+      // fraction of the local wave speed. The four shares together
+      // spend at most the 12% left by the donor step.
+      const mix = min(.03, .5 * dt / CELL * sqrt(G * mobile));
+      for (const offset of neighbours) {
+        const to = k + offset;
+        if (solid[to] || d <= h[to]) continue;
+        const amount = mix * min(mobile, d - h[to]);
+        stay -= amount;
+        next[to] += amount;
+        px[to] += amount * u;
+        py[to] += amount * v;
+      }
       next[k] += stay;
       px[k] += stay * u;
       py[k] += stay * v;

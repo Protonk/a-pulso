@@ -38,13 +38,24 @@ export class Contacts {
   clear() {
     this.slots.fill(null);
   }
-  down(id, t, x, y) {
+  down(id, t, x, y, stamp = t) {
     const slot = this.slots.indexOf(null);
     if (slot < 0) return false;
     const z = this.view.hit(x, y);
-    this.slots[slot] = { id, slot, t, x, y, z, cadence: 1 / 60 };
+    this.slots[slot] = { id, slot, t, x, y, z, cadence: 1 / 60, down: stamp, travel: 0 };
     if (z !== null) this.feed(t, ...this.view.point(x, y, z), true, slot);
     return true;
+  }
+  up(id, t, x, y, stamp = t) {
+    const c = this.slots.find(p => p?.id === id);
+    if (!c) return;
+    this.move(id, t, x, y);
+    // A dropped frame can shorten the solver clock. Use real contact
+    // duration for this decision, then record the result for replay.
+    if (c.z !== null && stamp - c.down <= .25 && c.travel <= 2) {
+      this.feed(Math.max(t, c.t), ...this.view.point(x, y, c.z), 'tap', c.slot);
+    }
+    this.end(id);
   }
   end(id) {
     const slot = this.slots.findIndex((c) => c?.id === id);
@@ -53,6 +64,7 @@ export class Contacts {
   move(id, t, x, y) {
     const c = this.slots.find((p) => p?.id === id);
     if (!c || (x === c.x && y === c.y)) return;
+    c.travel += Math.hypot(x - c.x, y - c.y);
     t = Math.max(t, c.t);
     const gap = t - c.t;
     if (gap > .075) {

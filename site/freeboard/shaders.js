@@ -49,13 +49,16 @@ vec3 world(){
             +(hash(gl_FragCoord.xy)-.5)*.009;
   vec2 st=(p.xy+4.)/vec2(18.,13.);
   float h=texture(wet,st).r;
-  if(h<.035)return dry;
-  float edge=.085+.022*sin(p.x*27.5+p.y*17.)+.012*cos(p.y*50.);
-  float glint=smoothstep(.75,.83,sin(p.x*20.+p.y*26.+clock*.55)*sin(p.y*17.+p.x*5.));
-  vec3 mirror=mix(dry*vec3(.44,.79,.88),vec3(.08,.66,.86),.66*h);
-  mirror+=.26*smoothstep(.09,.18,h)*vec3(.33,.62,.68);
-  mirror=mix(mirror,vec3(.94,1.,1.),.83*glint+.33*(1.-smoothstep(edge+.03,edge+.06,h)));
-  return mix(dry,mirror,smoothstep(edge-.014,edge+.014,h));
+  // The deck is visible through the shallow film. Use the local
+  // wetting front for glints, so a settled puddle also stops moving.
+  vec2 slope=vec2(dFdx(h),dFdy(h));
+  float deep=smoothstep(.05,.84,h);
+  vec3 film=dry*mix(vec3(.74,.90,.94),vec3(.40,.73,.83),deep);
+  float glint=smoothstep(.012,.048,dot(slope,vec2(-.65,-1.)));
+  float edge=1.-smoothstep(.07,.17,h);
+  film*=1.-.13*edge;
+  film=mix(film,vec3(.94,.99,1.),.36*glint*edge);
+  return mix(dry,film,smoothstep(.057,.105,h));
 }
 float joint(vec2 st, float width){
   vec2 d=abs(fract(st+.5)-.5);
@@ -126,10 +129,11 @@ vec3 water(vec3 n){
   float light=dot(slope,vec2(-.58,.82));
   float glow=smoothstep(.013,.078,light+.025*band);
   float glint=smoothstep(.046,.075,light+.027*band)*(1.-.83*smoothstep(.08,.17,light));
-  base=mix(base,vec3(.53,1.,1.),.32*glow+.105*band);
-  base=mix(base,vec3(.95,1.,1.),glint*(.17+.54*band));
   float height=p.z-level;
   base+=clamp(height*2.4,-.27,.33)*vec3(.16,.54,.36);
+  float sky=smoothstep(-.060,.046,height);
+  base=mix(base,vec3(.53,1.,1.),(.11+.21*sky)*glow+.105*band);
+  base=mix(base,vec3(.95,1.,1.),glint*(.09+.63*sky)*(.23+.64*band));
   // Let a ridge catch a thin stripe of light. Shade the steep face
   // alongside it so moving material remains distinct from reflected sky.
   float steep=smoothstep(.055,.38,length(slope));
@@ -137,6 +141,13 @@ vec3 water(vec3 n){
   base=mix(base,vec3(.38,.97,1.),smoothstep(.1,.35,height)*.32);
   float moving=smoothstep(.04,.6,speed);
   base+=moving*vec3(.01,.045,.035)*caustic;
+  // A high face climbing the coping catches light at the point
+  // of impact. A retreating crest loses that extra reflection.
+  float toward=min(p.x,10.-p.x)<min(p.y,5.-p.y)
+      ? (p.x<5.?-current.x:current.x) : (p.y<2.5?-current.y:current.y);
+  float impact=(1.-smoothstep(.02,.34,edge))*smoothstep(.09,.27,height)
+      *smoothstep(.12,.62,toward/(edge+.026));
+  base=mix(base,vec3(.86,1.,1.),.82*impact);
   float bend=smoothstep(.18,.75,tint.x);
   base=mix(base,vec3(.27,1.,.99),.4*bend);
   base=mix(base,vec3(.87,1.,1.),.8*smoothstep(.50,.92,tint.x));
@@ -158,8 +169,11 @@ void main(){
   }
   if(kind==5)col=water(n);
   if(kind==6){
-    col=mix(vec3(.016,.39,.825),vec3(.21,.96,1.),tint.x);
-    col=mix(col,vec3(.96,1.,1.),tint.y+.37*step(.8,tint.x));
+    vec2 uv=gl_FragCoord.xy/pixels;
+    vec3 behind=texture(tank,uv+vec2(.015,-.018)*(tint.x-.48)).rgb;
+    vec3 sheet=mix(vec3(.018,.46,.78),vec3(.45,.98,1.),tint.x);
+    col=mix(behind*vec3(.5,.78,.98),sheet,.48);
+    col=mix(col,vec3(.96,1.,1.),clamp(tint.y+.6*smoothstep(.62,.79,tint.x),0.,1.));
   }
   outColor=vec4(col,1.);
 }`;

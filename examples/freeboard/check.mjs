@@ -1,7 +1,7 @@
 // Run with Node >= 22.7 or Deno. The test imports the browser's actual solver.
 import assert from 'node:assert/strict';
-import { advance, DX, firstLane, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
-import { World } from '../../site/freeboard/runoff.js';
+import { advance, DT, DX, firstLane, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
+import { COLS, World } from '../../site/freeboard/runoff.js';
 import { CREST, L, REST, W } from '../../site/freeboard/dimensions.js';
 import { random } from '../../site/freeboard/model.js';
 import { surface } from '../../site/freeboard/view.js';
@@ -29,6 +29,22 @@ resting.hand.feed(5, 4, 3);
 ticks(resting, 1200);
 assert.equal(inventory(resting).energy, 0);
 assert.equal(resting.escaped, 0);
+
+// A centred gradient sees zero in the interior of alternating rows.
+// The mobile part must spread without losing the pinned film or mass.
+const ground = new World().runoff.ground;
+ground.wet = true;
+for (let y = 50; y <= 60; y++) {
+  for (let x = 150; x <= 160; x++) ground.h[y * COLS + x] = y % 2 ? .004 : .001;
+}
+const thin = 48 * COLS + 152, deep = 55 * COLS + 155;
+ground.h[thin] = .00024;
+const stored = ground.volume;
+ground.advance(DT);
+near(ground.volume, stored, 1e-14);
+assert.equal(ground.h[thin], .00024);
+assert.ok(ground.h[deep] < .004 && ground.h[deep + COLS] > .001);
+assert.ok(ground.h[deep] > ground.h[deep + COLS]);
 
 // Send a low, nearly one-dimensional Gaussian pulse into each wall.
 // At the same probe the returned peak must be moving inward.
@@ -200,6 +216,19 @@ straight.hand.feed(0, 1, 2.5, true);
 straight.hand.feed(1, 9, 2.5);
 ticks(straight, 120);
 assert.ok(straight.hand.totalImpulse <= 6.5 && straight.hand.totalSupplied <= 3.3);
+
+// Keep a wake under the hand at the very end of a fast eight-metre drag.
+const fast = new Pool();
+for (let i = 0; i <= 48; i++) fast.hand.feed(.1 + i / 60, 1 + i / 6, 2.5, i === 0);
+ticks(fast, 108);
+let lift = 0, speed = 0;
+for (let k = 0; k < fast.h.length; k++) {
+  if (Math.abs((k % NX + .5) * DX - 9) > .44) continue;
+  lift = Math.max(lift, fast.h[k] - REST);
+  speed = Math.max(speed, fast.mx[k] / fast.h[k]);
+}
+assert.ok(lift > .01 && speed > .15);
+assert.ok(fast.hand.totalImpulse <= 6.5 && fast.hand.totalSupplied <= 3.3);
 
 for (const fullForce of [false, true]) {
   const stress = new World(), rand = random(91827);
