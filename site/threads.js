@@ -1,12 +1,12 @@
 // A pulso, Figure 1. Coordinates are lifted through one period. Blue's extra
 // height and vertical speed share a table. See examples/two_threads/build.py for its source.
-const {abs, cos, sin, PI, min, max, floor, ceil, exp, expm1, hypot} = Math;
+import {lift, drift} from "./motion.js";
+const {abs, cos, sin, PI, min, max, floor, ceil, exp, hypot} = Math;
 const intervals = 960, half = 480, cols = half + 1;
 const y = Float64Array.from({length: intervals + 1}, (_, i) => (i-half)*PI/half);
 const c = y.map(u => -sin(u)); // r = y + π/2
 c[0] = c[half] = c[intervals] = 0;
-const rise = t => t <= 0 || t >= 1 ? 0 : -1.6 * sin(PI*t)**4;
-const drift = t => -4 * expm1(.5-t);
+const rise = t => t <= 0 || t >= 1 ? 0 : lift(t);
 
 export const angles = {angle:[.27,-.56], side:[0,0], above:[PI/4,-PI/2]};
 

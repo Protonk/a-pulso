@@ -1,7 +1,14 @@
 // Run with Node 22.7+ from any directory. Exercise the browser's actual curve.
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {drift, lift} from "../../site/motion.js";
 import {angles, axes, decodeFilm, excess, marks} from "../../site/threads.js";
+
+// Known positions from the two formulas shared with Lean.
+assert.ok(Math.abs(lift(.25) + .4) < 1e-14);
+assert.ok(Math.abs(drift(.5 + Math.LN2) - 2) < 1e-14);
+const h = 2**-45;
+assert.ok(Math.abs(drift(.5+h) / h - 4) < 1e-12);
 
 // Coincidence of the two projections alone cannot tell above from below.
 const top = axes(...angles.above), side = axes(...angles.side);
