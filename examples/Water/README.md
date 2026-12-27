@@ -127,6 +127,36 @@ depth changes to estimate the contrast. `signal_error` bounds the effect
 of numerical diffusion, `certificate` gives the error in the estimate and
 `payoff_bound` prices it on every common program of the periodic shear.
 
+## Which way does the top go?
+
+[Surface.lean](Surface.lean) uses one signed velocity component. Write $m$
+for the mean velocity and $s$ for the contrast, both **after** dividing
+momenta by depth. With $U=m+s$ the upper average, the two cosines give
+
+$$
+V=\tfrac{\pi}{2}(\sqrt{2}\,U-m)
+$$
+
+at the surface. `Surface.sign` tests the sign of $s$ from intervals for
+$m$ and $V$. By `return_iff`, both halves move forward on average and the
+top moves back exactly when $0<U<m/\sqrt{2}$.
+
+What fixes that conclusion? Add $q(3\cos 3x+5\cos 5x)$. Its integral
+vanishes over each half, yet the top gains $8q$. Even fixing the integral
+of squared speed leaves a choice. `example_pair` gives the following two
+profiles in the same periodic shear geometry.
+
+| Coefficients of $\cos x,\cos 3x,\cos 5x$ | Surface velocity |
+|---|---:|
+| $12,-17,0$ | $-5$ |
+| $12,-8,15$ | $19$ |
+
+The two layer averages agree and both are positive. The squared speeds
+have equal integrals because the cosines are orthogonal over the depth
+and $17^2=8^2+15^2$. These are instantaneous column comparisons. They
+place a limit on what we can infer from Freeboard's two stored averages
+without its choice of profile.
+
 ## Ask one running pool
 
 [Two local preparations and a tagged spill](../freeboard/control.md)

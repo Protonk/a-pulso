@@ -1,0 +1,191 @@
+import Water
+
+/-! What a signed component at the surface can say about a Freeboard column.
+The choice of vertical modes matters even when the two layer means are exact. -/
+
+namespace Water.Surface
+open APulso Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.GlobalControl
+open Toromi.SuccessorProcedure Toromi.TorusSeries Toromi.Lifetime Real
+noncomputable section
+
+private theorem root : 1 < √2 := by
+  nlinarith [sq_sqrt (show (0:ℝ) ≤ 2 by norm_num), sqrt_nonneg (2:ℝ)]
+
+/-- A rounded surface component and a rounded depth mean. Compare with
+the surface at zero contrast, allowing for both intervals of uncertainty. -/
+theorem sign {m s M V μ ν : ℝ}
+    (mean : |m - M| ≤ μ) (top : |surfaceVelocity π (√2) m s - V| ≤ ν) :
+    (surfaceVelocity π (√2) (M + μ) 0 < V - ν → 0 < s) ∧
+    (V + ν < surfaceVelocity π (√2) (M - μ) 0 → s < 0) := by
+  have scale : 0 < π / 2 * (√2 - 1) := mul_pos (by positivity) (sub_pos.mpr root)
+  have gain : 0 < π / 2 * √2 := by positivity
+  rw [abs_le] at mean top
+  unfold surfaceVelocity tilt at top ⊢
+  constructor
+  · intro h
+    apply pos_of_mul_pos_right _ gain.le
+    linarith [mul_le_mul_of_nonneg_left mean.2 scale.le]
+  · intro h
+    apply neg_of_mul_neg_right _ gain.le
+    linarith [mul_le_mul_of_nonneg_left mean.1 scale.le]
+
+/-- Orient the component with the bulk motion. Both halves can go forward
+on average while the very top goes back. -/
+theorem return_iff (m s : ℝ) :
+    (0 < m + s ∧ 0 < m - s ∧ surfaceVelocity π (√2) m s < 0) ↔
+      0 < m + s ∧ √2 * (m + s) < m := by
+  have scale (x : ℝ) : π / 2 * x < 0 ↔ x < 0 := by
+    simpa using mul_lt_mul_iff_right₀ (b := x) (c := 0) (by positivity : 0 < π / 2)
+  rw [surfaceVelocity, tilt, scale]
+  constructor
+  · rintro ⟨h, _, v⟩
+    exact ⟨h, by linarith⟩
+  · rintro ⟨h, v⟩
+    exact ⟨h, by nlinarith [mul_lt_mul_of_pos_right root h], by linarith⟩
+
+def fifth : Wave.Mode where
+  k := (5,0,0)
+  nz := by decide
+  v := Nine.xMode.v
+  real := Nine.xMode.real
+  div := by simp [Nine.xMode, freq, PiLp.inner_apply, Fin.sum_univ_three]
+
+def adjusted (a b q : ℝ) : State :=
+  addKick (Column.profile a (b + 3*q)) (Wave.cosine fifth (5*q))
+
+private theorem read (a b q x : ℝ) :
+    (velocity (adjusted a b q).val 2 ![x,0,0]).re =
+      (velocity (Column.profile a b).val 2 ![x,0,0]).re +
+        (3*q*cos (3*x) + 5*q*cos (5*x)) := by
+  rw [adjusted, Thread.read_sum, Complex.add_re, Column.read_profile,
+    Column.read_profile, Thread.read_cosine]
+  simp [angle, Nine.xMode, Column.third, fifth, vector, Fin.sum_univ_three]
+  ring
+
+/-- The perturbation is the derivative of q(sin(3x) + sin(5x)), which
+vanishes at both ends and at the boundary between the two layers. -/
+theorem unchanged (a b q : ℝ) :
+    Column.measure (adjusted a b q) = Column.moments a b := by
+  let F := fun x : ℝ => q * (sin (3*x) + sin (5*x))
+  have avg (l r : ℝ) (hl : F l = 0) (hr : F r = 0) :
+      (∫ x in l..r, (velocity (adjusted a b q).val 2 ![x,0,0]).re) =
+      (∫ x in l..r, (velocity (Column.profile a b).val 2 ![x,0,0]).re) := by
+    have diff (x : ℝ) : HasDerivAt F (3*q*cos (3*x) + 5*q*cos (5*x)) x := by
+      convert ((((hasDerivAt_id' x).const_mul 3).sin.add
+        ((hasDerivAt_id' x).const_mul 5).sin).const_mul q) using 1
+      all_goals first | rfl | ring
+    simp_rw [read]
+    have hc : Continuous (fun x : ℝ => (velocity (Column.profile a b).val 2 ![x,0,0]).re) := by
+      simp_rw [Column.read_profile]
+      simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
+      fun_prop
+    rw [intervalIntegral.integral_add (hc.intervalIntegrable _ _)
+          (Continuous.intervalIntegrable (by fun_prop) _ _),
+        intervalIntegral.integral_eq_sub_of_hasDerivAt (f := F) (fun x _ => diff x)
+          (Continuous.intervalIntegrable (by fun_prop) _ _), hl, hr, sub_zero, add_zero]
+  have mid : F (π/4) = 0 := by
+    simp [F, show 3*(π/4) = π - π/4 by ring, show 5*(π/4) = π/4 + π by ring, sin_pi_sub]
+  have bed : F (π/2) = 0 := by
+    simp [F, show 3*(π/2) = π/2 + π by ring, show 5*(π/2) = π/2 + 2*π by ring]
+  dsimp only [Column.moments, Column.measure]
+  rw [avg 0 _ (by simp [F]) mid, avg _ _ mid bed]
+
+/-- Admit the fifth mode and the same two averages are compatible with
+any prescribed surface component, already among periodic shear states. -/
+theorem prescribe (a b v : ℝ) :
+    ∃ q : ℝ, Column.measure (adjusted a b q) = Column.moments a b ∧
+      (velocity (adjusted a b q).val 2 ![0,0,0]).re = v := by
+  refine ⟨(v - (velocity (Column.profile a b).val 2 ![0,0,0]).re) / 8, unchanged _ _ _, ?_⟩
+  rw [read]
+  simp only [mul_zero, cos_zero]
+  ring
+
+/-- Integral of the squared velocity component down to the bed. -/
+def square (u : State) : ℝ :=
+  ∫ x in (0:ℝ)..π/2, (velocity u.val 2 ![x,0,0]).re ^ 2
+
+private theorem even_wave (n : ℕ) (hn : 0 < n) (a : ℝ) :
+    (∫ x in (0:ℝ)..π/2, a * cos (2*n*x)) = 0 := by
+  have diff (x : ℝ) :
+      HasDerivAt (fun y : ℝ => a / (2*n) * sin (2*n*y)) (a * cos (2*n*x)) x := by
+    convert (((hasDerivAt_id' x).const_mul (2*(n:ℝ))).sin.const_mul (a / (2*n))) using 1
+    all_goals first | rfl | field_simp
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => diff x)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)]
+  simp [show 2*(n:ℝ)*(π/2) = n*π by ring, sin_nat_mul_pi]
+
+/-- Change (a, -17b, 0) to (a, -8b, 15b). The total kinetic energy of
+the profile agrees as well. The cross terms are even, nonconstant cosines. -/
+theorem equal_square (a b : ℝ) :
+    square (adjusted a (-17*b) (3*b)) = square (Column.profile a (-17*b)) := by
+  have prod (x y : ℝ) : cos x * cos y = (cos (x-y) + cos (x+y))/2 := by
+    linarith [two_mul_cos_mul_cos x y]
+  have diff (x : ℝ) :
+      (velocity (adjusted a (-17*b) (3*b)).val 2 ![x,0,0]).re ^ 2 -
+      (velocity (Column.profile a (-17*b)).val 2 ![x,0,0]).re ^ 2 =
+      (9*a*b - 120*b^2) * cos (2*1*x) + (24*a*b) * cos (2*2*x) +
+      (15*a*b - 225*b^2/2) * cos (2*3*x) + (-120*b^2) * cos (2*4*x) +
+      (225*b^2/2) * cos (2*5*x) := by
+    rw [read, Column.read_profile]
+    simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
+    have h₁ := prod (3*x) x
+    have h₂ := prod (5*x) x
+    have h₃ := prod (5*x) (3*x)
+    have h₄ := prod (3*x) (3*x)
+    have h₅ := prod (5*x) (5*x)
+    ring_nf at h₁ h₂ h₃ h₄ h₅ ⊢
+    simp only [cos_zero] at h₄ h₅
+    linear_combination 18*a*b*h₁ + 30*a*b*h₂ - 240*b^2*h₃ - 225*b^2*h₄ + 225*b^2*h₅
+  have cont (t : ℝ) : Continuous (fun x : ℝ =>
+      (velocity (adjusted a (-17*b) t).val 2 ![x,0,0]).re ^ 2) := by
+    simp_rw [read, Column.read_profile]
+    simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
+    fun_prop
+  have base : Continuous (fun x : ℝ =>
+      (velocity (Column.profile a (-17*b)).val 2 ![x,0,0]).re ^ 2) := by
+    simp_rw [Column.read_profile]
+    simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
+    fun_prop
+  rw [square, square, ← sub_eq_zero, ← intervalIntegral.integral_sub
+    ((cont _).intervalIntegrable _ _) (base.intervalIntegrable _ _)]
+  simp_rw [diff]
+  repeat rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)]
+  have z₁ := even_wave 1 (by decide)
+  have z₂ := even_wave 2 (by decide)
+  have z₃ := even_wave 3 (by decide)
+  have z₄ := even_wave 4 (by decide)
+  have z₅ := even_wave 5 (by decide)
+  simp only [Nat.cast_one, Nat.cast_ofNat] at z₁ z₂ z₃ z₄ z₅
+  rw [z₁, z₂, z₃, z₄, z₅]
+  norm_num
+
+/-- Same half-column averages (both forward), same integral of squared
+speed, opposite directions of travel at the surface. -/
+theorem example_pair :
+    let u := Column.profile 12 (-17)
+    let w := adjusted 12 (-17) 3
+    let p := Column.measure u
+    Column.measure w = p ∧ 0 < p.1 + p.2 ∧ 0 < p.1 - p.2 ∧ square w = square u ∧
+      (velocity u.val 2 ![0,0,0]).re = -5 ∧ (velocity w.val 2 ![0,0,0]).re = 19 := by
+  have top : (velocity (Column.profile 12 (-17)).val 2 ![0,0,0]).re = -5 := by
+    rw [Column.read_profile]
+    simp [angle, Fin.sum_univ_three]
+    norm_num
+  have high : √2 < 2 := by nlinarith [sq_sqrt (show (0:ℝ) ≤ 2 by norm_num)]
+  refine ⟨unchanged _ _ _, ?_, ?_, by simpa using equal_square 12 1, top, ?_⟩
+  · change 0 < (Column.moments 12 (-17)).1 + (Column.moments 12 (-17)).2
+    rw [Column.moments_eq]
+    dsimp
+    field_simp
+    linarith [root]
+  · change 0 < (Column.moments 12 (-17)).1 - (Column.moments 12 (-17)).2
+    rw [Column.moments_eq]
+    dsimp
+    field_simp
+    linarith
+  · rw [read, top]
+    norm_num
+
+end
+end Water.Surface
