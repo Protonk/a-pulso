@@ -1,0 +1,56 @@
+# At the pool
+
+For a first pass, use the prediction stops in the [workshop](README.md).
+Readings can come from a partner at the console. Keep the red bead
+sample from the second experiment for the third.
+
+## §2.1
+
+Before seeing the litres, say what is varied and what you would
+measure. Make a prediction and give one reason it might fail.
+
+[Read page 122](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=122)
+
+### Two dry decks
+
+“The dry replays left the same water behind. And if you waited a
+little longer than 1.35 seconds you'd lose less.”
+
+For each sentence, what evidence do you have? What observation would
+you ask for next? Say when to take it.
+
+## §2.2
+
+Before seeing the result, predict the direction of the hoop or
+explain what you still need to know. Specify a measurement, its
+time and a control.
+
+[Read page 123](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=123)
+
+### When does the hoop move?
+
+Does the printed experiment settle the prediction at the time you
+chose? Which part of your reasoning would you keep?
+
+Take two copies of the water after one powered turn. Stop identical
+hoops at the same angle, one for $0.25$ seconds and one for $0.5$
+seconds. Release each with the motor off. What might differ? Ask for
+two measurements in each trial that distinguish the start of free
+motion from the later turn. What could still go unnoticed?
+
+## §2.3
+
+Before seeing the three readings, predict the sign of the surface
+speed after two seconds, if you can. What is evolving during those
+two seconds?
+
+[Read page 124](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=124)
+
+### A second column
+
+“I got the same $-0.258$ at the start, so I must see the same
+reversal.”
+
+Try to support or break this claim. Give two contributions with
+the stated sum and follow what happens to each. What would the
+result let you say about the live pool at the same date?

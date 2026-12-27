@@ -1,10 +1,43 @@
-# Worked answers for the proof steps
+# Worked answers for the workshop
 
 Use the hints independently of the solutions. A reader who finds a
 different argument should be able to say which facts it uses and
 where each quantity is defined. The links point to the formal
 results used in the paper. The exercises also ask for deductions
 from those results.
+
+## §1.1.1
+
+**Hint.** What does the clock prescribe? What depends on the
+velocity just after the change?
+
+Repeat the force values. At $s$ the replay already differs on the
+outgoing side of the jump. The Laplacian and transport term depend
+on the new state. Continue the equation from that state, check
+arrival at $H$ on this run and only then ask about the unforced
+future of its endpoint. Arrival on the original run alone gives
+no such certificate for the edit. That observation does not exhibit
+a singular solution.
+
+## §1.1.2
+
+**Hint.** Which factor starts its clock at $H$? Which factor started
+at time zero? What does a blank record say about the state at $H$?
+
+Both fresh readings are $3/5$. The discounts are $1/2$ and $1/4$,
+so the discounted readings are $3/10$ and $3/20$. The value
+$G(b)$ answers the question starting at $H$.
+
+A blank supplies no velocity or fresh reading. In particular it
+does not supply rest, whose fresh reading is one. With arrival
+independently certified, a genuine fresh zero means that the unforced
+future from that state has finite lifetime. This is a conditional
+interpretation. It provides no example of such a state.
+
+**Try a change.** Replace the two copies of $b$ by equal velocities
+at one location. A single value does not determine a field. Compare
+rest with $e_z\sin x$ at $x=0$. Both give zero there and §1.1.2
+gives different fresh readings.
 
 ## §1.2.4
 
@@ -87,6 +120,14 @@ Hence $B=w(E+3p(h)D)$ works for every $C$. We never evaluated a
 kick at a missing endpoint. If $R_V>B$, then $R_a\ge R_V-B>0$.
 Every requested instruction in the first experiment succeeded.
 Its final state has positive $G$ and therefore a global unforced future.
+
+**Try a change.** Allow one later kick in $C$ to differ by distance
+$D_2$. First give both runs the later kick from the first run.
+The same bound $B$ applies. Now change only this kick in the
+reference run. If its prefix reaches the second join with total
+discount $w_2$ including $w$, the extra cost is at most $3w_2D_2$
+by stability of the remaining list. If that prefix fails, both
+versions of the reference give zero and the extra cost is zero.
 
 See [stability and residual comparison for a list](../../APulso/Payoff.lean).
 
@@ -484,9 +525,9 @@ The [checked argument](Centre.lean) starts with those two replies and
 recovers an attained forced run and the weighted distance bound.
 Both constructions choose tests for a fixed $b$. For two fixed
 coasts take the larger of their thresholds. The same works for
-any finite list. These arguments give no common threshold over
-all coasts. Whether another argument could do so is a separate
-question.
+any finite list. The finite maximum argument ends here. Ask the
+[question about all coasts](further.md#can-the-threshold-depend-on-the-test)
+before opening the solution.
 
 ### A proposal to pass on
 
@@ -499,3 +540,125 @@ is $1$. Every distance at least $1/3$ gives the same second reply.
 At $r=p/2$, however, $q>p-r=r$ and the cap would violate the strict
 error bound. These numbers test the inference without assuming a
 fluid realization.
+
+## §1.12.8
+
+**Hint.** Name the two records you are comparing. What happens with
+$t$ fixed and $\lambda$ increasing? Which infimum uses just one
+$\lambda$ and asks about every $t$?
+
+Use only the constant one. Write $v_\lambda(t)$ and $u(t)$ for the
+two replies at a fixed starting state. A single threshold for one
+gives $u(t)-\varepsilon/2\le v_\lambda(t)\le u(t)+\varepsilon/2$
+on the whole half-line. Taking infima bounds $F_\lambda$ between
+$G-\varepsilon/2$ and $G+\varepsilon/2$. The error is strictly below
+$\varepsilon$. We never had to choose a minimizing date. The same
+threshold works for every state.
+
+With a separate threshold for each date, fix $t$. For every
+$\lambda\ge t$ the observed prefix includes $t$, so passing to the
+limit gives $u(t)\ge1/2$. Now take the infimum to get $G\ge1/2$.
+
+For the other direction take $u(t)=1$ and
+$v_\lambda(t)=\exp[-\max(0,t-\lambda)^2]$. Every finite film shown
+is identical to the reference through its cutoff. Each individual
+forced record eventually approaches zero, so $F_\lambda=0$ for all
+$\lambda$. These numerical records test the inference. The printed
+argument for actual flows has uniformity over dates.
+
+## §2.1
+
+**Hint.** Is escaped volume a measurement of the current? At what
+other waits have you actually observed a spill?
+
+The clock runs from the start of the first stroke. The two dry
+trials agree about the accumulated loss at $3.5$ seconds. Ask for
+a different reading inside the pool at the same instant. For
+example, in [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+run the following after the reader chooses a measurement.
+
+~~~js
+[0.75, 1.35, 1.36, 1.75].map(delay => {
+  const run = freeboard.toys.returnStroke(delay, 3.5);
+  const { escaped, energy } = run.pool.inspect();
+  run.close();
+  return { delay, litres: 1000 * escaped, energy };
+})
+~~~
+
+The energy readings in the two dry trials are about $0.825$ and
+$1.529$. One difference suffices to rule out identical water.
+At $1.36$ seconds the loss is about $7.53$ litres, a little less
+than $7.59$ at $1.35$. That check establishes the comparison for
+one extra wait. The original three waits do not give a local
+maximum or a monotonicity law.
+
+## §2.2
+
+**Hint.** Mark the moment of release, the first tick and the time
+of the printed reading on a line. What part of the water does each
+bead meet?
+
+The red point has a negative surface velocity. All eight beads
+exchange momentum with patches in both layers. One surface sample
+does not settle even the sign of the torque. The still-water
+control stays at rest. In the printed trial the hoop is at rest
+at release and moves forward half a second later. A prediction
+about its first motion needs an earlier measurement.
+
+After the reader asks for times, try
+[two releases from rest](../../examples/freeboard/toys.md#two-releases-from-rest).
+Times below are relative to release. Speeds are in rad/s.
+
+| Hold | Release | One tick ($1/120$ s) | $0.5$ s |
+| --- | ---: | ---: | ---: |
+| $0.25$ s | 0 | +0.034 | +0.300 |
+| $0.50$ s | 0 | +0.019 | +0.220 |
+
+Same initial water and bead positions, different times resisting
+stationary beads. The shorter hold gives the faster turn at both
+sampled times. Two readings do not establish what happened at
+every intervening tick, or what another hold would do.
+
+## §2.3
+
+**Hint.** Which of the two terms survives longer? Could the entire
+initial reading come from that term?
+
+The positive contribution decays more slowly in the saved column.
+The negative contribution initially outweighs it. As the two
+shrink, their sum changes sign. A second column can start at the
+same speed with a negative slow contribution and zero fast
+contribution. It stays negative at every finite time.
+
+To try this with the saved `red` from §2.2, use the same depth.
+Choose the mean and half-difference so the fitted curve has just
+the slow contribution. Verify the match at time zero before using
+the later readings.
+
+~~~js
+{
+  const m = 2 * red.surface / Math.PI;
+  const slowOnly = { h: red.h, m, s: (Math.SQRT2 - 1) * m };
+  console.table([red, slowOnly].map(sample => {
+    const start = toys.coast(sample, 0);
+    return { surface: start.surface, fast: start.b, later: toys.coast(sample, 2).surface };
+  }));
+}
+~~~
+
+Both start at about $-0.258$ m/s. The two-second readings are
+about $+0.073$ and $-0.215$ m/s. Each call uses a saved profile
+in isolation. A claim about the live pool would need a measurement
+there, where water can move sideways and beads can exert forces.
+
+**Try a change.** Can the magnitude of the sum grow while both
+terms shrink? Take slow contribution $+1$ and fast contribution
+$-1.258$ so the same surface speed is seen initially. When the
+slow factor has fallen to $1/2$ the fast factor is $1/512$.
+The new speed $1/2-1.258/512$ is larger in magnitude than
+$-0.258$. This example concerns the isolated profile.
+
+The numerical replays of the pool trials are also in
+[check.mjs](../../examples/freeboard/check.mjs) and
+[hoop.mjs](../../examples/freeboard/hoop.mjs).

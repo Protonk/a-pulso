@@ -16,14 +16,13 @@ or title. For instance, §1.9.18 leads to the speed bounds for the two
 lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
-The [proof exercises](onboarding/) offer several starting points.
-Work through a coast whose arrival is uncertain, follow a scalar
-estimate into a comparison of two fluids or [recover a particle
-movie](onboarding/history.md) from partial observations. The
-[two windows](onboarding/windows.md) connect the comparison to the
-movie. In §1.12.7 [invent tests under a weaker promise](onboarding/centre.md).
-Try one step with a fresh Luna session. Hear the proof before giving
-the question, then pick a line to challenge.
+The [reading workshop](onboarding/) has independent entrances at
+[the two clocks](onboarding/clocks.md) and [the pool](onboarding/pool.md).
+Take a proof step at a time or stop before a Freeboard measurement
+and make a prediction. Later exercises ask you to
+[recover a particle movie](onboarding/history.md) and
+[change which tests are available](onboarding/centre.md).
+For a sitting with fresh readers see [the host's guide](onboarding/workshop.md).
 
 ## Read the argument
 

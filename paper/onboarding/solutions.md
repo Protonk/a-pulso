@@ -2,7 +2,7 @@
 
 These are worked mathematical extensions for the [exercises](further.md).
 The [Lean statement guide](../Check.lean) covers the printed steps.
-It does not certify the extensions below.
+Where an extension has its own Lean proof, the solution links to it.
 
 ## What can all the terminal tests recover?
 
@@ -131,3 +131,75 @@ On $B$ we have $\cos r\ge0$, with equality at both endpoints.
 Hence $L=0$ and $U=0$ throughout the observed window for every $d$.
 Yet $L$ is positive on $(\pi/2,3\pi/2)$. The missing identity
 $L(\pi-r)=\overline{L(r)}$ would have forced zero there.
+
+## Can the threshold depend on the test?
+
+**First hint.** If a common threshold failed, could one fixed test
+detect a discrepancy on infinitely many of the offending pairs?
+
+**Second hint.** Given pairs at distance at least $\delta$, does
+some open ball of radius $\delta/4$ contain infinitely many endpoints
+from one side? Try both cases.
+
+### One test for infinitely many pairs
+
+Use the distance $d(x,y)=\min(1,3X(x-y))$. Truncation preserves
+the triangle inequality. A stable test is exactly a $[0,1]$-valued
+function that is $1$-Lipschitz for $d$.
+
+Take a sequence of pairs $(x_n,y_n)$ with $d(x_n,y_n)\ge\delta>0$.
+Keep infinitely many pairs so that **every** retained $x_i$ is at
+least $\delta/4$ from **every** retained $y_j$.
+
+* If a ball of radius $\delta/4$ contains infinitely many $x_n$,
+  keep those pairs. Their $y_n$ are at least $3\delta/4$ from the
+  centre, so the two sets are at least $\delta/2$ apart. The
+  same reasoning works with the sides exchanged.
+* Otherwise each such ball contains endpoints from only finitely
+  many pairs. Having chosen finitely many pairs, exclude the balls
+  around **both** endpoints of each. Choose a later pair with both
+  endpoints outside the excluded balls. This keeps a later $x_i$
+  away from an earlier $y_j$ as well as the other way around.
+
+Set $\psi(z)=\inf_i d(z,x_i)$ over the retained left endpoints.
+The triangle inequality makes this a stable test. It reads zero
+on every retained $x_i$ and at least $\delta/4$ on every retained
+$y_j$. No compactness of the state space was used.
+
+### Why bad replies supply the pairs
+
+If (10) fails, there is an $\varepsilon>0$ and a sequence of
+accelerations tending to infinity with errors at least $\varepsilon$.
+The starting state, date and offending test $\phi$ can all vary.
+Discard a finite prefix so the error for one is below $\varepsilon/2$.
+Now both endpoints must exist. If one were missing, the error on
+any stable test could be at most the error on one.
+
+Write the forced and unforced replies as $q\phi(x)$ and $p\phi(y)$.
+For any stable test $f$, the two quantities
+$$
+ |q f(x)-p f(y)|,\qquad p|f(x)-f(y)|
+$$
+differ by at most $|q-p|$. Indeed the signed expressions before
+taking absolute values differ by $(q-p)f(x)$. Use this first with
+the offending test. We get $p|\phi(x)-\phi(y)|\ge\varepsilon/2$,
+so both $p$ and $d(x,y)$ are at least $\delta=\varepsilon/2$.
+The bad replies supplied their own discount floor.
+
+Use the single test $\psi$ just constructed. On infinitely many pairs
+$$
+  \delta^2/4\ \le\ p|\psi(x)-\psi(y)|
+    \ \le\ |q\psi(x)-p\psi(y)|+|q-p|.
+$$
+The right side tends to zero by the two fixed tests $\psi$ and one.
+This contradiction recovers (10). In particular the printed argument
+of §1.12.7 can now choose its test after observing the forced endpoint.
+
+Taking a maximum of finitely many thresholds could never finish
+this proof on its own. The new argument proves existence of a
+common threshold without giving a rate. Uniformity in states and
+dates was part of the promise throughout.
+
+Lean checks [the selection of one test](../../APulso/SeparatedPairs.lean)
+and [the upgrade for forced and unforced replies](../../APulso/UniformTests.lean).
+The latter applies in particular to real accelerations tending to infinity.

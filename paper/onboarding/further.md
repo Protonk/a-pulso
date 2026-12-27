@@ -52,3 +52,19 @@ $2\pi$-periodic, with no further symmetry assumed.
 Which conclusions about $L$ remain valid on the window and outside
 it? Prove your answer. For any lost conclusion, give an example and
 check the speed report on the whole window, including both endpoints.
+
+## Can the threshold depend on the test?
+
+After [§1.12.7](centre.md), consider this proposal.
+
+> Another coast has its own centre and its own threshold.
+> We need an extra assumption to get one threshold for every coast.
+
+Which claim about the proof can you support? Which claim about the
+conclusion can you support? Try to settle the second sentence.
+
+Keep the promise that for each fixed stable test and each positive
+error, its threshold works for **all** starting states and dates.
+Can you recover (10) itself, even for tests chosen after seeing the
+endpoint? You may only use the form of the replies and the distance
+on the state space.
