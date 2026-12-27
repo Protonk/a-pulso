@@ -72,45 +72,59 @@ private theorem raw_mild (u : State) : MildState.raw (mild u) = u.val := by
   · simp [hk,u.property.1.1]
   exact inv_smul_smul₀ (ne_of_gt (pow_pos (lt_of_lt_of_le zero_lt_one (frequency_gap hk)) _)) _
 
+private theorem transfer_sum (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
+    HasSum (fun k => w k * (inner ℂ (u.val k) (bilinear u.val u.val k)).re)
+      (inner ℂ (reader hw (hilbert3 u))
+        (scale (n := 2) (by decide) hw (MildState.product (mild u) (mild u) : Hilbert))).re := by
+  let X := reader hw (hilbert3 u)
+  let B := scale (n := 2) (by decide) hw (MildState.product (mild u) (mild u) : Hilbert)
+  refine (Complex.hasSum_re (lp.summable_inner X B).hasSum).congr_fun ?_
+  intro k
+  have bm : B k = Real.sqrt (w k) • bilinear u.val u.val k := by
+    rw [← raw_mild u]
+    exact read_row (n := 2) (by decide) hw _ _ (MildState.product_modes (mild u) (mild u)) k
+  rw [show X k = _ from read_row (n := 3) (by decide) hw _ u.val (fun _ => rfl) k,bm]
+  change _ = (inner ℂ ((Real.sqrt (w k) : ℂ) • u.val k)
+    ((Real.sqrt (w k) : ℂ) • bilinear u.val u.val k)).re
+  rw [inner_smul_left,inner_smul_right,Complex.conj_ofReal,Complex.re_ofReal_mul,
+    Complex.re_ofReal_mul,← mul_assoc,← sq,Real.sq_sqrt (hw k).1]
+
+private theorem dissipation_sum (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
+    HasSum (fun k => w k * length k ^ 2 * ‖u.val k‖ ^ 2)
+      (inner ℂ (reader hw (hilbert3 u))
+        (scale (n := 1) (by decide) hw (hilbert3 u))).re := by
+  let X := reader hw (hilbert3 u)
+  let L := scale (n := 1) (by decide) hw (hilbert3 u)
+  refine (Complex.hasSum_re (lp.summable_inner X L).hasSum).congr_fun ?_
+  intro k
+  have lm : L k = Real.sqrt (w k) • (length k ^ 2 • u.val k) := by
+    apply read_row (n := 1) (by decide) hw _ (fun j => length j ^ 2 • u.val j) _ k
+    intro j
+    change length j ^ 3 • u.val j = length j ^ 1 • (length j ^ 2 • u.val j)
+    rw [smul_smul,← pow_add]
+  rw [show X k = _ from read_row (n := 3) (by decide) hw _ u.val (fun _ => rfl) k,lm]
+  change _ = (inner ℂ ((Real.sqrt (w k) : ℂ) • u.val k)
+    ((Real.sqrt (w k) : ℂ) • (((length k ^ 2 : ℝ) : ℂ) • u.val k))).re
+  rw [inner_smul_left,inner_smul_right,Complex.conj_ofReal,Complex.re_ofReal_mul,
+    Complex.re_ofReal_mul,← mul_assoc,← sq,Real.sq_sqrt (hw k).1,
+    inner_smul_right,Complex.re_ofReal_mul,← mul_assoc]
+  exact congrArg ((w k * length k ^ 2)*·) (inner_self_eq_norm_sq (𝕜 := ℂ) (u.val k)).symm
+
+theorem transfer_summable (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
+    Summable (fun k => w k * (inner ℂ (u.val k) (bilinear u.val u.val k)).re) :=
+  (transfer_sum hw u).summable
+
+theorem dissipation_summable (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
+    Summable (fun k => w k * length k ^ 2 * ‖u.val k‖ ^ 2) :=
+  (dissipation_sum hw u).summable
+
 private theorem rate_pair (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
     transfer w u - dissipation w u =
       (inner ℂ (reader hw (hilbert3 u))
         (scale (n := 2) (by decide) hw (MildState.product (mild u) (mild u) : Hilbert) -
         scale (n := 1) (by decide) hw (hilbert3 u))).re := by
-  let X := reader hw (hilbert3 u)
-  let B := scale (n := 2) (by decide) hw (MildState.product (mild u) (mild u) : Hilbert)
-  let L := scale (n := 1) (by decide) hw (hilbert3 u)
-  change _ = (inner ℂ X (B - L)).re
-  rw [inner_sub_right,Complex.sub_re]
-  congr 1
-  · change _ = (∑' k, inner ℂ (X k) (B k)).re
-    rw [Complex.re_tsum (lp.summable_inner X B)]
-    apply tsum_congr
-    intro k
-    have bm : B k = Real.sqrt (w k) • bilinear u.val u.val k := by
-      rw [← raw_mild u]
-      exact read_row (n := 2) (by decide) hw _ _ (MildState.product_modes (mild u) (mild u)) k
-    rw [show X k = _ from read_row (n := 3) (by decide) hw _ u.val (fun _ => rfl) k,bm]
-    change _ = (inner ℂ ((Real.sqrt (w k) : ℂ) • u.val k)
-      ((Real.sqrt (w k) : ℂ) • bilinear u.val u.val k)).re
-    rw [inner_smul_left,inner_smul_right,Complex.conj_ofReal,Complex.re_ofReal_mul,
-      Complex.re_ofReal_mul,← mul_assoc,← sq,Real.sq_sqrt (hw k).1]
-  · change _ = (∑' k, inner ℂ (X k) (L k)).re
-    rw [Complex.re_tsum (lp.summable_inner X L)]
-    apply tsum_congr
-    intro k
-    have lm : L k = Real.sqrt (w k) • (length k ^ 2 • u.val k) := by
-      apply read_row (n := 1) (by decide) hw _ (fun j => length j ^ 2 • u.val j) _ k
-      intro j
-      change length j ^ 3 • u.val j = length j ^ 1 • (length j ^ 2 • u.val j)
-      rw [smul_smul,← pow_add]
-    rw [show X k = _ from read_row (n := 3) (by decide) hw _ u.val (fun _ => rfl) k,lm]
-    change _ = (inner ℂ ((Real.sqrt (w k) : ℂ) • u.val k)
-      ((Real.sqrt (w k) : ℂ) • (((length k ^ 2 : ℝ) : ℂ) • u.val k))).re
-    rw [inner_smul_left,inner_smul_right,Complex.conj_ofReal,Complex.re_ofReal_mul,
-      Complex.re_ofReal_mul,← mul_assoc,← sq,Real.sq_sqrt (hw k).1,
-      inner_smul_right,Complex.re_ofReal_mul,← mul_assoc]
-    exact congrArg ((w k * length k ^ 2)*·) (inner_self_eq_norm_sq (𝕜 := ℂ) (u.val k)).symm
+  rw [inner_sub_right, Complex.sub_re]
+  exact congrArg₂ (· - ·) (transfer_sum hw u).tsum_eq (dissipation_sum hw u).tsum_eq
 
 theorem meter_rate (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (v : State) {t : ℝ}
     (ht : 0 ≤ t) (live : before (PeriodicIVP.flow.limit v) t) :
