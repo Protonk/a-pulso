@@ -54,7 +54,11 @@ step the next one.
 ## Get the water to turn the hoop
 
 Start from rest. A paused run moves by the requested seconds rounded
-to ticks at 120 Hz. Long advances run synchronously. For real-time
+to ticks at 120 Hz. `advance` is synchronous. For longer runs, use
+`await wheel.advanceAsync(seconds)` to draw and accept input between
+batches. It resolves to true on completion and false if interrupted
+by closing, replacing, pausing, resuming or another advance. It uses
+the page's animation frames, so keep the tab visible. For real-time
 play call `wheel.pause(false)`.
 
 ~~~js
@@ -97,7 +101,7 @@ half a second in reverse, brake to rest, then release immediately.
 
 ~~~js
 const back = toys.hoop({ paused: true, source: new toys.Pool() })
-back.advance(60)
+await back.advanceAsync(60)
 back.reverse()
 back.advance(.5)
 back.lock()
@@ -173,7 +177,8 @@ The [module](../../site/freeboard/toys.js) also exports the
 and [fifth mode](README.md#does-the-hidden-current-come-back) tools.
 Calculation calls such as `toys.trial()` and `toys.fifth()` need no
 display. `toys.show(pool)` displays a private static copy. Compare
-several snapshots, then use `toys.close()`. The older
+several snapshots, then use `toys.close()`. A snapshot refuses to
+advance, including via `freeboard.advance`. The older
 `freeboard.pause(false)` also exits a snapshot and starts the player.
 
 For an interactive toy, supply a synchronous setup function. The host
@@ -190,27 +195,64 @@ const meter = toys.open(({ pool }) => {
       heights.length = 0
       return true
     },
-    controls: { samples: () => heights.slice() }
+    controls: { samples: () => heights.slice() },
+    readOnly: ['samples']
   }
 }, { paused: true })
 meter.advance(.25)
-meter.samples().length
 meter.close()
+meter.samples().length
 ~~~
+
+The built-in hoop is available as a set of hooks too. Here is a
+four-bead version with a recorder. Keep the stock step and drawing
+hooks, extend the controls and keep the load history after closing.
+
+~~~js
+const gauge = toys.open(() => {
+  const base = toys.beadsToy({ beads: 4, x: 3 })
+  const loads = []
+  return {
+    ...base,
+    afterStep(pool) {
+      base.afterStep(pool)
+      loads.push(base.controls.read().load)
+    },
+    controls: { ...base.controls, loads: () => loads.slice() },
+    readOnly: [...base.readOnly, 'loads']
+  }
+}, { paused: true })
+gauge.advance(.5)
+gauge.close()
+gauge.loads().length
+~~~
+
+### While developing
 
 - Setup receives `{ pool, signal }`. Use that private pool. Register
   outside listeners with `{ signal }` and put other cleanup on abort.
-  For example, inside setup, `const stop = toys.watchSpill(pool, collect)`
-  followed by `signal.addEventListener('abort', stop, { once: true })`.
-  An observer attached directly to the ordinary player has its own
-  lifetime. Call its returned stop function.
+  Reopening a custom extension closes the previous extension before
+  calling the new setup, so both can borrow the same part of the page.
+  If setup fails in that case, you return to the player. A built-in
+  hoop or snapshot can stay open until the incoming hooks and first
+  mesh pass validation.
+- `toys.watchSpill(pool, collect)` disconnects automatically when a
+  toy closes. A receiver attached to the original player has its own
+  lifetime. Use the stop function it returns. A failing player receiver
+  detaches and leaves the error in `toys.lastError`. The player keeps
+  its tick and continues.
 - Optional synchronous hooks are `beforeStep(pool)`, `afterStep(pool)`,
   `key(code)` and `mesh(pool)`. Submit a Float32Array of triangles as
   in [beads.js](../../site/freeboard/beads.js), seven entries per vertex
   (x, y, z, red, green, blue, 0). The renderer may ask for geometry
-  several times at one tick. Keep motion in the step hooks.
+  several times at one tick. Keep motion in the step hooks. While
+  paused, a key or control can update the mesh on the next frame.
+  `handle.advance(0)` redraws immediately. Return true from `key`
+  to consume a shortcut. Editable fields keep their keys.
 - The functions in `controls` become methods on the active handle.
-  Keep state local to setup. An error in an animation hook puts the
+  List pure accessors in `readOnly` to use them after close or failure.
+  The hoop keeps `read`, `centres`, `specks` and `sample`. Calling
+  other custom controls after close throws. An animation error puts the
   toy away. Inspect `handle.error` or `toys.lastError`. A manual
   `advance` also rethrows the error to its caller.
 - In Node, import `makeHoop` and `Pool` from the same module. Run

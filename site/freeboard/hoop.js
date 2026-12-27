@@ -18,7 +18,9 @@ function drive(speed) {
 export function makeHoop({
   x = L / 2, y = W / 2, radius = 1.75, beads = 8, width = .24,
   inertia = 1.6, drag = 18, angle = 0, speed = turn / 6, mode = 'powered',
+  ...unknown
 } = {}) {
+  if (Object.keys(unknown).length) throw new TypeError('Unknown hoop option ' + Object.keys(unknown)[0]);
   if (![x, y, radius, width, inertia, drag, angle].every(Number.isFinite) ||
       !Number.isInteger(beads) || beads < 1 || beads > 64 || radius <= 0 ||
       width < DX || width > .6 || Math.min(x, L - x, y, W - y) < radius + width ||

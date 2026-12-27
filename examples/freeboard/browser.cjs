@@ -57,8 +57,8 @@ async function check() {
 
       let cleanups = 0, samples = 0;
       const meter = t.open(({ pool, signal }) => {
-        const stop = t.watchSpill(pool, () => {});
-        signal.addEventListener('abort', () => { stop(); cleanups++; });
+        t.watchSpill(pool, () => {});
+        signal.addEventListener('abort', () => { cleanups++; });
         return { afterStep() { samples++; }, controls: { count: () => samples } };
       }, { paused: true });
       meter.advance(.25);
@@ -77,6 +77,20 @@ async function check() {
     });
     for (const [name, passed] of Object.entries(result)) assert.ok(passed, name);
 
+    assert.ok(await page.evaluate(async () => {
+      const t = freeboard.toys;
+      const h = t.hoop({ paused: true });
+      const done = await h.advanceAsync(.25);
+      if (!done || h.read().ticks !== 30 || !h.paused) return false;
+      const advancing = h.advanceAsync(60);
+      await new Promise(requestAnimationFrame);
+      const n = h.read().ticks;
+      const next = t.hoop({ paused: true });
+      const cancelled = !await advancing;
+      await new Promise(requestAnimationFrame);
+      return n > 30 && n < 7230 && cancelled && next.read().ticks === 0 && next.close();
+    }));
+
     await page.evaluate(() => { freeboard.toys.hoop(); });
     await page.waitForFunction(() => freeboard.toys.current.read().ticks >= 3);
     await page.keyboard.press('l');
@@ -88,6 +102,88 @@ async function check() {
     await page.evaluate(() => { freeboard.toys.hoop({ paused: true }); });
     await page.locator('#reset').click();
     assert.ok(await page.evaluate(() => !freeboard.toys.current && freeboard.pool.tick === 420));
+    // A paused snapshot borrows the display and focus only.
+    await page.locator('canvas').focus();
+    await page.evaluate(() => { freeboard.toys.show(freeboard.toys.fork()); });
+    await page.waitForFunction(() => document.activeElement !== document.querySelector('canvas'));
+    assert.ok(await page.evaluate(() => {
+      const t = freeboard.toys, m = t.current;
+      return !freeboard.advance(.1) && m.active && m.close() &&
+        freeboard.pool.tick === 420 && document.activeElement.tagName === 'CANVAS';
+    }));
+
+    // A replacement must release borrowed DOM state. A malformed first
+    // mesh must not displace the built-in hoop.
+    assert.ok(await page.evaluate(() => {
+      const t = freeboard.toys, title = document.title;
+      function gauge({ signal }) {
+        const old = document.title;
+        document.title = 'Gauge';
+        signal.addEventListener('abort', () => { document.title = old; });
+      }
+      t.open(gauge);
+      t.open(gauge);
+      t.close();
+      const h = t.hoop({ paused: true });
+      try { t.open(() => ({ mesh: () => [1, 2, 3] })); } catch {}
+      return document.title === title && h.active && h.close() && h.read().ticks === 0;
+    }));
+
+    // Keyboard shortcuts leave editable fields alone. Paused key and
+    // control changes repaint without advancing a tick.
+    await page.evaluate(() => {
+      freeboard.toys.open(({ signal }) => {
+        const field = document.createElement('input');
+        document.body.append(field);
+        field.focus();
+        signal.addEventListener('abort', () => field.remove());
+        let n = 0, draws = 0;
+        return {
+          mesh() { draws++; },
+          key() { n++; return true; },
+          controls: { change() { n++; }, stats: () => [n, draws] },
+          readOnly: ['stats'],
+        };
+      }, { paused: true });
+    });
+    await page.keyboard.type('full power');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('input').inputValue(), 'full power');
+    assert.deepEqual(await page.evaluate(() => freeboard.toys.current.stats()), [0, 1]);
+    await page.locator('canvas').focus();
+    await page.keyboard.press('f');
+    await page.waitForFunction(() => freeboard.toys.current.stats()[1] === 2);
+    await page.evaluate(() => freeboard.toys.current.change());
+    await page.waitForFunction(() => freeboard.toys.current.stats()[1] === 3);
+    assert.ok(await page.evaluate(() => {
+      const t = freeboard.toys;
+      t.close();
+      const m = t.open(() => {
+        const rows = [];
+        return {
+          afterStep(p) { rows.push(p.tick); if (rows.length === 2) throw Error('enough'); },
+          controls: { samples: () => rows.slice() },
+          readOnly: ['samples'],
+        };
+      }, { paused: true });
+      try { m.advance(1); } catch {}
+      return !m.active && m.error.message === 'enough' && m.samples().length === 2;
+    }));
+
+    // A failing receiver on the original player detaches at first
+    // delivery. Future frames and future toys must keep working.
+    await page.evaluate(() => {
+      const f = freeboard;
+      f.replay([[0, 0, 3, 4, true], [0, .32, 4, 1, false],
+        [0, .95, 4, 1, true], [0, 1.27, 3, 4, false]], 1.3);
+      f.toys.watchSpill(f.pool, () => { throw Error('bad receiver'); });
+      f.pause(false);
+    });
+    await page.waitForFunction(() => freeboard.toys.lastError?.message === 'bad receiver');
+    await page.waitForFunction(() => !freeboard.pool.packets && freeboard.pool.time > 4);
+    await page.evaluate(() => { freeboard.toys.hoop(); });
+    await page.waitForFunction(() => freeboard.toys.current.read().ticks > 3);
+    await page.evaluate(() => freeboard.toys.close());
     assert.equal(await page.evaluate(() => document.querySelector('canvas').getContext('webgl2').getError()), 0);
     assert.deepEqual(noise, []);
     console.log('Toy isolation, replay, cleanup, controls and quiet console passed');

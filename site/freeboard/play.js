@@ -22,23 +22,27 @@ try {
 
 function create(pool = new World(), paused = false) {
   return { pool, paused, traces: new Traces(), keyboard: null, recording: [], replay: [],
-    cursor: 0, elapsed: 0, frameTime: 0, hooks: null, preview: false, hint: true };
+    cursor: 0, elapsed: 0, frameTime: 0, hooks: null, preview: false, hint: true, pending: null };
 }
 let home = create(), run = home;
 let last = performance.now(), cap = 2, lost = false;
 const contacts = new Contacts(view, input);
-function swap(next) {
+function swap(next, initialMesh) {
+  const refocus = run.preview && run.focused;
+  finish(run, false);
   for (const c of contacts.slots) {
     if (c && canvas.hasPointerCapture(c.id)) canvas.releasePointerCapture(c.id);
   }
   contacts.clear();
   canvas.style.cursor = '';
   run = next ?? home;
+  if (run.preview) run.focused = document.activeElement === canvas;
   canvas.inert = run.preview;
+  if (refocus && document.activeElement === document.body) canvas.focus({ preventScroll: true });
   hint.hidden = run !== home;
   hint.style.opacity = run.hint ? 1 : 0;
   last = performance.now();
-  draw();
+  if (!lost) view.draw(run.pool.time, run.pool, run.traces, initialMesh);
 }
 // Reset sets down the current toy. Only a second reset refills the pool.
 reset.onclick = () => {
@@ -78,7 +82,7 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 canvas.addEventListener('keydown', (e) => {
   const dir = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
-  if (!dir || e.repeat || contacts.slots.some(Boolean)) return;
+  if (!dir || e.defaultPrevented || e.repeat || contacts.slots.some(Boolean)) return;
   e.preventDefault();
   const [a, b] = view.point(0, 0), [c, d] = view.point(...dir);
   const k = 1.85 / Math.hypot(c - a, d - b), dx = (c - a) * k, dy = (d - b) * k;
@@ -110,12 +114,18 @@ function tick(r) {
     hint.style.opacity = 0;
   }
 }
-function draw() {
-  if (lost) return;
-  const r = run, extra = r.hooks?.mesh?.(r.pool);
+function geometry(r) {
+  const extra = r.hooks?.mesh?.(r.pool);
   if (extra != null && (!(extra instanceof Float32Array) || extra.length % 21)) {
     throw new TypeError('Use a Float32Array with 21 entries per triangle');
   }
+  return extra;
+}
+function draw() {
+  if (lost) return;
+  const r = run;
+  r.dirty = false;
+  const extra = geometry(r);
   if (run === r) view.draw(r.pool.time, r.pool, r.traces, extra);
 }
 // An extension failure cannot kill the player's animation loop.
@@ -154,7 +164,20 @@ canvas.addEventListener('webglcontextrestored', () => {
 function render(r, now) {
   const dt = Math.max(0, (now - last) * .001);
   last = now;
-  if (!r.paused && !document.hidden && !lost) {
+  if (document.hidden || lost) return;
+  if (r.pending) {
+    // Use the player's frame loop for long runs. Give control back
+    // between batches, even if a hook replaces the running toy.
+    const pending = r.pending, deadline = performance.now() + 12;
+    do {
+      pending.left--;
+      tick(r);
+    } while (r.pending === pending && pending.left && performance.now() < deadline);
+    if (r.pending === pending) {
+      draw();
+      if (!pending.left && r.pending === pending) finish(r, true);
+    }
+  } else if (!r.paused) {
     r.frameTime = r.frameTime * .94 + .06 * dt * 1000;
     if (r === home && r.frameTime > 28 && cap > 1 && r.pool.time > 1 && devicePixelRatio > 1) {
       cap = Math.max(1, cap - .5);
@@ -163,16 +186,17 @@ function render(r, now) {
     }
     r.elapsed = advance(r.elapsed, dt, () => tick(r));
     if (run === r) draw();
-  }
+  } else if (r.dirty) draw();
 }
 function frame(now) {
-  safe(r => render(r, now));
   requestAnimationFrame(frame);
+  safe(r => render(r, now));
 }
 
 function pause(value = true) {
   if (typeof value !== 'boolean') throw new TypeError('Pass true to pause or false to resume');
   if (run.preview && !value) toys.close();
+  finish(run, false);
   run.paused = value;
   last = performance.now();
 }
@@ -185,13 +209,27 @@ function steps(seconds) {
   return n;
 }
 
+function finish(r, completed) {
+  if (!r.pending) return;
+  r.pending.resolve(completed);
+  r.pending = null;
+}
+function advanceAsync(seconds) {
+  const left = steps(seconds);
+  finish(run, false);
+  if (!left) return Promise.resolve(true);
+  return new Promise(resolve => { run.pending = { left, resolve }; });
+}
+
 function advanceBy(seconds) {
   const n = steps(seconds);
-  if (run.preview) toys.close();
+  if (run.preview) return false;
   const r = run;
+  finish(r, false);
   try {
     for (let i = 0; i < n && run === r; i++) tick(r);
     if (run === r) draw();
+    return run === r;
   } catch (e) {
     r.fail?.(e);
     throw e;
@@ -224,7 +262,7 @@ function replay(events, seconds, privateRun = false) {
 
 if (debug) {
   const { workshop } = await import('./workshop.js');
-  toys = workshop({ home: () => home, visible: () => run, create, swap, advance: advanceBy, pause,
+  toys = workshop({ home: () => home, visible: () => run, create, swap, geometry, advance: advanceBy, advanceAsync, pause,
     replay: (events, seconds) => replay(events, seconds, true) });
   globalThis.freeboard = {
     toys,
@@ -258,12 +296,17 @@ if (debug) {
     },
   };
   window.addEventListener('keydown', e => {
-    if (!toys.current || e.repeat || e.metaKey || e.altKey || e.ctrlKey || about.getClientRects().length) return;
+    if (!toys.current || e.repeat || e.isComposing || e.defaultPrevented ||
+        e.metaKey || e.altKey || e.ctrlKey || about.getClientRects().length) return;
+    if (e.composedPath().some(n => n.isContentEditable ||
+        n.matches?.('input, textarea, select, [role="textbox"]'))) return;
     if (e.key === 'Escape') toys.close();
     else safe(r => {
-      if (r.hooks.key?.(e.code)) e.preventDefault();
+      if (!r.hooks.key) return;
+      if (r.hooks.key(e.code)) e.preventDefault();
+      r.dirty = true;
     });
-  });
+  }, true);
 }
 draw();
 requestAnimationFrame(frame);

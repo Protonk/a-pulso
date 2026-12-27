@@ -27,7 +27,8 @@ function cap(radius, sides, colour) {
   return new Float32Array(vertices);
 }
 
-export function beadsToy(pool, { specks = 140, ...options } = {}) {
+export function beadsToy({ specks = 140, ...options } = {}) {
+  let water;
   if (!Number.isInteger(specks) || specks < 0 || specks > 1000) {
     throw new RangeError('Choose between 0 and 1000 floating specks');
   }
@@ -40,6 +41,7 @@ export function beadsToy(pool, { specks = 140, ...options } = {}) {
   const dot = cap(.032, 4, [1, .48, .52]);
   const data = new Float32Array(centres().length * bead.length + dots.length * dot.length);
   function mesh(pool) {
+    water = pool;
     let offset = 0;
     function place(template, { x, y }) {
       const z = pool.height(x, y);
@@ -57,9 +59,13 @@ export function beadsToy(pool, { specks = 140, ...options } = {}) {
   }
   const keys = { KeyP: controls.power, KeyF: controls.free, KeyL: controls.lock, KeyR: controls.reverse };
   return {
-    controls: { ...controls, centres, sample: offset => sample(pool, offset),
+    readOnly: ['read', 'centres', 'sample', 'specks'],
+    controls: { ...controls, centres, sample: offset => sample(water, offset),
       specks: () => dots.map(d => ({ ...d })) },
-    beforeStep: couple,
+    beforeStep(pool) {
+      water = pool;
+      couple(pool);
+    },
     afterStep(pool) {
       let n = 0;
       for (const d of dots) if (move(pool, d)) dots[n++] = d;

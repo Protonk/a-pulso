@@ -26,29 +26,45 @@ function branch(source, preview) {
   return world;
 }
 
+// Fail synchronously on async extensions. Never leave a rejected promise
+// running unobserved in the animation loop.
+function sync(value) {
+  if (typeof value?.then === 'function') {
+    const error = new TypeError('Toy hooks must be synchronous');
+    Promise.resolve(value).catch(cause => { error.cause = cause; });
+    throw error;
+  }
+  return value;
+}
+
 export function workshop(host) {
   let current = null, changing = false, lastError = null;
+  const lifetimes = new WeakMap();
 
   function close() {
     return current?.close() ?? false;
   }
 
   function open(setup, options = {}) {
-    return install(setup, options, false);
+    return install(setup, options, 'extension');
   }
 
-  function install(setup, { source = host.home().pool, paused = false }, preview) {
+  function install(setup, { source = host.home().pool, paused = false, ...unknown }, kind) {
+    const preview = kind === 'snapshot';
     if (changing) throw new Error('Already changing toys');
+    if (Object.keys(unknown).length) throw new TypeError('Unknown toy option ' + Object.keys(unknown)[0]);
     if (typeof setup !== 'function' || typeof paused !== 'boolean') {
       throw new TypeError('Supply a toy setup function and a boolean paused option');
     }
     const pool = branch(source, preview);
     const run = host.create(pool, paused);
     run.preview = preview;
+    run.kind = kind;
     const life = new AbortController();
+    lifetimes.set(pool, life.signal);
+    life.signal.addEventListener('abort', () => lifetimes.delete(pool), { once: true });
     let error = null;
     const handle = {
-      pool,
       get active() { return current === handle; },
       get paused() { return run.paused; },
       get error() { return error; },
@@ -59,8 +75,11 @@ export function workshop(host) {
       },
       advance(seconds) {
         if (current !== handle || preview) return false;
-        host.advance(seconds);
-        return true;
+        return host.advance(seconds);
+      },
+      advanceAsync(seconds) {
+        if (current !== handle || preview) return Promise.resolve(false);
+        return host.advanceAsync(seconds);
       },
       close() {
         if (current !== handle || changing) return false;
@@ -75,23 +94,39 @@ export function workshop(host) {
         return true;
       },
     };
+    // Avoid serializing the entire grid and packet bank with the handle.
+    Object.defineProperty(handle, 'pool', { value: pool });
     run.fail = reason => {
       error = lastError = reason;
       handle.close();
     };
-    // Build and validate the candidate before retiring an existing toy.
+    // Two extensions may borrow the same page state. Release it before
+    // the next setup reads it. Built-ins use only private data, so we
+    // can preflight their replacements without losing a working toy.
+    if (kind === 'extension' && host.visible().kind === 'extension') close();
+    let initialMesh;
     changing = true;
     try {
-      const hooks = setup({ pool, signal: life.signal }) ?? {};
-      if (typeof hooks !== 'object' || hooks.then) throw new TypeError('Use synchronous toy hooks');
+      const hooks = sync(setup({ pool, signal: life.signal })) ?? {};
+      if (typeof hooks !== 'object') throw new TypeError('Expected toy hooks');
+      run.hooks = {};
       for (const key of ['beforeStep', 'afterStep', 'mesh', 'key']) {
-        if (key in hooks && typeof hooks[key] !== 'function') throw new TypeError('Invalid hook ' + key);
+        if (!(key in hooks)) continue;
+        if (typeof hooks[key] !== 'function') throw new TypeError('Invalid hook ' + key);
+        run.hooks[key] = arg => sync(hooks[key](arg));
       }
+      const readOnly = new Set(hooks.readOnly);
       for (const [name, control] of Object.entries(hooks.controls ?? {})) {
         if (name in handle || typeof control !== 'function') throw new TypeError('Invalid control ' + name);
-        handle[name] = (...args) => current === handle && control(...args);
+        const query = readOnly.delete(name);
+        handle[name] = (...args) => {
+          if (!query && current !== handle) throw new Error('Toy is closed. Only controls marked readOnly are available');
+          if (!query) run.dirty = true;
+          return sync(control(...args));
+        };
       }
-      run.hooks = hooks;
+      if (readOnly.size) throw new TypeError('Unknown readOnly control');
+      initialMesh = host.geometry(run);
     } catch (e) {
       life.abort();
       throw e;
@@ -100,9 +135,8 @@ export function workshop(host) {
     }
     close();
     current = Object.freeze(handle);
-    lastError = null;
     try {
-      host.swap(run);
+      host.swap(run, initialMesh);
     } catch (e) {
       run.fail(e);
       throw e;
@@ -110,15 +144,37 @@ export function workshop(host) {
     return handle;
   }
 
+  // A developer can attach an observer to the original player too.
+  // Detach a failing receiver there, leaving the accepted tick intact.
+  function watchSpill(world, receive, options) {
+    if (typeof receive !== 'function') throw new TypeError('Supply a spill receiver');
+    const signal = lifetimes.get(world);
+    const disconnect = kit.watchSpill(world, row => {
+      try {
+        sync(receive(row));
+      } catch (e) {
+        stop();
+        if (world !== host.home().pool) throw e;
+        lastError = e;
+      }
+    }, options);
+    function stop() {
+      signal?.removeEventListener('abort', stop);
+      disconnect();
+    }
+    signal?.addEventListener('abort', stop, { once: true });
+    return stop;
+  }
+
   return Object.freeze({
-    ...kit,
+    ...kit, watchSpill, beadsToy,
     get current() { return current; },
     get lastError() { return lastError; },
     open, close, replay: host.replay,
     fork: (source = host.visible().pool) => kit.fork(source),
-    show: source => install(() => ({}), { source, paused: true }, true),
+    show: source => install(() => ({}), { source, paused: true }, 'snapshot'),
     hoop({ source, paused, ...options } = {}) {
-      return open(({ pool }) => beadsToy(pool, options), { source, paused });
+      return install(() => beadsToy(options), { source, paused }, 'hoop');
     },
   });
 }
