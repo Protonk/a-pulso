@@ -2,7 +2,7 @@
 // the signed surface current. The slivers have no mass or momentum.
 import { surfaceVelocity } from '../motion.js';
 import { DX, NX, NY } from './fluid.js';
-import { L, W, REST } from './dimensions.js';
+import { L, REST, W } from './dimensions.js';
 import { random } from './model.js';
 
 const pixels = 128;
@@ -31,7 +31,9 @@ export class Traces {
     let n = 0;
     for (const mark of marks) {
       mark.age += p.tickSeconds;
-      if (mark.age >= mark.life || !move(p, mark.a) || !move(p, mark.b)) continue;
+      if (mark.age >= mark.life || !move(p, mark.a) || !move(p, mark.b)) {
+        continue;
+      }
       marks[n++] = mark;
     }
     marks.length = n;
@@ -41,27 +43,45 @@ export class Traces {
     for (let j = 1 + p.tick % 3; j < NY - 1; j += 3) {
       for (let i = 1 + floor(p.tick / 3) % 3; i < NX - 1; i += 3) {
         const k = i + NX * j;
-        const gx = (h[k+1] - h[k-1]) / (2*DX), gy = (h[k+NX] - h[k-NX]) / (2*DX);
-        const slope = sqrt(gx*gx + gy*gy);
-        if (slope < .018 && h[k] < REST + .025) continue;
+        const gx = (h[k + 1] - h[k - 1]) / (2 * DX), gy = (h[k + NX] - h[k - NX]) / (2 * DX);
+        const slope = sqrt(gx * gx + gy * gy);
+        if (slope < 0.018 && h[k] < REST + 0.025) {
+          continue;
+        }
         const u = surfaceVelocity(mx[k], sx[k]), v = surfaceVelocity(my[k], sy[k]);
-        const oppose = max(0, -(u * mx[k] + v * my[k]) / (h[k]*h[k]));
+        const oppose = max(0, -(u * mx[k] + v * my[k]) / (h[k] * h[k]));
         const compression = (
-          surfaceVelocity(mx[k-1], sx[k-1]) / h[k-1] - surfaceVelocity(mx[k+1], sx[k+1]) / h[k+1] +
-          surfaceVelocity(my[k-NX], sy[k-NX]) / h[k-NX] - surfaceVelocity(my[k+NX], sy[k+NX]) / h[k+NX]
-        ) / (2*DX);
+          surfaceVelocity(mx[k - 1], sx[k - 1]) / h[k - 1] -
+          surfaceVelocity(mx[k + 1], sx[k + 1]) / h[k + 1] +
+          surfaceVelocity(my[k - NX], sy[k - NX]) / h[k - NX] -
+          surfaceVelocity(my[k + NX], sy[k + NX]) / h[k + NX]
+        ) / (2 * DX);
         const rise = max(0, h[k] - REST);
-        const strength = min(1, max(0, compression - .12) * min(1, 4*slope + 3*rise)
-          + 7*oppose + max(0, slope - .29) * 1.7);
-        if (strength < .025 || rand() > .23 * strength || marks.length >= 3600) continue;
+        const strength = min(
+          1,
+          max(0, compression - 0.12) * min(1, 4 * slope + 3 * rise) +
+            7 * oppose + max(0, slope - 0.29) * 1.7,
+        );
+        if (strength < 0.025 || rand() > 0.23 * strength || marks.length >= 3600) {
+          continue;
+        }
         const x = (i + rand()) * DX, y = (j + rand()) * DX;
-        const angle = Math.atan2(gx, -gy) + (rand() - .5) * .95;
-        const size = .019 + .10 * rand()**2;
+        const angle = Math.atan2(gx, -gy) + (rand() - 0.5) * 0.95;
+        const size = 0.019 + 0.10 * rand() ** 2;
         const dx = size * Math.cos(angle), dy = size * Math.sin(angle);
         const a = { x: x - dx, y: y - dy }, b = { x: x + dx, y: y + dy };
-        if (x < abs(dx) || x > L - abs(dx) || y < abs(dy) || y > W - abs(dy)) continue;
-        marks.push({ id: this.next++, a, b, age: 0, life: .42 + .68*rand(),
-          width: .011 + .020*rand(), light: (.42 + .58*rand()) * (.46 + .54*strength) });
+        if (x < abs(dx) || x > L - abs(dx) || y < abs(dy) || y > W - abs(dy)) {
+          continue;
+        }
+        marks.push({
+          id: this.next++,
+          a,
+          b,
+          age: 0,
+          life: 0.42 + 0.68 * rand(),
+          width: 0.011 + 0.020 * rand(),
+          light: (0.42 + 0.58 * rand()) * (0.46 + 0.54 * strength),
+        });
       }
     }
   }
@@ -72,22 +92,24 @@ export class Traces {
     const data = this.data;
     data.fill(0);
     for (const { a, b, age, life, width, light } of this.marks) {
-      const fade = min(1, age * 18) * (1 - age/life);
-      const x = pixels * .5 * (a.x+b.x), y = pixels * .5 * (a.y+b.y);
-      const dx = pixels * .5 * (b.x-a.x), dy = pixels * .5 * (b.y-a.y);
+      const fade = min(1, age * 18) * (1 - age / life);
+      const x = pixels * 0.5 * (a.x + b.x), y = pixels * 0.5 * (a.y + b.y);
+      const dx = pixels * 0.5 * (b.x - a.x), dy = pixels * 0.5 * (b.y - a.y);
       const r = pixels * width;
-      const d2 = dx*dx + dy*dy;
-      if (d2 < .01) continue;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 0.01) {
+        continue;
+      }
       const extent = 1 / (sqrt(d2) * r);
       const x0 = max(0, floor(x - abs(dx) - r)), x1 = min(WIDTH - 1, x + abs(dx) + r);
       const y0 = max(0, floor(y - abs(dy) - r)), y1 = min(HEIGHT - 1, y + abs(dy) + r);
       for (let j = y0; j <= y1; j++) {
         for (let i = x0; i <= x1; i++) {
-          const u = i+.5-x, v = j+.5-y;
-          const side = abs(u*dy - v*dx) * extent, along = abs(u*dx + v*dy) / d2;
+          const u = i + 0.5 - x, v = j + 0.5 - y;
+          const side = abs(u * dy - v * dx) * extent, along = abs(u * dx + v * dy) / d2;
           const cover = min(1, (1 - side - along) * 2.8);
           if (cover > 0) {
-            const k = j*WIDTH + i;
+            const k = j * WIDTH + i;
             data[k] = min(255, data[k] + 255 * cover * light * fade);
           }
         }

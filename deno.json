@@ -1,0 +1,25 @@
+{
+  "fmt": {
+    "include": [
+      "site/freeboard/*.js",
+      "examples/freeboard/*js"
+    ],
+    "exclude": [
+      "site/freeboard/reading.js"
+    ],
+    "lineWidth": 110,
+    "singleQuote": true
+  },
+  "lint": {
+    "include": [
+      "site/**/*.js",
+      "examples/freeboard/*js"
+    ],
+    "rules": {
+      "include": [
+        "eqeqeq",
+        "camelcase"
+      ]
+    }
+  }
+}

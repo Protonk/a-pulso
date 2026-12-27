@@ -1,5 +1,5 @@
 import { surfaceVelocity } from '../motion.js';
-import { WIDTH, HEIGHT } from './traces.js';
+import { HEIGHT, WIDTH } from './traces.js';
 import { waterHeight } from './contact.js';
 import { DX, NX, NY } from './fluid.js';
 import { waterfall } from './sheets.js';
@@ -14,11 +14,15 @@ function program(gl) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, src);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader));
+    }
     gl.attachShader(prog, shader);
   }
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(gl.getProgramInfoLog(prog));
+  }
   gl.useProgram(prog);
   return prog;
 }
@@ -26,24 +30,26 @@ function program(gl) {
 // Jitter interior sites and prefer the short diagonal in each cell.
 export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, indexed = false) {
   const rand = random(86), points = [], faces = [], grid = [];
-  const jitter = pattern === 'short' ? .62 : 0;
+  const jitter = pattern === 'short' ? 0.62 : 0;
   for (let j = 0; j <= ny; j++) {
     for (let i = 0; i <= nx; i++) {
       const interior = i > 0 && i < nx && j > 0 && j < ny;
-      const x = (i + (interior ? (rand() - .5) * jitter : 0)) * L / nx;
-      const y = (j + (interior ? (rand() - .5) * jitter : 0)) * W / ny;
+      const x = (i + (interior ? (rand() - 0.5) * jitter : 0)) * L / nx;
+      const y = (j + (interior ? (rand() - 0.5) * jitter : 0)) * W / ny;
       const c = points.push({ x, y, z: 0, foam: 0 }) - 1;
       grid.push(c);
-      if (i * j === 0) continue;
+      if (i === 0 || j === 0) {
+        continue;
+      }
       const a = grid[grid.length - nx - 3], b = grid[grid.length - nx - 2], d = grid[grid.length - 2];
       if ((i === 1 || i === nx || j === 1 || j === ny) && NX % nx === 0 && NY % ny === 0) {
         // A fan in each outer cell samples every finite-volume boundary face.
-        const mid = points.push({ x: (i - .5) * L / nx, y: (j - .5) * W / ny, z: 0, foam: 0 }) - 1;
+        const mid = points.push({ x: (i - 0.5) * L / nx, y: (j - 0.5) * W / ny, z: 0, foam: 0 }) - 1;
         const fan = (from, to, n) => {
           const u = points[from], v = points[to];
           let prev = from;
           for (let k = 0; k < n; k++) {
-            const w = (k + .5) / n;
+            const w = (k + 0.5) / n;
             const next = points.push({ x: u.x + (v.x - u.x) * w, y: u.y + (v.y - u.y) * w, z: 0, foam: 0 }) -
               1;
             faces.push(mid, prev, next);
@@ -60,9 +66,12 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
       const length = (u, v) => Math.hypot(points[u].x - points[v].x, points[u].y - points[v].y);
       const split = pattern === 'short'
         ? length(a, c) < length(b, d)
-        : pattern === 'alternate' && (i + j) % 2;
-      if (split) faces.push(a, b, c, a, c, d);
-      else faces.push(a, b, d, b, c, d);
+        : pattern === 'alternate' && (i + j) % 2 === 1;
+      if (split) {
+        faces.push(a, b, c, a, c, d);
+      } else {
+        faces.push(a, b, d, b, c, d);
+      }
     }
   }
   // Neighbours share one midpoint. Relax each new height onto its old
@@ -71,18 +80,20 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
   const triangles = [];
   if (refine) {
     const edges = new Map();
-    function mid(i, j) {
-      const key = Math.min(i,j) * faces.length + Math.max(i,j);
-      if (edges.has(key)) return edges.get(key);
+    const midpoint = (i, j) => {
+      const key = Math.min(i, j) * faces.length + Math.max(i, j);
+      if (edges.has(key)) {
+        return edges.get(key);
+      }
       const a = points[i], b = points[j];
-      const p = points.push({ x: (a.x+b.x)/2, y: (a.y+b.y)/2, z: 0, foam: 0, a, b }) - 1;
+      const p = points.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: 0, foam: 0, a, b }) - 1;
       edges.set(key, p);
       return p;
-    }
+    };
     for (let i = 0; i < faces.length; i += 3) {
-      const a = faces[i], b = faces[i+1], c = faces[i+2];
-      const d = mid(a,b), e = mid(b,c), f = mid(c,a);
-      triangles.push(a,d,f, d,b,e, f,e,c, d,e,f);
+      const a = faces[i], b = faces[i + 1], c = faces[i + 2];
+      const d = midpoint(a, b), e = midpoint(b, c), f = midpoint(c, a);
+      triangles.push(a, d, f, d, b, e, f, e, c, d, e, f);
     }
   }
   // WebGL reserves the largest index of each type for primitive restart.
@@ -91,17 +102,21 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
   const data = new Float32Array(points.length * 7);
   let expanded, dirty = true;
   function trianglesForContact() {
-    if (!expanded) expanded = new Float32Array(indices.length * 7);
+    if (!expanded) {
+      expanded = new Float32Array(indices.length * 7);
+    }
     if (dirty) {
       for (let i = 0; i < indices.length; i++) {
         const start = indices[i] * 7;
-        for (let j = 0; j < 7; j++) expanded[7 * i + j] = data[start + j];
+        for (let j = 0; j < 7; j++) {
+          expanded[7 * i + j] = data[start + j];
+        }
       }
       dirty = false;
     }
     return expanded;
   }
-  function update(t, sim) {
+  function update(_time, sim) {
     let i = 0;
     for (const p of points) {
       const { x, y } = p;
@@ -111,15 +126,21 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
       // Measure the rise above neighbours on the solver grid. There is no
       // white cap on a high flat surface. Keep the wall vertices exact.
       const span = 2 * DX;
-      const bend = depth - .25 * (sim.height(x-span, y) + sim.height(x+span, y) +
-        sim.height(x, y-span) + sim.height(x, y+span));
+      const bend = depth - 0.25 * (sim.height(x - span, y) + sim.height(x + span, y) +
+            sim.height(x, y - span) + sim.height(x, y + span));
       p.foam = Math.min(1, Math.max(0, bend * 275)) * Math.min(1, Math.max(0, (depth - REST) * 78));
       p.z = depth;
       if (p.a) {
         const flat = (p.a.z + p.b.z) / 2;
         const deviation = depth - flat;
-        const detail = Math.min(1, Math.max(0, (Math.abs(deviation) - .0004) * 180 +
-          (Math.abs(p.a.z - p.b.z) - .006) * 21));
+        const detail = Math.min(
+          1,
+          Math.max(
+            0,
+            (Math.abs(deviation) - 0.0004) * 180 +
+              (Math.abs(p.a.z - p.b.z) - 0.006) * 21,
+          ),
+        );
         p.z = flat + deviation * detail * detail * (3 - 2 * detail);
       }
       data[i++] = x;
@@ -141,28 +162,28 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
 }
 
 export function camera(w, h, mesh) {
-  const portrait = w / h < .91;
-  const a = portrait ? 1.14 : .59, e = portrait ? .89 : .67;
+  const portrait = w / h < 0.91;
+  const a = portrait ? 1.14 : 0.59, e = portrait ? 0.89 : 0.67;
   const c = Math.cos(a);
   const s = Math.sin(a);
   const el = Math.sin(e);
   const up = Math.cos(e);
   const k = Math.min(
-    w * (portrait ? .90 : .79) / (10.68 * c + 5.68 * s),
-    h * .755 / ((10.68 * s + 5.68 * c) * el + CREST * up),
+    w * (portrait ? 0.90 : 0.79) / (10.68 * c + 5.68 * s),
+    h * 0.755 / ((10.68 * s + 5.68 * c) * el + CREST * up),
   );
   function point(x, y, z = REST) {
-    const dx = (x - w * .5) / k, dy = ((y - h * .5) / k + up * (z - .67)) / el;
-    return [L * .5 + c * dx + s * dy, W * .5 - s * dx + c * dy];
+    const dx = (x - w * 0.5) / k, dy = ((y - h * 0.5) / k + up * (z - 0.67)) / el;
+    return [L * 0.5 + c * dx + s * dy, W * 0.5 - s * dx + c * dy];
   }
   function hit(x, y) {
     const [a, b] = point(x, y, 0);
     return waterHeight(mesh(), a, b, s * up / el, c * up / el);
   }
   function project(x, y, z = REST) {
-    x -= L * .5;
-    y -= W * .5;
-    return [w * .5 + k * (c * x - s * y), h * .5 + k * (el * (s * x + c * y) - up * (z - .67))];
+    x -= L * 0.5;
+    y -= W * 0.5;
+    return [w * 0.5 + k * (c * x - s * y), h * 0.5 + k * (el * (s * x + c * y) - up * (z - 0.67))];
   }
 
   return { c, s, el, up, k, point, project, hit };
@@ -170,7 +191,9 @@ export function camera(w, h, mesh) {
 
 export function scene(canvas, options = {}) {
   const gl = canvas.getContext('webgl2', { antialias: options.antialias ?? true, alpha: true });
-  if (!gl) throw Error('Freeboard requires WebGL 2.');
+  if (!gl) {
+    throw new Error('Freeboard requires WebGL 2.');
+  }
   const prog = program(gl), loc = (name) => gl.getUniformLocation(prog, name);
   const view = loc('view'),
     scale = loc('scale'),
@@ -233,17 +256,30 @@ export function scene(canvas, options = {}) {
   // colour if the offscreen framebuffer is unavailable.
   const tile = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tile);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
-    new Uint8Array([178, 220, 226, 255]));
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA8,
+    1,
+    1,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    new Uint8Array([178, 220, 226, 255]),
+  );
   gl.uniform1i(loc('tank'), 0);
   const frame = gl.createFramebuffer(), depth = gl.createRenderbuffer();
   let color, ready = false;
   function resizeTank(width, height) {
     ready = false;
     gl.bindTexture(gl.TEXTURE_2D, tile);
-    if (color) gl.deleteTexture(color);
+    if (color) {
+      gl.deleteTexture(color);
+    }
     color = gl.createTexture();
-    if (!frame || !depth || !color) return;
+    if (!frame || !depth || !color) {
+      return;
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
     gl.bindTexture(gl.TEXTURE_2D, color);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
@@ -265,7 +301,9 @@ export function scene(canvas, options = {}) {
   function resize(cap = 2) {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h) {
+      return;
+    }
     const dpr = Math.min(devicePixelRatio, cap, Math.sqrt(4600000 / (w * h)));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -300,7 +338,9 @@ export function scene(canvas, options = {}) {
     const { x: bx, y: by, z: bz } = puddles.ring;
     if (puddles.wet || hasPuddles) {
       hasPuddles = puddles.wet;
-      for (let i = 0; i < wet.length; i++) wet[i] = Math.min(255, Math.sqrt(puddles.h[i]) * 2400);
+      for (let i = 0; i < wet.length; i++) {
+        wet[i] = Math.min(255, Math.sqrt(puddles.h[i]) * 2400);
+      }
       gl.activeTexture(gl.TEXTURE1);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, ROWS, gl.RED, gl.UNSIGNED_BYTE, wet);
       gl.activeTexture(gl.TEXTURE0);
@@ -321,8 +361,12 @@ export function scene(canvas, options = {}) {
     drawn = true;
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     gl.drawElements(gl.TRIANGLES, waves.indices.length, indexType, 0);
-    if (sim.runoff.count) triangles(sheets(sim));
-    if (extra?.length) triangles(extra);
+    if (sim.runoff.count) {
+      triangles(sheets(sim));
+    }
+    if (extra?.length) {
+      triangles(extra);
+    }
   }
   // A toy can submit ordinary world-space triangles. Keep the GL
   // resources, transforms and depth test owned by the scene.

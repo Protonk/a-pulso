@@ -21,3 +21,17 @@ When a mark persists, identify what the simulation carries from one
 step to the next. For example, two transported tips can be joined by a
 stroke. Only the tips have trajectories. Keep that distinction in the
 renderer, the toys and the claims we make about them.
+
+## JavaScript
+
+Keep the pool and its examples in one dialect of
+[Idiomatic.js](https://github.com/rwaldron/idiomatic.js/). Use two
+spaces, single quotes, semicolons, braces on control flow and a zero
+before the decimal point. Start with `const` and keep `let` close to
+the change it records. Name things for their roles in the experiment.
+Short mathematical names work where the equation is in view.
+
+From the root, `deno fmt --check` and `deno lint` check the JavaScript.
+`deno fmt` leaves the generated formulas alone. Check those with
+`lake env lean --run examples/EmitWater.lean`. Keep the order of
+floating-point operations when a change is meant to affect only style.

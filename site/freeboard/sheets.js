@@ -32,18 +32,19 @@ export function waterfall() {
   function trace(k, t, out) {
     const flight = max(0, t - flow.lip[k]);
     out[0] = flow.along[k % LANES] + t * flow.cross[k];
-    out[1] = flight > 0 ? RIM + flight * flow.exit[k] : t * (flow.speed[k] + .5 * ACCEL * t);
-    out[2] = CREST - DROP * min(1, out[1] / RIM) + .006 + flow.head[k] * .32 / (1 + 3 * t) - .5 * G * flight * flight;
+    out[1] = flight > 0 ? RIM + flight * flow.exit[k] : t * (flow.speed[k] + 0.5 * ACCEL * t);
+    out[2] = CREST - DROP * min(1, out[1] / RIM) + 0.006 + flow.head[k] * 0.32 / (1 + 3 * t) -
+      0.5 * G * flight * flight;
   }
   function drop(a, d, z, size, stretch, col) {
     // An octahedron, elongated along gravity.
     const dz = size * stretch;
     for (let j = 0; j < 4; j++) {
       const l = j === 0 ? size : j === 2 ? -size : 0, r = j === 1 ? size : j === 3 ? -size : 0;
-      const shade = col + .09 * j;
+      const shade = col + 0.09 * j;
       vertex(a + l, d + r, z, shade, 0);
       vertex(a - r, d + l, z, shade, 0);
-      vertex(a, d, z + dz, shade, .8);
+      vertex(a, d, z + dz, shade, 0.8);
       vertex(a + l, d + r, z, shade, 0);
       vertex(a - r, d + l, z, shade, 0);
       vertex(a, d, z - dz, shade, 0);
@@ -54,31 +55,39 @@ export function waterfall() {
     vertex(a - tip, d, z, shade, 0);
     vertex(b - w, e, y, shade, foam);
     vertex(b + w, e, y, shade, foam);
-    vertex(a - tip, d, z, shade + .13, 0);
-    vertex(a + tip, d, z, shade + .13, 0);
-    vertex(b + w, e, y, shade + .13, foam * .3);
+    vertex(a - tip, d, z, shade + 0.13, 0);
+    vertex(a + tip, d, z, shade + 0.13, 0);
+    vertex(b + w, e, y, shade + 0.13, foam * 0.3);
   }
   // Reconstruct an interval at this face. Once it would take a long,
   // thin bridge to connect two releases, let their paths separate.
   function span(k, strength) {
-    return DX * (.8 + strength * (2.7 + hash(k + 41)));
+    return DX * (0.8 + strength * (2.7 + hash(k + 41)));
   }
   function segment(k, age, strength, a, b) {
     trace(k, max(0, age - DT), a);
     trace(k, age, b);
     const older = (k + PERIOD - LANES) % PERIOD;
-    if (!flow.volume[older]) return false;
+    if (!flow.volume[older]) {
+      return false;
+    }
     trace(older, age, prev);
-    if (prev[2] > a[2] || a[2] - prev[2] > span(k, strength) || abs(prev[1] - b[1]) > DX) return false;
+    if (prev[2] > a[2] || a[2] - prev[2] > span(k, strength) || abs(prev[1] - b[1]) > DX) {
+      return false;
+    }
     b.set(prev);
     // Let a torn upper edge draw in along its own trajectory. Interior
     // edges stay fixed so that adjacent intervals still share a vertex.
     if (age > flow.lip[k]) {
       const next = (k + LANES) % PERIOD;
-      if (flow.volume[next]) trace(next, age - 2 * DT, prev);
+      if (flow.volume[next]) {
+        trace(next, age - 2 * DT, prev);
+      }
       if (!flow.volume[next] || prev[2] - a[2] > span(next, amount(next))) {
-        const cut = .12 + .75 * hash(k + 75);
-        for (let c = 0; c < 3; c++) a[c] += cut * (b[c] - a[c]);
+        const cut = 0.12 + 0.75 * hash(k + 75);
+        for (let c = 0; c < 3; c++) {
+          a[c] += cut * (b[c] - a[c]);
+        }
       }
     }
     return true;
@@ -92,30 +101,45 @@ export function waterfall() {
     if (flow.volume[older]) {
       trace(older, age, prev);
       if (prev[2] < from[2] && abs(prev[1] - from[1]) < DX) {
-        for (let c = 0; c < 3; c++) to[c] = from[c] + fraction * (prev[c] - from[c]);
+        for (let c = 0; c < 3; c++) {
+          to[c] = from[c] + fraction * (prev[c] - from[c]);
+        }
       }
     }
-    drop(to[0] + DX * (hash(k + 351) - .5), to[1], to[2],
-      w * (.22 + .52 * hash(k + 3)), 1.2 + 2 * hash(k + 19), shade);
+    drop(
+      to[0] + DX * (hash(k + 351) - 0.5),
+      to[1],
+      to[2],
+      w * (0.22 + 0.52 * hash(k + 3)),
+      1.2 + 2 * hash(k + 19),
+      shade,
+    );
   }
   // Join neighbouring lanes along their trajectories, not across an
   // empty face. Shade shared vertices alike, including across ticks.
   const left = new Float64Array(3), right = new Float64Array(3);
   function adjacent(k, j, strength, age) {
-    if (!flow.volume[j] || flow.born[k] !== flow.born[j] || flow.side[j % LANES] !== side) return false;
+    if (!flow.volume[j] || flow.born[k] !== flow.born[j] || flow.side[j % LANES] !== side) {
+      return false;
+    }
     const other = amount(j);
-    if (min(strength, other) < .32) return false;
+    if (min(strength, other) < 0.32) {
+      return false;
+    }
     // A loose row must not turn into a horizontal string of water.
-    if (!segment(j, age, other, left, right) && age > flow.lip[j]) return false;
-    const close = (a, b) => abs(a[0] - b[0]) < 1.6*DX && abs(a[1] - b[1]) < DX &&
+    if (!segment(j, age, other, left, right) && age > flow.lip[j]) {
+      return false;
+    }
+    const close = (a, b) =>
+      abs(a[0] - b[0]) < 1.6 * DX && abs(a[1] - b[1]) < DX &&
       abs(a[2] - b[2]) < DX * (1.4 + strength + other);
     return close(from, left) && close(to, right);
   }
   function amount(k) {
-    return min(1, sqrt(flow.volume[k] / (DT * .00068)));
+    return min(1, sqrt(flow.volume[k] / (DT * 0.00068)));
   }
   function edge(p, index, foam) {
-    const shade = .32 + .32 * hash(index + 51) + .09 * Math.cos(7*p[2] + .8*index);
+    const shade = 0.32 + 0.32 * hash(index + 51) + 0.09 * Math.cos(7 * p[2] + 0.8 * index);
     vertex(p[0], p[1], p[2], shade, foam);
   }
   return function build(pool) {
@@ -128,34 +152,38 @@ export function waterfall() {
       side = flow.side[lane];
       const strength = amount(k), noise = hash(k + 3), variation = hash(lane + 19);
       const fall = max(0, age - flow.lip[k]);
-      const w = DX * (.32 + .25 * strength) * min(1, strength * 3.2);
-      if (w < .001) continue;
+      const w = DX * (0.32 + 0.25 * strength) * min(1, strength * 3.2);
+      if (w < 0.001) {
+        continue;
+      }
       const linked = segment(k, age, strength, from, to);
-      const shade = .24 + .37 * variation + .13 * noise;
+      const shade = 0.24 + 0.37 * variation + 0.13 * noise;
       if (!linked && fall > 0) {
         bead(k, age, w, shade);
-      } else if (adjacent(k, k+1, strength, age)) {
-        const foam = linked ? .03 : .23;
+      } else if (adjacent(k, k + 1, strength, age)) {
+        const foam = linked ? 0.03 : 0.23;
         edge(from, lane, 0);
         edge(to, lane, foam);
-        edge(right, lane+1, foam);
+        edge(right, lane + 1, foam);
         edge(from, lane, 0);
-        edge(right, lane+1, foam);
-        edge(left, lane+1, 0);
-      } else if (!adjacent(k, k-1, strength, age)) {
-        if (fall > .025 && strength < .37) {
+        edge(right, lane + 1, foam);
+        edge(left, lane + 1, 0);
+      } else if (!adjacent(k, k - 1, strength, age)) {
+        if (fall > 0.025 && strength < 0.37) {
           bead(k, age, w, shade);
-        } else strip(w, shade, linked ? .08 : .42, fall > .025 ? w * .22 : w);
+        } else {
+          strip(w, shade, linked ? 0.08 : 0.42, fall > 0.025 ? w * 0.22 : w);
+        }
       }
-      if (age <= DT + .0001) {
+      if (age <= DT + 0.0001) {
         const z = pool.height(
           side % 2 ? (side === 1 ? L : 0) : from[0],
           side % 2 ? from[0] : (side === 2 ? W : 0),
         );
         to.set(from);
         from[2] = max(CREST, z);
-        from[1] = -.002;
-        strip(w, shade, .46);
+        from[1] = -0.002;
+        strip(w, shade, 0.46);
       }
     }
     return data.subarray(0, offset);

@@ -1,19 +1,19 @@
 // The browser console and the Node examples import this same entry point.
-import { Pool, DT } from './fluid.js';
-import { station, fork, step, coast, play } from './station.js';
+import { DT, Pool } from './fluid.js';
+import { coast, fork, play, station, step } from './station.js';
 import { contrastPrice } from './reading.js';
-export { Pool, DT, station, fork, step, coast, play };
+export { coast, DT, fork, play, Pool, station, step };
 export { makeHoop } from './hoop.js';
 export { fifth } from './fifth.js';
-export { touch, decodeTouch } from './touch.js';
-export { spill, watchSpill, decodeSpill, spillSign } from './spill.js';
+export { decodeTouch, touch } from './touch.js';
+export { decodeSpill, spill, spillSign, watchSpill } from './spill.js';
 export { paired } from './paired.js';
 export { matched } from './matched.js';
 export { exterior } from './exterior.js';
 
 export const strokes = Object.freeze({
-  A: Object.freeze([5, 4, 1, .32]),
-  B: Object.freeze([4.60, .91, 4.23, .25]),
+  A: Object.freeze([5, 4, 1, 0.32]),
+  B: Object.freeze([4.60, 0.91, 4.23, 0.25]),
 });
 
 // One straight stroke from rest. Times are rounded to the nearest tick
@@ -32,8 +32,10 @@ export function trial(stroke = strokes.A, { at = 2.75, dt = DT, probe = station(
 
 // Work on two private branches. Only the edited one changes its initial
 // contrast. At the station the old tape is also played on the edited start.
-export function compare(pool, { radius = 1, seconds = .5, probe = station() } = {}) {
-  if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Expected nonnegative seconds');
+export function compare(pool, { radius = 1, seconds = 0.5, probe = station() } = {}) {
+  if (!Number.isFinite(seconds) || seconds < 0) {
+    throw new RangeError('Expected nonnegative seconds');
+  }
   const base = fork(pool), edited = probe.flip(pool, radius);
   const ticks = Math.round(seconds / pool.tickSeconds), duration = ticks * pool.tickSeconds;
   const original = probe.record(base, ticks), live = probe.record(edited, ticks);
@@ -42,9 +44,9 @@ export function compare(pool, { radius = 1, seconds = .5, probe = station() } = 
   const after = play(q, live.events);
   const rest = { m: 0, s: 0 };
   // Preserve both clocks, even when the live branch subdivides differently.
-  const response = tape => play(rest, tape).m;
-  const means = tape => response(tape.events.map(e => ({ ...e, ds: 0 })));
-  const contrasts = tape => response(tape.events.map(e => ({ ...e, dm: 0 })));
+  const response = (tape) => play(rest, tape).m;
+  const means = (tape) => response(tape.events.map((e) => ({ ...e, ds: 0 })));
+  const contrasts = (tape) => response(tape.events.map((e) => ({ ...e, dm: 0 })));
   // Water.Station.mean_gap predicts the edited minus unedited mean.
   // Water.Station.reply splits the departure from that common recording.
   const change = {

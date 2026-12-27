@@ -1,6 +1,6 @@
 // Permeable beads on a rigid rotor. The pivot may take force but no
 // moment about its centre. Mass and work are per unit water density.
-import { tilt, strokeChange, surfaceVelocity, work } from '../motion.js';
+import { strokeChange, surfaceVelocity, tilt, work } from '../motion.js';
 import { DX, NX, NY } from './fluid.js';
 import { L, W } from './dimensions.js';
 
@@ -16,19 +16,33 @@ function drive(speed) {
 // Call couple once immediately before pool.step(). Nothing is attached
 // to the pool or to its hand. The browser uses the same interface as Node.
 export function makeHoop({
-  x = L / 2, y = W / 2, radius = 1.75, beads = 8, width = .24,
-  inertia = 1.6, drag = 18, angle = 0, speed = turn / 6, mode = 'powered',
+  x = L / 2,
+  y = W / 2,
+  radius = 1.75,
+  beads = 8,
+  width = 0.24,
+  inertia = 1.6,
+  drag = 18,
+  angle = 0,
+  speed = turn / 6,
+  mode = 'powered',
   ...unknown
 } = {}) {
-  if (Object.keys(unknown).length) throw new TypeError('Unknown hoop option ' + Object.keys(unknown)[0]);
-  if (![x, y, radius, width, inertia, drag, angle].every(Number.isFinite) ||
-      !Number.isInteger(beads) || beads < 1 || beads > 64 || radius <= 0 ||
-      width < DX || width > .6 || Math.min(x, L - x, y, W - y) < radius + width ||
-      (beads > 1 && radius * Math.sin(Math.PI / beads) < width)) {
+  if (Object.keys(unknown).length) {
+    throw new TypeError('Unknown hoop option ' + Object.keys(unknown)[0]);
+  }
+  if (
+    ![x, y, radius, width, inertia, drag, angle].every(Number.isFinite) ||
+    !Number.isInteger(beads) || beads < 1 || beads > 64 || radius <= 0 ||
+    width < DX || width > 0.6 || Math.min(x, L - x, y, W - y) < radius + width ||
+    (beads > 1 && radius * Math.sin(Math.PI / beads) < width)
+  ) {
     throw new RangeError('Fit 1–64 disjoint circular bead footprints inside the pool');
   }
-  if (inertia < .01 || inertia > 100 || drag <= 0 || drag > 100 ||
-      !['powered', 'free', 'locked'].includes(mode)) {
+  if (
+    inertia < 0.01 || inertia > 100 || drag <= 0 || drag > 100 ||
+    !['powered', 'free', 'locked'].includes(mode)
+  ) {
     throw new RangeError('Use powered, free or locked, inertia in [.01,100] and drag in (0,100]');
   }
   speed = drive(speed);
@@ -45,7 +59,7 @@ export function makeHoop({
     return centres;
   }
   function set(next, target) {
-    switchWork += .5 * inertia * (target * target - omega * omega);
+    switchWork += 0.5 * inertia * (target * target - omega * omega);
     mode = next;
     omega = target;
     shaft = load = 0; // no completed interval in the new mode yet
@@ -54,11 +68,14 @@ export function makeHoop({
   // Point readings in the direction of a positive turn. Offset is
   // measured in bead spacings. The patch force uses many cells instead.
   function sample(pool, offset = 0) {
-    if (!Number.isFinite(offset)) throw new RangeError('Use a finite offset in bead spacings');
+    if (!Number.isFinite(offset)) {
+      throw new RangeError('Use a finite offset in bead spacings');
+    }
     return place(rotation + (offset % beads) * turn / beads).map(({ x: X, y: Y }) => {
       const h = pool.height(X, Y);
-      const tangent = (u, v) => ((X - x) * pool.sample(v, X, Y) -
-        (Y - y) * pool.sample(u, X, Y)) / (h * radius);
+      const tangent = (u, v) =>
+        ((X - x) * pool.sample(v, X, Y) -
+          (Y - y) * pool.sample(u, X, Y)) / (h * radius);
       const m = tangent(pool.mx, pool.my), s = tangent(pool.sx, pool.sy);
       // Keep the interpolated depth and both moments together. A snapshot
       // can then go straight into coast() after the hoop has moved on.
@@ -67,41 +84,45 @@ export function makeHoop({
   }
 
   // A cell at offset (a,b) sees rigid velocity omega*T, T=(-b,a).
-  // v=m+tilt*s is conjugate to the same layer increment as the hand.
-  // For each cell the impulse is w*(omega*T-v). Its moment about the
-  // axle is its dot product with T. Sum these before changing any cell.
+  // Its impulse dotted with T gives the moment about the axle.
   const cells = [];
-  function couple(p) {
-    const dt = p.tickSeconds, { h, mx, my, sx, sy } = p;
-    let A = 0, B = 0, n = 0;
-    for (const c of place(rotation + .5 * omega * dt)) {
-      const left = Math.max(0, Math.floor((c.x - width) / DX));
-      const right = Math.min(NX, Math.ceil((c.x + width) / DX));
-      const lo = Math.max(0, Math.floor((c.y - width) / DX));
-      const hi = Math.min(NY, Math.ceil((c.y + width) / DX));
-      for (let j = lo; j < hi; j++) {
+  function couple(pool) {
+    const { tickSeconds: dt, h, mx, my, sx, sy } = pool;
+    let coupledInertia = 0, coupledMomentum = 0, count = 0;
+    for (const bead of place(rotation + 0.5 * omega * dt)) {
+      const left = Math.max(0, Math.floor((bead.x - width) / DX));
+      const right = Math.min(NX, Math.ceil((bead.x + width) / DX));
+      const bottom = Math.max(0, Math.floor((bead.y - width) / DX));
+      const top = Math.min(NY, Math.ceil((bead.y + width) / DX));
+      for (let j = bottom; j < top; j++) {
         for (let i = left; i < right; i++) {
-          const X = (i + .5) * DX, Y = (j + .5) * DX;
-          const f = 1 - ((X - c.x)**2 + (Y - c.y)**2) / (width * width);
-          if (f <= 0) continue;
-          const k = j * NX + i, cell = cells[n++] ??= {};
+          const cellX = (i + 0.5) * DX, cellY = (j + 0.5) * DX;
+          const weight = 1 - ((cellX - bead.x) ** 2 + (cellY - bead.y) ** 2) / (width * width);
+          if (weight <= 0) {
+            continue;
+          }
+          const k = j * NX + i;
+          const cell = cells[count] ??= {};
+          count++;
           cell.k = k;
-          cell.tx = y - Y;
-          cell.ty = X - x;
+          cell.tx = y - cellY;
+          cell.ty = cellX - x;
           cell.u = (mx[k] + tilt * sx[k]) / h[k];
           cell.v = (my[k] + tilt * sy[k]) / h[k];
-          cell.gain = -Math.expm1(-drag * dt * f * f);
-          const w = area * h[k] * cell.gain / norm;
-          A += w * (cell.tx**2 + cell.ty**2);
-          B += w * (cell.tx * cell.u + cell.ty * cell.v);
+          cell.gain = -Math.expm1(-drag * dt * weight * weight);
+          const coupledMass = area * h[k] * cell.gain / norm;
+          coupledInertia += coupledMass * (cell.tx ** 2 + cell.ty ** 2);
+          coupledMomentum += coupledMass * (cell.tx * cell.u + cell.ty * cell.v);
         }
       }
     }
-    // Free motion solves I*(new-old) = -(A*new-B) for the common
-    // end speed. A driven or held axle supplies that reaction instead.
-    if (mode === 'free') omega = (inertia * omega + B) / (inertia + A);
+    // Choose one end speed for the axle and all its wet patches before
+    // applying any of the impulses. A locked or driven axle keeps its speed.
+    if (mode === 'free') {
+      omega = (inertia * omega + coupledMomentum) / (inertia + coupledInertia);
+    }
     let moment = 0, energy = 0;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < count; i++) {
       const { k, tx, ty, u, v, gain } = cells[i];
       const du = strokeChange(gain, tx * omega, u, norm);
       const dv = strokeChange(gain, ty * omega, v, norm);
@@ -122,8 +143,9 @@ export function makeHoop({
   }
 
   return {
-    couple, sample,
-    centres: () => place(rotation).map(c => ({ ...c })),
+    couple,
+    sample,
+    centres: () => place(rotation).map((c) => ({ ...c })),
     power(target = speed) {
       speed = drive(target);
       set('powered', speed);
@@ -135,9 +157,19 @@ export function makeHoop({
     free: () => set('free', omega),
     lock: () => set('locked', 0),
     read: () => ({
-      ticks, mode, omega, speed, angle: start + rotation, turns: rotation / turn,
-      load, shaft, power: mode === 'powered' ? shaft * omega : 0, shaftWork, waterWork, switchWork,
-      kinetic: .5 * inertia * omega * omega,
+      ticks,
+      mode,
+      omega,
+      speed,
+      angle: start + rotation,
+      turns: rotation / turn,
+      load,
+      shaft,
+      power: mode === 'powered' ? shaft * omega : 0,
+      shaftWork,
+      waterWork,
+      switchWork,
+      kinetic: 0.5 * inertia * omega * omega,
     }),
   };
 }

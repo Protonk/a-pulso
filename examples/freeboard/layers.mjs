@@ -2,7 +2,7 @@
 // Run with node examples/freeboard/layers.mjs from the repository root.
 import assert from 'node:assert/strict';
 import { DT, DX, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
-import { REST, DROP } from '../../site/freeboard/dimensions.js';
+import { DROP, REST } from '../../site/freeboard/dimensions.js';
 import { Runoff } from '../../site/freeboard/runoff.js';
 import { exchange, flux, surfaceVelocity } from '../../site/motion.js';
 
@@ -14,58 +14,62 @@ function near(a, b, tolerance = 1e-12) {
 // cos 3z over each half of a quarter period. Check two different local clocks.
 function moments(h, a, b, t) {
   const angle = Math.PI / 4;
-  const time = .09 * (REST / h) ** 2 * t;
-  const primitive = z => a * Math.exp(-time) * Math.sin(z) + b * Math.exp(-9 * time) * Math.sin(3*z) / 3;
+  const time = 0.09 * (REST / h) ** 2 * t;
+  const primitive = (z) => a * Math.exp(-time) * Math.sin(z) + b * Math.exp(-9 * time) * Math.sin(3 * z) / 3;
   const top = primitive(angle) / angle;
   const bottom = (primitive(2 * angle) - primitive(angle)) / angle;
   return [h * (top + bottom) / 2, h * (top - bottom) / 2];
 }
 const column = new Pool();
-for (const [i, h, a, b] of [[0, REST, 1, 0], [1, .75, .3, -.9], [2, 1.4, 1, 3]]) {
+for (const [i, h, a, b] of [[0, REST, 1, 0], [1, 0.75, 0.3, -0.9], [2, 1.4, 1, 3]]) {
   column.h[i] = h;
   [column.mx[i], column.sx[i]] = moments(h, a, b, 0);
   [column.my[i], column.sy[i]] = moments(h, b, a, 0);
 }
 near(column.mx[2], 0);
 const initial = column.inspect().energy;
-column.mix(.125);
-column.mix(.375);
+column.mix(0.125);
+column.mix(0.375);
 assert.ok(column.inspect().energy < initial && column.mx[2] > 0);
-for (const [i, a, b] of [[0, 1, 0], [1, .3, -.9], [2, 1, 3]]) {
-  const [x, dx] = moments(column.h[i], a, b, .5), [y, dy] = moments(column.h[i], b, a, .5);
-  const h = column.h[i], t = .09 * (REST / h) ** 2 * .5;
-  near(surfaceVelocity(x/h, dx/h), a * Math.exp(-t) + b * Math.exp(-9*t));
-  near(column.mx[i], x); near(column.sx[i], dx);
-  near(column.my[i], y); near(column.sy[i], dy);
+for (const [i, a, b] of [[0, 1, 0], [1, 0.3, -0.9], [2, 1, 3]]) {
+  const [x, dx] = moments(column.h[i], a, b, 0.5), [y, dy] = moments(column.h[i], b, a, 0.5);
+  const h = column.h[i], t = 0.09 * (REST / h) ** 2 * 0.5;
+  near(surfaceVelocity(x / h, dx / h), a * Math.exp(-t) + b * Math.exp(-9 * t));
+  near(column.mx[i], x);
+  near(column.sx[i], dx);
+  near(column.my[i], y);
+  near(column.sy[i], dy);
 }
 
 // A countercurrent transports momentum at zero mean. Repartitioning
 // preserves the donor's velocity for either sign of the excess.
-near(flux(0, 2, 0, .5), 1);
-for (const e of [-.2, .2]) {
-  const h = 1.2, m = -.6, s = .7, sign = Math.sign(e);
+near(flux(0, 2, 0, 0.5), 1);
+for (const e of [-0.2, 0.2]) {
+  const h = 1.2, m = -0.6, s = 0.7, sign = Math.sign(e);
   const after = exchange(h, m, s, e);
   near((m + sign * after) / h, (m + sign * s) / (h + Math.abs(e)));
 }
 const hand = new Pool();
-hand.sx.fill(.08);
-hand.my.fill(-.2);
+hand.sx.fill(0.08);
+hand.my.fill(-0.2);
 const before = hand.inspect().energy;
-hand.hand.push(hand, 5, 2.5, .6, .8, .07, 8);
+hand.hand.push(hand, 5, 2.5, 0.6, 0.8, 0.07, 8);
 near(hand.inspect().energy - before, hand.hand.work, 1e-10);
 const spill = new Runoff();
-spill.emit(0, 0, 0, .001, .42, -.1, .07);
-near(spill.exit[0] ** 2, .42 ** 2 + 2 * G * DROP);
+spill.emit(0, 0, 0, 0.001, 0.42, -0.1, 0.07);
+near(spill.exit[0] ** 2, 0.42 ** 2 + 2 * G * DROP);
 
 // End both strokes before the experiment. Everyone starts with a copy of
 // the same five fields, at the same tick (the sweep order alternates).
 function release(x, toX, delay) {
   const pool = new Pool();
   pool.hand.feed(0, x, 4, true);
-  pool.hand.feed(.32, toX, 1);
+  pool.hand.feed(0.32, toX, 1);
   pool.hand.feed(delay, toX, 1, true);
-  pool.hand.feed(delay + .32, x, 4);
-  while (pool.tick < Math.round((delay + .325) / DT)) pool.step();
+  pool.hand.feed(delay + 0.32, x, 4);
+  while (pool.tick < Math.round((delay + 0.325) / DT)) {
+    pool.step();
+  }
   assert.equal(pool.escaped, 0);
   return pool;
 }
@@ -73,7 +77,9 @@ function release(x, toX, delay) {
 function copy(pool) {
   const other = new Pool();
   other.tick = pool.tick;
-  for (const key of ['h', 'mx', 'my', 'sx', 'sy']) other[key].set(pool[key]);
+  for (const key of ['h', 'mx', 'my', 'sx', 'sy']) {
+    other[key].set(pool[key]);
+  }
   return other;
 }
 
@@ -101,7 +107,9 @@ function layerKinetic(pool) {
 
 function litres(pool) {
   const spent = pool.hand.totalImpulse;
-  while (pool.time < 3.5) pool.step();
+  while (pool.time < 3.5) {
+    pool.step();
+  }
   assert.equal(pool.hand.totalImpulse, spent);
   return 1000 * pool.escaped;
 }
@@ -110,12 +118,14 @@ function litres(pool) {
 // releases with vertical mixing removed only after the edit.
 function controls(pools) {
   const without = pools.map(copy);
-  for (const p of without) p.mix = () => {};
+  for (const p of without) {
+    p.mix = () => {};
+  }
   const [kept, swapped] = pools.map(copy);
   kept.step();
   swapped.step();
   assert.deepEqual(kept.h, swapped.h);
-  assert.ok(kept.my.some((m, k) => Math.abs(m - swapped.my[k]) > .0005));
+  assert.ok(kept.my.some((m, k) => Math.abs(m - swapped.my[k]) > 0.0005));
   kept.step();
   swapped.step();
   assert.ok(kept.h.some((h, k) => Math.abs(h - swapped.h[k]) > 1e-5));
@@ -125,12 +135,14 @@ function controls(pools) {
   while (a.time < 1.9) {
     a.step();
     b.step();
-    for (const key of ['h', 'mx', 'my']) assert.deepEqual(a[key], b[key]);
+    for (const key of ['h', 'mx', 'my']) {
+      assert.deepEqual(a[key], b[key]);
+    }
   }
   assert.equal(a.escaped + b.escaped, 0);
   const spill = without.map(litres);
-  assert.ok(Math.abs(spill[0] - spill[1]) < .002 && spill[0] - spill[2] > .08);
-  console.log('Litres without mixing after release', spill.map(n => n.toFixed(3)).join('  '));
+  assert.ok(Math.abs(spill[0] - spill[1]) < 0.002 && spill[0] - spill[2] > 0.08);
+  console.log('Litres without mixing after release', spill.map((n) => n.toFixed(3)).join('  '));
 }
 
 function experiment(kept, checkControls = false) {
@@ -142,36 +154,40 @@ function experiment(kept, checkControls = false) {
     // Reflect the contrast in the line of the mean. At zero mean negate it.
     // This also preserves the speed at every depth (Water.reflected_speed).
     const x = kept.mx[k], y = kept.my[k], p = kept.sx[k], q = kept.sy[k];
-    const norm = x*x + y*y, dot = x*p + y*q;
+    const norm = x * x + y * y, dot = x * p + y * q;
     const c = norm === 0 ? 0 : 2 * dot / norm;
-    const r = c*x - p, s = c*y - q;
-    near(r*r + s*s, p*p + q*q);
-    near(x*r + y*s, dot);
+    const r = c * x - p, s = c * y - q;
+    near(r * r + s * s, p * p + q * q);
+    near(x * r + y * s, dot);
     reflected.sx[k] = r;
     reflected.sy[k] = s;
   }
   const pools = [kept, swapped, reflected];
   for (const pool of [swapped, reflected]) {
-    for (const key of ['h', 'mx', 'my']) assert.deepEqual(pool[key], kept[key]);
+    for (const key of ['h', 'mx', 'my']) {
+      assert.deepEqual(pool[key], kept[key]);
+    }
     near(layerKinetic(pool), layerKinetic(kept));
   }
   const profiles = pools.map(profileKinetic);
   near(profiles[2], profiles[0]);
   console.log('Same depth, mean velocity and two-layer kinetic energy at', kept.time, 's.');
   console.log('Kept, swapped, reflected');
-  console.log('Layer kinetic energies at release', pools.map(p => layerKinetic(p).toFixed(4)).join('  '));
-  console.log('Profile kinetic energies at release', profiles.map(n => n.toFixed(4)).join('  '));
-  if (checkControls) controls(pools);
+  console.log('Layer kinetic energies at release', pools.map((p) => layerKinetic(p).toFixed(4)).join('  '));
+  console.log('Profile kinetic energies at release', profiles.map((n) => n.toFixed(4)).join('  '));
+  if (checkControls) {
+    controls(pools);
+  }
   const spill = pools.map(litres);
-  console.log('Litres over the rim by 3.5 s', spill.map(n => n.toFixed(3)).join('  '));
+  console.log('Litres over the rim by 3.5 s', spill.map((n) => n.toFixed(3)).join('  '));
   return { profiles, spill };
 }
 
 const a = experiment(release(5, 5, 1.35), true);
-assert.ok(a.profiles[1] > a.profiles[0] + .3);
-assert.ok(a.spill[0] > a.spill[1] + .5 && a.spill[1] > 6);
-assert.ok(a.spill[0] > a.spill[2] + .05);
+assert.ok(a.profiles[1] > a.profiles[0] + 0.3);
+assert.ok(a.spill[0] > a.spill[1] + 0.5 && a.spill[1] > 6);
+assert.ok(a.spill[0] > a.spill[2] + 0.05);
 
 // Both comparisons reverse on a slant.
-const b = experiment(release(3, 4, .95));
-assert.ok(b.spill[1] > b.spill[0] + .04 && b.spill[2] > b.spill[0] + .08);
+const b = experiment(release(3, 4, 0.95));
+assert.ok(b.spill[1] > b.spill[0] + 0.04 && b.spill[2] > b.spill[0] + 0.08);

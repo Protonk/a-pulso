@@ -1,6 +1,6 @@
 // node examples/freeboard/hoop.mjs   (add --laps for the longer runs)
 import assert from 'node:assert/strict';
-import { DT, Pool, coast, fork, makeHoop } from '../../site/freeboard/toys.js';
+import { coast, DT, fork, makeHoop, Pool } from '../../site/freeboard/toys.js';
 import { DX, NX } from '../../site/freeboard/fluid.js';
 
 const near = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
@@ -17,14 +17,14 @@ function advance(pool, hoop, ticks) {
 function momentum(p, x, y) {
   let l = 0;
   for (let k = 0; k < p.h.length; k++) {
-    l += ((k % NX + .5) * DX - x) * p.my[k] - ((Math.floor(k / NX) + .5) * DX - y) * p.mx[k];
+    l += ((k % NX + 0.5) * DX - x) * p.my[k] - ((Math.floor(k / NX) + 0.5) * DX - y) * p.mx[k];
   }
   return l * DX * DX;
 }
-const x = 3, y = 2.3, inertia = .8;
+const x = 3, y = 2.3, inertia = 0.8;
 const water = new Pool(), rotor = makeHoop({ x, y, inertia, beads: 4 });
 water.hand.feed(0, 2, 2, true);
-water.hand.feed(.1, 3, 4);
+water.hand.feed(0.1, 3, 4);
 advance(water, rotor, 60);
 for (const change of [rotor.power, rotor.free, rotor.lock, rotor.free, rotor.reverse]) {
   const old = rotor.read();
@@ -39,8 +39,12 @@ for (const change of [rotor.power, rotor.free, rotor.lock, rotor.free, rotor.rev
   near(dE, after.waterWork - before.waterWork);
   near(after.power * DT, after.shaftWork - before.shaftWork);
   assert.ok(dE + after.kinetic - before.kinetic <= after.power * DT + 1e-12);
-  if (after.mode === 'locked') assert.ok(after.omega === 0 && dE < 0);
-  if (after.mode === 'free') assert.equal(after.shaft, 0);
+  if (after.mode === 'locked') {
+    assert.ok(after.omega === 0 && dE < 0);
+  }
+  if (after.mode === 'free') {
+    assert.equal(after.shaft, 0);
+  }
 }
 assert.throws(() => makeHoop({ radius: 2.5 }), RangeError);
 assert.throws(() => makeHoop({ beads: 40 }), RangeError);
@@ -54,11 +58,13 @@ for (const mode of ['free', 'locked']) {
 // A solid rotation fixes the sign, location and scale of the meter.
 const test = new Pool();
 for (let k = 0; k < test.h.length; k++) {
-  test.mx[k] = test.h[k] * (y - (Math.floor(k / NX) + .5) * DX);
-  test.my[k] = test.h[k] * ((k % NX + .5) * DX - x);
+  test.mx[k] = test.h[k] * (y - (Math.floor(k / NX) + 0.5) * DX);
+  test.my[k] = test.h[k] * ((k % NX + 0.5) * DX - x);
 }
-for (const offset of [0, .5]) {
-  for (const point of rotor.sample(test, offset)) near(point.mean, 1.75);
+for (const offset of [0, 0.5]) {
+  for (const point of rotor.sample(test, offset)) {
+    near(point.mean, 1.75);
+  }
 }
 const long = process.argv.includes('--laps');
 const laps = long ? 10 : 1;
@@ -73,7 +79,9 @@ assert.equal(pool.hand.totalImpulse, 0);
 assert.equal(pool.escaped, 0);
 near(pool.inspect().mass, 56);
 console.log('Mean torque each turn', torques);
-if (long) assert.ok(torques.at(-1) < .8 * torques[0]);
+if (long) {
+  assert.ok(torques.at(-1) < 0.8 * torques[0]);
+}
 
 // Compare direct release with zeroing the rotor's speed at the same
 // position, then holding the axle for various intervals. Reuse the water.
@@ -83,33 +91,47 @@ free.free();
 const coasting = advance(unbraked, free, 60);
 assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
 console.log('Free after half a second', coasting.omega);
-for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.5]) {
+for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.5]) {
   const p = fork(pool), r = makeHoop({ angle });
   r.lock();
   const held = advance(p, r, Math.round(wait / DT));
   near(held.angle, angle % turn);
   assert.equal(held.omega, 0);
-  if (wait) assert.ok(held.load < 0 && held.waterWork < 0);
-  if (wait === .5) {
-    const average = rows => Object.fromEntries(['mean', 'upper', 'lower', 'surface'].map(key =>
-      [key, rows.reduce((sum, row) => sum + row[key], 0) / rows.length]));
-    const beads = average(r.sample(p)), gaps = average(r.sample(p, .5));
+  if (wait) {
+    assert.ok(held.load < 0 && held.waterWork < 0);
+  }
+  if (wait === 0.5) {
+    const average = (rows) =>
+      Object.fromEntries(
+        ['mean', 'upper', 'lower', 'surface'].map((key) => [
+          key,
+          rows.reduce((sum, row) => sum + row[key], 0) / rows.length,
+        ]),
+      );
+    const beads = average(r.sample(p)), gaps = average(r.sample(p, 0.5));
     assert.ok(beads.upper > 0 && beads.lower > 0 && beads.surface < 0 && gaps.surface > 0);
     console.table({ beads, gaps });
     if (!long) {
       const red = r.sample(p)[0];
-      const speeds = [0, 1, 2].map(t => coast(red, t).surface);
+      const speeds = [0, 1, 2].map((t) => coast(red, t).surface);
       near(red.h, p.height(red.x, red.y));
       near(red.surface, speeds[0]);
-      assert.deepEqual([red.upper, red.lower, ...speeds].map(v => v.toFixed(3)),
-        ['0.038', '0.399', '-0.258', '-0.022', '0.073']);
+      assert.deepEqual([red.upper, red.lower, ...speeds].map((v) => v.toFixed(3)), [
+        '0.038',
+        '0.399',
+        '-0.258',
+        '-0.022',
+        '0.073',
+      ]);
       console.log('Surface at the red bead, then one and two seconds of mixing alone', speeds);
     }
   }
   r.free();
   const a = advance(p, r, 1), b = advance(p, r, 59);
   assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
-  if (!long) assert.equal(b.omega.toFixed(3), '0.220');
+  if (!long) {
+    assert.equal(b.omega.toFixed(3), '0.220');
+  }
   console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
 }
 
@@ -125,7 +147,9 @@ if (long) {
   for (let i = 1; i <= 240; i++) {
     const r = advance(pool, hoop, 1);
     assert.equal(r.shaft, 0);
-    if (r.omega > 0 && !first) first = i;
+    if (r.omega > 0 && !first) {
+      first = i;
+    }
     if ([1, 60, 120, 240].includes(i)) {
       console.log('After counterstroke, tick and speed', i, r.omega);
       assert.equal(Math.sign(r.omega), i < 240 ? -1 : 1);

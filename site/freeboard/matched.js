@@ -2,8 +2,8 @@
 // take stroke A. Two pairs of fresh contacts differ in ticks 127 and 128.
 // Each entry gives the x,y offsets of a chord midpoint from the station
 // in metres, speed in m/s and heading in radians.
-import { DT, DX, G, NX, Pool, mixing } from './fluid.js';
-import { tilt, fast, clock } from '../motion.js';
+import { DT, DX, G, mixing, NX, Pool } from './fluid.js';
+import { clock, fast, tilt } from '../motion.js';
 import { fork } from './station.js';
 
 const locationOfPair = { i: 96, j: 32, axis: 'y' };
@@ -23,25 +23,31 @@ const chords = [
 ];
 
 export function matched(quantum = 1e-13) {
-  if (!(Number.isFinite(quantum) && quantum > 0)) throw new RangeError('Use a positive sensor spacing');
-  const meter = v => Math.round(v / quantum) * quantum;
+  if (!(Number.isFinite(quantum) && quantum > 0)) {
+    throw new RangeError('Use a positive sensor spacing');
+  }
+  const meter = (v) => Math.round(v / quantum) * quantum;
   const { i, j } = locationOfPair, n = i + NX * j;
-  const x = (i + .5) * DX, y = (j + .5) * DX;
-  return chords.map(pair => {
+  const x = (i + 0.5) * DX, y = (j + 0.5) * DX;
+  return chords.map((pair) => {
     const pool = new Pool(), history = [];
     pool.hand.feed(0, 5, 4, true);
-    pool.hand.feed(.32, 5, 1);
+    pool.hand.feed(0.32, 5, 1);
     function read({ h, mx, my }) {
-      return [h[n], h[n - NX], h[n + NX], h[n + NX - 1], h[n + NX + 1], mx[n] / h[n], my[n] / h[n]].map(meter);
+      return [h[n], h[n - NX], h[n + NX], h[n + NX - 1], h[n + NX + 1], mx[n] / h[n], my[n] / h[n]].map(
+        meter,
+      );
     }
     history.push(read(pool));
     let r = 0;
     for (let tick = 0; tick < 128; tick++) {
-      if (tick >= 126) for (let slot = 0; slot < 2; slot++) {
-        const [a, b, speed, angle] = pair[2 * (tick - 126) + slot];
-        const u = DT * speed * Math.cos(angle) / 2, v = DT * speed * Math.sin(angle) / 2;
-        pool.hand.feed(pool.time, x + a - u, y + b - v, true, slot);
-        pool.hand.feed(pool.time + DT, x + a + u, y + b + v, false, slot);
+      if (tick >= 126) {
+        for (let slot = 0; slot < 2; slot++) {
+          const [a, b, speed, angle] = pair[2 * (tick - 126) + slot];
+          const u = DT * speed * Math.cos(angle) / 2, v = DT * speed * Math.sin(angle) / 2;
+          pool.hand.feed(pool.time, x + a - u, y + b - v, true, slot);
+          pool.hand.feed(pool.time + DT, x + a + u, y + b + v, false, slot);
+        }
       }
       pool.step();
       const before = history[tick], now = read(pool);

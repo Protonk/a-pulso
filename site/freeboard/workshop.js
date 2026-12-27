@@ -7,9 +7,13 @@ import { beadsToy } from './beads.js';
 function copyFields(target, source) {
   for (const key of Object.keys(target)) {
     const value = target[key];
-    if (ArrayBuffer.isView(value)) value.set(source[key]);
-    else if (typeof value === 'object') copyFields(value, source[key]);
-    else target[key] = source[key];
+    if (ArrayBuffer.isView(value)) {
+      value.set(source[key]);
+    } else if (typeof value === 'object') {
+      copyFields(value, source[key]);
+    } else {
+      target[key] = source[key];
+    }
   }
 }
 
@@ -20,26 +24,33 @@ function branch(source, preview) {
   const world = new World(source.crest);
   // Keep the new world's outlet closure. A bare Pool has no outside
   // inventory. A World also owns live packets, ground and a drifting ring.
-  const { out, ...water } = kit.fork(source);
+  const water = kit.fork(source);
+  delete water.out;
   Object.assign(world, water);
-  if (source.runoff) copyFields(world.runoff, source.runoff);
+  if (source.runoff) {
+    copyFields(world.runoff, source.runoff);
+  }
   return world;
 }
 
 // Fail synchronously on async extensions. Never leave a rejected promise
 // running unobserved in the animation loop.
-function sync(value) {
+function requireSync(value) {
   if (typeof value?.then === 'function') {
     const error = new TypeError('Toy hooks must be synchronous');
-    Promise.resolve(value).catch(cause => { error.cause = cause; });
+    Promise.resolve(value).catch((cause) => {
+      error.cause = cause;
+    });
     throw error;
   }
   return value;
 }
 
 export function workshop(host) {
-  let current = null, changing = false, lastError = null;
-  const lifetimes = new WeakMap();
+  let current = null;
+  let changingToy = false;
+  let lastError = null;
+  const poolSignals = new WeakMap();
 
   function close() {
     return current?.close() ?? false;
@@ -51,8 +62,12 @@ export function workshop(host) {
 
   function install(setup, { source = host.home().pool, paused = false, ...unknown }, kind) {
     const preview = kind === 'snapshot';
-    if (changing) throw new Error('Already changing toys');
-    if (Object.keys(unknown).length) throw new TypeError('Unknown toy option ' + Object.keys(unknown)[0]);
+    if (changingToy) {
+      throw new Error('Already changing toys');
+    }
+    if (Object.keys(unknown).length) {
+      throw new TypeError('Unknown toy option ' + Object.keys(unknown)[0]);
+    }
     if (typeof setup !== 'function' || typeof paused !== 'boolean') {
       throw new TypeError('Supply a toy setup function and a boolean paused option');
     }
@@ -60,78 +75,82 @@ export function workshop(host) {
     const run = host.create(pool, paused);
     run.preview = preview;
     run.kind = kind;
-    const life = new AbortController();
-    lifetimes.set(pool, life.signal);
-    life.signal.addEventListener('abort', () => lifetimes.delete(pool), { once: true });
+    const lifetime = new AbortController();
+    poolSignals.set(pool, lifetime.signal);
+    lifetime.signal.addEventListener('abort', () => poolSignals.delete(pool), { once: true });
     let error = null;
     const handle = {
-      get active() { return current === handle; },
-      get paused() { return run.paused; },
-      get error() { return error; },
+      get active() {
+        return current === handle;
+      },
+      get paused() {
+        return run.paused;
+      },
+      get error() {
+        return error;
+      },
       pause(value = true) {
-        if (current !== handle || preview) return false;
+        if (current !== handle || preview) {
+          return false;
+        }
         host.pause(value);
         return true;
       },
       advance(seconds) {
-        if (current !== handle || preview) return false;
+        if (current !== handle || preview) {
+          return false;
+        }
         return host.advance(seconds);
       },
       advanceAsync(seconds) {
-        if (current !== handle || preview) return Promise.resolve(false);
+        if (current !== handle || preview) {
+          return Promise.resolve(false);
+        }
         return host.advanceAsync(seconds);
       },
       close() {
-        if (current !== handle || changing) return false;
-        changing = true;
+        if (current !== handle || changingToy) {
+          return false;
+        }
+        changingToy = true;
         try {
           current = null;
-          life.abort();
+          lifetime.abort();
           host.swap(null);
         } finally {
-          changing = false;
+          changingToy = false;
         }
         return true;
       },
     };
     // Avoid serializing the entire grid and packet bank with the handle.
     Object.defineProperty(handle, 'pool', { value: pool });
-    run.fail = reason => {
-      error = lastError = reason;
+    run.fail = (reason) => {
+      error = reason;
+      lastError = reason;
       handle.close();
     };
     // Two extensions may borrow the same page state. Release it before
     // the next setup reads it. Built-ins use only private data, so we
     // can preflight their replacements without losing a working toy.
-    if (kind === 'extension' && host.visible().kind === 'extension') close();
+    if (kind === 'extension' && host.visible().kind === 'extension') {
+      close();
+    }
     let initialMesh;
-    changing = true;
+    changingToy = true;
     try {
-      const hooks = sync(setup({ pool, signal: life.signal })) ?? {};
-      if (typeof hooks !== 'object') throw new TypeError('Expected toy hooks');
-      run.hooks = {};
-      for (const key of ['beforeStep', 'afterStep', 'mesh', 'key']) {
-        if (!(key in hooks)) continue;
-        if (typeof hooks[key] !== 'function') throw new TypeError('Invalid hook ' + key);
-        run.hooks[key] = arg => sync(hooks[key](arg));
+      const hooks = requireSync(setup({ pool, signal: lifetime.signal })) ?? {};
+      if (typeof hooks !== 'object') {
+        throw new TypeError('Expected toy hooks');
       }
-      const readOnly = new Set(hooks.readOnly);
-      for (const [name, control] of Object.entries(hooks.controls ?? {})) {
-        if (name in handle || typeof control !== 'function') throw new TypeError('Invalid control ' + name);
-        const query = readOnly.delete(name);
-        handle[name] = (...args) => {
-          if (!query && current !== handle) throw new Error('Toy is closed. Only controls marked readOnly are available');
-          if (!query) run.dirty = true;
-          return sync(control(...args));
-        };
-      }
-      if (readOnly.size) throw new TypeError('Unknown readOnly control');
+      run.hooks = wrapHooks(hooks);
+      attachControls(hooks);
       initialMesh = host.geometry(run);
     } catch (e) {
-      life.abort();
+      lifetime.abort();
       throw e;
     } finally {
-      changing = false;
+      changingToy = false;
     }
     close();
     current = Object.freeze(handle);
@@ -142,19 +161,59 @@ export function workshop(host) {
       throw e;
     }
     return handle;
+
+    function wrapHooks(hooks) {
+      const callbacks = {};
+      for (const key of ['beforeStep', 'afterStep', 'mesh', 'key']) {
+        if (!(key in hooks)) {
+          continue;
+        }
+        if (typeof hooks[key] !== 'function') {
+          throw new TypeError('Invalid hook ' + key);
+        }
+        callbacks[key] = (arg) => requireSync(hooks[key](arg));
+      }
+      return callbacks;
+    }
+
+    function attachControls(hooks) {
+      const readOnly = new Set(hooks.readOnly);
+      for (const [name, control] of Object.entries(hooks.controls ?? {})) {
+        if (name in handle || typeof control !== 'function') {
+          throw new TypeError('Invalid control ' + name);
+        }
+        const isReadOnly = readOnly.delete(name);
+        handle[name] = (...args) => {
+          if (!isReadOnly && current !== handle) {
+            throw new Error('Toy is closed. Only controls marked readOnly are available');
+          }
+          if (!isReadOnly) {
+            run.needsDraw = true;
+          }
+          return requireSync(control(...args));
+        };
+      }
+      if (readOnly.size) {
+        throw new TypeError('Unknown readOnly control');
+      }
+    }
   }
 
   // A developer can attach an observer to the original player too.
   // Detach a failing receiver there, leaving the accepted tick intact.
   function watchSpill(world, receive, options) {
-    if (typeof receive !== 'function') throw new TypeError('Supply a spill receiver');
-    const signal = lifetimes.get(world);
-    const disconnect = kit.watchSpill(world, row => {
+    if (typeof receive !== 'function') {
+      throw new TypeError('Supply a spill receiver');
+    }
+    const signal = poolSignals.get(world);
+    const disconnect = kit.watchSpill(world, (row) => {
       try {
-        sync(receive(row));
+        requireSync(receive(row));
       } catch (e) {
         stop();
-        if (world !== host.home().pool) throw e;
+        if (world !== host.home().pool) {
+          throw e;
+        }
         lastError = e;
       }
     }, options);
@@ -167,22 +226,34 @@ export function workshop(host) {
   }
 
   return Object.freeze({
-    ...kit, watchSpill, beadsToy,
-    get current() { return current; },
-    get lastError() { return lastError; },
-    open, close, replay: host.replay,
+    ...kit,
+    watchSpill,
+    beadsToy,
+    get current() {
+      return current;
+    },
+    get lastError() {
+      return lastError;
+    },
+    open,
+    close,
+    replay: host.replay,
     // Both strokes are known at tick zero. Change only the date of the
     // return, measured from the start of the first stroke.
     returnStroke(delay = 1.35, seconds) {
       const [x, y, end, dt] = kit.strokes.A;
-      if (!Number.isFinite(delay) || delay < dt) throw new RangeError('Return after the first stroke ends');
+      if (!Number.isFinite(delay) || delay < dt) {
+        throw new RangeError('Return after the first stroke ends');
+      }
       return host.replay([
-        [0, 0, x, y, true], [0, dt, x, end, false],
-        [0, delay, x, end, true], [0, delay + dt, x, y, false],
+        [0, 0, x, y, true],
+        [0, dt, x, end, false],
+        [0, delay, x, end, true],
+        [0, delay + dt, x, y, false],
       ], seconds);
     },
     fork: (source = host.visible().pool) => kit.fork(source),
-    show: source => install(() => ({}), { source, paused: true }, 'snapshot'),
+    show: (source) => install(() => ({}), { source, paused: true }, 'snapshot'),
     hoop({ source, paused, ...options } = {}) {
       return install(() => beadsToy(options), { source, paused }, 'hoop');
     },
