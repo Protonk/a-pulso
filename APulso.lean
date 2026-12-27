@@ -3,6 +3,7 @@ import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
 import APulso.ClockGap
+import APulso.Certificates
 import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration

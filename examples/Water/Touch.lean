@@ -136,6 +136,20 @@ theorem close {u r eps noise : ℝ} (he : 0 ≤ eps) (hs : eps < 1)
   apply (le_div_iff₀ (sub_pos.mpr hs)).mpr
   linarith [mul_le_mul_of_nonneg_left a he]
 
+/-- A signal outside the noise interval certifies the direction of the push. -/
+theorem signs {u r eps noise : ℝ} (hs : eps < 1)
+    (h : |r - u| ≤ eps * |u| + noise) :
+    (noise < r → 0 < u) ∧ (r < -noise → u < 0) := by
+  constructor
+  · intro larger
+    by_contra! nonpos
+    rw [abs_of_nonpos nonpos] at h
+    nlinarith only [(abs_le.mp h).2, larger, hs, nonpos]
+  · intro smaller
+    by_contra! nonneg
+    rw [abs_of_nonneg nonneg] at h
+    nlinarith only [(abs_le.mp h).1, smaller, hs, nonneg]
+
 theorem null_iff {u r eps : ℝ} (he : 0 ≤ eps) (hs : eps < 1)
     (h : |r - u| ≤ eps * |u| + 0) : r = 0 ↔ u = 0 := by
   constructor
@@ -216,16 +230,6 @@ theorem payoff_bound (cs : List Instruction) {m m₀ s s₀ μ σ : ℝ}
     rw [diff, mean_size, ← mul_assoc]
     exact mul_le_mul_of_nonneg_left mean (by positivity)
   · exact (contrast_bound cs _ _ _).trans (mul_le_mul_of_nonneg_left contrast (by positivity))
-
-/-- If two runs give one record, a radius computed only from that record
-must cover at least half their separation. Applies to rounded records too. -/
-theorem indistinguishable {Run Obs : Type} (see : Run → Obs) (value : Run → ℝ)
-    (guess budget : Obs → ℝ) (valid : ∀ x, |value x - guess (see x)| ≤ budget (see x))
-    {x y : Run} (e : see x = see y) :
-    |value x - value y| / 2 ≤ budget (see x) := by
-  have hy := valid y
-  rw [← e, abs_sub_comm] at hy
-  linarith [abs_sub_le (value x) (guess (see x)) (value y), valid x]
 
 end
 end Water.Touch
