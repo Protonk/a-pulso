@@ -15,12 +15,12 @@ or title. For instance, §1.9.18 leads to the speed bounds for the two
 lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
-The [proof exercises](onboarding/) offer two three-page sequences.
-Work through a coast whose arrival is uncertain or follow a scalar
-estimate into a comparison of two fluids. An optional two-page
-[continuation](onboarding/windows.md) asks what an observer can deduce
-from just half a moving thread. Read one step at a time and consult
-the worked answers separately.
+The [proof exercises](onboarding/) offer three starting points.
+Work through a coast whose arrival is uncertain, follow a scalar
+estimate into a comparison of two fluids or [recover a particle
+movie](onboarding/history.md) from partial observations. The
+[two windows](onboarding/windows.md) connect the comparison to the
+movie. Read one step at a time and consult the worked answers separately.
 
 ## Read the argument
 

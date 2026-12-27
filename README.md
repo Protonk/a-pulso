@@ -16,7 +16,7 @@ The paper has three independent starting points.
   claim or reproduce the demonstration.
 
 §0 gives the reading order and §4 the sources. For a short route into
-the proof, try [three pages at a time](paper/onboarding/). The abstract
+the proof, try [one page at a time](paper/onboarding/). The abstract
 and methodology remain **TBD**.
 
 ## Two threads

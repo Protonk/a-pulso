@@ -10,6 +10,10 @@ SEQUENCES = {
     "coasts.md": ("1.2.4", "1.2.5", "1.2.6"),
     "peaks.md": ("1.9.6", "1.9.7", "1.9.8"),
     "windows.md": ("1.9.9", "1.9.10"),
+    "history.md": (
+        "1.9.11", "1.10.1", "1.10.2", "1.10.3",
+        "1.10.4", "1.10.5", "1.10.6", "1.10.7",
+    ),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 

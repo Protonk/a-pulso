@@ -3988,10 +3988,14 @@ and multiply by $K$. This recovers $C_b$, which determines the
 whole movie by §1.10.3.
 
 There is an exact distance formula. Compare two admissible
-movies with the same observed speeds. Let $d$ be the length
-of the shorter arc between their readings at $(q,\tau)$.
-Subtracting a common increment preserves this distance. Since
-the remaining values differ by at most $\pi$, we have
+movies with the same observed speeds. Between their readings
+at $(q,\tau)$ we can go either way around the circle. The two
+arc lengths sum to $2\pi$. Write $d$ for the smaller length.
+
+Subtracting a common increment preserves $d$. Here we use the
+semicircle a second time. The absolute difference of the chosen
+representatives is at most $\pi$, so it gives the shorter arc
+length, even at the two extremes. Thus
 $$
  d=|C_b-C_c|/K.
 $$

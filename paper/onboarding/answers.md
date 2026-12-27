@@ -271,3 +271,174 @@ test still apply. Dividing the excess by the kick amplitude would
 be undefined.
 
 See [the three terminal tests](../../APulso/TwoThreads.lean).
+
+## §1.9.11
+
+**Hint.** Reflect the observed set before deciding whether you have
+missed an interval.
+
+Write $Rr=\pi-r$. The union of $B$ and $R(B)$ is the whole period.
+For $r$ in the second half use $Z_r=-Z_{Rr}$. Removing the two
+endpoints leaves a dense union, so continuity completes the frame.
+The two endpoint labels of $B$ are fixed by reflection on the circle.
+Their lifted heights have to be zero.
+
+But $R(A)=A$. Take a nonzero tent $g$ supported strictly inside
+$(-\pi/2,0)$. The records $0$ and $g-g\circ R$ agree on $A$.
+The second obeys the reflection law, vanishes at both ends of the
+period and is nonzero at the peak of the tent. After removing the
+middle third of $B$, put the tent inside $(-\pi/6,\pi/6)$ instead.
+
+In general the necessary and sufficient condition is density of
+$S\cup R(S)$ in $I$. Reflection and continuity prove sufficiency.
+For necessity take a missed open interval and shrink it away from
+the endpoints and the fixed points until it is disjoint from its
+reflection. The same tent argument applies. This tests the information
+in the symmetry and continuity alone.
+
+See [the coverage criterion and invisible records](../../APulso/ThreadWindow.lean).
+
+## §1.10.1
+
+**Hint.** Differentiate the sum of the two reflected heights.
+
+The derivative vanishes, so the sum stays at its value at the push.
+For each pair whose partner is hidden, supplying that sum recovers
+the partner by subtraction. Without the sum one can change initial
+heights inside the hidden half by a continuous bump. All observed
+heights and all speeds stay the same.
+
+Now assume opposite push heights and keep only speeds and the one
+height at zero. Compare zero initial heights with the tent difference
+for $A$ in the preceding answer. Both initial assignments are opposite
+and both vanish at label zero. The same speeds move the two sets of
+tracers, preserving their initial difference. Even the whole height
+trace at zero would miss it.
+
+See [the pair sum](../../APulso/TwoThreads.lean) and
+[free placements](../../APulso/ThreadHistory.lean).
+
+## §1.10.2
+
+**Hint.** Before the push, what is the horizontal position of the
+particle and how much of the vertical velocity does it sample?
+
+The particle stays at $(r,r)$ horizontally, so the initial height
+for the replay is $C_b\cos r$, where $C_b=\int_0^s b(u)\,du$.
+Reflect the observed speeds to all labels and integrate them
+from $s$ to obtain $D_r(t)$. Thus
+
+$$
+ Z_r(t)=C_b\cos r+D_r(t),\qquad
+ C_b=\frac{Z_q(\tau)-D_q(\tau)}{\cos q}\quad(\cos q\ne0).
+$$
+
+Any clock works. A height error $\delta$ produces an error
+$\delta\cos r/\cos q$ at $r$. Its greatest magnitude in each
+frame is $|\delta|/|\cos q|$, attained at zero.
+
+To see the failure when $\cos q=0$, take $b=0$ and compare it
+with $c(t)=t^2(s-t)^2$ on $[0,s]$, zero elsewhere. The double
+zeros make $c$ continuously differentiable and make $c'+c$ vanish
+at both joins. Both velocities are zero initially and immediately
+before the same push. From then on they have the same force and
+the same replay velocity. But $C_c>0$, so their heights differ at
+zero and agree at $q$. If the original profile is known, compute
+$C_b$ directly. No height observation is needed.
+
+See [the reconstruction and sharp error](../../APulso/ThreadHistory.lean).
+
+## §1.10.3
+
+**Hint.** Separate data at the join from the integral up to the join.
+
+The speeds determine the same $D$ in both movies. Equal integrals
+therefore give equal positions, including the known horizontal
+coordinates. Equal values and derivatives at the push allow different
+integrals. The profiles $0$ and $c$ above agree to first order at
+the push and give different heights. [Changing the earlier
+profile](../../APulso/ThreadPrefix.lean) can realize any difference
+of integrals.
+
+## §1.10.4
+
+**Hint.** Move the earlier integral by exactly one turn.
+
+Apply page 133 with $L=2\pi$ to any original profile. At every
+clock label zero moves by one whole turn, while $\pi/3$ moves by
+$2\pi\cos(\pi/3)=\pi$. All speeds are unchanged. Thus even the
+positions on the torus can differ elsewhere despite agreement of
+the entire circular trace at zero.
+
+See [the shift of the whole movie](../../APulso/ThreadHistory.lean).
+
+## §1.10.5
+
+**Hint.** After subtracting the known increments on the circle,
+what would changing the earlier integral by $2\pi$ do at $\pi/4$?
+
+With only $q$, shift the integral by $L=2\pi/\cos q$ if the
+cosine is nonzero. If it vanishes, take $L=1$. The whole circular
+trace agrees while the lifted height at zero changes.
+
+With labels zero and $\pi/4$ we know the residues of $C_b$ and
+$C_b/\sqrt{2}$. A difference of two solutions would be $2\pi n$
+and would satisfy $n/\sqrt{2}=m$ for integers $n,m$. Irrationality
+forces $n=0$. This is exact uniqueness. To test stability take
+large $n$ for which $n/\sqrt{2}$ is very close to an integer. Page
+136 constructs such $n$ by putting fractional parts in short intervals.
+The shift $2\pi n$ preserves the first residue, changes the second
+arbitrarily little and changes the lifted height at zero without bound.
+
+See [the circular experiments](../../APulso/ThreadTurns.lean).
+
+## §1.10.6
+
+**Hint.** Change the earlier integral by $99$ turns. At the other
+label, how far short or long of $70$ turns are you?
+
+Apply page 133 with $L=198\pi$. At zero the circular trace is
+identical, but $198\pi>198(31/10)>600$. Put $x=99/\sqrt{2}$.
+Since $x^2-70^2=1/2$ and $x>70$,
+
+$$
+ 0<x-70=\frac{1}{2(x+70)}<\frac1{280}.
+$$
+
+The second difference exceeds $70$ turns by less than
+$2\pi/280<1/40$ radian. It is strictly positive after subtracting
+those turns, so exact readings distinguish the profiles.
+
+See [the worked Lean solution](NinetyNine.lean). The same velocity
+path appears in both replay hypotheses.
+
+## §1.10.7
+
+**Hint.** An interval shorter than a full turn avoids coincident
+readings. How short must it be for the difference of any two
+representatives to give the shorter arc length?
+
+Choose $\cos q=1/K$ with $K=\max(1,2M/\pi)$. Subtract the known
+increment on the circle. The possible representatives $C_b/K$ lie
+in $[-\pi/2,\pi/2]$. Take the principal representative and multiply
+by $K$ to recover the integral, then use page 132.
+
+For two such movies, $d=|C_b-C_c|/K$ because the possible
+representatives are at most $\pi$ apart. The largest height
+difference is $|C_b-C_c|=Kd$ at label zero. To test any other
+marker, start with one replay and use page 133 twice to realize
+$C_b=M$ and $C_c=-M$. Their lifted difference at zero is $2M$,
+but their circular distance at any marker is at most both $2M$
+and $\pi$. Every uniform factor must therefore be at least $1$
+and at least $2M/\pi$.
+
+**Check your distance.** For $M=3\pi/4$ and $q=0$ the allowed
+interval has width $3\pi/2<2\pi$, so exact recovery works. At the
+extremes the two arcs have lengths $3\pi/2$ and $\pi/2$. The
+ratio is $3$. This is the worst case for this marker. If the
+lifted difference at zero is $x\le\pi$, then $d=x$. For
+$\pi<x\le3\pi/2$, we have $d=2\pi-x\ge\pi/2$ and $x\le3d$.
+A marker with $\cos q=2/3$ improves the factor to $3/2$.
+
+See [the optimal placement](../../APulso/ThreadRange.lean) and
+[pages 137–138](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=137).
