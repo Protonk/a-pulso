@@ -9,8 +9,12 @@ Each check prints the statement including its hypotheses. -/
 -- §1.1.1. The problem at an attained instant
 -- For the row equation defining an arc see §1.3.1.
 #check Toromi.SuccessorProcedure.State
+#check APulso.velocity_le_wiener
+#check Toromi.Lifetime.Scaling.minusOne_rows
+#check Toromi.Lifetime.Scaling.wiener_rows
 
 -- §1.1.2. Start a new clock at switch-off
+#check Toromi.Lifetime.Scaling.action_rows
 #check Toromi.Lifetime.observable
 #check Toromi.Lifetime.observable_pos_iff_global
 #check Toromi.Lifetime.weights_vanish_at_breakdown
@@ -41,7 +45,9 @@ Each check prints the statement including its hypotheses. -/
 #check Toromi.Lifetime.stopped_discount
 #check Toromi.Lifetime.trajectory_stopped
 
--- §1.1.7. Small initial mass pays for the entire coast
+-- §1.1.7. A small initial norm guarantees a global coast
+#check APulso.Shear.wave_size
+#check Toromi.Lifetime.Certificate.shear_mass
 #check Toromi.GlobalControl.self_integrated
 #check APulso.small_nonincreasing
 #check APulso.small_dissipation
@@ -65,6 +71,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.2.3. Restore the photograph
 #check APulso.Example.restore
+#check APulso.Example.restore_half
 
 -- §1.2.4. Ensure that a coast reaches its end
 #check APulso.ForcedOn.coast_of_residual
@@ -94,6 +101,8 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.3.4. Recover the equation for a disturbance
 #check APulso.Arc.disturbance_iff
+#check APulso.Trip.neg_left
+#check APulso.Trip.neg_right
 
 -- §1.3.5. Compare two paths under the same force
 #check APulso.Arc.compare
@@ -668,6 +677,8 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.11.2. Every planar coast lasts forever
 #check APulso.Planar.coast
+#check Toromi.PeriodicL2.self_advection
+#check Toromi.FlowEnergy.kinetic_derivative
 #check Toromi.GlobalControl.enstrophy_stretch
 #check APulso.Planar.enstrophy_rate
 #check APulso.Planar.global
@@ -733,7 +744,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Trip.read_cont
 #check APulso.Trip.rates
 
--- §1.11.9. How much work can the shear do?
+-- §1.11.9. How large can the disturbance grow?
 #check APulso.Trip.shear_load
 #check APulso.Trip.work_rate
 #check APulso.Trip.control
@@ -815,10 +826,12 @@ Each check prints the statement including its hypotheses. -/
 
 -- §2.2. What starts the hoop?
 -- The hoop is measured in examples/freeboard/hoop.mjs.
+#check Water.contact_layers
 #check Water.surface_eq
 #check Water.Surface.return_iff
 
 -- §2.3. Can the surface turn around on its own?
+#check Water.slow_from_contact
 #check Water.read_amplitudes
 #check APulso.Column.nonlinear
 #check APulso.Column.coast

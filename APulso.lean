@@ -40,6 +40,7 @@ import APulso.MomentExample
 import APulso.NineRecord
 import APulso.OddCount
 import APulso.OverlapLimit
+import APulso.PointSpeed
 import APulso.Pointwise
 import APulso.Reciprocity
 import APulso.ReleasePrice

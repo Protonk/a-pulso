@@ -3,7 +3,7 @@
 [Read the paper](A-PULSO.pdf) · [Edit the manuscript](A-PULSO.md) · [Inspect the statements](Check.lean)
 
 The introduction (§0) gives three independent ways into *A pulso*.
-Start at §1 for the problem and proof, §2 for the
+Start at §1 for the proofs about switching off a force, §2 for the
 [Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool,
 or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
@@ -75,10 +75,11 @@ parts of the smooth periodic problem remain outside these statements.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
-change the timing and save the current. In §2.3, `toys.coast(red, t)`
-runs the [mixing step](../examples/Water/README.md) on that saved
-column. The solution in the library describes this step. The spill
-and the motion of the hoop are measurements in Freeboard.
+change the timing and save the current. In §2.2, `red.contact` measures
+the blend of the two layers at the red bead. In §2.3, compare it with
+`toys.coast(red, 0).a`. [`Water.slow_from_contact`](../examples/Water.lean)
+gives their exact relation for the [fitted column](../examples/Water/README.md).
+The spill and the motion of the hoop are measurements in Freeboard.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -146,8 +147,8 @@ claims with their formal statements still requires reading both.
 
 | Proof steps | Where to begin | What to check |
 | --- | --- | --- |
-| §1.1 The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. `Arc.of_coast` connects the unforced flow to the arc estimates. `restart_domain` and `restart_agrees` give the translated times and velocities. |
-| §1.2.1–3 A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. |
+| §1.1 The question at a clock | [Unforced laws](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean), [speed bound](../APulso/PointSpeed.lean), [small data](../APulso/SmallTail.lean), [single waves](../APulso/Heat.lean) | `observable` is fresh $G$. `minusOne` is $W_{-1}$. Both signed frequencies count. `Scaling.action_rows` gives the change of clock. `Arc.of_coast` connects the unforced flow to the arc estimates. `restart_domain` and `restart_agrees` give the translated times and velocities. |
+| §1.2.1–3 A coast and a kick | [Balance](../APulso/Pulse.lean), [advance guarantee](../APulso/ScheduleBudget.lean), [restoring a shear](../examples/RestoreShear.lean) | `History` includes attainment witnesses. `schedule_of_budget` starts with instructions alone. `Example.restore_half` checks the readings before and after the kick at $\log 2$. |
 | §1.2.4–6 Applying (1) to obtain (2) and (3) | [Coast comparison](../APulso/TrackCoast.lean), [terminal tests](../APulso/Payoff.lean) | `trajectory_stopped` applies up to contact. `ForcedOn.coast_of_residual` proves arrival. `StableTest.coast_residual` allows failure. |
 | §1.3.1–17 A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
 | §1.3.18–20 Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |

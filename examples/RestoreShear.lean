@@ -33,6 +33,25 @@ theorem restore {h : ℝ} (hh : 0 < h) :
     linarith only [coast, mul_le_mul_of_nonneg_left (abs_le.mp kick).1
       (show 0 ≤ p from (exp_pos _).le)]
 
+/-- At the half-amplitude date the coast preserves the discounted reading.
+The restoring kick brings the fresh reading back to its initial value. -/
+theorem restore_half :
+    let h := log 2
+    let p := pathWeight (fun t => exp (-t)) h
+    let before := heatShear h
+    let after := addKick before (shearState (1/2))
+    after = shearState 1 ∧ p = exp (-3/8) ∧
+      observable before = exp (-1/8) ∧ p * observable before = exp (-1/2) ∧
+      observable after = exp (-1/2) ∧ p * observable after = exp (-7/8) := by
+  have half : exp (-(log 2)) = 1/2 := by
+    rw [exp_neg, exp_log (by norm_num : (0:ℝ) < 2), one_div]
+  have back := (restore (log_pos (by norm_num : (1:ℝ) < 2))).1
+  rw [half, show (1:ℝ) - 1/2 = 1/2 by norm_num] at back
+  dsimp only
+  rw [back, heat_weight, heatShear, half, shear_observable, shear_observable,
+    ← exp_add, ← exp_add]
+  norm_num
+
 /-- The limiting velocity and force are both the unit shear. The force
 cancels viscous decay at every signed key and its price rate is one. -/
 theorem stationary (H : ℝ) :

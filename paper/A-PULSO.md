@@ -11,10 +11,10 @@ Adam (adam@adampunk.com)
 ## 0. Introduction
 
 Sections 1, 2 and 3 can be read independently. Begin with the
-problem and its proof, the pool in Freeboard, or the
+proofs about switching off a force, the pool in Freeboard, or the
 instructions for reproducing the work.
 
-§1 The Navier–Stokes problem and proof
+§1 Switching off the force in Navier–Stokes flow
 
 §2 Freeboard
 
@@ -31,7 +31,7 @@ steps share a page when they are best read together. For example,
 The numbers in the text lead to the corresponding pages. Numbers in
 parentheses refer to equations.
 
-## 1. The Navier–Stokes problem and proof
+## 1. Switching off the force in Navier–Stokes flow
 
 At an instant of a forced motion, what would happen if we turned
 the force off?
@@ -42,15 +42,18 @@ add a velocity increment and continue with that same force. Fix a
 time $H$ at which we want to make the observation.
 
 **The two questions.** Does the edited motion reach $H$? If so,
-what is the lifetime reading of the unforced motion started from
-the velocity there?
+would the unforced motion from the velocity there last forever?
+
+Our reading $G$ is positive exactly when that unforced motion
+lasts forever. Two motions that last forever can give different
+readings. The difference tells us about the action still to come.
 
 We give conditions for reaching the observation, estimates for
 the change in the reading and a construction by discrete kicks.
 We then ask which of the answers survive the loss of the original
 history. We follow marked particles and measure what comes
 back to a wave that disturbs the fluid. Finally we recover the
-unforced lifetime reading from forced runs alone.
+unforced reading from forced runs alone.
 
 §1.1 The question at a clock
 
@@ -91,7 +94,9 @@ $$
  \|u\|_s^2=\sum_{k\ne0}|k|^{2s}|\widehat u(k)|^2,\qquad
  W_j(u)=\sum_{k\ne0}|k|^j|\widehat u(k)|.
 $$
-Thus $\|u\|_0$ is the root mean square speed. The mass $W_0$ is the sum of the coefficient lengths. Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. With projected force $f$ the Navier–Stokes equation is
+Thus $\|u\|_0$ is the root mean square speed. Summing the coefficient lengths gives $|u(\xi)|\le W_0(u)$ everywhere. Under $u(\xi)\mapsto n u(n\xi)$ for a positive integer $n$, both keys and coefficients scale by $n$, so $W_{-1}$ stays fixed.
+
+Let $\Pi$ project each nonzero row orthogonally onto $k^\perp$, dropping the mean. On mean-zero fields the part removed is a periodic gradient, since each discarded coefficient is parallel to $k$. This eliminates the pressure gradient from the equation. With projected force $f$ the Navier–Stokes equation is
 $$
  u'=\Delta u+B(u,u)+f,\qquad B(u,v)=-\Pi[(u\cdot\nabla)v].
 $$
@@ -108,7 +113,9 @@ $$
  G(a)&=\inf_{0\leq h<T_a}\exp[-I_a(h)].
  \end{aligned}
 $$
-Call $A$ the **action** and $q$ the **discount**. Actions add across successive pieces and discounts multiply. At an attained clock $t$ the **fresh reading** is $G(u(t))$. If we start measuring action at time zero, the **discounted reading** is
+Call $A$ the **action** and $q$ the **discount**. Actions add across successive pieces and discounts multiply. Why square $W_0$? On an attained interval $[0,t]$ rescale the path as in §1.1.1 by $u_n(r,\xi)=n u(n^2r,n\xi)$. The factor $n^2$ in $W_0^2$ cancels the change of time, giving $A_{u_n}(0,t/n^2)=A_u(0,t)$.
+
+At an attained clock $t$ the **fresh reading** is $G(u(t))$. If we start measuring action at time zero, the **discounted reading** is
 $$
  Q(t)=q_u(0,t)G(u(t)).
 $$
@@ -126,13 +133,13 @@ $$
  G(a)&=e^{-I_a(h)}G(S_h a)\qquad (0\le h<T_a).
  \end{aligned}
 $$
-In particular the discount tends to zero at a finite maximal endpoint. At rest $G(0)=1$. Any nonzero state has positive $W_0$ on a short interval by continuity, so its reading is strictly below one.
+For a global flow $-\log G(a)$ is the entire remaining unforced action. At a finite maximal endpoint the discount tends to zero. Then $G(a)=0$ whatever the duration. At rest $G(0)=1$. Any nonzero state has positive $W_0$ on a short interval by continuity, so its reading is strictly below one.
 
 #### 1.1.3. The price of a residual
 
 Toromi's comparison laws (§4) allow us to use a reference motion even when we do not yet know how far the unforced motion will go. A bound on the error in the reading will be called a **price**.
 
-For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. The residual $\rho$ need only be given by its coefficients. Require a continuous nonnegative $r$ on $[0,h]$ that bounds every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. The **residual price** $r$ bounds $W_{-1}(\rho)$ and must cover even frequencies missing from $V$. With $p(t)=q_V(0,t)$ the comparison laws are
+For a reference arc $V$ on $[0,h]$ write $\rho=V'-\Delta V-B(V,V)$ row by row. The residual $\rho$ need only be given by its coefficients. Require a continuous nonnegative $r$ on $[0,h]$ that bounds every finite partial sum in $W_{-1}(\rho)$ on $[0,h)$. This **residual bound** must cover even frequencies missing from $V$. Put $p(t)=q_V(0,t)$. The residual bound costs $3\int_0^h p r$. The comparison laws are
 $$
  \begin{aligned}
  |G(a)-G(b)|&\le 3W_{-1}(a-b),\\
@@ -182,7 +189,7 @@ At a zero of the coefficient the derivative of the length from the right is the 
 
 A continuous function with upper right derivative bounded by a continuous $g$ increases by at most the integral of $g$. Subtract that primitive and an arbitrarily small positive linear slope. The result decreases immediately to the right of each clock before the endpoint, so its minimum on any closed subinterval occurs at the right endpoint. Now let the slope decrease to zero.
 
-Integrate the finite inequality this way and increase the finite sets to all rows. The continuous masses dominate the integrals. This proves the claim using only the row equations for the difference.
+Integrate the finite inequality this way and increase the finite sets to all rows. The continuous bounds $z$ and $ay+y^2/2+r$ dominate the integrals. This proves the claim using only the row equations for the difference.
 
 #### 1.1.6. Stop at the first contact
 
@@ -204,9 +211,13 @@ $$
 $$
 Indeed $y^2\le xz\le z/3$ and $5ay\le5a\sqrt{xz}\le3a^2x+25z/12$. Integrating as in §1.1.5 proves (1), including the clock of first contact with $1/3$.
 
-#### 1.1.7. Small initial mass pays for the entire coast
+#### 1.1.7. A small initial norm guarantees a global coast
 
-For a single unforced flow put $X=W_{-1}$ and $Z=W_1$. Use §1.1.5 with $U=S_\cdot a$, $V=0$ and $r=0$. Before discounting, comparison with rest gives
+The smallness condition is $W_{-1}(a)\le1/3$. It allows arbitrarily
+large $W_0(a)$. For example, $a=(n/3)e_y\cos(nx)$ has
+$W_{-1}(a)=1/3$ and $W_0(a)=n/3$ for every positive integer $n$.
+
+Along the unforced flow put $X=W_{-1}$ and $Z=W_1$. Use §1.1.5 with $U=S_\cdot a$, $V=0$ and $r=0$. Before discounting, comparison with rest gives
 $$
  X(t)+\int_s^t Z\le X(s)+\tfrac12\int_s^t W_0^2.
 $$
@@ -231,7 +242,7 @@ Consider a state $b$ supported on a single pair of opposite keys $\pm k$. Both c
 $$
  S_h b=e^{-|k|^2h}b.
 $$
-The mass $W_0$ decays by this same factor. Integrate its square and use $W_{-1}(b)=W_0(b)/|k|$ to obtain
+$W_0$ decays by this same factor. Integrate its square and use $W_{-1}(b)=W_0(b)/|k|$ to obtain
 $$
  I_b(h)=\frac{W_0(b)^2}{2|k|^2}(1-e^{-2|k|^2h}),\qquad
  G(b)=e^{-W_{-1}(b)^2/2}.
@@ -276,25 +287,41 @@ For any nonnegative coast lengths the finite list runs to completion. Indeed eve
 
 #### 1.2.3. Restore the photograph
 
-Let $a=e_y\cos x$. By §1.1.8 its fresh reading is $e^{-1/2}$. Coast for $h>0$. The amplitude is now $e^{-h}$ and the discount is
+Let $a=e_y\cos x$. Coast for $h=\log 2$, then kick by $a/2$.
+The coast halves the amplitude. Its action is $(1-1/4)/2=3/8$.
+Using §1.1.8, follow the velocity, discount $p$, fresh reading $G$
+and discounted reading $Q=pG$ through both operations.
 $$
- p=\exp[-(1-e^{-2h})/2].
+\begin{array}{lcccc}
+ &u&p&G&Q\\
+ \text{start}&a&1&e^{-1/2}&e^{-1/2}\\
+ \text{after the coast}&a/2&e^{-3/8}&e^{-1/8}&e^{-1/2}\\
+ \text{after the kick}&a&e^{-3/8}&e^{-1/2}&e^{-7/8}
+\end{array}
 $$
-Just before the kick, the fresh reading is $\exp(-e^{-2h}/2)$, whose product with $p$ is the initial reading.
+The coast raises $G$ and leaves $Q$ fixed. The kick restores
+the photograph and its fresh reading. It lowers $Q$.
+Since $W_{-1}(a/2)=1/2$, §1.2.1 gives
+$$
+ 0<e^{-1/2}-e^{-7/8}\le\tfrac32 e^{-3/8}.
+$$
 
-Now add $(1-e^{-h})a$. The photograph is exactly the initial one. The discounted reading is now $p e^{-1/2}$. The kick has $W_{-1}$ size $1-e^{-h}$. Its signed change is $(p-1)e^{-1/2}$ and its price is $3p(1-e^{-h})$. By §1.2.1,
+The loss in $Q$ is about $0.190$. The price is about $1.031$.
+Here the price exceeds the entire initial reading, and yet
+the restored wave has a global unforced future.
+
+For any wait $h>0$, kick by $(1-e^{-h})a$ to restore the same photograph. With $p=\exp[-(1-e^{-2h})/2]$ the same comparison gives
 $$
  0<(1-p)e^{-1/2}\le3p(1-e^{-h}).
 $$
-We can see both readings in one return. Fresh $G$ has come back. Discounted $Q$ has lost the amount on the left.
 
 #### 1.2.4. Ensure that a coast reaches its end
 
-Take $V,p,r$ as in §1.1.3 on $[0,h]$ and start a true coast at $a$. Put $x(t)=W_{-1}(S_t a-V(t))$ where defined and $q(t)=e^{-I_a(t)}$. Define the price
+Take $V,p,r$ as in §1.1.3 on $[0,h]$ and start a true coast at $a$. Put $x(t)=W_{-1}(S_t a-V(t))$ where defined and $q(t)=e^{-I_a(t)}$. Define the total price
 $$
  E=3x(0)+3\int_0^h p r.
 $$
-If the price is less than the discount retained by the reference, the coast exists all the way to $h$ and we can compare both velocities there.
+If the total price is less than the discount retained by the reference, the coast exists all the way to $h$ and we can compare both velocities there.
 $$
  E<p(h)\quad\Longrightarrow\quad
  h<T_a,\qquad |q(h)-p(h)|+3p(h)x(h)\le E. \tag{2}
@@ -319,7 +346,13 @@ Use the reference $V$ and $p,r,x,q,E$ of §1.2.4. For **every** stable test, wit
 $$
  |K_h\phi(a)-p(h)\phi(V(h))|\le E. \tag{3}
 $$
-At a first contact with $1/3$, (1) bounds *both* current weights by $E$, since $|p-q|+p\ge\max(p,q)$. The same is true at the start if $x(0)\ge1/3$. Subsequent answers lie between zero and those weights. With no contact and a missing endpoint, pass to the limit at failure in (1) to obtain $p(h)\le E$. With no contact and both fields present, the left side of (3) is at most $|q(h)-p(h)|+3p(h)x(h)$, by adding and subtracting $p(h)\phi(S_h a)$.
+We distinguish three cases according to the separation $x$ and whether the coast arrives.
+
+**Threshold reached.** If $x(0)\ge1/3$, both weights start at $1\le E$. Otherwise at first contact with $1/3$, (1) gives $\max(p,q)\le |p-q|+p\le E$. The weights can only decrease. Both discounted answers lie in $[0,E]$, including the zero assigned on failure.
+
+**Below threshold, arrival missing.** As $t\uparrow T_a\le h$, $q(t)\to0$. Thus (1) gives $p(h)\le p(T_a)\le E$. The coast contributes zero by convention.
+
+**Below threshold, both arrive.** Add and subtract $p(h)\phi(S_h a)$. Stability bounds the left side of (3) by $|q(h)-p(h)|+3p(h)x(h)\le E$ by (1).
 
 #### 1.2.6. Carry the test backwards through a list
 
@@ -375,7 +408,7 @@ $$
 $$
 Indeed, use the residual comparison of §1.1.3 starting from
 $u(s)$ with reference path $h\mapsto u(s+h)$ on $[0,t-s]$.
-The initial error is zero. The residual is $f(s+h)$ and its price
+The initial error is zero. The residual is $f(s+h)$ and its bound
 $X(f(s+h))$ is continuous, nonnegative and bounds every finite sum
 of the corresponding weighted rows. The comparison therefore gives
 $$
@@ -407,7 +440,7 @@ $$
 q_u(0,t)\ \geq\ Q_u(t)\ \geq\ m+3R .
 $$
 Here $G\leq1$ gives the first inequality, and $q_u(0,r)\leq1$ and
-nonnegativity of the price let us use the full force integral in
+$X(f(r))\ge0$ let us use the full force integral in
 the second. This gives a single lower bound before we know whether
 $H$ is attained.
 
@@ -424,8 +457,9 @@ mode by mode. Conversely, if a state-valued $w$ continuous in
 $H^3$ satisfies this equation, adding the equation for $u$
 gives an arc $v=u+w$ with the same force. In an edit $w(\tau)=d$.
 The original velocity transports $w$, and $w$ transports the
-original velocity. These terms retain the signs of the fields
-after the prescribed force has cancelled.
+original velocity. Once the common force has cancelled, the two
+mixed terms still depend on $u$. At fixed $u$, reversing $w$
+reverses both mixed terms and leaves $B(w,w)$ unchanged.
 
 In particular we may pose the replay problem using just $u$ on $[\tau,H]$ and the increment $d$. Every solution of the disturbance equation with the indicated regularity gives an edited path, and subtracting $u$ recovers that solution. The size of $u$ will control the comparison of the two paths. To calculate $w$ the equation uses $u$ itself.
 
@@ -441,7 +475,7 @@ $$
 To see this, apply the stopped estimate (1) of §1.1.6 to the difference
 equation. The two arcs have the required continuity and their
 common force contributes zero residual to the difference. In
-particular, the nonlinear term in the difference has price at
+particular, the nonlinear term in the difference has $W_{-1}$ norm at
 most $W_0(u)W_0(w)+W_0(w)^2/2$. The estimate holds up to any time
 through which $X(w)\leq1/3$. We start strictly below $1/3$ since
 $p(t)\leq1$. At a first contact at $r$ the left hand side would
@@ -499,7 +533,7 @@ Here is a derivation of the bound. For a finite Fourier sum use transversality t
 $$
  \|B(b,c)\|_2\le4\big(\|b\|_3 W_0(c)+W_0(b)\|c\|_3\big).
 $$
-Indeed each of the two convolutions is a sum of translates of a square-summable sequence, with the sum of the absolute multipliers given by the other mass. Apply the triangle inequality and then the lattice bound of §1.1.4. The missing derivative costs at most $1/(2\sqrt\ell)$, since $e^{x^2}\ge1+x^2\ge2x$ for $x\ge0$. This suffices for the displayed constant. Approximate by finite sums in order three. The bounds give convergence locally uniformly for positive lags, and continuity follows from the finite sums and bilinearity.
+Indeed each of the two convolutions is a sum of translates of a square-summable sequence, with the sum of the absolute multipliers given by the other input’s $W_0$ norm. Apply the triangle inequality and then the lattice bound of §1.1.4. The missing derivative costs at most $1/(2\sqrt\ell)$, since $e^{x^2}\ge1+x^2\ge2x$ for $x\ge0$. This suffices for the displayed constant. Approximate by finite sums in order three. The bounds give convergence locally uniformly for positive lags, and continuity follows from the finite sums and bilinearity.
 
 In particular the bilinear map
 $$
@@ -618,7 +652,7 @@ the claimed allowance since $p_1\leq1$.
 To use §1.3.10, we need a coast to follow given reference states while aiming for a discount $p$ that may differ from the discount along the reference path. Write $D_0,D_1$ for the endpoint distances in $X$ and $\alpha$ for the actual coast discount.
 
 Consider a coast of length $\ell$ with reference path $y$ of the
-regularity in §1.1.3, residual price bounded by $C\geq0$, and
+regularity in §1.1.3, residual bound at most $C\geq0$, and
 reference discount $\beta=q_y(0,\ell)$ in elapsed time.
 Suppose $|\beta-p|\leq C\ell$. Then $E=5C\ell$ works. In fact
 $$
@@ -658,7 +692,7 @@ W_j(P_c(r))&\leq F(r-c)\qquad(j=0,1).
 \end{aligned}
 $$
 
-Thus the same primitive controls the increase in the strong norm at a kick, its price in $X$, and the masses of the undelivered impulse inside the cell.
+Thus the same primitive controls the increase in the strong norm at a kick, its $X$ norm, and the $W_0,W_1$ norms of the undelivered impulse inside the cell.
 
 #### 1.3.13. Subtract the impulse still due
 
@@ -954,7 +988,7 @@ so the threshold for the mesh size may depend on $(\tau,d)$.
 
 Suppose now that $u$ is given on the whole of $[0,H]$.
 Use unedited schedules from $u(0)$ and write $A_h(t)$ for the
-action spent through time $t$, including the elapsed part of any
+action accumulated through time $t$, including the elapsed part of any
 unfinished coast. The unedited estimate of §1.3.14 gives
 eventual attainment and $X(b_h-u(H))\to0$, where now $b_h$ is
 the unedited endpoint. For each fixed $t\in[0,H]$ we also have
@@ -1001,7 +1035,7 @@ histories have the three limits of §1.4.3.
 Stop an attained finite history at a cut with velocity $u$ and accumulated
 action $A$. Allow a reader to propose any finite list of kicks and coasts
 from the cut. Each proposal begins afresh there. Report the final $Q$,
-including the action already spent before the cut. Give a separate
+including the action accumulated before the cut. Give a separate
 failure symbol if any requested duration is unattained. If an attained
 state had a finite unforced lifetime, we would report the number zero
 there. We do not assume such a state exists.
@@ -1272,7 +1306,7 @@ $$
 Choose $c>0$ large enough to put the last term below $\eta/2$,
 then $M$ large enough for the first term to be below $\eta/2$ and
 $2h\le T$. This proves the claim of §1.5.2.
-The action can thus be spent in an arbitrarily short
+The action can thus accumulate in an arbitrarily short
 interval while the separation at a chosen finite wait persists.
 
 ### 1.6. What finite precision changes
@@ -1484,7 +1518,7 @@ The argument also works at other insertion times.
 These bounds leave a gap between the tolerances. In the
 separating family of §1.5.3 one can keep the heat factor $\delta$ fixed and
 small while $2h$ tends to zero by dilating the frequencies. The
-action $(1-\delta^2)/256$ is spent entirely in this shrinking
+action $(1-\delta^2)/256$ accumulates entirely in this shrinking
 interval.
 
 #### 1.6.7. Bound the action on every short interval
@@ -1906,11 +1940,13 @@ Both orthogonal projections delete frequencies with $k_z\ne0$.
 On the remaining plane they keep respectively the horizontal or
 vertical components. They preserve reality, the divergence condition
 and mean zero, contract all the norms in use and commute with heat.
-Planar fields have planar self-interaction because frequency addition
-stays in the plane and pressure projection preserves horizontality there. Adding a vertical field to a field independent of $z$
-changes the self-interaction only by transport of the added field.
-The latter cannot differentiate either field in its own direction,
-and pressure projection preserves its vertical component.
+Sums of planar keys still have $k_z=0$. At every such $k\ne0$,
+$\Pi$ subtracts $k(k\cdot\widehat u(k))/|k|^2$, a horizontal vector.
+Thus planar self-interaction stays planar. For $w$ independent of
+$z$ and $h=\psi(x,y)e_z$, $h\cdot\nabla=\psi\partial_z$ vanishes
+on both fields. The only added transport is
+$(w_x\partial_x\psi+w_y\partial_y\psi)e_z$. Its mean vanishes
+since $\nabla\cdot w=0$, and $\Pi$ preserves its vertical rows.
 
 Let $e$ be the part of the velocity $v$ outside the planar class in
 the first case, or the part of the difference from the reference
@@ -2458,9 +2494,8 @@ With $D=1+M^2$ the next transfers give
 $$
  P^f_{M+n,m}(t)\ge c w_m e^{-D(t-B)}\rho^n V_n(B,t).
 $$
-Indeed keep just the integral from $B$ and use
-$e^{-(1+m^2)(t-y)} e^{-D(y-B)}\ge e^{-D(t-B)}$ under the tent.
-The heat cost is paid once over the elapsed time.
+Where $w_m>0$, $|m|<M$, so $1+m^2\le D$. Keep the integral from $B$ and use
+$e^{-(1+m^2)(t-y)} e^{-D(y-B)}\ge e^{-D(t-B)}$.
 
 At $m=1,t=H$ the difference of pairs, multiplied by $n!$, is
 bounded below by
@@ -2482,11 +2517,15 @@ release and observes its unforced evolution.
 
 #### 1.8.1. What the slabs measure
 
-Look again at the still photograph. Suppose it was made by cutting the domain into slabs perpendicular to $x$ and adding up the momentum in each slab. Even all possible cuts give only the transverse mean
+Look again at the still photograph. Suppose we could measure the
+integral of velocity in every slab $a<x<b$. With normalized volume
+the result is $(2\pi)^{-1}\int_a^b Pu(x)\,dx$, where
 $$
  Pu(x)=\frac{1}{(2\pi)^2}\int u(x,y,z)\,dy\,dz .
 $$
-Integrating this function between two cuts gives the corresponding slab integral up to the volume normalization. A continuous function is recovered from its averages on shrinking intervals. Can successive time derivatives fill in the missing information?
+Taking averages on shrinking intervals recovers this continuous
+transverse mean. Even all possible cuts give only $Pu$. Can
+successive time derivatives fill in the missing information?
 
 Set the elapsed time to zero when the force is switched off. Launch from rest by one kick with velocity
 $$
@@ -2671,6 +2710,17 @@ far point the absolute maximum is nonzero and interior. Hence
 $f'_0$ vanishes there. In either case (5) gives a zero of $f_1$
 after $T$.
 
+**Two input rows.** Take $m=1$, with rows one and three.
+Suppose $S$ vanishes at two distinct positive dates. So does $f_0$.
+Since $f_0(0)=0$, Rolle's theorem and (5) give a zero of $f_1$ before the first
+date and another between the dates. Between these lies a zero of
+$f_2$. Using $f_2(0)=0$ gives a positive zero of $f_3$.
+
+Thus $f_0,f_1,f_2,f_3$ have at least $2,2,1,1$ positive zeros respectively. But the fit through
+row three already contains the entire input, so $f_3\equiv3b_1$.
+Its zero forces $b_1=0$. Now the fit through row one is exact
+too, so $f_1\equiv b_0$ and $b_0=0$.
+
 #### 1.8.9. Carry a repeated date through the fits
 
 A positive zero of $S$ counts $p$ times if the first $p$ readings
@@ -2688,12 +2738,7 @@ $$
  f_0(T)=f_1(T)=\cdots=f_{p-1}(T)=0.
 $$
 
-Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. Thus $k\ge1$ positive entries give $k-1$ at the next level.
-
-To see the count explicitly, let the $k$ entries occupy $q$ distinct
-dates. There are $k-q$ retained entries and $q-1$ new ones in the
-gaps. The endpoint contributions of §1.8.8 are additional to this
-count.
+Here is the counting rule. At level $J$ a block of $p$ copies of a positive date stands for zeros of $f_J,\ldots,f_{J+p-1}$ there. Each gap between two different dates gives one interior zero of $f_{J+1}$ by Rolle's theorem and (5). A repeated block gives $p-1$ copies of that date at the next level, since those zeros are already present. For $k\ge1$ entries at $q$ distinct dates this gives $(k-q)+(q-1)=k-1$ entries before endpoint gains.
 
 #### 1.8.10. Count the zeros and recover the input
 
@@ -4106,21 +4151,32 @@ the motion.
 #### 1.11.2. Every planar coast lasts forever
 
 Let $v$ be any planar state and $u(t)=S_t v$. Work first on an
-attained prefix. By §1.7.1 the motion stays planar. The kinetic
-energy and enstrophy laws in our norm convention reduce to
+attained prefix. By §1.7.1 the motion stays planar. We claim
 $$
  (\|u\|_0^2)'=-2\|u\|_1^2,\qquad
  (\|u\|_1^2)'=-2\|u\|_2^2 .
 $$
-For the first law the transport term has zero work. For the
-second, Toromi's enstrophy identity has a cubic term in the
-velocity gradient $M$. Here
+Pair the equation with $u$ in the real spatial inner product.
+Since $\Pi u=u$, periodic integration by parts gives
+$$
+ \langle u,\Delta u\rangle=-\|u\|_1^2,\qquad
+ \langle u,B(u,u)\rangle=-\tfrac12\int u\cdot\nabla|u|^2=0 .
+$$
+The last equality uses $\nabla\cdot u=0$. These identities pass
+from finite Fourier sums by convergence in $H^3$ and hence in
+$C^1$. This proves the first law.
+
+For $M_{ij}=\partial_j u_i$, Toromi's enstrophy identity (§4) gives
+$$
+ (\|u\|_1^2)'=-2\|u\|_2^2-2\int\sum_{i,j,l}M_{ij}M_{lj}M_{il}.
+$$
+Sum over $l$ first to get $(M^2)_{ij}$. In the planar case
 $$
  M=\begin{pmatrix}p&q&0\\ r&-p&0\\0&0&0\end{pmatrix},
  \qquad \sum_{i,j,l}M_{ij}M_{lj}M_{il}=0 .
 $$
-The third row and column vanish by planarity, the trace by
-incompressibility. The cancellation follows by multiplication.
+Indeed, the trace vanishes by incompressibility. The horizontal block
+squares to $(p^2+qr)I$, so the sum is $(p^2+qr)(p-p)=0$.
 
 By §1.1.4 we may use $W_0(u)\le8\|u\|_2$. On every such prefix
 $$
@@ -4361,22 +4417,22 @@ The rows at transverse frequency four could oppose the transfer.
 The bound on $c$ in §1.11.7 limits their effect. It remains to
 control the two contributions from $B(w,w)$.
 
-#### 1.11.9. How much work can the shear do?
+#### 1.11.9. How large can the disturbance grow?
 
 Take $A=20$, $T=1/8$ and put $D(t)=\|w(t)\|_0^2$.
 The difference of the two coast equations gives
 $$
  w'=\Delta w+B(U,w)+B(w,U)+B(w,w).
 $$
-By zero work of self-advection at $U+w$ and $U-w$, adding
-the two work identities and using $B(U,U)=0$ yields
+Apply the cancellation of §1.11.2 to $U+w$ and $U-w$. Adding
+the identities and using $B(U,U)=0$ gives
 $$
  \langle w,B(U,w)+B(w,U)\rangle
  =-\langle U,B(w,w)\rangle
  =-H\operatorname{Re}\widehat{B(w,w)}_x(P) .
 $$
 The brackets denote the real spatial inner product. This
-moves the entire work estimate to a single Fourier coefficient.
+reduces the mixed terms to a single Fourier coefficient.
 
 Projection at $P$ leaves the $x$ component unchanged. For
 $p+q=P$ replace $q$ by $P$ in the derivative factor as in
@@ -4386,7 +4442,7 @@ $$
  \le |\widehat w_y(p)|^2+|\widehat w_x(q)|^2 .
 $$
 As $p$ runs through all keys, so does $q$. Summing costs
-at most $D$. Diffusion does nonpositive work and
+at most $D$. By §1.11.2, $\langle w,\Delta w\rangle=-\|w\|_1^2$ and
 $\langle w,B(w,w)\rangle=0$. Consequently
 $$
  D'\le40e^{-4t}D,\qquad D(0)=\varepsilon^2/2 .
@@ -4468,14 +4524,14 @@ $$
 The kick first loses amplitude. While it is still below
 its starting size, the odd rows it has changed are already
 acting back on it. By $T$ the original wave has gained more
-than ten percent, even though the energy of the whole fluid
-can only decrease.
+than ten percent, while the sum of squares
+$\sum_k|\widehat u(k)|^2$ falls by §1.11.2.
 
 The recording was exact at every time in the unedited motion.
 Playing it back removed the ability of $O$ to respond to $E$.
-The growth we have proved is over a finite interval. It requires
-neither a continuing supply of energy nor a claim about
-instability at large times.
+The comparison with playback holds at every positive time.
+The gain over the starting amplitude occurs by $T$ without
+further forcing.
 
 ### 1.12. The unforced reading from forced runs
 
@@ -4486,7 +4542,8 @@ We will use only the accumulated action of forced motions and
 the record of which dates they reached.
 
 Fix a state-valued force $g$ continuous in $H^5$ on $[0,\infty)$
-with $\int_0^\infty X(g(s))\,ds<\infty$, where $X=W_{-1}$.
+with $\int_0^\infty X(g(s))\,ds<\infty$, where $X=W_{-1}$ weights row lengths by $1/|k|$.
+$W_0$ sums the lengths and $W_1$ weights them by $|k|$.
 Choose $e\in\mathbb R^3$ with $k\cdot e\ne0$ for every nonzero
 integer row. Set
 $$
@@ -4578,12 +4635,12 @@ $$
  |p(t)\phi(Y(t))-K_t\phi(a)|\le 3E(t)
 $$
 for every stable $\phi$. It is the discount of the corrected
-path that paid for its large mass. We still have to restore
+path that paid for its large $W_0$ norm. We still have to restore
 the actual discount.
 
 #### 1.12.4. Restore the discount
 
-Write $M=W_0(u)$ and $q(s)=q_u(0,s)$. The masses satisfy
+Write $M=W_0(u)$ and $q(s)=q_u(0,s)$. The Fourier norms satisfy
 $|M-m|\le\delta$. In particular,
 $$
  M^2-m^2\le2m\delta+\delta^2\le R(m),
@@ -4723,8 +4780,8 @@ are taking the infimum of the discounts of that run.
 The corresponding unforced infimum is $G(a)$. Indeed
 $K_t1(a)\ge K_tG(a)=G(a)$ at every date. Restricting to
 attained dates gives precisely the discounts defining $G(a)$.
-Apply (10) to one with error $\varepsilon/2$ and take
-infima. For all sufficiently large $\lambda$,
+Apply (10) to the constant test $1$ at every date with error
+$\varepsilon/2$, then take infima. For all sufficiently large $\lambda$,
 $$
  |F_\lambda(a)-G(a)|<\varepsilon
  \qquad\text{for every }a .
@@ -4737,13 +4794,16 @@ exactly when there is a single $\eta>0$ such that, for
 arbitrarily large $\lambda$, a global run under $g_\lambda$
 from $a$ has $q_u(0,t)\ge\eta$ for all $t\ge0$.
 
+The floor may depend on $a$ but must work for all these runs.
+
 Indeed if $G(a)>0$, §1.12.6 gives the floor $G(a)/2$ for
 all sufficiently large $\lambda$. Conversely a common floor
 gives $F_\lambda(a)\ge\eta$ along arbitrarily large
 $\lambda$, hence $G(a)\ge\eta$. Use §1.1.2 in both directions.
 
-At $G(a)=0$ this excludes a common positive floor. It leaves
-open whether a particular accelerated run lasts forever.
+This argument gives no proof that $G(a)>0$ for every smooth
+initial state. If $G(a)=0$, it excludes a common positive floor.
+It leaves open whether a particular accelerated run lasts forever.
 
 #### 1.12.9. Return to the laboratory
 
@@ -4816,22 +4876,23 @@ start of the first. Watch the rim on the side where the hand began.
 Try the other two waits, one at a time. Let each wave come back.
 
 ~~~
-freeboard.toys.returnStroke(.75)
+freeboard.toys.returnStroke(0.75)
 ~~~
 
 ~~~
 freeboard.toys.returnStroke(1.75)
 ~~~
 
-How much went over? A second argument stops the replay at
-$3.5$ seconds on the pool clock. Multiply the volume that
-escaped by $1000$ to read it in litres.
+How much went over? Run the same trial again with a second
+argument to stop at $3.5$ seconds on the pool clock. The pool adds
+up the volume that crosses the rim on all four sides, in cubic
+metres. Multiply by $1000$ to read it in litres.
 
 ~~~
 1000 * freeboard.toys.returnStroke(1.35, 3.5).pool.escaped
 ~~~
 
-The first replay gives about $7.6$ litres. With $0.75$ or
+The first replay gives about $7.6$ litres by then. With $0.75$ or
 $1.75$ in place of $1.35$ the reading is zero. Either stroke
 on its own also leaves the deck dry.
 
@@ -4852,14 +4913,16 @@ var toys = freeboard.toys
 var h = toys.hoop({ paused: true, source: new toys.Pool() })
 await h.advanceAsync(6)
 h.lock()
-await h.advanceAsync(.5)
+await h.advanceAsync(0.5)
 var red = h.sample()[0]
 console.log(red)
 ~~~
 
 The times are seconds on the pool clock. We have paused that
 clock and saved a reading at the centre of the red bead. Take
-the direction the motor drove it as forward.
+the direction the motor drove it as forward. Each water reading
+gives the horizontal velocity along the tangent to the circle
+there. Positive means forward and negative means backward.
 
 At that spot the upper half of the water column averages $+0.038$ m/s
 (`red.upper`) and the lower half $+0.399$ m/s (`red.lower`).
@@ -4871,14 +4934,16 @@ brake with the motor disconnected?
 
 ~~~
 h.free()
-await h.advanceAsync(.5)
+await h.advanceAsync(0.5)
 console.log(h.read().omega)
 ~~~
 
 From rest it has reached about $0.220$ radians per second
-**forward**. Each bead exchanges momentum with a patch of water
-through both layers. All eight patches contribute to the turn.
-The surface reading came from one point.
+**forward**. Now look back at `red.contact`, saved while the brake
+was on. At the centre of the red bead the drag rule combines
+about 71% of the upper reading and 29% of the lower. That gives
+$+0.144$ m/s at one point. To find the turn of the hoop, the
+pool uses the water throughout all eight patches under the beads.
 
 Use `h.close()` to put the hoop away. For comparison, let an
 unpowered hoop start from rest in still water.
@@ -4898,10 +4963,11 @@ How could the surface run backwards when both layers were
 moving forward?
 
 Freeboard keeps two averages of horizontal velocity at each
-place, one for each half of the water column. At a given depth,
-the two averages determine the curve Freeboard fits. Its value
-at the top gives the surface reading. A thin region near the
-top can run against the average of the whole upper half.
+place, one for each half of the water column. At a given depth
+these determine the fitted curve $a\cos x+b\cos(3x)$, where
+$x$ runs from zero at the surface to $\pi/2$ at the bed.
+At the surface we read $a+b$. A thin region near the top can
+run against the average of the whole upper half.
 
 **Let just that column mix.** Use the saved reading at its
 recorded depth of about $1.11$ metres. Leave out the beads
@@ -4919,21 +4985,24 @@ it is $+0.073$. There was no further stroke.
 Where did the turn come from? Look at `a` and `b` in
 `toys.coast(red, 0)`. These are the two contributions to the
 surface velocity, $+0.193$ and $-0.451$ metres per second.
-The second part of the fitted curve varies three times as
-rapidly through the depth. Viscosity damps it at nine times
-the rate of the first. Both contributions shrink. The one
-pointing forward outlasts the one pointing back.
+For any saved sample the initial `a` is $\pi(2+\sqrt2)/8$ times
+its `contact` reading. The two always agree in sign.
+
+The second cosine varies three times as rapidly through the
+depth. Viscosity damps it at nine times the rate of the first,
+since the rate grows as the square of the frequency. Both contributions shrink.
+The one pointing forward outlasts the one pointing back.
 
 This is the mixing step in the pool. Imagine the same profile
 repeated side by side in every horizontal direction and continued
 periodically in depth. A particle moving horizontally meets
-the same velocity all along its path at that instant. The
-current changes as viscosity transfers momentum between depths.
+the same velocity all along its path at that instant. Only
+viscosity changes that velocity.
 The Lean library supplies the pool with this unforced solution
 of the Navier–Stokes equations.
 
 Freeboard runs this motion briefly at each place and takes the
-two averages again. In the pool, waves and the other beads also
+two averages again. In the pool, waves and the beads also
 change the current. The two seconds above belong to the saved
 column alone.
 
