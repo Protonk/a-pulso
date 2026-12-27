@@ -1,6 +1,6 @@
 // Run with Node >= 22.7 or Deno. The test imports the browser's actual solver.
 import assert from 'node:assert/strict';
-import { advance, DT, DX, firstLane, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
+import { advance, DT, DX, firstLane, G, NX, NY, Pool, rimCell } from '../../site/freeboard/fluid.js';
 import { COLS, World } from '../../site/freeboard/runoff.js';
 import { CREST, L, REST, W } from '../../site/freeboard/dimensions.js';
 import { random } from '../../site/freeboard/model.js';
@@ -73,26 +73,50 @@ for (let side = 0; side < 4; side++) {
   assert.ok(p.inspect().energy < before.energy);
 }
 
+// Lane 30 lies over ground bin 55 along each wall. Keep the four expected
+// faces and landing bins independent of the solver's perimeter indexing.
+for (
+  const [side, i, j, face, col, row] of [
+    [0, 30, 0, 30, 55, 32],
+    [1, 191, 30, 222, 147, 55],
+    [2, 30, 95, 318, 55, 97],
+    [3, 0, 30, 510, 32, 55],
+  ]
+) {
+  const pool = new World();
+  const cell = j * NX + i;
+  assert.equal(rimCell(side, 30), cell);
+  pool.h[cell] = 1.51;
+  pool.overtop(DT);
+  assert.ok(pool.boundary[face] > 0);
+  assert.equal(pool.runoff.count, 1);
+  const landings = [];
+  pool.runoff.advance(240, {
+    arrive(packet, bin) {
+      landings.push([packet, bin % COLS, Math.floor(bin / COLS)]);
+    },
+  });
+  assert.deepEqual(landings, [[face, col, row]]);
+}
+
 // Corner cell, both outgoing faces. Compare with the same closed basin.
-let closedHeight;
-const closed = new World(Infinity), oblique = new World();
-for (const p of [closed, oblique]) {
+function corner(p) {
   p.hand.feed(0, 6.8, 1.8, true);
   p.hand.feed(0.45, 9.5, 4.5);
   ticks(p, 72);
   const k = NX * NY - 1 - 14 * NX - 14;
   assert.ok(p.mx[k] > 0.4 && p.my[k] > 0.4);
   ticks(p, 24);
-  if (p === oblique) {
-    assert.ok(p.flux > 0 && p.h[NX * NY - 1] < closedHeight);
-  } else {
-    closedHeight = p.h[NX * NY - 1];
-  }
+  const height = p.h[NX * NY - 1], flux = p.flux;
   near(p.boundary[firstLane(1) + NY - 1], p.boundary[firstLane(2) + NX - 1]);
   ticks(p, 24);
   assert.ok(p.mx[k] < -0.2 && p.my[k] < -0.2);
   inventory(p);
+  return { height, flux };
 }
+const closed = new World(Infinity), oblique = new World();
+const sealed = corner(closed), open = corner(oblique);
+assert.ok(open.flux > 0 && open.height < sealed.height);
 assert.equal(closed.escaped, 0);
 assert.ok(oblique.escaped > 0.01 && oblique.inspect().mass < closed.inspect().mass);
 assert.ok(oblique.inspect().energy < closed.inspect().energy);
@@ -127,7 +151,7 @@ function checkEdges(p) {
   }
   assert.equal(faces.size, 2 * (NX + NY));
 }
-function pair(delay, hz = 60, segments = 1, held = false) {
+function pair(delay, { hz = 60, segments = 1, held = false } = {}) {
   const p = new World();
   stroke(p, 0, false, segments);
   stroke(p, delay, true, segments, held);
@@ -178,17 +202,18 @@ for (const { delay, peak, litres } of sweep) {
   );
 }
 for (const { delay, litres } of sweep) {
-  const held = pair(delay, 60, 1, true);
+  const held = pair(delay, { held: true });
   // Explicit stationary samples at the reversal can change one tick.
   near(held.litres, litres, 0.15);
   if (delay === 0.75 || delay === 1.75) {
     assert.equal(held.litres, 0);
   }
 }
-const hit = sweep[10];
+const atDelay = (delay) => sweep.find((run) => run.delay === delay);
+const hit = atDelay(1.35);
 assert.ok(hit.litres > 7 && hit.peak > CREST - REST);
-assert.equal(sweep[4].litres, 0);
-assert.equal(sweep[14].litres, 0);
+assert.equal(atDelay(0.75).litres, 0);
+assert.equal(atDelay(1.75).litres, 0);
 for (const delay of [0.75, 1.35, 1.75]) {
   const p = new World();
   stroke(p, 0);
@@ -206,10 +231,10 @@ for (const delay of [0.75, 1.35, 1.75]) {
   console.log(delay, 's delay, litres after 10 s', (1000 * state.escaped).toFixed(3));
 }
 for (const hz of [30, 90, 144]) {
-  assert.deepEqual(pair(1.35, hz), hit);
+  assert.deepEqual(pair(1.35, { hz }), hit);
 }
 for (const n of [8, 38, 300]) {
-  const other = pair(1.35, 60, n);
+  const other = pair(1.35, { segments: n });
   near(other.litres, hit.litres);
   near(other.energy, hit.energy);
 }

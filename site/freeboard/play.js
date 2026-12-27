@@ -35,7 +35,7 @@ function create(pool = new World(), paused = false) {
     replay: [],
     replayIndex: 0,
     elapsed: 0,
-    frameTime: 0,
+    frameTimeMs: 0,
     hooks: null,
     preview: false,
     needsDraw: false,
@@ -82,11 +82,11 @@ reset.onclick = () => {
   home = create();
   swap(null);
 };
-function input(t, x, y, begin, slot = 0) {
+function input(t, x, y, action, slot = 0) {
   if (debug) {
-    run.recording.push([run.pool.tick, t, x, y, begin, slot]);
+    run.recording.push([run.pool.tick, t, x, y, action, slot]);
   }
-  run.pool.hand.feed(t, x, y, begin, slot);
+  run.pool.hand.feed(t, x, y, action, slot);
 }
 function pointerSample(e) {
   const eventTimeMs = e.timeStamp > 1e10 ? performance.now() : e.timeStamp;
@@ -165,8 +165,8 @@ function tick(session) {
     }
   }
   while (session.replayIndex < session.replay.length && session.replay[session.replayIndex][0] <= pool.tick) {
-    const [, t, x, y, first, slot] = session.replay[session.replayIndex++];
-    pool.hand.feed(t, x, y, first, slot);
+    const [, t, x, y, action, slot] = session.replay[session.replayIndex++];
+    pool.hand.feed(t, x, y, action, slot);
   }
   hooks?.beforeStep?.(pool);
   if (run !== session) {
@@ -264,14 +264,14 @@ function render(session, now) {
   if (session.pending) {
     advanceBatch(session);
   } else if (!session.paused) {
-    session.frameTime = session.frameTime * 0.94 + 0.06 * dt * 1000;
+    session.frameTimeMs = session.frameTimeMs * 0.94 + 0.06 * dt * 1000;
     if (
-      session === home && session.frameTime > 28 && pixelRatioLimit > 1 && session.pool.time > 1 &&
+      session === home && session.frameTimeMs > 28 && pixelRatioLimit > 1 && session.pool.time > 1 &&
       devicePixelRatio > 1
     ) {
       pixelRatioLimit = Math.max(1, pixelRatioLimit - 0.5);
       view.resize(pixelRatioLimit);
-      session.frameTime = 16;
+      session.frameTimeMs = 16;
     }
     session.elapsed = advance(session.elapsed, dt, () => tick(session));
     if (run === session) {
@@ -413,14 +413,14 @@ if (debug) {
     advance: advanceBy,
     pause,
     inspect(x = 5, y = 2.5) {
-      const { pool, frameTime } = run;
+      const { pool, frameTimeMs } = run;
       const k = Math.min(NY - 1, Math.max(0, Math.floor(y / DX))) * NX +
         Math.min(NX - 1, Math.max(0, Math.floor(x / DX)));
       const h = pool.h[k], u = pool.mx[k] / h, v = pool.my[k] / h;
       const du = pool.sx[k] / h, dv = pool.sy[k] / h;
       return {
         ...pool.inspect(),
-        frameTime,
+        frameTime: frameTimeMs,
         h,
         u,
         v,

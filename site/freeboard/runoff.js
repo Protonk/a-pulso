@@ -1,6 +1,6 @@
 import { landing } from '../motion.js';
 import { BASE, CREST, DROP, L, REST, RIM, W } from './dimensions.js';
-import { DT, DX, firstLane, G, NX, NY, Pool } from './fluid.js';
+import { DT, DX, firstLane, G, isEndWall, lengthOf, NX, NY, outward, Pool } from './fluid.js';
 
 const { abs, min, max, sqrt, exp, floor, cos, sin } = Math;
 export const CELL = 0.1, MARGIN = 4, COLS = 180, ROWS = 130;
@@ -29,12 +29,12 @@ class Ground {
     this.wet = false;
     this.ring = { x: L + 1.07, y: 3.7, z: 0.106, angle: 0.16, u: 0, v: 0 };
   }
-  deposit(x, y, vol, u, v) {
+  deposit(x, y, volume, u, v) {
     const k = index(
       min(L + MARGIN - 0.15, max(0.15 - MARGIN, x)),
       min(W + MARGIN - 0.15, max(0.15 - MARGIN, y)),
     );
-    const dh = vol / patch;
+    const dh = volume / patch;
     this.h[k] += dh;
     this.mx[k] += u * dh;
     this.my[k] += v * dh;
@@ -138,7 +138,7 @@ export const ACCEL = G * DROP / RIM, flight = sqrt(2 * (CREST - DROP) / G);
 const longest = sqrt(2 * RIM / ACCEL) + flight;
 export const LANES = 2 * (NX + NY), PERIOD = (Math.ceil(longest / DT) + 2) * LANES;
 const bank = () => new Float64Array(PERIOD);
-export const lengthOf = (side) => side % 2 ? NY : NX;
+export { lengthOf };
 export class Runoff {
   constructor() {
     this.ground = new Ground();
@@ -153,40 +153,41 @@ export class Runoff {
     this.count = 0;
     this.side = new Uint8Array(LANES);
     this.along = new Float64Array(LANES);
-    for (let s = 0; s < 4; s++) {
-      for (let i = 0; i < lengthOf(s); i++) {
-        this.side[firstLane(s) + i] = s;
-        this.along[firstLane(s) + i] = (i + 0.5) * DX;
+    for (let side = 0; side < 4; side++) {
+      for (let lane = 0; lane < lengthOf(side); lane++) {
+        const face = firstLane(side) + lane;
+        this.side[face] = side;
+        this.along[face] = (lane + 0.5) * DX;
       }
     }
   }
-  emit(tick, side, j, vol, u, v, depth) {
-    const k = (tick * LANES + firstLane(side) + j) % PERIOD;
-    const old = this.volume[k], total = old + vol;
+  emit(tick, side, lane, volume, u, v, head) {
+    const k = (tick * LANES + firstLane(side) + lane) % PERIOD;
+    const old = this.volume[k], total = old + volume;
     if (!old) {
       this.active[this.count++] = k;
       this.born[k] = tick * DT;
     }
     this.volume[k] = total;
-    this.speed[k] = (old * this.speed[k] + vol * u) / total;
-    this.cross[k] = (old * this.cross[k] + vol * v) / total;
-    this.head[k] = (old * this.head[k] + vol * depth) / total;
+    this.speed[k] = (old * this.speed[k] + volume * u) / total;
+    this.cross[k] = (old * this.cross[k] + volume * v) / total;
+    this.head[k] = (old * this.head[k] + volume * head) / total;
     this.exit[k] = sqrt(this.speed[k] ** 2 + 2 * G * DROP);
     this.lip[k] = 2 * RIM / (this.speed[k] + this.exit[k]);
   }
   advance(tick, packets) {
     for (let i = this.count - 1; i >= 0; i--) {
-      const k = this.active[i], lane = k % LANES;
+      const k = this.active[i], face = k % LANES;
       if (tick * DT - this.born[k] < this.lip[k] + flight) {
         continue;
       }
-      const side = this.side[lane], sign = side === 0 || side === 3 ? -1 : 1;
-      const u = this.exit[k], v = this.cross[k], vol = this.volume[k];
-      const along = landing(this.along[lane], this.lip[k] + flight, v);
+      const side = this.side[face], sign = outward(side);
+      const u = this.exit[k], v = this.cross[k], volume = this.volume[k];
+      const along = landing(this.along[face], this.lip[k] + flight, v);
       const out = sign * (RIM + flight * u);
-      const cell = side % 2
-        ? this.ground.deposit((side === 1 ? L : 0) + out, along, vol, sign * u, v)
-        : this.ground.deposit(along, (side === 2 ? W : 0) + out, vol, v, sign * u);
+      const cell = isEndWall(side)
+        ? this.ground.deposit((side === 1 ? L : 0) + out, along, volume, sign * u, v)
+        : this.ground.deposit(along, (side === 2 ? W : 0) + out, volume, v, sign * u);
       packets?.arrive(k, cell, tick);
       this.volume[k] = 0;
       this.active[i] = this.active[--this.count];
@@ -213,7 +214,8 @@ export class World extends Pool {
   constructor(crest = CREST) {
     super(crest);
     this.runoff = new Runoff();
-    this.out = (s, j, q, u, v, d) => this.runoff.emit(this.tick, s, j, q, u, v, d);
+    this.out = (side, lane, volume, u, v, head) =>
+      this.runoff.emit(this.tick, side, lane, volume, u, v, head);
   }
   step(observer) {
     super.step(observer);

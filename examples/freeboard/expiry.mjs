@@ -20,7 +20,8 @@ function sign(M, V) {
   if (V + dv < surfaceVelocity(M - dm, 0)) {
     return -1;
   }
-  return 0; // undecided
+  // The meter leaves the sign undecided.
+  return 0;
 }
 
 // Each wall fan has a vertex at every face centre. Take the tangential

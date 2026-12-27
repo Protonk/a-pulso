@@ -253,7 +253,8 @@ console.log('Tap, replay, hold and cancellation passed');
 // decorative height offset, both at rest and after a uniform displacement.
 const atRest = new Pool();
 const drawSurface = surface();
-const restMesh = drawSurface(3, atRest);
+const restMesh = drawSurface(3, atRest).slice();
+assert.deepEqual(drawSurface(4, atRest), restMesh);
 for (let i = 2; i < restMesh.length; i += 7) {
   assert.ok(Math.abs(restMesh[i] - REST) < 1e-6);
 }

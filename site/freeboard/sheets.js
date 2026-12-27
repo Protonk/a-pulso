@@ -1,5 +1,5 @@
 import { CREST, DROP, L, RIM, W } from './dimensions.js';
-import { DT, DX, G } from './fluid.js';
+import { DT, DX, G, isEndWall } from './fluid.js';
 import { ACCEL, LANES, PERIOD } from './runoff.js';
 
 const { min, max, sqrt, abs } = Math;
@@ -13,15 +13,15 @@ function hash(n) {
 // interval. Connect successive releases until they separate into drops.
 export function waterfall() {
   let data = new Float32Array(7 * 6 * 2048), offset = 0;
-  let side, lane, flow, time;
+  let side, face, flow, time;
   function vertex(a, d, z, shade, white) {
     if (offset + 7 > data.length) {
       const bigger = new Float32Array(data.length * 2);
       bigger.set(data);
       data = bigger;
     }
-    data[offset++] = side % 2 ? (side === 1 ? L + d : -d) : a;
-    data[offset++] = side % 2 ? a : (side === 2 ? W + d : -d);
+    data[offset++] = isEndWall(side) ? (side === 1 ? L + d : -d) : a;
+    data[offset++] = isEndWall(side) ? a : (side === 2 ? W + d : -d);
     data[offset++] = z;
     data[offset++] = shade;
     data[offset++] = white;
@@ -148,9 +148,9 @@ export function waterfall() {
     offset = 0;
     for (let i = 0; i < flow.count; i++) {
       const k = flow.active[i], age = time - flow.born[k];
-      lane = k % LANES;
-      side = flow.side[lane];
-      const strength = amount(k), noise = hash(k + 3), variation = hash(lane + 19);
+      face = k % LANES;
+      side = flow.side[face];
+      const strength = amount(k), noise = hash(k + 3), variation = hash(face + 19);
       const fall = max(0, age - flow.lip[k]);
       const w = DX * (0.32 + 0.25 * strength) * min(1, strength * 3.2);
       if (w < 0.001) {
@@ -162,12 +162,12 @@ export function waterfall() {
         bead(k, age, w, shade);
       } else if (adjacent(k, k + 1, strength, age)) {
         const foam = linked ? 0.03 : 0.23;
-        edge(from, lane, 0);
-        edge(to, lane, foam);
-        edge(right, lane + 1, foam);
-        edge(from, lane, 0);
-        edge(right, lane + 1, foam);
-        edge(left, lane + 1, 0);
+        edge(from, face, 0);
+        edge(to, face, foam);
+        edge(right, face + 1, foam);
+        edge(from, face, 0);
+        edge(right, face + 1, foam);
+        edge(left, face + 1, 0);
       } else if (!adjacent(k, k - 1, strength, age)) {
         if (fall > 0.025 && strength < 0.37) {
           bead(k, age, w, shade);
@@ -177,8 +177,8 @@ export function waterfall() {
       }
       if (age <= DT + 0.0001) {
         const z = pool.height(
-          side % 2 ? (side === 1 ? L : 0) : from[0],
-          side % 2 ? from[0] : (side === 2 ? W : 0),
+          isEndWall(side) ? (side === 1 ? L : 0) : from[0],
+          isEndWall(side) ? from[0] : (side === 2 ? W : 0),
         );
         to.set(from);
         from[2] = max(CREST, z);

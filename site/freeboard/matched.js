@@ -55,7 +55,8 @@ export function matched(quantum = 1e-13) {
       const gradient = (before[2] - before[1] + now[2] - now[1]) / (4 * DX);
       r = fast(clock(mixing, DT, now[0])) * (r + tilt * G * DT * gradient);
     }
-    const proposed = r + tilt * history.at(-1)[6];
+    const meanY = history.at(-1)[6];
+    const proposed = r + tilt * meanY;
     // The extra passive tick is a control. It never enters the estimate.
     const control = fork(pool);
     control.step();

@@ -1,14 +1,15 @@
 // Recover the contrast left inside the rim at release. A tagged packet
 // reports the ground cell where it landed and the first tick of arrival.
 // No contrast, packet speed or exact landing coordinate goes to the reader.
-import { CELL, COLS, LANES, lengthOf, MARGIN, PERIOD, ROWS, World } from './runoff.js';
+import { CELL, COLS, LANES, MARGIN, PERIOD, ROWS, World } from './runoff.js';
 import { CREST } from './dimensions.js';
-import { DT, DX, firstLane, mixing, NX, NY } from './fluid.js';
+import { DT, DX, firstLane, isEndWall, lengthOf, mixing, rimCell } from './fluid.js';
 import { clock, crossWeight, fast, middle, slow } from '../motion.js';
 import { driftError, fraction, price, signError, spillContrast, spillRadius } from './reading.js';
 
-const slack = 1e-12; // Assumed absolute allowance on each rounded observation.
-const interiorBin = (side, bin) => bin >= 2 && bin < (side % 2 ? ROWS : COLS) - 2;
+// Absolute allowance on each rounded observation.
+const slack = 1e-12;
+const interiorBin = (side, bin) => bin >= 2 && bin < (isEndWall(side) ? ROWS : COLS) - 2;
 
 function landingSpeed({ side, lane, tick, landed, bin, mean, meanError, packet }) {
   if (
@@ -98,12 +99,12 @@ export function watchSpill(world, receive, { signOnly = false, meanQuantum = 0.0
         if (r.born[k] !== tick * DT) {
           continue;
         }
-        const slot = k % LANES, side = r.side[slot], lane = slot - firstLane(side);
+        const face = k % LANES, side = r.side[face], lane = face - firstLane(side);
         if (lane === 0 || lane === lengthOf(side) - 1) {
           continue;
         }
-        const n = [lane, (lane + 1) * NX - 1, (NY - 1) * NX + lane, lane * NX][side];
-        const mean = Math.round((side % 2 ? p.my[n] : p.mx[n]) / p.h[n] / meanQuantum) * meanQuantum;
+        const n = rimCell(side, lane);
+        const mean = Math.round((isEndWall(side) ? p.my[n] : p.mx[n]) / p.h[n] / meanQuantum) * meanQuantum;
         const tag = { side, lane, tick, crest: p.crest, mean, meanError: meanQuantum / 2 + slack };
         pending.set(k, signOnly ? tag : { ...tag, depth: p.h[n], lost: r.volume[k] / (DX * DX) });
       }
@@ -114,7 +115,7 @@ export function watchSpill(world, receive, { signOnly = false, meanQuantum = 0.0
         return;
       }
       pending.delete(k);
-      const bin = packet.side % 2 ? Math.floor(cell / COLS) : cell % COLS;
+      const bin = isEndWall(packet.side) ? Math.floor(cell / COLS) : cell % COLS;
       if (!interiorBin(packet.side, bin)) {
         return;
       }

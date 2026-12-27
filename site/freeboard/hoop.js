@@ -47,8 +47,11 @@ export function makeHoop({
   }
   speed = drive(speed);
   const start = angle % turn;
-  let omega = mode === 'powered' ? speed : 0, rotation = 0, ticks = 0;
-  let load = 0, shaft = 0, shaftWork = 0, waterWork = 0, switchWork = 0;
+  let omega = mode === 'powered' ? speed : 0;
+  let rotation = 0;
+  let ticks = 0;
+  let load = 0, shaft = 0;
+  let shaftWork = 0, waterWork = 0, switchWork = 0;
   const centres = Array.from({ length: beads }, () => ({ x: 0, y: 0 }));
   function place(phase) {
     for (let i = 0; i < beads; i++) {
@@ -62,7 +65,9 @@ export function makeHoop({
     switchWork += 0.5 * inertia * (target * target - omega * omega);
     mode = next;
     omega = target;
-    shaft = load = 0; // no completed interval in the new mode yet
+    // No completed interval in the new mode yet.
+    shaft = 0;
+    load = 0;
   }
 
   // Point readings in the direction of a positive turn. Offset is
@@ -102,8 +107,8 @@ export function makeHoop({
             continue;
           }
           const k = j * NX + i;
-          const cell = cells[count] ??= {};
-          count++;
+          cells[count] ??= {};
+          const cell = cells[count++];
           cell.k = k;
           cell.tx = y - cellY;
           cell.ty = cellX - x;

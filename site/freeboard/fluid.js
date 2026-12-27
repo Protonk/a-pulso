@@ -20,7 +20,17 @@ import {
 export const NX = 192, NY = 96, DX = L / NX, DT = 1 / 120, G = 9.81;
 const { min, max, sqrt, ceil, floor, abs } = Math;
 const size = NX * NY, area = DX * DX;
-export const firstLane = (side) => side === 0 ? 0 : side === 1 ? NX : side === 2 ? NX + NY : 2 * NX + NY;
+
+// Walls run far, right, near, left. Lanes count from zero on each wall.
+// A face is numbered around the entire rim, including both faces at a corner.
+const firstFace = [0, NX, NX + NY, 2 * NX + NY];
+const firstCell = [0, NX - 1, size - NX, 0];
+export const firstLane = (side) => firstFace[side];
+export const isEndWall = (side) => side === 1 || side === 3;
+export const lengthOf = (side) => isEndWall(side) ? NY : NX;
+export const outward = (side) => side === 0 || side === 3 ? -1 : 1;
+export const rimCell = (side, lane) => firstCell[side] + lane * (isEndWall(side) ? NX : 1);
+
 const array = () => new Float64Array(size);
 
 // Fixed physics ticks. Drop excess wall time after a long interruption.
@@ -32,6 +42,12 @@ export function advance(elapsed, seconds, tick) {
   }
   return elapsed;
 }
+
+export const IMPULSE_LIMIT = 6.5, WORK_LIMIT = 3.3;
+export const IMPULSE_TAPER = 2.3, WORK_TAPER = 1.3;
+const TAIL_START = IMPULSE_LIMIT - 0.55;
+const TIP_RESERVE = 0.15;
+const STROKE_SCALE = 0.34;
 
 // Piecewise linear pointer path, in metres and simulation seconds. The clock
 // clips segments at tick boundaries, even when multiple events share a frame.
@@ -123,49 +139,56 @@ export class Hand {
     this.tilt = tilt;
     this.paths = [new Path(), new Path()];
     this.lastMotion = -Infinity;
-    this.impulse = this.supplied = this.work = 0;
-    this.totalImpulse = this.totalSupplied = 0;
+    this.impulse = 0;
+    this.supplied = 0;
+    this.work = 0;
+    this.totalImpulse = 0;
+    this.totalSupplied = 0;
   }
-  feed(t, x, y, begin = false, contact = 0) {
-    this.paths[contact].path.push({ t, x, y, begin });
+  feed(t, x, y, action = false, contact = 0) {
+    this.paths[contact].path.push({ t, x, y, begin: action });
   }
   apply(pool, t) {
-    const before = this.impulse, positive = this.supplied;
+    const impulseBefore = this.impulse, suppliedBefore = this.supplied;
     this.clipped = false;
     this.turn = 0;
     for (let i = 0; i < this.paths.length; i++) {
       this.paths[i].apply(pool, t, this);
     }
-    this.totalImpulse += this.impulse - before;
-    this.totalSupplied += this.supplied - positive;
+    this.totalImpulse += this.impulse - impulseBefore;
+    this.totalSupplied += this.supplied - suppliedBefore;
 
     // Wait through normal gaps between pointer reports. Recharging
     // changes only what the next motion can do, never the water itself.
     const recovered = pool.tickSeconds * (t - this.lastMotion > 0.075 ? 7 : 12 * this.turn);
     this.impulse = max(0, this.impulse - recovered);
-    this.supplied = max(0, this.supplied - recovered * 3.3 / 6.5);
+    this.supplied = max(0, this.supplied - recovered * WORK_LIMIT / IMPULSE_LIMIT);
   }
   // Stroke geometry and gain are fixed before any water is touched.
   footprint(speed) {
-    const taper = min(1, (6.5 - this.impulse) / 2.3, (3.3 - this.supplied) / 1.3);
+    const taper = min(
+      1,
+      (IMPULSE_LIMIT - this.impulse) / IMPULSE_TAPER,
+      (WORK_LIMIT - this.supplied) / WORK_TAPER,
+    );
     // Small movements engage a fingertip. A fast stroke couples to
     // a broad front. As the reserve runs low keep a narrow wake alive.
     const fine = max(0, 1 - speed / 6);
-    const tail = max(0, min(1, (this.impulse - 5.95) / 0.32));
+    const tail = max(0, min(1, (this.impulse - TAIL_START) / 0.32));
     const width = 1 - 0.72 * max(fine, tail);
-    // When only the last .15 of impulse remains, draw the footprint
+    // When only the tip reserve remains, draw the footprint
     // in around the fingertip. Keep the pressure local as it fades.
-    const remaining = max(0, 6.5 - this.impulse);
-    const narrow = max(0, min(1, (0.15 - remaining) / 0.03));
+    const remaining = max(0, IMPULSE_LIMIT - this.impulse);
+    const narrow = max(0, min(1, (TIP_RESERVE - remaining) / 0.03));
     const radius = 1.92 * (width - 0.20 * narrow), reach = 0.82 * (width - 0.16 * narrow);
-    const target = 1.10 * speed / (3.8 + speed);
+    const unscaledTarget = 1.10 * speed / (3.8 + speed);
     const broad = taper * (1 + 3.1 * fine * fine + 5 * tail);
-    const tip = min(1, (3.3 - this.supplied) / 0.5) * 1.6 * (remaining / 0.15) ** 0.25;
+    const tip = min(1, (WORK_LIMIT - this.supplied) / 0.5) * 1.6 * (remaining / TIP_RESERVE) ** 0.25;
     const grip = broad + narrow * (tip - broad);
-    return { radius, reach, target: target / 0.34, grip };
+    return { radius, reach, target: unscaledTarget / STROKE_SCALE, grip };
   }
   strength(ds, grip, f) {
-    return -Math.expm1(-0.34 * ds * grip * 1.9 * f * f * (1 + this.tilt * this.tilt));
+    return -Math.expm1(-STROKE_SCALE * ds * grip * 1.9 * f * f * (1 + this.tilt * this.tilt));
   }
   // A brief press and release displaces water radially. Holding still
   // costs nothing. The ripple uses the same two-layer work and impulse
@@ -190,7 +213,7 @@ export class Hand {
   }
   charge(pool, k, nx, ny, v, norm, dv) {
     const impulse = pool.h[k] * dv, work = area * handWork(impulse, v, norm, dv);
-    if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) {
+    if (this.impulse + area * abs(impulse) > IMPULSE_LIMIT || this.supplied + max(0, work) > WORK_LIMIT) {
       this.clipped = true;
       return false;
     }
@@ -204,7 +227,7 @@ export class Hand {
     return true;
   }
   push(pool, x, y, nx, ny, ds, speed) {
-    if (this.impulse >= 6.5 || this.supplied >= 3.3) {
+    if (this.impulse >= IMPULSE_LIMIT || this.supplied >= WORK_LIMIT) {
       this.clipped = true;
       return;
     }
@@ -384,7 +407,8 @@ export class Pool {
     const alongX = this.tick % 2 === 1;
     this.hand.apply(this, this.time + this.tickSeconds);
     observer?.afterHand?.(this);
-    this.flux = this.cfl = 0;
+    this.flux = 0;
+    this.cfl = 0;
     this.boundary.fill(0);
     let remaining = this.tickSeconds;
     while (remaining > 0) {
@@ -432,28 +456,28 @@ export class Pool {
   }
   // Dry downstream, broad-crested critical flow. Apply the discharge
   // after the mirror solve, so the rest of the wave still reflects.
-  send(side, j, dh, u, v, head) {
+  send(side, lane, dh, u, v, head) {
     const volume = dh * area;
     this.escaped += volume;
     this.flux += volume / this.tickSeconds;
-    this.boundary[firstLane(side) + j] += volume / this.tickSeconds;
+    this.boundary[firstLane(side) + lane] += volume / this.tickSeconds;
     if (this.out) {
-      this.out(side, j, volume, u, v, head);
+      this.out(side, lane, volume, u, v, head);
     }
   }
   overtop(dt) {
     const { h, mx, my, sx, sy, crest } = this;
     for (let side = 0; side < 4; side++) {
-      const end = side % 2, sign = side === 0 || side === 3 ? -1 : 1;
-      const step = end ? NX : 1, n = end ? NY : NX;
-      let k = side === 1 ? NX - 1 : side === 2 ? size - NX : 0;
-      for (let j = 0; j < n; j++, k += step) {
+      const end = isEndWall(side), sign = outward(side);
+      const step = end ? NX : 1, n = lengthOf(side);
+      let k = rimCell(side, 0);
+      for (let lane = 0; lane < n; lane++, k += step) {
         const head = h[k] - crest;
         if (head <= 0) {
           continue;
         }
         // Process both faces of a corner at once, using the same head.
-        const corner = j === 0 || j === n - 1;
+        const corner = lane === 0 || lane === n - 1;
         if (corner && end) {
           continue;
         }
@@ -463,11 +487,11 @@ export class Pool {
         // Only the upper layer spills. Refill half its loss from the
         // lower layer, carrying that water's actual momentum with it.
         const vx = (mx[k] + sx[k]) / h[k], vy = (my[k] + sy[k]) / h[k];
-        this.send(side, j, dh, u, end ? vy : vx, head);
+        this.send(side, lane, dh, u, end ? vy : vx, head);
         let px = dh * (end ? sign * u : vx), py = dh * (end ? vy : sign * u);
         if (corner) {
-          this.send(j === 0 ? 3 : 1, side === 0 ? 0 : NY - 1, dh, u, vy, head);
-          px += dh * (j === 0 ? -u : u);
+          this.send(lane === 0 ? 3 : 1, side === 0 ? 0 : NY - 1, dh, u, vy, head);
+          px += dh * (lane === 0 ? -u : u);
           py += dh * vy;
         }
         const lost = corner ? 2 * dh : dh;

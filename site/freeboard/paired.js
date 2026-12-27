@@ -1,6 +1,18 @@
 // Two translated patches in one pool. Only the preparation knows why
 // the second strip is a control. The decoder receives ordinary readings.
-import { DT, DX, G, mixing, NX, NY, Pool } from './fluid.js';
+import {
+  DT,
+  DX,
+  G,
+  IMPULSE_LIMIT,
+  IMPULSE_TAPER,
+  mixing,
+  NX,
+  NY,
+  Pool,
+  WORK_LIMIT,
+  WORK_TAPER,
+} from './fluid.js';
 import { clock, fast, tilt } from '../motion.js';
 import { prepareTouch } from './touch.js';
 
@@ -42,8 +54,8 @@ export function paired({ x = 4.75, endY = 2.625 } = {}) {
     // Cumulative charges bound the reserve used even inside a chord.
     // Both contacts must see the untapered hand throughout preparation.
     if (
-      pool.dt !== DT || pool.hand.clipped || pool.hand.totalImpulse >= 6.5 - 2.3 ||
-      pool.hand.totalSupplied >= 3.3 - 1.3
+      pool.dt !== DT || pool.hand.clipped || pool.hand.totalImpulse >= IMPULSE_LIMIT - IMPULSE_TAPER ||
+      pool.hand.totalSupplied >= WORK_LIMIT - WORK_TAPER
     ) {
       throw new RangeError('Paired preparation subdivided, clipped or tapered');
     }
