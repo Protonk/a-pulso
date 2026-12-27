@@ -21,8 +21,9 @@ Work through a coast whose arrival is uncertain, follow a scalar
 estimate into a comparison of two fluids or [recover a particle
 movie](onboarding/history.md) from partial observations. The
 [two windows](onboarding/windows.md) connect the comparison to the
-movie. In §1.12.7 [change who chooses the test last](onboarding/centre.md).
-Read one step at a time and consult the worked answers separately.
+movie. In §1.12.7 [invent tests under a weaker promise](onboarding/centre.md).
+Try one step with a fresh Luna session. Hear the proof before giving
+the question, then pick a line to challenge.
 
 ## Read the argument
 

@@ -1,4 +1,4 @@
-# Choose the centre
+# Two replies
 
 ## §1.12.7
 
@@ -18,18 +18,15 @@ every starting state, date and stable test.
 
 [Read page 119](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=119)
 
-### Who can choose the test last?
+### What would you ask?
 
-Change the promise in (10). For each error and each stable test
-there is a threshold. Above it, the estimate holds for every state
-and date. Different tests may require different thresholds.
+Suppose each stable test has its own threshold for each error.
+Above that threshold the estimate holds for every state and date.
 
-Fix one unforced coast, including its date and discount $p\ge\eta>0$.
-Which part of the printed argument can you still use? Which choice
-now presents a difficulty?
+You have one unforced coast with discount $p\ge\eta>0$ at its date.
+Invent your own tests. What would you ask the forced run to learn
+how close its endpoint is to $S_ta$? What would each reply tell you?
 
-Try to recover $3X(S_ta-c)<\alpha$ for this coast. Keep the test
-with one and choose the centre of a distance test before choosing
-the acceleration. Give an error allowance that works, including
-the case $\alpha\ge1$. What does your argument give for the next
-coast if its unforced endpoint is different?
+For a given $\alpha>0$, can you guarantee $3X(S_ta-c)<\alpha$
+for the forced endpoint $c$ at all sufficiently large accelerations?
+What does your argument give for another coast?

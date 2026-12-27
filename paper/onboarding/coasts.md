@@ -8,16 +8,12 @@ From §§1.1.1–3, 1.1.6 and 1.2.1 take the following facts.
 
 * A coast from a state $a$ follows the unforced solution $S_t a$ for
   $0\le t<T_a$, where $T_a>0$ may be infinite. The norm $W_{-1}$
-  measures differences between states. A kick $d$ adds $d$ at the
-  current clock and leaves the action unchanged.
+  measures differences between states.
 * A path accumulates action $A$ and has discount $e^{-A}$. Discounts
   start at one, decrease or stay constant, multiply across joins and
   are positive at attained times. Write $I_a(t)$ for action on the
   coast and $q(t)=e^{-I_a(t)}$. At a finite maximal time $T_a$,
   $q(t)\to0$ as $t$ approaches $T_a$ from below.
-* The fresh reading $G(a)$ belongs to $[0,1]$. It is positive exactly
-  when $T_a=\infty$. On an attained coast $G(a)=q(t)G(S_t a)$.
-  Also $|G(a)-G(b)|\le3W_{-1}(a-b)$.
 * The reference motion $V$ reaches $h$. Its discount is $p(t)$.
   A continuous $r\ge0$ bounds the residual of its unforced equation
   in $W_{-1}$. A true coast has zero residual. On the common attained
@@ -44,6 +40,10 @@ $$
 
 ## §1.2.5
 
+* The fresh reading $G(a)$ belongs to $[0,1]$. It is positive exactly
+  when $T_a=\infty$. On an attained coast $G(a)=q(t)G(S_t a)$.
+  Also $|G(a)-G(b)|\le3W_{-1}(a-b)$.
+
 [Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
 
 ### Interpret a zero
@@ -57,6 +57,8 @@ $$
    possible outcomes of your test.
 
 ## §1.2.6
+
+A kick $d$ adds $d$ at the current clock and leaves the action unchanged.
 
 [Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
 

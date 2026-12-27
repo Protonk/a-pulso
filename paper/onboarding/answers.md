@@ -23,8 +23,14 @@ $$
 
 In particular $3/10\le q(h)\le9/10$ and $0\le x(h)\le1/6$.
 
+**A proposal to pass on.** “My endpoint gives $q(h)=3/10$ and
+$x(h)=1/6$.” Each number is in its interval. Together they cost
+$3/10+3/10=3/5$ against a price of $3/10$. Either extreme uses
+the entire allowance.
+
 At $E=3/5$, $x(0)\le1/5$ still starts the comparison. A contact
-where $p(t)=E$ no longer gives a contradiction. Even without contact,
+where $p(t)=E$ no longer gives a contradiction. Even before $h$
+the facts supplied allow $p(t)=p(h)$. Without contact,
 $q(t)\ge p(h)-E=0$ permits the discount to tend to zero. The
 criterion leaves arrival undecided.
 
@@ -445,35 +451,51 @@ See [the optimal placement](../../APulso/ThreadRange.lean) and
 
 ## §1.12.7
 
-**Hint.** Which of the two endpoints do you know before choosing
-the acceleration? After moving the centre, whose discount multiplies
-the distance?
+**Hint.** Which endpoint do you know before you choose the acceleration?
+What does your test report there? Which discount multiplies the other reply?
 
-The test with one still works. The printed second test depends
-on the forced endpoint, which is known only after choosing the
-acceleration. Its own threshold might exceed that acceleration.
+### Two ways to ask
 
-Set $b=S_ta$ and use the fixed tests $1$ and
-$\phi_b(v)=\min(1,3X(v-b))$. Choose
-$r=(\eta/2)\min(1,\alpha)$ and exceed both thresholds. The first
-test gives an attained forced endpoint $c$ with
-$q>p-r\ge\eta/2$. The second gives
+Write $b=S_ta$ and $m(v)=\min(1,3X(v-b))$. The printed test uses the
+forced endpoint $c$. Under the changed promise the threshold for
+that test could exceed the acceleration that produced $c$.
+We already know $b$ and can write down $m$ in advance.
+
+**One and distance.** Fix $\alpha>0$ and use $1$ and $m$ with
+$r=(\eta/2)\min(1,\alpha)$. The first test gives arrival with
+$q>p-r\ge\eta/2$. The second gives $q\,m(c)<r$. Hence
+$m(c)<\min(1,\alpha)$, ruling out the cap and giving $3X(c-b)<\alpha$.
+
+**Distance and nearness.** Can we use the original error allowance?
+Take $r=\min\{\alpha,\eta\min(1,\alpha)\}$. Pair $m$ with $1-m$.
+Both are stable. Their unforced replies are $0$ and $p$.
+The forced reply for nearness is greater than $p-r\ge0$.
+A missing endpoint gives zero even for nearness, so we have arrival.
+Put $d=m(c)$. We know
 $$
- q\min(1,3X(c-b))<r.
+ qd<r,\qquad q(1-d)>p-r.
 $$
-Thus the minimum is strictly below $\min(1,\alpha)$. This rules
-out the capped value even for $\alpha\ge1$, and gives the desired
-distance bound. For a new $b$ the argument may require a new
-threshold. This two-test proof supplies no common threshold over
-all centres.
+For $q\ge p$ the first gives $pd<r$. For $q<p$ the second gives
+$p(1-d)>p-r$, again $pd<r$. Since $r\le p\min(1,\alpha)$,
+the cap is excluded and $3X(c-b)<\alpha$.
+Add the test with one to obtain $|q-p|<\alpha$ as well.
 
-**If the reader divided by a positive discount and dropped the
-minimum**, try the two inequalities alone. Take $p=1$, $r=3/4$.
-Can both tests pass with $X(c-b)=2$? What changes at $r=p/2$?
-These are possible numerical readings. No fluid realization is
-assumed.
+The [checked argument](Centre.lean) starts with those two replies and
+recovers an attained forced run and the weighted distance bound.
+Both constructions choose tests for a fixed $b$. For two fixed
+coasts take the larger of their thresholds. The same works for
+any finite list. These arguments give no common threshold over
+all coasts. Whether another argument could do so is a separate
+question.
 
-For $q=3/10$, the errors are $7/10$ and $3/10$. The second test
-has saturated. Every distance at least $1/3$ gives that same
-reading. At $r=p/2$, however, $q>p-r=r$ and saturation would
-violate the strict error bound.
+### A proposal to pass on
+
+“I used one and distance. For $r<p$ I know $q>p-r$ and $q\,m(c)<r$.
+So $X(c-b)<r/[3(p-r)]$.”
+
+Try the two inequalities alone with $p=1$, $r=3/4$, $q=3/10$ and
+$X(c-b)=2$. The errors are $7/10$ and $3/10$. The claimed upper bound
+is $1$. Every distance at least $1/3$ gives the same second reply.
+At $r=p/2$, however, $q>p-r=r$ and the cap would violate the strict
+error bound. These numbers test the inference without assuming a
+fluid realization.
