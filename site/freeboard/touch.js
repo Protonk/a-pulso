@@ -50,9 +50,9 @@ function plan(pool, along, request) {
   return { start, end, target: dir * target, gain };
 }
 
-// Choose the axis of the first sweep. The transverse sweep can carry
-// the response one cell to either side. Read all three after the tick.
-export function touch(pool, proposed, {
+// Read and calibrate before advancing. A strip is named by the station
+// behind it, so a second station can supply the comparison in the same tick.
+export function prepareTouch(pool, proposed, {
   i = 163, j = 48, axis = 'y', quantum = 1e-13, allowance = 1e-14,
 } = {}) {
   const x = axis === 'x';
@@ -74,23 +74,34 @@ export function touch(pool, proposed, {
   const limit = (x ? NX : NY) * DX;
   requireTest(Math.min(start, end) > 0 && Math.max(start, end) < limit, 'The stroke must fit inside the pool');
 
-  function strip(withTouch) {
-    const p = fork(pool);
-    if (withTouch) {
-      p.hand.feed(p.time, x ? start : fixed, x ? fixed : start, true);
-      p.hand.feed(p.time + p.tickSeconds, x ? end : fixed, x ? fixed : end);
-    }
-    p.step();
+  function feed(p) {
+    p.hand.feed(p.time, x ? start : fixed, x ? fixed : start, true);
+    p.hand.feed(p.time + p.tickSeconds, x ? end : fixed, x ? fixed : end);
+  }
+  function strip(p, station = n) {
     requireTest(!p.hand.clipped && p.dt === p.tickSeconds,
       'The stroke clipped or the tick subdivided. No reading from this trial');
-    return [next - side, next, next + side].map(k => meter(p.h[k]));
+    const forward = station + (x ? 1 : NX);
+    return [forward - side, forward, forward + side].map(k => meter(p.h[k]));
   }
-  const tolerance = quantum / 2 + allowance;
-  const record = { h, H, m, still: strip(false), touched: strip(true),
-    target, gain, ratio: pool.tickSeconds / DX,
-    depthError: tolerance, meanError: tolerance, riseError: 6 * tolerance };
-  const result = decodeTouch(record);
-  const miss = Math.abs(proposed - result.s);
-  return { record, ...result, missLow: Math.max(0, miss - result.error), missHigh: miss + result.error,
-    proposedBound: price(tolerance, miss + result.error) };
+  function report(still, touched) {
+    const tolerance = quantum / 2 + allowance;
+    const record = { h, H, m, still, touched, target, gain, ratio: pool.tickSeconds / DX,
+      depthError: tolerance, meanError: tolerance, riseError: 6 * tolerance };
+    const result = decodeTouch(record);
+    const miss = Math.abs(proposed - result.s);
+    return { record, ...result, missLow: Math.max(0, miss - result.error), missHigh: miss + result.error,
+      proposedBound: price(tolerance, miss + result.error) };
+  }
+  return { feed, strip, report };
+}
+
+// The original two-copy experiment leaves the source pool alone.
+export function touch(pool, proposed, options) {
+  const test = prepareTouch(pool, proposed, options);
+  const still = fork(pool), touched = fork(pool);
+  test.feed(touched);
+  still.step();
+  touched.step();
+  return test.report(test.strip(still), test.strip(touched));
 }
