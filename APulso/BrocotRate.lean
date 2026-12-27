@@ -61,11 +61,11 @@ theorem read_meter (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (v : State) 
     norm_smul,mul_pow,
     Real.norm_eq_abs,sq_abs,Real.sq_sqrt (hw k).1]
 
-private def mild (u : State) : MildState.State :=
+def mild (u : State) : MildState.State :=
   ⟨hilbert3 u, MildState.even_weight (fun k => length k ^ 3)
     (fun k => by rw [MildState.length_neg]) u.property.1⟩
 
-private theorem raw_mild (u : State) : MildState.raw (mild u) = u.val := by
+theorem raw_mild (u : State) : MildState.raw (mild u) = u.val := by
   funext k
   change (length k ^ 3)⁻¹ • (length k ^ 3 • u.val k) = _
   by_cases hk : k = 0

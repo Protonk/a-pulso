@@ -156,13 +156,14 @@ private theorem low_visit (hb : 0 ≤ b) (bt : b ≤ t)
   unfold energy at cheap
   linarith only [lower,bal,wide,cheap,bt]
 
-/-- A deterministic schedule. The multiplier in the rate test can be
-any fixed multiple of N, on every sufficiently late interval. -/
-theorem late_rise (stop : PeriodicIVP.flow.limit a = some H)
+/-- Stop the observation at the first crossing after the low visit.
+This keeps the squared slope at the witness below the test level. -/
+theorem late_rise_below (stop : PeriodicIVP.flow.limit a = some H)
     (M : ℝ) (hM : 0 < M) :
     ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
       s ∈ (flowPrefix a).attained ∧
         let u := PeriodicIVP.flow.value a s
+        slopeSize u < (N:ℝ)/16384 ∧
         M * N * (1 + slopeSize u) < production u - loss u := by
   obtain ⟨hp,past,_⟩ := (endpoint_iff a H).mp stop
   filter_upwards [eventually_ge_atTop 4, opening_late hp,
@@ -173,11 +174,37 @@ theorem late_rise (stop : PeriodicIVP.flow.limit a = some H)
   have big := last_large stop (by omega : 0 < n) live.1
   obtain ⟨b,hb,small⟩ := low_visit h0 lt.le live wide
     (p _ ⟨le_rfl,lt.trans last⟩ _ ⟨lt.le,last⟩)
-  have cheap := (lt_div_iff₀ hM).mp (q b ⟨hb.1,hb.2.trans_lt last⟩ _ ⟨hb.2,last⟩)
+  let Y := fun t => slopeSize (PeriodicIVP.flow.value a t)
+  have c : ContinuousOn Y (Icc b (start H n)) :=
+    ((sobolev_path _ a (by decide : 1 ≤ 3) live.1 live.2).pow 2).mono
+      (Icc_subset_Icc_left (h0.trans hb.1))
+  have closed := c.upperSemicontinuousOn.isCompact_inter_preimage_Ici
+    isCompact_Icc ((n:ℝ)/16384)
+  obtain ⟨t,first⟩ := closed.exists_isLeast ⟨_,right_mem_Icc.mpr hb.2,big.le⟩
+  obtain ⟨⟨bt,lastT⟩,high⟩ := first.1
+  change (n:ℝ)/16384 ≤ Y t at high
+  have cheap := (lt_div_iff₀ hM).mp (q b ⟨hb.1,hb.2.trans_lt last⟩ t ⟨bt,lastT.trans_lt last⟩)
   have save := mul_le_mul_of_nonneg_left cheap.le (Nat.cast_nonneg (α := ℝ) n)
-  obtain ⟨s,hs,rise⟩ := rate_witness (h0.trans hb.1) hb.2 live (M*n)
-    (by linarith only [big,small,save])
-  exact ⟨s,⟨hb.1.trans hs.1,hs.2⟩,past ⟨h0.trans (hb.1.trans hs.1),hs.2.trans last⟩,rise⟩
+  have ltLive := past (show t ∈ Ico 0 H from
+    ⟨(h0.trans hb.1).trans bt,lastT.trans_lt last⟩)
+  unfold Y at high
+  obtain ⟨s,hs,rise⟩ := rate_witness (h0.trans hb.1) bt ltLive (M*n)
+    (by linarith only [high,small,save])
+  have st := hs.2.trans_le lastT
+  refine ⟨s,⟨hb.1.trans hs.1,st⟩,past ⟨h0.trans (hb.1.trans hs.1),st.trans last⟩,?_,rise⟩
+  exact lt_of_not_ge fun h => hs.2.not_ge (first.2 ⟨⟨hs.1,st.le⟩,h⟩)
+
+/-- A deterministic schedule. The multiplier in the rate test can be
+any fixed multiple of N, on every sufficiently late interval. -/
+theorem late_rise (stop : PeriodicIVP.flow.limit a = some H)
+    (M : ℝ) (hM : 0 < M) :
+    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
+      s ∈ (flowPrefix a).attained ∧
+        let u := PeriodicIVP.flow.value a s
+        M * N * (1 + slopeSize u) < production u - loss u := by
+  filter_upwards [late_rise_below stop M hM] with _ h
+  obtain ⟨s,hs,live,_,rise⟩ := h
+  exact ⟨s,hs,live,rise⟩
 
 end
 end APulso.Brocot
