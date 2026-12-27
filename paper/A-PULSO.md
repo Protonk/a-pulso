@@ -48,10 +48,9 @@ the velocity there?
 We give conditions for reaching the observation, estimates for
 the change in the reading and a construction by discrete kicks.
 We then ask which of the answers survive the loss of the original
-history. We follow particles after two velocity fields agree and
-ask how much of a movie recovers their positions. Finally we
-let a wave change another part of the fluid and measure what
-comes back.
+history. We follow marked particles and measure what comes
+back to a wave that disturbs the fluid. Finally we recover the
+unforced lifetime reading from forced runs alone.
 
 §1.1 The question at a clock
 
@@ -74,6 +73,8 @@ comes back.
 §1.10 Half a movie and one height
 
 §1.11 Playing a flow back to itself
+
+§1.12 The unforced reading from forced runs
 
 ### 1.1. The question at a clock
 
@@ -4475,6 +4476,316 @@ Playing it back removed the ability of $O$ to respond to $E$.
 The growth we have proved is over a finite interval. It requires
 neither a continuing supply of energy nor a claim about
 instability at large times.
+
+### 1.12. The unforced reading from forced runs
+
+#### 1.12.1. Keep the force and change the motion past it
+
+Can we recover $G(a)$ without ever switching the force off?
+We will use only the accumulated action of forced motions and
+the record of which dates they reached.
+
+Fix a state-valued force $g$ continuous in $H^5$ on $[0,\infty)$
+with $\int_0^\infty X(g(s))\,ds<\infty$, where $X=W_{-1}$.
+Choose $e\in\mathbb R^3$ with $k\cdot e\ne0$ for every nonzero
+integer row. Set
+$$
+ b(t)=\lambda t^2e,\qquad g_\lambda(t,x)=g(t,x+b(t)).
+$$
+The frame starts at rest. Its acceleration is constant.
+The force has exactly its old size $X(g(t))$ at every date.
+In §1.12.9 we return to the original force pattern by allowing
+a spatial mean velocity and an affine part of the pressure.
+
+**Claim.** Given $\varepsilon>0$, for all sufficiently large
+$\lambda$ we have
+$$
+ \big|T^{g_\lambda}_{0,t}\phi(a)-K_t\phi(a)\big|<\varepsilon
+ \tag{10}
+$$
+for **every** state $a$, date $t\ge0$ and stable test $\phi$.
+The two sides of the comparison use the forced and unforced
+discounts respectively (§1.3.18 and §1.2.5). If either endpoint
+is missing, the estimate uses zero for its reply.
+
+The order of choice matters. After fixing the acceleration we
+can choose a date and ask whether its two endpoints are close.
+We can even choose the test after seeing one of them.
+The comparison takes place in the moving frame.
+
+#### 1.12.2. Integrate one row before taking its size
+
+We can take $e=(1,r,r^2)$. Each nonzero integer row rules out
+at most two real numbers $r$, so countably many exclusions suffice.
+
+Fix $H\ge0$ and put $P(t)=\int_0^t g_\lambda(s)\,ds$ on
+$[0,H]$. Translation multiplies row $k$ by a phase, preserving
+all its norms. It acts continuously in $H^5$, as we see by
+first truncating the series of a fixed state, then using the
+isometry to vary the state. For $k\ne0$ write $c=k\cdot e$.
+Then
+$$
+ P_k(t)=\int_0^{t^2} e^{i\lambda c y}
+             \frac{g_k(\sqrt y)}{2\sqrt y}\,dy .
+$$
+The apparent singularity costs at most
+$\sqrt d\,\sup_{[0,H]}|g_k|$ on $0<y<d$. Away from zero,
+approximate the continuous factor by a step function in
+integral norm. The integral of the exponential on any piece
+has modulus at most $2/(\lambda |c|)$ for $\lambda>0$.
+This also holds on a piece cut short at $t^2$. Hence each
+$P_k$ tends to zero uniformly in $t$.
+
+Put $M=H\sup_{[0,H]}\|g\|_5$. Since $\|P(t)\|_5\le M$,
+each $|k|\,|P_k(t)|$ is bounded by $M|k|^{-4}$.
+These bounds sum by §1.1.4. Discard a common small tail and
+apply the row estimate on the remaining finite set. We have
+proved
+$$
+ \sup_{0\le t\le H}W_1(P(t))\longrightarrow0 .
+$$
+This also bounds $W_0(P)$ and $X(P)$. We used no common lower
+bound on the nonzero frequencies $|c|$.
+
+#### 1.12.3. Subtract the accumulated impulse
+
+Let $u$ be any arc from $a$ under $g_\lambda$ that reaches
+$t\le H$. Suppose $W_1(P)\le\delta$ throughout $[0,H]$, with
+$0<\delta\le2$. Put
+$$
+ Y=u-P,\qquad m=W_0(Y),\qquad p(s)=q_Y(0,s).
+$$
+Unlike a bound on the applied force, the bound on its primitive
+allows cancellation over time. As in §1.3.13 the subtraction
+removes the force from the derivative. The residual of $Y$
+is $\mathcal N(u)-\mathcal N(Y)$. Expand about $Y$ using
+$u=Y+P$. The paired product estimate of §1.1.4 gives
+$$
+ \begin{aligned}
+ X(\mathcal N(u)-\mathcal N(Y))
+ &\le W_1(P)+mW_0(P)+\tfrac12 W_0(P)^2\\
+ &\le\delta(2+\delta/2+m^2)=R(m).
+ \end{aligned}
+$$
+
+There is no bound on $m$ common to all initial states. But
+$p'=-m^2p$ gives $\int_0^t pm^2=1-p(t)\le1$. Hence
+$$
+ \int_0^t pR(m)\le\delta\big((2+\delta/2)t+1\big)=E(t).
+$$
+Since $Y(0)=a$, the residual comparison (3) in §1.2.5 yields
+$$
+ |p(t)\phi(Y(t))-K_t\phi(a)|\le 3E(t)
+$$
+for every stable $\phi$. It is the discount of the corrected
+path that paid for its large mass. We still have to restore
+the actual discount.
+
+#### 1.12.4. Restore the discount
+
+Write $M=W_0(u)$ and $q(s)=q_u(0,s)$. The masses satisfy
+$|M-m|\le\delta$. In particular,
+$$
+ M^2-m^2\le2m\delta+\delta^2\le R(m),
+$$
+since $2m\le1+m^2$ and $\delta\le2$. Interchanging $m,M$
+gives the other bound with $R(M)$.
+
+Let $D=\int_0^t(M^2-m^2)$. The tangent inequality
+$1-e^{-D}\le D$ and the decrease of $p$ give
+$$
+ \begin{aligned}
+ p(t)-q(t)&\le p(t)D\le p(t)\int_0^t R(m)\\
+           &\le\int_0^t pR(m)\le E(t).
+ \end{aligned}
+$$
+Use $q'=-M^2q$ in the same argument with the roles exchanged.
+Thus $|p(t)-q(t)|\le E(t)$.
+
+The change in the terminal test costs at most $3X(P(t))$.
+Both the test and the discount are at most one. Adding the
+two costs to §1.12.3 gives
+$$
+ |q(t)\phi(u(t))-K_t\phi(a)|
+ \le 4E(t)+3\delta\le\delta(12H+7).
+$$
+For any prescribed error $r>0$, take
+$\delta=\min(2,r/(12H+7))$ and use §1.12.2.
+One choice of acceleration now works on every **attained**
+prefix through $H$, for every starting state and every stable
+test.
+
+#### 1.12.5. Choose one cut for every later observation
+
+Choose $H$ from the force alone once $\varepsilon$ is given,
+so that $3\int_H^\infty X(g(s))\,ds\le\varepsilon/3$.
+Use §1.12.4 with $r=\varepsilon/3$.
+
+Suppose $u$ reaches $t\ge H$ and abbreviate $q_u(0,s)$
+to $q(s)$. We would like to use the estimate ending at $H$,
+but the question concerns time $t$. Ask at $H$ for the
+unforced wait of length $t-H$ followed by $\phi$.
+This test $K_{t-H}\phi$ is stable by §1.2.6, and
+$K_H K_{t-H}\phi=K_t\phi$ by restart, including failure.
+Thus
+$$
+ |q(H)K_{t-H}\phi(u(H))-K_t\phi(a)|\le\varepsilon/3 .
+$$
+
+On the remaining interval use the actual forced arc, with
+clock reset at $H$, as reference for (3). Its residual is
+just $g_\lambda$. Multiply by $q(H)$, use multiplication
+of discounts and bound each discount by one. This gives
+$$
+ \begin{aligned}
+ &|q(t)\phi(u(t))-q(H)K_{t-H}\phi(u(H))|\\
+ &\qquad\le 3\int_H^t X(g_\lambda(s))\,ds
+       =3\int_H^t X(g(s))\,ds\le\varepsilon/3 .
+ \end{aligned}
+$$
+We have a price $2\varepsilon/3$ on every attained prefix,
+however late it ends. The potentially long wait cost us
+nothing in the stability constant of the earlier test.
+
+#### 1.12.6. What if the forced path stops early?
+
+Fix the requested date $t$ and test $\phi$. Put
+$A=K_t\phi(a)$ and $d=2\varepsilon/3$. If the forced
+endpoint is missing and $A\le d$, (10) already holds.
+
+Suppose instead that $A>d$. At every attained $s\le t$
+repeat the question of §1.12.5 with the cut at $s$.
+Apply the estimate for attained prefixes to $K_{t-s}\phi$.
+Since this test takes values in $[0,1]$,
+$$
+ q_u(0,s)\ \ge\ q_u(0,s)K_{t-s}\phi(u(s))
+ \ \ge\ A-d>0 .
+$$
+This is the common lower bound required by §1.3.16.
+The translated force is continuous in $H^5$ on $[0,t]$.
+Consequently the forced arc reaches $t$, proving (10) in
+all cases.
+
+**One path for all dates.** Fix $\eta>0$. Choose the
+acceleration in (10) for error $\eta/2$. For $G(a)\ge\eta$
+use $\phi=G$. Restart gives $K_tG(a)=G(a)$, so every
+date is reached and
+$$
+ q_u(0,t)G(u(t))\ge G(a)-\eta/2>0 .
+$$
+There is a single global arc. At each $t$ take the endpoint
+of a witness on $[0,t]$. By uniqueness (§1.3.5) these
+values agree on every $[0,H]$ with the witness for $H$.
+Thus they form an arc there. We have both a global forced
+run and a global unforced future available at every release.
+
+#### 1.12.7. Test the distance to the answer
+
+What does (10) tell us about the velocities? Fix
+$\eta,\alpha>0$ and choose the error in (10) to be
+$$
+ r=\min\{\alpha,\eta\min(1,\alpha)\}.
+$$
+Take **any** unforced coast attaining $t$ with discount
+$p=e^{-I_a(t)}\ge\eta$. Test with one. The forced reply
+is greater than $p-r\ge0$, so it comes from an actual
+endpoint $c=u(t)$ with discount $q$ and $|q-p|<\alpha$.
+
+Now choose the test using this very endpoint,
+$$
+ \phi_c(v)=\min\{1,3X(v-c)\}.
+$$
+The triangle inequality and truncation give stability. The
+forced reply is exactly zero. This time we know why. The
+endpoint exists and the test vanishes there. Therefore
+$$
+ p\min\{1,3X(S_ta-c)\}<r\le p\min(1,\alpha).
+$$
+It follows that $3X(S_ta-c)<\alpha$. The discount bound
+is required only up to the date in question. The estimate
+uses no assumption about the unforced future beyond it.
+
+We can also choose a whole program $C$ of subsequent kicks
+and coasts. By §1.2.6 its final discounted reading $J_C$ is
+stable. Equation (10) therefore controls the replies to all
+such continuations at once, with the discounts from the
+original starting time included.
+
+#### 1.12.8. Recover the lifetime reading
+
+For the fixed input $g$ and direction $e$, record just
+$$
+ F_\lambda(a)=\inf_{t\ge0}T^{g_\lambda}_{0,t}1(a).
+$$
+An unattained date contributes zero. On a global run we
+are taking the infimum of the discounts of that run.
+
+The corresponding unforced infimum is $G(a)$. Indeed
+$K_t1(a)\ge K_tG(a)=G(a)$ at every date. Restricting to
+attained dates gives precisely the discounts defining $G(a)$.
+Apply (10) to one with error $\varepsilon/2$ and take
+infima. For all sufficiently large $\lambda$,
+$$
+ |F_\lambda(a)-G(a)|<\varepsilon
+ \qquad\text{for every }a .
+$$
+The experiment uses no fresh reading as input. It uses the
+whole half-line of observations, with no finite cutoff assumed.
+
+**A criterion.** Fix $a$. Its unforced motion lasts forever
+exactly when there is a single $\eta>0$ such that, for
+arbitrarily large $\lambda$, a global run under $g_\lambda$
+from $a$ has $q_u(0,t)\ge\eta$ for all $t\ge0$.
+
+Indeed if $G(a)>0$, §1.12.6 gives the floor $G(a)/2$ for
+all sufficiently large $\lambda$. Conversely a common floor
+gives $F_\lambda(a)\ge\eta$ along arbitrarily large
+$\lambda$, hence $G(a)\ge\eta$. Use §1.1.2 in both directions.
+
+At $G(a)=0$ this excludes a common positive floor. It leaves
+open whether a particular accelerated run lasts forever.
+
+#### 1.12.9. Return to the laboratory
+
+Let $u$ be the global arc of §1.12.6. Return to the original
+spatial coordinates by writing the laboratory velocity as
+$m(t)+v(t,x)$, where
+$$
+ m(t)=2\lambda t e,\qquad v(t,x)=u(t,x-b(t)).
+$$
+Both $b$ and $m$ vanish at zero. The fluctuation $v$ takes
+state values and is continuous in $H^3$ by the translation
+argument of §1.12.2.
+
+Row $k$ acquires the factor $e^{-ik\cdot b(t)}$. The same
+factor multiplies $\mathcal N(u)_k$, since in each product
+the two row indices add to $k$ and projection acts row by
+row. The force loses its phase. Differentiating the factor
+gives exactly the transport by the mean,
+$$
+ \partial_t^+ v_k=\mathcal N(v)_k+g_k-i(k\cdot m)v_k .
+$$
+
+The projected equation already accounts for periodic pressure.
+Allow a spatially uniform force $h(t)$ in addition to $g$.
+For the mean equation take the affine pressure on the cover
+$$
+ p_{\rm aff}(t,x)=(h(t)-2\lambda e)\cdot x .
+$$
+Then $m'=h-\nabla p_{\rm aff}$. In particular, with $h=0$
+the acceleration comes entirely from that pressure gradient.
+
+Translation preserves every row length, so the laboratory
+fluctuation has $q_v(0,t)=q_u(0,t)$. For $G(a)\ge\eta$ and
+the choice of §1.12.6 this is at least $\eta/2$ for every
+$t\ge0$. The spatial mean is excluded from this measurement.
+
+This proves the mean balance and the projected row equations
+with the original force. Requiring periodic pressure would
+remove the free choice of this gradient. The velocity
+comparison in §1.12.7 concerns $u$ in the moving frame.
+We assert neither convergence at fixed laboratory points nor
+joint smoothness of a reconstructed velocity and pressure.
 
 ## 2. Freeboard and the library
 

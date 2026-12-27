@@ -64,6 +64,14 @@ its opening amplitude with no further input. In `APulso.Trip`,
 `live_vs_recorded` compares the two experiments and `amplification`
 gives the finite gain. Neither theorem truncates the dynamics.
 
+§1.12 recovers the unforced lifetime reading from runs in which
+the force stays on. Read §1.12.1 for the experiment and §1.12.8 for
+the criterion. The same acceleration works for every initial state,
+clock and stable test once an accuracy is fixed. §1.12.9 returns
+to the original force pattern, allowing an affine part of the
+pressure. The [scope note](../docs/acceleration.md) explains which
+parts of the smooth periodic problem remain outside these statements.
+
 §§2.1–2 start with a returning wave and a hoop. The [stroke
 sweep](../examples/freeboard/check.mjs) measures the spill as the
 return stroke moves in time. The [toys guide](../examples/freeboard/toys.md)
@@ -202,6 +210,11 @@ claims with their formal statements still requires reading both.
 | §1.11.6–7 Strict comparison | [Spectrum](../APulso/TripSpectrum.lean), [dissipation](../APulso/TripBalance.lean), [phase](../APulso/TripPhase.lean), [comparison](../APulso/TripComparison.lean) | `weighted_strict` requires only one occupied higher row at one time. `kick_real` and `signed` convert a quadratic estimate to a signed comparison. |
 | §1.11.8–9 Energy of the change | [Transfer](../APulso/TripTransfer.lean), [shear load](../APulso/TripLoad.lean), [work](../APulso/TripWork.lean) | `a_transfer` and `b_transfer` retain the full quadratic remainder. `work_rate` uses `shear_load` to bound the rate of change of the squared distance from the unedited shear. |
 | §1.11.10–11 A finite gain | [Errors](../APulso/TripError.lean), [comparison](../APulso/TripGain.lean), [conclusion](../APulso/TripBounds.lean) | `gain_rates` supplies both inequalities to `gain`. `amplification` applies to either direction of the kick. |
+| §1.12.1–2 One direction and all stopping times | [Translation](../APulso/FrameSpatial.lean), [one row](../APulso/Quadratic.lean), [summation](../APulso/FrameTail.lean), [primitive](../APulso/FrameInput.lean) | `Frame.exists_direction` avoids every resonance. `Frame.input_small` controls every prefix up to the chosen cut. |
+| §1.12.3–4 Correct the path and restore the discount | [Residual](../APulso/Impulse.lean), [discount](../APulso/ImpulseDiscount.lean), [endpoint](../APulso/ImpulseValue.lean), [window](../APulso/FrameWindow.lean) | `Arc.impulse_test_value` applies to any small primitive. `Frame.test_window` uses it for a translated force. |
+| §1.12.5–6 All clocks, including failure | [Suffix](../APulso/UniformTail.lean), [missing endpoint](../APulso/UniformClock.lean), [one arc](../APulso/GlobalArc.lean), [all clocks](../APulso/FrameGlobal.lean) | `Frame.uniform_test` allows the question to follow the acceleration. `Frame.global_above` gives a single path with positive switch-off readings. |
+| §1.12.7–8 Test the velocity or just the discount | [Distance test](../APulso/TestDistance.lean), [tracking](../APulso/FrameTracking.lean), [criterion](../APulso/FrameFloor.lean) | `Frame.tracking` needs only the unforced discount up to the observation. `Frame.positive_iff_floor` needs one common floor across arbitrarily large accelerations. |
+| §1.12.9 The original force | [Translation of the vector field](../APulso/FrameCovariance.lean), [mean and fluctuation](../APulso/FrameBalance.lean) | Inspect `Frame.LabMotion` before `Frame.global_lab`. The measured action excludes the mean. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

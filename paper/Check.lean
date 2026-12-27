@@ -750,6 +750,68 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Trip.gain
 #check APulso.Trip.amplification
 
+-- §1.12.1. Keep the force and change the motion past it
+#check APulso.Frame.moving
+#check APulso.Frame.moving_mode
+#check APulso.Frame.moving_velocity
+#check APulso.Frame.moving_size
+#check APulso.Frame.uniform_test
+
+-- §1.12.2. Integrate one row before taking its size
+#check APulso.Frame.exists_direction
+#check APulso.Frame.moving_continuous
+#check APulso.quadratic_uniform
+#check APulso.Frame.uniform_moment
+#check APulso.Frame.impulse_small
+#check APulso.Frame.input_small
+
+-- §1.12.3. Subtract the accumulated impulse
+#check APulso.impulseRate
+#check APulso.impulse_integral
+#check APulso.Arc.impulse_test
+
+-- §1.12.4. Restore the discount
+#check APulso.impulse_discount
+#check APulso.Arc.impulse_test_value
+#check APulso.Frame.test_window
+
+-- §1.12.5. Choose one cut for every later observation
+#check APulso.coastValue_split
+#check APulso.Arc.coast_cost
+#check APulso.Arc.late_test
+#check APulso.small_tail
+#check APulso.extend_test_window
+
+-- §1.12.6. What if the forced path stops early?
+#check APulso.forced_test_of_prefixes
+#check APulso.coastValue_observable
+#check APulso.Frame.uniform_value
+#check APulso.GlobalArc
+#check APulso.globalArc_of_prefixes
+#check APulso.Frame.global_above
+
+-- §1.12.7. Test the distance to the answer
+#check APulso.deficit
+#check APulso.stable_deficit
+#check APulso.Frame.tracking
+#check APulso.Frame.uniform_payoff
+
+-- §1.12.8. Recover the lifetime reading
+#check APulso.Frame.floorValue
+#check APulso.Frame.uniform_floor
+#check APulso.Frame.positive_iff_floor
+
+-- §1.12.9. Return to the laboratory
+#check APulso.Frame.moving_continuous3
+#check APulso.Frame.moving_field
+#check APulso.Frame.drift
+#check APulso.Frame.affinePressure
+#check APulso.Frame.LabMotion
+#check APulso.Frame.balance
+#check APulso.Frame.laboratory
+#check APulso.Frame.moving_weight
+#check APulso.Frame.global_lab
+
 -- §2.2. Reconstruct the surface velocity from two layer averages
 #check Water.surface_eq
 #check Water.surface_detects

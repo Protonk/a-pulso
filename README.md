@@ -8,7 +8,7 @@ A pulso is a paper and a Lean proof library about the forced three-dimensional N
 
 *A pulso: What if we turned the force off?* first asks whether the forced motion reaches the chosen time. If it does, the velocity there starts a new, unforced motion. [Toromi](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592) assigns that velocity a number $G$ between zero and one. It is positive exactly when the unforced strong solution lasts forever.
 
-We give conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. We also ask what a velocity history can tell us about the particles. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
+We give conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. In §1.12 we recover $G$ from [forced runs alone](docs/acceleration.md) by varying a spatially uniform acceleration. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
 
 ## Freeboard
 

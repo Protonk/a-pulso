@@ -91,6 +91,8 @@ of the paper.
 | §1.8 What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
 | §1.9 Tracer velocities at release | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. Construct the two pulses giving identical velocities and a prescribed permanent height difference. |
 | §1.10 Half a movie and one height | Recover a frame by reflection, characterize the displacement missing from a speed record and choose a marker when the earlier displacement is bounded. |
+| §1.11 Playing a flow back to itself | Compare a participating wave with a recording. Identify the transfer out and back and the finite gain. |
+| §1.12 The unforced reading from forced runs | Choose one constant acceleration before the state, date and test. Recover the unforced reading from the infimum over all dates. State the mean and projected equations separately and keep the affine pressure explicit. |
 
 In §1.3 prove the price inequality on an arbitrary **already
 attained prefix**. Obtain a common positive lower bound on its weight
@@ -151,7 +153,7 @@ fixed horizon also remains open. Neither is a premise of this draft.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all eleven proof groups.
+The [importing client](paper/Check.lean) follows all twelve proof groups.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 

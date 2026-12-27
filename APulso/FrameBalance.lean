@@ -70,20 +70,34 @@ theorem laboratory (e : Point) (L : ℝ) {g u : ℝ → State}
     Complex.exp_zero, one_smul]
   simp only [neg_mul, neg_smul, mul_smul, sub_eq_add_neg]
 
+/-- The laboratory measurement uses only the fluctuation. -/
+theorem moving_weight (e : Point) (L : ℝ) (u : ℝ → State) (s t : ℝ) :
+    arcWeight (moving e L u) s t = arcWeight u s t := by
+  have same (r : ℝ) : wiener (moving e L u r).val = wiener (u r).val := by
+    apply tsum_congr
+    intro k
+    rw [moving_mode, norm_smul, Complex.norm_exp_I_mul_ofReal, one_mul]
+  simp only [arcWeight, same]
+
 theorem global_lab (e : Point) (hne : ∀ k : Lattice, k ≠ 0 → rate e k ≠ 0)
     {g : ℝ → State} (cg : ContinuousOn (fun x => hilbert5 (g x)) (Ici 0))
     (fin : IntegrableOn (fun r => minusOne (g r).val) (Ici 0))
     (η : ℝ) (hη : 0 < η) :
     ∀ᶠ L : ℝ in atTop, ∀ a : State, η ≤ observable a →
       ∃ v : ℝ → State, v 0 = a ∧ drift e L 0 = 0 ∧
+        (∀ t : ℝ, 0 ≤ t → η/2 ≤ arcWeight v 0 t) ∧
         ∀ h : ℝ → Point, LabMotion v (drift e L) (affinePressure e L h) g h := by
   filter_upwards [global_above e hne cg fin η hη] with L ok
   intro a high
-  obtain ⟨u,init,run,_⟩ := ok a high
-  refine ⟨moving e (-L) u, ?_, by simp [drift], laboratory e L run⟩
-  apply Subtype.ext
-  funext k
-  simp [moving_mode,init]
+  obtain ⟨u,init,run,low⟩ := ok a high
+  refine ⟨moving e (-L) u, ?_, by simp [drift], ?_, laboratory e L run⟩
+  · apply Subtype.ext
+    funext k
+    simp [moving_mode,init]
+  intro t ht
+  rw [moving_weight]
+  exact (show η/2 ≤ observable a - η/2 by linarith only [high]).trans
+    ((low t ht).trans (mul_le_of_le_one_right (arcWeight_pos _ _ _).le (G_le_one _)))
 
 end
 end APulso.Frame
