@@ -4861,9 +4861,9 @@ The times are seconds on the pool clock. We have paused that
 clock and saved a reading at the centre of the red bead. Take
 the direction the motor drove it as forward.
 
-In metres per second, the upper half averages $+0.038$
-(`red.upper`) and the lower half $+0.399$ (`red.lower`).
-The reconstructed surface velocity is $-0.258$ (`red.surface`).
+At that spot the upper half of the water column averages $+0.038$ m/s
+(`red.upper`) and the lower half $+0.399$ m/s (`red.lower`).
+The reconstructed surface velocity is $-0.258$ m/s (`red.surface`).
 
 Both halves are moving forward on average. The surface there
 runs back. Which way will the hoop turn when we release the
@@ -4898,8 +4898,8 @@ How could the surface run backwards when both layers were
 moving forward?
 
 Freeboard keeps two averages of horizontal velocity at each
-place. It fits a curve through the depth whose averages over
-the two halves match those numbers. The value of the curve
+place, one for each half of the water column. At a given depth,
+the two averages determine the curve Freeboard fits. Its value
 at the top gives the surface reading. A thin region near the
 top can run against the average of the whole upper half.
 
