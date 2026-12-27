@@ -48,9 +48,10 @@ the velocity there?
 We give conditions for reaching the observation, estimates for
 the change in the reading and a construction by discrete kicks.
 We then ask which of the answers survive the loss of the original
-history. In the last two groups we follow the particles, even
-after two velocity fields agree, and ask how much of a movie
-we need to recover their positions.
+history. We follow particles after two velocity fields agree and
+ask how much of a movie recovers their positions. Finally we
+let a wave change another part of the fluid and measure what
+comes back.
 
 §1.1 The question at a clock
 
@@ -71,6 +72,8 @@ we need to recover their positions.
 §1.9 Two threads and their velocities at release
 
 §1.10 Half a movie and one height
+
+§1.11 Playing a flow back to itself
 
 ### 1.1. The question at a clock
 
@@ -4021,6 +4024,421 @@ moving the marker towards $\pi/2$ compresses the possible
 readings into one semicircle. The factor $2M/\pi$ is the
 exact price of that compression.
 
+### 1.11. Playing a flow back to itself
+
+#### 1.11.1. Replace a participant by its recording
+
+In §1.7.1 the horizontal flow transports the vertical velocity
+and can continue as if nothing had happened. Can we find a flow
+in which the transported change comes back to the wave that made it?
+
+Use the two planar waves
+$$
+ X=e_x\cos(2y),\qquad Y=e_y\cos x .
+$$
+Record the unforced motion from $AX$ for a real amplitude $A$.
+Give it the kick $\varepsilon Y$ at time zero. In one experiment
+let the whole fluid evolve. In the other prescribe the recorded
+motion of the part containing $X$, down to its last Fourier row.
+We specify the two parts in §1.11.3.
+
+Read the signed amplitude of the kick in any velocity $v$ by
+$$
+ a(v)=2\operatorname{Re}\widehat v_y(1,0,0).
+$$
+Call the live answer $a(t)$ and the answer in playback
+$a_{\rm rec}(t)$. They start at
+$\varepsilon$ with the same derivative $-\varepsilon$. We shall
+prove that for $A\varepsilon\ne0$ the live wave keeps its sign and
+$$
+ |a(t)|>|a_{\rm rec}(t)|=|\varepsilon|e^{-t}
+ \qquad(t>0).
+$$
+There is room here for both amplitudes to fall. We will also show
+that for $A=20$ and $0<|\varepsilon|\le10^{-3}$,
+$$
+ |a(1/8)|>\tfrac{11}{10}|\varepsilon|.
+$$
+The shear and the kick are supplied at zero. What the fluid
+has to produce for itself is the route back. We shall measure
+the force on the original wave from the changed part containing
+$X$, then control the other interactions without truncating
+the motion.
+
+#### 1.11.2. Every planar coast lasts forever
+
+Let $v$ be any planar state and $u(t)=S_t v$. Work first on an
+attained prefix. By §1.7.1 the motion stays planar. The kinetic
+energy and enstrophy laws in our norm convention reduce to
+$$
+ (\|u\|_0^2)'=-2\|u\|_1^2,\qquad
+ (\|u\|_1^2)'=-2\|u\|_2^2 .
+$$
+For the first law the transport term has zero work. For the
+second, Toromi's enstrophy identity has a cubic term in the
+velocity gradient $M$. Here
+$$
+ M=\begin{pmatrix}p&q&0\\ r&-p&0\\0&0&0\end{pmatrix},
+ \qquad \sum_{i,j,l}M_{ij}M_{lj}M_{il}=0 .
+$$
+The third row and column vanish by planarity, the trace by
+incompressibility. The cancellation follows by multiplication.
+
+By §1.1.4 we may use $W_0(u)\le8\|u\|_2$. On every such prefix
+$$
+ \int_0^t W_0(u(s))^2\,ds
+ \le 32\big(\|v\|_1^2-\|u(t)\|_1^2\big)
+ \le 32\|v\|_1^2 .
+$$
+The bound is independent of the prefix. The continuation law
+of §1.1.2 gives a global coast. This also supplies the positivity
+hypothesis on planar states used in §1.7.
+
+In particular the live motion $u=S_t(AX+\varepsilon Y)$ reaches
+every finite date. Every fresh unforced start along it has
+positive $G$. The comparison in §1.11.1 concerns a single
+velocity component and gives no ordering of fresh readings.
+
+#### 1.11.3. Two parts of one fluid
+
+Translation by $\pi$ in $y$ fixes the initial data. Its multiplier
+$(-1)^{k_y}$ commutes with diffusion and respects convolution
+because keys add. Uniqueness preserves this symmetry. Thus every
+occupied key has the form $(m,2j,0)$. Suppress the last index.
+
+Write $u=E+O$ by keeping the rows with $j$ even in $E$ and
+those with $j$ odd in $O$. The projection onto divergence-free
+fields acts within each row. Sorting the absolutely convergent
+convolutions by the two input parities gives
+$$
+ \begin{aligned}
+ E'&=\Delta E+B(E,E)+B(O,O),& E(0)&=\varepsilon Y,\\
+ O'&=\Delta O+B(E,O)+B(O,E),& O(0)&=AX.
+ \end{aligned}
+$$
+These equations retain every row. For example, a change made
+to $O$ by $E$ can affect $E$ again through $B(O,O)$.
+
+Each wave by itself has zero self-interaction. The recording
+from $AX$ has $E=0$ and
+$$
+ O=U(t)=H(t)X,\qquad H(t)=Ae^{-4t}.
+$$
+In **playback** prescribe this $O$ in the first equation
+after the kick. Then $B(O,O)=0$ throughout. The remaining
+equation is an ordinary unforced coast from $\varepsilon Y$,
+so its unique solution is $\varepsilon e^{-t}Y$.
+
+In the **live motion** both equations hold. Just at the kick
+$B(O,O)$ is still zero, so again $E'(0)=-\varepsilon Y$.
+We can tell the experiments apart already in $O'(0)$.
+Playback replaces the second equation and makes no claim to
+solve it.
+
+#### 1.11.4. What the kick makes in the other part
+
+Put $K=(1,0)$ and $P=(0,2)$. Only mixed terms survive in
+$B(u(0),u(0))$. Their keys are $K+P,K-P$ and their negatives.
+At $K\pm P$ the two orders in $B$ give, before projection,
+$$
+ -\frac{iA\varepsilon}{4}(\pm2,1,0).
+$$
+Indeed the factor $1/4$ comes from the two cosines.
+Transport by the kick differentiates the shear in $y$,
+giving the signed factor $2$. Transport by the shear
+differentiates the kick in $x$, giving $1$.
+
+The projection subtracts the component parallel to
+$(1,\pm2,0)$. In its $y$ coordinate the vector in parentheses
+becomes $1-8/5=-3/5$. Diffusion contributes zero there. Thus
+$$
+ \partial_t\widehat O_y(K\pm P,0)=\widehat{B(u(0),u(0))}_y(K\pm P)
+ =\frac{3i}{20}A\varepsilon .
+$$
+In particular, for $A\varepsilon\ne0$ the row at $K+P$ is
+nonzero for all sufficiently small positive times. Divide its
+coefficient by $t$ and take the right limit at zero.
+
+To get back to $K$, pair $K+P$ with $-P$ and $K-P$ with $P$.
+Will the two contributions add or cancel?
+
+#### 1.11.5. Measure the contribution that comes back
+
+Read just the part of $a'$ supplied by the other half,
+$$
+ R(t)=a\big(B(O(t),O(t))\big).
+$$
+The recording gives zero at every time. In the live motion
+$R(0)=0$. To differentiate it we use a fact valid at the
+opening of any coast, with any fixed selection of rows.
+
+Keep the selected rows of the velocity in $V$ and of its
+initial rate in $D$. In a fixed output row the right derivative
+of $B(V,V)$ at zero is $B(D,V(0))+B(V(0),D)$. Indeed the
+strong flow has a right derivative in $\|\cdot\|_3$. The
+bilinear map into this row is continuous in those norms.
+For a pair of nonzero keys $p+q=k$ the cost after weighting
+the inputs by their third powers is at most
+$$
+ |p|^{-3}|q|^{-2}\le |p|^{-4}+|q|^{-4}.
+$$
+The smaller length gives the bound. Summation uses §1.1.4
+and deleting any pairs preserves summability. This justifies
+the product rule before discarding any terms.
+
+At $K$ the projection leaves the $y$ component alone. In the
+returning pairs of §1.11.4 only transport **by** the shear
+contributes to that component, since the shear itself has
+zero $y$ component. Hence
+$$
+ R'(0)=2\operatorname{Re}\left[
+ -i\frac A2\left(\frac{3iA\varepsilon}{20}
+                  +\frac{3iA\varepsilon}{20}\right)\right]
+       =\frac3{10}A^2\varepsilon .
+$$
+The derivative from $B(E,E)$ is zero because $E'(0)=-E(0)$
+and $B(E(0),E(0))=0$. Adding diffusion gives
+$$
+ a''(0)=\varepsilon+\tfrac3{10}A^2\varepsilon,\qquad
+ a_{\rm rec}''(0)=\varepsilon .
+$$
+For $A\varepsilon\ne0$ the signs of $R'(0)$ and $a'(0)$ give
+$\varepsilon R(t)>0$ and $|a(t)|<|\varepsilon|$ for all
+sufficiently small $t>0$. The return is already helping the
+kick while the wave is still below its starting size.
+
+#### 1.11.6. Can a later transfer erase the advantage?
+
+Put $d_k=|k|^2$ and set
+$$
+ J(v)=\|v\|_1^2-4\|v\|_0^2
+     =\sum_k(d_k-4)|\widehat v(k)|^2 .
+$$
+The entire shell of the shear has weight zero. In the lattice
+$(m,2j)$ the only nonzero keys below that shell are $\pm K$.
+The number $1$ is their squared length. Use it to remove the
+decay that the original wave would suffer in playback.
+
+For any planar coast with this lattice of keys, §1.11.2 gives
+$$
+ \frac{d}{dt}\left(e^{2t}J(u(t))\right)
+ =-2e^{2t}\sum_k(d_k-1)(d_k-4)|\widehat u(k,t)|^2\le0 .
+$$
+The product vanishes on both original shells. Every
+higher shell gives a strict loss whenever it is occupied.
+For instance the term at $K+P$ in the sum is
+$4|\widehat u(K+P,t)|^2$.
+
+If this row is occupied at $s$, the weighted quantity at
+every $t>s$ is strictly below its value at $s$. Equality
+would force constancy on $[s,t]$, contrary to the negative
+right derivative at $s$. The row may vanish again in the
+intervening time.
+
+For our data $J(u(0))=-3\varepsilon^2/2$. Given any $t>0$,
+§1.11.4 provides such an $s$ between zero and $t$ if
+$A\varepsilon\ne0$. Thus
+$$
+ J(u(t))<-\tfrac32\varepsilon^2 e^{-2t}.
+$$
+We have a record of the visit to a higher shell. To read
+that record in the original wave we still have to rule out
+a change of phase.
+
+#### 1.11.7. Read the loss in the original wave
+
+The symmetry
+$$
+ \widehat v(k)\longmapsto
+ -i^{\,2k_x+k_y}\,\overline{\widehat v(k)}
+$$
+fixes both initial cosines. The phase multiplies under addition
+of keys. Conjugation reverses the sign of $i$ in the derivative
+of a Fourier wave, accounting for the leading minus sign.
+Projection is real. Thus this map commutes with the equation,
+and uniqueness preserves its fixed points.
+
+At $K$ the symmetry makes the coefficient real. Its $x$ component
+vanishes by incompressibility and its $z$ component by planarity.
+So $\pm K$ together contribute $-3a(t)^2/2$ to $J$. All other
+contributions are nonnegative. We keep four of them for the
+next step. Write $v_n=\widehat v_y(1,n)$ and put
+$$
+ c(v)=13\operatorname{Re}(v_4+v_{-4}).
+$$
+At $(1,n)$ the $x$ component is $-nv_n$. For $n=\pm4$ the row
+therefore contributes $13\cdot17|v_n|^2$. Count its negative
+key as well. Using $(x+y)^2\le2(x^2+y^2)$ gives
+$$
+ -\tfrac32 a^2+\tfrac{17}{13}c^2
+ \le J(u(t))\le -\tfrac32\varepsilon^2 e^{-2t},
+$$
+where $a=a(u(t))$ and $c=c(u(t))$.
+
+Hence $|a|\ge|\varepsilon|e^{-t}$. For a nonzero kick,
+continuity fixes its sign for the whole coast. By §1.11.6
+the comparison is strict when $A\ne0$ and $t>0$.
+We also have
+$$
+ |c|\le\sqrt{39/34}\,|a|\le\tfrac{11}{10}|a|.
+$$
+These conclusions require no smallness assumption.
+
+#### 1.11.8. Follow the two neighbouring rows
+
+How far can the live wave rise? Keep the entire difference
+$w=u-U$ from the unedited shear of §1.11.3. Write
+$$
+ b(v)=5\operatorname{Im}(v_2+v_{-2}),\qquad
+ r_a=a(B(w,w)),\qquad r_b=b(B(w,w)).
+$$
+As with $a,c$, write $b$ for $b(u(t))$. In this notation
+the exact equations at the three keys $K,K\pm P$ give
+$$
+ \begin{aligned}
+ a'&=-a+\tfrac H5 b+r_a,& a(0)&=\varepsilon,\\
+ b'&=-5b+\tfrac H2(3a-c)+r_b,& b(0)&=0 .
+ \end{aligned}
+$$
+
+Recall $B(u,v)=-\Pi[(u\cdot\nabla)v]$ from §1.1.1. Subtract $B(w,w)$
+from $B(u,u)$. Only the mixed terms with $U$ remain. At $(1,n)$ they
+use $u_{n-2}$ and $u_{n+2}$ because $U$ shifts the second
+index by two. For $m=n\pm2$, the incoming velocity is
+$(-m,1,0)u_m$. Before projection the two orders together
+give
+$$
+ -i\tfrac H2\big((-m,1,0)+(n-m,0,0)\big)u_m .
+$$
+Projection onto $(1,n,0)^\perp$ changes the $y$ coordinate
+of the vector in parentheses to
+$$
+ \frac{1+2nm-n^2}{1+n^2}.
+$$
+At $n=0$ this is one. At $n=\pm2$ the numerator is $-3$
+for $m=0$ and $13$ for $m=2n$. Taking the indicated real
+and imaginary parts gives both equations.
+
+The rows at transverse frequency four could oppose the transfer.
+The bound on $c$ in §1.11.7 limits their effect. It remains to
+control the two contributions from $B(w,w)$.
+
+#### 1.11.9. How much work can the shear do?
+
+Take $A=20$, $T=1/8$ and put $D(t)=\|w(t)\|_0^2$.
+The difference of the two coast equations gives
+$$
+ w'=\Delta w+B(U,w)+B(w,U)+B(w,w).
+$$
+By zero work of self-advection at $U+w$ and $U-w$, adding
+the two work identities and using $B(U,U)=0$ yields
+$$
+ \langle w,B(U,w)+B(w,U)\rangle
+ =-\langle U,B(w,w)\rangle
+ =-H\operatorname{Re}\widehat{B(w,w)}_x(P) .
+$$
+The brackets denote the real spatial inner product. This
+moves the entire work estimate to a single Fourier coefficient.
+
+Projection at $P$ leaves the $x$ component unchanged. For
+$p+q=P$ replace $q$ by $P$ in the derivative factor as in
+§1.1.4. The absolute value of the contribution is bounded by
+$$
+ 2|\widehat w_y(p)|\,|\widehat w_x(q)|
+ \le |\widehat w_y(p)|^2+|\widehat w_x(q)|^2 .
+$$
+As $p$ runs through all keys, so does $q$. Summing costs
+at most $D$. Diffusion does nonpositive work and
+$\langle w,B(w,w)\rangle=0$. Consequently
+$$
+ D'\le40e^{-4t}D,\qquad D(0)=\varepsilon^2/2 .
+$$
+Multiply by $\exp[-10(1-e^{-4t})]$ and use $e^{-4t}\ge3/5$
+for $0\le t\le T$. This gives throughout the interval
+$$
+ D(t)\le\tfrac12 e^{10(1-e^{-4t})}\varepsilon^2
+ \le\tfrac12 e^4\varepsilon^2\le28\varepsilon^2.
+$$
+For both numerical bounds $e<2.72$ suffices.
+
+#### 1.11.10. Bound the remaining interactions
+
+For any key $k$, incompressibility and Cauchy–Schwarz give
+$$
+ |\widehat{B(w,w)}(k)|
+ \le |k|\sum_p|\widehat w(p)|\,|\widehat w(k-p)|
+ \le |k|D .
+$$
+Thus §1.11.9 gives
+$$
+ |r_a|\le2D\le56\varepsilon^2,\qquad
+ |r_b|\le10\sqrt5 D\le700\varepsilon^2 .
+$$
+No cutoff on the incoming frequencies enters either bound.
+
+Write $\delta=|\varepsilon|$, assume $0<\delta\le10^{-3}$
+and take $\sigma=\varepsilon/\delta$. Orient both measurements
+along the kick by setting $\alpha=\sigma a$ and $\beta=\sigma b$.
+Then $\alpha\ge\delta e^{-t}$ and $\sigma c\le11\alpha/10$
+by §1.11.7. In particular
+$$
+ \tfrac H2(3\alpha-\sigma c)
+ \ge19 e^{-4t}\alpha\ge19\delta e^{-5t}.
+$$
+The errors cost at most $\delta/10$ and $3\delta/4$,
+respectively. Since $e^{-5t}\ge1-5t\ge3/8$ on our interval,
+the equations of §1.11.8 imply
+$$
+ \begin{aligned}
+ \beta'+5\beta&\ge17\delta e^{-5t},& \beta(0)&=0,\\
+ \alpha'+\alpha&\ge4e^{-4t}\beta-\delta/10,& \alpha(0)&=\delta .
+ \end{aligned}
+$$
+The first inequality forces a signal in the neighbouring rows.
+The second tells us how much of it must come back.
+
+#### 1.11.11. Above the starting amplitude
+
+Multiply the first inequality of §1.11.10 by $e^{5t}$.
+Since $\beta(0)=0$,
+$$
+ \beta(t)\ge17\delta t e^{-5t}.
+$$
+The second inequality now gives
+$$
+ (e^t\alpha(t))'\ge68\delta t e^{-8t}-\tfrac1{10}\delta e^t.
+$$
+Both comparisons use continuous quantities with right
+derivatives. Subtract the indicated antiderivative and use
+monotonicity. At $T=1/8$ we obtain
+$$
+ e^T\alpha(T)\ge\delta\left[
+ 1+\tfrac{17}{16}(1-2/e)-\tfrac1{10}(e^T-1)\right].
+$$
+Use $e>27/10$ and $e^T\le8/7$, the latter from
+$e^{-T}\ge1-T$. The bracket is at least
+$$
+ 1+\tfrac{17}{16}(1-20/27)-\tfrac1{70}
+ > \tfrac{11}{10}\cdot\tfrac87 .
+$$
+We have proved
+$$
+ |a_{\rm rec}(T)|<|\varepsilon|
+ <\tfrac{11}{10}|\varepsilon|<|a(T)|.
+$$
+
+The kick first loses amplitude. While it is still below
+its starting size, the odd rows it has changed are already
+acting back on it. By $T$ the original wave has gained more
+than ten percent, even though the energy of the whole fluid
+can only decrease.
+
+The recording was exact at every time in the unedited motion.
+Playing it back removed the ability of $O$ to respond to $E$.
+The growth we have proved is over a finite interval. It requires
+neither a continuing supply of energy nor a claim about
+instability at large times.
+
 ## 2. Demonstration and library
 
 ### 2.1. How to watch the two threads
@@ -4181,7 +4599,10 @@ supplies the periodic state and maximal flow, the restart laws and
 the comparison estimates. Its [lifetime interface](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean)
 gives the public statements. The local construction in §1.3 uses
 the heat equation and [restart estimates](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/MildRestart.lean)
-from that library.
+from that library. The planar argument in §1.11 uses its
+[energy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean)
+and [enstrophy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlStretch.lean)
+identities.
 
 **Materials accompanying this paper.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
 The [statement guide](https://github.com/Protonk/a-pulso/blob/main/paper/README.md)

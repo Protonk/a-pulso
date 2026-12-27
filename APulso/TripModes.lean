@@ -86,22 +86,38 @@ theorem return_re (A ε : ℝ) :
   rw [unit]
   ring
 
-theorem upper_im (A ε : ℝ) :
-    let u := (initial A ε).val
-    (vectorField 1 u upper.k 1).im = 3/20*A*ε := by
-  intro u
-  unfold u
+/-- The two mixed rows agree in the y coordinate after projection. -/
+theorem outgoing (A ε : ℝ) {k : Lattice} (hk : k ∈ ({upper.k,lower.k} : Finset Lattice)) :
+    vectorField 1 (initial A ε).val k 1 = 3 * I * A * ε / 20 := by
   have unit : ‖(!₂[1, 0, 0] : CVec)‖ ^ 2 = 1 := by
     norm_num [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Matrix.cons_val_two]
   rw [vectorField, generated, PeriodicStability.laplacian, one_smul, Pi.add_apply]
   simp only [initial, addKick, Wave.cosine, Wave.sine, Wave.harmonic, Pi.add_apply]
-  rw [Wave.rows_off shear _ (by decide), Wave.rows_off kick _ (by decide),
-    Wave.rows_off lower _ (by decide), Wave.rows_pos]
-  norm_num [upper, Wave.high, Wave.dot, shear, kick, projection, ← Complex.ofReal_pow,
-    freq, length, EuclideanSpace.real_norm_sq_eq, vector, PiLp.inner_apply,
-    Fin.sum_univ_three, RCLike.inner_apply, Complex.real_smul, Matrix.cons_val_two]
-  ring_nf
-  rw [unit]
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hk
+  rcases hk with rfl|rfl
+  · rw [Wave.rows_off shear _ (by decide), Wave.rows_off kick _ (by decide),
+      Wave.rows_off lower _ (by decide), Wave.rows_pos]
+    norm_num [upper, Wave.high, Wave.dot, shear, kick, projection, ← Complex.ofReal_pow,
+      freq, length, EuclideanSpace.real_norm_sq_eq, vector, PiLp.inner_apply,
+      Fin.sum_univ_three, RCLike.inner_apply, Complex.real_smul, Matrix.cons_val_two]
+    ring_nf
+    rw [unit,map_ofNat]
+    norm_num
+    ring
+  · rw [Wave.rows_off shear _ (by decide), Wave.rows_off kick _ (by decide),
+      Wave.rows_off upper _ (by decide), Wave.rows_pos]
+    norm_num [lower, Wave.low, Wave.dot, shear, kick, projection, ← Complex.ofReal_pow,
+      freq, length, EuclideanSpace.real_norm_sq_eq, vector, PiLp.inner_apply,
+      Fin.sum_univ_three, RCLike.inner_apply, Complex.real_smul, Matrix.cons_val_two]
+    ring_nf
+    rw [unit,map_ofNat]
+    norm_num
+    ring
+
+theorem upper_im (A ε : ℝ) :
+    (vectorField 1 (initial A ε).val upper.k 1).im = 3/20*A*ε := by
+  rw [outgoing A ε (by decide)]
+  norm_num [Complex.div_ofNat_im]
   ring
 
 theorem upper_ne {A ε : ℝ} (ha : A ≠ 0) (he : ε ≠ 0) :

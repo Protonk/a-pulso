@@ -652,3 +652,92 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.10.9. No single marker can do better
 #check APulso.Thread.sharp_marker
+
+-- §1.11.1. Replace a participant by its recording
+#check APulso.Trip.initial
+#check APulso.Trip.a
+#check APulso.Trip.live
+#check APulso.Trip.outlasts
+#check APulso.Trip.amplification
+
+-- §1.11.2. Every planar coast lasts forever
+#check APulso.Planar.coast
+#check Toromi.GlobalControl.enstrophy_stretch
+#check APulso.Planar.enstrophy_rate
+#check APulso.Planar.global
+#check APulso.Trip.reached
+
+-- §1.11.3. Two parts of one fluid
+#check APulso.Trip.EvenY.propagates
+#check APulso.Trip.initial_even
+#check APulso.Trip.E
+#check APulso.Trip.O
+#check APulso.Trip.split
+#check APulso.Trip.E_initial
+#check APulso.Trip.O_initial
+#check APulso.Trip.shear_coast
+#check APulso.Trip.playback
+#check APulso.Trip.recorded
+#check APulso.Trip.recorded_parts
+#check APulso.Trip.receiving_equation
+#check APulso.Trip.kick_velocity
+
+-- §1.11.4. What the kick makes in the other part
+#check APulso.Trip.generated
+#check APulso.Trip.outgoing
+#check APulso.Trip.outgoing_rate
+#check APulso.Trip.early_upper
+
+-- §1.11.5. Measure the contribution that comes back
+#check APulso.Trip.returning
+#check APulso.Trip.retained_deriv
+#check APulso.Trip.return_re
+#check APulso.Trip.returning_zero
+#check APulso.Trip.returning_rate
+#check APulso.Trip.field_deriv
+#check APulso.Trip.second_rate
+#check APulso.Trip.opening
+#check APulso.Trip.recorded_rates
+#check APulso.Trip.early_return
+
+-- §1.11.6. Can a later transfer erase the advantage?
+#check APulso.Trip.balance
+#check APulso.Trip.weighted
+#check APulso.Trip.initial_balance
+#check APulso.Trip.dissipation
+#check APulso.Trip.weighted_rate
+#check APulso.Trip.weighted_anti
+#check APulso.Trip.weighted_strict
+#check APulso.Trip.paid
+
+-- §1.11.7. Read the loss in the original wave
+#check APulso.Trip.kick_real
+#check APulso.Trip.kick_row
+#check APulso.Trip.c
+#check APulso.Trip.spectrum
+#check APulso.Trip.envelope
+#check APulso.Trip.signed
+#check APulso.Trip.outlasts
+#check APulso.Trip.live_vs_recorded
+
+-- §1.11.8. Follow the two neighbouring rows
+#check APulso.Trip.b
+#check APulso.Trip.a_transfer
+#check APulso.Trip.b_transfer
+#check APulso.Trip.read_cont
+#check APulso.Trip.rates
+
+-- §1.11.9. How much work can the shear do?
+#check APulso.Trip.shear_load
+#check APulso.Trip.work_rate
+#check APulso.Trip.control
+
+-- §1.11.10. Bound the remaining interactions
+#check APulso.Trip.nonlinear
+#check APulso.Trip.errors
+#check APulso.Trip.oriented
+#check APulso.Trip.gain_rates
+
+-- §1.11.11. Above the starting amplitude
+#check APulso.Trip.gain
+#check APulso.Trip.amplification

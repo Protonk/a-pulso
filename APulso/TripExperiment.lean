@@ -69,5 +69,56 @@ theorem early_return {A ε : ℝ} (hA : A ≠ 0) (he : ε ≠ 0) :
   rw [← abs_mul,abs_of_pos (signed A he ht.le),← abs_mul,abs_of_pos (by nlinarith [sq_pos_of_ne_zero he])]
   linarith
 
+/-- The whole playback field. Its even part solves the receiving
+equation with the odd part prescribed from the unedited coast. -/
+def recorded (A ε t : ℝ) : State :=
+  addKick (PeriodicIVP.flow.value (Wave.cosine shear A) t)
+    (PeriodicIVP.flow.value (Wave.cosine kick ε) t)
+
+theorem recorded_parts (A ε : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    E (recorded A ε t).val = (PeriodicIVP.flow.value (Wave.cosine kick ε) t).val ∧
+    O (recorded A ε t).val = (PeriodicIVP.flow.value (Wave.cosine shear A) t).val := by
+  rw [recorded,(shear_coast A ht).2,((kick_heat ε).coast ht).2.1]
+  exact ⟨E_initial _ _,O_initial _ _⟩
+
+theorem receiving_equation (A ε : ℝ) {t : ℝ} (ht : 0 ≤ t) (k : Lattice) :
+    let e := E (recorded A ε t).val
+    let o := O (recorded A ε t).val
+    HasDerivWithinAt (fun s => E (recorded A ε s).val k)
+      (PeriodicStability.laplacian e k + bilinear e e k + bilinear o o k) (Ici t) t := by
+  dsimp only
+  rw [(recorded_parts A ε ht).1,(recorded_parts A ε ht).2,
+    (playback A ε ht).1,Pi.zero_apply,add_zero]
+  have d := OpeningWeight.coefficient_right PeriodicIVP.flow (Wave.cosine kick ε) k
+    ht (playback A ε ht).2.1.2
+  rw [vectorField,one_smul] at d
+  apply d.congr_of_eventuallyEq _ (congrFun (recorded_parts A ε ht).1 k)
+  filter_upwards [self_mem_nhdsWithin] with r (hr : t ≤ r)
+  exact congrFun (recorded_parts A ε (ht.trans hr)).1 k
+
+theorem live_vs_recorded {A ε t : ℝ} (hA : A ≠ 0) (he : ε ≠ 0) (ht : 0 < t) :
+    let e := E (live A ε t).val
+    0 < ε * a e ∧ |a (E (recorded A ε t).val)| < |a e| := by
+  rw [(recorded_parts A ε ht.le).1]
+  exact outlasts hA he ht
+
+/-- Pressure projection gives the same signed y component to both
+of the new rows. -/
+theorem outgoing_rate (A ε : ℝ) :
+    ∀ k ∈ ({upper.k,lower.k} : Finset Lattice),
+      HasDerivWithinAt (fun t => O (live A ε t).val k 1)
+        (3 * Complex.I * A * ε / 20) (Ici 0) 0 := by
+  intro k hk
+  have d := OpeningWeight.coefficient_right PeriodicIVP.flow (initial A ε) k le_rfl
+    (PeriodicIVP.flow.positive _)
+  rw [PeriodicIVP.flow.initial] at d
+  have isOdd : k.2.1 % 4 = 2 := by
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hk
+    rcases hk with rfl|rfl <;> decide
+  simp only [O, isOdd, if_true, live]
+  let read := PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 1
+  apply (read.hasFDerivAt.comp_hasDerivWithinAt 0 d).congr_deriv
+  exact outgoing A ε hk
+
 end
 end APulso.Trip

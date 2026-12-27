@@ -59,6 +59,15 @@ subsequent velocity and test two ways of measuring it. This question
 allows the drive before the push to vary. §§1.10.8–9 choose
 the best single marker when we know a bound on that number.
 
+§1.11 asks whether we can play an exact recording back to the
+fluid after a kick. Read §§1.11.4–5 together for the first transfer
+out and back. §§1.11.6–7 give a comparison at **every** positive
+time, even after the rows that carried the response might have
+disappeared. §§1.11.8–11 show that the original wave can exceed
+its opening amplitude with no further input. In `APulso.Trip`,
+`live_vs_recorded` compares the two experiments and `amplification`
+gives the finite gain. Neither theorem truncates the dynamics.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
@@ -155,6 +164,11 @@ claims with their formal statements still requires reading both.
 | §1.10.3–5 Recovering the lift | [Prefix](../APulso/ThreadPrefix.lean), [history](../APulso/ThreadHistory.lean) | `Covers.height_gap` gives the cosine ambiguity. `shift_movie` realizes every coefficient. `Covers.one_height_iff` tests the measuring label, and `readHeight_max` gives the sharp error. |
 | §1.10.6–7 Losing the turn count | [Positions modulo the period](../APulso/ThreadTurns.lean) | `one_wrapped` defeats a whole trace. `Covers.two_wrapped` suffices with an irrational second cosine. `wrapped_unbounded` keeps the first reading exact while allowing any positive tolerance in the second. |
 | §1.10.8–9 A known displacement bound | [Marker placement](../APulso/ThreadRange.lean) | `recover_displacement` recovers the coefficient from one circular reading. `Covers.calibrated_max` gives the exact distance between frames. `sharp_marker` constructs two admissible profiles forcing the lower bound at every marker. |
+| §1.11.1–3 The two experiments | [Planar coasts](../APulso/PlanarCoast.lean), [parity](../APulso/TripSplit.lean), [playback](../APulso/TripExperiment.lean) | `Planar.global` covers every planar datum. `Trip.split` sorts the nonlinear interaction. `recorded_parts` and `receiving_equation` specify exactly what is held fixed. |
+| §1.11.4–5 The first return | [Rows](../APulso/TripModes.lean), [differentiation](../APulso/TripDerivative.lean), [return](../APulso/TripReturn.lean) | `outgoing_rate` gives both signed coefficients after projection. `returning_rate` isolates the contribution of the odd rows. `early_return` detects it while the original amplitude is below its starting size. |
+| §1.11.6–7 Strict comparison | [Spectrum](../APulso/TripSpectrum.lean), [dissipation](../APulso/TripBalance.lean), [phase](../APulso/TripPhase.lean), [comparison](../APulso/TripComparison.lean) | `weighted_strict` requires only one occupied higher row at one time. `kick_real` and `signed` convert a quadratic estimate to a signed comparison. |
+| §1.11.8–9 Energy of the change | [Transfer](../APulso/TripTransfer.lean), [shear load](../APulso/TripLoad.lean), [work](../APulso/TripWork.lean) | `a_transfer` and `b_transfer` retain the full quadratic remainder. `work_rate` uses `shear_load` to bound the rate of change of the squared distance from the unedited shear. |
+| §1.11.10–11 A finite gain | [Errors](../APulso/TripError.lean), [comparison](../APulso/TripGain.lean), [conclusion](../APulso/TripBounds.lean) | `gain_rates` supplies both inequalities to `gain`. `amplification` applies to either direction of the kick. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

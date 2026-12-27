@@ -9,9 +9,15 @@ $88.25\%$ of the amplitude. For $0<|\varepsilon|\le10^{-3}$ the full
 nonlinear flow has more than $110\%$ of the starting amplitude in
 that wave. Total kinetic energy decreases throughout the coast.
 
-The calculation below is a **paper argument**, outside the manuscript.
-The [disturbance equation](../APulso/Disturbance.lean) is checked in Lean.
-The splitting, bounds and instability argument here still need formalization.
+**What has been checked.** [Section 1.11](../paper/A-PULSO.md#111-playing-a-flow-back-to-itself)
+and the [Lean statements](../paper/Check.lean) now cover the unforced
+experiment, including the split, the first return, strict comparison
+at every positive time and the [finite gain](../APulso/TripBounds.lean)
+for either sign. The paper shifts the origin in $y$ to use a cosine
+shear, measures the velocity without dividing by the kick and obtains
+the energy estimate directly from the decaying shear. This note retains
+the earlier sine and vorticity calculation. The maintained shear and
+linearized growth below remain outside the checked argument.
 
 ## Which half gets to respond?
 

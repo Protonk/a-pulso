@@ -64,6 +64,28 @@ To preview the page, run `python3 -m http.server --directory site`.
 [The Pages workflow](.github/workflows/pages.yml) adds the paper from the
 same revision to the published site.
 
+## Playing a flow back to itself
+
+Can an exact recording stand in for part of the fluid after a kick?
+In §1.11 the unforced shear $A\cos(2y)e_x$ receives a kick
+$\varepsilon\cos x\,e_y$. Let the whole fluid move, or prescribe
+the unedited motion of every row with transverse frequency
+$2$ modulo $4$, including the shear.
+The kicked wave starts with the same amplitude and rate in both.
+
+The kick [creates two new pairs of rows](APulso/TripExperiment.lean) in the
+other part of the fluid. Their [contribution back to the
+kick](APulso/TripReturn.lean) starts at zero with derivative
+$3A^2\varepsilon/10$. For either sign of each nonzero input, the
+live amplitude keeps its sign and [beats playback in magnitude at
+every positive time](APulso/TripComparison.lean).
+
+At $A=20$ and $0<|\varepsilon|\le10^{-3}$, [the live wave gains
+more than ten percent](APulso/TripBounds.lean) by $t=1/8$ while
+playback retains only $e^{-1/8}$ of the opening amplitude.
+Both experiments reach the date. The comparison concerns one wave.
+It gives no ordering of fresh readings for the combined fields.
+
 ## The switch-off reading
 
 Read the current velocity $u$ as initial data for a fresh, unforced flow.
@@ -509,6 +531,8 @@ The names below are in the `APulso` namespace.
 | [ForceBudget.lean](APulso/ForceBudget.lean) and [ForceMemory.lean](APulso/ForceMemory.lean) | `replays_of_budget` supplies the original path and all allowed replays. `reader_of_budget` gives finite memory from uniform bounds on the inputs. |
 | [ForcedValue.lean](APulso/ForcedValue.lean) and [Tests.lean](APulso/Tests.lean) | `forcedValue_peak` detects attainment by terminal probes. `StableTest.edit_bound` prices an edit even at failure. |
 | [MeshValue.lean](APulso/MeshValue.lean) | `Mesh.edited_uniform` proves convergence of discounted responses uniformly over finite continuations. |
+| [PlanarCoast.lean](APulso/PlanarCoast.lean) and [TripExperiment.lean](APulso/TripExperiment.lean) | `Planar.global` gives global continuation. `Trip.early_return` detects the return before the kicked wave recovers. `Trip.live_vs_recorded` compares the two receiving fields. |
+| [TripBalance.lean](APulso/TripBalance.lean) and [TripBounds.lean](APulso/TripBounds.lean) | `Trip.weighted_strict` remembers a visit to a higher shell. `Trip.amplification` proves a gain at a fixed date for finite kicks. |
 
 To inspect the statements and axioms, run
 
@@ -613,6 +637,11 @@ import RestoreShear
 #check APulso.Slice.Late.identify_mixed
 #check APulso.Slice.Late.design_coordinates
 #check APulso.Slice.Late.scale_order
+#check APulso.Planar.global
+#check APulso.Trip.returning_rate
+#check APulso.Trip.early_return
+#check APulso.Trip.live_vs_recorded
+#check APulso.Trip.amplification
 #print axioms APulso.History.switchOff
 #print axioms APulso.Example.short_loop
 #print axioms APulso.Loops.short_comparisons
@@ -705,6 +734,11 @@ import RestoreShear
 #print axioms APulso.Slice.Late.scale_iff
 #print axioms APulso.Slice.Late.identify_mixed
 #print axioms APulso.Slice.Late.scale_order
+#print axioms APulso.Planar.global
+#print axioms APulso.Trip.returning_rate
+#print axioms APulso.Trip.early_return
+#print axioms APulso.Trip.live_vs_recorded
+#print axioms APulso.Trip.amplification
 EOF
 ```
 
