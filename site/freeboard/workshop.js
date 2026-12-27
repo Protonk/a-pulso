@@ -3,6 +3,7 @@
 import * as kit from './toys.js';
 import { World } from './runoff.js';
 import { beadsToy } from './beads.js';
+import { bendsToy } from './bends-screen.js';
 
 function copyFields(target, source) {
   for (const key of Object.keys(target)) {
@@ -61,7 +62,7 @@ export function workshop(host) {
   }
 
   function install(setup, { source = host.home().pool, paused = false, ...unknown }, kind) {
-    const preview = kind === 'snapshot';
+    const preview = kind === 'snapshot' || kind === 'bends';
     if (changingToy) {
       throw new Error('Already changing toys');
     }
@@ -254,6 +255,9 @@ export function workshop(host) {
     },
     fork: (source = host.visible().pool) => kit.fork(source),
     show: (source) => install(() => ({}), { source, paused: true }, 'snapshot'),
+    bends(options) {
+      return install(({ signal }) => bendsToy(options, signal), { paused: true }, 'bends');
+    },
     hoop({ source, paused, ...options } = {}) {
       return install(() => beadsToy(options), { source, paused }, 'hoop');
     },

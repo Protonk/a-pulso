@@ -4,6 +4,7 @@ import { coast, fork, play, station, step } from './station.js';
 import { contrastPrice } from './reading.js';
 export { coast, DT, fork, play, Pool, station, step };
 export { makeHoop } from './hoop.js';
+export { makeBends } from './bends.js';
 export { fifth } from './fifth.js';
 export { decodeTouch, touch } from './touch.js';
 export { decodeSpill, spill, spillSign, watchSpill } from './spill.js';

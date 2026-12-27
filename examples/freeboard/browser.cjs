@@ -68,6 +68,43 @@ async function check() {
       [false, 0, true, ['0.000', '7.591', '0.000']],
     );
     await visit('?toys');
+    // The optical display is a console-only snapshot. Borrow it over a
+    // paused player, replace it and put it away without ticking the water.
+    assert.ok(
+      await page.evaluate(() => {
+        const f = freeboard, toys = f.toys;
+        f.pause();
+        const home = f.pool, tick = home.tick;
+        const screen = () => document.querySelector('[data-bends]');
+        if (screen()) {
+          return false;
+        }
+        const b = toys.bends(), view = screen();
+        const open = view.textContent.includes('0.4393') && !b.advance(1) && !f.advance(1);
+        b.gap(0);
+        const closed = view.textContent.includes('15.2194');
+        const centre = b.at(0);
+        const fixed = centre.coherent === b.gap(2.4).coherent;
+        const next = toys.bends({ gap: 1 });
+        const replaced = !view.isConnected && !b.active && !b.close() && screen() && b.read().x === 0;
+        try {
+          b.at(0.1);
+          return false;
+        } catch {
+          if (next.read().x !== 0.02) {
+            return false;
+          }
+        }
+        const hoop = toys.hoop({ paused: true });
+        return open && closed && fixed && replaced && !screen() && !next.active && hoop.close() &&
+          f.pool === home && f.paused && home.tick === tick && !toys.current && !toys.lastError;
+      }),
+    );
+    await page.evaluate(() => {
+      freeboard.toys.bends();
+    });
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('[data-bends]').count(), 0);
     const result = await page.evaluate(() => {
       const f = freeboard, t = f.toys;
       const path = [

@@ -71,6 +71,57 @@ over the rim after 3.5 seconds in each trial.
 })
 ~~~
 
+## Move a detector past two bends
+
+This optical experiment borrows the display and parks the pool. An
+ideal strip has two semicircular bends of radius `R`. Only the bends
+receive light. The dotted straight run between them has length
+`gap` in units of `R`. The left and right apertures are named in
+order along the **unfolded** strip.
+
+~~~js
+const b = freeboard.toys.bends()
+b.read()
+b.gap(0)
+b.at(0)
+b.gap(2.4)
+b.at(0.02)
+b.close()
+~~~
+
+The orange line marks the detector. At `x = 0.02`, closing the gap
+changes the bottom reading from 0.4393 to 15.2194. Both upper strips
+stay fixed. What happens at the centre? The controls accept the full
+gap from 0 to 8 and a detector position from −0.2 to 0.2. Each returns
+the current reading. `b.scan()` gives all 401 displayed samples. Both
+`read` and `scan` still work after closing.
+
+At the halfway screen, moving the apertures apart multiplies their
+fields by opposite phases. The individual intensities and their sum
+(`incoherent`) lose those phases. The bottom strip adds the fields
+before taking the squared magnitude (`coherent`). All three strips use
+one fixed exposure. The detector evaluates the integral at its own
+coordinate, including between display samples.
+
+One off-centre reading can repeat. With `x = 0.02`, compare gaps
+`0` and `2 * Math.PI`, then move to `0.01`. For a calculation without
+borrowing the display, `toys.makeBends({ gap: 0, x: 0.01 })` has the
+same four measurement and adjustment methods.
+
+The [calculation](../../site/freeboard/bends.js) uses $\epsilon=0.02$.
+Write $L$ for the full gap. For the left aperture it integrates
+
+$$
+ \frac{1}{\sqrt{2\pi\epsilon}}\int_0^\pi
+ \exp\!\left(\frac{i}{\epsilon}
+ [u^2/2+\cos u-1+x(u+L/2)]\right)\,du .
+$$
+
+The right aperture uses $-x$. These are numerical readings for a
+prescribed plate. The pool's water and lighting play no part in them.
+`node examples/freeboard/bends.mjs` checks the paired result by
+integrating both apertures together.
+
 ## Get the water to turn the hoop
 
 Start from rest. A paused run moves by the requested seconds rounded
