@@ -60,6 +60,14 @@ theorem surface_eq (a b : ℝ) :
   rw [root]
   ring
 
+/-- At a known mean, a signed surface velocity already detects the
+contrast. A surface speed alone can lose the direction. -/
+theorem surface_detects (m s r : ℝ) :
+    surfaceVelocity π (√2) m s = surfaceVelocity π (√2) m r ↔ s = r := by
+  have k : π / 2 ≠ 0 := by positivity
+  have l : √2 ≠ 0 := by positivity
+  simp only [surfaceVelocity, mul_right_inj' k, add_right_inj, mul_right_inj' l]
+
 /-- At every height and later time in the isolated column, the velocity is
 a linear combination of the initial moments. The coefficients are common
 to both horizontal components, independent of the initial current. -/
@@ -139,6 +147,16 @@ velocity moments, after dividing out the depth. -/
 def columnVelocity (t : ℝ) (z : Point) (m s : ℝ) :=
   let ab := amplitudes m s
   (velocity (PeriodicIVP.flow.value (Column.profile ab.1 ab.2) t).val 2 z).re
+
+/-- Reversing just one zero-mean component negates that component for
+the entire isolated coast. The other component can be kept as it is. -/
+theorem opposed_component (s t : ℝ) (ht : 0 ≤ t) (z : Point) :
+    columnVelocity t z 0 (-s) = -columnVelocity t z 0 s := by
+  obtain ⟨A, B, read⟩ := sample_linear z t ht
+  unfold columnVelocity
+  dsimp only
+  rw [read, read, read_amplitudes, read_amplitudes]
+  ring
 
 /-- Reflect the initial contrast across the initial mean. The speed agrees
 pointwise throughout the two componentwise coasts. -/

@@ -66,11 +66,15 @@ The surface and the upper half can move in opposite directions.
 The glints use the current at the surface. From the same momenta,
 `Water.surface_eq` gives this component of the velocity.
 
-$
+$$
 a+b = \frac{\pi}{2h}\big((\sqrt{2}-1)m + \sqrt{2}\,s\big).
-$
+$$
 
-There is a stronger way to keep the speed fixed while editing the current.
+At a known mean, this signed measurement already determines the contrast
+(`Water.surface_detects`). The picture uses samples of the surface
+velocity to shade a mesh, so a glint only gives a cue to motion.
+
+There is a way to keep the speed fixed while editing the current.
 Write $M$ and $S$ for the two horizontal vectors with components $m$ and
 $s$. Reflect $S$ across the line of $M$, using $-S$ when $M=0$. At every
 depth and time along the isolated coast, the velocity has the form
@@ -80,6 +84,10 @@ Reflection fixes $M$ and preserves the length of each such combination
 `Water.reflected_column` gives **equal speed at every depth throughout
 the coast**. Whenever the edit changes the contrast, `Water.mean_detects`
 distinguishes the mean velocity vectors at any positive time.
+
+At zero mean, reversing either component negates it throughout its coast
+(`Water.opposed_component`). The [flat pool experiment](../freeboard/direction.mjs)
+uses this to compare circulation with a gradient at the same initial speed.
 
 The [layer experiment](../freeboard/layers.mjs) compares that reflection
 with a swap in the moving pool. The swap sends $S$ to $-S$ everywhere.

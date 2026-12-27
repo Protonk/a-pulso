@@ -90,6 +90,40 @@ These edits are experiments on the solver state. A hand on the screen
 cannot simply exchange the layers. The glints can also reveal differences
 in surface velocity that the height and depth average miss.
 
+## Can two pools agree on every isolated column’s future speed?
+
+Run `node examples/freeboard/direction.mjs`. Start with a flat surface and
+zero mean velocity in every cell. Give the upper half the velocity
+
+$$
+C_\pm = 0.05\,(\sin(kx)\cos(ky),\ \pm\cos(kx)\sin(ky)),
+\qquad k=n\pi/5,
+$$
+
+and the lower half its opposite. The minus field circulates with zero
+divergence. The plus field is a gradient. Flipping that one sign leaves
+the speed at every depth unchanged throughout each [isolated coast](../Water/README.md).
+Connect the columns and even the heights tell the cases apart. The
+first two readings are root mean squares over the pool one second later.
+
+| $n$ | Upper current | Elevation from rest (mm) | Depth-mean speed (mm/s) | Response ratio |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Circulation | 0.031 | 5.674 | 0.1605 |
+| 1 | Gradient | 1.367 | 0.422 | 0.1151 |
+| 2 | Circulation | 0.039 | 5.228 | 0.1479 |
+| 2 | Gradient | 0.193 | 0.445 | 0.0205 |
+
+The ratio compares the later depth and mean velocity with the initial
+contrast. With resting depth $h_0$ and depth-mean velocity $U$, it is
+
+$$
+\sqrt{\frac{\sum (g(h-h_0)^2+h_0 |U|^2)}{\sum h_0 |C_\pm|^2}}.
+$$
+
+The sums run over cells. At $n=2$ the two ratios differ by a factor of
+about seven at the same wavelength and initial speed. Both pools stay inside
+the rim. The initial fields here are prescribed directly.
+
 ## How much does the timing tell us?
 
 Run `node examples/freeboard/compare.mjs`. Give the hand a uniform push
