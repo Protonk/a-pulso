@@ -18,7 +18,7 @@ const hook = registerHooks({
     return { ...file, source: source.replace(grid, `NX = ${nx}, NY = ${ny},`) };
   },
 });
-const { trial, compare, DT, station } = await import('../../site/freeboard/experiment.js');
+const { trial, compare, DT, station } = await import('../../site/freeboard/toys.js');
 const { NX, NY, DX } = await import(solver);
 hook.deregister();
 assert.equal(NX, nx);

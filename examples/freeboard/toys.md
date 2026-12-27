@@ -1,0 +1,206 @@
+# Freeboard toys
+
+Open [Freeboard with toys enabled](https://protonk.github.io/a-pulso/freeboard/?toys)
+or serve `site` locally and visit `/freeboard/?toys`. The console is the
+interface. The ordinary page loads no toys. `?dev` also works. Older
+links with `?experiment` and the name `freeboard.experiment` remain valid.
+
+~~~js
+const toys = freeboard.toys
+const h = toys.hoop()
+~~~
+
+Try **L** to lock the axle, **F** to let it turn freely, **P** to power
+it and **R** to reverse the drive. The keys work on the page. Use the
+mouse, touch or arrow keys to interfere with the water. The red bead
+marks one place on the hoop. The pink specks follow the surface current.
+
+~~~js
+h.read()
+h.lock()
+h.free()
+h.reverse()
+h.power(Math.PI / 3)
+h.close()
+~~~
+
+## Putting it down
+
+There is one display. `toys.current` is its active handle or `null`.
+`toys.close()`, the current handle's `close()`, Escape and the first
+Reset put the toy away. A second close is harmless. A second Reset
+refills the ordinary pool. A handle from an earlier toy cannot close or
+step the next one.
+
+- Opening a toy parks the player, including its tick, partial frame,
+  recording, pending replay, marks, runoff and pause state. Closing
+  redraws that same simulation. Time spent in a toy is never charged
+  to the parked player. Switching ends pointer contact.
+- A toy starts with a private copy of the parked water, hand samples
+  already fed and, for a full world, water outside the pool. It gets
+  fresh marks and a fresh recording. Future replay input stays parked.
+  Opening another toy replaces the first. Pass `source: h.pool` to
+  carry water from one toy into the next, or `source: new toys.Pool()`
+  for still water. A bare Pool has no outside water.
+- `freeboard.pool`, `freeboard.inspect()`, `freeboard.record`,
+  `freeboard.marks` and `freeboard.paused` refer to the displayed run.
+  The pool itself is mutable. `toys.fork()` gives an independent
+  two-layer pool inside the rim. A recording contains hand events only.
+- `toys.replay(events, seconds)` plays a recording from rest on a private
+  run. Omit seconds for live playback. With no toy open the older
+  `freeboard.replay` replaces the player. With a toy open it replaces
+  only the toy.
+
+## Get the water to turn the hoop
+
+Start from rest. A paused run moves by the requested seconds rounded
+to ticks at 120 Hz. Long advances run synchronously. For real-time
+play call `wheel.pause(false)`.
+
+~~~js
+const wheel = toys.hoop({ paused: true, source: new toys.Pool() })
+wheel.advance(6)
+wheel.lock()
+wheel.advance(1)
+wheel.free()
+wheel.read().omega
+wheel.advance(.5)
+wheel.read().omega
+wheel.close()
+~~~
+
+The brake takes the rotor to zero instantly. At release the only way
+it can start turning again is through the water. The answer depends
+on how long the beads obstructed the current.
+
+A more surprising trial starts with ten forward laps. Give the motor
+half a second in reverse, brake to rest, then release immediately.
+
+~~~js
+const back = toys.hoop({ paused: true, source: new toys.Pool() })
+back.advance(60)
+back.reverse()
+back.advance(.5)
+back.lock()
+back.free()
+back.advance(1)
+back.read().omega
+back.advance(1)
+back.read().omega
+back.close()
+~~~
+
+At one second it turns backwards at −0.00765 rad/s. At two seconds
+it turns forwards at +0.03549 rad/s. The first positive tick in this
+run is 138 after release. These are numerical observations on this grid.
+
+Run `node examples/freeboard/hoop.mjs --laps` for the whole series.
+The default drive makes a turn in six seconds. The mean torque per unit
+density drops from 6.665 on the first turn to 5.229 on the tenth. Most
+of the drop happens by the second turn. After ten laps the following
+speeds are measured half a second after release.
+
+| Previous restraint | Angular speed (rad/s) |
+|---|---:|
+| Let go at full speed | 0.647 |
+| Stop, release immediately | 0.519 |
+| Hold 0.5 s | 0.222 |
+| Hold 1 s | 0.150 |
+| Hold 4 s | 0.034 |
+| Hold 8 s | 0.011 |
+
+### Controls and units
+
+Both `toys.hoop(options)` and the headless `makeHoop(options)` accept
+the following parameters. Coordinates are metres from the far corner.
+
+| Option | Default | Meaning |
+|---|---:|---|
+| `x`, `y` | 5, 2.5 | Fixed axle |
+| `radius` | 1.75 | Distance from axle to each bead |
+| `beads` | 8 | Equally spaced. Try four at x = 3 |
+| `width` | 0.24 | Radius of each permeable drag patch. Patches must fit and be disjoint |
+| `speed` | π/3 | Signed drive speed in rad/s, magnitude at most 2 |
+| `angle` | 0 | Initial direction of the red bead in radians from +x towards +y |
+| `mode` | `'powered'` | Also `'locked'` or `'free'`, both initially at rest |
+| `inertia` | 1.6 | Rotor moment of inertia per unit density |
+| `drag` | 18 | Rate per second at a bead centre |
+
+The browser adds `source`, `paused` (default false) and `specks`
+(default 140). `h.centres()` and `h.specks()` return positions.
+`h.read()` gives the current `mode`, actual `omega`, drive setting
+`speed`, signed `turns`, `angle` and elapsed `ticks`. The signed
+torque delivered **to the water** over the last tick is `load`. In
+free motion the rotor receives the opposite torque. In powered or
+locked motion the axle supplies `shaft` to maintain speed. A lock
+can exert torque at zero power. Switching modes clears the last-tick
+readings. `kinetic` is rotor energy. `switchWork` counts instantaneous
+changes to it, `shaftWork` integrates shaft power between switches
+and `waterWork` accumulates the energy change at bead contact. All
+are per unit density. The hand's separate reserve pays for hand gestures.
+
+[hoop.js](../../site/freeboard/hoop.js) samples the moving patches at a
+predicted half step. Each cell relaxes towards rigid rotation through the
+same two-layer velocity and work formulas as the hand. The free rotor and
+all these cells share one solve for the final angular speed. The test
+checks angular momentum and work across that exchange alone. Walls,
+bed and subsequent transport also affect the water. The beads displace
+no volume. This is a toy for exploring drag, with no swimmer calibration.
+
+## Use or extend another toy
+
+The [module](../../site/freeboard/toys.js) also exports the
+[station](station.md), [touch](touch.md), [paired and spill](control.md)
+and [fifth mode](README.md#does-the-hidden-current-come-back) tools.
+Calculation calls such as `toys.trial()` and `toys.fifth()` need no
+display. `toys.show(pool)` displays a private static copy. Compare
+several snapshots, then use `toys.close()`. The older
+`freeboard.pause(false)` also exits a snapshot and starts the player.
+
+For an interactive toy, supply a synchronous setup function. The host
+owns the animation frame, hand, solver step, traces and rendering.
+Here is a complete toy that keeps a depth record and takes a key.
+
+~~~js
+const meter = toys.open(({ pool }) => {
+  const heights = []
+  return {
+    afterStep(p) { heights.push(p.height(5, 2.5)) },
+    key(code) {
+      if (code !== 'KeyC') return false
+      heights.length = 0
+      return true
+    },
+    controls: { samples: () => heights.slice() }
+  }
+}, { paused: true })
+meter.advance(.25)
+meter.samples().length
+meter.close()
+~~~
+
+- Setup receives `{ pool, signal }`. Use that private pool. Register
+  outside listeners with `{ signal }` and put other cleanup on abort.
+  For example, inside setup, `const stop = toys.watchSpill(pool, collect)`
+  followed by `signal.addEventListener('abort', stop, { once: true })`.
+  An observer attached directly to the ordinary player has its own
+  lifetime. Call its returned stop function.
+- Optional synchronous hooks are `beforeStep(pool)`, `afterStep(pool)`,
+  `key(code)` and `mesh(pool)`. Submit a Float32Array of triangles as
+  in [beads.js](../../site/freeboard/beads.js), seven entries per vertex
+  (x, y, z, red, green, blue, 0). The renderer may ask for geometry
+  several times at one tick. Keep motion in the step hooks.
+- The functions in `controls` become methods on the active handle.
+  Keep state local to setup. An error in an animation hook puts the
+  toy away. Inspect `handle.error` or `toys.lastError`. A manual
+  `advance` also rethrows the error to its caller.
+- In Node, import `makeHoop` and `Pool` from the same module. Run
+  `rotor.couple(pool)` once just before each `pool.step()`.
+
+## Check the host
+
+With Playwright available to Node and Chromium installed via Playwright,
+run `node examples/freeboard/browser.cjs`. It serves this checkout
+inside the browser process. The check parks an interrupted spill with a
+later stroke still queued and compares its continuation to an uninterrupted
+run. It also checks cleanup, keyboard controls and application console output.

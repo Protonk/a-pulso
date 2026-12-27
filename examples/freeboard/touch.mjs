@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {
   matched, touch, decodeTouch, station, play, fork, strokes, trial, Pool,
-} from '../../site/freeboard/experiment.js';
+} from '../../site/freeboard/toys.js';
 
 function passive(quantum) {
   const [a, b] = matched(quantum);

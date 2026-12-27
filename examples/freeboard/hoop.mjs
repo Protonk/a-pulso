@@ -1,0 +1,109 @@
+// node examples/freeboard/hoop.mjs   (add --laps for the longer runs)
+import assert from 'node:assert/strict';
+import { DT, Pool, fork, makeHoop } from '../../site/freeboard/toys.js';
+import { DX, NX } from '../../site/freeboard/fluid.js';
+
+const near = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
+const turn = 2 * Math.PI;
+function advance(pool, hoop, ticks) {
+  for (let i = 0; i < ticks; i++) {
+    hoop.couple(pool);
+    pool.step();
+  }
+  return hoop.read();
+}
+
+// Isolate one exchange before the water reaches the walls or bed.
+function momentum(p, x, y) {
+  let l = 0;
+  for (let k = 0; k < p.h.length; k++) {
+    l += ((k % NX + .5) * DX - x) * p.my[k] - ((Math.floor(k / NX) + .5) * DX - y) * p.mx[k];
+  }
+  return l * DX * DX;
+}
+const x = 3, y = 2.3, inertia = .8;
+const water = new Pool(), rotor = makeHoop({ x, y, inertia, beads: 4 });
+water.hand.feed(0, 2, 2, true);
+water.hand.feed(.1, 3, 4);
+advance(water, rotor, 60);
+for (const change of [rotor.power, rotor.free, rotor.lock, rotor.free, rotor.reverse]) {
+  const old = rotor.read();
+  change();
+  const before = rotor.read(), L = momentum(water, x, y), E = water.inspect().energy;
+  near(before.kinetic - old.kinetic, before.switchWork - old.switchWork);
+  rotor.couple(water);
+  const after = rotor.read();
+  const dE = water.inspect().energy - E, dL = momentum(water, x, y) - L;
+  near(dL, after.load * DT);
+  near(dL + inertia * (after.omega - before.omega), after.shaft * DT);
+  near(dE, after.waterWork - before.waterWork);
+  near(after.power * DT, after.shaftWork - before.shaftWork);
+  assert.ok(dE + after.kinetic - before.kinetic <= after.power * DT + 1e-12);
+  if (after.mode === 'locked') assert.ok(after.omega === 0 && dE < 0);
+  if (after.mode === 'free') assert.equal(after.shaft, 0);
+}
+assert.throws(() => makeHoop({ radius: 2.5 }), RangeError);
+assert.throws(() => makeHoop({ beads: 40 }), RangeError);
+assert.throws(() => rotor.power(NaN), RangeError);
+const still = new Pool();
+for (const mode of ['free', 'locked']) {
+  advance(still, makeHoop({ mode }), 3);
+  assert.equal(still.inspect().energy, 0);
+}
+
+const long = process.argv.includes('--laps');
+const laps = long ? 10 : 1;
+const pool = new Pool(), hoop = makeHoop();
+const torques = [];
+for (let i = 0; i < laps; i++) {
+  const first = hoop.read(), last = advance(pool, hoop, 720);
+  torques.push((last.shaftWork - first.shaftWork) / turn);
+  near(last.turns, i + 1);
+}
+assert.equal(pool.hand.totalImpulse, 0);
+assert.equal(pool.escaped, 0);
+near(pool.inspect().mass, 56);
+console.log('Mean torque each turn', torques);
+if (long) assert.ok(torques.at(-1) < .8 * torques[0]);
+
+// Compare direct release with zeroing the rotor's speed at the same
+// position, then holding the axle for various intervals. Reuse the water.
+const angle = hoop.read().angle;
+const coast = fork(pool), free = makeHoop({ angle });
+free.free();
+const coasting = advance(coast, free, 60);
+assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
+console.log('Free after half a second', coasting.omega);
+for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.25]) {
+  const p = fork(pool), r = makeHoop({ angle });
+  r.lock();
+  const held = advance(p, r, Math.round(wait / DT));
+  near(held.angle, angle % turn);
+  assert.equal(held.omega, 0);
+  if (wait) assert.ok(held.load < 0 && held.waterWork < 0);
+  r.free();
+  const a = advance(p, r, 1), b = advance(p, r, 59);
+  assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
+  console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
+}
+
+if (long) {
+  // A short counterstroke, then brake to rest and release. The motor
+  // does nothing from this point on. Record the first return to +.
+  hoop.reverse();
+  advance(pool, hoop, 60);
+  hoop.lock();
+  hoop.free();
+  assert.equal(hoop.read().omega, 0);
+  let first = 0;
+  for (let i = 1; i <= 240; i++) {
+    const r = advance(pool, hoop, 1);
+    assert.equal(r.shaft, 0);
+    if (r.omega > 0 && !first) first = i;
+    if ([1, 60, 120, 240].includes(i)) {
+      console.log('After counterstroke, tick and speed', i, r.omega);
+      assert.equal(Math.sign(r.omega), i < 240 ? -1 : 1);
+    }
+  }
+  console.log('First positive tick', first);
+}

@@ -5,7 +5,7 @@
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the problem and proof, §2 for the
 [Two threads](https://protonk.github.io/a-pulso/) and
-[Freeboard](https://protonk.github.io/a-pulso/freeboard/?experiment)
+[Freeboard](https://protonk.github.io/a-pulso/freeboard/?toys)
 demonstrations and the library, or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
 

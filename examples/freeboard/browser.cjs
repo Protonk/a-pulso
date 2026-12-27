@@ -1,0 +1,98 @@
+// Optional integration test. Run with Playwright and its Chromium installed.
+// The private origin serves only this checkout. No app server is needed.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+async function check() {
+  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+  try {
+    const page = await browser.newPage();
+    const origin = 'https://freeboard.test/';
+    const noise = [];
+    page.on('pageerror', e => noise.push(e.message));
+    page.on('console', m => {
+      // SwiftShader reports its own readback even on the bare page.
+      // Freeboard never calls readPixels. Keep every application message.
+      if (m.type() === 'warning' && m.text().startsWith('[.WebGL-') &&
+          m.text().includes('GL Driver Message') && m.text().includes('GPU stall due to ReadPixels')) return;
+      noise.push(m.text());
+    });
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin.slice(0, -1)) return route.abort();
+      const name = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+      return route.fulfill({ path: path.join(__dirname, '../../site', name) });
+    });
+    const visit = async suffix => {
+      await page.goto(origin + 'freeboard/' + suffix);
+      if (suffix) await page.waitForFunction(() => window.freeboard?.toys);
+    };
+    await visit('');
+    assert.equal(await page.evaluate(() => typeof window.freeboard), 'undefined');
+    await visit('?experiment');
+    assert.ok(await page.evaluate(() => freeboard.experiment === freeboard.toys));
+    await visit('?toys');
+    const result = await page.evaluate(() => {
+      const f = freeboard, t = f.toys;
+      const path = [[0, 0, 5, 4, true], [0, .32, 5, 1, false],
+        [0, 1.35, 5, 1, true], [0, 1.67, 5, 4, false],
+        [370, 3.1, 4, 3, true], [375, 3.2, 5, 2, false]];
+      const state = () => JSON.stringify([f.inspect(), f.marks, f.record, f.paused]);
+      f.replay(path, 3.5);
+      const uninterrupted = state();
+      f.replay(path, 3);
+      const home = f.pool, before = state();
+      const h = t.hoop({ paused: true });
+      const outside = home.runoff.count > 0 && h.pool.runoff.count === home.runoff.count &&
+        h.pool.runoff.volume.buffer !== home.runoff.volume.buffer;
+      h.advance(.3);
+      const m = t.show(t.fork());
+      const stale = !h.close() && !h.advance(.1) && t.current === m;
+      const inert = document.querySelector('canvas').inert;
+      m.close();
+      const restored = home === f.pool && state() === before && !document.querySelector('canvas').inert;
+      f.advance(.5);
+      const continued = state() === uninterrupted;
+
+      let cleanups = 0, samples = 0;
+      const meter = t.open(({ pool, signal }) => {
+        const stop = t.watchSpill(pool, () => {});
+        signal.addEventListener('abort', () => { stop(); cleanups++; });
+        return { afterStep() { samples++; }, controls: { count: () => samples } };
+      }, { paused: true });
+      meter.advance(.25);
+      const counted = meter.count() === 30;
+      const h2 = t.hoop({ paused: true });
+      const replaced = cleanups === 1 && !meter.active && !meter.pool.packets && !meter.close();
+      let invalid = false;
+      try { t.hoop({ radius: 10 }); } catch { invalid = t.current === h2; }
+      const crash = t.open(() => ({ beforeStep() { throw Error('stop here'); } }), { paused: true });
+      try { crash.advance(.1); } catch {}
+      const recovered = crash.error?.message === 'stop here' && !t.current && f.pool === home;
+      const again = t.replay(path, 3);
+      again.close();
+      return { outside, inert, stale, restored, continued, counted, replaced, invalid, recovered,
+        settled: state() === uninterrupted && !t.close() };
+    });
+    for (const [name, passed] of Object.entries(result)) assert.ok(passed, name);
+
+    await page.evaluate(() => { freeboard.toys.hoop(); });
+    await page.waitForFunction(() => freeboard.toys.current.read().ticks >= 3);
+    await page.keyboard.press('l');
+    assert.equal(await page.evaluate(() => freeboard.toys.current.read().mode), 'locked');
+    await page.keyboard.press('f');
+    await page.waitForFunction(() => freeboard.toys.current.read().omega !== 0);
+    await page.keyboard.press('Escape');
+    assert.ok(await page.evaluate(() => !freeboard.toys.current && freeboard.paused));
+    await page.evaluate(() => { freeboard.toys.hoop({ paused: true }); });
+    await page.locator('#reset').click();
+    assert.ok(await page.evaluate(() => !freeboard.toys.current && freeboard.pool.tick === 420));
+    assert.equal(await page.evaluate(() => document.querySelector('canvas').getContext('webgl2').getError()), 0);
+    assert.deepEqual(noise, []);
+    console.log('Toy isolation, replay, cleanup, controls and quiet console passed');
+  } finally {
+    await browser.close();
+  }
+}
+check().catch(error => { console.error(error); process.exitCode = 1; });

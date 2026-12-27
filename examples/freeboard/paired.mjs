@@ -1,7 +1,7 @@
 // Run with node examples/freeboard/paired.mjs.
 import assert from 'node:assert/strict';
 import { Pool, DX, DT, NX } from '../../site/freeboard/fluid.js';
-import { paired, fork } from '../../site/freeboard/experiment.js';
+import { paired, fork } from '../../site/freeboard/toys.js';
 import { decodeTouch, prepareTouch } from '../../site/freeboard/touch.js';
 
 const trial = paired();

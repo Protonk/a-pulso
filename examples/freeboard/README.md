@@ -16,8 +16,9 @@ A [test stroke](touch.md) checks an estimate of the current using only
 local readings and the calibration of the hand.
 [One pool](control.md) can supply its own control. A packet that goes
 over the rim can also tell us about the current it left behind.
-The [experiment entry](https://protonk.github.io/a-pulso/freeboard/?experiment)
-exposes the controls in JavaScript only.
+The [toys entry](https://protonk.github.io/a-pulso/freeboard/?toys)
+exposes `freeboard.toys` in JavaScript only. See the [developer guide](toys.md)
+to run the hoop, write a toy or put everything back.
 
 ## Catch the reflection
 
@@ -254,7 +255,7 @@ air entrainment or energy loss is inferred from the light.
 ## Does the hidden current come back?
 
 Run `node examples/freeboard/fifth.mjs` or try
-`freeboard.experiment.fifth()` with experiments enabled. The water from the
+`freeboard.toys.fifth()` with toys enabled. The water from the
 two approaching strokes supplies the profiles at tick 67. Inside a disk
 of radius 45 cm around (93,36), replace the $y$ coefficients $(a,b,0)$ of
 the first, third and fifth cosines by $(a,8b/17,-15b/17)$. Each column

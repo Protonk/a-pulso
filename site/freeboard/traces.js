@@ -9,7 +9,7 @@ const pixels = 128;
 export const WIDTH = L * pixels, HEIGHT = W * pixels;
 const { abs, max, min, sqrt, floor } = Math;
 
-function move(p, tip) {
+export function move(p, tip) {
   const { x, y } = tip;
   const scale = p.tickSeconds / p.height(x, y);
   tip.x += scale * surfaceVelocity(p.sample(p.mx, x, y), p.sample(p.sx, x, y));

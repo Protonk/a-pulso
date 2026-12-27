@@ -1,12 +1,12 @@
 # One cell, two ways to continue
 
-Open [Freeboard with the experiment enabled](https://protonk.github.io/a-pulso/freeboard/?experiment)
+Open [Freeboard with toys enabled](https://protonk.github.io/a-pulso/freeboard/?toys)
 and use the browser console. The first stroke starts from rest. Half a
 second after an edit, how much of its effect on the current would we
 miss if we played back what reached this cell the first time?
 
 ~~~js
-const lab = freeboard.experiment
+const lab = freeboard.toys
 const a = lab.trial()
 const run = lab.compare(a.pool)
 console.table(run.change)
@@ -14,11 +14,11 @@ lab.show(run.edited)
 ~~~
 
 `show` pauses ordinary play to display a snapshot inside the rim. Compare
-`lab.show(run.base)`. Resume with `freeboard.pause(false)`. The player’s
+`lab.show(run.base)`. Return with `lab.close()`. The player’s
 water is still there. A branch has no downstream puddles or airborne water.
 
 Node 22.7 or later can run both experiments without a browser. The scripts
-use the same [JavaScript entry point](../../site/freeboard/experiment.js).
+use the same [JavaScript entry point](../../site/freeboard/toys.js).
 
 ~~~sh
 node examples/freeboard/station.mjs

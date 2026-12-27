@@ -1,6 +1,6 @@
 // node examples/freeboard/fifth.mjs
 import assert from 'node:assert/strict';
-import { fifth } from '../../site/freeboard/experiment.js';
+import { fifth } from '../../site/freeboard/toys.js';
 import { Extended } from '../../site/freeboard/fifth.js';
 import { DX, NX, NY, mixing } from '../../site/freeboard/fluid.js';
 import { amplitudes } from '../../site/freeboard/reading.js';

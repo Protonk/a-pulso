@@ -1,7 +1,7 @@
 // Run with node examples/freeboard/spill.mjs. The decoder only learns
 // the packet label, two depths, the rounded mean, arrival tick and bin.
 import assert from 'node:assert/strict';
-import { spill, spillSign, decodeSpill, watchSpill } from '../../site/freeboard/experiment.js';
+import { spill, spillSign, decodeSpill, watchSpill } from '../../site/freeboard/toys.js';
 import { DT, NX, NY, firstLane } from '../../site/freeboard/fluid.js';
 import { World, LANES, lengthOf } from '../../site/freeboard/runoff.js';
 import { CREST } from '../../site/freeboard/dimensions.js';

@@ -1,6 +1,6 @@
 # What can we measure in one pool?
 
-Open [Freeboard with experiments enabled](https://protonk.github.io/a-pulso/freeboard/?experiment)
+Open [Freeboard with toys enabled](https://protonk.github.io/a-pulso/freeboard/?toys)
 and use the console, or run these from the repository root with Node 24.
 
 ~~~sh
@@ -20,7 +20,7 @@ Here the two contacts prepare **two places in one pool**. After six ticks
 we test just one of them.
 
 ~~~js
-const lab = freeboard.experiment
+const lab = freeboard.toys
 const p = lab.paired()
 console.log(p.asOfTick, p.receivedTick, p.proposed, p.low, p.high)
 console.log(lab.decodeTouch(p.record))

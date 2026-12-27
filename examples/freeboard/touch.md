@@ -5,12 +5,12 @@ check that estimate by looking up the answer in the solver. Here the water
 itself gets a chance to disagree.
 
 Run `node examples/freeboard/touch.mjs` with Node 24, or use the console
-at [Freeboard with experiments enabled](https://protonk.github.io/a-pulso/freeboard/?experiment).
+at [Freeboard with toys enabled](https://protonk.github.io/a-pulso/freeboard/?toys).
 Both tests start from copies of the same saved pools. They leave the
 player’s water alone.
 
 ~~~js
-const lab = freeboard.experiment
+const lab = freeboard.toys
 const pair = lab.matched()
 const same = key => JSON.stringify(pair[0][key]) === JSON.stringify(pair[1][key])
 console.log(same('history'), same('waiting'), pair[0].proposed)

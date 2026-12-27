@@ -1,6 +1,6 @@
 // Run with node examples/freeboard/station.mjs from the repository root.
 import assert from 'node:assert/strict';
-import { Pool, DT, station, trial, strokes, compare, fork, play } from '../../site/freeboard/experiment.js';
+import { Pool, DT, station, trial, strokes, compare, fork, play } from '../../site/freeboard/toys.js';
 import { NX } from '../../site/freeboard/fluid.js';
 import { tilt } from '../../site/motion.js';
 

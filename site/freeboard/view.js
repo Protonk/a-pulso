@@ -231,7 +231,7 @@ export function scene(canvas, options = {}) {
     gl.uniform2f(loc('pixels'), canvas.width, canvas.height);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   }
-  function draw(t, sim, traces) {
+  function draw(t, sim, traces, extra) {
     const active = !!traces?.marks.length;
     gl.uniform1i(light, active ? 1 : 0);
     if (active) {
@@ -263,11 +263,14 @@ export function scene(canvas, options = {}) {
     drawn = data;
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, data.length / 7);
-    if (sim.runoff.count) {
-      const strips = sheets(sim);
-      gl.bufferData(gl.ARRAY_BUFFER, strips, gl.DYNAMIC_DRAW);
-      gl.drawArrays(gl.TRIANGLES, 0, strips.length / 7);
-    }
+    if (sim.runoff.count) triangles(sheets(sim));
+    if (extra?.length) triangles(extra);
+  }
+  // A toy can submit ordinary world-space triangles. Keep the GL
+  // resources, transforms and depth test owned by the scene.
+  function triangles(vertices) {
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 7);
   }
   resize();
   return api;

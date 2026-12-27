@@ -4584,12 +4584,12 @@ metres and seconds throughout. The solver stores
 $hm$ and $hs$. At each observation we divide by the depth
 *at that observation*.
 
-**Make a current.** Open the [experiment](https://protonk.github.io/a-pulso/freeboard/?experiment).
+**Make a current.** Open [Freeboard](https://protonk.github.io/a-pulso/freeboard/?toys).
 There are no extra controls on the screen. In the JavaScript console
 the following calls start two pools from rest.
 
 ~~~
-const lab = freeboard.experiment
+const lab = freeboard.toys
 const a = lab.trial()
 const b = lab.trial(lab.strokes.B)
 console.table([a.tape.final, b.tape.final])
@@ -4695,7 +4695,7 @@ lab.show(run.edited)
 ~~~
 
 The last line pauses the display to show the edited branch.
-Use `freeboard.pause(false)` to resume the original pool.
+Use `lab.close()` to return to the original pool.
 
 **What can be predicted without seeing the edited water?** Let
 $p$ and $q$ be the old and edited pairs at the station. Write
