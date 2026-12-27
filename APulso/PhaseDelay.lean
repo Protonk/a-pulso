@@ -11,12 +11,12 @@ noncomputable section
 
 def row (m : ℕ) (s : ℂ) := rows 1 1 (PeriodicIVP.flow.value (datum m s))
 
-private theorem law (m : ℕ) (s : ℂ) : Chain (row m s) 1 1 2 1 := by
+theorem law (m : ℕ) (s : ℂ) : Chain (row m s) 1 1 2 1 := by
   have live := (exactWeight _).global_of_pos (global m s) 1 zero_le_one
   simpa only [row,Nat.cast_one] using chain 1 (N := 1) one_pos (Arc.of_coast live)
     (b := 2) (by rw [PeriodicIVP.flow.initial]; exact gap _ _)
 
-private theorem initial (m : ℕ) (s : ℂ) (j : ℤ) :
+theorem initial (m : ℕ) (s : ℂ) (j : ℤ) :
     row m s j 0 = (if j = 0 then 1/2 else 0) +
       (if j = m then s * Complex.I^m / 2 else 0) := by
   simp only [row,rows,PeriodicIVP.flow.initial,datum,addKick,Pi.add_apply,PiLp.add_apply,
