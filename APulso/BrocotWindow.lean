@@ -63,6 +63,16 @@ theorem score_range (hn : 0 < N) (hs : 0 ≤ start H N)
     score a H N ∈ Icc 0 1 :=
   score_bounds hn hs live fun _ _ => min_le_left ..
 
+theorem large_of_miss (hn : 0 < N) {s : ℝ} (hs : start H N ≤ s)
+    (live : s ∈ (flowPrefix a).attained) (miss : H ∉ (flowPrefix a).attained)
+    (hH : 0 ≤ H) (tail : sizeAt 1 (PeriodicIVP.flow.value a s).val ^ 2 ≤ ((N^2 : ℕ):ℝ)/4096) :
+    (N:ℝ)/16384 < Q (2*N^2) (PeriodicIVP.flow.value a s) := by
+  by_contra! h
+  have nt : N ≤ N^2 := by simpa using Nat.pow_le_pow_right hn (by decide : 1 ≤ 2)
+  have step := coast _ hn nt h tail
+  have more := (restart_domain a live.1 live.2 step.1).mp step.2
+  exact miss ⟨hH,fun m hm => lt_of_le_of_lt (sub_le_iff_le_add.mp hs) (more m hm)⟩
+
 private theorem fallback (hn : 0 < N) {s : ℝ} (hs : start H N ≤ s)
     (live : s ∈ (flowPrefix a).attained) (miss : H ∉ (flowPrefix a).attained)
     (hH : 0 ≤ H) :
@@ -71,12 +81,7 @@ private theorem fallback (hn : 0 < N) {s : ℝ} (hs : start H N ≤ s)
   let u := PeriodicIVP.flow.value a s
   have np : 0 < (N:ℝ) := Nat.cast_pos.mpr hn
   by_cases tail : sizeAt 1 u.val ^ 2 ≤ ((N^2 : ℕ):ℝ)/4096
-  · have q : (N:ℝ)/16384 < Q (2*N^2) u := by
-      by_contra! h
-      have nt : N ≤ N^2 := by simpa using Nat.pow_le_pow_right hn (by decide : 1 ≤ 2)
-      have step := coast u hn nt h tail
-      have more := (restart_domain a live.1 live.2 step.1).mp step.2
-      exact miss ⟨hH,fun m hm => lt_of_le_of_lt (sub_le_iff_le_add.mp hs) (more m hm)⟩
+  · have q := large_of_miss hn hs live miss hH tail
     apply le_add_of_le_of_nonneg _ (by positivity)
     exact le_min le_rfl ((le_div_iff₀ np).mpr (by change (N:ℝ)/16384 < Q _ _ at q; linarith))
   · push_cast at tail
