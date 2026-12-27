@@ -153,7 +153,7 @@ theorem returnPulse'_impulse (b : ℝ) :
     (returnPulse_end b).2, (returnPulse_prefix b le_rfl).2, sub_zero]
 
 /-- Heat response of an amplitude prescribed as four times p' + p. -/
-private theorem direct {a p r : ℝ → ℝ} (ca : Continuous a) (dp : ∀ x, HasDerivAt p (r x) x)
+theorem direct_shape {a p r : ℝ → ℝ} (ca : Continuous a) (dp : ∀ x, HasDerivAt p (r x) x)
     (form : ∀ x, a x = 4 * (r x + p x)) (start : p (1/2) = 0) (t : ℝ) :
     response 2 (1/2) t (input a (1/2)) = exp (-(t-1/2)) * p t := by
   let F x := exp (2*(x-t) + -(x-1/2)) * p x
@@ -172,13 +172,13 @@ private theorem direct {a p r : ℝ → ℝ} (ca : Continuous a) (dp : ∀ x, Ha
 theorem returnPulse_response (b t : ℝ) :
     response 2 (1/2) t (input (returnPulse b) (1/2)) =
       exp (-(t-1/2)) * returnBump' b t :=
-  direct (cont (returnPulse_deriv b)) (returnBump'_deriv b) (fun _ => rfl)
+  direct_shape (cont (returnPulse_deriv b)) (returnBump'_deriv b) (fun _ => rfl)
     (by norm_num [returnBump',m,q]) t
 
 theorem returnPulse'_response (b t : ℝ) :
     response 2 (1/2) t (input (returnPulse' b) (1/2)) =
       exp (-(t-1/2)) * returnBump'' b t :=
-  direct (returnPulse_cont b) (returnBump''_deriv b) (fun _ => rfl)
+  direct_shape (returnPulse_cont b) (returnBump''_deriv b) (fun _ => rfl)
     (by norm_num [returnBump'',m,q]) t
 
 theorem returnPulse_cancel (b : ℝ) :

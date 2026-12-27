@@ -40,7 +40,7 @@ theorem x_vertical (a : ℝ → ℝ) (t : ℝ) : Vertical (ux a t).val := by
     simp only [ux, Wave.cosine, Wave.harmonic, Wave.rows]
     split_ifs <;> simp [xMode]
 
-private theorem transport (b : ℝ) (y : Coeffs) (m : ℤ) :
+theorem transport (b : ℝ) (y : Coeffs) (m : ℤ) :
     bilinear (kick b).val y (key m) 2 =
       -I * ((b:ℂ)/2) * (y (key (m-1)) 2 + y (key (m+1)) 2) := by
   have off (p : Lattice) (hp : p ∉ ({hMode.k, -hMode.k} : Finset Lattice)) :
