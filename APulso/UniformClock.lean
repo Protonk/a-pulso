@@ -1,4 +1,5 @@
 import APulso.ForcedValue
+import APulso.Restart
 import APulso.GlobalArc
 
 /-! A bound on attained prefixes is enough to estimate even the
@@ -11,27 +12,30 @@ noncomputable section
 
 variable {g : ℝ → State} {H ε : ℝ} {a : State}
 
-/-- A strict shortfall of the error below the initial reading
-would force attainment. -/
-theorem forced_gap_of_prefixes (hH : 0 ≤ H)
+/-- On a shorter prefix ask for the remaining unforced coast followed by
+the requested test. If the target exceeds the error, this bounds the
+prefix discount away from zero and forces attainment. -/
+theorem forced_test_of_prefixes (hH : 0 ≤ H)
     (cg : ContinuousOn (fun t => hilbert5 (g t)) (Icc 0 H))
     (bound : ∀ t ∈ Icc 0 H, ∀ u : ℝ → State, u 0 = a →
       Arc u (fun x => (g x).val) 0 t →
-      |arcWeight u 0 t * observable (u t) - observable a| ≤ ε) :
-    |forcedValue g 0 H observable a - observable a| ≤ ε := by
+      ∀ ψ : State → ℝ, StableTest ψ →
+      |arcWeight u 0 t * ψ (u t) - coastValue t ψ a| ≤ ε)
+    {φ : State → ℝ} (test : StableTest φ) :
+    |forcedValue g 0 H φ a - coastValue H φ a| ≤ ε := by
   by_cases hit : ∃ u : ℝ → State, u 0 = a ∧ Arc u (fun x => (g x).val) 0 H
   · obtain ⟨u,init,hu⟩ := hit
     rw [hu.value hH init]
-    exact bound H (right_mem_Icc.mpr hH) u init hu
-  rw [forcedValue_of_failure _ hit, zero_sub, abs_neg,
-    abs_of_nonneg (show 0 ≤ observable a from G_nonneg (flowPrefix a))]
+    exact bound H (right_mem_Icc.mpr hH) u init hu φ test
+  rw [forcedValue_of_failure _ hit, zero_sub, abs_neg, abs_of_nonneg (test.coast_range H a).1]
   by_contra! small
   apply hit
   apply forced_of_discount (left_mem_Icc.mpr hH) cg a (sub_pos.mpr small)
   intro t ht u init hu
-  have low := (abs_le.mp (bound t ht u init hu)).1
-  have high : arcWeight u 0 t * observable (u t) ≤ arcWeight u 0 t :=
-    mul_le_of_le_one_right (arcWeight_pos _ _ _).le (G_le_one (flowPrefix _))
+  have low := (abs_le.mp (bound t ht u init hu _ (test.coast (H-t)))).1
+  rw [← coastValue_split φ a ht.1 (sub_nonneg.mpr ht.2), show t+(H-t)=H by ring] at low
+  have high : arcWeight u 0 t * coastValue (H-t) φ (u t) ≤ arcWeight u 0 t :=
+    mul_le_of_le_one_right (arcWeight_pos _ _ _).le (test.coast_range _ _).2
   linarith only [low,high]
 
 /-- One path witnesses every date, including the lower bound on the

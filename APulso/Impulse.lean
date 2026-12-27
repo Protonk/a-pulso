@@ -1,3 +1,4 @@
+import APulso.Restart
 import APulso.Offset
 
 /-! Subtract the full primitive. The discount of the corrected path
@@ -46,10 +47,11 @@ theorem impulse_integral {m : ℝ → ℝ} (cm : ContinuousOn m (Icc 0 H))
 
 def corrected (v P : ℝ → State) (x : ℝ) : State := stateDifference (v x) (P x)
 
-theorem Arc.impulse (hv : Arc v f 0 H) {F : ℝ} (data : Input f P H F)
+theorem Arc.impulse_test (hv : Arc v f 0 H) {F : ℝ} (data : Input f P H F)
     (hH : 0 ≤ H) (hd : 0 ≤ δ) (origin : (P 0).val = 0)
-    (small : ∀ x ∈ Icc 0 H, plusOne (P x).val ≤ δ ∧ wiener (P x).val ≤ δ) :
-    |arcWeight (corrected v P) 0 H * observable (corrected v P H) - observable (v 0)| ≤
+    (small : ∀ x ∈ Icc 0 H, plusOne (P x).val ≤ δ ∧ wiener (P x).val ≤ δ)
+    {φ : State → ℝ} (test : StableTest φ) :
+    |arcWeight (corrected v P) 0 H * φ (corrected v P H) - coastValue H φ (v 0)| ≤
       3 * (δ * ((2 + δ/2)*H + 1)) := by
   let y := corrected v P
   let m := fun x => wiener (y x).val
@@ -76,10 +78,19 @@ theorem Arc.impulse (hv : Arc v f 0 H) {F : ℝ} (data : Input f P H F)
       linarith only [price, lin, mul_le_mul_of_nonneg_left mass nn,
         pow_le_pow_left₀ np mass 2, mul_nonneg hd (sq_nonneg (m x - 1)), mul_nonneg hd nn]
   have init : y 0 = v 0 := Subtype.ext (by change (v 0).val - (P 0).val = _; rw [origin,sub_zero])
-  have bound := (hy.increment le_rfl hH le_rfl).trans
-    (mul_le_mul_of_nonneg_left (impulse_integral cm hH hd) (by norm_num))
-  rw [pathWeight_zero, one_mul,init] at bound
-  exact bound
+  have bound := test.coast_residual (v 0) y _ _ hH hy.regular hy.continuous_price
+    hy.nonneg hy.equation hy.price
+  rw [abs_sub_comm]
+  dsimp only at bound
+  rw [init, sub_self, show minusOne 0 = 0 by simp [minusOne,negativeRow], mul_zero,zero_add] at bound
+  exact bound.trans (mul_le_mul_of_nonneg_left (impulse_integral cm hH hd) (by norm_num))
+
+theorem Arc.impulse (hv : Arc v f 0 H) {F : ℝ} (data : Input f P H F)
+    (hH : 0 ≤ H) (hd : 0 ≤ δ) (origin : (P 0).val = 0)
+    (small : ∀ x ∈ Icc 0 H, plusOne (P x).val ≤ δ ∧ wiener (P x).val ≤ δ) :
+    |arcWeight (corrected v P) 0 H * observable (corrected v P H) - observable (v 0)| ≤
+      3 * (δ * ((2 + δ/2)*H + 1)) := by
+  simpa only [coastValue_observable _ hH] using hv.impulse_test data hH hd origin small stable_observable
 
 end
 end APulso
