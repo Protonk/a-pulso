@@ -3,7 +3,7 @@ import APulso.VerticalReplay
 import APulso.ThreadRows
 import APulso.ThreadProfile
 
-/-! At the filmed kick size, the original background profile need only
+/-! For a kick of four, the original background profile need only
 keep one sign during the replay. Vertical scaling certifies arrival.
 One signed Fourier coefficient detects a surviving vertical field. -/
 
@@ -90,8 +90,7 @@ end Nine
 namespace Thread
 open Nine
 
-/-- The two threads shown on the page, with their original clocks,
-actual replay size and strictly ordered fresh readings. -/
+/-- A kick of four at time 1/2 gives strictly ordered fresh readings at time one. -/
 theorem separation :
     Separation a (a'+a) (1/2) 1 4 (fun v => ∃ m : ℤ, row (v 1) m ≠ 0) :=
   rotate_four a_deriv a'_cont a_zero a_one (by norm_num) (by norm_num) (by norm_num)

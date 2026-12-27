@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'site/**'
-      - 'examples/two_threads/**'
       - 'examples/freeboard/**'
       - 'paper/A-PULSO.pdf'
       - '.github/workflows/pages.yml'
@@ -25,8 +24,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check the film on both sides of every stored date
-        run: node examples/two_threads/playback.mjs
+      - name: Check when the returning wave spills
+        run: node examples/freeboard/check.mjs
       - name: Check the two-layer motion and replay the release
         run: node examples/freeboard/layers.mjs
       - name: Reproduce the station experiments and their controls

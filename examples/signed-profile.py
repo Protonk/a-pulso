@@ -4,7 +4,7 @@
 # ///
 """Can a signed velocity profile leave almost no vertical field at one kick?
 
-    uv run --script examples/two_threads/signed.py
+    uv run --script examples/signed-profile.py
 
 The construction closes a finite system exactly. The independent forward
 solve includes further rows. Its small residual is numerical evidence only.

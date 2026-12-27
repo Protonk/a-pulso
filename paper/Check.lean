@@ -529,7 +529,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Thread.departure_bound
 #check APulso.Thread.lights_of_departure
 #check APulso.Thread.blue_coasts
-#check APulso.Thread.two_threads
+#check APulso.Thread.paired_replay
 #check APulso.Thread.markers
 #check APulso.Thread.marked_window
 #check APulso.Thread.marked_coast
@@ -749,6 +749,10 @@ Each check prints the statement including its hypotheses. -/
 -- §1.11.11. Above the starting amplitude
 #check APulso.Trip.gain
 #check APulso.Trip.amplification
+
+-- §2.2. Reconstruct the surface velocity from two layer averages
+#check Water.surface_eq
+#check Water.surface_detects
 
 -- §2.3–4. From the measured pair to an attained periodic history
 #check Water.read_amplitudes

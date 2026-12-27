@@ -6,7 +6,7 @@ import APulso.CoastReplay
 
 /-! Switch off the two drives at the old finishing time. The same
 transverse replay witnesses both the loss in the fresh lifetime reading
-and the subsequent rise and fall of two labels in the displayed period. -/
+and the subsequent rise and fall of two labels in one period. -/
 
 namespace APulso.Thread
 open Nine Toromi Toromi.SuccessorProcedure Toromi.TorusSeries Toromi.Lifetime
@@ -89,7 +89,7 @@ theorem tracer_pair {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
   rw [e]
   ring
 
-/-- The other half of the blue film can be recovered by reflection. -/
+/-- Reflection recovers the remaining blue heights from half of one period. -/
 theorem height_mirror (hv : Transverse a (a'+a) (1/2) T 4 v)
     (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) :
     blue v (π-r) t 2 = -blue v r t 2 := by
@@ -133,12 +133,12 @@ theorem gold_coast (T : ℝ) : Arc goldFlow 0 1 T := by
   apply ((gold_arc T).restrict (by norm_num : (1:ℝ)/2 ≤ 1) le_rfl).changeForce
   exact fun _ hx => (rest (after hx.1).2.2).2
 
-/-- For any requested film length beyond the old finishing time, the
+/-- For any requested horizon beyond the old finishing time, the
 blue and gold runs reach it. At time one their two fresh readings are
 positive and strictly ordered. From that instant through some positive
 interval two blue labels move vertically in opposite directions and
 every gold label stays in its original plane. -/
-theorem two_threads (ht : 1 < T) :
+theorem paired_replay (ht : 1 < T) :
     ∃ v, Transverse a (a'+a) (1/2) T 4 v ∧ Arc v 0 1 T ∧ Arc goldFlow 0 1 T ∧
       0 < observable (v 1) ∧ observable (v 1) < observable (goldFlow 1) ∧
       observable (goldFlow 1) = exp (-8 / exp 1) ∧

@@ -3,8 +3,8 @@ import APulso.ThreadDynamics
 import APulso.ThreadMoment
 import APulso.VerticalReplay
 
-/-! Integrate the backward weight inequalities on every row of the actual
-filmed replay. The resulting estimate controls the contribution of the
+/-! Integrate the backward weight inequalities on every row of the
+transverse replay. The resulting estimate controls the contribution of the
 whole vertical departure at switch-off. -/
 
 namespace APulso.Thread

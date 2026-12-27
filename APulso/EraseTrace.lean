@@ -1,5 +1,5 @@
 import APulso.EraseSystem
-import APulso.TwoThreads
+import APulso.TracerPair
 
 /-! Integrate on the actual path of the label at the origin. This
 experiment starts at the push, and the height is a real lift. -/

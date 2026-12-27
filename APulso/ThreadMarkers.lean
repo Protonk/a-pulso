@@ -1,8 +1,8 @@
-import APulso.TwoThreads
+import APulso.TracerPair
 import APulso.ThreadLights
 import APulso.ThreadDeparture
 
-/-! The two marked labels of the film. The velocity at switch-off is
+/-! The labels of the original crest and trough. The velocity at switch-off is
 computed along their transported positions. The proof compares the actual
 flow to the direct response in the full, infinite system. -/
 
@@ -47,7 +47,7 @@ theorem marked_coast (ht : 1 < T) :
       (∀ r, ∀ t ∈ Icc 1 T, gold r t 2 = 0) ∧
       ∃ b ∈ Ioo 1 T, ∀ t ∈ Icc 1 b,
         0 < deriv (fun u => blue q 0 u 2) t ∧ deriv (fun u => blue q π u 2) t < 0 := by
-  obtain ⟨w,path,blueArc,goldArc,pos,less,value,plane,_⟩ := two_threads ht
+  obtain ⟨w,path,blueArc,goldArc,pos,less,value,plane,_⟩ := paired_replay ht
   obtain ⟨up,down⟩ := markers path ht.le
   refine ⟨w,path,blueArc,goldArc,pos,less,value,plane,?_⟩
   simpa only [sub_zero] using persists path ht 0 (zero_lt_one.trans up)

@@ -6,7 +6,7 @@ Allow the prescribed vertical velocity amplitude $a$ to change sign
 between the push $s$ and release $H$. Can the transverse replay give
 back exactly the horizontal shear at $H$ with $a$ nonzero in between?
 
-**What is checked.** [`Thread.terminal_tests`](../APulso/TwoThreads.lean)
+**What is checked.** [`Thread.terminal_tests`](../APulso/TracerPair.lean)
 identifies three equivalent observations on an attained transverse replay.
 All the $(1,m,0)$ vertical coefficients vanish, every tracer on the
 transported diagonal has zero vertical speed, or the fresh reading equals
@@ -25,18 +25,18 @@ row and diagonal tests apply directly in blue). Label zero has
 opposite signed heights in the two replays. Their difference can
 be prescribed after choosing the release date.
 
-**What is experimental.** A construction suggested by Opus in the review
-of *Two threads* runs the row equations backwards in the **row index**.
+**What is experimental.** A construction suggested by Opus
+runs the row equations backwards in the **row index**.
 The finite calculation below can be reproduced. The infinite construction
 at the end takes another route to the same row equations.
 
 ## Run the test
 
 ```sh
-uv run --script examples/two_threads/signed.py
+uv run --script examples/signed-profile.py
 ```
 
-The [experiment](../examples/two_threads/signed.py) constructs a different
+The [experiment](../examples/signed-profile.py) constructs a different
 signed profile at each depth $N$ for a kick of four and $H-s=1/2$. It
 then replays that profile forward with Fourier cutoffs 20 and 24.
 The table gives the largest absolute excess coefficient over the sampled

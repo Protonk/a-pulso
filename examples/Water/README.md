@@ -1,29 +1,9 @@
-# Two uses of a calculation from Lean
+# The Freeboard calculation in Lean
 
-A browser can draw a motion whose path we know. It can also use a motion
-we know to take one step inside a larger calculation.
-
-Both pages import [motion.js](../../site/motion.js). Lean runs when we
-prepare that file. The browser evaluates ordinary JavaScript.
-
-## Draw a path
-
-[Two threads](https://protonk.github.io/a-pulso/) starts with a line of
-particles on a periodic box. The push changes the horizontal position of
-particle $r$ to $r + d(t)\cos r$. The film uses two functions.
-
-- `lift(t)` supplies $P(t)$ on the open interval $(0,1)$. The player sets
-  it to zero at the ends and outside the interval.
-- `drift(t)` supplies $d(t)$ after the push. It evaluates
-  $4(1-\exp(1/2-t))$ with `expm1` to retain precision just after $t=1/2$.
-
-[Water.height and Water.tracks](../Water.lean) identify these expressions
-with [the material paths](../../APulso/ThreadLabels.lean). The
-[player](../../site/threads.js) needs one more input for blue. A
-[numerical solve](../two_threads/build.py) follows the extra vertical
-motion along the moving labels and stores heights and speeds for playback.
-The proof of the [marked velocities](../../APulso/ThreadMarkers.lean)
-does not use the table.
+The pool uses a motion we know to take one step inside a larger
+calculation. Lean runs when we prepare [motion.js](../../site/motion.js)
+and [reading.js](../../site/freeboard/reading.js). The browser evaluates
+ordinary JavaScript.
 
 ## Advance part of a simulation
 
@@ -187,12 +167,12 @@ are outside the Lean proof.
 
 From the repository root, with Elan and Node 22.7 or later, the following
 builds the proofs, checks the committed JavaScript against the output
-and exercises both consumers.
+and exercises the pool solver.
 
 ~~~sh
 lake build Water
 lake env lean -DwarningAsError=true --run examples/EmitWater.lean
-node examples/two_threads/playback.mjs
+node examples/freeboard/check.mjs
 node examples/freeboard/layers.mjs
 node examples/freeboard/station.mjs
 node examples/freeboard/touch.mjs
@@ -203,7 +183,7 @@ node examples/freeboard/fifth.mjs
 
 After changing a formula, rebuild Water and append `--write` to the
 second command to regenerate both modules. A new example can follow the same
-pattern as `drift`. Write the scalar calculation, prove its interpretation
+pattern as `clock`. Write the scalar calculation, prove its interpretation
 on real inputs and include the expression in `Emit.moduleText`. A proof
 about the real inputs and an independent numerical test catch different
 kinds of mistakes.

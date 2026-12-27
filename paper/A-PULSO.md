@@ -11,12 +11,12 @@ Adam (adam@adampunk.com)
 ## 0. Introduction
 
 Sections 1, 2 and 3 can be read independently. Begin with the
-question and its proof, the demonstrations and the library, or the
+problem and its proof, Freeboard and the library, or the
 instructions for reproducing the work.
 
 §1 The Navier–Stokes problem and proof
 
-§2 Demonstration and library
+§2 Freeboard and the library
 
 §3 Methodology and replication
 
@@ -69,7 +69,7 @@ comes back.
 
 §1.8 What one instant can supply
 
-§1.9 Two threads and their velocities at release
+§1.9 Tracer velocities at release
 
 §1.10 Half a movie and one height
 
@@ -2822,7 +2822,7 @@ come back up can thus cost two powers of the spacing.
 
 The first photograph in this paper specified the entire velocity. The photograph here gives a single signed component of a mean. What it can tell us depends on which motions we have left free and what else we have kept. In particular the counting proof used the last occupied row at release. It gives no such conclusion for an arbitrary profile.
 
-### 1.9. Two threads and their velocities at release
+### 1.9. Tracer velocities at release
 
 #### 1.9.1. Two drives give the same labeled motion
 
@@ -4476,106 +4476,111 @@ The growth we have proved is over a finite interval. It requires
 neither a continuing supply of energy nor a claim about
 instability at large times.
 
-## 2. Demonstration and library
+## 2. Freeboard and the library
 
-### 2.1. How to watch the two threads
+### 2.1. When does the returning wave spill?
 
-Open [*Two threads*](https://protonk.github.io/a-pulso/).
-The square selects one period of a fluid that repeats in space.
-The bright line joins the current positions of the same labeled
-particles. The fainter lines show where they have been. Turn
-**Exposure** down to zero to isolate a single instant.
+In [*Freeboard*](https://protonk.github.io/a-pulso/) push the water
+across the short width of the pool. Let go. As the wave comes back,
+push the other way. Can two strokes spill water when each alone
+leaves the deck dry?
 
-**Play film.** Both lines begin on the diagonal. Watch the two
-lights. One rises to a crest, one falls to a trough and both
-come home. The views are initially separated so that we can see
-both. The two films of the particles would agree even if we could
-measure every position exactly.
+**Change just the delay.** The pool is ten metres long and five
+metres wide. At $x=5$ move from $y=4$ to $1$ in $0.32$ seconds.
+Make the reverse stroke at time $d$, measured from the *start*
+of the first stroke. Start each trial with still water.
 
-**Push both.** The film rewinds to $t=1/2$, when every particle
-has stopped but the drives are still acting. The same sideways
-push changes both velocities instantly. Each drive keeps its old
-program until $t=1$. In gold the push is along the stripes of the
-drive. In blue it carries the lights across the stripes.
+Open [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys).
+The toys use the JavaScript console. This one parks the pool,
+runs a private replay for $3.5$ seconds and reports the litres
+that crossed the rim.
 
-**Above.** Watch a light through the replay. Its horizontal
-coordinates coincide with those of its partner in the other fluid.
-This view discards the very coordinate in which the two motions
-can differ.
+~~~
+function spill(d) {
+  const run = freeboard.toys.replay([
+    [0, 0, 5, 4, true], [0, .32, 5, 1, false],
+    [0, d, 5, 1, true], [0, d+.32, 5, 4, false]
+  ], 3.5)
+  const litres = 1000 * run.pool.escaped
+  run.close()
+  return litres
+}
+[.75, 1.35, 1.75].map(spill)
+~~~
 
-**Side.** Choose **At switch-off** and look along the push.
-The light that occupied the blue trough is rising faster than one
-unit of height per unit time. The other is falling just as fast.
-The gold line is now flat. Switch to **Oblique** to see the
-horizontal motion that the side view hides. A change of screen
-height in this last view can come from horizontal motion alone.
+Each row gives the tick at which we supply a sample, its time
+in seconds, the two coordinates and a flag for a new stroke.
+Here the whole program is available at tick zero. The three readings,
+rounded to a millilitre, are $0$, $7.591$ and $0$ litres. Either
+stroke by itself gives zero. What does the water carry from the
+first stroke to the second?
 
-**Cut at the push.** Keep the push but stop both drives immediately.
-Then choose **Old finish**. Compare the gold height of the former
-trough with its height at the same date in the preceding replay.
-It is now $-8/5$ instead of zero. The entire gold velocity at this
-date agrees in the two experiments. A particle can tell us something
-about the past which the velocity no longer tells us.
+**What is checked?** These readings come from a numerical pool
+with two moving layers. At one stage of each step the solver holds
+the depth fixed and lets a vertical profile of horizontal current
+evolve unforced. We can check that motion in the periodic problem
+of §1. We shall do so in §2.4. The spill is a measurement in the
+simulation. We assign no lifetime reading $G$ to the pool.
 
-### 2.2. From a moving light to a library statement
+### 2.2. What starts the hoop again?
 
-The [Lean library](https://github.com/Protonk/a-pulso) lets us ask
-what the equations guarantee for a marked particle. Give a point
-on the original diagonal the label $r$ when it starts at $(r,r,0)$.
-Its unedited height is $P(t)\cos r$, where $P(t)=-\tfrac85\sin^4(\pi t)$
-for $0\le t\le1$. The trough at the push has label $0$, the crest
-has label $\pi$. After the push the horizontal coordinates are
+A hoop carries eight beads through the water. A motor turns it
+once in six seconds. If we disconnect the motor, the hoop has
+momentum of its own. To find out what the water can give back,
+first brake the hoop to a stop.
+
+**Hold the beads still.** In the [toy console](https://protonk.github.io/a-pulso/freeboard/?toys)
+start with a fresh pool. With the clock paused, `advance` runs
+the indicated number of seconds at $120$ ticks per second.
+
+~~~
+const toys = freeboard.toys
+const h = toys.hoop({ paused: true, source: new toys.Pool() })
+h.advance(6)
+h.lock()
+h.advance(.5)
+console.table(h.sample())
+console.table(h.sample(.5))
+~~~
+
+The first table samples the water at the beads. The second samples
+halfway along each arc between neighbours. Take the component
+along the direction of rotation and average the eight readings
+in each table. In metres per second we obtain
+
 $$
- \big(r+4(1-e^{1/2-t})\cos r,\ r\big).
+\begin{array}{lrrr}
+ & \text{upper half} & \text{lower half} & \text{surface} \\
+\text{beads} & 0.075 & 0.429 & -0.230 \\
+\text{gaps} & 0.761 & 0.509 & 0.693
+\end{array}
 $$
-Reading a speed at the initial position would sample the wrong
-part of the blue drive. The point moves while we are measuring it.
 
-**A path.** Open `APulso/ThreadMotion.lean`. In the namespace
-`APulso.Thread`, `blue_follows` says that each coordinate
-derivative of the path equals the corresponding fluid velocity at
-the moving point. The vertical integral specifies its height.
+At the beads both layer averages point forward. The reconstructed
+surface points back. For the chosen profile, `Water.surface_eq`
+identifies the surface value. We revisit that choice in §2.16.
 
-**A speed.** In `APulso/ThreadMarkers.lean`, `markers` evaluates
-the two vertical speeds at $t=1$. The signs and strict bounds
-$>1$ and $<-1$ are mathematical statements. The stored frames
-approximate the motion with a finite set of Fourier modes.
-`marked_window` keeps the signs and bounds for a time on both
-sides of release. It gives no particular duration.
+**Let go.** The brake has held for half a second. Release it with
+the motor disconnected.
 
-**A future.** The theorem `marked_coast` supplies an actual replay
-through release and as far beyond it as we ask. From a state already
-reached, the fresh reading $G$ is positive exactly when the unforced
-motion starting there lasts forever. At release with the drives
-kept until $1$ the theorem gives
-$$
- 0<G_{\rm blue}<G_{\rm gold}=e^{-8/e}.
-$$
-In `APulso/TwoThreads.lean`, `early_readings` gives $e^{-8}$ at
-the early cut and $e^{-8/e}$ at the old finish. The two numbers
-start the unforced clock at different states.
+~~~
+h.free()
+console.log(h.read().omega)
+h.advance(.5)
+console.log(h.read().omega)
+h.close()
+~~~
 
-**Changing the question.** The film fixes the vertical input.
-`APulso.Erase.two_pulses` in `APulso/EraseReturn.lean` changes it.
-For sufficiently late release, one can prescribe the separation
-of the two lifted heights at label zero even while the entire
-velocities agree forever after release.
-
-**A measurement.** If the earlier blue drive is unknown, how
-much information about height do we need in addition to speeds?
-In `APulso/ThreadHistory.lean`, `Covers.one_height_iff` uses
-one height including its turn count. In `APulso/ThreadTurns.lean`,
-`Covers.two_wrapped` uses two exact positions without turn counts.
+From rest the hoop turns forward, reaching about $0.220$ radians
+per second. Each bead exchanges momentum with a patch of water.
+A point reading at the surface alone cannot tell us the torque.
 
 ### 2.3. What reaches a cell in Freeboard?
 
-In [*Freeboard*](https://protonk.github.io/a-pulso/freeboard/)
-a hand pushes water across a pool. A wave goes out and comes back.
-If we change
-the current at one place, can we let the rest of the pool
-supply its old answers?
+A wave goes out and comes back. If we change the current at one
+place, can we let the rest of the pool supply its old answers?
 
-**Choose a place.** The pool is ten metres by five. Each of
+**Choose a place.** Each of
 $192\times96$ cells has a depth $h$ and two horizontal currents,
 one for each half of the water column. Take one component, say
 $y$, and write $m+s$ for the upper velocity, $m-s$ for the lower.
@@ -5271,7 +5276,9 @@ freeboard.advance(16/120)
 ~~~
 
 Match the entries of `before` and `freeboard.marks` by `id`. Each
-has endpoints $a,b$ in pool coordinates. Reading positions from
+has endpoints $a,b$ in pool coordinates. Only the tips have
+trajectories. The line joining them shows their separation.
+Reading positions from
 the picture alone would also require identifying the same tip.
 A single height per location allows the ridge to pass over the
 water. It cannot represent a surface folding back over itself.
@@ -5338,7 +5345,7 @@ asserts a sign for the difference after horizontal transport.
 
 **Reproduce the proof.** The repository contains the Lean library,
 a client that prints the formal statements in the order of the
-argument, the demonstrations and this manuscript. With Git and
+argument, Freeboard and this manuscript. With Git and
 Elan installed, start in a directory where you want a fresh copy.
 
 ~~~
@@ -5357,7 +5364,7 @@ bound is imported directly by the paper client.
 
 **Verify a claim.** For example, does the proof of a speed bound
 assume that the replay gets to the time of observation? Open
-`paper/Check.lean` at the group on two threads. Compare the
+`paper/Check.lean` at §1.9. Compare the
 statements of `APulso.Thread.markers` and `APulso.Thread.marked_coast`.
 The first takes a replay as input. The second supplies one.
 Follow either name to its definition to read the proof. To see its
@@ -5366,25 +5373,21 @@ line in a local copy. A successful build checks the formal statements.
 Comparing their hypotheses and conclusions with the printed claim
 is a separate part of verification.
 
-**Two threads.** From the repository root, with uv and Python 3.11 to 3.14, run
+**Freeboard.** From the repository root serve the local pool with
 
 ~~~
-uv run --script examples/two_threads/build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ~~~
 
-The first command recomputes the motion and compares it with the
-distributed data. Open `http://127.0.0.1:8000/` in a browser to
-play the local copy. The numerical calculation illustrates the
-movement. The speed inequalities concern the exact fluid.
-
-**Freeboard.** With Node 24 the following checks the JavaScript
-formulas against Lean and runs §§2.3–16. The last command takes
-the longest. Each process changes the grid in memory alone.
+Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
+WebGL 2. To repeat §§2.1–16 from the command line, use Node 24.
+The first command checks the JavaScript formulas against Lean.
+Each process changes the grid in memory alone.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
-for test in station exterior touch paired spill expiry crests traces fifth
+for test in check hoop station exterior touch paired spill expiry \
+            crests traces fifth
 do
   node examples/freeboard/"$test".mjs
 done
@@ -5420,12 +5423,10 @@ identities.
 
 **Materials accompanying this paper.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
 The [statement guide](https://github.com/Protonk/a-pulso/blob/main/paper/README.md)
-connects the printed steps to the source files. The interactive
-figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
-[numerical calculation](https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py)
-accompany the first experiment of §1.9.
-The [Freeboard solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
-and [station experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.3–16.
+connects the printed steps to the source files.
+[*Freeboard*](https://protonk.github.io/a-pulso/), its
+[solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
+and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
+supply the numerical examples in §§2.1–16.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

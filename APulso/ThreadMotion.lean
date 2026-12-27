@@ -149,7 +149,7 @@ theorem tracer_follows {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
     rw [e]
     exact (height_deriv (rise_cont hv r) ht).const_add z
 
-/-- The blue film starts at the height reached by the original drive. -/
+/-- The blue replay starts at the height reached by the original drive. -/
 theorem blue_follows (hv : Transverse a (a'+a) (1/2) T 4 v)
     (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) (j : Fin 3) :
     HasDerivWithinAt (fun u => blue v r u j) (velocity (v t).val j (blue v r t)).re

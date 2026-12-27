@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A pulso · What if we turned the force off?</title>
-  <meta name="description" content="What happens to a forced Navier–Stokes flow when the force stops? A paper, a Lean library and two threads carried by the fluid.">
+  <meta name="description" content="What happens to a forced Navier–Stokes flow when the force stops? A paper, a Lean library and a pool to play in.">
   <meta property="og:title" content="A pulso">
   <meta property="og:description" content="What if we turned the force off?">
-  <meta property="og:image" content="https://protonk.github.io/a-pulso/two-threads.png">
-  <meta property="og:image:alt" content="Two exposures of the same excursion, one blue and one gold.">
-  <link rel="icon" type="image/png" sizes="32x32" href="thread-32.png">
-  <link rel="icon" href="thread.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" sizes="180x180" href="thread-180.png">
+  <meta property="og:image" content="https://protonk.github.io/a-pulso/freeboard.png">
+  <meta property="og:image:alt" content="A wave spilling over the edge of the pool in Freeboard.">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="page.css">
-  <script type="module" src="film.js"></script>
 </head>
 <body>
 <main>
@@ -21,94 +21,44 @@
     <h1>A pulso</h1>
     <p>What if we turned the force off?</p>
   </header>
-  <figure id="film">
-    <div class="plate" aria-label="Two threads" role="group">
-      <div class="top tools">
-        <h2 id="chapter">Two threads</h2>
-        <div class="views" role="group" aria-label="View">
-          <button data-view="angle" aria-pressed="true">Oblique</button>
-          <button data-view="side" aria-pressed="false">Side</button>
-          <button data-view="above" aria-pressed="false">Above</button>
-        </div>
-        <button id="full" class="icon" aria-label="Full view" title="Full view">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-        </button>
-      </div>
-      <div class="screen">
-        <img src="two-threads.png" alt="A crest and a trough traced by the same diagonal line in two flows, shown one above the other.">
-        <canvas hidden tabindex="0" role="img" aria-label="Blue and gold threads. Dragging or the arrow keys rotate the view. Plus and minus zoom. Home resets the camera."></canvas>
-      </div>
-      <div class="transport tools">
-        <p id="cue" role="status">The lights mark a crest and a trough.</p>
-        <div class="track">
-          <button id="play" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg><span>Play film</span></button>
-          <div class="rail"><input type="range" id="clock" min="0" max="10000" step="25" value="0" aria-label="Scrub film"></div>
-          <span id="date"><i>t</i> <span>= 0.50</span></span>
-          <button id="reset" class="icon" aria-label="Restart original film" title="Restart original film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg></button>
-        </div>
-        <div class="options">
-          <label>Exposure <input type="range" id="exposure" min="0" max="100" value="100"></label>
-          <button id="horizon">At switch-off</button>
-          <button id="compare" hidden>Cut at the push</button>
-        </div>
-      </div>
+
+  <figure>
+    <div class="plate">
+      <iframe src="freeboard/#figure" title="Freeboard, an interactive swimming pool"></iframe>
     </div>
     <figcaption>
-      <span><b>Figure 1.</b> Two threads, a numerical illustration. <span id="guide">The threads are shown apart.</span></span>
-      <a href="#calculation">How it works</a>
+      <span><b>Figure 1.</b> Freeboard. Drag across the water or use the arrow keys.</span>
+      <a id="full" href="freeboard/">Full view</a>
     </figcaption>
-    <noscript>The still shows the first excursion. The interactive film needs JavaScript.</noscript>
   </figure>
 
   <article>
-    <section id="threads">
-      <h2>0. Two threads</h2>
-      <p>One line of particles makes the same excursion in two flows. A crest rises, a trough falls and every particle comes home. Halfway through, both fluids are at rest. The forces are still acting.</p>
-      <p>At that instant we give both fluids the same sideways push. What difference does it make whether we turn the forces off then or let them finish their work?</p>
-      <p class="links shortcuts" hidden><button data-jump="side">Side at switch-off</button> <button data-jump="above">View from above</button> <button data-jump="cut">Cut at the push</button></p>
-      <details id="calculation">
-        <summary>How the threads move</summary>
-        <p>The bright lines join the particles at the current instant. Fainter lines trace their past. The lights mark the particles at the crest and trough at the instant of the push.</p>
-        <p>A particle starts at (<i>r</i>, <i>r</i>, 0). With <i>P</i>(<i>t</i>) = −(8/5) sin<sup>4</sup>(π<i>t</i>) on [0, 1], the original vertical velocities are <i>P</i>′(<i>t</i>) cos <i>x</i> in blue and <i>P</i>′(<i>t</i>) cos <i>y</i> in gold. On the diagonal they agree.</p>
-        <p>At <i>s</i> = 1/2 the push adds 4 cos <i>y</i> to the velocity in the <i>x</i> direction. In both replays, for <i>t</i> ≥ <i>s</i>,</p>
-        <p class="formula"><i>x</i> = <i>r</i> + 4(1 − e<sup><i>s</i>−<i>t</i></sup>) cos <i>r</i>, &emsp; <i>y</i> = <i>r</i>.</p>
-        <p>The push carries gold along the stripes of its force and blue across them. Seen from above, the threads still coincide. The film evaluates these formulas directly and uses a numerical table for blue’s additional height.</p>
-        <p class="links" id="reproduce"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py">Numerical calculation</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/playback.mjs">Playback check</a></p>
-      </details>
+    <section id="freeboard">
+      <h2>0. Freeboard</h2>
+      <p>Can two strokes spill water when either alone leaves the deck dry? In this <a href="https://github.com/Protonk/a-pulso/tree/main/examples/freeboard">pool</a>, the second stroke can meet the returning wave.</p>
+      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/toys.md">JavaScript toys</a> let you change the timing, measure a current or see whether the water can turn a hoop.</p>
     </section>
 
     <section id="paper">
       <h2>1. The paper</h2>
       <p>A pulso studies the forced three-dimensional Navier–Stokes equation in a periodic box. Does the motion reach a chosen time? If so, what happens when we turn the force off there?</p>
       <p>The velocity at that instant starts a new, unforced motion. <a href="https://protonk.github.io/toromi/">Toromi</a> assigns it a number <i>G</i> between zero and one. It is positive exactly when the unforced strong solution lasts forever.</p>
-      <p>In the film, if we turn the forces off at the push, the threads move together and keep their heights. If we let the forces run to <i>t</i> = 1, both fluids reach that time. Gold is moving horizontally. In blue, the particle that occupied the trough is rising. We prove that the readings at time 1 satisfy</p>
-      <p class="formula">0 &lt; <i>G</i><sub>blue</sub> &lt; <i>G</i><sub>gold</sub> = e<sup>−8/e</sup>.</p>
-      <p>We give conditions for reaching a chosen time and bounds on how much an earlier push can change <i>G</i>. How much history would we need to answer the question again if we changed one push?</p>
+      <p>How much history would we need to answer the question again if we changed one earlier push?</p>
       <p class="citation"><cite>A pulso: What if we turned the force off?</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf">PDF</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">Manuscript</a></p>
     </section>
 
     <section id="library">
       <h2>2. The library</h2>
-      <p>The <a href="https://github.com/Protonk/a-pulso/tree/main/APulso">Lean library</a> builds on Toromi’s theory of unforced motion. One example from §1.9 of the paper concerns the two replays of the gold thread.</p>
-      <p>In one replay the force runs to <i>t</i> = 1. In the other it stops at the push. From time 1 onward the two velocity fields agree everywhere. Yet the particle that occupied the trough (label 0) is 8/5 units higher in the first replay.</p>
-      <pre><code>import APulso
+      <p>Freeboard uses a short <a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water/README.md">unforced motion</a> to advance the currents in two layers of water. For the profile it uses, knowing the mean current <i>m</i> and the signed surface velocity determines the contrast between layers.</p>
+      <pre><code>import Water
 
-open APulso.Thread
+open Real Water
 
-example (t : ℝ) (h : 1 ≤ t) :
-    goldFlow t = earlyFlow t ∧
-    gold 0 t 2 - early 0 t 2 = 8/5 := by
-  obtain ⟨_, _, hLate, hEarly⟩ :=
-    different_heights 0 h
-  refine ⟨same_velocity h, ?_⟩
-  simp [hLate, hEarly]</code></pre>
-      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadLabels.lean#L101-L112">Proofs for the gold thread</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements in paper order</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a></p>
-    </section>
-
-    <section id="freeboard">
-      <h2>3. Play</h2>
-      <p>Can two strokes send water over the edge of a pool if neither would do it alone? In <a href="freeboard/">Freeboard</a> the timing is yours.</p>
-      <p>The two experiments use <a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water/README.md">formulas from Lean</a> in different ways. The film draws particle paths. The <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">pool simulation</a> uses a short unforced motion inside each step to update the currents near the surface and the bottom.</p>
+example (m s r : ℝ) :
+    surfaceVelocity π (√2) m s =
+    surfaceVelocity π (√2) m r ↔ s = r :=
+  surface_detects m s r</code></pre>
+      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water.lean">Surface calculation</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements in paper order</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a></p>
     </section>
   </article>
 </main>
@@ -116,7 +66,6 @@ example (t : ℝ) (h : 1 ≤ t) :
   <a href="https://github.com/Protonk/a-pulso">A pulso on GitHub</a>
   <a href="https://github.com/Protonk/a-pulso/tree/main/APulso">Lean library</a>
   <a href="paper/A-PULSO.pdf">Paper</a>
-  <a href="#film">Two threads</a>
   <a href="freeboard/">Freeboard</a>
 </footer>
 </body>

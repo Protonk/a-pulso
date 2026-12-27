@@ -1,6 +1,6 @@
 import APulso.ThreadPrefix
 import APulso.ThreadWindow
-import APulso.TwoThreads
+import APulso.TracerPair
 import APulso.EraseReturn
 
 /-! What a movie of vertical speeds determines about material positions.

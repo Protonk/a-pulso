@@ -4,9 +4,8 @@
 
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the problem and proof, §2 for the
-[Two threads](https://protonk.github.io/a-pulso/) and
-[Freeboard](https://protonk.github.io/a-pulso/freeboard/?toys)
-demonstrations and the library, or §3 for practical verification and replication. The sources
+[Freeboard](https://protonk.github.io/a-pulso/) demonstration and the
+library, or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
 
 The first page of §1 is a map. Each subsequent page contains one
@@ -39,17 +38,13 @@ calculation concerns the separate task of prescribing responses at $L=0$.
 At switch-off their blue vertical speeds are strictly below $-1$ and
 above $1$, respectively. `Thread.markers` checks the two speeds.
 `Thread.marked_window` keeps the strict bounds on both sides of
-switch-off. `Thread.height_mirror` gives the symmetry used to store
-half of each frame.
-The figures reported by the [renderer](../site/threads.js) are numerical
-illustrations. The [generator](../examples/two_threads/build.py) checks
-their refinement independently of the proof.
+switch-off. `Thread.height_mirror` relates the heights of the two
+marked particles throughout the replay.
 
 §1.9.19 begins a separate experiment. The sign-changing profile
 and late release in `Erase.two_pulses` give equal velocities and a
 prescribed difference in heights. Start with the fields of
 [`Separation`](../APulso/EraseReturn.lean) for the full statement.
-The figure on the home page uses the earlier profile.
 
 §1.10 starts from the reflection in §1.9.11 and asks what a movie
 of **speeds** leaves undetermined. For arbitrary placements of the
@@ -68,6 +63,11 @@ disappeared. §§1.11.8–11 show that the original wave can exceed
 its opening amplitude with no further input. In `APulso.Trip`,
 `live_vs_recorded` compares the two experiments and `amplification`
 gives the finite gain. Neither theorem truncates the dynamics.
+
+§§2.1–2 start with a returning wave and a hoop. The [stroke
+sweep](../examples/freeboard/check.mjs) measures the spill as the
+return stroke moves in time. The [toys guide](../examples/freeboard/toys.md)
+shows how to brake the hoop, measure the current and let it go.
 
 §§2.3–7 turn a measurement inside Freeboard into a program for the
 library. [One cell, two ways to continue](../examples/freeboard/station.md)
@@ -184,16 +184,16 @@ claims with their formal statements still requires reading both.
 | §1.8.1–10 What one instant can supply | [First detection](../APulso/StillExample.lean), [row fits](../APulso/RowMatch.lean), [zeros](../APulso/SineZeros.lean), [recovery](../APulso/DateIdentification.lean) | `Slice.Late.identify_finite` uses $m+1$ positive dates. `identify_mixed` trades one for $L$. Each repeated date supplies the next derivative. |
 | §1.8.11 Sharpness | [Global shear experiments](../APulso/BandGlobal.lean), [finite data](../APulso/DateIdentification.lean) | `release_global` removes any bound on the vertical input. `identify_at_time` and `miss_one_fewer` show that $m+1$ preselected scalar derivative readings suffice with the stated orders and that $m$ never suffice without $L$. |
 | §1.8.12–15 When the dates become one | [Inverse limit](../APulso/DateRelease.lean), [budget](../APulso/ReleaseBox.lean), [scale](../APulso/DateScale.lean) | `Slice.Late.scale_order` gives the exponent for the supremum over scales serving the whole target cube in the specified mode family. |
-| §1.9.1–3 The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. [`early_readings`](../APulso/TwoThreads.lean) distinguishes the two dates. |
+| §1.9.1–3 The two exposures | [Profile](../APulso/ThreadProfile.lean), [trajectories](../APulso/ThreadLabels.lean), [moving probes](../APulso/ThreadMotion.lean) | `original_follows` gives a common film. `same_overhead` survives the push. `same_velocity` and `different_heights` compare gold with the early cut. [`early_readings`](../APulso/TracerPair.lean) distinguishes the two dates. |
 | §1.9.4–7 A negative peak | [Row bound](../APulso/ThreadRows.lean), [curvature](../APulso/Clamped.lean) | `negative_peak_distance` gives $K(x-u)^2\ge 2$ on any chosen prefix. `zero_of_prefix_curvature` uses it to obtain the sign at the finish. |
 | §1.9.8 Which coefficient changed? | [Separation](../APulso/ThreadSeparation.lean) | For a kick of four, $19(H-s)^2<8$ and a profile nonnegative on $[s,H]$ and positive somewhere on $[s,H)$, `Nine.four_center` compares edited blue with the original blue wave. `Nine.four_survives` uses $a(H)=0$ to prove a vertical row survives. `Nine.rotate_four_window` compares the fresh readings on return to rest. |
-| §1.9.9–11 Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TwoThreads.lean) | `Thread.profile_opposite` allows arbitrary dates and heights. `Thread.terminal_tests` characterizes exact return to the shear by the rows, the thread or the fresh reading. `Thread.two_threads` follows them past switch-off. `rise_mirror` and `height_mirror` give the reflection throughout the replay. |
+| §1.9.9–11 Seeing the field on the thread | [Symmetry](../APulso/ThreadStrip.lean), [sampling](../APulso/ThreadTrace.lean), [coast](../APulso/TracerPair.lean) | `Thread.profile_opposite` allows arbitrary dates and heights. `Thread.terminal_tests` characterizes exact return to the shear by the rows, the thread or the fresh reading. `Thread.paired_replay` follows them past switch-off. `rise_mirror` and `height_mirror` give the reflection throughout the replay. |
 | §1.9.12–17 The two lights | [Error](../APulso/ThreadDynamics.lean), [transfer](../APulso/ThreadBudget.lean), [tail](../APulso/RowBalance.lean), [quartics](../APulso/ThreadPolynomial.lean), [integral](../APulso/ThreadMoment.lean) | `row_balance` sums the inequalities over all rows. `Thread.departure_bound` gives the [weighted estimate](../APulso/ThreadDeparture.lean). |
 | §1.9.18 The marked speeds | [Phases](../APulso/ThreadLights.lean), [conclusion](../APulso/ThreadMarkers.lean) | `Thread.markers` evaluates the velocity at the actual transported positions of $0,\pi$. `marked_window` keeps the unit bounds near release. `marked_coast` supplies the replay. No particular length of the interval is claimed. |
 | §1.9.19–24 A pulse in every row | [Weights](../APulso/EraseWeight.lean), [derivatives](../APulso/EraseJet.lean), [series](../APulso/EraseSeries.lean), [seed](../APulso/EraseBump.lean), [moments](../APulso/EraseMoment.lean) | `Erase.Seed.recursion` is (8) at $j=m+2$. `Erase.lower` and `Erase.upper` give (9) for the translated seed. Lean index $m$ represents $U_{m+1}$. |
 | §1.9.25–26 Closing the velocity | [Central rows](../APulso/EraseRows.lean), [identification](../APulso/EraseSystem.lean), [moving label](../APulso/EraseTrace.lean) | `Thread.rows_of_law` transfers bounded row solutions to the fluid. `Erase.System.follows` tests the velocity at the moving position in all three coordinates. |
 | §1.9.27–30 Two pulses | [Estimates](../APulso/EraseSignal.lean), [combination](../APulso/ErasePair.lean), [full paths](../APulso/EraseReturn.lean) | `Erase.opposite` compares the two retained heights after closure. `Erase.two_pulses` fixes the delay before prescribing the gap. `Erase.unit_gap` specializes to a visible separation on the torus. |
-| §1.10.1–2 Reflection and placement | [Windows](../APulso/ThreadWindow.lean), [motion](../APulso/ThreadMotion.lean), [pair sums](../APulso/TwoThreads.lean) | `Covers.determine` and `invisible_with_endpoints` test reflection and continuity alone. `tracer_pair` preserves the initial sum. `free_heights` in [the history file](../APulso/ThreadHistory.lean) allows independent placement at the push. |
+| §1.10.1–2 Reflection and placement | [Windows](../APulso/ThreadWindow.lean), [motion](../APulso/ThreadMotion.lean), [pair sums](../APulso/TracerPair.lean) | `Covers.determine` and `invisible_with_endpoints` test reflection and continuity alone. `tracer_pair` preserves the initial sum. `free_heights` in [the history file](../APulso/ThreadHistory.lean) allows independent placement at the push. |
 | §1.10.3–5 Recovering the lift | [Prefix](../APulso/ThreadPrefix.lean), [history](../APulso/ThreadHistory.lean) | `Covers.height_gap` gives the cosine ambiguity. `shift_movie` realizes every coefficient. `Covers.one_height_iff` tests the measuring label, and `readHeight_max` gives the sharp error. |
 | §1.10.6–7 Losing the turn count | [Positions modulo the period](../APulso/ThreadTurns.lean) | `one_wrapped` defeats a whole trace. `Covers.two_wrapped` suffices with an irrational second cosine. `wrapped_unbounded` keeps the first reading exact while allowing any positive tolerance in the second. |
 | §1.10.8–9 A known displacement bound | [Marker placement](../APulso/ThreadRange.lean) | `recover_displacement` recovers the coefficient from one circular reading. `Covers.calibrated_max` gives the exact distance between frames. `sharp_marker` constructs two admissible profiles forcing the lower bound at every marker. |

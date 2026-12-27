@@ -1,20 +1,11 @@
 import Water.Column
 
-/-! The two experiments share an arithmetic interface. The real interpretations
-below enter proofs. The same definitions, with expressions for scalars, supply
-the JavaScript in site/motion.js. This does not certify floating-point evaluation. -/
+/-! The real interpretations below enter proofs. The same definitions,
+with expressions for scalars, supply the Freeboard formulas in site/motion.js.
+This does not certify floating-point evaluation. -/
 
 namespace Water
 variable {R : Type}
-
-section Film
--- The browser uses expm1 for accuracy close to the push.
-def drift [Sub R] [Neg R] [Mul R] [Div R] [OfNat R 1] [OfNat R 2] [OfNat R 4]
-    (expm1 : R → R) (t : R) := -4 * expm1 (1/2 - t)
-
-def lift [Mul R] [Div R] [Neg R] [Pow R ℕ] [OfNat R 5] [OfNat R 8]
-    (sine : R → R) (pi t : R) := -(8/5) * sine (pi*t) ^ (4 : ℕ)
-end Film
 
 section Pool
 def clock [Mul R] [Div R] (rate dt h : R) := rate * dt / (h*h)
@@ -39,14 +30,6 @@ end Pool
 
 open APulso Real Toromi Toromi.TorusSeries Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 noncomputable section
-
-theorem tracks (r t : ℝ) :
-    Thread.horizontal r t = r + drift (fun x => exp x - 1) t * cos r := by
-  unfold Thread.horizontal drift
-  ring
-
-theorem height (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) :
-    Thread.P t = lift sin π t := Set.indicator_of_mem ht _
 
 /-- Recover the velocity component at the free surface from the two moments. -/
 theorem surface_eq (a b : ℝ) :

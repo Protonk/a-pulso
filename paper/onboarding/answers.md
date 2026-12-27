@@ -270,7 +270,7 @@ $0<G(v(H))<G(0)=G(h(H))$. The total coefficients and the speed
 test still apply. Dividing the excess by the kick amplitude would
 be undefined.
 
-See [the three terminal tests](../../APulso/TwoThreads.lean).
+See [the three terminal tests](../../APulso/TracerPair.lean).
 
 ## §1.9.11
 
@@ -315,7 +315,7 @@ and both vanish at label zero. The same speeds move the two sets of
 tracers, preserving their initial difference. Even the whole height
 trace at zero would miss it.
 
-See [the pair sum](../../APulso/TwoThreads.lean) and
+See [the pair sum](../../APulso/TracerPair.lean) and
 [free placements](../../APulso/ThreadHistory.lean).
 
 ## §1.10.2

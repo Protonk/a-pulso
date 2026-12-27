@@ -244,8 +244,8 @@ theorem blue_trough (h : Shape (u t)) :
 theorem summable_rows (v : State) : Summable (fun m => ‖row v m‖) :=
   (sum_component v 2).comp_injective key_injective
 
-/-- Mirror labels sample opposite vertical velocities whenever the
-vertical field has the symmetries of the two-thread experiment. -/
+/-- Under the symmetry in `Shape`, mirror labels sample opposite
+vertical velocities along the moving line. -/
 theorem blue_mirror (h : Shape (u t)) (r : ℝ) :
     (velocity (u t).val 2 (blue u (π-r) t)).re = -(velocity (u t).val 2 (blue u r t)).re := by
   rw [on_line h, on_line h, h.mirror]

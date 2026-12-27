@@ -6,8 +6,9 @@ different currents. The solver advances both, even after the last touch.
 
 To play locally, run `python3 -m http.server --directory site` from the
 repository root and open [the pool](http://localhost:8000/freeboard/) in
-a browser with WebGL 2. The [page](../../site/freeboard/) uses the same
-[Lean-generated module](../../site/motion.js) as [Two threads](../Water/README.md).
+a browser with WebGL 2. The [page](../../site/freeboard/) uses [motion.js](../../site/motion.js)
+to advance the currents. The [Lean guide](../Water/README.md) follows
+that calculation from the proof into the browser.
 
 The optional [station experiment](station.md) uses the same solver.
 At a single cell we can replay a recording on a different current, or let

@@ -89,7 +89,7 @@ of the paper.
 | §1.6 What finite precision changes | Specify the reader's retained data, allowed interventions and error. Prove the obstruction from concentrated histories and the positive result under common short-interval action control. Keep the exact and approximate questions distinct. |
 | §1.7 What a signed observation adds | Derive the transported vertical equation and its observation from the full velocity. Show how the direct heat response can cancel after transferring a signal. State precisely which experiments vary amplitude, which vary observation time and which hold the force fixed. |
 | §1.8 What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
-| §1.9 Two threads and their velocities at release | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. Construct the two pulses giving identical velocities and a prescribed permanent height difference. |
+| §1.9 Tracer velocities at release | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. Construct the two pulses giving identical velocities and a prescribed permanent height difference. |
 | §1.10 Half a movie and one height | Recover a frame by reflection, characterize the displacement missing from a speed record and choose a marker when the earlier displacement is bounded. |
 
 In §1.3 prove the price inequality on an arbitrary **already
@@ -151,7 +151,7 @@ fixed horizon also remains open. Neither is a premise of this draft.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all ten proof groups.
+The [importing client](paper/Check.lean) follows all eleven proof groups.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 
@@ -165,10 +165,9 @@ the rendered links as well as the source. Maintain a separate library
 guide and statement index so a downstream user can
 import the results without reconstructing the proof order.
 
-The [front page](https://protonk.github.io/a-pulso/) follows the two
-material threads of §1.9. Keep the [generator](examples/two_threads/build.py)
-and [drawing](site/threads.js) aligned with the two lights in
-[the statement](APulso/ThreadMarkers.lean). Test the exposure from
-above, along the push and at the instant of release. Keep numerical
-refinement separate from the proofs. Leave the methodology text and
-the purpose of the additional artifact open.
+The [front page](https://protonk.github.io/a-pulso/) puts the same
+pool as [Freeboard](https://protonk.github.io/a-pulso/freeboard/) in
+the reader's hands. Start §2 with a stroke the reader can try. Use the
+[JavaScript toys](examples/freeboard/toys.md) to repeat it, change the
+intervention and inspect what the water carries forward. Identify the
+part of each numerical calculation covered by the Lean proof.

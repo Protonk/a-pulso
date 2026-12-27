@@ -56,7 +56,7 @@ import APulso.ThreadRange
 import APulso.ThreadTurns
 import APulso.TripExperiment
 import APulso.TurnCost
-import APulso.TwoThreads
+import APulso.TracerPair
 import APulso.Uniform
 import APulso.VerticalReplay
 import APulso.WarningCoast
