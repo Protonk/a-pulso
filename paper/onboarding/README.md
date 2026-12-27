@@ -65,11 +65,15 @@ include hints, control experiments and ways to try a changed case.
 The [further questions](further.md) go beyond the printed steps.
 Their [solutions](solutions.md) are separate.
 
-To check the arguments for [ninety-nine turns](NinetyNine.lean),
+To check the arguments for [several changed kicks](Prices.lean),
+[ninety-nine turns](NinetyNine.lean),
 [two fixed tests](Centre.lean) and
 [one threshold over all tests](../../APulso/UniformTests.lean), run
 
 ~~~sh
+lake build APulso.Payoff
+lake env lean -DwarningAsError=true paper/onboarding/Prices.lean
+
 lake build APulso.ThreadTurns Mathlib.Analysis.Real.Pi.Bounds
 lake env lean -DwarningAsError=true paper/onboarding/NinetyNine.lean
 

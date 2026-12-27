@@ -39,6 +39,51 @@ below $E$, while $|p-q|+3px=7/25>E$. This is a counterexample to
 the implication between inequalities for weighted states. We make
 no claim about a trajectory realizing these data.
 
+## Which run reached the kick?
+
+**Hint.** Which change would you make first if you started with the
+reference? At the moment you price a kick, which earlier choices
+have you changed?
+
+First use (3) with the entire edited list as the test at $h$.
+This costs at most $wE$. The remaining comparison starts twice from
+$V(h)$ with weight $wp(h)$. Write $R$ for a reference kick and $A$
+for an edited one, whether or not the instruction is reached.
+Let $D_i$ be the distance between the two increments at position $i$.
+
+For two differences compare $RR$ to $RA$, then $RA$ to $AA$.
+In the first comparison both runs use the reference up to kick two.
+If it is reached with total weight $w_2$, the cost is at most
+$3w_2D_2$ by stability of the common tail. If it is missed, both
+extended replies vanish. In the second comparison everything after
+kick one is the same list of instructions. Stability gives a cost
+at most $3wp(h)D_1$ even if that list succeeds on only one side.
+
+For three differences each row below pays for one change.
+
+| Comparison | Known prefix | Allowance |
+| --- | --- | --- |
+| $RRR$ to $RRA$ | The reference fails before kick three. | $0$ |
+| $RRA$ to $RAA$ | Both reach kick two with weight $w_2$. | $3w_2D_2$ |
+| $RAA$ to $AAA$ | Both start at $V(h)$. | $3wp(h)D_1$ |
+
+Failure of $RRR$ tells us nothing by itself about whether $RAA$
+reaches kick three. The change at kick two can matter to arrival.
+The bound including the first comparison of coasts is
+$wE+3wp(h)D_1+3w_2D_2$.
+
+In general, change the reference kicks from last to first. Every
+comparison has a reference prefix and an edited suffix. Add
+$3w_iD_i$ for each differing kick reached by the reference.
+An unreached kick contributes nothing because both compared runs
+have already stopped. There is no discount to measure there.
+
+[Prices.lean](Prices.lean) checks the finite argument. Read
+`Prices.bound` in the opposite direction, replacing the earliest
+edited kick by the reference kick first. `Prices.after_comparison`
+uses the supplied bound (3), and `missed_second_kick` isolates
+the case of a failed reference prefix.
+
 ## What happens at eight?
 
 **Hint.** Which intervals still satisfy the strict hypothesis?

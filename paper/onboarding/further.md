@@ -20,6 +20,22 @@ $|p-q|+3px\le E$? Work at the level of two weighted states.
 Any example here concerns the information in the inequalities.
 There is no need to realize the two states and weights by a flow.
 
+## Which run reached the kick?
+
+Resume the [comparison after §1.2.6](coasts.md). The two lists
+also differ at a later kick by distance $D_2$. All coasts still have
+the same prescribed durations.
+
+1. What extra allowance suffices? Use the discount at the later
+   kick if you can. Whose discount is it? What if the reference
+   fails before this kick but the edited run gets there?
+2. Now put three differences in the list, counting the first one
+   at $h$. The reference reaches the second but stops before the
+   third. The edit reaches all three. Give a bound. For each
+   comparison write down which version of each kick the two runs
+   would use. Which of those runs are certain to miss the third?
+3. What rule would work for any finite number of differences?
+
 ## What happens at eight?
 
 After [the peak sequence](peaks.md), keep the curvature bound on

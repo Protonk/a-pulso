@@ -121,13 +121,10 @@ kick at a missing endpoint. If $R_V>B$, then $R_a\ge R_V-B>0$.
 Every requested instruction in the first experiment succeeded.
 Its final state has positive $G$ and therefore a global unforced future.
 
-**Try a change.** Allow one later kick in $C$ to differ by distance
-$D_2$. First give both runs the later kick from the first run.
-The same bound $B$ applies. Now change only this kick in the
-reference run. If its prefix reaches the second join with total
-discount $w_2$ including $w$, the extra cost is at most $3w_2D_2$
-by stability of the remaining list. If that prefix fails, both
-versions of the reference give zero and the extra cost is zero.
+**Try a change.** Allow a second kick to differ. If only the edit
+reaches that kick, does its price enter the bound? Try
+[which run reached the kick](further.md#which-run-reached-the-kick)
+before opening the [worked argument](solutions.md#which-run-reached-the-kick).
 
 See [stability and residual comparison for a list](../../APulso/Payoff.lean).
 
