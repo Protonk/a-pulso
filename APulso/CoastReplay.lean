@@ -18,6 +18,18 @@ theorem Arc.changeForce (hu : Arc u f s H) (eq : EqOn f f' (Ico s H)) : Arc u f'
   rw [← eq ht]
   exact hu.equation t ht i
 
+/-- A quiet interval of a forced arc is an attained part of the actual
+unforced flow, with elapsed time measured from the interval's start. -/
+theorem Arc.identify_coast (hu : Arc u f s H) (st : s ≤ H)
+    (off : ∀ x ∈ Ico s H, f x = 0) :
+    H - s ∈ (flowPrefix (u s)).attained ∧ PeriodicIVP.flow.value (u s) (H - s) = u H := by
+  have unforced : Arc u (fun _ => 0) s H := hu.changeForce (fun _ hx => off _ hx)
+  have h := unforced.shift
+  have arc : ForcedOn (fun x => u (s+x)) (fun _ _ => 0) (fun _ => 0) (H - s) :=
+    ⟨h.regular,continuousOn_const,fun _ _ => le_rfl,h.equation,fun _ _ _ => by simp [negativeRow]⟩
+  have e := arc.identify (sub_nonneg.mpr st)
+  simpa using And.intro e.1 e.2.1
+
 /-- Replay across a force change. At the switch the derivative comes
 from the new piece, so the two force values need not match. -/
 theorem Arc.nearby_split (hu : Arc u f s J) (hs : 0 ≤ s) (st : s ≤ H) (hj : H ≤ J)

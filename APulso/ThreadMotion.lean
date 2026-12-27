@@ -164,15 +164,9 @@ theorem same_overhead (v : ℝ → State) (r t : ℝ) :
 flow at every later time, with time counted afresh there. -/
 theorem blue_coasts (hv : Transverse a (a'+a) (1/2) T 4 v) (t : ℝ) (ht : t ∈ Icc 1 T) :
     t - 1 ∈ (flowPrefix (v 1)).attained ∧ PeriodicIVP.flow.value (v 1) (t - 1) = v t := by
-  have unforced : Arc v (fun _ => 0) 1 t := by
-    apply (hv.path.restrict (by norm_num : (1/2:ℝ) ≤ 1) ht.2).changeForce
-    intro x hx
-    exact (rest (after hx.1).2.2).1
-  have h := unforced.shift
-  have arc : ForcedOn (fun x => v (1+x)) (fun _ _ => 0) (fun _ => 0) (t - 1) :=
-    ⟨h.regular,continuousOn_const,fun _ _ => le_rfl,h.equation,fun _ _ _ => by simp [negativeRow]⟩
-  have e := arc.identify (sub_nonneg.mpr ht.1)
-  simpa using And.intro e.1 e.2.1
+  apply (hv.path.restrict (by norm_num : (1/2:ℝ) ≤ 1) ht.2).identify_coast ht.1
+  intro x hx
+  exact (rest (after hx.1).2.2).1
 
 theorem rise_at_tracer {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
     (z r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) :

@@ -1,4 +1,5 @@
 import APulso.ClosedDrive
+import APulso.CoastReplay
 import APulso.ReplayAction
 import APulso.RowAction
 import APulso.VerticalScale
@@ -13,6 +14,15 @@ open scoped Topology
 noncomputable section
 
 variable {a : ℝ → ℝ} {v : ℝ → State} {ε : ℝ}
+
+/-- Release is already inside a coast. Neither the forcing nor the direct
+heat response is present during the last eighth of a unit of time. -/
+theorem ClosedDrive.coasting (ha : ClosedDrive a)
+    (hv : Transverse a (deriv a + a) (1/2) 1 ε v) {t : ℝ} (ht : t ∈ Ioc (7/8:ℝ) 1) :
+    1 - t ∈ (flowPrefix (v t)).attained ∧ PeriodicIVP.flow.value (v t) (1 - t) = v 1 := by
+  apply (hv.path.restrict (show 1/2 ≤ t by linarith [ht.1]) le_rfl).identify_coast ht.2
+  intro x hx
+  exact (rest (ha.at_rest x (ht.1.trans_le hx.1)).2).1
 
 private theorem direct_heard (ha : ClosedDrive a)
     (hz : RowSystem (change v a ε) a ε (1/2) 1)

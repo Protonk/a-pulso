@@ -19,19 +19,19 @@ def direct(t, p, q):
     return exp(S-t) * (p*dp + q*ddp)
 
 
-def solve(eps, p, q, cutoff, steps):
+def evolution(eps, response, z, start, stop, steps):
+    """Yield time and all feedback rows, carrying the initial state through."""
     # For m >= 0, vertical excess at (1,m,0) is eps*(-i)**m*y_m.
     # Evolve y_1 - R and supply R analytically. This avoids subtracting
     # two numerically integrated lobes to find the small terminal feedback.
-    z = [0.] * (cutoff+1)
+    cutoff = len(z) - 1
     rates = [1 + m*m for m in range(cutoff+1)]
-    h = (H-S)/steps
-    peak = 0.
+    h = (stop-start)/steps
 
     def rhs(t, z):
         c = eps * exp(S-t)
         y = z + [0.]
-        y[1] += direct(t, p, q)
+        y[1] += response(t)
         return [-z[0] - c*y[1]] + [
             -rates[m]*z[m] + c*(y[m-1]-y[m+1])/2
             for m in range(1, cutoff+1)]
@@ -40,13 +40,20 @@ def solve(eps, p, q, cutoff, steps):
         return [a + step*b for a, b in zip(z, dz)]
 
     for j in range(steps):
-        t = S + j*h
-        peak = max(peak, abs(eps * (z[1]+direct(t, p, q))))
+        t = start + j*h
+        yield t, z
         k1 = rhs(t, z)
         k2 = rhs(t+h/2, shift(k1, h/2))
         k3 = rhs(t+h/2, shift(k2, h/2))
         k4 = rhs(t+h, shift(k3, h))
         z = [a + h*(b+2*c+2*d+e)/6 for a, b, c, d, e in zip(z, k1, k2, k3, k4)]
+    yield stop, z
+
+
+def solve(eps, p, q, cutoff, steps):
+    peak = 0.
+    for t, z in evolution(eps, lambda t: direct(t, p, q), [0.] * (cutoff+1), S, H, steps):
+        peak = max(peak, abs(eps * (z[1]+direct(t, p, q))))
     assert direct(S, p, q) == direct(H, p, q) == 0.
     return peak, eps*z[1], eps*z[0], -eps*z[2]
 

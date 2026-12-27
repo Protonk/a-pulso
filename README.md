@@ -139,6 +139,19 @@ transverse family, it identifies the original amplitude at every clock.
 Run `python3 -B examples/signal_return.py` to see the difference between
 the peak measurement and what comes home.
 
+## Can the flow bring the signal back on its own?
+
+**Yes.** [Close the original frequency as well](docs/return-rate.md).
+An initially empty second row, absent from the force and the kick,
+survives. Its interaction with the remaining wind gives the entire
+initial slope of the returning signal after switch-off. For a prescribed
+small signed slope $D$, the necessary and sufficient replay action in
+this family is of order $\sqrt{|D|}$.
+
+[The Lean construction](APulso/ReturnRate.lean) prescribes either the
+stored row or the slope. Run `python3 -B examples/return_rate.py` to
+compare the predicted slope with a short unforced coast.
+
 ## One clock and many kicks
 
 Fix the transverse profile and read only the signed test at the

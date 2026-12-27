@@ -27,7 +27,7 @@ theorem ClosedDrive.combine (ha : ClosedDrive a) (hb : ClosedDrive b) (p q : ℝ
       -Pi.add_apply]
   · intro t ht
     rw [ha.force hb]
-    simp [mix,(ha.after t ht).1,(ha.after t ht).2,(hb.after t ht).1,(hb.after t ht).2,
+    simp [mix,(ha.at_rest t ht).1,(ha.at_rest t ht).2,(hb.at_rest t ht).1,(hb.at_rest t ht).2,
       -Pi.add_apply]
   · have ca := ha.cont.add ha.smooth.continuous
     have cb := hb.cont.add hb.smooth.continuous
@@ -37,7 +37,8 @@ theorem ClosedDrive.combine (ha : ClosedDrive a) (hb : ClosedDrive b) (p q : ℝ
       ((cb.const_mul q).intervalIntegrable _ _), intervalIntegral.integral_const_mul,
       intervalIntegral.integral_const_mul,ha.impulse,hb.impulse]
     ring
-  · rw [response_mix ha.smooth.continuous hb.smooth.continuous,ha.direct,hb.direct]
+  · intro t ht
+    rw [response_mix ha.smooth.continuous hb.smooth.continuous,ha.heat_off t ht,hb.heat_off t ht]
     ring
 
 private theorem triple_size (ca : Continuous a) (cb : Continuous b) (cd : Continuous d) :

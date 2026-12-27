@@ -1,4 +1,3 @@
-import APulso.SignalReturn
 import APulso.ReturnProfile
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
@@ -13,13 +12,19 @@ noncomputable section
 structure ClosedDrive (a : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ a
   before : ∀ t ≤ 1/2, a t = 0 ∧ (deriv a + a) t = 0
-  after : ∀ t, 1 ≤ t → a t = 0 ∧ (deriv a + a) t = 0
+  at_rest : ∀ t, 7/8 < t → a t = 0 ∧ (deriv a + a) t = 0
   impulse : (∫ t in (1/2:ℝ)..1, (deriv a + a) t) = 0
-  direct : response 2 (1/2) 1 (input a (1/2)) = 0
+  heat_off : ∀ t, 7/8 < t → response 2 (1/2) t (input a (1/2)) = 0
+
+theorem ClosedDrive.after {a : ℝ → ℝ} (h : ClosedDrive a) (t : ℝ) (ht : 1 ≤ t) :
+    a t = 0 ∧ (deriv a + a) t = 0 := h.at_rest t (by linarith)
+
+theorem ClosedDrive.direct {a : ℝ → ℝ} (h : ClosedDrive a) :
+    response 2 (1/2) 1 (input a (1/2)) = 0 := h.heat_off 1 (by norm_num)
 
 private structure Interior (g : ℝ → ℝ) : Prop where
   smooth : ContDiff ℝ ∞ g
-  off : ∀ t, t ≤ 1/2 ∨ 1 ≤ t → g =ᶠ[𝓝 t] fun _ => 0
+  off : ∀ t, t ≤ 1/2 ∨ 7/8 < t → g =ᶠ[𝓝 t] fun _ => 0
 
 private def shape (g : ℝ → ℝ) (t : ℝ) := 4 * (deriv g t + g t)
 
@@ -34,7 +39,7 @@ private theorem Interior.shaped (h : Interior g) : Interior (shape g) := by
   filter_upwards [h.off t ht, h.diff.off t ht] with x hx dx
   simp [shape, show g x = 0 from hx, show deriv g x = 0 from dx]
 
-private theorem Interior.zero (h : Interior g) (t : ℝ) (ht : t ≤ 1/2 ∨ 1 ≤ t) :
+private theorem Interior.zero (h : Interior g) (t : ℝ) (ht : t ≤ 1/2 ∨ 7/8 < t) :
     g t = 0 ∧ (deriv g + g) t = 0 := by
   have hg : g t = 0 := (h.off t ht).eq_of_nhds
   have dg : deriv g t = 0 := (h.diff.off t ht).eq_of_nhds
@@ -56,7 +61,7 @@ private theorem Interior.integral (h : Interior g) :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun t _ => (h.smooth.differentiable (by simp) t).hasDerivAt)
     (h.diff.smooth.continuous.intervalIntegrable _ _),
-    (h.zero 1 (.inr le_rfl)).1, (h.zero _ (.inl le_rfl)).1, sub_zero]
+    (h.zero 1 (.inr (by norm_num))).1, (h.zero _ (.inl le_rfl)).1, sub_zero]
 
 private theorem Interior.closed (h : Interior g) : ClosedDrive (deriv (shape g)) := by
   refine ⟨h.shaped.diff.smooth, fun t ht => h.shaped.diff.zero t (.inl ht),
@@ -66,7 +71,8 @@ private theorem Interior.closed (h : Interior g) : ClosedDrive (deriv (shape g))
       (h.shaped.diff.diff.smooth.continuous.intervalIntegrable _ _)
       (h.shaped.diff.smooth.continuous.intervalIntegrable _ _),
       h.shaped.diff.integral, h.shaped.integral, add_zero]
-  · rw [h.comm, h.diff.response_eq, (h.diff.zero 1 (.inr le_rfl)).1, mul_zero]
+  · intro t ht
+    rw [h.comm, h.diff.response_eq, (h.diff.zero t (.inr ht)).1, mul_zero]
 
 theorem row_seed : ∃ a : ℝ → ℝ, ContDiff ℝ ∞ a ∧ (∀ t ≤ 1/2, a t = 0) ∧ a 1 = 0 ∧
     response 2 (1/2) 1 (input a (1/2)) = 0 ∧
@@ -80,12 +86,12 @@ theorem row_seed : ∃ a : ℝ → ℝ, ContDiff ℝ ∞ a ∧ (∀ t ≤ 1/2, a
     · filter_upwards [gt_mem_nhds (show t < 5/8 by linarith)] with x hx
       exact expNegInvGlue.zero_of_nonpos (mul_nonpos_of_nonpos_of_nonneg
         (by linarith) (by linarith))
-    · filter_upwards [lt_mem_nhds (show 7/8 < t by linarith)] with x hx
+    · filter_upwards [lt_mem_nhds ht] with x hx
       exact expNegInvGlue.zero_of_nonpos (mul_nonpos_of_nonneg_of_nonpos
         (by linarith) (by linarith))
   refine ⟨shape φ, h.shaped.smooth, fun t ht => (h.shaped.zero t (.inl ht)).1,
-    (h.shaped.zero 1 (.inr le_rfl)).1, ?_, ?_, ?_, h.closed, ?_, ?_⟩
-  · rw [h.response_eq, (h.zero 1 (.inr le_rfl)).1, mul_zero]
+    (h.shaped.zero 1 (.inr (by norm_num))).1, ?_, ?_, ?_, h.closed, ?_, ?_⟩
+  · rw [h.response_eq, (h.zero 1 (.inr (by norm_num))).1, mul_zero]
   · intro t
     rw [h.response_eq]
     exact mul_nonneg (exp_pos _).le (expNegInvGlue.nonneg _)
