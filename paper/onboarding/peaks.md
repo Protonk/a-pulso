@@ -9,7 +9,7 @@ Assume $s<H$. The value and slope of $F$ are continuous on $[s,H]$
 and have the stated right derivatives on $[s,H)$. You may use
 elementary calculus and convexity.
 
-[Read page 84](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=84)
+[Read page 82](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=82)
 
 ### Stop the recorder early
 
@@ -24,7 +24,7 @@ elementary calculus and convexity.
 
 ## §1.9.7
 
-[Read page 84](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=84)
+[Read page 82](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=82)
 
 ### Change which intervals are available
 
@@ -80,7 +80,7 @@ shear, $G(h(t))=e^{-8p(t)^2}$.
 At any fixed time, a vertical field $v$ independent of height may
 be zero. If $v\ne0$, then $0<G(h+v)<G(h)$.
 
-[Read page 85](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=85)
+[Read page 83](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=83)
 
 ### Which comparison have you proved?
 
