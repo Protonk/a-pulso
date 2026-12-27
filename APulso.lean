@@ -40,6 +40,7 @@ import APulso.Pointwise
 import APulso.Reciprocity
 import APulso.ReleasePrice
 import APulso.Repair
+import APulso.ReturnRate
 import APulso.ReversalExample
 import APulso.ScaleBounds
 import APulso.ScheduleBudget

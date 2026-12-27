@@ -102,23 +102,8 @@ theorem mixedPulse_rows (m : Wave.Mode) (p q : ℝ) (k : Lattice) :
 
 theorem mixedPulse_record (p q : ℝ) :
     record (ux (mixedPulse p q)) (ux (mixedPulse' p q + mixedPulse p q)) =
-      record (uy (mixedPulse p q)) (uy (mixedPulse' p q + mixedPulse p q)) := by
-  have equal_zero {a : ℝ → ℝ} {t : ℝ} (h : a t = 0) : ux a t = uy a t :=
-    Subtype.ext ((rest h).1.trans (rest h).2.symm)
-  unfold record
-  congr 1
-  · funext t
-    have h := mixedPulse_prefix p q t.property.2
-    exact Prod.ext (equal_zero h.1) (equal_zero h.2)
-  · exact Prod.ext (equal_zero (mixedPulse_end p q).1) (equal_zero (mixedPulse_end p q).2)
-  · funext k
-    exact (mixedPulse_rows xMode p q k).trans (mixedPulse_rows yMode p q k).symm
-  · funext t
-    simp only [ux, uy, Wave.cosine_size, xLength, yLength, xNorm, yNorm]
-  · funext t
-    exact same_action _ 0 t
-  · funext t
-    exact same_G _ _
+      record (uy (mixedPulse p q)) (uy (mixedPulse' p q + mixedPulse p q)) :=
+  record_of_return (fun _ => mixedPulse_prefix p q) (mixedPulse_end p q) (mixedPulse_impulse p q)
 
 /-- Small mixtures of two fixed continuous forces and a small kick
 from rest fit under one strict budget. -/

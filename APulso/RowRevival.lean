@@ -34,14 +34,14 @@ private theorem release_rate (hv : Transverse a g s H ε v) (st : s ≤ H)
   rw [vectorField, adv]
   simp [one_smul, PeriodicStability.laplacian, zero, tr]
 
-theorem row_revival (hv : Transverse a g s H ε v)
+/-- With both lower rows closed, row two alone fixes the signed slope. -/
+theorem row_rate (hv : Transverse a g s H ε v)
     (base : Arc (ux a) (fun t => (ux g t).val) s H)
     (st : s < H) (ne : ε ≠ 0) (small : |ε| * (H-s) < 1)
     (center : row (v H) 0 = 0) (quiet : test (v H) = 0)
-    (live : (row (v H) 2).re ≠ 0) (pos : 0 < observable (v H)) :
+    (pos : 0 < observable (v H)) :
     HasDerivWithinAt (fun t => test (PeriodicIVP.flow.value (v H) t))
-      (ε * Real.exp (-(H-s)) / 2 * (row (v H) 2).re) (Ici 0) 0 ∧
-    ∀ᶠ t in 𝓝[>] (0:ℝ), test (PeriodicIVP.flow.value (v H) t) ≠ 0 := by
+      (ε * Real.exp (-(H-s)) / 2 * (row (v H) 2).re) (Ici 0) 0 := by
   have sys := change_system base hv.path hv.jump ne
   obtain ⟨p,n⟩ := driven_rows sys ne st.le small
   rw [quiet, Complex.ofReal_zero,mul_zero] at p n
@@ -50,10 +50,18 @@ theorem row_revival (hv : Transverse a g s H ε v)
   simp [change,x_row,div_left_inj' nz] at sym
   have d := (((release_rate hv st.le 1 p pos).add
     (release_rate hv st.le (-1) n pos)).neg.div_const 2)
-  have rate : HasDerivWithinAt (fun t => test (PeriodicIVP.flow.value (v H) t))
-      (ε * Real.exp (-(H-s)) / 2 * (row (v H) 2).re) (Ici 0) 0 := by
-    apply d.congr_deriv
-    norm_num [speed, center, ← sym]
+  apply d.congr_deriv
+  norm_num [speed, center, ← sym]
+
+theorem row_revival (hv : Transverse a g s H ε v)
+    (base : Arc (ux a) (fun t => (ux g t).val) s H)
+    (st : s < H) (ne : ε ≠ 0) (small : |ε| * (H-s) < 1)
+    (center : row (v H) 0 = 0) (quiet : test (v H) = 0)
+    (live : (row (v H) 2).re ≠ 0) (pos : 0 < observable (v H)) :
+    HasDerivWithinAt (fun t => test (PeriodicIVP.flow.value (v H) t))
+      (ε * Real.exp (-(H-s)) / 2 * (row (v H) 2).re) (Ici 0) 0 ∧
+    ∀ᶠ t in 𝓝[>] (0:ℝ), test (PeriodicIVP.flow.value (v H) t) ≠ 0 := by
+  have rate := row_rate hv base st ne small center quiet pos
   refine ⟨rate,?_⟩
   have lim := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl (0:ℝ))).mp
     (rate.mono Ioi_subset_Ici_self)

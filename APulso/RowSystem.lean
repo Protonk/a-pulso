@@ -19,7 +19,7 @@ theorem row_cont {f : ℝ → Coeffs} (hu : Arc u f s H) (m : ℤ) :
     exact fun y _ => (PeriodicL2.unweight_modes (u y).property.1.1 (fun _ => rfl) _).symm
   exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 2).continuous.comp_continuousOn h
 
-private theorem row_le (v : State) (m : ℤ) : ‖row v m‖ ≤ wiener v.val := by
+theorem row_le (v : State) (m : ℤ) : ‖row v m‖ ≤ wiener v.val := by
   have h := (summable_masses v.property.1.1
     (lower_order v.property.1.1 (by decide : 3 ≤ 5) v.property.2)).2.1
   exact (PiLp.norm_apply_le (v.val (key m)) 2).trans (h.le_tsum _ (fun _ _ => norm_nonneg _))
