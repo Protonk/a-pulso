@@ -35,6 +35,11 @@ every 150 ms to stress the solver. The initial inventory is 56 m³.
 The tests allow an absolute discrepancy of 10⁻⁹ m³. The largest measured
 discrepancy was below 4 × 10⁻¹² m³.
 
+Run `node examples/freeboard/contact.mjs` to exercise the projection,
+entry and exit, two concurrent contacts, held flicks, and replay of samples
+delivered at frame boundaries. This second check uses the moving mesh,
+including a crest above the resting hit plane, at desktop and phone sizes.
+
 ## What moves
 
 - **Pool.** [fluid.js](../../site/freeboard/fluid.js) advances depth and
@@ -43,7 +48,10 @@ discrepancy was below 4 × 10⁻¹² m³.
   momentum. The mass flux carries upwind tangential velocity. Sweep order
   alternates. Ticks last 1/120 s with shorter substeps at a directional
   Courant limit of 0.76. Linear drag acts at 0.09 per second.
-- **Hand.** Invert the orthographic view on the mean water plane. Sample a
+- **Hand.** Intersect the last drawn triangles with a viewing ray, accounting
+  for the near walls. Track each contact on a horizontal plane through the
+  hit until it leaves the water or pauses. This keeps a passing crest from
+  moving a parked finger. Buffer one solver tick (8.3 ms). Sample a
   stroke at tick boundaries and integrate velocity relaxation along each
   chord under a smooth elliptical footprint. Slow motions and the tail
   of a long push have a narrower reach. A straight sweep from rest has
@@ -90,7 +98,10 @@ left. Compare `?dev&mesh=alternate` and `?dev&mesh=grid` for coarser meshes.
 After dragging, save `const path = freeboard.record` before Reset.
 `freeboard.replay(path)` runs it again from rest. An optional second argument
 advances to a time in seconds and pauses. Each event contains its arrival
-tick, simulation time, x, y and a flag for a new stroke.
+tick, simulation time, x, y, a flag for a new path segment and an optional
+contact slot (0 or 1). Both contacts share one reserve. The fields `impulse`
+and `supplied` report used capacity, while `totalImpulse` and `totalSupplied`
+accumulate absolute impulse and positive work since Reset.
 
 ```js
 const pair = [[0, 0, 5, 4, true], [0, .32, 5, 1, false],

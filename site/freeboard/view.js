@@ -1,3 +1,4 @@
+import { waterHeight } from './contact.js';
 import { NX, NY } from './fluid.js';
 import { waterfall } from './sheets.js';
 import { COLS, ROWS } from './runoff.js';
@@ -89,6 +90,34 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
   };
 }
 
+export function camera(w, h, mesh) {
+  const portrait = w / h < .91;
+  const a = portrait ? 1.14 : .59, e = portrait ? .89 : .67;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  const el = Math.sin(e);
+  const up = Math.cos(e);
+  const k = Math.min(
+    w * (portrait ? .90 : .79) / (10.68 * c + 5.68 * s),
+    h * .755 / ((10.68 * s + 5.68 * c) * el + CREST * up),
+  );
+  function point(x, y, z = REST) {
+    const dx = (x - w * .5) / k, dy = ((y - h * .5) / k + up * (z - .67)) / el;
+    return [L * .5 + c * dx + s * dy, W * .5 - s * dx + c * dy];
+  }
+  function hit(x, y) {
+    const [a, b] = point(x, y, 0);
+    return waterHeight(mesh(), a, b, s * up / el, c * up / el);
+  }
+  function project(x, y, z = REST) {
+    x -= L * .5;
+    y -= W * .5;
+    return [w * .5 + k * (c * x - s * y), h * .5 + k * (el * (s * x + c * y) - up * (z - .67))];
+  }
+
+  return { c, s, el, up, k, point, project, hit };
+}
+
 export function scene(canvas, options = {}) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
   if (!gl) throw Error('Freeboard requires WebGL 2.');
@@ -140,32 +169,21 @@ export function scene(canvas, options = {}) {
   for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
     gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
   }
-  let c, s, el, up, k, w, h;
+  let drawn;
+  const api = { draw, resize };
   function resize(cap = 2) {
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
     const dpr = Math.min(devicePixelRatio, cap, Math.sqrt(4600000 / (w * h)));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    const portrait = w / h < .91;
-    const a = portrait ? 1.14 : .59, e = portrait ? .89 : .67;
-    c = Math.cos(a);
-    s = Math.sin(a);
-    el = Math.sin(e);
-    up = Math.cos(e);
-    k = Math.min(
-      w * (portrait ? .90 : .79) / (10.68 * c + 5.68 * s),
-      h * .755 / ((10.68 * s + 5.68 * c) * el + CREST * up),
-    );
+    const { c, s, el, up, k, point, project, hit } = camera(w, h, () => drawn);
+    Object.assign(api, { point, project, hit });
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform4f(view, c, -s, el, up);
     gl.uniform2f(scale, 2 * k / w, 2 * k / h);
     gl.uniform2f(loc('pixels'), canvas.width, canvas.height);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  }
-  function point(x, y, z = REST) {
-    const dx = (x - w * .5) / k, dy = ((y - h * .5) / k + up * (z - .67)) / el;
-    return [L * .5 + c * dx + s * dy, W * .5 - s * dx + c * dy];
   }
   function draw(t, sim) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -188,6 +206,7 @@ export function scene(canvas, options = {}) {
     gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, canvas.width, canvas.height);
     bind(dynamic);
     const data = waves(t, sim);
+    drawn = data;
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, data.length / 7);
     if (sim.runoff.count) {
@@ -197,10 +216,5 @@ export function scene(canvas, options = {}) {
     }
   }
   resize();
-  function project(x, y, z = REST) {
-    x -= L * .5;
-    y -= W * .5;
-    return [w * .5 + k * (c * x - s * y), h * .5 + k * (el * (s * x + c * y) - up * (z - .67))];
-  }
-  return { draw, point, resize, project };
+  return api;
 }

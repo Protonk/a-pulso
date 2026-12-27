@@ -33,5 +33,12 @@ p {position:fixed;bottom:max(5.5%,env(safe-area-inset-bottom));text-align:center
 <button type="button" title="Refill the pool"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3v5h5M2 8a6.6 6.6 0 1 1 1 5"/></svg>Reset</button>
 </header>
 <p>Push the water.</p>
-<script type="module" src="./play.js"></script>
+<script type="importmap">
+{"imports":{
+  "./fluid.js":"./fluid.js?v=2",
+  "./view.js":"./view.js?v=2",
+  "./contact.js":"./contact.js?v=2"
+}}
+</script>
+<script type="module" src="./play.js?v=2"></script>
 </html>

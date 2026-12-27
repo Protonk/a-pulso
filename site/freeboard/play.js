@@ -1,13 +1,14 @@
 import { scene } from './view.js';
 import { World } from './runoff.js';
 import { advance, DT, DX, G, NX, NY } from './fluid.js';
-import { L, REST, W } from './dimensions.js';
+import { REST } from './dimensions.js';
+import { Contacts, sampleTime } from './contact.js';
 
 const canvas = document.querySelector('canvas'), hint = document.querySelector('p');
 const reset = document.querySelector('button');
 const params = new URLSearchParams(location.search), debug = params.has('dev');
 const options = debug && params.has('mesh') ? { pattern: params.get('mesh'), nx: 36, ny: 18 } : {};
-let view, pool, active = null;
+let view, pool, keyboard;
 try {
   view = scene(canvas, options);
 } catch (error) {
@@ -17,9 +18,11 @@ try {
 }
 let recording = [], replay = [], cursor = 0, paused = false;
 let last = performance.now(), elapsed = 0, frameTime = 0, cap = 2;
-const lag = .022;
+const contacts = new Contacts(view, input);
 function restart() {
-  active = null;
+  contacts.clear();
+  keyboard = null;
+  canvas.style.cursor = '';
   paused = false;
   pool = new World();
   elapsed = 0;
@@ -31,71 +34,73 @@ function restart() {
 }
 restart();
 reset.onclick = restart;
-function input(t, x, y, begin) {
-  if (debug) recording.push([pool.tick, t, x, y, begin]);
-  pool.hand.feed(t, x, y, begin);
-  if (!begin) hint.style.opacity = 0;
+function input(t, x, y, begin, slot = 0) {
+  if (debug) recording.push([pool.tick, t, x, y, begin, slot]);
+  pool.hand.feed(t, x, y, begin, slot);
 }
-function local(e) {
-  const [x, y] = view.point(e.clientX, e.clientY, REST - pool.escaped / (L * W));
-  return [x, y];
-}
-const inside = (x, y) => x >= 0 && x <= L && y >= 0 && y <= W;
-function feed(e, begin = false) {
-  const [x, y] = local(e);
+function sample(e) {
   const stamp = e.timeStamp > 1e10 ? performance.now() : e.timeStamp;
-  const t = pool.time + elapsed + lag + Math.min(.06, (stamp - last) * .001);
-  input(Math.max(pool.time, t), Math.max(0, Math.min(L, x)), Math.max(0, Math.min(W, y)), begin);
+  return [e.pointerId, sampleTime(pool.time, elapsed, last, stamp), e.clientX, e.clientY];
 }
 canvas.addEventListener('pointerdown', (e) => {
-  if (active !== null || e.button !== 0 || !inside(...local(e))) return;
-  active = e.pointerId;
-  if (e.isTrusted) canvas.setPointerCapture(active);
+  if (e.button !== 0 || !contacts.down(...sample(e))) return;
+  keyboard = null;
+  if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
   canvas.style.cursor = 'grabbing';
-  feed(e, true);
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (active === null) canvas.style.cursor = inside(...local(e)) ? 'grab' : '';
-  if (active !== e.pointerId) return;
+  if (!contacts.slots.some(Boolean)) {
+    canvas.style.cursor = view.hit(e.clientX, e.clientY) !== null ? 'grab' : '';
+    return;
+  }
   const batch = e.getCoalescedEvents?.();
-  if (batch?.length) { for (const sample of batch) feed(sample); }
-  else feed(e);
+  if (batch?.length) { for (const part of batch) contacts.move(...sample(part)); }
+  else contacts.move(...sample(e));
 });
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(event, (e) => {
-    if (active !== e.pointerId) return;
-    if (event === 'pointerup') feed(e);
-    active = null;
-    canvas.style.cursor = '';
+    if (event === 'pointerup') contacts.move(...sample(e));
+    contacts.end(e.pointerId);
+    if (!contacts.slots.some(Boolean)) canvas.style.cursor = '';
   });
 }
 canvas.addEventListener('keydown', (e) => {
   const dir = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
-  if (!dir || e.repeat || active !== null) return;
+  if (!dir || e.repeat || contacts.slots.some(Boolean)) return;
   e.preventDefault();
   const [a, b] = view.point(0, 0), [c, d] = view.point(...dir);
   const k = 1.85 / Math.hypot(c - a, d - b), dx = (c - a) * k, dy = (d - b) * k;
   input(pool.time, 5 - dx, 2.5 - dy, true);
-  input(pool.time + .38, 5 + dx, 2.5 + dy, false);
+  keyboard = { start: pool.time, dx, dy };
 });
 function tick() {
+  if (keyboard) {
+    const { start, dx, dy } = keyboard;
+    const f = Math.min(1, (pool.time + DT - start) / .38);
+    input(start + .38 * f, 5 + (2 * f - 1) * dx, 2.5 + (2 * f - 1) * dy, false);
+    if (f === 1) keyboard = null;
+  }
   while (cursor < replay.length && replay[cursor][0] <= pool.tick) {
-    const [, t, x, y, first] = replay[cursor++];
-    pool.hand.feed(t, x, y, first);
+    const [, t, x, y, first, slot] = replay[cursor++];
+    pool.hand.feed(t, x, y, first, slot);
   }
   pool.step();
+  if (pool.hand.totalImpulse > 0 && hint.style.opacity !== '0') hint.style.opacity = 0;
 }
 function draw() {
   view.draw(pool.time, pool);
 }
 function resize() {
+  contacts.clear();
   view.resize(cap);
   draw();
 }
 globalThis.addEventListener('resize', resize);
 document.addEventListener('visibilitychange', () => {
   last = performance.now();
-  active = null;
+  contacts.clear();
+  keyboard = null;
+  canvas.style.cursor = '';
 });
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault();
@@ -103,6 +108,8 @@ canvas.addEventListener('webglcontextlost', (e) => {
 });
 canvas.addEventListener('webglcontextrestored', () => {
   view = scene(canvas, options);
+  contacts.clear();
+  contacts.view = view;
   paused = false;
 });
 function frame(now) {

@@ -1,0 +1,164 @@
+// Exercise the live pointer path, including the projection and sample clock.
+import assert from 'node:assert/strict';
+import { Contacts, sampleTime } from '../../site/freeboard/contact.js';
+import { advance, DT, Pool } from '../../site/freeboard/fluid.js';
+import { camera, surface } from '../../site/freeboard/view.js';
+
+function rig(w, h) {
+  const pool = new Pool(), draw = surface();
+  let mesh = draw(0, pool);
+  const view = camera(w, h, () => mesh);
+  const events = [];
+  const controls = new Contacts(view, (...ev) => {
+    pool.hand.feed(...ev);
+    events.push([pool.tick, ...ev]);
+  });
+  function step() {
+    pool.step();
+  }
+  function render() {
+    mesh = draw(pool.time, pool);
+  }
+  return { pool, view, controls, step, render, events };
+}
+
+for (const [w, h] of [[393, 852], [1280, 820]]) {
+  const { pool, view, controls, events, step, render } = rig(w, h);
+  const point = (x, y, z) => view.project(x, y, z);
+  controls.down(1, 0, ...point(5, -.4));
+  controls.move(1, .03, ...point(5, 2.5));
+  assert.ok(events.length >= 2 && events[0][4] && Math.abs(events[0][3]) < .005);
+  controls.move(1, .065, ...point(5, 6));
+  const n = events.length;
+  controls.move(1, .09, ...point(7, 6));
+  assert.equal(events.length, n);
+  controls.move(1, .14, ...point(7, 3));
+  assert.ok(events[n][4] && Math.abs(events[n][2] - 7) < .02);
+  controls.end(1);
+  controls.down(2, .17, ...point(-1, 2));
+  controls.move(2, .23, ...point(11, 2));
+  assert.ok(events.at(-1)[2] > 9);
+  controls.end(2);
+  for (let i = 0; i < 50; i++) step();
+  assert.ok(pool.hand.totalImpulse > 0 && pool.hand.totalImpulse <= 6.5 + 12 * pool.time);
+
+  // A crest under the finger can be well above the old hit plane.
+  const rising = rig(w, h);
+  const p = rising.pool;
+  p.hand.feed(0, 5, 4, true);
+  p.hand.feed(.32, 5, 1);
+  for (let j = 0; j < 86; j++) rising.step();
+  rising.render();
+  const grab = point(5, .05, p.height(5, .05));
+  assert.ok(view.point(...grab)[1] < 0);
+  rising.controls.down(7, p.time, ...grab);
+  assert.equal(rising.events.length, 1);
+  assert.ok(Math.abs(rising.events[0][3] - .05) < .01);
+  const before = p.hand.totalImpulse;
+  for (let i = 0; i < 80; i++) {
+    rising.step();
+    rising.render();
+    rising.controls.move(7, p.time, ...grab);
+  }
+  assert.equal(p.hand.totalImpulse, before);
+  rising.controls.end(7);
+  render();
+  console.log(w, h, 'entry, exit, re-entry, crossing, crest and stationary contact passed');
+}
+
+// Deliver the recorded points as they arrive at a frame, without preloading
+// the solver path. Render each frame so each new contact sees the moving water.
+function catchWave(held, delay, rate, hz) {
+  const { pool, view, controls, step, render, events } = rig(393, 852);
+  const path = [];
+  const count = Math.round(.32 * rate);
+  for (const t of [0, delay]) {
+    for (let j = 0; j <= count; j++) {
+      if (held && t && !j) continue;
+      const u = j / count;
+      path.push([t + .32 * u, j, ...view.project(5, t ? 1 + 3 * u : 4 - 3 * u)]);
+    }
+  }
+  let elapsed = 0, last = 0, first = 0;
+  for (let frame = 1; frame <= hz * 3.5; frame++) {
+    const now = frame / hz;
+    while (path.length && path[0][0] <= now + 1e-10) {
+      const [stamp, j, x, y] = path.shift();
+      const t = sampleTime(pool.time, elapsed, last * 1000, stamp * 1000);
+      if (!j) controls.down(10, t, x, y);
+      else controls.move(10, t, x, y);
+      if (j === count && !held) controls.end(10);
+    }
+    elapsed = advance(elapsed, now - last, step);
+    render();
+    if (pool.hand.totalImpulse && !first) first = now;
+    last = now;
+  }
+  assert.ok(first <= 1 / rate + 1 / hz + DT);
+  const replay = new Pool();
+  for (let j = 0; j < pool.tick; j++) {
+    while (events.length && events[0][0] === j) {
+      const [, t, x, y, begin, slot] = events.shift();
+      replay.hand.feed(t, x, y, begin, slot);
+    }
+    replay.step();
+  }
+  assert.equal(pool.inspect().energy, replay.inspect().energy);
+  return pool.escaped * 1000;
+}
+for (const [rate, hz] of [[60, 60], [120, 60], [120, 120], [30, 60], [60, 30]]) {
+  const lift = catchWave(false, 1.35, rate, hz);
+  const hold = catchWave(true, 1.35, rate, hz);
+  assert.ok(hold > 7 && lift > 7 && Math.abs(hold / lift - 1) < .05);
+  console.log(rate, 'samples/s', hz, 'Hz. Litres, lifted and held', lift.toFixed(3), hold.toFixed(3));
+}
+for (const delay of [.75, 1.75]) assert.equal(catchWave(true, delay, 60, 60), 0);
+
+// A resting thumb cannot block the moving hand. Force from one pointer
+// should never be interpolated across the gap to the other.
+function twoPointers(thumb) {
+  const { pool, view, controls, step } = rig(393, 852);
+  if (thumb) controls.down(3, 0, ...view.project(1, 2));
+  controls.down(4, 0, ...view.project(5, 3));
+  for (let i = 1; i <= 12; i++) {
+    controls.move(4, i / 60, ...view.project(5 + i * .1, 3));
+    step();
+    step();
+  }
+  if (thumb) controls.end(3);
+  controls.move(4, .25, ...view.project(6.5, 3));
+  for (let j = 0; j < 12; j++) step();
+  return pool.inspect();
+}
+const solo = twoPointers(false);
+assert.ok(solo.totalImpulse > 1);
+assert.deepEqual(twoPointers(true), solo);
+
+// Sample the crests just beyond both moving fingers and the troughs
+// where they started.
+const duet = rig(393, 852);
+for (let slot = 0; slot < 2; slot++) duet.controls.down(slot, 0, ...duet.view.project(3 + 4 * slot, 2.5));
+for (let i = 1; i <= 9; i++) {
+  duet.controls.move(0, i / 60, ...duet.view.project(3, 2.5 + i * .08));
+  duet.controls.move(1, i / 60, ...duet.view.project(7, 2.5 - i * .06));
+  duet.step();
+  duet.step();
+}
+assert.ok(duet.pool.height(3, 3.3) > 1.2 && duet.pool.height(7, 1.8) > 1.2);
+assert.ok(duet.pool.height(3, 2.5) < 1.08 && duet.pool.height(7, 2.5) < 1.08);
+assert.ok(duet.pool.hand.totalImpulse < 6.5 && duet.pool.hand.totalSupplied < 3.3);
+
+// Waiting with no events must not dilute the first movement.
+function flick(wait) {
+  const { controls, pool, view, step } = rig(393, 852);
+  controls.down(1, 0, ...view.project(5, 2.5));
+  for (let j = 0; j < wait * 120; j++) step();
+  for (let i = 1; i <= 4; i++) {
+    controls.move(1, wait + i / 60, ...view.project(5 + .25 * i, 2.5));
+    step();
+    step();
+  }
+  return pool.hand.totalImpulse;
+}
+assert.ok(Math.abs(flick(1) - flick(0)) < 1e-8);
+console.log('Two fingers, parked thumb and hold-then-flick passed');
