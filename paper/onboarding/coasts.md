@@ -31,7 +31,7 @@ $$
  \le 3x(0)+3\int_0^t p(v)r(v)\,dv.
 $$
 
-[Read page 14](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=14)
+[Read page 12](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=12)
 
 ### Price a proposed coast
 
@@ -43,7 +43,7 @@ $$
 
 ## §1.2.5
 
-[Read page 15](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=15)
+[Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
 
 ### Interpret a zero
 
@@ -57,7 +57,7 @@ $$
 
 ## §1.2.6
 
-[Read page 16](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=16)
+[Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
 
 ### Change a kick, then run the same list
 

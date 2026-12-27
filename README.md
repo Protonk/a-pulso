@@ -8,15 +8,15 @@ The paper has three independent starting points.
 
 - **§1. The Navier–Stokes problem and proof.** From a single kick to
   continuous forcing, memory after erasure and the motion of two
-  particles. Each numbered step occupies one page. Find its title in
-  [the Lean statements](paper/Check.lean).
+  particles. Some consecutive steps share a page. Each has its own
+  number and title in [the Lean statements](paper/Check.lean).
 - **§2. Demonstration and library.** Follow the lights in the film,
   then locate the theorems about their speeds.
 - **§3. Methodology and replication.** Build the library, verify a
   claim or reproduce the demonstration.
 
 §0 gives the reading order and §4 the sources. For a short route into
-the proof, try [one page at a time](paper/onboarding/). The abstract
+the proof, try [one step at a time](paper/onboarding/). The abstract
 and methodology remain **TBD**.
 
 ## Two threads

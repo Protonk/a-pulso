@@ -4,12 +4,12 @@
 
 ### What you may use
 
-For the first two pages, start with the scalar hypotheses on page 105.
+For the first two steps, start with the scalar hypotheses in §1.9.6.
 Assume $s<H$. The value and slope of $F$ are continuous on $[s,H]$
 and have the stated right derivatives on $[s,H)$. You may use
 elementary calculus and convexity.
 
-[Read page 105](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=105)
+[Read page 84](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=84)
 
 ### Stop the recorder early
 
@@ -18,13 +18,13 @@ elementary calculus and convexity.
    answers without assuming an endpoint sign at $H$.
 2. Now take $s=0$, $H=1$, $K=6$. You know $F\ge0$ on $[0,3/10]$,
    $F'(3/10)\ge0$ and $F(17/20)\le0$. Could $F$ have been nonzero
-   anywhere on $[0,17/20]$? Give an argument using this page alone.
+   anywhere on $[0,17/20]$? Give an argument using §1.9.6 alone.
    Before applying the distance bound, explain why your tangent
    point $u$ lies at or before the negative peak $x$.
 
 ## §1.9.7
 
-[Read page 106](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=106)
+[Read page 84](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=84)
 
 ### Change which intervals are available
 
@@ -80,7 +80,7 @@ shear, $G(h(t))=e^{-8p(t)^2}$.
 At any fixed time, a vertical field $v$ independent of height may
 be zero. If $v\ne0$, then $0<G(h+v)<G(h)$.
 
-[Read page 107](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=107)
+[Read page 85](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=85)
 
 ### Which comparison have you proved?
 
@@ -89,17 +89,17 @@ $a(t)=t^2(1/3-t)^2$ on $[0,1/3]$ and zero elsewhere. Observe
 the same replay at $H=1/4$ and $H=1/2$.
 
 1. Check the hypotheses at both dates. Why is the zero alternative
-   on page 106 impossible?
+   in §1.9.7 impossible?
 2. At each date write the real vertical coefficient at $(1,0,0)$
    for the original blue wave, the edited blue field, the edited
    gold field and the shear. Give bounds where needed. Where does
    gold carry its vertical wave when that wave is present?
-3. Use **only the strict drop** proved on page 107. At each date
+3. Use **only the strict drop** proved in §1.9.8. At each date
    substitute zero for the total blue coefficient in that inequality.
    Is it compatible with the inequality? What can you infer about the
    whole vertical field?
 4. Give the strongest comparisons of the three fresh readings for
-   blue, gold and the shear that follow by the argument on page 107.
+   blue, gold and the shear that follow by the argument in §1.9.8.
    State the premise of each strict inequality. What bound remains
    when strictness is undecided?
 

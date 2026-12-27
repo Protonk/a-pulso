@@ -12,13 +12,13 @@ In the four-unit replay, §1.7.7 gives
 $z_{-m}=z_m=(-1)^m\overline{z_m}$. The Fourier coefficients are
 absolutely summable.
 
-[Read page 108](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=108)
+[Read page 86](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=86)
 
 ### Two windows of the same length
 
 Here is a question about the sampling argument by itself. Fix any
 known real $d$. Allow **every** continuous $2\pi$-periodic complex
-function $L$ with the two symmetries on the page. Make no assumption
+function $L$ with the two symmetries in §1.9.9. Make no assumption
 that such a function is produced by a flow. The measured vertical
 speed is
 
@@ -58,7 +58,7 @@ Section 1.7.7 gives $c_{-m}=c_m=(-1)^m\overline{c_m}$, including
 at zero kick. For a kick of four, the coefficient of the excess
 over the unedited wave at this key is $4z_m(H)$.
 
-[Read page 109](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=109)
+[Read page 87](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=87)
 
 ### What did the observer actually learn?
 
@@ -67,8 +67,8 @@ $B$ reports zero vertical speed at every label in the window.
 Work conditionally on this report. You need not construct such a replay.
 
 1. Write the Fourier series for the amplitude sampled by the
-   observer. What changes in the formula on page 108? Before
-   invoking the tests on page 109, show how the report on $B$
+   observer. What changes in the formula in §1.9.9? Before
+   invoking the tests in §1.9.10, show how the report on $B$
    gives the speeds on the entire diagonal.
 2. What must $c_0$, $z_0(H)$ and the fresh reading be? Does the
    report establish that all the particles are back at their

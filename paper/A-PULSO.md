@@ -22,12 +22,11 @@ instructions for reproducing the work.
 
 §4 Sources
 
-**One step, one page.** The first page of §1 gives the problem
-and a map of the argument. Each subsequent page in §1 carries exactly
-one numbered step. For example, §1.3.2 means the second step of the
-third group. A longer proof continues under a new number at the
-next mathematical step. A short step leaves the rest of its page
-free.
+**Proof steps.** The first page of §1 gives the problem and a map
+of the argument. Each numbered step fits on one page. Two consecutive
+steps share a page when they are best read together. For example,
+§1.3.2 is the second step of the third group. It gives a price that
+§1.3.3 uses on the same page.
 
 The numbers in the text lead to the corresponding pages. Numbers in
 parentheses refer to equations.
@@ -2223,8 +2222,7 @@ The combination $a=\alpha a_*+\beta a_*'$ satisfies
 $$
 3\left(\int_0^1 |a'+a|+|\varepsilon|\right)<1.
 $$
-Both orientations start from rest. Thus even the strict force
-budget in §1.3.20 holds for the mixed experiments.
+Both runs start from rest and satisfy the strict force budget of §1.3.20.
 
 Row uniqueness in §1.7.6 identifies the selected rows of the transverse
 change with the same linear combination of the basis rows. Consequently
@@ -2251,9 +2249,9 @@ Consider the two orientations in §1.7.11. Could one recover the
 edited fresh $G$ from observations of the originals, supplemented
 by the two driven rows at the end of the edited run?
 
-In these two runs the original velocities and forces agree through
-the kick and at the horizon. Both start from rest and both are at
-rest again at $H$. Each profile in §1.7.10 and hence the combination
+The originals agree in velocity and force through the kick and
+at the horizon. Both return to rest at $H$. Each profile in
+§1.7.10 and hence the combination
 has zero signed impulse on the remaining interval. With the common
 $a$ the two records of
 $$
@@ -2379,9 +2377,10 @@ $K^{a-b}_{2j,1}(H)>0$ for every sufficiently large $j$. In particular,
 every sufficiently small nonzero kick separates the two profiles
 at the single clock $H$.
 
-We first bound the contribution of the later crossings. Split $a-b=f-g$ into its positive and negative parts.
-For either input $h$ put $P^h_{j,m}=K^h_{j,m}+K^h_{j+1,m}$. By §1.7.14 the recursion preserves nonnegativity even for
-these merely continuous inputs. Adding adjacent orders gives
+Split $a-b=f-g$ into its positive and negative parts.
+For either input $h$ put $P^h_{j,m}=K^h_{j,m}+K^h_{j+1,m}$.
+The recursion in §1.7.14 preserves nonnegativity for continuous inputs.
+Adding adjacent orders gives
 $$
  P^h_{j+1,m}=\mathcal H_m\!\left(
  p\,\frac{P^h_{j,m-1}+P^h_{j,m+1}}2\right),
@@ -2401,16 +2400,12 @@ occupied at this order. Dropping the heat factors gives
 $P^g_{M+n,m}(t)\le A V_n(d,t)$ there by induction, since integrating
 $p(t)V_n(d,t)$ from $d$ gives $V_{n+1}(d,t)$.
 
-The upper bound charges only the clock from $d$ onward. We
-must still show that the earlier signal can use the longer clock
-despite the heat lost at every transfer.
+Can the signal present by $B$ use its longer clock despite heat loss at each transfer?
 
 #### 1.7.17. Preserve the sign of the earlier signal at high orders
 
-Keep the split $a-b=f-g$ and $x<B<d$ of §1.7.16. The positive
-part $f$ has already been felt by time $B$.
-
-For $f$ use $w_m=\max(M-|m|,0)$. Its neighbor average equals $w_m$
+For the positive part $f$ of §1.7.16 use $w_m=\max(M-|m|,0)$.
+Its neighbor average equals $w_m$
 at $0<|m|<M$ and is $M-1$ at zero. Thus everywhere it is at
 least $\rho w_m$. Every row with $w_m>0$ can be reached from a driven
 row by $M$ or $M+1$ steps. The shorter path to the nearest
@@ -2463,19 +2458,11 @@ $$
 $$
 Only longitudinal frequencies $\pm1$ occur in the vertical velocity. Indeed every other longitudinal frequency obeys its own homogeneous system with zero initial data. As in §1.7.6, on each short interval its heat integrals bound the supremum by itself times the interval length times the absolute longitudinal frequency times $|b|$. Subdivide until that factor is below one. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
 
-At longitudinal frequency one the observation sees row zero while
-the two initial vertical rows are $N$ places away.
-
 #### 1.8.2. Delay the first visible derivative
 
-In the velocity of §1.8.1 at release $z_N=z_{-N}=c/4$ and all
-other $z_j$ vanish. Each row has continuous right derivatives of
-every order at release by repeated use of the equation
-$$
- z_j'=-(1+j^2)z_j-\frac{ib}{2}e^{-t}(z_{j-1}+z_{j+1}).
-$$
-Each differentiation can bring a signal at most one row nearer.
-In particular
+At release only $z_{\pm N}=c/4$ are nonzero. Iterating the row equation
+of §1.8.1 gives continuous right derivatives of all orders. Each
+differentiation brings the signal at most one row nearer zero. Thus
 $$
  z_0^{(k)}(0^+)=0\quad(0\le k<N),\qquad
  z_0^{(N)}(0^+)=(-ib/2)^N c/2.
@@ -3253,13 +3240,8 @@ $$
 
 #### 1.9.15. Summing without a boundary term
 
-The single-row inequality of §1.9.14 is
-$$
- 0\le\omega_m X_m(1)
- \le(b_{m-1}+b_{m+1})/2-b_m+C|d_m|.
-$$
-To use it for the whole field, we must account for the
-terms across the ends of a finite sum.
+To sum the single-row inequality of §1.9.14 over the whole field,
+we must account for the terms across the ends of a finite sum.
 
 The $b_m$ are bounded since the $X_m$ are uniformly bounded and
 the integrals use just two continuous weights on a compact interval.

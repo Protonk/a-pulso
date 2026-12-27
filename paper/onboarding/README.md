@@ -1,10 +1,10 @@
-# Working with a proof page
+# Working with a proof step
 
 Start with a coast, a peak or half a movie. Each begins with the
-facts needed from earlier in the paper. Keep the pages you have read. After
+facts needed from earlier in the paper. Keep the steps you have read. After
 each one, try the questions before opening the next. Give the argument
 that licenses each inference, especially when a hypothesis changes.
-After the peak sequence you can continue for two more pages on the
+After the peak sequence you can continue for two more steps on the
 moving thread.
 
 | Sequence | Steps in order | What you will do |
@@ -16,9 +16,10 @@ moving thread.
 
 ## Read one step at a time
 
-The links in the exercises open the corresponding pages of the published
-paper. For a self-contained first passage, run one of these commands at the
-repository root with Python 3.9 or later.
+The exercise links open the corresponding pages of the published
+paper. When two steps share a page, stop at the next numbered heading
+and try the questions. To see only the current step, run one of these
+commands at the repository root with Python 3.9 or later.
 
 ```sh
 python3 paper/onboarding/step.py 1.2.4
@@ -32,12 +33,12 @@ Change the number to continue. For example, after §1.9.8 run
 the questions. It prints only that step. Later steps assume the earlier
 ones in the same sequence.
 
-**Half a movie** goes from page 110 directly to page 130. The
+**Half a movie** goes from §1.9.11 directly to §1.10.1. The
 first three questions move from a symmetry to actual drives.
 The next three ask what happens when the instrument loses count
 of turns. For a longer session, take the two final steps on
 precision and placement. Try the placement question before
-opening pages 137–138.
+opening §§1.10.8–9.
 
 After trying the ninety-nine turns question, check the [Lean
 solution](NinetyNine.lean) from the repository root.
@@ -53,7 +54,7 @@ Share one passage at a time. Ask the reader to mark the exact line
 where they needed another fact. If the wording permits two readings,
 clarify the question before offering a mathematical hint.
 
-The [worked answers](answers.md) give a first hint for each page.
+The [worked answers](answers.md) give a first hint for each step.
 After a sequence, the [further questions](further.md) ask for new
 arguments. Their [solutions](solutions.md) are separate from the
 proof in the paper.

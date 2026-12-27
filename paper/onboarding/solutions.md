@@ -47,7 +47,7 @@ At equality the full chord bound permits a positive maximum of size
 $M_H$, and the distance bound permits a separation of exactly $L/2$.
 The conclusion nevertheless holds.
 
-On every proper prefix of positive length $K(b-s)^2<8$. Page 106
+On every proper prefix of positive length $K(b-s)^2<8$. §1.9.7
 applies there because we have the bounds on every shorter prefix as
 well. A negative $F(b)$ would force silence through $b$, a
 contradiction. Thus $F\ge0$ before $H$, so continuity and
@@ -72,7 +72,7 @@ $KML/2>0$. This contradicts the clamped start. Hence $M=0$.
 **Hint.** Bound $|F(t)|$ for every $t\le1/4$ using the same
 $M_{1/4}$, then take a maximum.
 
-The sign argument of page 107 gives
+The sign argument of §1.9.8 gives
 
 $$
  C(t)=a(t)/2-16e^{-2t}F(t)<a(t)/2

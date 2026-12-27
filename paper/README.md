@@ -8,9 +8,10 @@ Start at §1 for the problem and proof, §2 for the
 library, or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
 
-The first page of §1 is a map. Each subsequent page in §1 contains one
-numbered proof step. The PDF bookmarks and the blue section numbers
-lead to those pages. Search [Check.lean](Check.lean) for the same number
+The first page of §1 is a map. Each subsequent page contains one
+proof step or two consecutive steps best read together. The PDF bookmarks
+and blue section numbers lead to individual steps, even on a shared
+page. Search [Check.lean](Check.lean) for the same number
 or title. For instance, §1.9.18 leads to the speed bounds for the two
 lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
@@ -49,13 +50,13 @@ prescribed difference in heights. Start with the fields of
 [`Separation`](../APulso/EraseReturn.lean) for the full statement.
 The figure on the home page uses the earlier profile.
 
-§1.10 starts from the reflection on page 110 and asks what a movie
+§1.10 starts from the reflection in §1.9.11 and asks what a movie
 of **speeds** leaves undetermined. For arbitrary placements of the
 particles at the push, an entire function can be missing. Follow
 the blue particles from their original diagonal and only one number
-is missing. Pages 133–136 change that number without changing any
+is missing. §§1.10.4–7 change that number without changing any
 subsequent velocity and test two ways of measuring it. This question
-allows the drive before the push to vary. Pages 137–138 choose
+allows the drive before the push to vary. §§1.10.8–9 choose
 the best single marker when we know a bound on that number.
 
 The only external mathematical input is [Toromi at
@@ -87,6 +88,9 @@ The Markdown file is the single manuscript. Use `##` for sections,
 immediately with its first step. Give each step a title, the inputs it
 uses and its conclusion. Split a long argument at a mathematical
 transition. Keep the headings in `Check.lean` in step with the manuscript.
+To keep a step on the page of its immediate predecessor, add its
+number to `CONTINUATIONS` in [the builder](build.py). Check the
+[exercise links](onboarding/) against the new page numbers.
 
 The builder links references such as §1.9.18, fills in both opening
 maps and checks the number of each step against the final printed page.

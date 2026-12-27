@@ -11,7 +11,7 @@ Its time derivative is the vertical speed $U_r(t)$. Both are continuous
 in the label. A movie records all clocks from the push at $s=1/2$
 through a fixed $T>s$.
 
-[Read page 110](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=110)
+[Read page 88](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=88)
 
 ### What does half mean?
 
@@ -26,7 +26,7 @@ through a fixed $T>s$.
 
 ## §1.10.1
 
-[Read page 130](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=130)
+[Read page 101](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=101)
 
 ### A different instrument
 
@@ -44,7 +44,7 @@ heights for the moment. Their values never enter the speed law.
 
 ## §1.10.2
 
-[Read page 131](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=131)
+[Read page 102](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=102)
 
 ### The actual prehistory
 
@@ -55,7 +55,7 @@ $C^1$ profile on the line. The kick is $4e_x\cos y$ at $s=1/2$.
 The profile is unknown. The replay from the push depends only on
 $b(s)$ and the force from then on. Each
 such replay exists through $T$. Its vertical speeds are independent
-of height and have the symmetry on page 110.
+of height and have the symmetry in §1.9.11.
 
 1. You have all speeds on $B$ from the push through $T$, plus one
    lifted height at label $q$ and time $\tau$ in the movie. For which
@@ -69,7 +69,7 @@ of height and have the symmetry on page 110.
 
 ## §1.10.3
 
-[Read page 132](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=132)
+[Read page 103](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=103)
 
 ### How much can the drive hide?
 
@@ -80,13 +80,13 @@ Which condition forces the same post-push positions? Show your reasoning.
 
 ## §1.10.4
 
-### The pulse used on this page
+### The pulse used in this step
 
 In §1.9.1 the function $P$ is $-\tfrac85\sin^4(\pi t)$ on
 $[0,1]$ and zero elsewhere. Its first two derivatives vanish
 at both endpoints.
 
-[Read page 133](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=133)
+[Read page 103](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=103)
 
 ### An instrument with no turn count
 
@@ -99,7 +99,7 @@ modulo $2\pi$? An example must be a pair of actual profiles.
 
 ## §1.10.5
 
-[Read page 134](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=134)
+[Read page 104](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=104)
 
 ### Choose a second label
 
@@ -114,7 +114,7 @@ distinguish exact recovery from stability if you can.
 
 ## §1.10.6
 
-[Read page 135](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=135)
+[Read page 105](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=105)
 
 ### Ninety-nine turns
 
@@ -128,11 +128,11 @@ and the following properties at **every** replay time.
 
 Can you supply such drives and certify the numbers without rounding?
 You may use $99^2-2\cdot70^2=1$ and $31/10<\pi<22/7$.
-Does the claim conflict with the uniqueness on this page?
+Does the claim conflict with the uniqueness in §1.10.6?
 
 ## §1.10.7
 
-[Read page 136](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=136)
+[Read page 105](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=105)
 
 ### Set the marker before the replay
 

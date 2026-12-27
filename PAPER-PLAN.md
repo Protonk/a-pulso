@@ -7,19 +7,25 @@ the Navier–Stokes problem and proof, §2 the demonstration and library,
 abstract and methodology remain TBD. This plan and the
 [proof guide](paper/README.md) stay outside the article.
 
-## One step, one page
+## Where to turn the page
 
-The first page of §1 poses the problem and maps the nine groups below.
-Every subsequent page of §1 contains one numbered mathematical step.
-Place the group title with its first step. Give the reader the inputs
-needed to follow the argument and a conclusion the next page can use.
-If a proof runs long, split it where a new result becomes available.
-Leave unused space on a short page. Keep proof steps out of §§2–4.
+The first page of §1 poses the problem and maps the groups below.
+Place each group title with its first step. Keep each numbered step
+on a single page. If a proof runs long, split it where a new result
+becomes available. Keep proof steps out of §§2–4.
+
+Start a new page by default. Share a page only when consecutive steps
+depend directly on one another, the argument reads best as a whole
+and the text fits at the usual size with at most minor edits. For
+example, §§1.9.14–15 derive a bound for one row and sum that very
+bound. A change of question can justify a page turn even when both
+steps would fit.
 
 Use the same numbers and titles in [the importing client](paper/Check.lean).
-When one formal argument covers several pages, identify the relevant
-part of the proof for each page. The [builder](paper/build.py) checks
-the sequence of headings and the printed pages.
+When one formal argument covers several steps, identify the relevant
+part of the proof for each step. The [builder](paper/build.py) checks
+the sequence of headings and the printed pages. Keep the exercises
+separable by step when the pages change.
 
 ## The question that holds the paper together
 
@@ -84,6 +90,7 @@ of the paper.
 | §1.7 What a signed observation adds | Derive the transported vertical equation and its observation from the full velocity. Show how the direct heat response can cancel after transferring a signal. State precisely which experiments vary amplitude, which vary observation time and which hold the force fixed. |
 | §1.8 What one instant can supply | Set out the limits of partial observations at release. In the finite odd-mode family at a positive coast time prove the zero count with multiplicity, recovery from repeated dates and the sharp scale for coalescing dates. Explain both the role of the limiting amplitude and the restriction on the input family. |
 | §1.9 Two threads and their velocities at release | Give the exact tracer paths, the comparison at a kick of four, the detection of the field on the thread and the speed bounds for labels $0$ and $\pi$. Distinguish the instant of switch-off from the subsequent interval of signed motion. Construct the two pulses giving identical velocities and a prescribed permanent height difference. |
+| §1.10 Half a movie and one height | Recover a frame by reflection, characterize the displacement missing from a speed record and choose a marker when the earlier displacement is bounded. |
 
 In §1.3 prove the price inequality on an arbitrary **already
 attained prefix**. Obtain a common positive lower bound on its weight
@@ -144,7 +151,7 @@ fixed horizon also remains open. Neither is a premise of this draft.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all nine proof groups.
+The [importing client](paper/Check.lean) follows all ten proof groups.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 

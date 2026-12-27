@@ -12,6 +12,21 @@ from tempfile import TemporaryDirectory
 SOURCE = Path(__file__).with_name("A-PULSO.md")
 EPOCH = "1798243200"
 
+# Each of these steps continues the preceding step on the same page.
+# Keep the two headings, link targets and entries in Check.lean distinct.
+CONTINUATIONS = {
+    "1.1.5",
+    "1.2.2", "1.2.6",
+    "1.3.3", "1.3.5", "1.3.9", "1.3.11", "1.3.13", "1.3.15", "1.3.19",
+    "1.4.3",
+    "1.5.7",
+    "1.6.3", "1.6.13", "1.6.15", "1.6.18",
+    "1.7.12", "1.7.17",
+    "1.8.2", "1.8.10", "1.8.15",
+    "1.9.7", "1.9.13", "1.9.15", "1.9.18", "1.9.21", "1.9.24", "1.9.26", "1.9.30",
+    "1.10.4", "1.10.7", "1.10.9",
+}
+
 
 def run(*cmd, data=None, **kwargs):
     result = subprocess.run(cmd, input=data, capture_output=True, **kwargs)
@@ -52,9 +67,11 @@ def numbered_pages(blocks):
                 raise ValueError(f"Missing first step under {group}")
             current = parts
             group = parts if len(parts) == 2 and parts[0] == 1 else None
-            # The introduction shares the title page. Give the proof map
-            # its own page, followed by one page for each individual step.
-            if len(parts) == 1 or group or parts[-1] > 1:
+            # Only a later step in the same proof group can share a page.
+            if key in CONTINUATIONS:
+                if len(parts) != 3 or parts[-1] == 1:
+                    raise ValueError(f"No preceding proof step for §{key}")
+            elif len(parts) == 1 or group or parts[-1] > 1:
                 if pages:
                     laid_out.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
                 pages.append([])
@@ -66,6 +83,8 @@ def numbered_pages(blocks):
         previous = block["t"]
     if next_number[()] != 5 or next_number.get((1,), 0) <= 1 or group:
         raise ValueError("Expected §§0–4 with numbered proof steps in §1")
+    if missing := CONTINUATIONS - labels.keys():
+        raise ValueError(f"Missing shared-page steps: {sorted(missing)}")
     return laid_out, pages, labels
 
 
@@ -121,7 +140,8 @@ def check_pages(pdf, pages):
         raise ValueError(f"Expected {len(pages)} pages, found {len(actual)}. "
                          + ". ".join(errors[:4]))
     steps = sum(title.count(".") == 3 for page in pages for title in page)
-    print(f"Checked {steps} proof steps on {steps} separate pages, {len(pages)} pages in all.")
+    proof_pages = sum(any(title.count(".") == 3 for title in page) for page in pages)
+    print(f"Checked {steps} proof steps on {proof_pages} pages, {len(pages)} pages in all.")
 
 
 def manuscript():

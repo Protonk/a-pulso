@@ -29,7 +29,7 @@ still force the entire motion to vanish? Prove your answer.
 
 ## Can a changed coefficient pass through zero?
 
-Return to the [page 107 exercise](peaks.md) with $s=0$ and
+Return to the [§1.9.8 exercise](peaks.md) with $s=0$ and
 $a(t)=t^2(1/3-t)^2$ on $[0,1/3]$, zero elsewhere.
 Keep the same blue replay through $1/2$. You now have the
 **whole curvature equation** and the bounds from the exercise.
@@ -46,7 +46,7 @@ Keep the same blue replay through $1/2$. You now have the
 ## What if only evenness survives?
 
 After [the two windows](windows.md), keep window $B$ and its zero
-speed report on page 108. Suppose $L$ is continuous, even and
+speed report in §1.9.9. Suppose $L$ is continuous, even and
 $2\pi$-periodic, with no further symmetry assumed.
 
 Which conclusions about $L$ remain valid on the window and outside

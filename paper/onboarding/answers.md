@@ -1,4 +1,4 @@
-# Worked answers for the proof pages
+# Worked answers for the proof steps
 
 Use the hints independently of the solutions. A reader who finds a
 different argument should be able to say which facts it uses and
@@ -218,7 +218,7 @@ The two windows are an exercise in using those symmetries.
 
 ## §1.9.10
 
-**Hint.** What replaces $4z_m$ in the Fourier series on page 108
+**Hint.** What replaces $4z_m$ in the Fourier series in §1.9.9
 when the original wave is still present? Which quantity is sampled?
 
 At $a(H)=2$ the original wave contributes $1$ to row zero. The
@@ -245,7 +245,7 @@ $$
 
 The zero speeds on $B$ therefore give zero speeds on $\pi-B$.
 Together these cover the whole diagonal. This step uses only
-one reflection. The second test on page 109 now gives the shear,
+one reflection. The second test in §1.9.10 now gives the shear,
 so every $c_m$ vanishes and the fresh reading is
 $G(h(H))=\exp(-8e^{2(s-H)})$. In particular,
 
@@ -364,7 +364,7 @@ of integrals.
 
 **Hint.** Move the earlier integral by exactly one turn.
 
-Apply page 133 with $L=2\pi$ to any original profile. At every
+Apply §1.10.4 with $L=2\pi$ to any original profile. At every
 clock label zero moves by one whole turn, while $\pi/3$ moves by
 $2\pi\cos(\pi/3)=\pi$. All speeds are unchanged. Thus even the
 positions on the torus can differ elsewhere despite agreement of
@@ -385,8 +385,8 @@ With labels zero and $\pi/4$ we know the residues of $C_b$ and
 $C_b/\sqrt{2}$. A difference of two solutions would be $2\pi n$
 and would satisfy $n/\sqrt{2}=m$ for integers $n,m$. Irrationality
 forces $n=0$. This is exact uniqueness. To test stability take
-large $n$ for which $n/\sqrt{2}$ is very close to an integer. Page
-136 constructs such $n$ by putting fractional parts in short intervals.
+large $n$ for which $n/\sqrt{2}$ is very close to an integer.
+§1.10.7 constructs such $n$ by putting fractional parts in short intervals.
 The shift $2\pi n$ preserves the first residue, changes the second
 arbitrarily little and changes the lifted height at zero without bound.
 
@@ -397,7 +397,7 @@ See [the circular experiments](../../APulso/ThreadTurns.lean).
 **Hint.** Change the earlier integral by $99$ turns. At the other
 label, how far short or long of $70$ turns are you?
 
-Apply page 133 with $L=198\pi$. At zero the circular trace is
+Apply §1.10.4 with $L=198\pi$. At zero the circular trace is
 identical, but $198\pi>198(31/10)>600$. Put $x=99/\sqrt{2}$.
 Since $x^2-70^2=1/2$ and $x>70$,
 
@@ -421,12 +421,12 @@ representatives to give the shorter arc length?
 Choose $\cos q=1/K$ with $K=\max(1,2M/\pi)$. Subtract the known
 increment on the circle. The possible representatives $C_b/K$ lie
 in $[-\pi/2,\pi/2]$. Take the principal representative and multiply
-by $K$ to recover the integral, then use page 132.
+by $K$ to recover the integral, then use §1.10.3.
 
 For two such movies, $d=|C_b-C_c|/K$ because the possible
 representatives are at most $\pi$ apart. The largest height
 difference is $|C_b-C_c|=Kd$ at label zero. To test any other
-marker, start with one replay and use page 133 twice to realize
+marker, start with one replay and use §1.10.4 twice to realize
 $C_b=M$ and $C_c=-M$. Their lifted difference at zero is $2M$,
 but their circular distance at any marker is at most both $2M$
 and $\pi$. Every uniform factor must therefore be at least $1$
@@ -441,4 +441,4 @@ $\pi<x\le3\pi/2$, we have $d=2\pi-x\ge\pi/2$ and $x\le3d$.
 A marker with $\cos q=2/3$ improves the factor to $3/2$.
 
 See [the optimal placement](../../APulso/ThreadRange.lean) and
-[pages 137–138](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=137).
+[§§1.10.8–9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=106).
