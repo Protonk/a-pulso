@@ -16,12 +16,13 @@ or title. For instance, §1.9.18 leads to the speed bounds for the two
 lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
-The [proof exercises](onboarding/) offer three starting points.
+The [proof exercises](onboarding/) offer several starting points.
 Work through a coast whose arrival is uncertain, follow a scalar
 estimate into a comparison of two fluids or [recover a particle
 movie](onboarding/history.md) from partial observations. The
 [two windows](onboarding/windows.md) connect the comparison to the
-movie. Read one step at a time and consult the worked answers separately.
+movie. In §1.12.7 [change who chooses the test last](onboarding/centre.md).
+Read one step at a time and consult the worked answers separately.
 
 ## Read the argument
 

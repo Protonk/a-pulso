@@ -442,3 +442,38 @@ A marker with $\cos q=2/3$ improves the factor to $3/2$.
 
 See [the optimal placement](../../APulso/ThreadRange.lean) and
 [§§1.10.8–9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=104).
+
+## §1.12.7
+
+**Hint.** Which of the two endpoints do you know before choosing
+the acceleration? After moving the centre, whose discount multiplies
+the distance?
+
+The test with one still works. The printed second test depends
+on the forced endpoint, which is known only after choosing the
+acceleration. Its own threshold might exceed that acceleration.
+
+Set $b=S_ta$ and use the fixed tests $1$ and
+$\phi_b(v)=\min(1,3X(v-b))$. Choose
+$r=(\eta/2)\min(1,\alpha)$ and exceed both thresholds. The first
+test gives an attained forced endpoint $c$ with
+$q>p-r\ge\eta/2$. The second gives
+$$
+ q\min(1,3X(c-b))<r.
+$$
+Thus the minimum is strictly below $\min(1,\alpha)$. This rules
+out the capped value even for $\alpha\ge1$, and gives the desired
+distance bound. For a new $b$ the argument may require a new
+threshold. This two-test proof supplies no common threshold over
+all centres.
+
+**If the reader divided by a positive discount and dropped the
+minimum**, try the two inequalities alone. Take $p=1$, $r=3/4$.
+Can both tests pass with $X(c-b)=2$? What changes at $r=p/2$?
+These are possible numerical readings. No fluid realization is
+assumed.
+
+For $q=3/10$, the errors are $7/10$ and $3/10$. The second test
+has saturated. Every distance at least $1/3$ gives that same
+reading. At $r=p/2$, however, $q>p-r=r$ and saturation would
+violate the strict error bound.

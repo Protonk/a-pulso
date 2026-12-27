@@ -21,7 +21,8 @@ From §§1.1.1–3, 1.1.6 and 1.2.1 take the following facts.
 * The reference motion $V$ reaches $h$. Its discount is $p(t)$.
   A continuous $r\ge0$ bounds the residual of its unforced equation
   in $W_{-1}$. A true coast has zero residual. On the common attained
-  interval, $x(t)=W_{-1}(S_t a-V(t))$ is continuous.
+  interval the states $S_t a$ and $V(t)$ are velocity fields.
+  Their distance $x(t)=W_{-1}(S_t a-V(t))$ is continuous.
 
 The stopped comparison (1) applies at any common time $t$ for which
 $x\le1/3$ throughout $[0,t]$, including a first contact with $1/3$.

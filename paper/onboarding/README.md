@@ -1,6 +1,6 @@
 # Working with a proof step
 
-Start with a coast, a peak or half a movie. Each begins with the
+Start with a coast, a peak, half a movie or the centre test. Each begins with the
 facts needed from earlier in the paper. Keep the steps you have read. After
 each one, try the questions before opening the next. Give the argument
 that licenses each inference, especially when a hypothesis changes.
@@ -13,6 +13,7 @@ moving thread.
 | [A peak and a Fourier coefficient](peaks.md) | 1.9.6, 1.9.7, 1.9.8 | Use a bound on prefixes, then decide what a single coefficient tells you about the fluid. |
 | [Two windows on a moving thread](windows.md) | 1.9.9, 1.9.10 | Decide what two observers can deduce from equally long stretches of the thread. |
 | [Half a movie and one height](history.md) | 1.9.11, then 1.10.1–7 | Change the earlier drive without changing the replay velocity. Choose what to measure to recover the particles. |
+| [Choose the centre](centre.md) | 1.12.7 | Move the centre of a distance test and see what the two readings certify. |
 
 ## Read one step at a time
 
@@ -50,7 +51,18 @@ lake env lean -DwarningAsError=true paper/onboarding/NinetyNine.lean
 
 ## When working with a reader
 
-Share one passage at a time. Ask the reader to mark the exact line
+For a short workshop, give a fresh reader just the first command.
+Ask them to reconstruct the proof in their own words. Then give the
+second command. Keep the third for when they ask for a hint.
+
+```sh
+python3 paper/onboarding/step.py 1.2.4 --reading
+python3 paper/onboarding/step.py 1.2.4 --question
+python3 paper/onboarding/step.py 1.2.4 --hint
+```
+
+Keep the reader’s first attempt. Change one hypothesis and ask which
+line they would repair. Ask the reader to mark the exact line
 where they needed another fact. If the wording permits two readings,
 clarify the question before offering a mathematical hint.
 
