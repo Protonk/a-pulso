@@ -10,9 +10,12 @@ Use a fresh Luna session for each reader. Keep the same session for
 successive steps of a sequence. The host has the repository. Give
 the reader only the [one-step outputs](README.md#take-one-step), one
 at a time, without the prior conversation, the answers or this page.
+If the session inherits project guidance, record any overlap. The
+root guidance already distinguishes arrival from switch-off.
 
-1. Send `--reading`. Ask “What can you do with this step? Where did
-   you have to supply something?” At the pool send `--pause` instead.
+1. Send `--reading`. Ask “Pick one line. What does it let you
+   infer? Which part of that inference, if any, is left for you?”
+   At the pool send `--pause` instead.
    Wait for the prediction and a proposed measurement. Then send
    `--reveal` and ask what the reader would keep or revise.
 2. Send `--question`. Hear the first argument in full. Where the reader
@@ -35,8 +38,8 @@ One host can do this a pair at a time.
 
 | Route | Material | A change to try after the first argument |
 | --- | --- | --- |
-| Opening | §§1.1.1–2 | The photographs agree at only one point. Can you exhibit two fields and compare their fresh readings? |
-| Coast | §§1.2.4–6 | Allow a second kick to differ later in the common list. When do you price it? What if the reference never reaches it? |
+| Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
+| Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
 | Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints in the solution separate. Try §1.12.8 unaided. |
 | Pool | §§2.1–3 | Keep the initial surface speed and the depth. Could both contributions shrink while the magnitude of their sum grows? Ask for a profile. |
 
@@ -46,19 +49,45 @@ fails, ask separately whether the conclusion fails. Ask the second
 reader for a different example or an independent repair. Keep the
 author's own revision distinct from the second reader's reasoning.
 
-**Across the two sections.** After both first attempts, let an
-opening reader see the pool and a pool reader see the opening.
+### Where to pause again
+
+* At the second kick, first hear the bound. Ask the reader to
+  name each run whose failure they used. A right price can come
+  from a comparison between the wrong runs.
+* In the threshold problem, if a reader assumes a ball contains
+  infinitely many endpoints, try the pairs $(2n,2n+1)$ on the real
+  line. If they only checked the left endpoints, try $(n+1,0)$.
+  Record which example you supplied.
+* At the pool, write down the requested time before giving the
+  reading. If someone asks for a speed “at release”, take them
+  literally. What would it take to observe motion?
+
+### Across the two sections
+
+Let an opening reader see the pool and a pool reader see the opening.
 Send the new steps in order. Then ask both readers the same question.
 
-> A photograph settles the question at switch-off. Two photographs
-> with the same surface speed led to opposite directions two seconds
-> later. What was recorded each time? Is there a conflict? What
-> would a fair comparison keep fixed?
+> In §1.1.1 we have a photograph of the velocity at switch-off.
+> In §2.3 we have the initial surface speed. What does each record
+> fix about the future? What is left to find out?
 
-Listen for the difference between a whole state and one measurement,
-and between a column mixing alone and a pool with moving water around
-it. The numerical experiment cannot establish a lifetime theorem.
-Keep these later readings separate from first encounters.
+Keep the first answers. Then change the problem.
+
+> Two runs reach $H$ with identical velocity fields. We know the
+> equations but cannot compute $G$. Could the maximal unforced
+> lifetimes differ? The velocities during the coasts? The two
+> discounted readings $Q(H)$? Give the reason for each answer.
+
+> Now match the depth and both layer averages of two isolated
+> Freeboard columns. What can differ after two seconds? What if
+> the initial curves can be arbitrary profiles with those averages?
+
+Listen for a distinction between determining an outcome and being
+able to calculate it. Uniqueness fixes the unforced future. Earlier
+action can affect $Q(H)$. At fixed depth Freeboard uses a particular
+curve fitted to two numbers. The pool measurement alone supplies
+no lifetime theorem. Keep these later readings separate from first
+encounters.
 
 ## What to bring back
 

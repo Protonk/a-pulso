@@ -39,6 +39,17 @@ at one location. A single value does not determine a field. Compare
 rest with $e_z\sin x$ at $x=0$. Both give zero there and §1.1.2
 gives different fresh readings.
 
+**If the reader asks about exactly one point**, compare rest with
+$
+ (\cos y-\cos z,\ \sin z,\ 2\cos y-(1+\cos y)\cos x).
+$
+Each component has zero mean and is independent of its own
+coordinate, so this smooth field is admissible. A zero forces
+$z=0$ or $\pi$ and $\cos y=\cos z$. The last component is $-2$
+in the $\pi$ case. At $z=y=0$ it vanishes only for $x=0$ on the
+torus. Knowing the value at one location is a different premise
+from knowing there is exactly one coincidence.
+
 ## §1.2.4
 
 **Hint.** Up to which time can you compare the two motions? What
@@ -596,12 +607,14 @@ maximum or a monotonicity law.
 of the printed reading on a line. What part of the water does each
 bead meet?
 
-The red point has a negative surface velocity. All eight beads
-exchange momentum with patches in both layers. One surface sample
-does not settle even the sign of the torque. The still-water
-control stays at rest. In the printed trial the hoop is at rest
-at release and moves forward half a second later. A prediction
-about its first motion needs an earlier measurement.
+The two averages refer to water in the upper and lower halves of
+one column through the pool at the red bead. The surface velocity
+there is negative. All eight beads exchange momentum with patches
+in both layers. One surface sample does not settle even the sign
+of the torque. The still-water control stays at rest. In the
+printed trial the hoop is at rest at release and moves forward
+half a second later. A prediction about its first motion needs
+an earlier measurement.
 
 After the reader asks for times, try
 [two releases from rest](../../examples/freeboard/toys.md#two-releases-from-rest).
@@ -651,11 +664,42 @@ there, where water can move sideways and beads can exert forces.
 
 **Try a change.** Can the magnitude of the sum grow while both
 terms shrink? Take slow contribution $+1$ and fast contribution
-$-1.258$ so the same surface speed is seen initially. When the
-slow factor has fallen to $1/2$ the fast factor is $1/512$.
+$-1.258$ so the same surface speed is seen initially. In this
+model both terms decay exponentially. When the slow factor has
+fallen to $1/2$ the fast factor is $1/512$.
 The new speed $1/2-1.258/512$ is larger in magnitude than
 $-0.258$. This example concerns the isolated profile.
 
-The numerical replays of the pool trials are also in
+**When did the magnitude grow?** A profile from the workshop has
+slow and fast contributions $-0.300,+0.042$ m/s. The initial sum is
+$-0.258$. At two seconds the magnitude is smaller. Is that how
+it started? Try an observation before one second.
+
+~~~js
+{
+  const slow = -0.300, fast = 0.042;
+  const m = 2 * (slow - fast / 3) / Math.PI;
+  const s = 2 * Math.SQRT2 * (slow + fast / 3) / Math.PI - m;
+  const sample = { h: red.h, m, s };
+  console.table([0, 0.3, 1, 2].map(t => {
+    const { a, b, surface } = toys.coast(sample, t);
+    return { t, a, b, surface };
+  }));
+}
+~~~
+
+At the saved depth the readings in m/s are $-0.25800$, $-0.25907$,
+$-0.25534$, $-0.24177$. Both contributions shrank between the first
+two measurements. Their sum grew in magnitude.
+
+For an analytic check, with slow rate $k>0$ the two terms are
+$a e^{-kt}$ and $b e^{-9kt}$. Their sum starts with derivative
+$-k(a+9b)=-0.078k$. A later reading on its own misses that initial
+change. The [column formulas](../../examples/Water/Station.lean)
+recover the two contributions from the mean and half-difference
+used in the code. At a fixed depth those two numbers suffice for
+this isolated model. Other profiles can have the same averages.
+
+The numerical replays of the original pool trials are also in
 [check.mjs](../../examples/freeboard/check.mjs) and
 [hoop.mjs](../../examples/freeboard/hoop.mjs).

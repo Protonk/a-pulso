@@ -23,7 +23,7 @@ you ask for next? Say when to take it.
 
 Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
-time and a control.
+time and a control. Sketch what the two averages describe.
 
 [Read page 123](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=123)
 
@@ -51,6 +51,8 @@ two seconds?
 “I got the same $-0.258$ at the start, so I must see the same
 reversal.”
 
-Try to support or break this claim. Give two contributions with
-the stated sum and follow what happens to each. What would the
-result let you say about the live pool at the same date?
+Keep the recorded depth and the two damping rates fixed. Write
+down a second pair of contributions, different from the printed
+pair, with the same initial sum. Will its surface reverse? Does
+your example settle the claim? What would it let you say about
+the live pool at the same date?
