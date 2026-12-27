@@ -61,6 +61,7 @@ import APulso.TripExperiment
 import APulso.TurnCost
 import APulso.TracerPair
 import APulso.Uniform
+import APulso.UniformTests
 import APulso.VerticalReplay
 import APulso.WarningCoast
 import APulso.WhichWay
