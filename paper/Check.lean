@@ -465,6 +465,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.9.6. How far away a negative peak must be
 #check APulso.chord_bound
+#check APulso.negative_peak_distance
 
 -- §1.9.7. A clamped start forces a positive finish or silence
 #check APulso.zero_of_prefix_curvature
@@ -472,6 +473,7 @@ Each check prints the statement including its hypotheses. -/
 -- §1.9.8. One coefficient orders the two fresh readings
 #check APulso.Nine.RowSystem.four_negative
 #check APulso.Nine.four_center
+#check APulso.Nine.four_survives
 #check APulso.Nine.rotate_four_window
 #check APulso.Nine.RowSystem.four_detect
 #check APulso.Nine.rotate_four

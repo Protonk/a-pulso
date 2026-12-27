@@ -2991,20 +2991,25 @@ $$
  F(t)\le KM_b(t-s)(b-t)/2\le KM_b L^2/8<M_b.
 $$
 Thus the absolute maximum is attained at a **negative** peak,
-$F(x)=-M_b$. If $u\le x$ on this prefix and $F(u),F'(u)\ge0$,
-the supporting tangent at $u$ gives
+$F(x)=-M_b$ for some $x\in[s,b]$. Take any $u\in[s,x]$ with
+$F(u),F'(u)\ge0$. The supporting tangent at $u$ gives
 $$
- -M_b\ge -KM_b(x-u)^2/2,\qquad x-u>L/2.
+ -M_b=F(x)\ge F(u)+F'(u)(x-u)-KM_b(x-u)^2/2
+ \ge -KM_b(x-u)^2/2.
 $$
+Cancel the positive $M_b$ to obtain the distance bound
+$$
+ K(x-u)^2\ge2.
+$$
+In particular $x-u>L/2$, since $K(L/2)^2<2$. As we vary the
+endpoint $b$ of the prefix, we take a new maximum $M_b$ each time.
+The length $L=H-s$ of the **whole** interval stays fixed.
+
 These arguments use only continuous values and slopes with right
 derivatives in the interior and at the left endpoint. Indeed a
 continuous function with nonnegative right derivative is nondecreasing.
 Add a strictly positive slope, take the maximum on any subinterval
 and let the added slope tend to zero.
-
-Indeed $1\le K(x-u)^2/2$ rules out $x-u\le L/2$ since
-$KL^2/8<1$. A point with nonnegative height and slope must lie
-more than half an interval before such a peak if it precedes it.
 
 #### 1.9.7. A clamped start forces a positive finish or silence
 
@@ -3037,13 +3042,24 @@ coefficient $F$ of §1.9.4 starts with zero value and slope because
 the excess rows start at zero. Its curvature satisfies the hypothesis
 of §1.9.6 by §1.9.5.
 
-Apply §1.9.7. In this system $F\equiv0$ would give $Y=0$ and then $a=0$ by the
-equation for $F''$. Hence $F(H)>0$ and
-$\operatorname{Re}z_0(H)=-4p(H)^2F(H)<0$. At wavevector $(1,0,0)$
-the real vertical coefficient has dropped strictly below $a(H)/2$.
+Apply §1.9.7. In this system $F\equiv0$ would give $Y=0$ and then
+$a=0$ by the equation for $F''$. Hence $F(H)>0$. At wavevector
+$(1,0,0)$ the real vertical coefficient in the edited blue field is
+$$
+ \frac{a(H)}2+4\operatorname{Re}z_0(H)
+ =\frac{a(H)}2-16p(H)^2F(H)<\frac{a(H)}2.
+$$
+The right side is the coefficient of the original blue wave
+$a(H)e_z\cos x$. Gold's wave $a(H)e_z\cos y$ has zero coefficient
+at this key.
 
-Now take $a(H)=0$. The edited blue field differs from the gold
-shear by a nonzero vertical field. By the strict comparison in §1.7.3, for
+To compare with the horizontal shear we need a nonzero vertical
+field. While $a(H)>0$, a drop from $a(H)/2$ alone leaves open
+whether the coefficient has fallen exactly to zero.
+
+Now take $a(H)=0$. Gold is the bare shear and blue's coefficient
+is strictly negative. Thus blue differs from gold by a nonzero
+vertical field. By the strict comparison in §1.7.3, for
 the two films with $s=1/2$ and $H=1$ we have
 $$
  0<G(v^X(1))<G(v^Y(1))=\exp(-8/e).

@@ -116,6 +116,22 @@ theorem clamped_bound (cf : ContinuousOn f (Icc s H)) (cg : ContinuousOn g (Icc 
     linarith only [v,mul_le_mul_of_nonneg_left sm nn]
   exact chord_bound cf cg df dg curv nn fs.le fh.le hx
 
+/-- Starting with nonnegative value and slope, a drop to at most -M
+under a curvature floor of -K M takes a distance bounded independently
+of M and of the length of the interval. -/
+theorem negative_peak_distance {u x M : ℝ}
+    (cf : ContinuousOn f (Icc s H)) (cg : ContinuousOn g (Icc s H))
+    (df : ∀ t ∈ Ico s H, HasDerivWithinAt f (g t) (Ici t) t)
+    (dg : ∀ t ∈ Ico s H, HasDerivWithinAt g (h t) (Ici t) t)
+    (curv : ∀ t ∈ Ico s H, -(K*M) ≤ h t) (pos : 0 < M)
+    (hx : x ∈ Icc s H) (drop : f x ≤ -M)
+    (hu : u ∈ Icc s x) (fu : 0 ≤ f u) (gu : 0 ≤ g u) :
+    2 ≤ K * (x-u)^2 := by
+  have low := supporting_parabola cf cg df dg curv
+    (show u ∈ Icc s H from ⟨hu.1,hu.2.trans hx.2⟩) hx
+  apply le_of_mul_le_mul_left _ pos
+  linarith only [low,drop,fu,mul_nonneg gu (sub_nonneg.mpr hu.2)]
+
 /-- Suppose the lower curvature bound on each prefix scales with the
 largest excursion so far. Starting at rest at zero, the signal must be
 strictly positive at the end unless it vanishes on the whole interval.
@@ -156,14 +172,12 @@ theorem zero_of_prefix_curvature
       linarith only [eq,small,chord,mul_le_mul_of_nonneg_left sq (mul_nonneg nn pos.le)]
     refine ⟨x,hx,neg,?_⟩
     intro u hu fu gu
+    have gap := negative_peak_distance (cf.mono cc) (cg.mono cc)
+      (fun t ht => df t (co ht)) (fun t ht => dg t (co ht)) lower pos hx
+      (by simp [M,abs_of_neg neg]) hu fu gu
     by_contra! near
-    have low := supporting_parabola (cf.mono cc) (cg.mono cc)
-      (fun t ht => df t (co ht)) (fun t ht => dg t (co ht)) lower
-      (show u ∈ Icc s b from ⟨hu.1,hu.2.trans hx.2⟩) hx
     have sq := pow_le_pow_left₀ (sub_nonneg.mpr hu.2) near 2
-    have eq : M = -f x := abs_of_neg neg
-    linarith only [eq,small,low,fu,mul_nonneg gu (sub_nonneg.mpr hu.2),
-      mul_le_mul_of_nonneg_left sq (mul_nonneg nn pos.le)]
+    linarith only [gap,short,mul_le_mul_of_nonneg_left sq nn]
   let c := (s+H)/2
   have sc : s < c := by unfold c; linarith
   have ch : c ≤ H := by unfold c; linarith
