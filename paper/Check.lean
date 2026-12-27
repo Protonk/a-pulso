@@ -1,9 +1,7 @@
 import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
-import Water.Mirror
-import Water.Transit
-import Water.Fifth
+import Water.Surface
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -812,92 +810,17 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Frame.moving_weight
 #check APulso.Frame.global_lab
 
--- §2.2. Reconstruct the surface velocity from two layer averages
-#check Water.surface_eq
-#check Water.surface_detects
+-- §2.1. Catch the return
+-- The stroke and spill are measured in examples/freeboard/check.mjs.
 
--- §2.3–4. From the measured pair to an attained periodic history
+-- §2.2. What starts the hoop?
+-- The hoop is measured in examples/freeboard/hoop.mjs.
+#check Water.surface_eq
+#check Water.Surface.return_iff
+
+-- §2.3. Can the surface turn around on its own?
 #check Water.read_amplitudes
-#check Water.Station.decode
+#check APulso.Column.nonlinear
+#check APulso.Column.coast
 #check Water.column
 #check Water.local_coast
-#check Water.Station.hand
-#check Water.Station.damp
-#check APulso.Column.profile_size
-#check APulso.Column.profile_action
-#check APulso.Column.profile_reading
-#check Water.Station.extend
-#check Water.Station.discounted
-#check Water.Station.charge
-
--- §2.5. What a common recording predicts, and what changes under a new one
-#check Water.Station.common
-#check Water.Station.mean_gap
-#check Water.Station.reply
-#check Water.Station.from_rest
-#check Water.Station.contrast_bound
-
--- §2.6. Price an estimate, given the actual error in the fast moment
-#check Water.Station.reconstruction_bound
--- The height estimate, pool trajectories and grid comparisons are numerical.
-
--- §2.8. Apply record_radius from §1.6.3 to the specified rounded record.
--- The pair of runs and their agreement are numerical.
-
--- §2.9. A stroke and the signed sum of three depth changes
-#check Water.Touch.directed
-#check Water.Touch.strip_gap
-#check Water.Touch.speed_change
-#check Water.Touch.face
-#check Water.Touch.jump_bound
-#check Water.Touch.signal_error
-#check Water.Touch.balanced
-#check Water.Touch.signs
-
--- §2.10. Estimate the contrast and price it on every common program
-#check Water.Touch.close
-#check Water.Touch.certificate
-#check Water.Touch.mean_size
-#check Water.Touch.payoff_bound
-
--- §2.11. The exact criterion for the other strip and the price of a mismatch
-#check Water.Mirror.balance
-#check Water.Mirror.control_iff
-#check Water.Mirror.control_error
-#check Water.Mirror.equal_depths_insufficient
-
--- §2.12. Equal local evolution, conditional on the shared update
-#check Water.Mirror.SharedTicks
-#check Water.Mirror.propagate
-#check Water.Mirror.six_ticks
-#check Water.Mirror.translated
-#check Water.Mirror.reversed
-
--- §2.13. The surviving column and the lost water
-#check Water.Spill.after_spill
-#check Water.Spill.fraction_bounds
-#check Water.Spill.heat
-#check Water.Spill.recover
-#check Water.Spill.flight
-#check Water.Spill.certificate
-
--- §2.14. A later arrival can eliminate both depth measurements
-#check Water.Spill.transit
-#check Water.Spill.threshold
-#check Water.Spill.sign_test
-#check Water.Spill.late_sign
-
--- §2.15. A dated sign and the current along a moving mark
-#check Water.surface_eq
-#check Water.Surface.sign
-#check Water.Surface.along
-
--- §2.16. Equal energies and two directions at the top
-#check Water.Surface.return_iff
-#check Water.Surface.prescribe
-#check Water.Surface.example_pair
-#check Water.Fifth.at_top
-#check Water.Fifth.equal_initial
-#check Water.Fifth.coast
-#check Water.Fifth.report
-#check Water.Fifth.detected

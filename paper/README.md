@@ -4,8 +4,8 @@
 
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the problem and proof, §2 for the
-[Freeboard](https://protonk.github.io/a-pulso/) demonstration and the
-library, or §3 for practical verification and replication. The sources
+[Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool,
+or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
 
 The first page of §1 is a map. Each subsequent page contains one
@@ -72,42 +72,12 @@ to the original force pattern, allowing an affine part of the
 pressure. The [scope note](../docs/acceleration.md) explains which
 parts of the smooth periodic problem remain outside these statements.
 
-§§2.1–2 start with a returning wave and a hoop. The [stroke
-sweep](../examples/freeboard/check.mjs) measures the spill as the
-return stroke moves in time. The [toys guide](../examples/freeboard/toys.md)
-shows how to brake the hoop, measure the current and let it go.
-
-§§2.3–7 turn a measurement inside Freeboard into a program for the
-library. [One cell, two ways to continue](../examples/freeboard/station.md)
-gives the console calls and the spatial comparison. The
-[Lean guide](../examples/Water/README.md) follows the same calculation
-from the periodic profile to the generated JavaScript. The final checks
-in [Check.lean](Check.lean) identify the statements about recorded inputs.
-Numerical results on the three grids belong to the experiment.
-
-§§2.8–10 ask whether the water can check a proposed reconstruction.
-[The test stroke](../examples/freeboard/touch.md) compares two pools
-with the same rounded local record. [Touch.lean](../examples/Water/Touch.lean)
-turns the measurements and their error allowances into bounds on the
-contrast and the common-program payoff. The Lean calculation is conditional
-on these inputs. [Certificates.lean](../APulso/Certificates.lean) supplies
-the half-gap bound and the exact periodic comparison in §§1.5.2 and 1.6.3.
-
-§§2.11–14 ask what one evolving pool can measure. [One pool](../examples/freeboard/control.md)
-includes the JavaScript for observing a player's spill. In
-[Mirror.lean](../examples/Water/Mirror.lean), `control_iff` tests the
-comparison and `six_ticks` propagates equality under the shared local
-update. [Spill.lean](../examples/Water/Spill.lean) prices an estimate from
-a landing. [Transit.lean](../examples/Water/Transit.lean) gives the sign
-test without either depth. The identified current belongs to the end of
-the release tick. The label and arrival time are part of the experiment.
-
-§§2.15–16 follow a [surface mark](../examples/freeboard/README.md#follow-the-water-as-the-ridge-passes).
-[Surface.lean](../examples/Water/Surface.lean) relates its displacement
-to the integrated contrast. [Fifth.lean](../examples/Water/Fifth.lean)
-lets a hidden vertical mode return to the mean. The optional
-[experiment](../site/freeboard/fifth.js) supplies the horizontal
-transport law for this comparison.
+§2 follows a return stroke, a stopped hoop and the water at one
+bead. The [toys guide](../examples/freeboard/toys.md) shows how to
+change the timing and save the current. In §2.3, `toys.coast(red, t)`
+runs the [mixing step](../examples/Water/README.md) on that saved
+column. The solution in the library describes this step. The spill
+and the motion of the hoop are measurements in Freeboard.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).

@@ -2,7 +2,7 @@
 
 The [reading draft](paper/A-PULSO.pdf) has three independent starting
 points. Keep §0 to the organization and the page rule. §1 contains
-the Navier–Stokes problem and proof, §2 the demonstration and library,
+the Navier–Stokes problem and proof, §2 a walk through Freeboard,
 §3 methodology and practical replication, and §4 the sources. The
 abstract and methodology remain TBD. This plan and the
 [proof guide](paper/README.md) stay outside the article.
@@ -72,10 +72,10 @@ Keep the mathematical argument of §1 independent of proof identifiers,
 code, numerical experiments and working notes. Reconstruct arguments
 from the equations. An indispensable external result beyond the permitted
 foundation requires a self-contained proof and verification, a narrower
-claim or exclusion. Use the library names and the demonstration in §2
-to help readers see the meaning of a claim. Give a practical example
-of checking a statement in §3. Keep the wider verification record out
-of the paper.
+claim or exclusion. Let the reader use the library through Freeboard
+and the toys in §2. Keep declaration names and source maps in the
+guide. Give a practical example of checking a statement in §3. Keep
+the wider verification record out of the paper.
 
 ## Mathematical sequence
 

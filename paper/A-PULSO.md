@@ -11,12 +11,12 @@ Adam (adam@adampunk.com)
 ## 0. Introduction
 
 Sections 1, 2 and 3 can be read independently. Begin with the
-problem and its proof, Freeboard and the library, or the
+problem and its proof, the pool in Freeboard, or the
 instructions for reproducing the work.
 
 §1 The Navier–Stokes problem and proof
 
-§2 Freeboard and the library
+§2 Freeboard
 
 §3 Methodology and replication
 
@@ -4787,868 +4787,155 @@ comparison in §1.12.7 concerns $u$ in the moving frame.
 We assert neither convergence at fixed laboratory points nor
 joint smoothness of a reconstructed velocity and pressure.
 
-## 2. Freeboard and the library
+## 2. Freeboard
 
-### 2.1. When does the returning wave spill?
+### 2.1. Catch the return
 
-In [*Freeboard*](https://protonk.github.io/a-pulso/) push the water
-across the short width of the pool. Let go. As the wave comes back,
-push the other way. Can two strokes spill water when each alone
-leaves the deck dry?
+In [*Freeboard*](https://protonk.github.io/a-pulso/freeboard/), drag
+across the short width of the pool and lift your finger. Watch the
+wave reach the far wall. On the way back, give it a push in the
+direction it is already going.
 
-**Change just the delay.** The pool is ten metres long and five
-metres wide. At $x=5$ move from $y=4$ to $1$ in $0.32$ seconds.
-Make the reverse stroke at time $d$, measured from the *start*
-of the first stroke. Start each trial with still water.
+Can two strokes put water over the rim when either stroke alone
+leaves the deck dry? Try the second stroke a little earlier or
+later. **Reset** gives you still water for each attempt.
 
-Open [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys).
-The toys use the JavaScript console. This one parks the pool,
-runs a private replay for $3.5$ seconds and reports the litres
-that crossed the rim.
+**Keep the strokes and change the wait.** Open
+[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+and use the browser console. This replay starts from rest.
 
 ~~~
-function spill(d) {
-  const run = freeboard.toys.replay([
-    [0, 0, 5, 4, true], [0, .32, 5, 1, false],
-    [0, d, 5, 1, true], [0, d+.32, 5, 4, false]
-  ], 3.5)
-  const litres = 1000 * run.pool.escaped
-  run.close()
-  return litres
-}
-[.75, 1.35, 1.75].map(spill)
+freeboard.toys.returnStroke(1.35)
 ~~~
 
-Each row gives the tick at which we supply a sample, its time
-in seconds, the two coordinates and a flag for a new stroke.
-Here the whole program is available at tick zero. The three readings,
-rounded to a millilitre, are $0$, $7.591$ and $0$ litres. Either
-stroke by itself gives zero. What does the water carry from the
-first stroke to the second?
+The hand travels three metres across the pool at its midpoint
+in $0.32$ seconds. It lifts out, then retraces its path. The number
+$1.35$ tells us when the second stroke starts, in seconds from the
+start of the first. Watch the rim on the side where the hand began.
 
-**What is checked?** These readings come from a numerical pool
-with two moving layers. At one stage of each step the solver holds
-the depth fixed and lets a vertical profile of horizontal current
-evolve unforced. We can check that motion in the periodic problem
-of §1. We shall do so in §2.4. The spill is a measurement in the
-simulation. We assign no lifetime reading $G$ to the pool.
-
-### 2.2. What starts the hoop again?
-
-A hoop carries eight beads through the water. A motor turns it
-once in six seconds. If we disconnect the motor, the hoop has
-momentum of its own. To find out what the water can give back,
-first brake the hoop to a stop.
-
-**Hold the beads still.** In the [toy console](https://protonk.github.io/a-pulso/freeboard/?toys)
-start with a fresh pool. With the clock paused, `advance` runs
-the indicated number of seconds at $120$ ticks per second.
+Try the other two waits, one at a time. Let each wave come back.
 
 ~~~
-const toys = freeboard.toys
-const h = toys.hoop({ paused: true, source: new toys.Pool() })
-h.advance(6)
+freeboard.toys.returnStroke(.75)
+~~~
+
+~~~
+freeboard.toys.returnStroke(1.75)
+~~~
+
+How much went over? A second argument stops the replay at
+$3.5$ seconds on the pool clock. Multiply the volume that
+escaped by $1000$ to read it in litres.
+
+~~~
+1000 * freeboard.toys.returnStroke(1.35, 3.5).pool.escaped
+~~~
+
+The first replay gives about $7.6$ litres. With $0.75$ or
+$1.75$ in place of $1.35$ the reading is zero. Either stroke
+on its own also leaves the deck dry.
+
+The hand made the same return stroke three times. What changed
+was the water it met. Can the water give back a push even when
+the thing that stirred it has come to a stop?
+
+### 2.2. What starts the hoop?
+
+A motor turns a hoop of eight beads through still water. After
+one turn we brake the hoop and hold it still for half a second.
+The pink specks follow the surface current. Watch the red bead.
+
+In the same console, with the pool tab visible, run
+
+~~~
+var toys = freeboard.toys
+var h = toys.hoop({ paused: true, source: new toys.Pool() })
+await h.advanceAsync(6)
 h.lock()
-h.advance(.5)
-console.table(h.sample())
-console.table(h.sample(.5))
+await h.advanceAsync(.5)
+var red = h.sample()[0]
+console.log(red)
 ~~~
 
-The first table samples the water at the beads. The second samples
-halfway along each arc between neighbours. Take the component
-along the direction of rotation and average the eight readings
-in each table. In metres per second we obtain
+The times are seconds on the pool clock. We have paused that
+clock and saved a reading at the centre of the red bead. Take
+the direction the motor drove it as forward.
 
-$$
-\begin{array}{lrrr}
- & \text{upper half} & \text{lower half} & \text{surface} \\
-\text{beads} & 0.075 & 0.429 & -0.230 \\
-\text{gaps} & 0.761 & 0.509 & 0.693
-\end{array}
-$$
+In metres per second, the upper half averages $+0.038$
+(`red.upper`) and the lower half $+0.399$ (`red.lower`).
+The reconstructed surface velocity is $-0.258$ (`red.surface`).
 
-At the beads both layer averages point forward. The reconstructed
-surface points back. For the chosen profile, `Water.surface_eq`
-identifies the surface value. We revisit that choice in §2.16.
-
-**Let go.** The brake has held for half a second. Release it with
-the motor disconnected.
+Both halves are moving forward on average. The surface there
+runs back. Which way will the hoop turn when we release the
+brake with the motor disconnected?
 
 ~~~
 h.free()
+await h.advanceAsync(.5)
 console.log(h.read().omega)
-h.advance(.5)
-console.log(h.read().omega)
-h.close()
 ~~~
 
-From rest the hoop turns forward, reaching about $0.220$ radians
-per second. Each bead exchanges momentum with a patch of water.
-A point reading at the surface alone cannot tell us the torque.
+From rest it has reached about $0.220$ radians per second
+**forward**. Each bead exchanges momentum with a patch of water
+through both layers. All eight patches contribute to the turn.
+The surface reading came from one point.
 
-### 2.3. What reaches a cell in Freeboard?
-
-A wave goes out and comes back. If we change the current at one
-place, can we let the rest of the pool supply its old answers?
-
-**Choose a place.** Each of
-$192\times96$ cells has a depth $h$ and two horizontal currents,
-one for each half of the water column. Take one component, say
-$y$, and write $m+s$ for the upper velocity, $m-s$ for the lower.
-Thus $m$ is the mean and $s$ the contrast. Computations use
-metres and seconds throughout. The solver stores
-$hm$ and $hs$. At each observation we divide by the depth
-*at that observation*.
-
-**Make a current.** Open [Freeboard](https://protonk.github.io/a-pulso/freeboard/?toys).
-There are no extra controls on the screen. In the JavaScript console
-the following calls start two pools from rest.
+Use `h.close()` to put the hoop away. For comparison, let an
+unpowered hoop start from rest in still water.
 
 ~~~
-const lab = freeboard.toys
-const a = lab.trial()
-const b = lab.trial(lab.strokes.B)
-console.table([a.tape.final, b.tape.final])
+var still = toys.hoop({ mode: 'free', source: new toys.Pool() })
 ~~~
 
-The first stroke goes from $y=4$ to $1$ at $x=5$ in $0.32$ seconds.
-The second goes from $0.91$ to $4.23$ at $x=4.60$ in $0.25$ seconds.
-Both miss cell $(163,48)$, counting from zero. We chose the strokes
-for a close match there after $2.75$ seconds. At the browser tick
-of $1/120$ second, neither pool has spilled. Depths are in metres,
-velocities in millimetres per second.
+This hoop stays still. In the first trial the brake stopped the
+hoop while the water kept moving. Put this one away with
+`still.close()`. We still have the reading `red`.
 
-$$
-\begin{array}{c|rrr}
- & h & m & s\\ \hline
- A & 1.100823 &-1.147 & 32.446\\
- B & 1.100832 &-1.307 &-29.401
-\end{array}
-$$
+### 2.3. Can the surface turn around on its own?
 
-The mean velocity **vectors** differ by only $0.212$ mm/s.
-The $y$ contrasts differ by almost $62$ mm/s.
-A signed surface velocity would also
-distinguish them. This is a local match. Incoming waves can differ
-greatly. To find out what changing $s$ does we will use two copies
-of A.
+Go back to the water at the red bead while the brake was on.
+How could the surface run backwards when both layers were
+moving forward?
 
-The two branches in §2.5 will keep the waves already on their way.
-The question is what happens when those waves encounter a changed
-current. To make that comparison we need to say exactly what a
-recording delivers to one cell.
+Freeboard keeps two averages of horizontal velocity at each
+place. It fits a curve through the depth whose averages over
+the two halves match those numbers. The value of the curve
+at the top gives the surface reading. A thin region near the
+top can run against the average of the whole upper half.
 
-### 2.4. Make a program out of the water
-
-**One step.** Take the angle $z$ from $0$ at the surface to $\pi/2$
-at the bottom. There is exactly one profile $a\cos z+b\cos 3z$
-with the two half averages $m+s,m-s$. Set
-$$
- k=\sqrt2-1,\qquad r=s-km,\qquad v=\tfrac{\sqrt2}{4}r,\qquad
- a=\tfrac\pi2(m+v),\qquad b=\tfrac{3\pi}2v.
-$$
-Extend periodically, with velocity perpendicular to the direction
-of variation. Its self-advection vanishes. The unforced Navier–Stokes
-motion multiplies $a,b$ by $e^{-t},e^{-9t}$. Measuring the two
-moments again gives a linear map $S_t$ of the pair $(m,s)$.
-Written in the coordinates we record, it is
-$$
- S_t=\begin{pmatrix} c_t+d_t&d_t\\ d_t&c_t-d_t\end{pmatrix},
- \quad c_t=\tfrac12(e^{-t}+e^{-9t}),\quad
- d_t=\tfrac{\sqrt2}4(e^{-t}-e^{-9t}).
-$$
-Freeboard uses it for mixing, with local time
-$t=0.09(1.12/h)^2\Delta t$ for a physical step of $\Delta t$
-seconds at fixed depth.
-
-A hand impulse changes $s$ by
-$k$ times the change in $m$. It leaves $r$ alone. Mixing multiplies
-$r$ by $e^{-9t}$. In the absence of overflow, only the horizontal
-step can make or bring in a nonzero $r$ from rest.
-
-**Many steps.** Record the changes of $(m,s)$ due to the hand,
-horizontal transport and spill separately. An entry $(\delta,t)$ adds
-the signed change $\delta$ and then applies $S_t$. Use $t=0$ until
-the mixing step. Adding the periodic profile of $\delta$ realizes the
-kick. The record can now be played on any initial pair.
-Every requested coast attains its endpoint.
-
-**Two readings.** For this scalar periodic motion the remaining
-action and fresh reading are
-$$
- F(a,b)=a^2/2+|ab|/5+b^2/18,\qquad G=e^{-F}.
-$$
-The mixed term comes from squaring the sum of the absolute Fourier
-masses. A coast spends the drop of $F$ across that coast. If these
-drops sum to $A$, the program pays $Q=e^{-A}G$ at its final
-profile. The walls, changing depth and horizontal transport belong
-to the pool approximation. We assign $G$ to the extracted profile
-alone.
-
-A kick with amplitudes $\delta a,\delta b$ costs
-$3(|\delta a|+|\delta b|/3)$ times the exponential of minus the
-action already spent. The sum bounds the absolute difference
-between $Q$ and the fresh reading at the **start** of the list.
-
-**Library.** The three files to open are in `examples`.
-
-- `Water.lean` identifies the matrix step in `local_coast`.
-- `Water/Reading.lean` evaluates $G$ in `profile_reading`.
-- In `Water/Station.lean`, `extend` builds the history, `discounted`
-  gives its payoff and `charge` bounds the difference.
-
-### 2.5. Play the recording to a changed current
-
-At $2.75$ seconds reverse the $y$ contrast inside a disk about
-the station. The edit fixes both means, the depth and the sum
-of the two layers' kinetic energies. A hand stroke cannot make
-this edit directly. Continue for half a second.
+**Let just that column mix.** Use the saved reading at its
+recorded depth of about $1.11$ metres. Leave out the beads
+and any water arriving from the sides. Each call starts from
+the same sample.
 
 ~~~
-const run = lab.compare(a.pool, { radius: 1 })
-console.table(run.change)
-lab.show(run.edited)
+[0, 1, 2].map(t => toys.coast(red, t).surface)
 ~~~
 
-The last line pauses the display to show the edited branch.
-Use `lab.close()` to return to the original pool.
-
-**What can be predicted without seeing the edited water?** Let
-$p$ and $q$ be the old and edited pairs at the station. Write
-$P_D(p)$ for the result of playing a list $D$ on $p$ and
-$T_D$ for the sum of its local times. In a common recording
-all the added increments cancel on subtraction. With $D$ from
-the unedited pool,
-$$
- P_D(q)-P_D(p)=S_{T_D}(q-p).
-$$
-The resulting mean change for $q-p=(0,-2s)$ is
-$-2s\,\tfrac{\sqrt2}{4}(e^{-T_D}-e^{-9T_D})$. The original
-list will give this answer for **every** disk containing the
-station. The prediction uses the original clocks too. Holding
-the initial depth fixed instead would give a different clock.
-
-**What happens in the pool?** Take edited minus unedited in mm/s.
-At a radius of one metre the fixed-depth prediction is $-6.812$.
-Playback gives $-6.607$. Allowing both pools to continue gives
-$-3.565$. Write $E$ for the new list measured in the edited pool.
-What remains to explain is
-$$
- P_E(q)-P_D(q)=(S_{T_E}-S_{T_D})q+P_E(0)-P_D(0).
-$$
-The first term changes the clock on the initial pair. To measure
-the second, play each list from rest. First keep only its mean
-increments, then only its contrast increments. Each time keep
-every clock. The two differences add to the second term, even
-when the lists have different lengths. The effect of retiming
-the increments is included here.
-
-See `common`, `mean_gap`, `reply` and `from_rest`
-in `Water.Station`. These identities concern velocities.
-
-**Compare the payoffs.** On A's half-second recording the total
-charge is $0.769144$, below the initial $G=0.999516$ to the
-precision shown. Charging all the way from rest would exceed one.
-Playing this same half second on $p$ and $q$ gives $Q$ values
-$0.972428$ and $0.969266$. In `Water.Station`, `contrast_bound`
-limits their absolute difference for any common program to
-$3\pi\sqrt2\,|2s|/4$, here about $0.21623$. This bound concerns
-the discounted reading. It gives no bound on the mean in the
-two live pools.
-
-### 2.6. What could we have measured instead?
-
-Playing the full record back on its original column reproduces
-a motion we already knew. A competing measurement can fail.
-Suppose we keep only the heights at the station and its two
-neighbours in the $y$ direction. At each tick estimate the
-slope by a centred difference averaged over the beginning and
-end of the tick. Add $-9.81$ times this slope times the tick
-length to $m$, leave $s$ alone and mix at the new depth.
-
-From rest this predicts $r$ through $2.75$ seconds with a root
-mean square error of $1.03\%$ of the root mean square signal
-in A. At $(96,48)$ under the hand the error is $28.14\%$.
-The estimate omits horizontal transport of the currents and
-the exchange between layers.
-
-**Repeat after the edit.** Use each pool's heights over the
-half second of §2.5 to play this approximation from rest.
-Subtract the two final means. The last column gives this
-independent estimate. The preceding two give the actual
-contributions from rest. Units are mm/s, with radius in metres.
-$$
-\begin{array}{c|r|rr|r}
- \text{radius}&\text{live minus playback}&
- \text{mean kicks}&\text{contrast kicks}&\text{slope}\\ \hline
- 0.10&5.322&1.126&4.196&0.815\\
- 0.50&3.345&3.204&0.141&3.200\\
- 1.00&3.042&3.106&-0.064&3.331
-\end{array}
-$$
-The clock term on the initial pair is below $0.001$ in magnitude.
-The slope estimate comes close at half a metre and misses most
-of the difference at ten centimetres. It uses measurements
-during the edited run. It cannot predict that run in advance.
-
-**Use the estimate.** At the end of A's first $2.75$ seconds
-retain the measured $m$. Replace $s$ by $km+\widehat r$, using the
-height prediction $\widehat r$ from rest. We would have used
-$32.804$ in place of $32.446$ mm/s.
-
-~~~
-const guess = lab.play(a.tape.slope.estimate, run.original.events)
-console.log(run.before.Q, guess.Q, a.tape.slope.bound)
-~~~
-
-On the common half second this changes $Q$ from $0.972428$ to
-$0.972442$. For **every** common program, `reconstruction_bound`
-in `Water.Station` bounds the absolute change by
-$3\pi\sqrt2\,|r-\widehat r|/4$, here about $0.00120$. We can
-price the substitution because this experiment also measures
-the actual contrast. The height history alone gives us no such
-error measurement.
-
-### 2.7. Try to change the explanation
-
-A disk of radius ten centimetres contains just nine cell centres
-in the browser. If the contrast increments account for most of
-the difference there, is that because the disk is small, or
-because it covers so few cells?
-
-**Keep the metres.** Repeat A from rest on three grids. Fix the
-tick at $1/600$ second on all three. Odd refinement factors keep
-the centre of the station at the same physical point. Make the
-same edit there at $2.75$ seconds and repeat the comparison
-half a second later. Under each radius we give the live mean
-minus playback and then the two contributions from rest, all
-in mm/s. The separate clock term is below $0.001$ in magnitude.
-
-$$
-\begin{array}{c|rrr|rrr}
- &\multicolumn{3}{c|}{0.10\ \mathrm{m}}&
-  \multicolumn{3}{c}{0.50\ \mathrm{m}}\\
- \text{grid}&\text{gap}&\text{mean}&\text{contrast}
-   &\text{gap}&\text{mean}&\text{contrast}\\ \hline
- 192\times96  &5.441&1.363&4.078&3.354&3.189& 0.164\\
- 576\times288 &4.707&2.226&2.481&3.335&3.465&-0.130\\
- 960\times480 &4.477&2.716&1.761&3.301&3.458&-0.157
-\end{array}
-$$
-
-At ten centimetres the larger contributor changes. At half a
-metre the mean remains the larger contributor, but the smaller
-one changes sign. Refinement also changes the water arriving at
-the station before the edit. The finest pool has already lost
-$13.29$ mL by that time. These runs establish no limiting order.
-In all six comparisons playback overstates the decrease of
-the mean.
-
-**Another intervention.** The [experiment guide](https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/station.md)
-also takes a second stroke of the hand, measures the momentum
-it actually delivers and gives those same increments to a copy.
-Outside a chosen disk the copy gets the water of the run without
-that stroke after each tick. This replacement can add or remove
-water and momentum. It asks how much the surrounding water matters
-under a specified intervention.
-
-In §1.11 an exact periodic fluid makes a change and receives its
-consequences. The comparison here asks a related question in a
-numerical pool. The identities for a recorded column hold over
-the reals. The measured sizes and signs belong to these runs.
-
-### 2.8. Can the water check our estimate?
-
-At the end of §2.6 we looked up the contrast to learn how far
-our estimate missed. Can we put an error bar on the estimate
-while keeping the contrast hidden?
-
-**Keep seven readings.** Move to cell $(96,32)$. At every tick
-record the two components of the mean there and the depths at
-the five marked cells. The direction of the first sweep in our
-test runs up the page.
-$$
-\begin{array}{c|ccc}
-      & i-1&i&i+1\\ \hline
-  j+1 &\bullet&H&\bullet\\
-  j   &       &h&\\
-  j-1 &       &\bullet&
-\end{array}
-$$
-Round to the nearest $10^{-13}$ in metres or metres per second.
-Keep the readings from rest through tick 128. Discard the hand
-movements. Use `lab` from §2.3.
-
-~~~
-const pair = lab.matched()
-const same = key => JSON.stringify(pair[0][key]) ===
-                    JSON.stringify(pair[1][key])
-console.log(same('history'), same('waiting'))
-~~~
-
-Both pools begin with stroke A. In ticks 127 and 128 two fresh
-contacts per tick follow different scripted paths in the two
-pools. We varied the midpoints, speeds and headings to match the
-readings while separating the contrasts. `matched.js` gives the
-paths. Both tests above return true. Even waiting one extra tick
-without touching the water leaves all seven readings in agreement.
-
-**One price for both.** Combine the slope prediction of $r$ in §2.6 through
-tick 128 with $k$ times the measured mean. Both runs give
-the same proposed contrast $-225.058$ mm/s in both
-pools. For an audit we can open the two saved states. At tick 128
-the contrasts are $-226.15664$ and $-225.96455$ mm/s. Any estimate
-and radius computed from the common record and valid on both runs
-give an interval containing both values. Its radius must be at
-least half the separation, $0.09604$ mm/s rounded down.
-This is `record_radius` applied to a numerical pair. The obstruction
-concerns these rounded local measurements. An observer given the
-full hand movements could replay the calculation.
-
-**Change just the last experiment.** From each saved state make
-two copies. Let one wait a tick. Give the other a stroke during
-that tick. Can the same five depth sensors now do better?
-
-### 2.9. Aim for no push
-
-The hand responds to $m+ks$ with $k=\sqrt2-1$. At the station
-a stroke along the $y$ axis with signed target $v$ and calibrated
-gain $\lambda>0$ changes the mean and contrast respectively by
-$$
- u=\lambda(v-m-ks),\qquad ku.
-$$
-For a proposed contrast $p$, aim at $v=m+kp$. With that exact
-target the mean receives no push precisely when $p=s$. We need
-to detect a push without seeing the contrast.
-
-**Where to look.** Put the tip of the ordinary hand at $h$ in
-§2.8. It touches just that cell in row $j$ and none ahead. Take
-one unsplit tick with the $y$ sweep first. Require an interior
-station and a stroke within the hand's reserves. Write $\rho$
-for the time step divided by the cell width.
-
-In row $j+1$ only the cell at $H$ can get a different incoming
-mass flux. The next sweep goes sideways. Sum the three final
-depths in that row of the diagram and subtract the same sum on
-the untouched copy. At the two outer faces the fluxes are common.
-The internal fluxes cancel. Mixing preserves depth. Thus this
-difference $\Delta$ is $\rho$ times the change in flux into $H$.
-
-**What else changed?** The incoming flux before the push is
-$\tfrac12(hm+B-c(H-h))$, with $B$ the forward cell's momentum.
-The speed $c$ is the larger of the two cells' speeds. At the
-station the speed is $|m|+|s|+\sqrt{9.81h}$. At the forward cell
-it is unchanged. Even if the maximum switches sides,
-$$
- 2\Delta=\rho\big(hu-\delta c\,(H-h)\big),\qquad
- |\delta c|\le(1+k)|u|.
-$$
-The numerical smoothing can therefore alter the reading. If
-$(1+k)|H-h|<h$, it cannot reverse the sign or hide a nonzero
-push. In exact measurements a zero reading tests the proposal
-whenever the target was achieved exactly.
-
-**Allow errors.** Measure $h,H$ as $h_0,H_0$ within $d$ each,
-with $h_0>0$, and $\Delta$ as $z$ within $\eta$. Put
-$$
- R=\frac{2z}{\rho h_0},\quad N=\frac{2\eta}{\rho h_0},\quad
- E=\frac{d+(1+k)(|H_0-h_0|+2d)}{h_0}.
-$$
-Indeed $|H-h|\le |H_0-h_0|+2d$. Subtracting $u$ from the
-reading gives
-$$
- R-u=\frac{2(z-\Delta)}{\rho h_0}
-       +\frac{(h-h_0)u-\delta c\,(H-h)}{h_0}.
-$$
-Thus $|R-u|\le E|u|+N$. When $E<1$, a nonpositive push gives
-$R\le N$, and a nonnegative push gives $R\ge-N$. A reading
-outside $[-N,N]$ still certifies the direction of the push.
-
-### 2.10. Ask the same question of both pools
-
-**From a reading to an interval.** In §2.9 use
-$|u|\le |R|+|R-u|$. For $E<1$ this gives
-$|R-u|\le D=(E|R|+N)/(1-E)$. With $m_0$ within $\mu$ of $m$,
-use the actual calibrated target $v$, even if the hand could
-only approximate the request. Solving for the contrast gives
-$$
- s_*=\frac{v-m_0-R/\lambda}{k},\qquad
- |s-s_*|\le \sigma=\frac{\mu+D/\lambda}{k}.
-$$
-Thus $|p-s_*|$ locates the error of the original proposal to
-within $\sigma$. The decoder needs no access to the hidden $s$.
-
-~~~
-const test = p => pair.map(({pool, options}) =>
-  lab.touch(pool, p, options))
-const [left, right] = test(pair[0].proposed)
-console.log(lab.decodeTouch(left.record))
-~~~
-
-Take half a rounding step plus $10^{-14}$ per scalar,
-$d=\mu=6\times10^{-14}$ in the respective units and $\eta=6d$
-for the six depths. We get $E$ about $0.0125$. Only the three
-depths after the stroke differ between the two input records.
-Here $z$ is in picometres and velocities are in mm/s. The
-centres are rounded and the last column rounds outwards.
-$$
-\begin{array}{c|r|r|r|c}
- & z &s_*&\sigma&\text{bounds on }|p-s|\\ \hline
- 1 &10.9 &-226.161&0.05083 &[1.051,1.154]\\
- 2 & 9.0 &-225.969&0.04840 &[0.862,0.959]
-\end{array}
-$$
-Both radii beat the lower bound for the passive record. Pick
-$-226.06$ mm/s between the disjoint intervals for $s$. Start
-again at tick 128. `test(-.22606)` gives $+1.1$ and $-0.8$ pm,
-opposite signs beyond the $0.36$ pm allowance. With ten times
-coarser rounding neither sign clears its allowance. These changes
-are far below display resolution.
-
-**Use the interval.** For every common program of §2.4,
-replacing $(m,s)$ by $(m_0,s_*)$ changes $Q$ by at most
-$3\pi\mu/2+3\pi\sqrt2\,\sigma/4$, here below $0.000170$ in both
-runs. `Water.Touch.payoff_bound` adds the price of a mean error
-to §2.6. This concerns the periodic shear. The real arithmetic
-assumes the calibration and error allowances. The pool trajectories
-and floating-point accuracy are outside that proof.
-
-**Who supplied the distinction?** The passive reader in §2.8
-encounters the same obstacle as the writer in §1.6.3. A single
-reply has to cover both possibilities. The experimenter can
-ask the water a new question. Once we chose a test between the
-intervals, even the sign of the answer distinguished the pair.
-Here it was a height difference after one tick. In §1.5.2 the
-bit came from comparing a lifetime reading with a threshold.
-
-### 2.11. Can one pool supply its own control?
-
-The test in §2.9 uses two copies of the same water. Could a
-second place in one pool tell us what would have happened at
-the first place without the test stroke?
-
-**A tempting choice.** At rest choose stations $(96,48)$ and
-$(36,48)$. Write $a=10/192$ metres for the cell width. In the
-second tick make a stroke at $1$ m/s along $+y$, with midpoint
-$(98.499a+0.768,48.5a)$. At this speed the transverse radius is
-$0.768$ metres. The hand just grazes column $98$ and misses both
-sets of five sensors in §2.8.
-Through tick two, even the depths and both means at **all five**
-sensors agree between stations. At the first station the hidden
-contrast is still zero.
-
-In tick three test the first station with proposal zero. The
-hand uses its minimum nonzero speed and reports the actual target.
-Use the second station's strip as the untouched reference. The
-calculation of §2.10 returns an interval from $-8.74$ to
-$-7.48$ mm/s, excluding the true value by a wide margin.
-Repeat tick three without the test. Even then the right end of
-the first strip gains about $4.7$ pm relative to the second.
-It came across an outer face from a column the sensors missed.
-
-**What makes a control valid?** Just before the sideways sweep
-let $P$ be the sum of three depths that would have arrived on
-the test strip without the stroke. Let $P'$ be the sum that
-arrived on the second strip. The tip in §2.9 changes the first
-sum to $P+\Delta$ and leaves the outer faces alone. Write
-$J$ and $J'$ for the respective left fluxes minus right fluxes.
-After the sweep the difference of the sums is exactly
-$$
-                  \Delta+(P-P')+\rho(J-J').
-$$
-Every transfer within either strip occurs once with each sign.
-Thus the necessary and sufficient condition is
-$$
-                         P+\rho J=P'+\rho J'.
-$$
-The two sums may even disagree if the fluxes make up the difference.
-Given bounds $\delta$ on $|P-P'|$ and $\phi$ on $|J-J'|$,
-increase the meter allowance $\eta$ in §2.9 by $\delta+\rho\phi$.
-
-Even at unit depth everywhere a change of normal momentum
-immediately outside the strip can change $J$. In the flux
-formula of §2.9 use $h=H=1$, take one momentum zero and switch
-the other from $1$ to $-1$. The smoothing term vanishes and
-the flux changes by one.
-
-The criterion still refers to $P$, which we cannot look up in
-a run where we made the stroke. The next experiment arranges
-the equality before we ask the question.
-
-### 2.12. Prepare a comparison in the water
-
-Start one pool at rest. During six ticks two contacts move from
-$y=2.7$ to $2.625$ at $x=4.75$ and $7.25$ respectively. Take
-stations $(91,49)$ and $(139,49)$. The translation is $48$ cells,
-exactly $2.5$ metres.
-
-**How much must agree?** In tick seven the $y$ sweep comes
-first. To get the three forward depths and the flux at each
-outer face for the $x$ sweep, we need five cells across.
-The first sweep needs the row on either side. So before the
-test we need agreement of depth and both layers of momentum
-on two $5\times3$ rectangles centred on the forward strips.
-
-A full tick without subdivision takes one nearest-neighbour
-sweep in each direction. The new state at one interior cell
-depends only on its old $3\times3$ neighbourhood, given the
-same time step and local hand action. Mixing acts at one cell.
-Work back six ticks. The rectangles we must prepare have sizes
-$$
-              (5+2\cdot6)\times(3+2\cdot6)=17\times15.
-$$
-Initially they agree. Each stroke misses the other rectangle.
-The shared reserve stays high enough to give the two contacts
-the same gain. Each tick uses one pair of sweeps. Induction, giving up one
-cell on each edge per tick, yields the required agreement.
-`Water.Mirror.six_ticks` states the induction with the local
-update hypothesis explicit. The program checks the geometry,
-reserves and clock.
-
-**Ask just one side.** From the first station's rounded depths
-and mean form the proposal of §2.8. In tick seven apply the test
-there alone. The second strip now supplies $P'$ and $J'$ of
-§2.11 with $P'=P$ and $J'=J$.
-
-~~~
-const single = lab.paired()
-console.log(single.asOfTick, single.receivedTick, single.record)
-~~~
-
-The sum falls by $7.2$ pm relative to the control, with a
-$0.36$ pm allowance. For the contrast at tick six the proposal
-was $-41.162$ mm/s. We obtain the interval $[-39.998,-39.861]$ mm/s
-rounded outwards. The audit gives $-39.924$ mm/s. No second run
-is needed to produce the interval.
-
-**Try a wider stroke.** At $x=5$ and $7.5$ with the same
-stations, moving down to $2.3$ brings the first contact into
-the second rectangle. The program refuses this preparation.
-Separation of the two stations alone would have missed the
-problem.
-
-### 2.13. What comes back from a spill?
-
-A packet leaves the pool. Some time later it lands on the ground.
-What can its landing tell us about the water that stayed behind?
-
-Follow one packet over one face in an unsplit tick, away from
-corners. Use velocities parallel to the rim. Let $b>0$ be the
-remaining depth, $0<\ell\le b$ the depth lost. Just before release
-write $P,S$ for the depth times the mean and contrast. The packet
-takes the upper velocity $v=(P+S)/(b+\ell)$. The upper layer
-receives water from below to equalise depths. The remaining
-velocities before mixing satisfy
-$$
- m=\frac{P-\ell v}{b},\qquad
- s=\frac{S+\ell(P-S)/(b+\ell)-\ell v}{b}
-   =r(v-m),\qquad r=\frac{b-\ell}{b+\ell}.
-$$
-
-**Which current can we recover?** At the end of the release tick
-the mixing step of §2.4 has given us
-$Y=(c+d)m+ds$ and $Z=dm+(c-d)s$. Measure the new mean $Y$.
-Eliminate $m$ to find the new contrast
-$$
- Z=\frac{A Y+D r v}{B},\qquad
- A=d-(c-d)r,\quad B=c+d-dr,\quad D=(c+d)(c-d)-d^2.
-$$
-Here $0\le r\le1$, so $B\ge c>0$, and $D=e^{-10\tau}$
-for local time $\tau$. The packet samples the upper layer before
-mixing. The second measurement comes from the surviving column
-after mixing.
-
-**Use what lands.** Keep the face and departure tick attached
-to the packet. Its signed displacement along the rim
-is $Tv$ in time $T$, including the fall. The centre of the receiving
-ground cell gives a displacement $x$ within $\xi$ of $Tv$.
-If the first tick of arrival is $N$ ticks after the departure
-label, take $t=(N-1/2)/120$, within $\omega<t$ of $T$.
-For $w=x/t$,
-$$
- |v-w|\le\nu=\frac{\xi+|w|\omega}{t-\omega}
-$$
-since $T(v-w)=Tv-x+w(t-T)$. Let $y$ measure $Y$ within $\mu$.
-With the two depths known, substituting $y,w$ in the formula for
-$Z$ costs at most $(|A|\mu+Dr\nu)/B$. The bound on $Q$ in
-§2.10 now applies to common programs starting at the **end of
-the release tick**.
-
-The model labels a packet by face and tick at departure and
-tracks it until deposit. At a corner there can be two simultaneous
-exits. In a subdivided tick several releases can share a label.
-We exclude both cases and reject cells where the ground boundary
-could have clipped the displacement. An unlabelled puddle would
-leave us a different problem.
-
-### 2.14. A late answer about an earlier current
-
-**Discard both depths.** Suppose the journey takes at least
-$0.9$ seconds. The fall takes
-$\sqrt{2(1.46-0.016)/9.81}<0.55$ seconds. On the sloping rim
-the outward speed increases from $u$ to $u'\ge u$. The crossing
-takes $0.68/(u+u')>0.35$ seconds, so $u<1$ m/s.
-The head above the rim is $3u^2/(2\cdot9.81)<0.16$ metres.
-At most this depth spills. Thus $b\ge1.46$, $r\ge1/2$ and the
-mixing time $0.09(1.12/b)^2/120$ is at most $0.001$.
-
-In §2.13 the sign of $Z$ is now the sign of $v-KY$ with
-$K=-A/(Dr)$. Since $e^{-9\tau}\ge0.991$, the definitions in
-§2.4 give $0\le d\le0.0045$, $0.991\le c-d\le1$ and
-$0.99\le D\le1$. Hence $K=(c-d-d/r)/D$ differs from one by
-at most $0.02$. Use the sign of $w-y$ whenever
-$$
- t-\omega\ge0.9,\qquad |w-y|>\nu+\mu+0.02(|y|+\mu).
-$$
-The right side bounds the error in replacing $v-KY$ by $w-y$,
-since $|Y|\le |y|+\mu$. Outside this test we reserve judgement.
-
-**Two dates.** Move from $(3,4)$ to $(4,1)$ in $0.32$ seconds.
-At $0.95$ seconds return in the same time. From then on the
-hand is still. Follow the water to five seconds.
-
-~~~
-const drops = lab.spill({signOnly: true}).readings
-console.log(drops.find(p => p.asOfTick === 275 &&
-  p.record.side === 3 && p.record.lane === 88))
-~~~
-
-With ten-centimetre cells, $1/120$ second ticks and means rounded
-to a millimetre per second, use half the respective spacings plus
-$10^{-12}$ in SI units as allowances.
-
-At lane 88 on the left rim the packet starts on the model clock
-at tick 274. The surviving mean is measured at tick 275. The
-packet lands at tick 427. The displacement between cell centres
-is $-0.059375$ metres and $t=152.5/120$ seconds. Thus $w-y$ is
-$59.28$ mm/s against an allowance of $42.26$ mm/s.
-
-The answer for tick 275 is positive. By tick 427 it is out of
-date. The audit finds $+24.86$ mm/s at the first date and
-$-2.03$ mm/s at the second.
-
-Of 292 packets the test decides 19 signs. In 16 of those cases
-the source has the opposite sign by arrival. Keeping both depths
-decides 24, with 21 reversals. These are numerical results.
-`Water.Spill.late_sign` proves the inference for a correctly
-labelled packet satisfying the stated laws and error bounds.
-
-### 2.15. Can the answer change back?
-
-**One more reading.** At zero contrast the surface in §2.4 moves
-at $\alpha m$, where $\alpha=\pi(\sqrt2-1)/2$. More generally
-$$
- V(m,s)=\alpha m+\beta s,\qquad \beta=\pi\sqrt2/2.
-$$
-With errors $\mu,\nu$ on readings $M,U$ of $m,V$, the inequality
-$U-\nu>\alpha(M+\mu)$ certifies $s>0$. Reverse the comparison
-using $U+\nu$ and $\alpha(M-\mu)$ to certify $s<0$.
-
-At the first landing that decides a sign with the depths retained,
-sample the whole rim. Read the mean and the signed surface velocity
-along each face, the latter from the vertex supplied to the renderer.
-Round to mm/s, adding allowances of $10^{-12}$ and $2\cdot10^{-7}$
-m/s respectively to the half spacings.
-
-At tick 382 all 24 decided signs from §2.14 are reversed at their
-sources. At their own arrivals, 19 are reversed, three agree and
-two remain undecided by these meters. Lane 87 on the left gives
-$+$ at 275, $-$ at 382 and $+$ again at 456. A check of the two
-ends alone would miss the excursion.
-
-**Follow a mark.** A bright fleck has two tips. Each moves for
-$\Delta t_i$ seconds by the surface current sampled at its old
-position in the newly updated pool. Along either path, linearity gives
-$$
- y_N-y_0=V\left(\sum_i m_i\Delta t_i,\sum_i s_i\Delta t_i\right).
-$$
-The same sign test works for the accumulated contrast.
-`Water.Surface.along` sums the increments. Centimetre rounding
-of the two ends costs at most one centimetre over the whole trip.
-
-Start two strokes at $x=5$, from $y=0.72$ and $4.28$ to $2$ and
-$3$ respectively in $0.2$ seconds. On a section near $x=4.87$
-one ridge retreats from $y=1.79$ to $1.30$ between ticks 67 and
-83. A tip on its back goes from $1.90$ to $1.94$ metres. With
-centimetre positions and mm/s means, the displacement is at least
-$3$ cm and the accumulated mean is $-1.925$ cm to within $0.007$ cm.
-Thus the accumulated contrast is positive.
-
-The script follows the mark by identity in the simulation. To see
-what passes the mark, start at tick 67 in the experiment of §2.3.
-
-~~~
-freeboard.replay([
-  [0,0,5,.72,true,0],  [0,.2,5,2,false,0],
-  [0,0,5,4.28,true,1], [0,.2,5,3,false,1]
-], 67/120)
-const before = freeboard.marks
-freeboard.advance(16/120)
-~~~
-
-Match the entries of `before` and `freeboard.marks` by `id`. Each
-has endpoints $a,b$ in pool coordinates. Only the tips have
-trajectories. The line joining them shows their separation.
-Reading positions from
-the picture alone would also require identifying the same tip.
-A single height per location allows the ridge to pass over the
-water. It cannot represent a surface folding back over itself.
-
-### 2.16. What fixed the direction of the surface?
-
-**The choice of profile.** Write $U=m+s$ for the upper average.
-Then $V=\pi(\sqrt2\,U-m)/2$. Both halves move forward on average
-and the top runs back exactly when $0<U<m/\sqrt2$. But add
-$$
- q(3\cos 3z+5\cos 5z)
-$$
-to the profile in §2.4. Its primitive $q(\sin 3z+\sin 5z)$ vanishes
-at $0,\pi/4,\pi/2$. Both averages survive. The value at the surface
-changes by $8q$.
-
-Even matching the kinetic energy allows opposite directions. The
-coefficient triples $(12,-17,0)$ and $(12,-8,15)$ give the same
-two positive averages and surface velocities $-5$ and $19$.
-Orthogonality and $17^2=8^2+15^2$ give equal integrals of squared
-speed. In general take $q=-3b/17$ for this energy match.
-
-**A consequence.** Can the water distinguish the two
-preparations without another look at the surface?
-In the periodic shear each cosine coasts at
-its own rate. The third and fifth contributions that cancelled
-in the mean now give the correction
-$$
- D=\frac{2q}{\pi}(e^{-25t}-e^{-9t}).
-$$
-Thus at every positive local time the two means differ if $q\ne0$.
-Add $(D,-(1+\sqrt2)D)$ to $S_t(m,s)$ and carry $qe^{-25t}$ into
-the next step. The fixed-depth calculation is exact.
-
-**In the pool.** At tick 67 in §2.15 change the $y$ profiles in
-a disk of radius $0.45$ metres about cell $(93,36)$ by this
-energy-preserving choice. At the centre the upper and lower
-averages are $-0.066$ and $-0.461$ m/s. The surface velocity goes
-from $+0.267$ to $-0.454$ m/s. Let the mass flux carry $q$ with
-the donor water. Hand and layer exchanges act on the two moments.
-This is an experimental transport law.
-
-Half a second later the change of mean at the centre is $+18.59$
-mm/s in isolation at fixed depth and $+7.13$ in the pool. Give
-both branches a further stroke from $(4.2,2.4)$ to $(5.7,1.5)$
-in $0.2$ seconds immediately after the edit. The change is now
-$+7.38$ mm/s. The gesture is common. Its delivered impulse can
-depend on the water. The numerical comparison supplies no energy
-balance for the extended pool.
-
-~~~
-const quiet = lab.fifth({push: false})
-const pushed = lab.fifth()
-console.table([quiet.finish.gap, pushed.finish.gap])
-~~~
-
-`Water.Fifth.report` gives the two corrections.
-`Water.Fifth.detected` concerns the isolated coast. Neither
-asserts a sign for the difference after horizontal transport.
+The surface velocity along the circle starts at $-0.258$ metres
+per second. After one second it is $-0.022$. After two seconds
+it is $+0.073$. There was no further stroke.
+
+Where did the turn come from? Look at `a` and `b` in
+`toys.coast(red, 0)`. These are the two contributions to the
+surface velocity, $+0.193$ and $-0.451$ metres per second.
+The second part of the fitted curve varies three times as
+rapidly through the depth. Viscosity damps it at nine times
+the rate of the first. Both contributions shrink. The one
+pointing forward outlasts the one pointing back.
+
+This is the mixing step in the pool. Imagine the same profile
+repeated side by side in every horizontal direction and continued
+periodically in depth. A particle moving horizontally meets
+the same velocity all along its path at that instant. The
+current changes as viscosity transfers momentum between depths.
+The Lean library supplies the pool with this unforced solution
+of the Navier–Stokes equations.
+
+Freeboard runs this motion briefly at each place and takes the
+two averages again. In the pool, waves and the other beads also
+change the current. The two seconds above belong to the saved
+column alone.
 
 ## 3. Methodology and replication
 
@@ -5691,18 +4978,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ~~~
 
 Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
-WebGL 2. To repeat §§2.1–16 from the command line, use Node 24.
-The first command checks the JavaScript formulas against Lean.
-Each process changes the grid in memory alone.
+WebGL 2. The first command below checks the browser formulas
+against the library. With Node 24, the next two repeat the
+stroke and hoop measurements.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
-for test in check hoop station exterior touch paired spill expiry \
-            crests traces fifth
-do
-  node examples/freeboard/"$test".mjs
-done
-for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
+node examples/freeboard/check.mjs
+node examples/freeboard/hoop.mjs
 ~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
@@ -5738,6 +5021,6 @@ connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.1–16.
+supply the numerical examples in §§2.1–3.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.
