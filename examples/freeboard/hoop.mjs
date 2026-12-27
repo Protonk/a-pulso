@@ -1,6 +1,6 @@
 // node examples/freeboard/hoop.mjs   (add --laps for the longer runs)
 import assert from 'node:assert/strict';
-import { DT, Pool, fork, makeHoop } from '../../site/freeboard/toys.js';
+import { DT, Pool, coast, fork, makeHoop } from '../../site/freeboard/toys.js';
 import { DX, NX } from '../../site/freeboard/fluid.js';
 
 const near = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
@@ -78,9 +78,9 @@ if (long) assert.ok(torques.at(-1) < .8 * torques[0]);
 // Compare direct release with zeroing the rotor's speed at the same
 // position, then holding the axle for various intervals. Reuse the water.
 const angle = hoop.read().angle;
-const coast = fork(pool), free = makeHoop({ angle });
+const unbraked = fork(pool), free = makeHoop({ angle });
 free.free();
-const coasting = advance(coast, free, 60);
+const coasting = advance(unbraked, free, 60);
 assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
 console.log('Free after half a second', coasting.omega);
 for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.5]) {
@@ -96,10 +96,20 @@ for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.5]) {
     const beads = average(r.sample(p)), gaps = average(r.sample(p, .5));
     assert.ok(beads.upper > 0 && beads.lower > 0 && beads.surface < 0 && gaps.surface > 0);
     console.table({ beads, gaps });
+    if (!long) {
+      const red = r.sample(p)[0];
+      const speeds = [0, 1, 2].map(t => coast(red, t).surface);
+      near(red.h, p.height(red.x, red.y));
+      near(red.surface, speeds[0]);
+      assert.deepEqual([red.upper, red.lower, ...speeds].map(v => v.toFixed(3)),
+        ['0.038', '0.399', '-0.258', '-0.022', '0.073']);
+      console.log('Surface at the red bead, then one and two seconds of mixing alone', speeds);
+    }
   }
   r.free();
   const a = advance(p, r, 1), b = advance(p, r, 59);
   assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
+  if (!long) assert.equal(b.omega.toFixed(3), '0.220');
   console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
 }
 

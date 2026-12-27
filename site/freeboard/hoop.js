@@ -60,7 +60,9 @@ export function makeHoop({
       const tangent = (u, v) => ((X - x) * pool.sample(v, X, Y) -
         (Y - y) * pool.sample(u, X, Y)) / (h * radius);
       const m = tangent(pool.mx, pool.my), s = tangent(pool.sx, pool.sy);
-      return { x: X, y: Y, mean: m, upper: m + s, lower: m - s, surface: surfaceVelocity(m, s) };
+      // Keep the interpolated depth and both moments together. A snapshot
+      // can then go straight into coast() after the hoop has moved on.
+      return { x: X, y: Y, h, m, s, mean: m, upper: m + s, lower: m - s, surface: surfaceVelocity(m, s) };
     });
   }
 

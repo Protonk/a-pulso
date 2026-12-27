@@ -68,7 +68,8 @@ wheel.lock()
 wheel.advance(.5)
 console.table(wheel.sample())
 console.table(wheel.sample(.5))
-wheel.advance(.5)
+const red = wheel.sample()[0]
+console.log([0, 1, 2].map(t => toys.coast(red, t).surface))
 wheel.free()
 wheel.read().omega
 wheel.advance(.5)
@@ -78,7 +79,16 @@ wheel.close()
 
 The brake takes the rotor to zero instantly. At release the only way
 it can start turning again is through the water. The answer depends
-on how long the beads obstructed the current.
+on how long the beads obstructed the current. With the half-second
+stop above, the speed half a second after release is about 0.220 rad/s.
+
+Each sample includes the depth `h`, mean `m` and half-difference `s`
+of the two layer velocities, so it can go straight into `toys.coast`.
+The three calls start from the same red bead sample. Holding the depth
+fixed and letting just that profile mix gives surface velocities of
+−0.258, −0.022 and +0.073 m/s. The hoop and pool stay paused during
+this calculation. The next `wheel.advance` continues from the stopped
+hoop with all eight beads in that same water.
 
 The two tables ask what happens at the beads and halfway between
 them. `sample(offset)` measures the current along the positive
