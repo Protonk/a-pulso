@@ -7,7 +7,7 @@ import { REST } from '../../site/freeboard/dimensions.js';
 import { surface } from '../../site/freeboard/view.js';
 import { waterHeight } from '../../site/freeboard/contact.js';
 
-const stock = surface(), fine = surface(96, 48);
+const coarse = surface(48, 24, 'short', false), live = surface(), fine = surface(96, 48, 'short', false);
 const centre = i => (i + .5) * DX;
 const height = (data, i, j) => {
   const z = waterHeight(data, centre(i), centre(j), 0, 0);
@@ -25,9 +25,10 @@ p.hand.feed(.2, 5, 3, false, 1);
 while (p.tick < 43) p.step();
 const k = p.h.indexOf(Math.max(...p.h));
 const drawn = mesh => height(mesh(p.time, p), k % NX, Math.floor(k / NX));
-console.log('Rise at the highest cell at tick 43 (m). Cell, stock mesh, finer mesh',
-  p.h[k] - REST, drawn(stock) - REST, drawn(fine) - REST);
+console.log('Rise at the highest cell at tick 43 (m). Cell, coarse, live, finer',
+  p.h[k] - REST, drawn(coarse) - REST, drawn(live) - REST, drawn(fine) - REST);
 
+assert.ok(Math.abs(drawn(live) - p.h[k]) < Math.abs(drawn(coarse) - p.h[k]));
 while (p.tick < 67) p.step();
 const j = 36 * NX + 93;
 const m = p.my[j] / p.h[j], s = p.sy[j] / p.h[j], v = surfaceVelocity(m, s);
@@ -55,7 +56,7 @@ function probe(cycles) {
   }
   const fluid = () => coefficient((i, j) => pool.h[j * NX + i]);
   const initial = fluid();
-  const projected = [stock, fine].map(mesh => {
+  const projected = [coarse, live, fine].map(mesh => {
     const data = mesh(0, pool);
     return coefficient((i, j) => height(data, i, j)) / initial;
   });
@@ -66,5 +67,5 @@ function probe(cycles) {
   return { projected, step };
 }
 const long = probe(8), short = probe(32);
-assert.ok(short.projected[0] < short.projected[1] && short.projected[1] < long.projected[1]);
+assert.ok(short.projected[0] < short.projected[2] && short.projected[1] < long.projected[1]);
 assert.ok(short.step < long.step);

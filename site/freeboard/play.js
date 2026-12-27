@@ -1,4 +1,5 @@
 import { surfaceVelocity } from '../motion.js';
+import { Traces } from './traces.js';
 import { scene } from './view.js';
 import { World } from './runoff.js';
 import { advance, DT, DX, G, NX, NY } from './fluid.js';
@@ -10,7 +11,7 @@ const reset = document.querySelector('#reset'), about = document.querySelector('
 const params = new URLSearchParams(location.search);
 const experiment = params.has('experiment'), debug = params.has('dev') || experiment;
 const options = debug && params.has('mesh') ? { pattern: params.get('mesh'), nx: 36, ny: 18 } : {};
-let view, pool, keyboard, preview;
+let view, pool, keyboard, preview, traces;
 try {
   view = scene(canvas, options);
 } catch (error) {
@@ -34,6 +35,7 @@ function restart() {
   canvas.style.cursor = '';
   paused = false;
   pool = new World();
+  traces = new Traces();
   elapsed = 0;
   last = performance.now();
   cursor = 0;
@@ -94,11 +96,12 @@ function tick() {
     pool.hand.feed(t, x, y, first, slot);
   }
   pool.step();
+  traces.advance(pool);
   if (pool.hand.totalImpulse > 0 && hint.style.opacity !== '0') hint.style.opacity = 0;
 }
 function draw() {
   const water = preview ?? pool;
-  view.draw(water.time, water);
+  view.draw(water.time, water, preview ? null : traces);
 }
 function resize() {
   contacts.clear();
@@ -140,6 +143,9 @@ function frame(now) {
 }
 if (debug) {
   globalThis.freeboard = {
+    get marks() {
+      return preview ? [] : structuredClone(traces.marks);
+    },
     get pool() {
       return pool;
     },

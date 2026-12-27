@@ -1,6 +1,7 @@
 import { surfaceVelocity } from '../motion.js';
+import { WIDTH, HEIGHT } from './traces.js';
 import { waterHeight } from './contact.js';
-import { NX, NY } from './fluid.js';
+import { DX, NX, NY } from './fluid.js';
 import { waterfall } from './sheets.js';
 import { COLS, ROWS } from './runoff.js';
 import { fragment, vertex } from './shaders.js';
@@ -23,7 +24,7 @@ function program(gl) {
 }
 
 // Jitter interior sites and prefer the short diagonal in each cell.
-export function surface(nx = 48, ny = 24, pattern = 'short') {
+export function surface(nx = 48, ny = 24, pattern = 'short', refine = true) {
   const rand = random(86), points = [], faces = [], grid = [];
   const jitter = pattern === 'short' ? .62 : 0;
   for (let j = 0; j <= ny; j++) {
@@ -64,9 +65,30 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
       else faces.push(a, b, d, b, c, d);
     }
   }
-  const data = new Float32Array(faces.length * 7);
-  for (let i = 0; i < faces.length; i++) {
-    const p = points[faces[i]];
+  // Neighbours share one midpoint. Relax each new height onto its old
+  // edge in quiet water, so the large facets return without a visible
+  // change of triangulation. At the walls keep every original face centre.
+  const triangles = [];
+  if (refine) {
+    const edges = new Map();
+    function mid(i, j) {
+      const key = Math.min(i,j) * faces.length + Math.max(i,j);
+      if (edges.has(key)) return edges.get(key);
+      const a = points[i], b = points[j];
+      const p = points.push({ x: (a.x+b.x)/2, y: (a.y+b.y)/2, z: 0, foam: 0, a, b }) - 1;
+      edges.set(key, p);
+      return p;
+    }
+    for (let i = 0; i < faces.length; i += 3) {
+      const a = faces[i], b = faces[i+1], c = faces[i+2];
+      const d = mid(a,b), e = mid(b,c), f = mid(c,a);
+      triangles.push(a,d,f, d,b,e, f,e,c, d,e,f);
+    }
+  }
+  const indices = refine ? triangles : faces;
+  const data = new Float32Array(indices.length * 7);
+  for (let i = 0; i < indices.length; i++) {
+    const p = points[indices[i]];
     data[7 * i] = p.x;
     data[7 * i + 1] = p.y;
     data[7 * i + 6] = 5;
@@ -77,11 +99,23 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
       const depth = sim.height(x, y);
       p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
       p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
+      // Measure the rise above neighbours on the solver grid. There is no
+      // white cap on a high flat surface. Keep the wall vertices exact.
+      const span = 2 * DX;
+      const bend = depth - .25 * (sim.height(x-span, y) + sim.height(x+span, y) +
+        sim.height(x, y-span) + sim.height(x, y+span));
+      p.foam = Math.min(1, Math.max(0, bend * 120)) * Math.min(1, Math.max(0, (depth - REST) * 12));
       p.z = depth;
-      p.foam = Math.min(.82, Math.max(0, (depth - REST - .235) * 4.5));
+      if (p.a) {
+        const flat = (p.a.z + p.b.z) / 2;
+        const deviation = depth - flat;
+        const detail = Math.min(1, Math.max(0, (Math.abs(deviation) - .0004) * 180 +
+          (Math.abs(p.a.z - p.b.z) - .006) * 21));
+        p.z = flat + deviation * detail * detail * (3 - 2 * detail);
+      }
     }
-    for (let i = 0; i < faces.length; i++) {
-      const p = points[faces[i]];
+    for (let i = 0; i < indices.length; i++) {
+      const p = points[indices[i]];
       data[i * 7 + 2] = p.z;
       data[i * 7 + 3] = p.foam;
       data[i * 7 + 4] = p.u;
@@ -151,6 +185,17 @@ export function scene(canvas, options = {}) {
   const drawPool = fixed(pool()), drawBuoy = fixed(buoy());
   const waves = surface(options.nx, options.ny, options.pattern);
   const sheets = waterfall();
+  const dye = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D, dye);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, WIDTH, HEIGHT, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform1i(loc('dye'), 2);
+  const light = loc('traced');
   const wet = new Uint8Array(COLS * ROWS);
   let hasPuddles = false;
   const ground = gl.createTexture();
@@ -186,7 +231,15 @@ export function scene(canvas, options = {}) {
     gl.uniform2f(loc('pixels'), canvas.width, canvas.height);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   }
-  function draw(t, sim) {
+  function draw(t, sim, traces) {
+    const active = !!traces?.marks.length;
+    gl.uniform1i(light, active ? 1 : 0);
+    if (active) {
+      gl.activeTexture(gl.TEXTURE2);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, WIDTH, HEIGHT, gl.RED, gl.UNSIGNED_BYTE, traces.paint());
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(clock, t);
     const puddles = sim.runoff.ground;

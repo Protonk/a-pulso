@@ -29,6 +29,22 @@ theorem sign {m s M V μ ν : ℝ}
     apply neg_of_mul_neg_right _ gain.le
     linarith [mul_le_mul_of_nonneg_left mean.1 scale.le]
 
+/-- A material endpoint pays for position errors only at the two dates.
+Apply `sign` to this identity to test the time integral of contrast
+sampled along the path. The durations may vary. -/
+theorem along (n : ℕ) (y dt m s : ℕ → ℝ)
+    (follow : ∀ i < n, y (i+1) - y i =
+      dt i * surfaceVelocity π (√2) (m i) (s i)) :
+    y n - y 0 = surfaceVelocity π (√2)
+      (∑ i ∈ Finset.range n, dt i * m i) (∑ i ∈ Finset.range n, dt i * s i) := by
+  rw [← Finset.sum_range_sub y n]
+  unfold surfaceVelocity
+  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [follow i (Finset.mem_range.mp hi), surfaceVelocity]
+  ring
+
 /-- Orient the component with the bulk motion. Both halves can go forward
 on average while the very top goes back. -/
 theorem return_iff (m s : ℝ) :

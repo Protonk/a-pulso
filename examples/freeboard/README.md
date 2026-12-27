@@ -178,7 +178,7 @@ explains the reversal and gives a counterexample to inferring it from
 the two averages and total energy alone.
 
 To see the collision in [the player](https://protonk.github.io/a-pulso/freeboard/?dev),
-the following console command stops at the high crest.
+pause at the high crest with this console command.
 
 ~~~js
 freeboard.replay([
@@ -196,7 +196,8 @@ freeboard.inspect(93.5 * 10 / 192, 36.5 * 10 / 192)
 
 What does the picture leave out? At the highest cell at tick 43 the
 rise is 33.27 cm. Sample the drawn triangles at that same point. The
-48 × 24 mesh gives 31.25 cm and a 96 × 48 mesh gives 32.99 cm.
+original 48 × 24 mesh gives 31.25 cm, the current mesh 32.66 cm
+and a fixed 96 × 48 mesh 32.99 cm.
 The same push in metres keeps the physics independent of the triangles
 used for picking.
 
@@ -204,15 +205,51 @@ A separate test starts with a 1 mm cosine ripple and zero current.
 Project the heights at all cell centres onto the original cosine.
 Each entry is a fraction of the initial amplitude.
 
-| Wavelength | 48 × 24 before evolution | 96 × 48 before evolution | Solver alone after one tick |
-|---|---:|---:|---:|
-| 1.25 m | 0.907 | 0.971 | 0.982 |
-| 0.3125 m | 0.203 | 0.621 | 0.735 |
+| Wavelength | Original | Current | Fixed 96 × 48 | Solver alone after one tick |
+|---|---:|---:|---:|---:|
+| 1.25 m | 0.907 | 0.907 | 0.971 | 0.982 |
+| 0.3125 m | 0.203 | 0.206 | 0.621 | 0.735 |
 
-The first two columns test the triangles. The last uses the stored depths
+The three meshes sample the initial state. A tiny ripple barely activates
+the extra geometry in the current mesh. The last column uses the stored depths
 after 1/120 s. These fractions depend on the grid and the phase of the
 ripple. They measure neither a physical decay rate nor the fraction of
 energy lost.
+
+### Follow the water as the ridge passes
+
+Run `node examples/freeboard/traces.mjs`. From tick 67 to 83, follow
+a tip of a bright fleck near (93,36) and the ridge on the same cross
+section. The ridge retreats from $y=1.79$ to $1.30$ m. Meanwhile the
+tip advances towards the middle. The height of the water at the tip
+drops by about 10 cm. The camera sees a combination of these motions.
+
+The script reads tip positions on the water to the nearest centimetre.
+In the player `freeboard.marks` gives a copy of the marks with stable
+IDs, endpoints `a` and `b`, and ages in simulation seconds. These are
+simulation coordinates. Inferring a tip's identity and position from
+screen pixels is a further question.
+
+At each tick the old endpoint samples the new current. Call its
+depth mean $m_i$ and its contrast $s_i$. The same linear formula gives
+the surface velocity at a point and the displacement over a trip
+
+$$
+y_N-y_0=\tfrac{\pi}{2}\left[(\sqrt2-1)\sum_i m_i\Delta t_i+
+\sqrt2\sum_i s_i\Delta t_i\right].
+$$
+
+[Surface.along](../Water/Surface.lean) gives the identity under the
+stated stepping rule. Rounding costs one centimetre across the trip,
+however many positions lie in between. The measured displacement is
++4 cm. With the means rounded to mm/s the integrated mean is −1.93 cm.
+Even allowing for both meters, the integrated contrast along the path
+is positive. This reading combines a tracked mark with a mean meter.
+
+The distinction matters for interpreting a white cap. The slivers can
+stretch, turn, converge and slip back down a ridge. A single depth
+per location prevents the surface folding over. No breaking criterion,
+air entrainment or energy loss is inferred from the light.
 
 ## Does the hidden current come back?
 
@@ -303,14 +340,16 @@ supplies no energy balance for the extended system.
   horizontal momentum to a 10 cm donor-cell grid with gravity, friction
   and a pinned film. Its closed outer boundary is about 4 m from the pool.
   Reset is the only refill.
-- **Picture.** The irregular 48 × 24 mesh samples depth bilinearly.
-  Extra triangles at the walls sample every boundary cell. Contacts use
-  the drawn surface. Triangle normals drive highlights and distort a first
-  pass of the tiles and ladder. Small glints use the cosine profile’s
-  surface velocity at the vertices. Two short, overlapping traces estimate
-  their drift without storing particles or feeding back into the water.
-  The extra glints and the thickness of
-  the drawn ribbons are stylized. They contribute no water or momentum.
+- **Picture.** Each edge of the irregular 48 × 24 mesh has a shared
+  midpoint. In calm water it lies on the edge. As the slope or bend
+  increases it approaches the bilinear depth sample. Extra triangles
+  at the walls retain every boundary face. Contacts use the same surface.
+  Facets reflect the sky. Curvature brightens crests. [Flecks](../../site/freeboard/traces.js)
+  appear with convergence on a wave, steep slopes or opposing surface
+  and bulk motion. Both endpoints follow the signed horizontal surface
+  velocity each tick. Their positions survive redraws. Their density,
+  shape, initial orientation and fading are visual choices. They carry
+  no water or momentum.
 
 This hydrostatic approximation smooths short waves. It omits vertical
 acceleration, overturning, submerged weirs and feedback from puddles. It

@@ -23,7 +23,8 @@ precision highp float;
 in vec3 p, tint;
 flat in int kind;
 out vec4 outColor;
-uniform sampler2D tank,wet;
+uniform sampler2D tank,wet,dye;
+uniform bool traced;
 uniform vec4 view;
 uniform vec3 ring;
 uniform vec2 pixels;
@@ -99,18 +100,6 @@ vec3 basin(vec3 N){
   if(floorTile)ao+=.14*(1.-smoothstep(.56,.82,p.x));
   return tile-vec3(1.,.58,.4)*ao;
 }
-// Short, overlapping backtraces along the local current. Fade each
-// reflection out before restarting its trace so it cannot stretch forever.
-vec2 reflections(vec2 q){
-  float caustic=sin(3.1*q.x+sin(q.y*4.+clock*.6)+clock*.51)
-              +cos(3.8*q.y+sin(q.x*5.-clock*.31));
-  vec2 cell=vec2(q.x*2.9+q.y*.63,q.y*3.4-q.x*.7);
-  float seed=hash(floor(cell));
-  vec2 local=fract(cell)-.5-.48*(vec2(seed,fract(seed*43.1))-.5);
-  float shard=abs(local.x+.37*local.y)+abs(local.y)*2.3;
-  float shine=(1.-smoothstep(.09,.19,shard))*smoothstep(.18,1.2,caustic+seed-.3);
-  return vec2(caustic,shine);
-}
 vec3 water(vec3 n){
   // The opaque pass supplies the tile and rail image under each triangle.
   vec2 slope=vec2(dot(n.xy,view.xy),dot(n.xy,vec2(-view.y,view.x)));
@@ -121,11 +110,10 @@ vec3 water(vec3 n){
   float depth=max(.1,p.z);
   vec2 current=tint.yz;
   float speed=length(current);
-  float phase=fract(.8*clock);
-  vec2 flow=mix(reflections(p.xy-1.25*phase*current),
-                reflections(p.xy-1.25*fract(phase+.5)*current),
-                abs(2.*phase-1.));
-  float caustic=flow.x;
+  // The light on the floor can drift. White traces at the surface
+  // have their own positions, integrated on the water clock.
+  float caustic=sin(3.1*p.x+sin(p.y*4.+clock*.6)+clock*.51)
+               +cos(3.8*p.y+sin(p.x*5.-clock*.31));
   float bright=clamp(.45-.58*slope.x*5.+.3*slope.y*8.+.14*caustic,0.,1.);
   float shallow=smoothstep(-.15,2.6,p.y-.16*p.x);
   vec3 base=mix(vec3(.005,.36,.79),vec3(.0,.834,.925),bright*.46+.47*shallow);
@@ -138,15 +126,22 @@ vec3 water(vec3 n){
   float light=dot(slope,vec2(-.58,.82));
   float glow=smoothstep(.013,.078,light+.025*band);
   float glint=smoothstep(.046,.075,light+.027*band)*(1.-.83*smoothstep(.08,.17,light));
-  base=mix(base,vec3(.53,1.,1.),.38*glow+.12*band);
-  base=mix(base,vec3(.95,1.,1.),glint*(.16+.76*band));
+  base=mix(base,vec3(.53,1.,1.),.32*glow+.105*band);
+  base=mix(base,vec3(.95,1.,1.),glint*(.17+.54*band));
   float height=p.z-level;
   base+=clamp(height*2.4,-.27,.33)*vec3(.16,.54,.36);
-  base=mix(base,vec3(.73,.99,1.),smoothstep(.12,.38,height)*.48);
+  // Let a ridge catch a thin stripe of light. Shade the steep face
+  // alongside it so moving material remains distinct from reflected sky.
+  float steep=smoothstep(.055,.38,length(slope));
+  base=mix(base,vec3(.015,.27,.65),.24*steep);
+  base=mix(base,vec3(.38,.97,1.),smoothstep(.1,.35,height)*.32);
   float moving=smoothstep(.04,.6,speed);
   base+=moving*vec3(.01,.045,.035)*caustic;
-  base=mix(base,vec3(.87,1.,1.),.84*moving*flow.y);
-  base=mix(base,vec3(.95,1.,1.),tint.x);
+  float bend=smoothstep(.18,.75,tint.x);
+  base=mix(base,vec3(.27,1.,.99),.4*bend);
+  base=mix(base,vec3(.87,1.,1.),.8*smoothstep(.50,.92,tint.x));
+  float mark=traced ? texture(dye,p.xy/vec2(10.,5.)).r : 0.;
+  base=mix(base,vec3(.98,1.,1.),smoothstep(.0,.61,mark));
   return base;
 }
 void main(){
