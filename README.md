@@ -8,15 +8,17 @@ A pulso is a paper and a Lean proof library about the forced three-dimensional N
 
 *A pulso: What if we turned the force off?* first asks whether the forced motion reaches the chosen time. If it does, the velocity there starts a new, unforced motion. [Toromi](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592) assigns that velocity a number $G$ between zero and one. It is positive exactly when the unforced strong solution lasts forever.
 
-The paper gives conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. It also asks what a velocity history can tell us about the particles. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
+We give conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. It also asks what a velocity history can tell us about the particles. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
 
-## Two threads
+## Play
 
-One line of particles makes the same excursion in two flows. Halfway through, both fluids come to rest while the forces are still acting. Give both fluids the same sideways push. From above the threads still coincide. Look from the side at switch-off, then try cutting both drives at the push. [Watch Two threads](https://protonk.github.io/a-pulso/)
+### Two threads
 
-## Freeboard
+One line of particles makes the same excursion in two flows. Halfway through, both fluids come to rest while the forces are still acting. Give both fluids the same sideways push. You can watch the process from any angle. [Watch Two threads](https://protonk.github.io/a-pulso/)
 
-Push the water toward a wall of the pool. As the wave comes back, push with it. Either stroke alone can leave the deck dry. Time the second stroke to catch the returning crest and water spills over the edge. Freeboard runs a separate free-surface model in the browser. [Play Freeboard](https://protonk.github.io/a-pulso/freeboard/) · [How the pool works](examples/freeboard/README.md)
+### Freeboard
+
+Freeboard runs a separate free-surface model in the browser where you can push water around. [Play Freeboard](https://protonk.github.io/a-pulso/freeboard/) · [How the pool works](examples/freeboard/README.md)
 
 ## The library
 
