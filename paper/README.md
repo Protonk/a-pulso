@@ -73,6 +73,14 @@ to the original force pattern, allowing an affine part of the
 pressure. The [scope note](../docs/acceleration.md) explains which
 parts of the smooth periodic problem remain outside these statements.
 
+§1.13 asks what a row does while receiving a transfer. In §1.13.2
+compare the opening derivatives of velocity and squared amplitude
+in the same empty row. In §§1.13.3–5 distinguish one interval for
+all transfers from an interval of growth for a finite list of rows.
+§1.13.6 begins a conditional argument. If an unforced coast has a
+finite maximal endpoint, choose the instant before the observer
+chooses the list. The removed pair can depend on the list.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -187,6 +195,11 @@ claims with their formal statements still requires reading both.
 | §1.12.5–6 All clocks, including failure | [Suffix](../APulso/UniformTail.lean), [missing endpoint](../APulso/UniformClock.lean), [one arc](../APulso/GlobalArc.lean), [all clocks](../APulso/FrameGlobal.lean) | `Frame.uniform_test` allows the question to follow the acceleration. `Frame.global_above` gives a single path with positive switch-off readings. |
 | §1.12.7–8 Test the velocity or just the discount | [Distance test](../APulso/TestDistance.lean), [tracking](../APulso/FrameTracking.lean), [criterion](../APulso/FrameFloor.lean) | `Frame.tracking` needs only the unforced discount up to the observation. `Frame.positive_iff_floor` needs one common floor across arbitrarily large accelerations. |
 | §1.12.9 The original force | [Translation of the vector field](../APulso/FrameCovariance.lean), [mean and fluctuation](../APulso/FrameBalance.lean) | Inspect `Frame.LabMotion` before `Frame.global_lab`. The measured action excludes the mean. |
+| §1.13.1–2 Remove a recipient | [Row rates](../APulso/RowGain.lean), [sum of changes](../APulso/Receipt.lean), [two coasts](../APulso/ReceiptCoast.lean), [empty row](../APulso/Recoil.lean) | Compare `Phase.recoil` with `Phase.next_speed` and `Phase.next_power`. The sum in `Brocot.outsideReceipt_sum` ranges over surviving rows, with zeros in the deleted positions. |
+| §1.13.3–5 One interval for all links | [Finite chain](../APulso/Relay.lean), [phases](../APulso/RelayReal.lean), [order](../APulso/RelayCone.lean), [infinite chain](../APulso/Immediate.lean) | `Relay.simultaneous` includes net growth. `Relay.immediate` gives positive work on every link at once. `Relay.flux_decay` rules out a common positive lower bound. |
+| §1.13.6–8 A rise before a finite stop | [Frozen comparison](../APulso/Freeze.lean), [lattice](../APulso/BrocotLattice.lean), [restart](../APulso/BrocotCoast.lean), [clock](../APulso/BrocotRise.lean) | Read `Brocot.late_responses` in [TailRise](../APulso/TailRise.lean) for the order of choices. `Brocot.late_rise` uses every sufficiently late window. |
+| §1.13.9–10 Erase the list | [Three factors](../APulso/BrocotMixed.lean), [ordered signs](../APulso/TailExchange.lean) | `Brocot.mixed_bound` pays for changes of both inputs and the output pairing. `Brocot.exchange` gives two signs at ordered lengths. |
+| §1.13.11–12 Observe the list | [Responses](../APulso/Distributed.lean), [common date](../APulso/TailRise.lean), [outside the list](../APulso/ReceiptCoast.lean) | `Brocot.response_budget` fixes one observer and varies the removed pair. `Brocot.distributed` bounds absolute changes on the list. `Brocot.beyond_list` gives a signed lower bound off it. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 122](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=122)
+[Read page 130](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=130)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 123](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=123)
+[Read page 131](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=131)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 124](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=124)
+[Read page 132](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=132)
 
 ### A second column
 

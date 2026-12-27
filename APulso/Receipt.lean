@@ -76,13 +76,7 @@ theorem pair_sum (u : State) (k : Lattice) :
     ∑ j ∈ (Rows.pair k).keys, rowWork u j = 2 * rowWork u k := by
   change (∑ j ∈ ({k, -k} : Finset Lattice), rowWork u j) = _
   by_cases h : k = -k
-  · have z : k = 0 := by
-      rcases k with ⟨a,b,c⟩
-      change (a, b, c) = (-a, -b, -c) at h
-      simp only [Prod.mk.injEq] at h
-      change (a,b,c) = ((0:ℤ),0,0)
-      simp only [Prod.mk.injEq]
-      omega
+  · have z : k = 0 := self_eq_neg.mp h
     subst k
     simp [rowWork,u.property.1.1]
   rw [sum_pair h,rowWork_neg,two_mul]

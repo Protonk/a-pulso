@@ -48,12 +48,10 @@ Our reading $G$ is positive exactly when that unforced motion
 lasts forever. Two motions that last forever can give different
 readings. The difference tells us about the action still to come.
 
-We give conditions for reaching the observation, estimates for
-the change in the reading and a construction by discrete kicks.
-We then ask which of the answers survive the loss of the original
-history. We follow marked particles and measure what comes
-back to a wave that disturbs the fluid. Finally we recover the
-unforced reading from forced runs alone.
+We construct forced runs from kicks and estimate how a change
+of history affects the reading. We follow particles and waves,
+recover the unforced reading from forced runs and ask how soon
+a wave receiving a transfer affects the other waves.
 
 §1.1 The question at a clock
 
@@ -78,6 +76,8 @@ unforced reading from forced runs alone.
 §1.11 Playing a flow back to itself
 
 §1.12 The unforced reading from forced runs
+
+§1.13 While a transfer is still in progress
 
 ### 1.1. The question at a clock
 
@@ -4846,6 +4846,450 @@ remove the free choice of this gradient. The velocity
 comparison in §1.12.7 concerns $u$ in the moving frame.
 We assert neither convergence at fixed laboratory points nor
 joint smoothness of a reconstructed velocity and pressure.
+
+### 1.13. While a transfer is still in progress
+
+#### 1.13.1. What changes if we remove the recipient?
+
+Take the unforced motion from a switch-off state. Can a row be
+receiving something from the other rows while its own presence
+still makes no difference to them?
+
+At any attained instant abbreviate $\widehat u(k)$ to $u_k$ and
+$\widehat{B(u,u)}(k)$ to $B_k(u)$. Put
+$$
+ w_k(u)=\operatorname{Re}\langle u_k,B_k(u)\rangle,\qquad
+ g_k(u)=w_k(u)-|k|^2|u_k|^2 .
+$$
+Call $w_k$ the work received by row $k$. Its sign is the net result
+of all the nonlinear terms there. The actual rate of change of
+$|u_k|^2/2$ is $g_k$. A row can receive positive work and still
+shrink.
+
+Choose a finite set $S=-S$ of keys. Set its rows to zero,
+leaving the rest untouched, to obtain $v$. Compare the rates
+at the start of the two coasts. At each surviving row $q$ the
+change is
+$$
+ g_q(v)-g_q(u)=w_q(v)-w_q(u).
+$$
+The sum of these changes is **exactly** $\sum_{k\in S}w_k(u)$.
+Indeed $\sum_q w_q=0$ by the first integration by parts in
+§1.11.2, valid in three dimensions. Subtract the two sums and
+use $v_k=0$ on $S$. All sums converge absolutely by
+Cauchy–Schwarz.
+
+In particular take $S=\{k,-k\}$ with $w_k(u)>0$. Conjugacy
+gives $w_{-k}=w_k$. The surviving rates therefore increase by
+$2w_k(u)$ in total. At least one increases strictly. Its squared amplitude
+starts equal in the two coasts, so it is strictly larger in the
+edited coast at every sufficiently short positive wait. Both
+starts have positive lifetimes. The effect could be confined
+to the very rows that supplied the work.
+
+#### 1.13.2. What an empty row can report
+
+Take two global coasts. Start the first from
+$$
+ u=32e_x\cos y+16e_z\big(\cos x+\sin(x+y)\big)
+$$
+and the second from $v$ with the sine removed. Globality follows
+from §1.7.2 applied to the shear, which decays by heat.
+At key $(1,j,0)$ write $z_j$ for the vertical coefficient.
+Initially $z_0=8$, $z_1=-8i$ and all the others vanish.
+In the second coast $z_1$ also vanishes at the start.
+
+By §1.8.1 the opening equation in each run is
+$$
+ z'_j=-(1+j^2)z_j-16i(z_{j-1}+z_{j+1}).
+$$
+At $k=(1,1,0)$ the first coast has $w_k=1024$ and
+$g_k=1024-128=896$. The row is growing. Removing its pair
+raises $g_q$ from $-1088$ to $-64$ at $q=\pm(1,0,0)$.
+**No other surviving rate changes.** The shear evolves
+independently. Every remaining row starts at zero, so its
+squared amplitude has zero derivative in both coasts.
+
+Even the full squared slope $\|u\|_1^2$ is growing at launch.
+Each shear row contributes $-256$ to the half-rate. Weight
+the three pairs by squared key length, counting both signs
+and doubling to get the derivative,
+$$
+ 4\big(-256-1088+2\cdot896\big)=1792 .
+$$
+The only growing pair draws from a single donor pair.
+
+Yet look at $j=2$. Its velocity derivative is $-128$ in
+the first coast and zero in the second. With superscripts
+indicating the initial states,
+$$
+ \lim_{t\downarrow0}
+ \frac{|z_2^u(t)|^2-|z_2^v(t)|^2}{t^2}=16384 .
+$$
+Divide each coefficient by $t$ before squaring and use the
+right derivatives. The effect on the next velocity is already
+present when the rate of its squared amplitude says nothing.
+
+#### 1.13.3. Receiving and passing on
+
+Can a row also be supplying the next one while it grows?
+Start a coast from
+$$
+ 2e_x\cos y+e_z\cos x .
+$$
+It lasts forever by §1.7.2 applied to the planar coast of
+§1.11.2. As in §1.8.1 write
+$z_j=\widehat u_z(1,j,0)$, put $\lambda_j=1+j^2$ and $c=e^{-t}$.
+For all integer $j$,
+$$
+ z'_j=-\lambda_j z_j-ic(z_{j-1}+z_{j+1}),\qquad
+ z_j(0)=\tfrac12\mathbf1_{j=0}.
+$$
+The contribution from $j$ to the rate of $|z_{j+1}|^2/2$ is
+$$
+ F_j=\operatorname{Re}\big(\overline{z_{j+1}}(-ic)z_j\big).
+$$
+In the equation for $|z_j|^2/2$ the reverse contribution is $-F_j$. A positive $F_j$ specifies
+a direction of transfer between two particular rows.
+
+For every finite $m$, throughout some interval $0<t<\delta_m$,
+the central row is nonzero and losing squared amplitude, while
+for $0\le j<m$
+$$
+ F_j>0,\qquad (|z_{j+1}|^2/2)'>0 .
+$$
+Indeed the central rate starts at $-1/4$. Put $a_0=1/2$ and
+$a_{n+1}=-ia_n/(n+1)$. For $j\ge n$ the limit of $z_j/t^n$
+at zero from the right is $a_n$ if $j=n$ and zero otherwise.
+Start with continuity. For $j\ge n+1$ divide the row equation
+by $t^n$. Only the lower neighbor can give a nonzero limit,
+and only at $j=n+1$. Integrating gives the next assertion.
+
+Thus both $(-ic)z_j/t^j$ and $z'_{j+1}/t^j$ tend to
+$(j+1)a_{j+1}$. Each claimed positive rate divided by $t^{2j+1}$
+tends to $(j+1)|a_{j+1}|^2>0$. Intersect the finitely many
+intervals.
+
+#### 1.13.4. Keep the phases fixed
+
+Could the interval for positive transfers shrink to nothing as
+we demand more links? We will get **one interval for all the
+links**. Its construction begins with the phases of the rows.
+
+Put $Z_j=i^jz_j$ for every integer $j$. On $[0,1]$ we have
+$$
+ Z'_j+\lambda_j Z_j=c(Z_{j-1}-Z_{j+1}).
+$$
+The $Z_j$ are uniformly bounded in $j$ and time by the
+initial $\|u\|_0$, by the first law of §1.11.2. The initial
+values are real. We show that every $Z_j$ stays real without
+imposing a last row on the system.
+
+Suppose $|\operatorname{Im}Z_j(t)|\le R e^{4t}$ throughout,
+for all $j$. Some $R>0$ works by the uniform bound. Either sign
+$f$ of the imaginary part at row $j$ starts at zero and satisfies
+$$
+ f'+\lambda_j f\le 2R e^{4t}.
+$$
+The function $(R/2)e^{4t}$ starts above it, and applying the
+same differential operator gives
+$(4+\lambda_j)(R/2)e^{4t}\ge2R e^{4t}$. Multiply the difference
+by $e^{\lambda_j t}$ and integrate. We have halved the common
+bound. Iteration gives zero for every imaginary part.
+
+Write $b_j=Z_j$ for $j\ge0$. Now $F_j=c b_j b_{j+1}$.
+It suffices to keep the real numbers $b_j$ strictly positive
+for all $j$ on one interval immediately after zero. The term
+$-c b_{j+1}$ in the equation for $b_j$ is the difficulty.
+
+#### 1.13.5. Keep the rows in order
+
+Introduce the differences $d_j=b_j-b_{j+1}$. By continuity
+$d_0>0$ on some $[0,\delta]$ with $0<\delta\le1$.
+For $j\ge1$ the two families start at zero and satisfy
+$$
+ \begin{aligned}
+ b'_j+\lambda_j b_j&=c(d_{j-1}+d_j),\\
+ d'_j+\lambda_j d_j&=c d_{j-1}+(2j+1-c)b_{j+1}+c b_{j+2}.
+ \end{aligned}
+$$
+Every coefficient on the right is nonnegative. Suppose all
+$b_j,d_j$ for $j\ge1$ are bounded below by $-R e^{8t}$. Again
+some $R>0$ works. Both right sides are bounded below by
+$-(2j+2)R e^{8t}$. Since
+$$
+ 2j+2<(\lambda_j+8)/2 ,
+$$
+comparison with $-(R/2)e^{8t}$ halves the bound as in §1.13.4.
+Iteration gives $b_j\ge b_{j+1}\ge0$ for $j\ge0$.
+
+Now $b_0>0$. Induct on $j$ at an interior time.
+If $b_{j-1}>0$ and $b_j=0$, then $b_{j+1}=0$, so
+$b'_j=c b_{j-1}>0$ at an interior minimum. This is impossible.
+Hence, shortening the interval only to keep the central row
+nonzero and decreasing in squared amplitude,
+$$
+ \text{for every }0<t<\delta\text{ and every }j\ge0,\quad F_j(t)>0.
+$$
+Every $F_j(0)$ is zero for $j\ge0$. No link has a positive waiting
+interval. At each fixed $0<t<\delta$, $F_j(t)\to0$ as $j\to\infty$, since the
+coefficients are square summable. The common interval concerns
+the transfers. The claim about growth after all losses in
+§1.13.3 still has a finite list.
+
+#### 1.13.6. How much can a list of rows see?
+
+Our example lasts forever. What would have to happen before
+a finite stop? Fix a switch-off state $a$ and **suppose**
+$T_a=H<\infty$. In the rest of this group $H$ denotes this
+unforced endpoint. We make no observation at $H$.
+
+At an attained state $u$, repeat the following experiment for
+each key $k$. Remove just the pair $\{k,-k\}$ as in §1.13.1.
+Write $R_{qk}$ for the change in the rate of $|u_q|^2/2$
+on a surviving row $q$. Enter zero in the two deleted positions.
+For each choice of the removed pair,
+$$
+ \sum_q R_{qk}=2w_k(u).
+$$
+Suppose we can observe only a list $S=-S$ of rows. We let
+the observer inspect the whole velocity before choosing $S$.
+
+**Claim.** Fix $L\ge1$. For every sufficiently large integer $N$
+there is a single instant
+$$
+ H-\frac1{2N}\le s<H-\frac1{N^2}
+$$
+at which the following holds. Choose any such list with at most $N$
+keys and $\sum_{q\in S}|q|\le N$. At $u=S_s a$ some $k\notin S$
+satisfies
+$$
+ 0<g_k(u),\qquad L\sum_{q\in S}|R_{qk}|<g_k(u).
+$$
+Thus a row is growing even after diffusion. Its removal with
+its conjugate changes the rates outside the list by more than
+$2w_k-g_k/L$ in total. The absolute values prevent cancellation
+on the list. The observer can change the list with the state,
+and we can change $k$ with the list.
+
+To prove this, we first find the instant without choosing
+any list. We will also ask what happens if we erase the whole
+list at that instant.
+
+#### 1.13.7. A slope bound for reaching the horizon
+
+At a state $u$ put $Y=\|u\|_1^2$. For integers $N\ge1$ we claim
+$$
+ Y\le N/16384\quad\Longrightarrow\quad N^{-2}<T_u .
+$$
+Keep the rows in the cube $|k|_\infty\le N$ and call the
+result $v$. Use $v$ held still for time $h=N^{-2}$ as the
+reference in §1.2.4. Its residual costs at most
+$W_1(v)+W_0(v)^2/2$ in $W_{-1}$ by §1.1.4, and its discount
+is at least $1-hW_0(v)^2$. Thus it suffices that
+$$
+ 3W_{-1}(u-v)+h\big(3W_1(v)+\tfrac52 W_0(v)^2\big)<1.
+$$
+
+The shell $|k|_\infty=m\ge1$ has $24m^2+2\le26m^2$ keys,
+each of length at least $m$. Hence
+$$
+ \sum_{0<|k|_\infty\le N}|k|^{-2}\le26N,\qquad
+ \sum_{|k|_\infty>N}|k|^{-4}\le26/N
+$$
+by summing $m^{-2}\le1/(m-1)-1/m$ on the tail.
+Pairing against $(|k||u_k|)_k$ by Cauchy–Schwarz gives
+$$
+ \begin{aligned}
+ W_{-1}(u-v)^2&\le26Y/N\le1/36,\\
+ W_1(v)^2&\le(3N)^3Y\le N^4/64,\\
+ W_0(v)^2&\le26NY\le N^2/100 .
+ \end{aligned}
+$$
+The left side of the sufficient test is at most $1/2+2/5$.
+
+Consequently the squared slope at $t=H-N^{-2}$ must exceed
+$N/16384$ whenever $t\ge0$. Otherwise restarting there would
+attain $H$.
+
+#### 1.13.8. Find a rapid rise strictly before the last test
+
+Along the unforced coast put
+$$
+ E=\|u\|_0^2,\quad Y=\|u\|_1^2,\quad D=\|u\|_2^2,\quad
+ P=\sum_k |k|^2 w_k(u).
+$$
+We have $E'=-2Y$ and $Y'=2(P-D)$. The first law is the
+one used in §1.13.1. For the second, pair the row equation
+with $|k|^2u_k$ and take real parts. Equivalently differentiate
+the squared norm of $(|k|u_k)_k$ in $\ell^2$. The $H^3$
+right derivative on each attained prefix suffices.
+
+For **any** fixed $C>0$, on every sufficiently late interval
+$[b,t]=[H-1/(2N),H-1/N^2]$ we claim that
+$$
+ P-D>CN(1+Y)\qquad\text{somewhere in }[b,t).
+$$
+Indeed $E$ decreases to its infimum on $[0,H)$, so
+$2(t-b)+E(b)-E(t)\to0$. For $N\ge4$, $t-b\ge1/(4N)$.
+There must be $r\in[b,t]$ with $Y(r)<N/32768$ for all large
+$N$. Otherwise $E(b)-E(t)=2\int_b^tY\ge1/65536$.
+
+By §1.13.7 the rise $Y(t)-Y(r)$ exceeds $N/32768$.
+For large $N$ it therefore exceeds
+$$
+ CN\big(2(t-r)+E(r)-E(t)\big).
+$$
+The continuous function $Y(s)-CN(2s-E(s))$ has increased
+from $r$ to $t$. Its right derivative must be positive
+somewhere in $[r,t)$. This proves the claim.
+
+#### 1.13.9. Bound the contribution of one growing row
+
+All row estimates through §1.13.12 are at a single state $u$.
+Write $x_p=|u_p|$, $y_p=|p|x_p$ and
+$$
+ J(r)=2(Yx_r^2+Ey_r^2),\qquad \sum_r J(r)=4EY .
+$$
+For any finite set $A$ of input keys,
+$$
+ \left(|k|\sum_{p\in A}x_p x_{k-p}\right)^2
+ \le\sum_{p\in A}J(k-p).
+$$
+Indeed $|k|\le|p|+|k-p|$ gives the two sums
+$\sum y_p x_{k-p}$ and $\sum x_p y_{k-p}$ over $A$.
+By Cauchy–Schwarz their squares are at most
+$Y\sum_{p\in A}x_{k-p}^2$ and $E\sum_{p\in A}y_{k-p}^2$.
+This proves the bound by squaring their sum.
+
+Taking all keys and using the row estimate of §1.1.4 gives
+$|B_k(u)|^2\le4EY$. Complete the square with $X=|k|^2x_k$
+to obtain
+$$
+ |k|^2g_k(u)\le X|B_k(u)|-X^2\le EY.
+$$
+Thus even a growing row at very high frequency has a limited
+share in $P-D=\sum_k|k|^2g_k(u)$.
+
+We will use the finite version too. If $v$ is obtained by
+erasing a list $S=-S$, put $l=u-v$. The difference of
+nonlinearities is $B(l,v)+B(v,l)+B(l,l)$. Pairing the first
+two terms by §1.1.4 and bounding the last separately gives
+$$
+ |B_k(u)-B_k(v)|\le 2|k|\sum_{p\in S}x_p x_{k-p}.
+$$
+
+#### 1.13.10. Erase the whole list
+
+Can a few rows account for the rise by participating in many
+other rows' equations? With $v$ as in §1.13.9 we claim
+$$
+ P(u)\le P(v)+D(u)/2+20\,\#S\,EY .
+$$
+Here $P(v)$ recomputes both inputs to the nonlinearity and
+pairs its output with the surviving velocity.
+
+Set $r_k=B_k(u)$ on $S$, and $r_k=B_k(u)-B_k(v)$ elsewhere.
+Then $P(u)-P(v)=\sum_k|k|^2\operatorname{Re}\langle u_k,r_k\rangle$.
+By §1.13.9,
+$$
+ \sum_k |r_k|^2
+ \le4\,\#S\,EY+4\sum_{p\in S}\sum_k J(k-p)
+ =20\,\#S\,EY .
+$$
+Use $|k|^2x_k|r_k|\le |k|^4x_k^2/2+|r_k|^2$ and sum.
+
+Take $C\ge L+20E(a)$ in §1.13.8. At the resulting instant,
+**every** list $S=-S$ of at most $N$ keys, even without a restriction
+on their lengths, leaves
+$$
+ P(v)>D(u)/2+LN(1+Y).
+$$
+In particular there are surviving keys $p,q$ with
+$|p|<|q|$ and $w_p(v)<0<w_q(v)$. Indeed the work sums to zero
+and its weighted sum is positive, so both signs occur.
+Let $d$ be the infimum of $|p|^2$ over negative rows.
+If every positive row had $|q|^2\le d$, every term of
+$\sum_q(|q|^2-d)w_q(v)=P(v)$ would be nonpositive.
+
+This orders two rows by length. It gives no direct link
+between them. The bound pays only half of $D(u)$ and need
+not establish growth of $Y$ from $v$.
+
+#### 1.13.11. Fix the observer and vary the recipient
+
+Return to the **original** state $u$. Fix one observed row
+$q$. How much can it record across all the experiments that
+remove a single pair? We claim
+$$
+ \sum_k |k|^2 |R_{qk}|\le |q|(2+8E)Y .
+$$
+Here $k$ and $-k$ index the same experiment twice. The weight
+on the left belongs to the removed row. The length on the
+right belongs to the observer.
+
+For $q\notin\{k,-k\}$ the coefficient $u_q$ is unchanged.
+Using the last bound of §1.13.9 with $S=\{k,-k\}$ gives
+$$
+ |R_{qk}|\le 2|q|x_q
+   \left(x_k x_{q-k}+x_{-k}x_{q+k}\right).
+$$
+This also holds at the deleted positions by our convention.
+For the first term use
+$$
+ \begin{aligned}
+ 2|k|^2x_q x_k x_{q-k}
+ &\le y_k^2+(|k|x_q x_{k-q})^2\\
+ &\le y_k^2+J(k-q).
+ \end{aligned}
+$$
+The first line uses conjugacy. The second is the input
+estimate of §1.13.9 with just $p=q$.
+Summing gives $Y+4EY$. Replacing $k$ by $-k$ handles the
+second term with the same bound. This proves the claim.
+
+Our bound on the total for a list of observers is therefore
+proportional to $\sum_{q\in S}|q|$. This is where the second
+restriction on the list in §1.13.6 enters.
+
+#### 1.13.12. Choose the instant before the list
+
+Use §1.13.8 once, with
+$$
+ C=L+20E(a)+L(2+8E(a)).
+$$
+This already gives the conclusion of §1.13.10. At the same
+instant let the observer choose any list $S$ permitted in
+§1.13.6. If it saw at least $g_k/L$ of absolute change for
+every growing $k$ outside $S$, then
+$$
+ \begin{aligned}
+ P-D
+ &\le \#S\,EY + L\sum_{q\in S}\sum_k |k|^2 |R_{qk}|\\
+ &\le NEY + LN(2+8E)Y \le CN(1+Y).
+ \end{aligned}
+$$
+The first line uses §1.13.9 on the list itself. Outside it
+the proposed bound also holds when $g_k\le0$. The second line
+uses §1.13.11 and $E\le E(a)$. This contradicts the choice of
+instant and proves §1.13.6.
+
+For the resulting growing row $k$, the **signed** response
+off the list satisfies
+$$
+ \sum_{q\notin S}R_{qk}>2w_k-g_k/L>0.
+$$
+Indeed $0<g_k\le w_k$, and even the absolute changes on the list
+sum to less than $g_k/L$. Some surviving row outside it has a
+strictly larger rate after the pair is removed.
+
+Removing a pair tests its whole presence. We have yet to isolate
+the part just received. And a positive $R_{qk}$ means keeping
+the pair makes the rate at $q$ **lower**, as in §1.13.2.
+
+Can we choose the instant in §1.13.6 so that two growing rows
+$k,q$ have $R_{qk}<0$? Then keeping the recipient would be
+helping another row grow at that same instant.
 
 ## 2. Freeboard
 

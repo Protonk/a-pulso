@@ -9,6 +9,9 @@ open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure AP
 open scoped ComplexConjugate
 noncomputable section
 
+theorem flux_at_zero (j : ℕ) : flux wave j 0 = 0 := by
+  simp [flux,opening,show (j:ℤ)+1 ≠ 0 by omega]
+
 /-- A single time interval works for every link of the infinite row chain. -/
 theorem immediate : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 ∧ ∀ t ∈ Ioo 0 ε,
     wave 0 t ≠ 0 ∧ gain wave 0 t < 0 ∧ ∀ j : ℕ, 0 < flux wave j t := by

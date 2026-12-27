@@ -821,6 +821,86 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Frame.moving_weight
 #check APulso.Frame.global_lab
 
+-- §1.13.1. What changes if we remove the recipient?
+#check APulso.Brocot.gain_rate
+#check APulso.Brocot.rowWork_sum_zero
+#check APulso.Brocot.omitRows_apply
+#check APulso.Brocot.rate_change
+#check APulso.Brocot.outsideReceipt_sum
+#check APulso.Brocot.pair_sum
+#check APulso.Brocot.single_row_receipt
+#check APulso.Brocot.early_difference
+
+-- §1.13.2. What an empty row can report
+#check APulso.Phase.triad_global
+#check APulso.Phase.triad_gains
+#check APulso.Phase.oblique_work
+#check APulso.Phase.launch_rise
+#check APulso.Phase.erase_oblique
+#check APulso.Phase.recoil
+#check APulso.Phase.fresh_row
+#check APulso.Phase.next_speed
+#check APulso.Phase.next_power
+
+-- §1.13.3. Receiving and passing on
+#check APulso.Phase.global
+#check APulso.Relay.wave_law
+#check APulso.Relay.opening
+#check APulso.Relay.power_rate
+#check APulso.Relay.reverse_flux
+#check APulso.Relay.scaled
+#check APulso.Relay.simultaneous
+
+-- §1.13.4. Keep the phases fixed
+#check APulso.Relay.b_bound
+#check APulso.Relay.b_rate
+#check APulso.Relay.flux_eq
+
+-- §1.13.5. Keep the rows in order
+#check APulso.Relay.relay_cone
+#check APulso.Relay.flux_at_zero
+#check APulso.Relay.immediate
+#check APulso.Relay.flux_decay
+
+-- §1.13.6. How much can a list of rows see?
+#check APulso.Brocot.opening
+#check APulso.Brocot.start
+#check APulso.Brocot.late_responses
+
+-- §1.13.7. A slope bound for reaching the horizon
+#check APulso.frozen_coast_of_masses
+#check APulso.Brocot.low_sum
+#check APulso.Brocot.high_sum
+#check APulso.Brocot.coast_of_slope
+#check APulso.Brocot.last_large
+
+-- §1.13.8. Find a rapid rise strictly before the last test
+#check APulso.Brocot.gain_sum
+#check APulso.Brocot.slope_rate
+#check APulso.Brocot.little_left
+#check APulso.Brocot.rate_witness
+#check APulso.Brocot.late_rise
+
+-- §1.13.9. Bound the contribution of one growing row
+#check APulso.Brocot.bill_sum
+#check APulso.Brocot.part_bound
+#check APulso.Brocot.full_bound
+#check APulso.Brocot.gain_bound
+#check APulso.Brocot.mixed_mode
+
+-- §1.13.10. Erase the whole list
+#check APulso.Brocot.mixed_bound
+#check APulso.Brocot.exchange
+#check APulso.Brocot.after_omission
+
+-- §1.13.11. Fix the observer and vary the recipient
+#check APulso.Brocot.response_budget
+
+-- §1.13.12. Choose the instant before the list
+#check APulso.Brocot.distributed
+#check APulso.Brocot.late_responses
+#check APulso.Brocot.beyond_list
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

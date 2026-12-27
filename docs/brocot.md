@@ -281,4 +281,28 @@ with arbitrarily late violations of the work bound for a fixed $d$
 and $0<c<1/16384$. It would have to exploit something about the evolution
 of the interacting rows beyond the total cost.
 
+## What one instant adds
+
+[§1.13 of the paper](../paper/A-PULSO.md#113-while-a-transfer-is-still-in-progress)
+uses the same restart estimate with the full squared slope. At a
+hypothetical finite endpoint $H$, [`late_rise`](../APulso/BrocotRise.lean)
+locates rapid growth strictly inside the unforced lifetime, in
+$[H-1/(2N),H-1/N^2)$ for every sufficiently large $N$.
+
+At that instant choose a symmetric list of at most $N$ keys.
+[`late_responses`](../APulso/TailRise.lean) makes two comparisons.
+Erasing the list leaves a large positive weighted sum of nonlinear
+work among the remaining rows. Alternatively keep the list as
+observers. If the sum of the key lengths on it is at most $N$,
+there is a growing row outside it whose removal with its conjugate
+has almost all its signed effect elsewhere. The fraction to be
+missed is fixed before choosing the instant. Both comparisons
+recompute the equation at the same state after the indicated edit.
+
+The sign is important. In [`recoil`](../APulso/Recoil.lean) a growing
+pair depresses its donor's rate. The next row already changes
+velocity, but its squared amplitude separates only at second order.
+The remaining question is whether the late rise must also include
+one growing row helping another grow at that instant.
+
 Run `lake build APulso` to check the linked Lean modules.

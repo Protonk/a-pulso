@@ -1,4 +1,5 @@
 import APulso.PhaseDelay
+import APulso.RowGain
 import Toromi.LifetimeComparisonProjection
 
 /-! Opposite motion of the very first Brocot refinement, starting
@@ -69,28 +70,32 @@ private theorem drift_H (s : ℝ) : drift (triad s) H = -256 := by
   norm_num [l,PiLp.inner_apply,RCLike.inner_apply,Fin.sum_univ_three,Complex.real_smul,
     Matrix.cons_val_two,f,EuclideanSpace.norm_eq]
 
-private theorem drift_VW (s : ℝ) :
-    drift (triad s) V = -64 + 1024*s ∧
-    drift (triad s) W = -128*s^2 - 1024*s := by
+private theorem transport_law (s : ℝ) (j : ℤ) :
+    bilinear (triad s).val (triad s).val (key 1 1 j) 2 =
+      -Complex.I * ((1:ℕ) * (32:ℂ)) / 2 *
+        ((triad s).val (key 1 1 (j-1)) 2 + (triad s).val (key 1 1 (j+1)) 2) := by
   have b := (vertical s).nonlinear_eq (wind_plane one_pos 32)
   rw [show bilinear (wind one_pos 32).val (wind one_pos 32).val = 0 from
     Wave.cosine_bilinear _ _,sub_zero] at b
-  have law (j : ℤ) : bilinear (triad s).val (triad s).val (key 1 1 j) 2 =
-      -Complex.I * ((1:ℕ) * (32:ℂ)) / 2 *
-        ((triad s).val (key 1 1 (j-1)) 2 + (triad s).val (key 1 1 (j+1)) 2) := by
-    rw [b,wind_transport]
-    simp [wind_flat]
+  rw [b,wind_transport]
+  simp [wind_flat]
+
+private theorem triad_W (s : ℝ) : (triad s).val W = WithLp.toLp 2 ![(0:ℂ),0,8*s*Complex.I] := by
+  ext i
+  fin_cases i <;> norm_num [W,triad,rescale,datum,wind,addKick,Wave.cosine,Wave.harmonic,
+    Wave.rows,oblique,horizontal,key,Prod.ext_iff,Complex.real_smul,Matrix.cons_val_two]
+  ring
+
+private theorem drift_VW (s : ℝ) :
+    drift (triad s) V = -64 + 1024*s ∧
+    drift (triad s) W = -128*s^2 - 1024*s := by
   have v : (triad s).val V = WithLp.toLp 2 ![(0:ℂ),0,8] := by
     ext i
     fin_cases i <;> norm_num [V,triad,rescale,datum,wind,addKick,Wave.cosine,Wave.harmonic,
       Wave.rows,oblique,horizontal,key,Prod.ext_iff,Complex.real_smul,Matrix.cons_val_two]
-  have w : (triad s).val W = WithLp.toLp 2 ![(0:ℂ),0,8*s*Complex.I] := by
-    ext i
-    fin_cases i <;> norm_num [W,triad,rescale,datum,wind,addKick,Wave.cosine,Wave.harmonic,
-      Wave.rows,oblique,horizontal,key,Prod.ext_iff,Complex.real_smul,Matrix.cons_val_two]
-    ring
-  have p := law 0
-  have q := law 1
+  have w := triad_W s
+  have p := transport_law s 0
+  have q := transport_law s 1
   change bilinear _ _ V 2 = _ * ((triad s).val (key 1 1 (-1)) 2 + (triad s).val W 2) at p
   change bilinear _ _ W 2 = _ * ((triad s).val V 2 + (triad s).val (key 1 1 2) 2) at q
   rw [w,support s _ (by decide)] at p
@@ -101,6 +106,44 @@ private theorem drift_VW (s : ℝ) :
     PiLp.inner_apply,RCLike.inner_apply,Fin.sum_univ_three,Complex.real_smul,
     Matrix.cons_val_two,p,q]
   constructor <;> ring
+
+private theorem drift_gain (u : State) (k : Lattice) : drift u k = gain u k := by
+  rw [drift,vectorField,one_smul,inner_add_right,Complex.add_re,PeriodicStability.laplacian]
+  change (inner ℂ (u.val k) (((-(length k)^2 : ℝ) : ℂ) • u.val k)).re + _ = _
+  rw [inner_smul_right,Complex.re_ofReal_mul,
+    show (inner ℂ (u.val k) (u.val k)).re = ‖u.val k‖ ^ 2 from
+      inner_self_eq_norm_sq (𝕜 := ℂ) (u.val k)]
+  unfold gain rowWork
+  ring
+
+theorem triad_gains (s : ℝ) (k : Lattice) :
+    gain (triad s) k =
+      if k ∈ ({(0,1,0),-(0,1,0)} : Finset Lattice) then -256
+      else if k ∈ ({(1,0,0),-(1,0,0)} : Finset Lattice) then -64 + 1024*s
+      else if k ∈ ({(1,1,0),-(1,1,0)} : Finset Lattice) then -128*s^2 - 1024*s
+      else 0 := by
+  rw [← drift_gain]
+  obtain ⟨v,w⟩ := drift_VW s
+  by_cases h : k ∈ keys
+  · simp only [keys,Finset.mem_insert,Finset.mem_singleton] at h
+    rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;>
+      simp only [mirror,drift_H,v,w] <;> norm_num [H,V,W,Prod.ext_iff]
+  · rw [drift,support s k h,inner_zero_left,Complex.zero_re]
+    simp only [keys,H,V,W,Finset.mem_insert,Finset.mem_singleton,not_or] at h
+    simp at h
+    simp [h]
+
+theorem fresh_row (s : ℝ) :
+    (triad s).val (1,2,0) = 0 ∧
+    vectorField 1 (triad s).val (1,2,0) 2 = 128 * (s:ℂ) := by
+  have h := support s (1,2,0) (by decide)
+  refine ⟨h,?_⟩
+  have t := transport_law s 2
+  change bilinear _ _ (1,2,0) 2 = _ * ((triad s).val W 2 + (triad s).val (1,3,0) 2) at t
+  rw [triad_W, support s (1,3,0) (by decide)] at t
+  norm_num [vectorField,PeriodicStability.laplacian,h,t,Matrix.cons_val_two]
+  ring_nf
+  simp [Complex.I_sq]
 
 private theorem half_turn (z : ℝ) (h : Real.cos (z/2) = -1) (u : Real.sin (z/2) = 0) :
     cost 1 z = 16 := by
@@ -118,29 +161,46 @@ private theorem weights :
   norm_num [Brocot.weight,H,V,W,vector,Fin.sum_univ_three,Matrix.cons_val_two,p,n,z]
   ring
 
-private theorem opening_sum (s : ℝ) :
-    Brocot.transfer (Brocot.weight 1) (triad s) - Brocot.dissipation (Brocot.weight 1) (triad s) =
-      (16 / (2 * Real.pi)^2) * 2 * (-320 - 256*s^2 - 1024*s) := by
-  let w := Brocot.weight 1
+private theorem opening_sum (s : ℝ) (w : Lattice → ℝ) (r : ℝ)
+    (hw : w H = r ∧ w (-H) = r ∧ w V = r ∧ w (-V) = r ∧ w W = 2*r ∧ w (-W) = 2*r) :
+    Brocot.transfer w (triad s) - Brocot.dissipation w (triad s) =
+      r * 2 * (-320 - 256*s^2 - 1024*s) := by
   let u := triad s
   unfold Brocot.transfer Brocot.dissipation
   rw [tsum_eq_sum (s := keys) (fun k h => by simp [support s k h]),
     tsum_eq_sum (s := keys) (fun k h => by simp [support s k h]),← Finset.sum_sub_distrib]
   have row (k : Lattice) : w k * (inner ℂ (u.val k) (bilinear u.val u.val k)).re -
       w k * length k ^ 2 * ‖u.val k‖ ^ 2 = w k * drift u k := by
-    rw [drift,vectorField,one_smul,inner_add_right,Complex.add_re,PeriodicStability.laplacian]
-    change _ = w k * ((inner ℂ (u.val k) (((-(length k)^2 : ℝ) : ℂ) • u.val k)).re + _)
-    rw [inner_smul_right,Complex.re_ofReal_mul,
-      show (inner ℂ (u.val k) (u.val k)).re = ‖u.val k‖ ^ 2 from
-        inner_self_eq_norm_sq (𝕜 := ℂ) (u.val k)]
+    rw [drift_gain,gain,rowWork]
     ring
   apply Eq.trans (Finset.sum_congr rfl fun k _ => row k)
-  obtain ⟨a,b,c,d,e,f⟩ := weights
+  obtain ⟨a,b,c,d,e,f⟩ := hw
   obtain ⟨v,t⟩ := drift_VW s
   rw [keys,Finset.sum_insert (by decide),Finset.sum_insert (by decide),
     Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_pair (by decide)]
-  simp only [w,u,mirror,a,b,c,d,e,f,drift_H,v,t]
+  simp only [u,mirror,a,b,c,d,e,f,drift_H,v,t]
   ring
+
+theorem oblique_work : rowWork (triad (-1)) (1,1,0) = 1024 := by
+  have g := (drift_VW (-1)).2
+  have l : length W ^ 2 = 2 := by
+    norm_num [W,length,vector,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_three,Matrix.cons_val_two]
+  rw [drift_gain,gain,l,triad_W] at g
+  norm_num [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Matrix.cons_val_two] at g
+  change rowWork (triad (-1)) W = 1024
+  linarith
+
+/-- Even the full squared slope is rising at the launch used in the
+single-pair experiment. -/
+theorem launch_rise :
+    HasDerivWithinAt (fun t => slopeSize (PeriodicIVP.flow.value (triad (-1)) t))
+      1792 (Ici 0) 0 := by
+  apply (slope_rate (triad (-1)) ⟨le_rfl,PeriodicIVP.flow.positive _⟩).congr_deriv
+  have eq := opening_sum (-1) (fun k => length k ^ 2) 1 (by
+    norm_num [MildState.length_neg,H,V,W,length,vector,EuclideanSpace.real_norm_sq_eq,
+      Fin.sum_univ_three,Matrix.cons_val_two])
+  rw [PeriodicIVP.flow.initial,production,loss,eq]
+  norm_num
 
 /-- The velocities differ only by a sign on a conjugate pair. The first
 refinement starts by growing for s = −1 and shrinking for s = 1. -/
@@ -149,7 +209,7 @@ theorem root_rate (s : ℝ) :
       (4 * (16 / (2 * Real.pi)^2) * (-320 - 256*s^2 - 1024*s)) (Ici 0) 0 := by
   apply (meter_rate (weight_bounds 1) (triad s) le_rfl
     (PeriodicIVP.flow.positive _)).congr_deriv
-  rw [PeriodicIVP.flow.initial,opening_sum]
+  rw [PeriodicIVP.flow.initial,opening_sum _ _ _ weights]
   ring
 
 open Filter Topology in
