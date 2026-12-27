@@ -14,18 +14,18 @@ const icons = {
   push: "M3 11h14l-6-6 1.5-1.5L21 12l-8.5 8.5L11 19l6-6H3z"
 };
 const cues = {
-  cover: ["Two threads", "One line of particles, filmed in two flows."],
-  film: ["The excursion", "The films agree. We show them apart."],
+  cover: ["Two threads", "The lights mark a crest and a trough."],
+  film: ["The excursion", "The two threads trace the same curve."],
   home: ["The return", "Every tracer has come home."],
-  back: ["Rewind", "Put the two films together. Stop halfway."],
+  back: ["Rewind", "The film returns to the halfway point."],
   ready: ["At rest", "Both fluids are still. Both drives are active."],
   replay: ["The push", "The same sideways push. Each drive runs as before."],
-  stop: ["Switch-off", "Both drives are off. Watch the two lights on each thread."],
+  stop: ["Switch-off", "In blue, the light from the trough rises and the other falls."],
   coast: ["The coast", "Gold moves in its plane. Blue rises and falls."],
-  end: ["The exposure", "Try looking from above. Then turn the view."],
+  end: ["The exposure", "Gold is flat. The blue thread is still bent."],
   cut: ["Early cut", "The same push. This time the drives stop immediately."],
   early: ["The coast", "The two threads move together. Both keep their heights."],
-  together: ["The exposure", "Both keep their curve. In the first replay gold went flat."]
+  together: ["The exposure", "Both keep their heights. In the first replay gold went flat."]
 };
 
 function start(samples) {
@@ -116,21 +116,16 @@ function start(samples) {
     progress(slider);
     camera(now);
     const message = transition ? "Turning the view."
-      : state.run==="cut" && view==="side"
-      ? "The motion is straight toward or away from you. Try Oblique."
-      : state.run==="push" && (phase==="stop" || phase==="coast") && view==="above"
-      ? "The drives are off. The lights overlap from above. Try Side."
-      : !original() && elapsed===end() && view==="above"
-      ? "From above the two threads coincide. Try Side."
-      : (phase==="stop" || phase==="coast") && view!=="side"
-      ? "The drives are off. Choose Side to isolate the change in height."
-      : phase==="end" && view==="side" ? "Choose Oblique to see how far gold has moved."
+      : state.run==="cut" && view==="side" ? "Both threads move along the line of sight."
+      : !original() && view==="above" ? "From above the two threads coincide."
+      : view==="side" && (phase==="coast" || phase==="end")
+      ? "Gold moves along the line of sight. Blue also moves vertically."
       : cues[phase][1];
     setText($("#cue"),message);
-    let guide=cover ? "The same motion, shown twice. Drag to turn the preview." : "The two films are shown apart. Drag to turn the view.";
-    if (phase==="back") guide="The two views are coming together as we rewind to the push.";
-    else if (waiting) guide="The two films now coincide. The push changes velocity instantly.";
-    else if (!original() && !showReadings) guide="The two films now share one frame. Side looks along the push.";
+    let guide="The threads are shown apart.";
+    if (phase==="back") guide="The threads are coming together.";
+    else if (waiting) guide="The two threads now coincide.";
+    else if (!original() && !showReadings) guide="Gold moves along the stripes of its force, blue across them.";
     else if (showReadings) {
       const {blue,gold}=marks(samples,state.t,state.run);
       guide="Height of the original trough. Blue "+blue.toFixed(3)+" · Gold "+gold.toFixed(3)+".";
@@ -262,5 +257,5 @@ loadFilm().then(start).catch(error=>{
   canvas.hidden=true;
   $(".screen img").hidden=false;
   $(".shortcuts").hidden=true;
-  $("#guide").textContent="Still exposure. Reload for the interactive film, or read the experiment below.";
+  $("#guide").textContent="Still exposure. The interactive film is unavailable.";
 });

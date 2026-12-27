@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A pulso · What if we turned the force off?</title>
-  <meta name="description" content="Follow two material threads in a forced Navier–Stokes flow. Rewind, give both fluids the same push and watch what happens at switch-off. An experiment, a paper and a Lean library.">
-  <meta property="og:title" content="A pulso · Two threads">
+  <meta name="description" content="What happens to a forced Navier–Stokes flow when the force stops? A paper, a Lean library and two threads carried by the fluid.">
+  <meta property="og:title" content="A pulso">
   <meta property="og:description" content="What if we turned the force off?">
   <meta property="og:image" content="https://protonk.github.io/a-pulso/two-threads.png">
   <meta property="og:image:alt" content="Two exposures of the same excursion, one blue and one gold.">
@@ -34,10 +34,10 @@
       </div>
       <div class="screen">
         <img src="two-threads.png" alt="A crest and a trough traced by the same diagonal line in two flows, shown one above the other.">
-        <canvas hidden tabindex="0" role="img" aria-label="Blue and gold threads. Drag or use arrow keys to turn, plus and minus to zoom, Home to reset the camera."></canvas>
+        <canvas hidden tabindex="0" role="img" aria-label="Blue and gold threads. Dragging or the arrow keys rotate the view. Plus and minus zoom. Home resets the camera."></canvas>
       </div>
       <div class="transport tools">
-        <p id="cue" role="status">One line of particles, filmed in two flows.</p>
+        <p id="cue" role="status">The lights mark a crest and a trough.</p>
         <div class="track">
           <button id="play" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg><span>Play film</span></button>
           <div class="rail"><input type="range" id="clock" min="0" max="10000" step="25" value="0" aria-label="Scrub film"></div>
@@ -52,78 +52,69 @@
       </div>
     </div>
     <figcaption>
-      <span><b>Figure 1.</b> Two threads. <span id="guide">The first exposure shows the same motion twice, separated for comparison.</span></span>
+      <span><b>Figure 1.</b> Two threads, a numerical illustration. <span id="guide">The threads are shown apart.</span></span>
       <a href="#calculation">How it works</a>
     </figcaption>
-    <noscript>The still shows the first excursion. The interactive film needs JavaScript. The experiment is described below.</noscript>
+    <noscript>The still shows the first excursion. The interactive film needs JavaScript.</noscript>
   </figure>
 
   <article>
     <section id="threads">
-      <h2>0. The two threads</h2>
-      <p>Put a line of weightless tracers across the diagonal of a square. Raise a crest and lower a trough. Bring every tracer home. We have two ways of doing this, and even a perfect film of the line cannot tell them apart.</p>
-      <p>Stop halfway. Every particle in each fluid is at rest. The forces are still acting. Give both fluids the same sideways push and let each drive finish its original program.</p>
-      <p>The two drives have the same striped pattern, turned a quarter turn relative to one another. The push carries gold along its stripes and blue across its own. Turn both drives off at <i>t</i> = 1. Gold keeps moving in its plane. Blue rises in one place and falls in another.</p>
-      <p>Look from above. The two threads coincide again, point for point, for the whole replay. Look from the side. Gold seems to stand still after switch-off. Choose Oblique to see how far it travels. In this view even purely horizontal motion can move a light down the screen.</p>
+      <h2>0. Two threads</h2>
+      <p>One line of particles makes the same excursion in two flows. A crest rises, a trough falls and every particle comes home. Halfway through, both fluids are at rest. The forces are still acting.</p>
+      <p>At that instant we give both fluids the same sideways push. What difference does it make whether we turn the forces off then or let them finish their work?</p>
       <p class="links shortcuts" hidden><button data-jump="side">Side at switch-off</button> <button data-jump="above">View from above</button> <button data-jump="cut">Cut at the push</button></p>
       <details id="calculation">
-        <summary>Which particles are we watching?</summary>
-        <p>We draw one period of a line in a periodic fluid. There are no walls, free surface or gravity waves. The square lies in the horizontal plane. A particle labelled <i>r</i> starts at (<i>r</i>, <i>r</i>, 0). The two lights on each line mark the trough and crest at the instant of the push.</p>
-        <p>Write <i>P</i>(<i>t</i>) = −(8/5) sin<sup>4</sup>(π<i>t</i>) on [0, 1] and zero elsewhere. In blue the original vertical velocity is <i>P</i>′(<i>t</i>) cos <i>x</i>. In gold it is <i>P</i>′(<i>t</i>) cos <i>y</i>. On the diagonal the two agree. Before editing, every height is <i>P</i>(<i>t</i>) cos <i>r</i>.</p>
-        <p>At <i>s</i> = 1/2 add 4 cos <i>y</i> to the horizontal velocity in the <i>x</i> direction. The push changes velocity instantly. Positions stay continuous. In either version of the push, for <i>t</i> ≥ <i>s</i>,</p>
+        <summary>How the threads move</summary>
+        <p>The bright lines join the particles at the current instant. Fainter lines trace their past. The lights mark the particles at the crest and trough at the instant of the push.</p>
+        <p>A particle starts at (<i>r</i>, <i>r</i>, 0). With <i>P</i>(<i>t</i>) = −(8/5) sin<sup>4</sup>(π<i>t</i>) on [0, 1], the original vertical velocities are <i>P</i>′(<i>t</i>) cos <i>x</i> in blue and <i>P</i>′(<i>t</i>) cos <i>y</i> in gold. On the diagonal they agree.</p>
+        <p>At <i>s</i> = 1/2 the push adds 4 cos <i>y</i> to the velocity in the <i>x</i> direction. In both replays, for <i>t</i> ≥ <i>s</i>,</p>
         <p class="formula"><i>x</i> = <i>r</i> + 4(1 − e<sup><i>s</i>−<i>t</i></sup>) cos <i>r</i>, &emsp; <i>y</i> = <i>r</i>.</p>
-        <p>With the drives kept on until <i>t</i> = 1, each gold tracer keeps exactly the height history it had in the unedited film. The blue height requires solving a transport and heat equation. The film estimates that the original blue trough is already 0.293 above the plane at switch-off and is rising at 1.933 units per unit time. Its gold partner has horizontal speed 2.426, as does blue.</p>
-        <p>Cut the drives at the push instead. Both threads keep the curved shape in height that they had at the push. At the old finishing time their velocity fields are identical to the field in the first gold replay, though the threads have different shapes. Labels with cos <i>r</i> = 0 coincide in both.</p>
+        <p>The push carries gold along the stripes of its force and blue across them. Seen from above, the threads still coincide.</p>
+        <p class="links" id="reproduce"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py">Numerical calculation</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/playback.mjs">Playback check</a></p>
       </details>
     </section>
 
     <section id="paper">
       <h2>1. The paper</h2>
-      <p>Did the forced run reach the appointed time? If so, would the fluid keep a regular motion forever if we released it there?</p>
-      <p>At release take the current velocity as the initial state of a new, unforced motion. Its lifetime reading <i>G</i> is positive exactly when that motion lasts forever. When we keep the drives until <i>t</i> = 1, both fluids reach that time and both unforced futures are global. Their readings at 1 satisfy</p>
+      <p>A pulso studies the forced three-dimensional Navier–Stokes equation in a periodic box. Does the motion reach a chosen time? If so, what happens when we turn the force off there?</p>
+      <p>The velocity at that instant starts a new, unforced motion. <a href="https://protonk.github.io/toromi/">Toromi</a> assigns it a number <i>G</i> between zero and one. It is positive exactly when the unforced strong solution lasts forever.</p>
+      <p>In the film, if we turn the forces off at the push, the threads move together and keep their heights. If we let the forces run to <i>t</i> = 1, both fluids reach that time. Gold is moving horizontally. In blue, the particle that occupied the trough is rising. We prove that the readings at time 1 satisfy</p>
       <p class="formula">0 &lt; <i>G</i><sub>blue</sub> &lt; <i>G</i><sub>gold</sub> = e<sup>−8/e</sup>.</p>
-      <p>Cut at the push instead. Both fluids now start their coast with the same shear. Their common reading is e<sup>−8</sup> just after the push and e<sup>−8/e</sup> at <i>t</i> = 1. At that time the velocity agrees with the first gold replay. The height of the original trough still differs by 8/5.</p>
-      <p>Start with §1 for the proof, §2 for a guide to the film and library, or §3 to reproduce the experiment. Each step of the proof has its own page. In §1.9 the two lights lead to a further question. If the velocities agree forever after release, how far apart can the particles be?</p>
+      <p>The paper gives conditions for reaching a chosen time and bounds on how much an earlier push can change <i>G</i>. How much of the flow’s history would we need to keep to answer the switch-off question again if we changed any one push?</p>
       <p class="citation"><cite>A pulso: What if we turned the force off?</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf">PDF</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">Manuscript</a></p>
     </section>
 
     <section id="library">
       <h2>2. The library</h2>
-      <p>A pulso uses <a href="https://protonk.github.io/toromi/">Toromi</a> for the unforced motion. In Lean the comparison starts with a global horizontal flow independent of height. Adding a nonzero vertical velocity that is also independent of height strictly lowers its fresh reading.</p>
+      <p>The <a href="https://github.com/Protonk/a-pulso/tree/main/APulso">Lean library</a> builds on Toromi’s theory of unforced motion. One example from §1.9 of the paper concerns the two replays of the gold thread.</p>
+      <p>In one replay the force runs to <i>t</i> = 1. In the other it stops at the push. From time 1 onward the two velocity fields agree everywhere. Yet the particle that occupied the trough (label 0) is 8/5 units higher in the first replay.</p>
       <pre><code>import APulso
 
-#check APulso.Thread.markers
-#check APulso.Thread.marked_window
-#check APulso.Thread.marked_coast
-#check APulso.Thread.height_mirror
-#check APulso.Nine.four_center
-#check APulso.Thread.profile_opposite
-#check APulso.Thread.terminal_tests
-#check APulso.Thread.early_readings
-#check APulso.Thread.same_velocity</code></pre>
-      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadMarkers.lean">theorems for the lights</a> follow the very particles that occupied the trough and crest. At switch-off the blue trough rises faster than one unit per unit time. The crest falls faster than one. These bounds hold on an open interval around switch-off. The proof accounts for every Fourier row. It gives no specific duration for the interval.</p>
-      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/TwoThreads.lean">reflection</a> pairs each label <i>r</i> with π − <i>r</i> throughout the replay. They have opposite heights and opposite vertical speeds, so half the labels determine the thread.</p>
-      <p>Could every light on the line miss the motion? For this family, all vertical speeds on the line vanish exactly when the whole velocity field has returned to the horizontal shear. The same condition characterizes equality with the shear’s fresh <i>G</i>. A <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadSeparation.lean">single signed Fourier coefficient</a> rules out that return here.</p>
-      <p>The <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadLabels.lean">last statement</a> compares the two gold replays. From the old finishing time onward, even the complete velocities agree.</p>
-      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements by proof step</a></p>
+open APulso.Thread
+
+example (t : ℝ) (h : 1 ≤ t) :
+    goldFlow t = earlyFlow t ∧
+    gold 0 t 2 - early 0 t 2 = 8/5 := by
+  obtain ⟨_, _, hLate, hEarly⟩ :=
+    different_heights 0 h
+  refine ⟨same_velocity h, ?_⟩
+  simp [hLate, hEarly]</code></pre>
+      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/APulso/ThreadLabels.lean#L101-L112">Proofs for the gold thread</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements in paper order</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a></p>
     </section>
 
-    <section id="reproduce">
-      <h2>3. Reproduce the exposure</h2>
-      <p>The figure is a numerical illustration. It follows 961 labels to <i>t</i> = 5. The bright edge follows the particles. Fainter ink records earlier positions. The shutter opens afresh when the drives turn off. Lower Exposure to keep only the most recent part of the trail. At zero you see the current positions alone.</p>
-      <p>The calculation retains transverse Fourier indices −16 through 16. Doubling the sampling rate and increasing the cutoff to 24 changed the computed heights by less than 2 × 10<sup>−9</sup> at the shared samples. For playback each stored height comes with its vertical speed. The adjoining curves use that same speed, including at switch-off. At the sampled times, playback changed heights by less than 10<sup>−6</sup> and vertical speeds by less than 0.0002 in model units.</p>
-      <p>Try a label away from the lights. At <i>r</i> = −5π/24 the computed blue height goes from 0.080 at <i>t</i> = 1 to −0.208 at 2.5 and back to −0.118 at 5. This particle reverses direction during the coast.</p>
-      <p>From the repository root, with <code>uv</code> installed, run</p>
-      <pre class="shell"><code>uv run --script examples/two_threads/build.py</code></pre>
-      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py">Numerical experiment</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/playback.mjs">Playback check</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/site/threads.js">Drawing</a></p>
+    <section id="freeboard">
+      <h2>3. Play</h2>
+      <p><a href="freeboard/">Freeboard</a> is a swimming pool with its own <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">free-surface model</a>. Can two strokes send water over the edge if neither stroke would do it alone?</p>
     </section>
   </article>
 </main>
 <footer>
-  <a href="https://github.com/Protonk/a-pulso">Source</a>
+  <a href="https://github.com/Protonk/a-pulso">A pulso on GitHub</a>
   <a href="https://github.com/Protonk/a-pulso/tree/main/APulso">Lean library</a>
   <a href="paper/A-PULSO.pdf">Paper</a>
-  <a href="#film">Back to the film</a>
+  <a href="#film">Two threads</a>
+  <a href="freeboard/">Freeboard</a>
 </footer>
 </body>
 </html>
