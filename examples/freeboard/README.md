@@ -45,23 +45,75 @@ including a crest above the resting hit plane, at desktop and phone sizes.
 
 ## What would a depth average miss?
 
-Run `node examples/freeboard/layers.mjs`. The experiment replays the
-1.35 s pair twice. At 1.675 s both strokes have finished and no water has
-escaped. In the second pool it interchanges the upper and lower currents
-in every cell. This edit preserves surface height, total horizontal
-momentum and kinetic energy cell by cell. There is no further push.
+Run `node examples/freeboard/layers.mjs`. Stop the 1.35 s pair at
+1.675 s. Both strokes have finished. No water has escaped. Make three
+copies with the **same height and depth-averaged velocity in every cell**.
+There is no further push.
 
-| Currents at 1.675 s | Escaped by 3.5 s (L) |
-| --- | ---: |
-| Kept | 7.591 |
-| Interchanged | 6.745 |
+1. **Keep** both currents.
+2. **Swap** the two layer averages. This preserves the sum of the two
+   layers’ kinetic energies. It changes the energy of the continuous
+   cosine profile reconstructed from those averages.
+3. **Reflect** both current vectors across the line of their mean.
+   Where the mean vanishes, reverse both. This preserves both energies.
+   It even preserves the [speed at every depth](../Water/README.md)
+   in each column, while changing directions.
 
-The surface and bed have different boundary conditions. In the
-[fixed-depth step](../Water/README.md) the mean after any positive
-interval depends on which current was on top. Lean proves this for the
-isolated step. The spill comparison is a numerical experiment with the
-whole pool. Interchanging layers is an edit to the model state, outside
-the ordinary hand controls.
+| At release | Two-layer kinetic energy | Profile kinetic energy | Escaped by 3.5 s (L) |
+| --- | ---: | ---: | ---: |
+| Keep | 2.1554 | 2.3253 | 7.591 |
+| Swap | 2.1554 | 2.6730 | 6.745 |
+| Reflect | 2.1554 | 2.3253 | 7.492 |
+
+The two energy columns use unit density. The first assigns a constant
+velocity to each half. The second integrates the squared speed of the
+two cosines through the depth, with the same factor of one half.
+
+**When does the difference first appear?** After the swap the mean
+momenta differ on the first tick, the heights on the second. The rim
+is still dry. Horizontal transport treats the layers symmetrically
+under a swap. Vertical mixing distinguishes the bed from the surface.
+With mixing disabled at release the original and swapped pools still
+agree in height and mean momentum at 1.9 s. They eventually spill 9.093
+and 9.094 L by 3.5 s. Overflow itself distinguishes the upper layer.
+
+Reflection can change horizontal momentum transport directly. For
+example, the flux depends on products of velocity components, even
+at fixed speed. The reflected pool spills 9.001 L with mixing disabled.
+
+**Which way does it go?** Try the same 0.32 s strokes from (3, 4) to
+(4, 1) and back, starting the return at 0.95 s. At 1.275 s the rim is
+dry. Both edits now *increase* the spill, from 2.457 L to 2.508 L
+for the swap and 2.549 L for the reflection.
+
+These edits are experiments on the solver state. A hand on the screen
+cannot simply exchange the layers. The glints can also reveal differences
+in surface velocity that the height and depth average miss.
+
+## How much does the timing tell us?
+
+Run `node examples/freeboard/compare.mjs`. Give the hand a uniform push
+through the depth and keep one current per cell. Fit its damping rate at
+rest to the original 1.35 s spill, then leave that rate fixed.
+
+| Position along pool (m) | Delay (s) | Two layers (L) | One current (L) |
+| ---: | ---: | ---: | ---: |
+| 5 | 1.25 | 5.673 | 5.449 |
+| 5 | 1.35 | 7.591 | 7.591 |
+| 5 | 1.45 | 5.059 | 5.124 |
+| 2.5 | 1.35 | 18.738 | 19.821 |
+
+One rate (0.15877 per second) captures much of the timing at the centre.
+Move the same gestures halfway to the end wall and the predictions
+differ by over a litre. The gestures agree across models. The hand
+responds to the water, so the delivered impulses can differ.
+
+The absolute amounts are sensitive to the numerical scheme. On the
+same 192 × 96 grid, running the central pair with physics ticks of
+1/120, 1/240 and 1/480 s gives 7.591, 2.918 and 1.605 L in the two-layer
+pool. This changes both the input sampling and the fluid steps. Changing
+the display frame rate leaves the browser’s physics tick at 1/120 s.
+The comparisons above concern that discrete pool.
 
 ## What moves
 
@@ -117,8 +169,8 @@ the ordinary hand controls.
 - **Picture.** The irregular 48 × 24 mesh samples depth bilinearly.
   Extra triangles at the walls sample every boundary cell. Contacts use
   the drawn surface. Triangle normals drive highlights and distort a first
-  pass of the tiles and ladder. Small glints follow the upper layer’s
-  velocity sampled at the vertices. Two short, overlapping traces estimate
+  pass of the tiles and ladder. Small glints use the cosine profile’s
+  surface velocity at the vertices. Two short, overlapping traces estimate
   their drift without storing particles or feeding back into the water.
   The extra glints and the thickness of
   the drawn ribbons are stylized. They contribute no water or momentum.
@@ -131,10 +183,12 @@ walls, outside the scope of the periodic lifetime theorems.
 ## Developer controls
 
 Append `?dev` to the page URL. In the console, `freeboard.inspect(x,y)`
-reports depth, mean velocity, the two layer velocities (`upper`, `lower`),
-local energy, pool energy relative to rest, shear energy,
+reports depth, mean velocity, the two layer averages (`upper`, `lower`),
+the reconstructed surface velocity (`surface`), local energy, pool
+energy relative to rest, shear energy,
 peak height, flux, inventory, tick and frame timing, impulse and work.
-Coordinates are metres from the far corner. Energy and work use unit density.
+Coordinates are metres from the far corner. Energy and work use the two
+layer averages and unit density.
 `freeboard.pool.boundary` holds m³/s by face, ordered far, right, near,
 left. Compare `?dev&mesh=alternate` and `?dev&mesh=grid` for coarser meshes.
 

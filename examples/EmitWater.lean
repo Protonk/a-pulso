@@ -37,6 +37,7 @@ def moduleText : String :=
     "// Freeboard",
     emit "clock" "rate, dt, h" (clock ⟨"rate"⟩ ⟨"dt"⟩ ⟨"h"⟩),
     emit "tilt" "" (tilt r),
+    emit "surfaceVelocity" "m, s" (surfaceVelocity ⟨"Math.PI"⟩ r m s),
     emit "slow" "t" (slow (call "exp") t),
     emit "fast" "t" (fast (call "exp") t),
     emit "middle" "a, b" (middle ⟨"a"⟩ ⟨"b"⟩),

@@ -1,6 +1,6 @@
 import { CREST, L, REST } from './dimensions.js';
 import {
-  clock, tilt, exchange, slow, fast, middle, crossWeight, meanStep, shearStep, flux, work as handWork,
+  clock, tilt as strokeTilt, exchange, slow, fast, middle, crossWeight, meanStep, shearStep, flux, work as handWork,
 } from '../motion.js';
 
 export const NX = 192, NY = 96, DX = L / NX, DT = 1 / 120, G = 9.81;
@@ -94,7 +94,8 @@ class Path {
 // One shared reserve. Neither lifting nor adding contacts buys extra work.
 // In a straight sweep the same two caps apply for its entire length.
 export class Hand {
-  constructor() {
+  constructor(tilt = strokeTilt) {
+    this.tilt = tilt;
     this.paths = [new Path(), new Path()];
     this.lastMotion = -Infinity;
     this.impulse = this.supplied = this.work = 0;
@@ -112,13 +113,14 @@ export class Hand {
 
     // Wait through normal gaps between pointer reports. Recharging
     // changes only what the next motion can do, never the water itself.
-    const recovered = DT * (t - this.lastMotion > .075 ? 7 : 12 * this.turn);
+    const recovered = pool.tickSeconds * (t - this.lastMotion > .075 ? 7 : 12 * this.turn);
     this.impulse = max(0, this.impulse - recovered);
     this.supplied = max(0, this.supplied - recovered * 3.3 / 6.5);
   }
   push(pool, x, y, nx, ny, ds, speed) {
     if (this.impulse >= 6.5 || this.supplied >= 3.3) return;
     const { h, mx, my, sx, sy } = pool;
+    const { tilt } = this;
     const norm = 1 + tilt * tilt;
     const taper = min(1, (6.5 - this.impulse) / 2.3, (3.3 - this.supplied) / 1.3);
     // Small movements engage a fingertip. A fast stroke couples to
@@ -137,7 +139,7 @@ export class Hand {
         const along = (a * nx + b * ny) / reach, across = (a * ny - b * nx) / radius;
         const f = 1 - along * along - across * across;
         if (f <= 0) continue;
-        // Couple the hand through the slow cosine. Charge the change
+        // In the browser the hand follows the slow cosine. Charge the change
         // in both layers' kinetic energy, including the existing shear.
         const k = j * NX + i;
         const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
@@ -222,7 +224,11 @@ function maxSpeed(grid, alongX) {
 }
 
 export class Pool {
-  constructor(crest = CREST) {
+  // The browser and runoff use DT. A bare pool can take shorter ticks
+  // for comparisons at the same physical times.
+  constructor(crest = CREST, tickSeconds = DT) {
+    if (!(tickSeconds > 0 && tickSeconds <= DT)) throw new RangeError('Invalid physics tick');
+    this.tickSeconds = tickSeconds;
     this.crest = crest;
     this.h = array().fill(REST);
     this.mx = array();
@@ -233,7 +239,7 @@ export class Pool {
     this.hand = new Hand();
     this.tick = 0;
     this.speed = sqrt(G * REST);
-    this.dt = DT;
+    this.dt = tickSeconds;
     this.cfl = 0;
     this.flux = 0;
     this.boundary = new Float64Array(2 * (NX + NY));
@@ -241,7 +247,7 @@ export class Pool {
     this.out = null;
   }
   get time() {
-    return this.tick * DT;
+    return this.tick * this.tickSeconds;
   }
   height(x, y) {
     return this.sample(this.h, x, y);
@@ -254,10 +260,10 @@ export class Pool {
   }
   step() {
     const alongX = this.tick % 2 === 1;
-    this.hand.apply(this, this.time + DT);
+    this.hand.apply(this, this.time + this.tickSeconds);
     this.flux = this.cfl = 0;
     this.boundary.fill(0);
-    let remaining = DT;
+    let remaining = this.tickSeconds;
     while (remaining > 0) {
       const speed = maxSpeed(this, alongX);
       let dt = min(remaining, .76 * DX / speed);
@@ -299,8 +305,8 @@ export class Pool {
   send(side, j, dh, u, v, head) {
     const volume = dh * area;
     this.escaped += volume;
-    this.flux += volume / DT;
-    this.boundary[firstLane(side) + j] += volume / DT;
+    this.flux += volume / this.tickSeconds;
+    this.boundary[firstLane(side) + j] += volume / this.tickSeconds;
     if (this.out) this.out(side, j, volume, u, v, head);
   }
   overtop(dt) {

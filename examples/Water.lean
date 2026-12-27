@@ -22,6 +22,8 @@ def slow [Neg R] (exponential : R → R) (t : R) := exponential (-t)
 def fast [Neg R] [Mul R] [OfNat R 9] (exponential : R → R) (t : R) :=
   exponential (-9*t)
 def tilt [Sub R] [OfNat R 1] (rootTwo : R) := rootTwo - 1
+def surfaceVelocity [Sub R] [Add R] [Mul R] [Div R] [OfNat R 1] [OfNat R 2]
+    (pi rootTwo m s : R) := pi / 2 * (tilt rootTwo * m + rootTwo * s)
 def middle [Add R] [Div R] [OfNat R 2] (a b : R) := (a+b)/2
 def crossWeight [Sub R] [Mul R] [Div R] [OfNat R 4] (rootTwo a b : R) :=
   (a-b)*rootTwo/4
@@ -35,7 +37,7 @@ def exchange [Sub R] [Div R] (absolute : R → R) (h m s excess : R) :=
   (h*s - excess*m)/(h + absolute excess)
 end Pool
 
-open APulso Real Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
+open APulso Real Toromi Toromi.TorusSeries Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 noncomputable section
 
 theorem tracks (r t : ℝ) :
@@ -45,6 +47,45 @@ theorem tracks (r t : ℝ) :
 
 theorem height (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) :
     Thread.P t = lift sin π t := Set.indicator_of_mem ht _
+
+/-- Recover the velocity component at the free surface from the two moments. -/
+theorem surface_eq (a b : ℝ) :
+    surfaceVelocity π (√2) (Column.moments a b).1 (Column.moments a b).2 =
+      (velocity (Column.profile a b).val 2 ![0, 0, 0]).re := by
+  rw [Column.read_profile, Column.moments_eq]
+  simp [angle, Fin.sum_univ_three, surfaceVelocity, tilt]
+  have root : (√2)^2 = 2 := sq_sqrt (by norm_num)
+  field_simp
+  ring_nf
+  rw [root]
+  ring
+
+/-- At every height and later time in the isolated column, the velocity is
+a linear combination of the initial moments. The coefficients are common
+to both horizontal components, independent of the initial current. -/
+theorem sample_linear (z : Point) (t : ℝ) (ht : 0 ≤ t) :
+    ∃ A B : ℝ, ∀ a b : ℝ,
+      (velocity (PeriodicIVP.flow.value (Column.profile a b) t).val 2 z).re =
+        A * (Column.moments a b).1 + B * (Column.moments a b).2 := by
+  let l := exp (-t) * cos (angle Nine.xMode.k z)
+  let r := exp (-9*t) * cos (angle Column.third.k z)
+  let v := √2 / 4 * (l + 3*r)
+  refine ⟨π/2 * (l - (√2 - 1)*v), π/2 * v, fun a b => ?_⟩
+  rw [(Column.coast a b t ht).2, Column.read_profile, Column.moments_eq]
+  have root : (√2)^2 = 2 := sq_sqrt (by norm_num)
+  dsimp [v, l, r]
+  field_simp
+  ring_nf
+  rw [root]
+  ring
+
+/-- Reflect the contrast in the mean direction. This fixes the mean and the
+speed of every linear combination of the mean and the contrast. -/
+theorem reflected_speed (x y p q c a b : ℝ)
+    (axis : c * (x^2 + y^2) = 2 * (x*p + y*q)) :
+    (a*x + b*(c*x - p))^2 + (a*y + b*(c*y - q))^2 =
+      (a*x + b*p)^2 + (a*y + b*q)^2 := by
+  linear_combination (2*a*b + b^2*c) * axis
 
 def step (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   let a := slow exp t
@@ -67,10 +108,15 @@ theorem column (a b t : ℝ) (ht : 0 ≤ t) :
   apply Prod.ext <;> simp only [step, middle, crossWeight, meanStep, shearStep] <;>
     ring_nf <;> rw [e] <;> ring
 
-/-- No restriction on the current in either half is needed to use the formula. -/
-theorem spans (m s : ℝ) : ∃ a b, Column.moments a b = (m,s) := by
+/-- Recover the two cosine amplitudes from the velocity moments. -/
+def amplitudes (m s : ℝ) : ℝ × ℝ :=
   let y := √2 / 4 * (s - (√2 - 1) * m)
-  refine ⟨π/2 * (m+y), 3*π/2 * y, ?_⟩
+  (π/2 * (m+y), 3*π/2 * y)
+
+theorem read_amplitudes (m s : ℝ) :
+    Column.moments (amplitudes m s).1 (amplitudes m s).2 = (m,s) := by
+  let y := √2 / 4 * (s - (√2 - 1) * m)
+  change Column.moments (π/2 * (m+y)) (3*π/2 * y) = _
   rw [Column.moments_eq]
   have e : (√2)^2 = 2 := sq_sqrt (by norm_num)
   have z : √2 * (√2 + √2) = 4 := by nlinarith
@@ -83,6 +129,30 @@ theorem spans (m s : ℝ) : ∃ a b, Column.moments a b = (m,s) := by
   have b : 2 / (3 * π) * (3 * π / 2) = 1 := by field_simp
   simp only [a, b, one_mul, add_sub_cancel_right]
   exact Prod.ext rfl r
+
+/-- No restriction on the current in either half is needed to use the formula. -/
+theorem spans (m s : ℝ) : ∃ a b, Column.moments a b = (m,s) :=
+  ⟨_, _, read_amplitudes m s⟩
+
+/-- Read a single component of the isolated column. Here m and s are
+velocity moments, after dividing out the depth. -/
+def columnVelocity (t : ℝ) (z : Point) (m s : ℝ) :=
+  let ab := amplitudes m s
+  (velocity (PeriodicIVP.flow.value (Column.profile ab.1 ab.2) t).val 2 z).re
+
+/-- Reflect the initial contrast across the initial mean. The speed agrees
+pointwise throughout the two componentwise coasts. -/
+theorem reflected_column (x y p q c : ℝ)
+    (axis : c * (x^2 + y^2) = 2 * (x*p + y*q)) (t : ℝ) (ht : 0 ≤ t) (z : Point) :
+    columnVelocity t z x (c*x - p) ^ 2 + columnVelocity t z y (c*y - q) ^ 2 =
+      columnVelocity t z x p ^ 2 + columnVelocity t z y q ^ 2 := by
+  obtain ⟨A, B, read⟩ := sample_linear z t ht
+  have sample (m s : ℝ) : columnVelocity t z m s = A*m + B*s := by
+    unfold columnVelocity
+    dsimp only
+    rw [read, read_amplitudes]
+  simp only [sample]
+  exact reflected_speed x y p q c A B axis
 
 /-- The browser stores momenta. At any positive depth, realize its entire
 mixing step by measuring a single attained, unforced Navier–Stokes motion.

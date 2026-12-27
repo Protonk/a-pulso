@@ -6,6 +6,7 @@ export const drift = (t) => ((-4) * Math.expm1(((1 / 2) - t)));
 // Freeboard
 export const clock = (rate, dt, h) => ((rate * dt) / (h * h));
 export const tilt = (Math.SQRT2 - 1);
+export const surfaceVelocity = (m, s) => ((Math.PI / 2) * (((Math.SQRT2 - 1) * m) + (Math.SQRT2 * s)));
 export const slow = (t) => Math.exp((-t));
 export const fast = (t) => Math.exp(((-9) * t));
 export const middle = (a, b) => ((a + b) / 2);

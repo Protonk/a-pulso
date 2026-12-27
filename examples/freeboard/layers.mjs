@@ -1,10 +1,10 @@
-// The pool at release, with its two layers kept or interchanged.
+// The pool at release, with its two layers kept, interchanged or reflected.
 // Run with node examples/freeboard/layers.mjs from the repository root.
 import assert from 'node:assert/strict';
-import { DT, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
+import { DT, DX, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
 import { REST, DROP } from '../../site/freeboard/dimensions.js';
 import { Runoff } from '../../site/freeboard/runoff.js';
-import { exchange, flux } from '../../site/motion.js';
+import { exchange, flux, surfaceVelocity } from '../../site/motion.js';
 
 function near(a, b, tolerance = 1e-12) {
   assert.ok(Math.abs(a - b) < tolerance, `${a} vs ${b}`);
@@ -33,6 +33,8 @@ column.mix(.375);
 assert.ok(column.inspect().energy < initial && column.mx[2] > 0);
 for (const [i, a, b] of [[0, 1, 0], [1, .3, -.9], [2, 1, 3]]) {
   const [x, dx] = moments(column.h[i], a, b, .5), [y, dy] = moments(column.h[i], b, a, .5);
+  const h = column.h[i], t = .09 * (REST / h) ** 2 * .5;
+  near(surfaceVelocity(x/h, dx/h), a * Math.exp(-t) + b * Math.exp(-9*t));
   near(column.mx[i], x); near(column.sx[i], dx);
   near(column.my[i], y); near(column.sy[i], dy);
 }
@@ -55,31 +57,121 @@ const spill = new Runoff();
 spill.emit(0, 0, 0, .001, .42, -.1, .07);
 near(spill.exit[0] ** 2, .42 ** 2 + 2 * G * DROP);
 
-// Give the same two strokes and end both contacts before the intervention.
-function release() {
+// End both strokes before the experiment. Everyone starts with a copy of
+// the same five fields, at the same tick (the sweep order alternates).
+function release(x, toX, delay) {
   const pool = new Pool();
-  pool.hand.feed(0, 5, 4, true);
-  pool.hand.feed(.32, 5, 1);
-  pool.hand.feed(1.35, 5, 1, true);
-  pool.hand.feed(1.67, 5, 4);
-  while (pool.tick < 201) pool.step();
+  pool.hand.feed(0, x, 4, true);
+  pool.hand.feed(.32, toX, 1);
+  pool.hand.feed(delay, toX, 1, true);
+  pool.hand.feed(delay + .32, x, 4);
+  while (pool.tick < Math.round((delay + .325) / DT)) pool.step();
   assert.equal(pool.escaped, 0);
   return pool;
 }
-const kept = release(), swapped = release();
-for (let k = 0; k < NX * NY; k++) {
-  swapped.sx[k] *= -1;
-  swapped.sy[k] *= -1;
+
+function copy(pool) {
+  const other = new Pool();
+  other.tick = pool.tick;
+  for (const key of ['h', 'mx', 'my', 'sx', 'sy']) other[key].set(pool[key]);
+  return other;
 }
-for (const key of ['h', 'mx', 'my']) assert.deepEqual(swapped[key], kept[key]);
-assert.deepEqual(swapped.inspect(), kept.inspect());
-const spent = kept.hand.totalImpulse;
-const releaseTime = kept.time;
-for (const p of [kept, swapped]) {
-  while (p.tick * DT < 3.5) p.step();
-  assert.equal(p.hand.totalImpulse, spent);
+
+// Invert the moments for the depth-scaled coefficients ha, hb. The mean
+// square of a cos z + b cos 3z over 0 ≤ z ≤ π/2 is (a²+b²)/2.
+function profileKinetic(pool) {
+  function square(m, s) {
+    const y = Math.SQRT2 / 4 * (s - (Math.SQRT2 - 1) * m);
+    return (Math.PI / 2) ** 2 * ((m + y) ** 2 + 9 * y ** 2);
+  }
+  let total = 0;
+  for (let k = 0; k < NX * NY; k++) {
+    total += (square(pool.mx[k], pool.sx[k]) + square(pool.my[k], pool.sy[k])) / pool.h[k];
+  }
+  return total * DX * DX / 4;
 }
-const litres = [kept, swapped].map(p => 1000 * p.escaped);
-assert.ok(litres[0] > litres[1] + .5 && litres[1] > 6);
-console.log('Same depth, mean velocity and energy at', releaseTime, 's.');
-console.log('Litres over the rim by 3.5 s. Kept', litres[0].toFixed(3), 'Swapped', litres[1].toFixed(3));
+
+function layerKinetic(pool) {
+  let total = 0;
+  for (let k = 0; k < NX * NY; k++) {
+    total += (pool.mx[k] ** 2 + pool.my[k] ** 2 + pool.sx[k] ** 2 + pool.sy[k] ** 2) / pool.h[k];
+  }
+  return total * DX * DX / 2;
+}
+
+function litres(pool) {
+  const spent = pool.hand.totalImpulse;
+  while (pool.time < 3.5) pool.step();
+  assert.equal(pool.hand.totalImpulse, spent);
+  return 1000 * pool.escaped;
+}
+
+// Check the sequence before either rim gets wet. Run the same three
+// releases with vertical mixing removed only after the edit.
+function controls(pools) {
+  const without = pools.map(copy);
+  for (const p of without) p.mix = () => {};
+  const [kept, swapped] = pools.map(copy);
+  kept.step();
+  swapped.step();
+  assert.deepEqual(kept.h, swapped.h);
+  assert.ok(kept.my.some((m, k) => Math.abs(m - swapped.my[k]) > .0005));
+  kept.step();
+  swapped.step();
+  assert.ok(kept.h.some((h, k) => Math.abs(h - swapped.h[k]) > 1e-5));
+  assert.equal(kept.escaped + swapped.escaped, 0);
+
+  const [a, b] = without;
+  while (a.time < 1.9) {
+    a.step();
+    b.step();
+    for (const key of ['h', 'mx', 'my']) assert.deepEqual(a[key], b[key]);
+  }
+  assert.equal(a.escaped + b.escaped, 0);
+  const spill = without.map(litres);
+  assert.ok(Math.abs(spill[0] - spill[1]) < .002 && spill[0] - spill[2] > .08);
+  console.log('Litres without mixing after release', spill.map(n => n.toFixed(3)).join('  '));
+}
+
+function experiment(kept, checkControls = false) {
+  const swapped = copy(kept), reflected = copy(kept);
+  for (let k = 0; k < NX * NY; k++) {
+    swapped.sx[k] *= -1;
+    swapped.sy[k] *= -1;
+
+    // Reflect the contrast in the line of the mean. At zero mean negate it.
+    // This also preserves the speed at every depth (Water.reflected_speed).
+    const x = kept.mx[k], y = kept.my[k], p = kept.sx[k], q = kept.sy[k];
+    const norm = x*x + y*y, dot = x*p + y*q;
+    const c = norm === 0 ? 0 : 2 * dot / norm;
+    const r = c*x - p, s = c*y - q;
+    near(r*r + s*s, p*p + q*q);
+    near(x*r + y*s, dot);
+    reflected.sx[k] = r;
+    reflected.sy[k] = s;
+  }
+  const pools = [kept, swapped, reflected];
+  for (const pool of [swapped, reflected]) {
+    for (const key of ['h', 'mx', 'my']) assert.deepEqual(pool[key], kept[key]);
+    near(layerKinetic(pool), layerKinetic(kept));
+  }
+  const profiles = pools.map(profileKinetic);
+  near(profiles[2], profiles[0]);
+  console.log('Same depth, mean velocity and two-layer kinetic energy at', kept.time, 's.');
+  console.log('Kept, swapped, reflected');
+  console.log('Layer kinetic energies at release', pools.map(p => layerKinetic(p).toFixed(4)).join('  '));
+  console.log('Profile kinetic energies at release', profiles.map(n => n.toFixed(4)).join('  '));
+  if (checkControls) controls(pools);
+  const spill = pools.map(litres);
+  console.log('Litres over the rim by 3.5 s', spill.map(n => n.toFixed(3)).join('  '));
+  return { profiles, spill };
+}
+
+const a = experiment(release(5, 5, 1.35), true);
+assert.ok(a.profiles[1] > a.profiles[0] + .3);
+assert.ok(a.spill[0] > a.spill[1] + .5 && a.spill[1] > 6);
+assert.ok(a.spill[0] > a.spill[2] + .05);
+
+// Both comparisons reverse on a slant.
+const b = experiment(release(3, 4, .95));
+assert.ok(b.spill[1] > b.spill[0] + .04 && b.spill[2] > b.spill[0] + .08);

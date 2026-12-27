@@ -193,25 +193,31 @@ atRest.h.fill(REST + .18);
 const raisedMesh = drawSurface(4, atRest);
 assert.ok(Math.abs(waterHeight(raisedMesh, 5, 2.5, 0, 0) - (REST + .18)) < 1e-6);
 
-// Current attributes are the upper-layer velocity, retaining its spatial
-// variation even when the mean flow is small.
+// Prescribe a cos z + b cos 3z. The actual surface value is a + b, even
+// when it has the opposite sign from the average over the upper half.
 const currents = new Pool();
+const currentX = new Float64Array(NX * NY), currentY = new Float64Array(NX * NY);
+function setProfile(k, m, s, face, a, b) {
+  const h = currents.h[k];
+  m[k] = h * 2 / Math.PI * (a - b / 3);
+  s[k] = h * 2 * Math.SQRT2 / Math.PI * (a + b / 3) - m[k];
+  face[k] = h * (a + b);
+}
 for (let j = 0; j < NY; j++) {
   for (let i = 0; i < NX; i++) {
     const k = j * NX + i, x = (i + .5) * DX, y = (j + .5) * DX;
-    currents.mx[k] = currents.h[k] * (.12 * x - .04 * y);
-    currents.sx[k] = currents.h[k] * (.03 + .05 * x);
-    currents.my[k] = currents.h[k] * (.03 * x + .08 * y);
-    currents.sy[k] = currents.h[k] * (-.02 + .04 * y);
+    currents.h[k] += .02 * y;
+    setProfile(k, currents.mx, currents.sx, currentX, .12 * x, .05 * x - .08 * y);
+    setProfile(k, currents.my, currents.sy, currentY, .5, -1);
   }
 }
+assert.ok(currents.my[0] + currents.sy[0] > 0);
 const currentMesh = surface()(0, currents);
 const ux = currentMesh.filter((_, i) => i % 7 === 4);
 assert.ok(Math.min(...ux) < -.1 && Math.max(...ux) > 1.2);
 for (let i = 0; i < currentMesh.length; i += 7 * 37) {
-  const x = currentMesh[i], y = currentMesh[i + 1];
-  const expected = (currents.sample(currents.mx, x, y) + currents.sample(currents.sx, x, y)) /
-    currents.height(x, y);
-  assert.ok(Math.abs(currentMesh[i + 4] - expected) < 1e-5);
+  const x = currentMesh[i], y = currentMesh[i + 1], h = currents.height(x, y);
+  assert.ok(Math.abs(currentMesh[i + 4] - currents.sample(currentX, x, y) / h) < 1e-5);
+  assert.ok(Math.abs(currentMesh[i + 5] - currents.sample(currentY, x, y) / h) < 1e-5);
 }
-console.log('Rest and raised surface contact plus upper-layer current samples passed');
+console.log('Rest and raised surface contact plus reconstructed surface currents passed');

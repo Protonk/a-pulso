@@ -1,3 +1,4 @@
+import { surfaceVelocity } from '../motion.js';
 import { scene } from './view.js';
 import { World } from './runoff.js';
 import { advance, DT, DX, G, NX, NY } from './fluid.js';
@@ -163,6 +164,7 @@ if (debug) {
         h,
         u,
         v,
+        surface: [surfaceVelocity(u, du), surfaceVelocity(v, dv)],
         upper: [u + du, v + dv],
         lower: [u - du, v - dv],
         localEnergy: .5 * (h * (u * u + v * v + du * du + dv * dv) + G * (h - REST) ** 2),

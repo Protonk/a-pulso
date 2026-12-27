@@ -60,8 +60,31 @@ $$
 For $\tau>0$, $d>0$. At a common initial mean, the next mean distinguishes
 any two different contrasts (`Water.mean_detects`). This is an exact
 statement for the column. Small differences may disappear in floating
-point. The [layer experiment](../freeboard/layers.mjs) asks what happens
-when we reverse the contrast in the moving pool.
+point.
+
+The surface and the upper half can move in opposite directions.
+The glints use the current at the surface. From the same momenta,
+`Water.surface_eq` gives this component of the velocity.
+
+$
+a+b = \frac{\pi}{2h}\big((\sqrt{2}-1)m + \sqrt{2}\,s\big).
+$
+
+There is a stronger way to keep the speed fixed while editing the current.
+Write $M$ and $S$ for the two horizontal vectors with components $m$ and
+$s$. Reflect $S$ across the line of $M$, using $-S$ when $M=0$. At every
+depth and time along the isolated coast, the velocity has the form
+$(A M + B S)/h$ with common scalar coefficients (`Water.sample_linear`).
+Reflection fixes $M$ and preserves the length of each such combination
+(`Water.reflected_speed`). Applying this to the two horizontal components,
+`Water.reflected_column` gives **equal speed at every depth throughout
+the coast**. Whenever the edit changes the contrast, `Water.mean_detects`
+distinguishes the mean velocity vectors at any positive time.
+
+The [layer experiment](../freeboard/layers.mjs) compares that reflection
+with a swap in the moving pool. The swap sends $S$ to $-S$ everywhere.
+It preserves the sum of the two layers’ kinetic energies but can change
+the speed of the reconstructed profile.
 
 The fixed-depth calculation is one part of a
 [free-surface approximation](../freeboard/README.md). The walls, horizontal

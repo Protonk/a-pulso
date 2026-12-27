@@ -1,3 +1,4 @@
+import { surfaceVelocity } from '../motion.js';
 import { waterHeight } from './contact.js';
 import { NX, NY } from './fluid.js';
 import { waterfall } from './sheets.js';
@@ -74,8 +75,8 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
     for (const p of points) {
       const { x, y } = p;
       const depth = sim.height(x, y);
-      p.u = (sim.sample(sim.mx, x, y) + sim.sample(sim.sx, x, y)) / depth;
-      p.v = (sim.sample(sim.my, x, y) + sim.sample(sim.sy, x, y)) / depth;
+      p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
+      p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
       p.z = depth;
       p.foam = Math.min(.82, Math.max(0, (depth - REST - .235) * 4.5));
     }
