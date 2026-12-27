@@ -51,6 +51,26 @@ step the next one.
   `freeboard.replay` replaces the player. With a toy open it replaces
   only the toy.
 
+## Catch the return
+
+In [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys),
+`freeboard.toys.returnStroke(1.35)` plays two strokes from rest. The
+hand travels three metres in 0.32 seconds, then retraces its path.
+The delay is measured in seconds from the start of the first stroke.
+Each call opens a fresh replay. Escape returns to the parked pool.
+
+Pass a second argument to stop at a given time. This reads litres
+over the rim after 3.5 seconds in each trial.
+
+~~~js
+[.75, 1.35, 1.75].map(delay => {
+  const run = freeboard.toys.returnStroke(delay, 3.5)
+  const litres = 1000 * run.pool.escaped
+  run.close()
+  return litres
+})
+~~~
+
 ## Get the water to turn the hoop
 
 Start from rest. A paused run moves by the requested seconds rounded

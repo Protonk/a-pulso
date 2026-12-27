@@ -44,6 +44,18 @@ async function check() {
     assert.equal(await page.evaluate(() => typeof window.freeboard), 'undefined');
     await visit('?experiment');
     assert.ok(await page.evaluate(() => freeboard.experiment === freeboard.toys));
+    await visit('?toys&aa=0');
+    assert.deepEqual(await page.evaluate(() => {
+      const gl = document.querySelector('canvas').getContext('webgl2');
+      const t = freeboard.toys, home = freeboard.pool;
+      const litres = [.75, 1.35, 1.75].map(delay => {
+        const trial = t.returnStroke(delay, 3.5);
+        const lost = (1000 * trial.pool.escaped).toFixed(3);
+        trial.close();
+        return lost;
+      });
+      return [gl.getContextAttributes().antialias, gl.getError(), home === freeboard.pool, litres];
+    }), [false, 0, true, ['0.000', '7.591', '0.000']]);
     await visit('?toys');
     const result = await page.evaluate(() => {
       const f = freeboard, t = f.toys;

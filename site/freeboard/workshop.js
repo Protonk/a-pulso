@@ -171,6 +171,16 @@ export function workshop(host) {
     get current() { return current; },
     get lastError() { return lastError; },
     open, close, replay: host.replay,
+    // Both strokes are known at tick zero. Change only the date of the
+    // return, measured from the start of the first stroke.
+    returnStroke(delay = 1.35, seconds) {
+      const [x, y, end, dt] = kit.strokes.A;
+      if (!Number.isFinite(delay) || delay < dt) throw new RangeError('Return after the first stroke ends');
+      return host.replay([
+        [0, 0, x, y, true], [0, dt, x, end, false],
+        [0, delay, x, end, true], [0, delay + dt, x, y, false],
+      ], seconds);
+    },
     fork: (source = host.visible().pool) => kit.fork(source),
     show: source => install(() => ({}), { source, paused: true }, 'snapshot'),
     hoop({ source, paused, ...options } = {}) {
