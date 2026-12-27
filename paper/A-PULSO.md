@@ -5005,6 +5005,218 @@ intervals, even the sign of the answer distinguished the pair.
 Here it was a height difference after one tick. In §1.5.2 the
 bit came from comparing a lifetime reading with a threshold.
 
+### 2.11. Can one pool supply its own control?
+
+The test in §2.9 uses two copies of the same water. Could a
+second place in one pool tell us what would have happened at
+the first place without the test stroke?
+
+**A tempting choice.** At rest choose stations $(96,48)$ and
+$(36,48)$. Write $a=10/192$ metres for the cell width. In the
+second tick make a stroke at $1$ m/s along $+y$, with midpoint
+$(98.499a+0.768,48.5a)$. At this speed the transverse radius is
+$0.768$ metres. The hand just grazes column $98$ and misses both
+sets of five sensors in §2.8.
+Through tick two, even the depths and both means at **all five**
+sensors agree between stations. At the first station the hidden
+contrast is still zero.
+
+In tick three test the first station with proposal zero. The
+hand uses its minimum nonzero speed and reports the actual target.
+Use the second station's strip as the untouched reference. The
+calculation of §2.10 returns an interval from $-8.74$ to
+$-7.48$ mm/s, excluding the true value by a wide margin.
+Repeat tick three without the test. Even then the right end of
+the first strip gains about $4.7$ pm relative to the second.
+It came across an outer face from a column the sensors missed.
+
+**What makes a control valid?** Just before the sideways sweep
+let $P$ be the sum of three depths that would have arrived on
+the test strip without the stroke. Let $P'$ be the sum that
+arrived on the second strip. The tip in §2.9 changes the first
+sum to $P+\Delta$ and leaves the outer faces alone. Write
+$J$ and $J'$ for the respective left fluxes minus right fluxes.
+After the sweep the difference of the sums is exactly
+$$
+                  \Delta+(P-P')+\rho(J-J').
+$$
+Every transfer within either strip occurs once with each sign.
+Thus the necessary and sufficient condition is
+$$
+                         P+\rho J=P'+\rho J'.
+$$
+The two sums may even disagree if the fluxes make up the difference.
+Given bounds $\delta$ on $|P-P'|$ and $\phi$ on $|J-J'|$,
+increase the meter allowance $\eta$ in §2.9 by $\delta+\rho\phi$.
+
+Even at unit depth everywhere a change of normal momentum
+immediately outside the strip can change $J$. In the flux
+formula of §2.9 use $h=H=1$, take one momentum zero and switch
+the other from $1$ to $-1$. The smoothing term vanishes and
+the flux changes by one.
+
+The criterion still refers to $P$, which we cannot look up in
+a run where we made the stroke. The next experiment arranges
+the equality before we ask the question.
+
+### 2.12. Prepare a comparison in the water
+
+Start one pool at rest. During six ticks two contacts move from
+$y=2.7$ to $2.625$ at $x=4.75$ and $7.25$ respectively. Take
+stations $(91,49)$ and $(139,49)$. The translation is $48$ cells,
+exactly $2.5$ metres.
+
+**How much must agree?** In tick seven the $y$ sweep comes
+first. To get the three forward depths and the flux at each
+outer face for the $x$ sweep, we need five cells across.
+The first sweep needs the row on either side. So before the
+test we need agreement of depth and both layers of momentum
+on two $5\times3$ rectangles centred on the forward strips.
+
+A full tick without subdivision takes one nearest-neighbour
+sweep in each direction. The new state at one interior cell
+depends only on its old $3\times3$ neighbourhood, given the
+same time step and local hand action. Mixing acts at one cell.
+Work back six ticks. The rectangles we must prepare have sizes
+$$
+              (5+2\cdot6)\times(3+2\cdot6)=17\times15.
+$$
+Initially they agree. Each stroke misses the other rectangle.
+The shared reserve stays high enough to give the two contacts
+the same gain. Each tick uses one pair of sweeps. Induction, giving up one
+cell on each edge per tick, yields the required agreement.
+`Water.Mirror.six_ticks` states the induction with the local
+update hypothesis explicit. The program checks the geometry,
+reserves and clock.
+
+**Ask just one side.** From the first station's rounded depths
+and mean form the proposal of §2.8. In tick seven apply the test
+there alone. The second strip now supplies $P'$ and $J'$ of
+§2.11 with $P'=P$ and $J'=J$.
+
+~~~
+const single = lab.paired()
+console.log(single.asOfTick, single.receivedTick, single.record)
+~~~
+
+The sum falls by $7.2$ pm relative to the control, with a
+$0.36$ pm allowance. For the contrast at tick six the proposal
+was $-41.162$ mm/s. We obtain the interval $[-39.998,-39.861]$ mm/s
+rounded outwards. The audit gives $-39.924$ mm/s. No second run
+is needed to produce the interval.
+
+**Try a wider stroke.** At $x=5$ and $7.5$ with the same
+stations, moving down to $2.3$ brings the first contact into
+the second rectangle. The program refuses this preparation.
+Separation of the two stations alone would have missed the
+problem.
+
+### 2.13. What comes back from a spill?
+
+A packet leaves the pool. Some time later it lands on the ground.
+What can its landing tell us about the water that stayed behind?
+
+Follow one packet over one face in an unsplit tick, away from
+corners. Use velocities parallel to the rim. Let $b>0$ be the
+remaining depth, $0<\ell\le b$ the depth lost. Just before release
+write $P,S$ for the depth times the mean and contrast. The packet
+takes the upper velocity $v=(P+S)/(b+\ell)$. The upper layer
+receives water from below to equalise depths. The remaining
+velocities before mixing satisfy
+$$
+ m=\frac{P-\ell v}{b},\qquad
+ s=\frac{S+\ell(P-S)/(b+\ell)-\ell v}{b}
+   =r(v-m),\qquad r=\frac{b-\ell}{b+\ell}.
+$$
+
+**Which current can we recover?** At the end of the release tick
+the mixing step of §2.4 has given us
+$Y=(c+d)m+ds$ and $Z=dm+(c-d)s$. Measure the new mean $Y$.
+Eliminate $m$ to find the new contrast
+$$
+ Z=\frac{A Y+D r v}{B},\qquad
+ A=d-(c-d)r,\quad B=c+d-dr,\quad D=(c+d)(c-d)-d^2.
+$$
+Here $0\le r\le1$, so $B\ge c>0$, and $D=e^{-10\tau}$
+for local time $\tau$. The packet samples the upper layer before
+mixing. The second measurement comes from the surviving column
+after mixing.
+
+**Use what lands.** Keep the face and departure tick attached
+to the packet. Its signed displacement along the rim
+is $Tv$ in time $T$, including the fall. The centre of the receiving
+ground cell gives a displacement $x$ within $\xi$ of $Tv$.
+If the first tick of arrival is $N$ ticks after the departure
+label, take $t=(N-1/2)/120$, within $\omega<t$ of $T$.
+For $w=x/t$,
+$$
+ |v-w|\le\nu=\frac{\xi+|w|\omega}{t-\omega}
+$$
+since $T(v-w)=Tv-x+w(t-T)$. Let $y$ measure $Y$ within $\mu$.
+With the two depths known, substituting $y,w$ in the formula for
+$Z$ costs at most $(|A|\mu+Dr\nu)/B$. The bound on $Q$ in
+§2.10 now applies to common programs starting at the **end of
+the release tick**.
+
+The model labels a packet by face and tick at departure and
+tracks it until deposit. At a corner there can be two simultaneous
+exits. In a subdivided tick several releases can share a label.
+We exclude both cases and reject cells where the ground boundary
+could have clipped the displacement. An unlabelled puddle would
+leave us a different problem.
+
+### 2.14. A late answer about an earlier current
+
+**Discard both depths.** Suppose the journey takes at least
+$0.9$ seconds. The fall takes
+$\sqrt{2(1.46-0.016)/9.81}<0.55$ seconds. On the sloping rim
+the outward speed increases from $u$ to $u'\ge u$. The crossing
+takes $0.68/(u+u')>0.35$ seconds, so $u<1$ m/s.
+The head above the rim is $3u^2/(2\cdot9.81)<0.16$ metres.
+At most this depth spills. Thus $b\ge1.46$, $r\ge1/2$ and the
+mixing time $0.09(1.12/b)^2/120$ is at most $0.001$.
+
+In §2.13 the sign of $Z$ is now the sign of $v-KY$ with
+$K=-A/(Dr)$. Since $e^{-9\tau}\ge0.991$, the definitions in
+§2.4 give $0\le d\le0.0045$, $0.991\le c-d\le1$ and
+$0.99\le D\le1$. Hence $K=(c-d-d/r)/D$ differs from one by
+at most $0.02$. Use the sign of $w-y$ whenever
+$$
+ t-\omega\ge0.9,\qquad |w-y|>\nu+\mu+0.02(|y|+\mu).
+$$
+The right side bounds the error in replacing $v-KY$ by $w-y$,
+since $|Y|\le |y|+\mu$. Outside this test we reserve judgement.
+
+**Two dates.** Move from $(3,4)$ to $(4,1)$ in $0.32$ seconds.
+At $0.95$ seconds return in the same time. From then on the
+hand is still. Follow the water to five seconds.
+
+~~~
+const drops = lab.spill({signOnly: true}).readings
+console.log(drops.find(p => p.asOfTick === 275 &&
+  p.record.side === 3 && p.record.lane === 88))
+~~~
+
+With ten-centimetre cells, $1/120$ second ticks and means rounded
+to a millimetre per second, use half the respective spacings plus
+$10^{-12}$ in SI units as allowances.
+
+At lane 88 on the left rim the packet starts on the model clock
+at tick 274. The surviving mean is measured at tick 275. The
+packet lands at tick 427. The displacement between cell centres
+is $-0.059375$ metres and $t=152.5/120$ seconds. Thus $w-y$ is
+$59.28$ mm/s against an allowance of $42.26$ mm/s.
+
+The answer for tick 275 is positive. By tick 427 it is out of
+date. The audit finds $+24.86$ mm/s at the first date and
+$-2.03$ mm/s at the second.
+
+Of 292 packets the test decides 19 signs. In 16 of those cases
+the source has the opposite sign by arrival. Keeping both depths
+decides 24, with 21 reversals. These are numerical results.
+`Water.Spill.late_sign` proves the inference for a correctly
+labelled packet satisfying the stated laws and error bounds.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -5052,7 +5264,7 @@ play the local copy. The numerical calculation illustrates the
 movement. The speed inequalities concern the exact fluid.
 
 **Freeboard.** With Node 24 the following checks the JavaScript
-formulas against Lean and runs §§2.3–10. The last command takes
+formulas against Lean and runs §§2.3–14. The last command takes
 the longest. Each process changes the grid in memory alone.
 
 ~~~
@@ -5060,6 +5272,8 @@ lake env lean --run examples/EmitWater.lean
 node examples/freeboard/station.mjs
 node examples/freeboard/exterior.mjs
 node examples/freeboard/touch.mjs
+node examples/freeboard/paired.mjs
+node examples/freeboard/spill.mjs
 for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
 ~~~
 
@@ -5098,6 +5312,6 @@ figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
 accompany the first experiment of §1.9.
 The [Freeboard solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and [station experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.3–10.
+supply the numerical examples in §§2.3–14.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

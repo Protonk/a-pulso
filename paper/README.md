@@ -85,6 +85,15 @@ contrast and the common-program payoff. The Lean calculation is conditional
 on these inputs. [Certificates.lean](../APulso/Certificates.lean) supplies
 the half-gap bound and the exact periodic comparison in §§1.5.2 and 1.6.3.
 
+§§2.11–14 ask what one evolving pool can measure. [One pool](../examples/freeboard/control.md)
+includes the JavaScript for observing a player's spill. In
+[Mirror.lean](../examples/Water/Mirror.lean), `control_iff` tests the
+comparison and `six_ticks` propagates equality under the shared local
+update. [Spill.lean](../examples/Water/Spill.lean) prices an estimate from
+a landing. [Transit.lean](../examples/Water/Transit.lean) gives the sign
+test without either depth. The identified current belongs to the end of
+the release tick. The label and arrival time are part of the experiment.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the

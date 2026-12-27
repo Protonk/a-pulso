@@ -1,7 +1,7 @@
 // Run with node examples/freeboard/paired.mjs.
 import assert from 'node:assert/strict';
 import { Pool, DX, DT, NX } from '../../site/freeboard/fluid.js';
-import { paired } from '../../site/freeboard/experiment.js';
+import { paired, fork } from '../../site/freeboard/experiment.js';
 import { decodeTouch, prepareTouch } from '../../site/freeboard/touch.js';
 
 const trial = paired();
@@ -64,6 +64,10 @@ for (let t = 0; t <= 2; t++) {
 }
 assert.equal(bad.sy[station], 0);
 const naive = prepareTouch(bad, 0, { i: a, j: b });
+const wait = fork(bad);
+wait.step();
+const extra = naive.strip(wait)[2] - naive.strip(wait, station - 60)[2];
+assert.ok(Math.abs(extra - 4.7e-12) < 1e-15);
 naive.feed(bad);
 bad.step();
 const wrong = naive.report(naive.strip(bad, station - 60), naive.strip(bad));

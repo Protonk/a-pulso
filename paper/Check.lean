@@ -1,7 +1,8 @@
 import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
-import Water.Touch
+import Water.Mirror
+import Water.Transit
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -791,3 +792,30 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Touch.certificate
 #check Water.Touch.mean_size
 #check Water.Touch.payoff_bound
+
+-- §2.11. The exact criterion for the other strip and the price of a mismatch
+#check Water.Mirror.balance
+#check Water.Mirror.control_iff
+#check Water.Mirror.control_error
+#check Water.Mirror.equal_depths_insufficient
+
+-- §2.12. Equal local evolution, conditional on the shared update
+#check Water.Mirror.SharedTicks
+#check Water.Mirror.propagate
+#check Water.Mirror.six_ticks
+#check Water.Mirror.translated
+#check Water.Mirror.reversed
+
+-- §2.13. The surviving column and the lost water
+#check Water.Spill.after_spill
+#check Water.Spill.fraction_bounds
+#check Water.Spill.heat
+#check Water.Spill.recover
+#check Water.Spill.flight
+#check Water.Spill.certificate
+
+-- §2.14. A later arrival can eliminate both depth measurements
+#check Water.Spill.transit
+#check Water.Spill.threshold
+#check Water.Spill.sign_test
+#check Water.Spill.late_sign

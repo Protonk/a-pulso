@@ -14,6 +14,8 @@ At a single cell we can replay a recording on a different current, or let
 the surrounding water participate again. The two answers can differ.
 A [test stroke](touch.md) checks an estimate of the current using only
 local readings and the calibration of the hand.
+[One pool](control.md) can supply its own control. A packet that goes
+over the rim can also tell us about the current it left behind.
 The [experiment entry](https://protonk.github.io/a-pulso/freeboard/?experiment)
 exposes the controls in JavaScript only.
 

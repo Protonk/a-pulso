@@ -127,6 +127,21 @@ depth changes to estimate the contrast. `signal_error` bounds the effect
 of numerical diffusion, `certificate` gives the error in the estimate and
 `payoff_bound` prices it on every common program of the periodic shear.
 
+## Ask one running pool
+
+[Two local preparations and a tagged spill](../freeboard/control.md)
+use the same solver as the player. [Mirror.lean](Mirror.lean) gives an
+exact criterion for a control and a bound for a mismatch. The hypothesis
+in `SharedTicks` concerns the local update on each accepted tick.
+
+Ordinary play uses `refill` and `landing` from [Spill.lean](Spill.lean).
+`after_spill` relates the surviving layer contrast to the departing
+water. `recover` carries that relation through the mixing step.
+`certificate` propagates the measurement errors. The observer in
+[spill.js](../../site/freeboard/spill.js) can discard both depths.
+[Transit.lean](Transit.lean) proves `late_sign` for this smaller record.
+The clocks of emission and arrival appear separately in the examples.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs
@@ -146,6 +161,8 @@ node examples/two_threads/playback.mjs
 node examples/freeboard/layers.mjs
 node examples/freeboard/station.mjs
 node examples/freeboard/touch.mjs
+node examples/freeboard/paired.mjs
+node examples/freeboard/spill.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the

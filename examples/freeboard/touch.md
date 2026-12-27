@@ -94,3 +94,7 @@ meter. The first intervals overlap and neither sign clears the allowance.
 - [The counting argument](../../APulso/Certificates.lean) applies the same
   half-gap test to exact common records in the periodic problem. Those
   histories and these two pools are different constructions.
+
+[Can one pool supply both sides of the test?](control.md) In the next
+experiment the second strip comes from the same pool. A different
+measurement follows water that leaves through the rim.
