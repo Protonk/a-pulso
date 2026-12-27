@@ -1,6 +1,7 @@
 // node examples/freeboard/hoop.mjs   (add --laps for the longer runs)
 import assert from 'node:assert/strict';
 import { coast, DT, fork, makeHoop, Pool } from '../../site/freeboard/toys.js';
+import { tilt } from '../../site/motion.js';
 import { DX, NX } from '../../site/freeboard/fluid.js';
 
 const near = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
@@ -124,6 +125,15 @@ for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
         '0.073',
       ]);
       console.log('Surface at the red bead, then one and two seconds of mixing alone', speeds);
+
+      // Same surface velocity and depth, with the fast contribution set to zero.
+      const m = 2 * red.surface / Math.PI;
+      const slowOnly = { h: red.h, m, s: tilt * m };
+      const start = coast(slowOnly, 0), end = coast(slowOnly, 2);
+      near(start.b, 0);
+      near(start.surface, speeds[0]);
+      assert.ok(end.surface < 0 && speeds[2] > 0);
+      console.log('Slow contribution alone, at zero and two seconds', start.surface, end.surface);
     }
   }
   r.free();
