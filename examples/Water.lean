@@ -117,9 +117,12 @@ theorem column (a b t : ℝ) (ht : 0 ≤ t) :
     ring_nf <;> rw [e] <;> ring
 
 /-- Recover the two cosine amplitudes from the velocity moments. -/
-def amplitudes (m s : ℝ) : ℝ × ℝ :=
-  let y := √2 / 4 * (s - (√2 - 1) * m)
-  (π/2 * (m+y), 3*π/2 * y)
+def reconstruct [Add R] [Sub R] [Mul R] [Div R] [OfNat R 1] [OfNat R 2] [OfNat R 3]
+    [OfNat R 4] (pi rootTwo m s : R) : R × R :=
+  let y := rootTwo / 4 * (s - tilt rootTwo * m)
+  (pi/2 * (m+y), 3*pi/2 * y)
+
+def amplitudes (m s : ℝ) := reconstruct π (√2) m s
 
 theorem read_amplitudes (m s : ℝ) :
     Column.moments (amplitudes m s).1 (amplitudes m s).2 = (m,s) := by

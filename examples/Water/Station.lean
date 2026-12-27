@@ -1,0 +1,202 @@
+import Water
+import Water.Reading
+import APulso.Payoff
+
+/- A recorder at one cell. The inputs are signed velocity
+increments (mean, contrast) and nonnegative local times. The statements
+are over the reals. No hypothesis about the pool's trajectories is made. -/
+namespace Water.Station
+open APulso Real Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
+open scoped NNReal
+noncomputable section
+
+abbrev Reading := ℝ × ℝ
+abbrev Event := Reading × ℝ≥0
+
+def fastMoment (p : Reading) := p.2 - tilt (√2) * p.1
+
+theorem hand (p : Reading) (i : ℝ) :
+    fastMoment (p + (i, tilt (√2)*i)) = fastMoment p := by
+  simp [fastMoment]
+  ring
+
+theorem damp (t : ℝ) (p : Reading) :
+    fastMoment (step t p) = exp (-9*t) * fastMoment p := by
+  have e : (√2)^2 = 2 := sq_sqrt (by norm_num)
+  simp only [fastMoment, step, meanStep, shearStep, middle, crossWeight, tilt, slow, fast]
+  ring_nf
+  rw [e]
+  ring
+
+theorem join (t u : ℝ≥0) (p : Reading) :
+    step u (step t p) = step ((t:ℝ) + u) p := by
+  obtain ⟨a,b,h⟩ := spans p.1 p.2
+  rw [Prod.mk.eta] at h
+  have bound : (0:ℝ) ≤ (t:ℝ) + (u:ℝ) := add_nonneg t.2 u.2
+  rw [← h, (column a b t t.2).2.2, (column _ _ u u.2).2.2,
+      (column a b ((t:ℝ) + (u:ℝ)) bound).2.2]
+  simp only [slow, fast, neg_add, mul_add, exp_add, mul_assoc]
+
+theorem difference (t : ℝ) (p q d : Reading) :
+    step t (p+d) - step t (q+d) = step t (p-q) := by
+  apply Prod.ext <;> simp [step, meanStep, shearStep] <;> ring
+
+def play : List Event → Reading → Reading
+  | [], p => p
+  | (d,t)::tail, p => play tail (step t (p+d))
+
+def clock : List Event → ℝ≥0
+  | [] => 0
+  | (_,t)::tail => t + clock tail
+
+/-- Playing the same list of increments and clocks on any pair of
+columns leaves precisely the free evolution of their initial difference. -/
+theorem common (events : List Event) (p q : Reading) :
+    play events p - play events q = step (clock events) (p-q) := by
+  induction events generalizing p q with
+  | nil =>
+    apply Prod.ext <;> simp [step, play, clock, slow, fast, middle, crossWeight, meanStep, shearStep]
+  | cons e es ih =>
+    obtain ⟨d,t⟩ := e
+    rw [play, play, ih, difference, join, clock, NNReal.coe_add]
+
+/-- An arbitrary recording contributes one term independent of the start.
+Two recordings can have different lengths and different subdivisions. -/
+theorem response (es : List Event) (p : Reading) :
+    play es p = step (clock es) p + play es 0 := by
+  have h := common es p 0
+  rw [sub_zero] at h
+  exact sub_eq_iff_eq_add.mp h
+
+/-- Compare the edited column under its own recording with the same column
+under the original one. Fixed-start replay isolates the extra contribution
+of the changed clock from the two responses measured from rest. -/
+theorem reply (live original : List Event) (edited : Reading) :
+    play live edited - play original edited =
+      (step (clock live) edited - step (clock original) edited) +
+      (play live 0 - play original 0) := by
+  rw [response live edited, response original edited]
+  abel
+
+theorem mean_gap (es : List Event) (m s r : ℝ) :
+    (play es (m,s)).1 - (play es (m,r)).1 =
+      crossWeight (√2) (slow exp (clock es)) (fast exp (clock es)) * (s-r) := by
+  have h := congrArg Prod.fst (common es (m,s) (m,r))
+  simpa [step, meanStep] using h
+
+/-- Realize both signed moments by a single periodic shear. -/
+def state (p : Reading) :=
+  Column.profile (amplitudes p.1 p.2).1 (amplitudes p.1 p.2).2
+
+/-- A zero clock keeps adjacent kicks separate in a single program. -/
+def program : List Event → List Instruction
+  | [] => []
+  | (d,t)::es => .kick (state d) :: .coast t :: program es
+
+theorem state_add (p d : Reading) : addKick (state p) (state d) = state (p+d) := by
+  have combine (k : Wave.Mode) (a b : ℝ) :
+      (Wave.cosine k a).val + (Wave.cosine k b).val = (Wave.cosine k (a+b)).val := by
+    rw [Wave.cosine_scaled k a, Wave.cosine_scaled k b, Wave.cosine_scaled k (a+b), add_smul]
+  apply Subtype.ext
+  simp only [state, Column.profile, addKick]
+  rw [add_add_add_comm, combine, combine]
+  simp only [amplitudes, reconstruct, Prod.fst_add, Prod.snd_add]
+  ring_nf
+
+theorem decode (a b : ℝ) :
+    amplitudes (Column.moments a b).1 (Column.moments a b).2 = (a,b) := by
+  have e : (√2)^2 = 2 := sq_sqrt (by norm_num)
+  rw [Column.moments_eq]
+  apply Prod.ext <;> simp only [amplitudes, reconstruct, tilt] <;>
+    field_simp <;> ring_nf <;> rw [e] <;> ring
+
+theorem evolve (p : Reading) (t : ℝ≥0) :
+    (t:ℝ) ∈ (flowPrefix (state p)).attained ∧
+    PeriodicIVP.flow.value (state p) t = state (step t p) := by
+  obtain ⟨a,b,h⟩ := spans p.1 p.2
+  rw [Prod.mk.eta] at h
+  obtain ⟨live,value,update⟩ := column a b t t.2
+  rw [← h, update]
+  simp only [state, decode]
+  exact ⟨live, value⟩
+
+/-- Realize every prefix, so evaluating a tape never uses the convention
+for a missing endpoint. -/
+def extend {u : State} : (es : List Event) → (p : Reading) → History u (state p) →
+    History u (state (play es p))
+  | [], _, h => h
+  | (d,t)::es, p, h => by
+    have k := h.kick (state d)
+    rw [state_add] at k
+    have c := k.coast t (evolve (p+d) t).1
+    rw [(evolve (p+d) t).2] at c
+    exact extend es _ c
+
+def remaining (p : Reading) :=
+  Column.tail (amplitudes p.1 p.2).1 (amplitudes p.1 p.2).2
+
+def action : List Event → Reading → ℝ
+  | [], _ => 0
+  | (d,t)::es, p =>
+    remaining (p+d) - remaining (step t (p+d)) + action es (step t (p+d))
+
+theorem spent (p : Reading) (t : ℝ≥0) :
+    flowAction (state p) t = remaining p - remaining (step t p) := by
+  obtain ⟨a,b,h⟩ := spans p.1 p.2
+  rw [Prod.mk.eta] at h
+  rw [← h, (column a b t t.2).2.2]
+  simp only [state, remaining, decode]
+  exact Column.profile_action a b t t.2
+
+/-- The terminal reading starts afresh. The program pays also for the
+coasts already taken. -/
+theorem discounted (es : List Event) (p : Reading) :
+    payoff (program es) (state p) =
+      exp (-action es p) * exp (-remaining (play es p)) := by
+  induction es generalizing p with
+  | nil =>
+    simp only [program, payoff, action, play, neg_zero, exp_zero, one_mul]
+    exact Column.profile_reading _ _
+  | cons e es ih =>
+    obtain ⟨d,t⟩ := e
+    rw [program, payoff_kick, state_add, payoff_coast_of_live _ _ (evolve (p+d) t).1,
+      (evolve (p+d) t).2, spent, ih, action, play, neg_add, exp_add, mul_assoc]
+
+/-- Charge the kick before paying for the coast. Later kicks carry the
+weight left by that coast. -/
+def cost : List Event → Reading → ℝ
+  | [], _ => 0
+  | (d,t)::es, p => 3 * minusOne (state d).val +
+    exp (-(remaining (p+d) - remaining (step t (p+d)))) * cost es (step t (p+d))
+
+theorem charge (es : List Event) (p : Reading) :
+    |payoff (program es) (state p) - observable (state p)| ≤ cost es p := by
+  induction es generalizing p with
+  | nil => simp [program, payoff, cost]
+  | cons e es ih =>
+    obtain ⟨d,t⟩ := e
+    have kick := kick_bound (state p) (state d)
+    rw [state_add] at kick
+    obtain ⟨live,update⟩ := evolve (p+d) t
+    rw [program, payoff_kick, state_add, payoff_coast_of_live _ _ live, cost, add_comm (3 * _)]
+    refine (abs_sub_le _ (observable (state (p+d))) _).trans (add_le_add ?_ kick)
+    rw [observable_restart _ live, update, ← mul_sub, abs_mul, abs_of_pos (exp_pos _), spent]
+    exact mul_le_mul_of_nonneg_left (ih _) (exp_pos _).le
+
+theorem contrast_bound (cs : List Instruction) (m s r : ℝ) :
+    |payoff cs (state (m,s)) - payoff cs (state (m,r))| ≤
+      3 * π * (√2 / 4) * |s-r| := by
+  have eq : (state (m,s)).val - (state (m,r)).val = (state (0,s-r)).val := by
+    have h := congrArg Subtype.val (state_add (m,r) (0,s-r))
+    simp only [addKick, Prod.mk_add_mk, add_zero, add_sub_cancel] at h
+    change _ = (state (0,s-r)).val
+    rw [← h, add_sub_cancel_left]
+  apply (payoff_lipschitz cs _ _).trans
+  rw [eq, state, Column.profile_size]
+  simp only [amplitudes, reconstruct, mul_zero, sub_zero, zero_add, abs_mul,
+    abs_of_pos (by positivity : 0 < π/2), abs_of_pos (by positivity : 0 < 3*π/2),
+    abs_of_pos (by positivity : 0 < √2/4)]
+  exact le_of_eq (by ring)
+
+end
+end Water.Station
