@@ -214,6 +214,44 @@ after 1/120 s. These fractions depend on the grid and the phase of the
 ripple. They measure neither a physical decay rate nor the fraction of
 energy lost.
 
+## Does the hidden current come back?
+
+Run `node examples/freeboard/fifth.mjs` or try
+`freeboard.experiment.fifth()` with experiments enabled. The water from the
+two approaching strokes supplies the profiles at tick 67. Inside a disk
+of radius 45 cm around (93,36), replace the $y$ coefficients $(a,b,0)$ of
+the first, third and fifth cosines by $(a,8b/17,-15b/17)$. Each column
+keeps both layer averages and its integrated kinetic energy. At the centre
+the top goes from +0.267 to −0.454 m/s. The two branches receive the
+same subsequent stroke from (4.2,2.4) to (5.7,1.5) in 0.2 s. Water affects
+the impulse delivered by that gesture.
+
+Here are the differences at the centre after half a second, edited minus
+original. The isolated reading uses the starting depth and no further input.
+
+| Program | Mean along $y$ (mm/s) | Rise (mm) |
+|---|---:|---:|
+| Isolated column | +18.590 | fixed depth |
+| Pool, `{push: false}` | +7.129 | +0.576 |
+| Pool, default stroke | +7.378 | +0.083 |
+
+The experiment carries one extra number $q$ per column. Its actual $y$
+profile has coefficients $(a,b+3q,5q)$ where $(a,b)$ reconstruct the two
+stored moments. The [checked local coast](../Water/Fifth.lean) multiplies
+$q$ by $e^{-25t}$ and adds $2q(e^{-25t}-e^{-9t})/\pi$ to the ordinary
+mean update, using the incoming $q$. The contrast correction is
+$-(1+\sqrt2)$ times this addition. Every positive local coast makes a
+nonzero $q$ detectable in the mean.
+
+Horizontal transport is an experimental choice. Each face carries $q$
+with the donor water using the total mass flux. A spill removes its
+volume share. The hand and exchanges update the two moments, leaving $q$
+unchanged. The fifth mode influences neighbouring cells through the
+changed moments. There is no separate three-mode pressure or stress law.
+The initial energy match concerns the full profile. Freeboard charges
+hand work on the two layer averages throughout, so this experiment
+supplies no energy balance for the extended system.
+
 ## What moves
 
 - **Pool.** [fluid.js](../../site/freeboard/fluid.js) keeps depth, total

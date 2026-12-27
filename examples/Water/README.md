@@ -157,6 +157,11 @@ and $17^2=8^2+15^2$. These are instantaneous column comparisons. They
 place a limit on what we can infer from Freeboard's two stored averages
 without its choice of profile.
 
+[Fifth.lean](Fifth.lean) follows these states into the unforced future.
+`Fifth.detected` shows that every positive local time separates the
+means when the perturbation is nonzero. The [live test](../freeboard/README.md#does-the-hidden-current-come-back)
+keeps this extra mode on one experimental branch.
+
 ## Ask one running pool
 
 [Two local preparations and a tagged spill](../freeboard/control.md)
@@ -193,6 +198,7 @@ node examples/freeboard/station.mjs
 node examples/freeboard/touch.mjs
 node examples/freeboard/paired.mjs
 node examples/freeboard/spill.mjs
+node examples/freeboard/fifth.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the

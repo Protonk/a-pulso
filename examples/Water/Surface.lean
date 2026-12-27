@@ -53,7 +53,7 @@ def fifth : Wave.Mode where
 def adjusted (a b q : ℝ) : State :=
   addKick (Column.profile a (b + 3*q)) (Wave.cosine fifth (5*q))
 
-private theorem read (a b q x : ℝ) :
+theorem read (a b q x : ℝ) :
     (velocity (adjusted a b q).val 2 ![x,0,0]).re =
       (velocity (Column.profile a b).val 2 ![x,0,0]).re +
         (3*q*cos (3*x) + 5*q*cos (5*x)) := by

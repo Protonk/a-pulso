@@ -18,7 +18,7 @@ def third : Wave.Mode where
   real := Nine.xMode.real
   div := by simp [Nine.xMode, freq, PiLp.inner_apply, Fin.sum_univ_three]
 
-private theorem vertical (p : Wave.Mode) (hp : p.k.2.2 = 0) (hv : p.v = Nine.xMode.v)
+theorem vertical (p : Wave.Mode) (hp : p.k.2.2 = 0) (hv : p.v = Nine.xMode.v)
     (a : ℝ) : Vertical (Wave.cosine p a).val := by
   constructor
   · intro k hk
@@ -37,7 +37,7 @@ theorem nonlinear (a b : ℝ) :
   have h := (vertical Nine.xMode rfl rfl a).add (vertical third rfl rfl b)
   exact h.bilinear_zero h.plane
 
-private theorem line (p : Wave.Mode) (a : ℝ) (hp : 0 < length p.k) (H : ℝ) :
+theorem line (p : Wave.Mode) (a : ℝ) (hp : 0 < length p.k) (H : ℝ) :
     Arc (fun t => Wave.cosine p (a * HeatLine.decay (length p.k) t)) (fun _ => 0) 0 H := by
   have h : HeatLine (length p.k) (Wave.cosine p a) (fun x => Wave.cosine p (a*x))
       (|a| * ‖p.v‖ / length p.k) := by
@@ -46,10 +46,8 @@ private theorem line (p : Wave.Mode) (a : ℝ) (hp : 0 < length p.k) (H : ℝ) :
     · rw [Wave.cosine_wiener, mul_div_cancel₀ _ hp.ne']
   exact ⟨h.forced.regular, h.forced.equation⟩
 
-theorem coast (a b t : ℝ) (ht : 0 ≤ t) :
-    t ∈ (flowPrefix (profile a b)).attained ∧
-    PeriodicIVP.flow.value (profile a b) t =
-      profile (a * Real.exp (-t)) (b * Real.exp (-9*t)) := by
+theorem profileArc (a b t : ℝ) :
+    Arc (fun s => profile (a * Real.exp (-s)) (b * Real.exp (-9*s))) (fun _ => 0) 0 t := by
   have len : length third.k = 3 := by
     rw [← sq_eq_sq₀ (show 0 ≤ length third.k from norm_nonneg _) (by norm_num)]
     norm_num [third,length,vector,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_three]
@@ -69,8 +67,13 @@ theorem coast (a b t : ℝ) (ht : 0 ≤ t) :
       simp only [profile, addKick, vectorField, Wave.cosine_bilinear, one_smul,
         PeriodicStability.laplacian, Pi.add_apply, Pi.zero_apply, add_zero, smul_add] at d ⊢
       exact d
-  simpa [HeatLine.decay, show (3:ℝ)^2 = 9 by norm_num] using
-    path.identify_coast ht (fun _ _ => rfl)
+  simpa [HeatLine.decay, show (3:ℝ)^2 = 9 by norm_num] using path
+
+theorem coast (a b t : ℝ) (ht : 0 ≤ t) :
+    t ∈ (flowPrefix (profile a b)).attained ∧
+    PeriodicIVP.flow.value (profile a b) t =
+      profile (a * Real.exp (-t)) (b * Real.exp (-9*t)) := by
+  simpa using (profileArc a b t).identify_coast ht (fun _ _ => rfl)
 
 theorem read_profile (a b : ℝ) (x : Point) :
     (velocity (profile a b).val 2 x).re =

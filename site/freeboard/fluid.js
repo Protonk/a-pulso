@@ -189,7 +189,7 @@ function sweep(from, to, alongX, ratio) {
     let a = h[k], b = m[k], d = t[k], e = r[k], f = s[k];
     let u = b / a, v = e / a, c = abs(u) + abs(v) + sqrt(G * a);
     // The wall reverses the normal velocity of *each* half.
-    let mass = 0, contrast = 0, across = 0, split = 0;
+    let mass = 0, contrast = 0, across = 0, split = 0, carried = 0;
     let pressure = .5 * G * a * a + flux(b, e, u, v) - c * b;
     let difference = 2 * e * u - c * e;
     for (let i = 0; i < n; i++) {
@@ -209,6 +209,13 @@ function sweep(from, to, alongX, ratio) {
       // Transfer the surplus with the donor's velocity to restore equal depths.
       const excess = ratio * (contrast - w);
       if (!(H > abs(excess))) throw Error('Invalid layer depth');
+      // Optional experiment only. Transport the extra coefficient per unit
+      // depth with the accepted mass flux. The wall carries none across.
+      if (from.extra) {
+        const out = q * from.extra[q > 0 ? k : l];
+        to.extra[k] = (a * from.extra[k] + ratio * (carried - out)) / H;
+        carried = out;
+      }
       depth[k] = H;
       normal[k] = M;
       tangent[k] = T;

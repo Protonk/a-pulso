@@ -36,6 +36,8 @@ jobs:
           node examples/freeboard/touch.mjs
           node examples/freeboard/paired.mjs
           node examples/freeboard/spill.mjs
+          node examples/freeboard/expiry.mjs
+          node examples/freeboard/fifth.mjs
       - name: Include the paper from the same revision
         run: |
           mkdir site/paper

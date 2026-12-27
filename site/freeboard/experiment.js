@@ -3,6 +3,7 @@ import { Pool, DT } from './fluid.js';
 import { station, fork, step, coast, play } from './station.js';
 import { contrastPrice } from './reading.js';
 export { Pool, DT, station, fork, step, coast, play };
+export { fifth } from './fifth.js';
 export { touch, decodeTouch } from './touch.js';
 export { spill, watchSpill, decodeSpill, spillSign } from './spill.js';
 export { paired } from './paired.js';
