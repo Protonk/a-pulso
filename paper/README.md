@@ -81,6 +81,13 @@ all transfers from an interval of growth for a finite list of rows.
 finite maximal endpoint, choose the instant before the observer
 chooses the list. The removed pair can depend on the list.
 
+§1.14 moves one pair in the direction of the equation. Try the
+question at the end of §1.14.3 before reading the two signs on the
+next page. Then compare the orders of choice in §§1.13.6 and 1.14.5.
+The latter lets the observer know the recipient before choosing
+which rates to watch. In §1.14.8 the observer is left out of one
+calculation and restored for the measurement.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -200,6 +207,10 @@ claims with their formal statements still requires reading both.
 | §1.13.6–8 A rise before a finite stop | [Frozen comparison](../APulso/Freeze.lean), [lattice](../APulso/BrocotLattice.lean), [restart](../APulso/BrocotCoast.lean), [clock](../APulso/BrocotRise.lean) | Read `Brocot.late_responses` in [TailRise](../APulso/TailRise.lean) for the order of choices. `Brocot.late_rise` uses every sufficiently late window. |
 | §1.13.9–10 Erase the list | [Three factors](../APulso/BrocotMixed.lean), [ordered signs](../APulso/TailExchange.lean) | `Brocot.mixed_bound` pays for changes of both inputs and the output pairing. `Brocot.exchange` gives two signs at ordered lengths. |
 | §1.13.11–12 Observe the list | [Responses](../APulso/Distributed.lean), [common date](../APulso/TailRise.lean), [outside the list](../APulso/ReceiptCoast.lean) | `Brocot.response_budget` fixes one observer and varies the removed pair. `Brocot.distributed` bounds absolute changes on the list. `Brocot.beyond_list` gives a signed lower bound off it. |
+| §1.14.1 Move one pair | [Effect](../APulso/PairMotion.lean), [total](../APulso/Incoming.lean) | `Brocot.effect_step` changes a single pair by any real multiple of its increment. `motionEffect_sum` uses the actual velocity derivative. |
+| §1.14.2–4 Which neighbour benefits? | [Fields](../APulso/ShearInput.lean), [rows](../APulso/ShearRows.lean), [recovery](../APulso/ShearEffect.lean), [matching](../APulso/ShearMatch.lean), [signs](../APulso/ShearSigns.lean) | `Interference.same_masked_gain` allows every common deletion. `same_input` concerns the intact launches. `Launch.recover` measures the input once more after an erasure. |
+| §1.14.5–7 Choose the recipient first | [Many keys](../APulso/LateSpread.lean), [two lists](../APulso/EffectList.lean) | `Brocot.late_spread` escapes any proposed set of at most $N$ keys. Once a key passes the test, `Spread.receives` and `Spread.sends` apply to all lists of that size. |
+| §1.14.8–9 Suppress the observer temporarily | [Cost](../APulso/DirectReturn.lean), [consequence](../APulso/ThroughOthers.lean) | Compare `Spread.through_input` and `Spread.through_motion`. Only the input calculation uses the edited state. The two witnesses may differ. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

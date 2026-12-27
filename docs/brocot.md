@@ -305,4 +305,29 @@ velocity, but its squared amplitude separates only at second order.
 The remaining question is whether the late rise must also include
 one growing row helping another grow at that instant.
 
+## What reached the growing row?
+
+[§1.14](../paper/A-PULSO.md#114-what-passes-through-a-growing-row)
+changes the experiment. Move just the pair at $k$ by a multiple
+of its instantaneous velocity derivative. The other rates are
+affine in that multiple. Their slopes sum to
+$-2(|B_k|^2-|k|^2w_k)$, with $B_k$ the nonlinear input.
+The incoming magnitude settles the total even when the observer
+cannot resolve a single direction.
+
+The two [shear launches](../APulso/ShearMatch.lean) agree on those
+magnitudes at every row and on the opening gains after every common
+deletion. Only one has a growing pair whose motion helps another
+growing pair. [Recomputing the incoming magnitude](../APulso/ShearEffect.lean)
+after removing the destination settles that sign in this geometry.
+
+At a hypothetical finite stop, [choose many growing keys](../APulso/LateSpread.lean)
+at one attained time, then choose the observers. For each such key
+no list of $N$ observers captures much of the effect. Moreover, there
+are [observers outside the list](../APulso/ThroughOthers.lean) whose
+rates are lowered even when their own pair is removed from the
+calculation of what reaches $k$. This operation leaves earlier
+history in the velocity. The sign of the effect and the growth
+of the observer are separate questions.
+
 Run `lake build APulso` to check the linked Lean modules.

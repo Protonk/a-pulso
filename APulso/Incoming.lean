@@ -9,6 +9,15 @@ open Toromi.Lifetime Finset
 open scoped InnerProductSpace
 noncomputable section
 
+theorem nonlinear_legal (u : State) : admissible (bilinear u.val u.val) :=
+  MildState.product_admissible u.property.1 u.property.1
+    (convolution_converges (lower_order u.property.1.1 (by decide : 0 ≤ 5) u.property.2)
+      (lower_order u.property.1.1 (by decide : 1 ≤ 5) u.property.2))
+
+theorem mirror_norm {f : Coeffs} (hf : admissible f) (k : Lattice) :
+    ‖f (-k)‖ = ‖f k‖ := by
+  rw [hf.2.1]; simp [conjVec,EuclideanSpace.norm_eq]
+
 def motionEffect (u : State) (k : Lattice) :=
   effect u k (vectorField 1 u.val)
 
@@ -47,7 +56,7 @@ def inputSquares (u : State) (k : Lattice) :=
 theorem inputSquares_nn (u : State) (k : Lattice) : 0 ≤ inputSquares u k :=
   tsum_nonneg fun _ => by positivity
 
-private theorem inputs (u : State) :
+theorem input_pairs_sum (u : State) :
     HasSum (fun z : Lattice × Lattice =>
       profile 1 u.val z.2 ^ 2 * ‖u.val (z.1-z.2)‖ ^ 2) (energy u * slopeSize u) := by
   have x : HasSum (fun p => ‖u.val p‖ ^ 2) (energy u) := by
@@ -59,11 +68,11 @@ private theorem inputs (u : State) :
     (summable_mul_of_summable_norm y.summable.norm x.summable.norm).hasSum
 
 theorem inputSquares_sum (u : State) : HasSum (inputSquares u) (energy u * slopeSize u) :=
-  (inputs u).prod_fiberwise fun k => ((inputs u).summable.prod_factor k).hasSum
+  (input_pairs_sum u).prod_fiberwise fun k => ((input_pairs_sum u).summable.prod_factor k).hasSum
 
 theorem inputSquares_bound (u : State) (k : Lattice) (S : Finset Lattice) :
     (∑ q ∈ S, profile 1 u.val q ^ 2 * ‖u.val (k-q)‖ ^ 2) ≤ inputSquares u k :=
-  ((inputs u).summable.prod_factor k).sum_le_tsum S fun _ _ => by positivity
+  ((input_pairs_sum u).summable.prod_factor k).sum_le_tsum S fun _ _ => by positivity
 
 theorem inputSquares_neg (u : State) (k : Lattice) :
     inputSquares u (-k) = inputSquares u k := by
@@ -71,8 +80,7 @@ theorem inputSquares_neg (u : State) (k : Lattice) :
   conv_lhs => rw [← (Equiv.neg Lattice).tsum_eq]
   apply tsum_congr
   intro q
-  have neg (p : Lattice) : ‖u.val (-p)‖ = ‖u.val p‖ := by
-    rw [u.property.1.2.1]; simp [conjVec,EuclideanSpace.norm_eq]
+  have neg := mirror_norm u.property.1
   change profile 1 u.val (-q) ^ 2 * ‖u.val (-k - -q)‖ ^ 2 = _
   rw [show -k - -q = -(k-q) by abel,neg,profile,profile,neg,MildState.length_neg]
 
@@ -107,7 +115,7 @@ theorem incoming_bound (u : State) (k q : Lattice) :
 theorem incoming_sq_sum (u : State) (k : Lattice) :
     Summable (fun q => ‖incoming u k q‖ ^ 2) ∧
     ∑' q, ‖incoming u k q‖ ^ 2 ≤ inputSquares u k := by
-  have s := (inputs u).summable.prod_factor k
+  have s := (input_pairs_sum u).summable.prod_factor k
   have t := Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (incoming_bound u k) s
   exact ⟨t,t.tsum_le_tsum (incoming_bound u k) s⟩
 

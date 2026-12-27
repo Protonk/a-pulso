@@ -152,6 +152,18 @@ theorem effect_scale (u : State) (k : Lattice) (f : Coeffs) (t : ℝ) (q : Latti
     simp only [bilinear,l,r,tsum_const_smul'',proj,← smul_add]
     rw [← Complex.coe_smul,inner_smul_right,Complex.re_ofReal_mul]
 
+/-- An exact change of rate for any step, without advancing the other rows. -/
+theorem effect_step (u : State) (k : Lattice) {f : Coeffs} (hf : admissible f)
+    {q : Lattice} (hq : q ∉ (Rows.pair k).keys) (t : ℝ) :
+    gain (addKick u (rescale (pairStep k hf) t)) q - gain u q = t * effect u k f q := by
+  have legal : admissible (t • f) := MildState.even_weight (fun _ => t) (fun _ => rfl) hf
+  have eq : rescale (pairStep k hf) t = pairStep k legal := by
+    apply Subtype.ext
+    change t • pairPart k f = pairPart k (t • f)
+    funext p
+    simp [pairPart,smul_ite]
+  rw [eq,effect_change u k legal hq,effect_scale]
+
 theorem effect_presence (u : State) (k q : Lattice) :
     effect u k u.val q = -outsideReceipt (Rows.pair k) u q := by
   by_cases h : q ∈ (Rows.pair k).keys

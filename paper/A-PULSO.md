@@ -79,6 +79,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.13 While a transfer is still in progress
 
+§1.14 What passes through a growing row?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -5290,6 +5292,377 @@ the pair makes the rate at $q$ **lower**, as in §1.13.2.
 Can we choose the instant in §1.13.6 so that two growing rows
 $k,q$ have $R_{qk}<0$? Then keeping the recipient would be
 helping another row grow at that same instant.
+
+### 1.14. What passes through a growing row?
+
+#### 1.14.1. Move the pair by what it receives
+
+Removing a pair tests what its presence does. To test its
+motion, leave it in place and give just that pair a step in
+the direction in which the equation is moving it.
+
+Use the rates $w_k,g_k$ and the removal test $R_{qk}$ of
+§1.13. Fix $k\ne0$. Let $f$ be a real, mean-zero, divergence-free field
+in Fourier coordinates and $a$ its restriction to $\{k,-k\}$.
+For $q\ne\pm k$ define
+$$
+ D_{qk}(f)=\operatorname{Re}\langle u_q,
+        B(a,u)_q+B(u,a)_q\rangle .
+$$
+Enter zero at $\pm k$. Since $a$ has only parallel wavevectors,
+$B(a,a)=0$. For every real step $s$ the surviving rates satisfy
+$$
+ g_q(u+sa)-g_q(u)=sD_{qk}(f).
+$$
+In particular $D_{qk}(u)=-R_{qk}$. If $g_k>0$, the part of
+$\dot u_k$ along $u_k$ is $g_k u_k/|u_k|^2$ in the real inner
+product. Its effect is $-g_k R_{qk}/|u_k|^2$. Wherever keeping
+$k$ helps, this part helps too. The perpendicular part can still
+change the sign.
+
+The two mixed terms also vanish at $k$. The only possible
+partners of $\pm k$ there are $0$ and $2k$, and the latter
+has velocity perpendicular to $k$. Thus $B_k(u+sa)=B_k(u)$.
+Apply the zero sum of work in §1.13.1 before and after the
+step with $s=1$. The change at the two moved rows determines
+the sum over the others,
+$$
+ \sum_q D_{qk}(f)=-2\operatorname{Re}\langle f_k,B_k(u)\rangle .
+$$
+Here conjugacy accounts for the two equal terms. The row sums
+of work converge absolutely, so the same holds for their difference.
+
+Write $B=B(u,u)$ when it occurs as a field, and put
+$\lambda_k=|k|^2$, $d_k=B_k-\lambda_k u_k$. The equation
+gives $\dot u_k=d_k$. Write $J_{qk}=D_{qk}(d)$ for the
+contribution of this pair's motion to the change of $g_q$.
+The full derivative of $g_q$ includes the motion of other
+rows as well. Substituting $f=d$ gives
+$$
+ \sum_q J_{qk}=-2h_k,\qquad
+ h_k=|B_k|^2-\lambda_k w_k=|d_k|^2+\lambda_k g_k .
+$$
+Thus $|u_k|^2,g_k,|B_k|^2$ settle the total. A growing pair
+lowers the other rates in sum. Which rates does it raise?
+
+#### 1.14.2. One more reading in a shear
+
+Consider a finite launch with a horizontal shear and a vertical
+velocity independent of $z$. Put
+$$
+ u_{(0,m,0)}=a_m e_x,\qquad u_{(1,n,0)}=c_n e_z ,
+ \qquad a_0=0,\quad a_{-m}=\overline{a_m}.
+$$
+Include the conjugates of the vertical rows. All unspecified
+coefficients vanish. The shear decays by heat and the coast
+is global by §1.7.2. Finiteness is required only at launch.
+
+Write $n$ for the vertical row at $(1,n,0)$. Its pair consists
+of $(1,n,0)$ and $(-1,-n,0)$. The vertical field advects
+neither field. The shear transports
+the vertical field into vertical rows, where projection
+leaves the result unchanged. Thus
+$$
+ T_{nj}=-i a_{n-j}c_j,\qquad
+ B_n=\sum_j T_{nj},\qquad d_n=B_n-(1+n^2)c_n .
+$$
+Fix $n\ne j$. Row $j$ contributes $T_{nj}$ to the input
+at $n$. Now use the same shear in the other direction.
+The effect at $j$ of moving $n$ by the vertical increment
+$f_n$ is
+$$
+ \operatorname{Re}\big(\overline{c_j}(-i a_{j-n})f_n\big)
+ =-\operatorname{Re}(\overline{T_{nj}}f_n).
+$$
+Putting $f_n=-c_n$ gives $R_{jn}$. Putting $f_n=d_n$ gives
+$J_{jn}$.
+
+**Remove the observer.** Delete the pair of $j$ and read
+the squared input at $n$ again. The new input is
+$B_n^{(-j)}=B_n-T_{nj}$. Expanding its square gives
+$$
+ 2J_{jn}=|B_n^{(-j)}|^2-|B_n|^2
+       -|a_{n-j}|^2|c_j|^2+2(1+n^2)R_{jn}.
+$$
+So once the amplitudes, the original input magnitudes and
+the ordinary removal responses are known, a single further
+squared magnitude settles the signed effect. This calculation
+uses the shear in both directions. The sum in §1.14.1
+requires no such geometry.
+
+Could the original measurements at *all* rows already
+supply the extra reading?
+
+#### 1.14.3. Agree at every row
+
+Use the following two launches of §1.14.2. Write the four
+positive shear frequencies in order and the four vertical
+indices from $-2$ to $1$,
+$$
+ \begin{aligned}
+ (a_1,a_2,a_3,a_4)&=10(1+i,1+i,1\pm2i,1\pm2i),\\
+ (c_{-2},c_{-1},c_0,c_1)&=100(1,1,-1,i).
+ \end{aligned}
+$$
+Use the same sign twice. Compare the minus launch with the plus
+launch. Give the observer the following data.
+
+* The squared amplitudes at every row agree.
+* The rates $g$ agree even after **any common deletion** of
+  conjugate pairs. Indeed the shear gains are $-m^2|a_m|^2$.
+  Among occupied vertical rows the only separation at which
+  the shear changed is $3$, between $-2$ and $1$. The change
+  in $-i a_{\pm3}$ is real and these two velocities are
+  perpendicular in the real inner product. Each individual
+  work term therefore agrees, and deletion simply drops terms.
+  Every empty row has zero gain.
+* The squared nonlinear inputs **before deletion** agree even
+  at every empty row. To check this, use
+  $$
+   B_n=-100i\big(a_{n+2}+a_{n+1}-a_n+i a_{n-1}\big).
+  $$
+  For $n=-6,\ldots,5$, either sign gives the same list
+  $$
+    10^{-6}|B_n|^2=(5,20,2,10,5,10,18,5,16,2,10,5).
+  $$
+  All remaining inputs follow by conjugacy or vanish.
+
+In particular, at each row the total effect of its motion on
+the others agrees by §1.14.1. We can ask the same question
+of both launches without even naming a destination.
+
+**Does any growing pair, by its present motion, help raise
+the rate of another growing pair?**
+
+#### 1.14.4. The two possible directions
+
+The four vertical gains in the order of §1.14.3 are
+$$
+ 50\,000,\qquad 280\,000,\qquad -310\,000,\qquad -120\,000.
+$$
+Only the pairs at $k=-2$ and $q=-1$ grow. The full squared
+slope rises in both launches. By §1.13.8 its opening derivative
+is
+$$
+ 4\left(5g_{-2}+2g_{-1}+g_0+2g_1-
+             \sum_{m=1}^4 m^4 |a_m|^2\right)=352\,400.
+$$
+The factor four counts both signs and converts half-rates
+to rates.
+
+Keeping $k$ helps $q$ in both launches. Removing it drops
+$g_q$ from $280\,000$ to $180\,000$. Now **move** $k$.
+The two values of $d_k$ are $500+2000i$ and $500-2000i$.
+At $q$ both are tested by the same expression,
+$\operatorname{Re}(100(-i)(10+10i)d_k)$. The $500$ contributes
+$500\,000$ each time. The perpendicular part contributes $2\,000\,000$
+or $-2\,000\,000$. Using §1.14.2 in both directions gives
+$$
+ \begin{array}{c|rr}
+    &\text{minus}&\text{plus}\\ \hline
+ J_{qk}&2\,500\,000&-1\,500\,000\\
+ J_{kq}&-3\,800\,000&-3\,800\,000
+ \end{array}
+$$
+Conjugacy gives the same answers for the opposite keys.
+The answer to §1.14.3 is yes in the minus launch and no
+in the plus launch.
+
+The extra reading distinguishes them. Removing $q$ changes
+$|B_k|^2$ from $5\,000\,000$ to $13\,000\,000$ in the first launch
+and leaves it at $5\,000\,000$ in the second.
+
+Both motions last forever. To ask what is necessary before
+a finite stop we return to the full three-dimensional
+equation. We will be able to say something about how many
+rows are affected, even when we cannot name them.
+
+#### 1.14.5. Let the observer know the recipient
+
+Suppose again that the unforced coast from $a$ has a finite
+endpoint $H$. Fix $L\ge1$. For every sufficiently large integer
+$N$ there is an attained instant
+$$
+ H-\frac1{2N}\le s<H-\frac1{N^2}
+$$
+with **more than $N$ growing keys** having the following
+properties. Count both signs. Pick any one of these keys $k$.
+
+First separate the ordered terms in the input,
+$$
+ B_k=\sum_p T_{kp},\qquad
+ T_{kp}=-i(p\cdot u_{k-p})\Pi_k u_p .
+$$
+Here row $k-p$ transports row $p$ and $\Pi_k$ is the projection
+at $k$.
+Even the $N$ largest contributions have small total length
+compared with the length of the full sum.
+For every list $A$ of at most $N$ keys,
+$$
+ 2L\sum_{p\in A}|T_{kp}|<|B_k|.
+$$
+
+Next take either the nonlinear input $f=B$ or the actual
+motion $f=d$. With $F_q=D_{qk}(f)$ put
+$$
+ W=\operatorname{Re}\langle f_k,B_k\rangle
+    =\begin{cases}|B_k|^2& f=B,\\ h_k& f=d.\end{cases}
+$$
+Moving just the pair by $f_k$ changes the surviving rates
+by $-2W$ in sum. For every list $S$ of at
+most $N$ observers,
+$$
+ L\sum_{q\in S}|F_q|<W.
+$$
+Both lists can be chosen **after** seeing $k$, at any
+frequencies. In §1.13.6 the list preceded the choice of
+recipient. The experiment there was removal and its comparison
+was with $g_k$. Here we move the pair and compare with $W$.
+
+Finally there is a $q$ outside $S$ with $F_q<0$. Suppress
+the pair of $q$ just while computing what reaches $k$.
+Restore $q$ to observe the effect. The sign survives and
+the change is less than $|F_q|/L$. The observer found for
+$B$ may differ from the one for $d$.
+
+#### 1.14.6. Choose many growing rows at one instant
+
+At a single state put $x_p=|u_p|$, $y_p=|p|x_p$ and
+$$
+ C_k=\sum_p y_p^2 x_{k-p}^2 .
+$$
+This uses only squared amplitudes. Conjugacy gives
+$C_{-k}=C_k$. Summing in $k$ first gives
+$\sum_k C_k=EY$, in the notation of §1.13.8.
+
+Choose the instant there with multiplier
+$(1+4L^2)(1+E(a))$. Since $E\le E(a)$,
+$$
+ \sum_k \lambda_k g_k=P-D>(1+4L^2)NEY.
+$$
+For each $k$ test the strict inequality
+$$
+                 4L^2 N C_k < \lambda_k g_k .
+$$
+If all the keys passing the test fit in a list of size $N$,
+that list contributes at most $NEY$ by §1.13.9. The other
+keys contribute at most $4L^2NEY$ by the sum of the $C_k$.
+This contradicts the choice of instant.
+
+Take any key passing the test. It is growing, so $w_k>0$.
+By §1.14.1,
+$$
+ 4L^2NC_k<\lambda_k g_k\le h_k\le |B_k|^2 .
+$$
+Thus $4L^2NC_k<W$ and $|f_k|^2\le W$ for either choice in §1.14.5.
+
+#### 1.14.7. Use the same sum on both sides
+
+Keep $k$ from §1.14.6. Orthogonal projection does not
+increase the length of a term, so
+$$
+ |T_{kp}|\le y_p x_{k-p},\qquad
+ \sum_p |T_{kp}|^2\le C_k<\frac{|B_k|^2}{4L^2N}.
+$$
+The squared length of the sum thus exceeds $4L^2N$ times
+the sum of squared lengths. This is the sense in which the
+inputs must interfere constructively. Cauchy–Schwarz on $A$
+gives $(\sum_{p\in A}|T_{kp}|)^2\le NC_k$, proving the
+first bound of §1.14.5.
+
+For the second bound, change the two input slots at an
+observer $q$. Pairing their contributions as in §1.1.4
+gives
+$$
+ |F_q|\le y_q |f_k|(x_{k-q}+x_{-k-q}).
+$$
+Indeed the only changed inputs are at $k,-k$, of equal
+length $|f_k|$. Their partners are $q-k,q+k$.
+The same estimate holds at the two positions where we
+entered zero.
+
+Square, apply $(x+y)^2\le2(x^2+y^2)$ and sum over $S$.
+Cauchy–Schwarz gives
+$$
+ \begin{aligned}
+ \left(\sum_{q\in S}|F_q|\right)^2
+ &\le N\sum_{q\in S}|F_q|^2\\
+ &\le 2N |f_k|^2 (C_k+C_{-k})
+ \le 4N W C_k < W^2/L^2 .
+ \end{aligned}
+$$
+Since $\sum_q F_q=-2W$, some rate outside $S$ is lowered.
+
+How much of that effect did the observer itself supply?
+
+#### 1.14.8. Leave the observer out of the first calculation
+
+For each $q$ let $v$ be $u$ with $\pm q$ erased. Compute the
+increment at $k$ from $v$ and apply it to the **original**
+state $u$. Compare with computing it from $u$ throughout.
+The difference, original minus modified, is
+$$
+ A_q=D_{qk}\big(B(u,u)-B(v,v)\big).
+$$
+It is the same for both choices of $f$. Indeed when
+$q\ne\pm k$ the diffusion at $k$ is unchanged, and at
+$q=\pm k$ we entered zero. The modified effect is $F_q-A_q$.
+Only the first calculation uses $v$.
+
+We claim that even with a different erasure for each observer,
+$$
+                       \sum_q|A_q|\le16C_k .
+$$
+To see this, put $r=x_{k-q}$ and $s=x_{-k-q}$.
+By §1.13.9,
+$$
+ |B_k(u)-B_k(v)|\le2|k|x_q(r+s).
+$$
+Apply the bound on the effect in §1.14.7 to this difference.
+Then
+$$
+ |A_q|\le2|k||q|x_q^2(r+s)^2
+       \le4|k||q|x_q^2(r^2+s^2).
+$$
+For the $r^2$ term use
+$4|k||q|\le 6|q|^2+2|k-q|^2$, by the triangle inequality
+and $2ab\le a^2+b^2$. This gives at most
+$$
+ 6y_q^2 x_{k-q}^2+2y_{k-q}^2 x_q^2 .
+$$
+These terms sum to $8C_k$ by exchanging $q$ and $k-q$.
+The $s^2$ term costs $8C_{-k}$.
+
+#### 1.14.9. What survives the omission?
+
+Take $N\ge4$. By §1.14.6 and §1.14.8,
+$$
+ L^2\sum_q|A_q|\le16L^2 C_k\le4L^2NC_k<W.
+$$
+Suppose $-F_q\le L|A_q|$ at every $q$ outside $S$. Then
+$$
+ 2W=-\sum_qF_q
+ \le\sum_{q\in S}|F_q|+L\sum_q|A_q|
+ <2W/L .
+$$
+This contradicts $L\ge1$. Thus some $q$ outside the list has
+$$
+               -F_q>L|A_q|,\qquad F_q-A_q<0 .
+$$
+This proves §1.14.5. In particular no list of $N$ keys
+contains all the observers with this property.
+
+Take $f=B$. Even after excluding **every** input involving
+this observer's pair from the calculation at $k$, the relative
+change in the effect is less than $1/L$.
+
+Earlier contributions of $q$ to the other rows are still
+in the state. We know that the effect lowers the rate at
+$q$. We do not know whether $q$ is growing.
+
+Can motion through a growing pair be forced to **raise**
+the rate at another growing pair? By §1.14.4, even deciding
+this sign at one instant can require another calculation.
 
 ## 2. Freeboard
 

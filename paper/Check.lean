@@ -901,6 +901,78 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.late_responses
 #check APulso.Brocot.beyond_list
 
+-- §1.14.1. Move the pair by what it receives
+#check APulso.Brocot.effect
+#check APulso.Brocot.effect_step
+#check APulso.Brocot.effect_presence
+#check APulso.Brocot.input_unchanged
+#check APulso.Brocot.effect_sum
+#check Toromi.OpeningWeight.coefficient_right
+#check APulso.Brocot.motionWork_inner
+#check APulso.Brocot.motionWork_gain
+#check APulso.Brocot.motionEffect_sum
+
+-- §1.14.2. One more reading in a shear
+#check APulso.Interference.Launch.global
+#check APulso.Interference.Launch.load_eq
+#check APulso.Interference.Launch.speed_eq
+#check APulso.Interference.Launch.effect_eq
+#check APulso.Interference.Launch.masked
+#check APulso.Interference.Launch.load_without
+#check APulso.Interference.Launch.recover
+
+-- §1.14.3. Agree at every row
+-- false selects the minus launch and true the plus launch.
+#check APulso.Interference.launch
+#check APulso.Interference.same_power
+#check APulso.Interference.same_gain
+#check APulso.Interference.same_masked_gain
+#check APulso.Interference.expand_load
+#check APulso.Interference.same_input
+
+-- §1.14.4. The two possible directions
+#check APulso.Interference.gains
+#check APulso.Interference.growing
+#check APulso.Interference.rising
+#check APulso.Interference.readings
+#check APulso.Interference.helps
+#check APulso.Interference.opposite
+#check APulso.Interference.extra_reading
+
+-- §1.14.5. Let the observer know the recipient
+-- late_spread chooses the date. The consequences for every choice
+-- of lists are methods of Spread, checked under §§1.14.6–9.
+#check APulso.Brocot.Spread
+#check APulso.Brocot.late_spread
+
+-- §1.14.6. Choose many growing rows at one instant
+#check APulso.Brocot.inputSquares
+#check APulso.Brocot.inputSquares_sum
+#check APulso.Brocot.spread_outside
+#check APulso.Brocot.Spread.grows
+#check APulso.Brocot.Spread.interference
+
+-- §1.14.7. Use the same sum on both sides
+#check APulso.Brocot.incoming_sum
+#check APulso.Brocot.incoming_sq_sum
+#check APulso.Brocot.Spread.receives
+#check APulso.Brocot.effect_bound
+#check APulso.Brocot.effect_list
+#check APulso.Brocot.inputEffect_sum
+#check APulso.Brocot.Spread.sends_input
+#check APulso.Brocot.Spread.sends
+
+-- §1.14.8. Leave the observer out of the first calculation
+#check APulso.Brocot.directReturn
+#check APulso.Brocot.input_without
+#check APulso.Brocot.motion_without
+#check APulso.Brocot.directReturn_bound
+
+-- §1.14.9. What survives the omission?
+#check APulso.Brocot.Spread.small_return
+#check APulso.Brocot.Spread.through_input
+#check APulso.Brocot.Spread.through_motion
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

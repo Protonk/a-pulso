@@ -9,10 +9,6 @@ open Toromi.Lifetime Toromi.GlobalControl Finset
 open scoped InnerProductSpace
 noncomputable section
 
-private theorem mirror_norm {f : Coeffs} (hf : admissible f) (k : Lattice) :
-    ‖f (-k)‖ = ‖f k‖ := by
-  rw [hf.2.1]; simp [conjVec,EuclideanSpace.norm_eq]
-
 theorem effect_bound (u : State) (k : Lattice) {f : Coeffs} (hf : admissible f) (q : Lattice) :
     |effect u k f q| ≤
       profile 1 u.val q * ‖f k‖ * (‖u.val (k-q)‖ + ‖u.val (-k-q)‖) := by
@@ -85,12 +81,17 @@ theorem work : 0 < motionWork u k := by
   rw [motionWork_gain]
   exact add_pos_of_nonneg_of_pos (sq_nonneg _) (lt_of_le_of_lt (by positivity) h)
 
-theorem interference : 4 * L ^ 2 * N * inputSquares u k < ‖bilinear u.val u.val k‖ ^ 2 := by
+omit h in
+theorem motion_large : length k ^ 2 * gain u k ≤ motionWork u k := by
+  rw [motionWork_gain]
+  exact le_add_of_nonneg_left (sq_nonneg _)
+
+theorem input_large : length k ^ 2 * gain u k ≤ ‖bilinear u.val u.val k‖ ^ 2 := by
   have w : 0 < rowWork u k := h.grows.trans_le (sub_le_self _ (by positivity))
-  have b : motionWork u k ≤ ‖bilinear u.val u.val k‖ ^ 2 :=
-    sub_le_self _ (mul_nonneg (sq_nonneg _) w.le)
-  rw [motionWork_gain] at b
-  exact lt_of_lt_of_le h ((le_add_of_nonneg_left (sq_nonneg _)).trans b)
+  exact motion_large.trans (sub_le_self _ (mul_nonneg (sq_nonneg _) w.le))
+
+theorem interference : 4 * L ^ 2 * N * inputSquares u k < ‖bilinear u.val u.val k‖ ^ 2 :=
+  lt_of_lt_of_le h h.input_large
 
 theorem receives (S : Finset Lattice) (hn : S.card ≤ N) :
     2 * L * (∑ q ∈ S, ‖incoming u k q‖) < ‖bilinear u.val u.val k‖ := by
@@ -102,24 +103,29 @@ theorem receives (S : Finset Lattice) (hn : S.card ≤ N) :
   exact (mul_le_mul_of_nonneg_left b (by positivity)).trans_lt
     (by rw [← mul_assoc]; exact h.interference)
 
+theorem small_list {f : Coeffs} (hf : admissible f) {W : ℝ} (d : ‖f k‖ ^ 2 ≤ W)
+    (large : length k ^ 2 * gain u k ≤ W) (S : Finset Lattice) (hn : S.card ≤ N) :
+    L * (∑ q ∈ S, |effect u k f q|) < W := by
+  have c := inputSquares_nn u k
+  have small : 4 * L ^ 2 * N * inputSquares u k < W := lt_of_lt_of_le h large
+  have p : 0 < W := lt_of_le_of_lt (by positivity) small
+  apply lt_of_pow_lt_pow_left₀ 2 p.le
+  rw [mul_pow]
+  apply (mul_le_mul_of_nonneg_left (effect_list u k hf S) (sq_nonneg L)).trans_lt
+  calc
+    _ ≤ L ^ 2 * (4 * N * W * inputSquares u k) := by gcongr
+    _ = 4 * L ^ 2 * N * inputSquares u k * W := by ring
+    _ < _ := by rw [sq W]; exact mul_lt_mul_of_pos_right small p
+
 theorem sends (S : Finset Lattice) (hn : S.card ≤ N) :
     L * (∑ q ∈ S, |motionEffect u k q|) < motionWork u k := by
-  have c := inputSquares_nn u k
-  have b := effect_list u k (field_legal u) S
-  have d : ‖vectorField 1 u.val k‖ ^ 2 ≤ motionWork u k := by
-    rw [motionWork_gain]
-    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) h.grows.le)
-  have small : 4 * L ^ 2 * N * inputSquares u k < motionWork u k := by
-    rw [motionWork_gain]
-    exact lt_of_lt_of_le h (le_add_of_nonneg_left (sq_nonneg _))
-  apply lt_of_pow_lt_pow_left₀ 2 h.work.le
-  rw [mul_pow]
-  apply (mul_le_mul_of_nonneg_left b (sq_nonneg L)).trans_lt
-  have p := h.work
-  calc
-    _ ≤ L ^ 2 * (4 * N * motionWork u k * inputSquares u k) := by gcongr
-    _ = 4 * L ^ 2 * N * inputSquares u k * motionWork u k := by ring
-    _ < _ := by rw [sq (motionWork u k)]; exact mul_lt_mul_of_pos_right small p
+  apply h.small_list (field_legal u) _ motion_large S hn
+  rw [motionWork_gain]
+  exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) h.grows.le)
+
+theorem sends_input (S : Finset Lattice) (hn : S.card ≤ N) :
+    L * (∑ q ∈ S, |effect u k (bilinear u.val u.val) q|) < ‖bilinear u.val u.val k‖ ^ 2 :=
+  h.small_list (nonlinear_legal u) le_rfl h.input_large S hn
 
 theorem outside (hL : 1 ≤ L) (S : Finset Lattice) (hn : S.card ≤ N) :
     ∃ q ∉ S, motionEffect u k q < 0 := by
