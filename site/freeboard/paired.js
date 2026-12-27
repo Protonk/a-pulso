@@ -1,20 +1,35 @@
 // Two translated patches in one pool. Only the preparation knows why
 // the second strip is a control. The decoder receives ordinary readings.
-import { Pool, NX, DX, DT, G, mixing } from './fluid.js';
+import { Pool, NX, NY, DX, DT, G, mixing } from './fluid.js';
 import { tilt, fast, clock } from '../motion.js';
 import { prepareTouch } from './touch.js';
 
-export function paired() {
+export function paired({ x = 4.75, endY = 2.625 } = {}) {
   const pool = new Pool(), i = 91, j = 49, n = i + NX * j;
-  const control = n + 48;
+  const columns = 48, control = n + columns, other = x + columns * DX;
   const meter = v => Math.round(v / 1e-13) * 1e-13;
   const slope = () => (meter(pool.h[n + NX]) - meter(pool.h[n - NX])) / (2 * DX);
 
-  // Each chord has radius < 18 cells. Six ticks can carry information
-  // another six columns. The two 5 × 3 stencils see only their own chord.
-  for (const [slot, x] of [4.75, 7.25].entries()) {
-    pool.hand.feed(0, x, 2.7, true, slot);
-    pool.hand.feed(5 * DT + DT, x, 2.625, false, slot);
+  // In six unsplit ticks the 5 × 3 stencil may depend on 17 × 15 cells.
+  // A vertical chord must miss the entire other rectangle. The ordinary
+  // hand's radius is nondecreasing in speed. Allow for interpolation noise.
+  const startY = 2.7, duration = 5 * DT + DT;
+  if (!Number.isFinite(x) || !Number.isFinite(endY) ||
+      !(x >= 0 && other <= NX * DX && endY >= 0 && endY <= NY * DX)) {
+    throw new RangeError('Keep both chords in the pool');
+  }
+  const speed = Math.abs(endY - startY) / duration;
+  const radius = pool.hand.footprint(speed + 1e-9).radius;
+  for (let col = i - 8; col <= i + 8; col++) {
+    const here = (col + .5) * DX, there = (col + columns + .5) * DX;
+    if (Math.min(Math.abs(there - x), Math.abs(here - other)) <= radius ||
+        here - x !== there - other) {
+      throw new RangeError('The strokes must give separate, translated preparations');
+    }
+  }
+  for (const [slot, centre] of [x, other].entries()) {
+    pool.hand.feed(0, centre, startY, true, slot);
+    pool.hand.feed(duration, centre, endY, false, slot);
   }
   let r = 0;
   for (let t = 0; t < 6; t++) {
@@ -32,5 +47,6 @@ export function paired() {
   const test = prepareTouch(pool, proposed, { i, j });
   test.feed(pool);
   pool.step();
-  return { pool, proposed, ...test.report(test.strip(pool, control), test.strip(pool)) };
+  return { pool, proposed, asOfTick: 6, receivedTick: pool.tick,
+    ...test.report(test.strip(pool, control), test.strip(pool)) };
 }

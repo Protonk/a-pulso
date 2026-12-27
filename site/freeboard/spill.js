@@ -1,40 +1,48 @@
 // Recover the contrast left inside the rim at release. A tagged packet
 // reports the ground cell where it landed and the first tick of arrival.
 // No contrast, packet speed or exact landing coordinate goes to the reader.
-import { World, CELL, MARGIN, COLS, ROWS, LANES, lengthOf } from './runoff.js';
+import { World, CELL, MARGIN, COLS, ROWS, LANES, PERIOD, lengthOf } from './runoff.js';
 import { CREST } from './dimensions.js';
 import { DT, DX, NX, NY, mixing, firstLane } from './fluid.js';
 import { clock, slow, fast, middle, crossWeight } from '../motion.js';
 import { fraction, driftError, signError, spillContrast, spillRadius, price } from './reading.js';
 
 const slack = 1e-12; // Assumed absolute allowance on each rounded observation.
-const meanError = .0005 + slack;
 const interiorBin = (side, bin) => bin >= 2 && bin < (side % 2 ? ROWS : COLS) - 2;
 
-function landingSpeed({ side, lane, tick, landed, bin, mean }) {
+function landingSpeed({ side, lane, tick, landed, bin, mean, meanError, packet }) {
   if (![side, lane, tick, landed, bin].every(Number.isSafeInteger) ||
       side < 0 || side > 3 || lane < 1 || lane >= lengthOf(side) - 1 ||
-      !interiorBin(side, bin) || tick < 0 || landed - tick < 2 || !Number.isFinite(mean)) {
+      !interiorBin(side, bin) || tick < 0 || landed - tick < 2 || landed - tick >= PERIOD / LANES ||
+      !Number.isFinite(mean) || !Number.isFinite(meanError) || meanError < 0) {
     throw new RangeError('Need a tagged noncorner emission, a measured mean and an unclamped landing');
   }
+  // Match the tag against the slot observed at deposit. A valid slot
+  // cannot establish identity if the entire label has been exchanged.
+  if (packet !== (tick * LANES + firstLane(side) + lane) % PERIOD) {
+    throw new RangeError('The packet slot disagrees with its release tag');
+  }
   const travel = (landed - tick - .5) * DT;
+  const dt = DT / 2 + Math.max(slack, 8 * Number.EPSILON * landed * DT);
+  if (!(travel > dt)) throw new RangeError('The clock no longer resolves this trip');
   const shift = (bin + .5) * CELL - MARGIN - (lane + .5) * DX;
   const v = shift / travel;
-  const dv = driftError(travel, v, CELL / 2 + slack, DT / 2 + slack);
-  return { v, dv, earliest: travel - DT / 2 - slack };
+  const dv = driftError(travel, v, CELL / 2 + slack, dt);
+  return { v, dv, earliest: travel - dt };
 }
 
 // On the standard rim a late arrival limits both the loss and the mixing
 // clock. The reader can discard both depths entirely. null is undecided.
 export function spillSign(record) {
+  if (record.crest !== CREST) throw new RangeError('Use the standard rim for the sign test');
   const { v, dv, earliest } = landingSpeed(record);
-  const gap = v - record.mean, tolerance = signError(record.mean, meanError, dv);
-  if (earliest < .9 || Math.abs(gap) <= tolerance) return null;
-  return Math.sign(gap);
+  const gap = v - record.mean, tolerance = signError(record.mean, record.meanError, dv);
+  const sign = earliest >= .9 && Math.abs(gap) > tolerance ? Math.sign(gap) : null;
+  return { asOfTick: record.tick + 1, receivedTick: record.landed, sign };
 }
 
 export function decodeSpill(record) {
-  const { depth, lost, mean } = record;
+  const { depth, lost, mean, meanError } = record;
   if (![depth, lost].every(Number.isFinite) || !(lost > 0 && lost <= depth)) {
     throw new RangeError('Invalid release depths');
   }
@@ -49,15 +57,17 @@ export function decodeSpill(record) {
   if (![r, s, error, bound].every(Number.isFinite) || error < 0) {
     throw new RangeError('Unresolved landing');
   }
-  return { s, error, low: s - error, high: s + error, bound };
+  return { asOfTick: record.tick + 1, receivedTick: record.landed,
+    s, error, low: s - error, high: s + error, bound };
 }
 
 // One packet slot per face and tick, reused only after landing. On a split
 // tick the runoff can merge several emissions. Skip that whole tick.
-export function watchSpill(world, receive, { signOnly = false } = {}) {
+export function watchSpill(world, receive, { signOnly = false, meanQuantum = .001 } = {}) {
   if (!(world instanceof World) || world.packets || typeof receive !== 'function') {
     throw new TypeError('Use an unobserved Freeboard world and a receiver');
   }
+  if (!Number.isFinite(meanQuantum) || meanQuantum <= 0) throw new RangeError('Use a positive mean spacing');
   if (signOnly && world.crest !== CREST) throw new RangeError('Use the standard rim for the sign test');
   const pending = new Map(), arrivals = [];
   const listener = {
@@ -70,8 +80,8 @@ export function watchSpill(world, receive, { signOnly = false } = {}) {
         const slot = k % LANES, side = r.side[slot], lane = slot - firstLane(side);
         if (lane === 0 || lane === lengthOf(side) - 1) continue;
         const n = [lane, (lane + 1) * NX - 1, (NY - 1) * NX + lane, lane * NX][side];
-        const mean = Math.round((side % 2 ? p.my[n] : p.mx[n]) / p.h[n] * 1000) / 1000;
-        const tag = { side, lane, tick, mean };
+        const mean = Math.round((side % 2 ? p.my[n] : p.mx[n]) / p.h[n] / meanQuantum) * meanQuantum;
+        const tag = { side, lane, tick, crest: p.crest, mean, meanError: meanQuantum / 2 + slack };
         pending.set(k, signOnly ? tag : { ...tag, depth: p.h[n], lost: r.volume[k] / (DX * DX) });
       }
     },
@@ -81,13 +91,14 @@ export function watchSpill(world, receive, { signOnly = false } = {}) {
       pending.delete(k);
       const bin = packet.side % 2 ? Math.floor(cell / COLS) : cell % COLS;
       if (!interiorBin(packet.side, bin)) return;
-      arrivals.push({ ...packet, bin, landed });
+      arrivals.push({ ...packet, packet: k, bin, landed });
     },
     report() {
       // Finish all deposits before giving control to the experimenter.
       if (!arrivals.length) return;
       for (const record of arrivals.splice(0)) {
-        receive(signOnly ? { record, sign: spillSign(record) } : { record, ...decodeSpill(record) });
+        if (world.packets !== listener) break;
+        receive({ record, ...(signOnly ? spillSign(record) : decodeSpill(record)) });
       }
     },
   };
@@ -100,13 +111,14 @@ export function watchSpill(world, receive, { signOnly = false } = {}) {
 
 // The two strokes of the release experiment, with the original layers.
 // All packets from this run have had time to land by five seconds.
-export function spill(options) {
+export function spill({ straight = false, ...options } = {}) {
   const world = new World(), readings = [];
   const stop = watchSpill(world, row => readings.push(row), options);
-  world.hand.feed(0, 5, 4, true);
-  world.hand.feed(.32, 5, 1);
-  world.hand.feed(1.35, 5, 1, true);
-  world.hand.feed(1.35 + .32, 5, 4);
+  const [x, to, delay] = straight ? [5, 5, 1.35] : [3, 4, .95];
+  world.hand.feed(0, x, 4, true);
+  world.hand.feed(.32, to, 1);
+  world.hand.feed(delay, to, 1, true);
+  world.hand.feed(delay + .32, x, 4);
   for (let i = 0; i < 600; i++) world.step();
   stop();
   return { world, readings };

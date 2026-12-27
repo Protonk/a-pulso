@@ -8,22 +8,24 @@ import { CREST } from '../../site/freeboard/dimensions.js';
 
 const { world, readings } = spill();
 assert.equal(world.runoff.count, 0);
-assert.equal(readings.length, 902);
+assert.equal(readings.length, 292);
 const resolved = readings.filter(t => t.low > 0 || t.high < 0);
-assert.equal(resolved.length, 234);
-const sample = readings.find(({ record: r }) => r.tick === 260 && r.side === 2 && r.lane === 74);
-assert.equal(sample.record.landed, 448);
-assert.equal(sample.record.bin, 75);
-assert.ok(sample.low > .028 && sample.high < .095);
+assert.equal(resolved.length, 24);
+const sample = readings.find(({ record: r }) => r.tick === 274 && r.side === 3 && r.lane === 88);
+assert.equal(sample.asOfTick, 275);
+assert.equal(sample.receivedTick, 427);
+assert.equal(sample.record.bin, 85);
+assert.ok(sample.low > .019 && sample.high < .100);
+assert.throws(() => decodeSpill({ ...sample.record, lane: 89 }), /slot/);
 assert.throws(() => decodeSpill({ ...sample.record, lane: 0 }), /emission/);
 assert.throws(() => decodeSpill({ ...sample.record, bin: 1 }), /landing/);
 console.log('Resolved signs, tagged packets', resolved.length, readings.length);
-console.log('Lane 74', sample);
+console.log('Lane 88', sample);
 
 // Audit a replay against the solver state saved at *release*, long before
 // the packets land. A second path sends water over other sides of the pool.
-function audit(x, to, delay) {
-  const p = new World(), truth = new Map(), seen = new Set();
+function audit(x, to, delay, meanQuantum = .001) {
+  const p = new World(), truth = new Map(), arrivals = new Map(), seen = new Set();
   const tag = (tick, side, lane) => [tick, side, lane].join('/');
   const rows = [];
   const stop = watchSpill(p, row => {
@@ -31,16 +33,20 @@ function audit(x, to, delay) {
     const key = tag(record.tick, record.side, record.lane);
     assert.ok(!seen.has(key));
     seen.add(key);
-    assert.equal(record.landed, p.tick);
+    assert.equal(answer.receivedTick, p.tick);
+    assert.equal(answer.asOfTick, record.tick + 1);
+    const { side, lane } = record;
+    const index = [lane, (lane + 1) * NX - 1, (NY - 1) * NX + lane, lane * NX][side];
+    arrivals.set(key, (side % 2 ? p.sy : p.sx)[index] / p.h[index]);
     assert.deepEqual(Object.keys(record).sort(),
-      ['bin', 'depth', 'landed', 'lane', 'lost', 'mean', 'side', 'tick']);
+      ['bin', 'crest', 'depth', 'landed', 'lane', 'lost', 'mean', 'meanError', 'packet', 'side', 'tick']);
     assert.deepEqual(decodeSpill(JSON.parse(JSON.stringify(record))), answer);
     const s = truth.get(key);
-    const sign = spillSign(record);
+    const { sign } = spillSign(record);
     if (sign !== null) assert.equal(sign, Math.sign(s));
     assert.ok(answer.low <= s && s <= answer.high, [key, answer.low, s, answer.high].join(' '));
     rows.push(row);
-  });
+  }, { meanQuantum });
   p.hand.feed(0, x, 4, true);
   p.hand.feed(.32, to, 1);
   p.hand.feed(delay, to, 1, true);
@@ -62,30 +68,47 @@ function audit(x, to, delay) {
   stop();
   assert.equal(p.runoff.count, 0);
   assert.equal(truth.size, rows.length);
-  return { p, rows, truth };
+  return { p, rows, truth, arrivals };
 }
-const replay = audit(5, 5, 1.35);
+const replay = audit(3, 4, .95);
 assert.deepEqual(replay.rows, readings);
 for (const key of ['h', 'mx', 'my', 'sx', 'sy', 'escaped']) assert.deepEqual(replay.p[key], world[key]);
-console.log('Contrast at the end of emission tick 260', replay.truth.get('260/2/74'));
-assert.ok(audit(3, 4, .95).rows.some(t => t.record.side % 2 === 1));
+const key = r => [r.record.tick, r.record.side, r.record.lane].join('/');
+const changed = r => replay.truth.get(key(r)) * replay.arrivals.get(key(r)) < 0;
+const count = resolved.filter(changed).length;
+assert.equal(count, 21);
+assert.equal(readings.filter(r => replay.truth.get(key(r)) * r.record.mean < 0).length, 146);
+console.log('Changed sign by arrival', count, 'of', resolved.length);
+console.log('At tick 275 and at tick 427', replay.truth.get(key(sample)), replay.arrivals.get(key(sample)));
+assert.ok(changed(sample));
 
 // Repeat without acquiring either depth in the record. The clock alone
 // bounds the coefficient used by the sign comparison.
 const reduced = spill({ signOnly: true }).readings;
 assert.equal(reduced.length, readings.length);
-assert.equal(reduced.filter(r => r.sign !== null).length, 204);
-assert.equal(reduced.filter(r => r.sign === 1).length, 102);
+assert.equal(reduced.filter(r => r.sign !== null).length, 19);
+assert.equal(reduced.filter(r => r.sign !== null && changed(r)).length, 16);
 for (const [j, { record, sign }] of reduced.entries()) {
   const { depth, lost, ...tag } = readings[j].record;
   assert.deepEqual(record, tag);
-  assert.deepEqual(Object.keys(record).sort(), ['bin', 'landed', 'lane', 'mean', 'side', 'tick']);
-  assert.equal(sign, spillSign(JSON.parse(JSON.stringify(record))));
+  assert.deepEqual(Object.keys(record).sort(), ['bin', 'crest', 'landed', 'lane', 'mean', 'meanError', 'packet', 'side', 'tick']);
+  assert.equal(sign, spillSign(JSON.parse(JSON.stringify(record))).sign);
   if (sign !== null) assert.equal(sign, Math.sign(replay.truth.get([tag.tick, tag.side, tag.lane].join('/'))));
 }
-assert.equal(spillSign({ ...sample.record, landed: sample.record.tick + 90 }), null);
+assert.equal(spillSign({ ...sample.record, landed: sample.record.tick + 90 }).sign, null);
+assert.throws(() => spillSign({ ...sample.record, crest: 1.3 }), /standard rim/);
 assert.throws(() => watchSpill(new World(1.3), () => {}, { signOnly: true }), /standard rim/);
-console.log('With neither depth retained, 204 signs recovered');
+console.log('With neither depth retained, 19 signs recovered and 16 changed by arrival');
+
+// The symmetric release hides this timing issue. A coarser mean meter
+// also needs a larger allowance.
+const straight = audit(5, 5, 1.35);
+const certain = straight.rows.filter(r => r.low > 0 || r.high < 0);
+assert.equal(straight.rows.length, 902);
+assert.equal(certain.length, 234);
+assert.ok(certain.every(r => straight.truth.get(key(r)) * straight.arrivals.get(key(r)) > 0));
+assert.equal(straight.rows.filter(r => spillSign(r.record).sign !== null).length, 204);
+assert.ok(audit(5, 5, 1.35, .01).rows.every(t => t.record.meanError >= .005));
 
 // A high plateau forces multiple accepted substeps. Packets combined
 // under a single tag must carry no single-emission certificate.

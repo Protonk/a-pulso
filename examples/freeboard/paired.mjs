@@ -6,6 +6,11 @@ import { decodeTouch, prepareTouch } from '../../site/freeboard/touch.js';
 
 const trial = paired();
 assert.equal(trial.pool.tick, 7);
+assert.equal(trial.asOfTick, 6);
+assert.equal(trial.receivedTick, 7);
+// A wider footprint at the wrong offset reaches the other preparation.
+assert.throws(() => paired({ x: 5, endY: 2.3 }), /separate/);
+assert.doesNotThrow(() => paired({ x: 4.75, endY: 2.3 }));
 assert.ok(trial.gap < -trial.record.riseError);
 assert.ok(trial.missLow > .00116 && trial.missHigh < .00131);
 assert.ok(trial.bound < .000227);
