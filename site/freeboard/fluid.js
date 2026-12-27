@@ -18,18 +18,14 @@ export function advance(elapsed, seconds, tick) {
 
 // Piecewise linear pointer path, in metres and simulation seconds. The clock
 // clips segments at tick boundaries, even when multiple events share a frame.
-export class Hand {
+class Path {
   constructor() {
     this.path = [];
     this.start = 0;
-    this.impulse = 0;
-    this.work = 0;
-    this.supplied = 0;
+    this.lastMotion = -Infinity;
+    this.hx = this.hy = 0;
   }
-  feed(t, x, y, begin = false) {
-    this.path.push({ t, x, y, begin });
-  }
-  apply(pool, t) {
+  apply(pool, t, hand) {
     const path = this.path;
     while (this.start + 1 < path.length) {
       const a = path[this.start], b = path[this.start + 1];
@@ -37,10 +33,6 @@ export class Hand {
       if (b.begin) {
         this.start++;
         continue;
-      }
-      if (a.begin) {
-        this.work = this.impulse = this.supplied = 0;
-        a.begin = false;
       }
       // Use one chord per tick. Intermediate samples locate the end
       // of the chord, but the event rate never multiplies the force.
@@ -62,14 +54,27 @@ export class Hand {
       }
       const dx = end.x - x, dy = end.y - y, length = Math.hypot(dx, dy);
       if (length > 1e-9) {
+        // Average heading along the recent trajectory. Reversing or
+        // circling lets the hand steer again, even without lifting.
+        const nx = dx / length, ny = dy / length;
+        if (t - this.lastMotion > .075) {
+          this.hx = nx;
+          this.hy = ny;
+        }
+        const turn = 1 - (nx * this.hx + ny * this.hy);
+        hand.turn = max(hand.turn, min(1, max(0, turn)));
+        const weight = -Math.expm1(-min(.075, max(0, end.t - start)) / .22);
+        this.hx += weight * (nx - this.hx);
+        this.hy += weight * (ny - this.hy);
+        this.lastMotion = hand.lastMotion = t;
         const n = ceil(length / .075), speed = length / max(end.t - start, .00001);
         for (let j = 0; j < n; j++) {
-          this.push(
+          hand.push(
             pool,
             x + dx * (j + .5) / n,
             y + dy * (j + .5) / n,
-            dx / length,
-            dy / length,
+            nx,
+            ny,
             length / n,
             speed,
           );
@@ -81,11 +86,45 @@ export class Hand {
       this.start = 0;
     }
   }
+}
+
+// One shared reserve. Neither lifting nor adding contacts buys extra work.
+// In a straight sweep the same two caps apply for its entire length.
+export class Hand {
+  constructor() {
+    this.paths = [new Path(), new Path()];
+    this.lastMotion = -Infinity;
+    this.impulse = this.supplied = this.work = 0;
+    this.totalImpulse = this.totalSupplied = 0;
+  }
+  feed(t, x, y, begin = false, contact = 0) {
+    this.paths[contact].path.push({ t, x, y, begin });
+  }
+  apply(pool, t) {
+    const before = this.impulse, positive = this.supplied;
+    this.turn = 0;
+    for (let i = 0; i < this.paths.length; i++) this.paths[i].apply(pool, t, this);
+    this.totalImpulse += this.impulse - before;
+    this.totalSupplied += this.supplied - positive;
+
+    // Wait through normal gaps between pointer reports. Recharging
+    // changes only what the next motion can do, never the water itself.
+    const recovered = DT * (t - this.lastMotion > .075 ? 7 : 12 * this.turn);
+    this.impulse = max(0, this.impulse - recovered);
+    this.supplied = max(0, this.supplied - recovered * 3.3 / 6.5);
+  }
   push(pool, x, y, nx, ny, ds, speed) {
     if (this.impulse >= 6.5 || this.supplied >= 3.3) return;
     const { h, mx, my } = pool;
     const taper = min(1, (6.5 - this.impulse) / 2.3, (3.3 - this.supplied) / 1.3);
-    const radius = 1.92, reach = .82, target = 1.10 * speed / (3.8 + speed);
+    // Small movements engage a fingertip. A fast stroke couples to
+    // a broad front. As the reserve runs low keep a narrow wake alive.
+    const fine = max(0, 1 - speed / 6);
+    const tail = max(0, min(1, (this.impulse - 5.95) / .32));
+    const width = 1 - .72 * max(fine, tail);
+    const radius = 1.92 * width, reach = .82 * width;
+    const target = 1.10 * speed / (3.8 + speed);
+    const grip = taper * (1 + 2.7 * fine + 5 * tail);
     const bottom = max(0, ceil((y - radius) / DX - .5)), top = min(NY - 1, floor((y + radius) / DX - .5));
     const left = max(0, ceil((x - radius) / DX - .5)), right = min(NX - 1, floor((x + radius) / DX - .5));
     for (let j = bottom; j <= top; j++) {
@@ -95,7 +134,7 @@ export class Hand {
         const f = 1 - along * along - across * across;
         if (f <= 0) continue;
         const k = j * NX + i, v = (mx[k] * nx + my[k] * ny) / h[k];
-        const dv = -Math.expm1(-.34 * ds * taper * 1.9 * f * f) * (target / .34 - v);
+        const dv = -Math.expm1(-.34 * ds * grip * 1.9 * f * f) * (target / .34 - v);
         const impulse = h[k] * dv, work = area * impulse * (v + .5 * dv);
         if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) return;
         this.impulse += area * abs(impulse);
@@ -255,6 +294,8 @@ export class Pool {
       low,
       elevation: high - REST,
       supplied: hand.supplied,
+      totalImpulse: hand.totalImpulse,
+      totalSupplied: hand.totalSupplied,
       flux: this.flux,
       escaped: this.escaped,
       dt: this.dt,

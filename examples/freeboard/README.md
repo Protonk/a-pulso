@@ -16,8 +16,8 @@ from the **start** of the first push. Each stroke alone stays inside.
 
 | Delay (s) | Peak above rest through 3.5 s (cm) | Escaped by 3.5 s (L) |
 | ---: | ---: | ---: |
-| 0.75 | 32.6 | 0 |
-| 0.85 | 35.5 | 0.089 |
+| 0.75 | 32.3 | 0 |
+| 0.85 | 32.3 | 0 |
 | 1.25 | 42.3 | 6.760 |
 | 1.35 | 44.3 | 9.118 |
 | 1.45 | 43.0 | 6.307 |
@@ -29,7 +29,9 @@ to 9.231 L by 10 s. The 0.75 s and 1.75 s runs remain dry outside at 10 s.
 
 The checks also cover equilibrium, four reflected pulses, an oblique corner
 impact with and without overflow, all 576 boundary samples, input resampling,
-30–144 Hz playback and 220 rapid strokes. The initial inventory is 56 m³.
+30–144 Hz playback, held reversals and sustained circles. We run 220 rapid
+strokes both with normal limits and with full strength artificially restored
+every 150 ms to stress the solver. The initial inventory is 56 m³.
 The tests allow an absolute discrepancy of 10⁻⁹ m³. The largest measured
 discrepancy was below 4 × 10⁻¹² m³.
 
@@ -43,9 +45,14 @@ discrepancy was below 4 × 10⁻¹² m³.
   Courant limit of 0.76. Linear drag acts at 0.09 per second.
 - **Hand.** Invert the orthographic view on the mean water plane. Sample a
   stroke at tick boundaries and integrate velocity relaxation along each
-  chord under a smooth elliptical footprint. Strength saturates with speed.
-  Per unit density, absolute impulse is bounded by 6.5 and positive work
-  by 3.3 per stroke. Holding still adds nothing.
+  chord under a smooth elliptical footprint. Slow motions and the tail
+  of a long push have a narrower reach. A straight sweep from rest has
+  at most 6.5 absolute impulse and 3.3 positive work per unit density.
+  The shared reserve recovers after 75 ms of rest, or progressively as
+  the path turns away from its recent heading. Lifting gives no extra
+  strength. In T seconds even repeated reversals can use at most
+  6.5 + 12T impulse and 3.3 × (1 + 12T/6.5) positive work. A stationary
+  finger injects no energy.
 - **Wall.** Mirror the normal momentum, then remove only the discharge over
   the 1.46 m crest. For excess depth H > 0, critical depth is 2H/3 and
   outgoing speed is √(2gH/3). Their product gives volume flux per metre.

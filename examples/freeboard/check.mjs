@@ -75,10 +75,10 @@ assert.equal(closed.escaped, 0);
 assert.ok(oblique.escaped > .01 && oblique.inspect().mass < closed.inspect().mass);
 assert.ok(oblique.inspect().energy < closed.inspect().energy);
 
-function stroke(p, t, reverse = false, segments = 1) {
+function stroke(p, t, reverse = false, segments = 1, held = false) {
   for (let j = 0; j <= segments; j++) {
     const f = j / segments;
-    p.hand.feed(t + .32 * f, 5, reverse ? 1 + 3 * f : 4 - 3 * f, j === 0);
+    p.hand.feed(t + .32 * f, 5, reverse ? 1 + 3 * f : 4 - 3 * f, !held && j === 0);
   }
 }
 for (const reverse of [false, true]) {
@@ -101,10 +101,10 @@ function checkEdges(p) {
   }
   assert.equal(faces.size, 2 * (NX + NY));
 }
-function pair(delay, hz = 60, segments = 1) {
+function pair(delay, hz = 60, segments = 1, held = false) {
   const p = new World();
   stroke(p, 0, false, segments);
-  stroke(p, delay, true, segments);
+  stroke(p, delay, true, segments, held);
   let elapsed = 0, peak = 0;
   function step() {
     p.step();
@@ -136,6 +136,12 @@ for (const { delay, peak, litres } of sweep) {
     ' ',
     '▮'.repeat(Math.round(litres * 2)),
   );
+}
+for (const { delay, litres } of sweep) {
+  const held = pair(delay, 60, 1, true);
+  // Explicit stationary samples at the reversal can change one tick.
+  near(held.litres, litres, .15);
+  if (delay === .75 || delay === 1.75) assert.equal(held.litres, 0);
 }
 const hit = sweep[10];
 assert.ok(hit.litres > 7 && hit.peak > CREST - REST);
@@ -169,27 +175,60 @@ assert.ok(end.runoff.ground.ring.x > initial + .25);
 assert.ok(inventory(end).ground > .009);
 assert.ok(end.runoff.ground.h.every((d, k) => d >= 0 && (!end.runoff.ground.solid[k] || d === 0)));
 
-const stress = new World(), rand = random(91827);
-for (let i = 0; i < 220; i++) {
-  const t = i * .145;
-  stress.hand.feed(t, rand() * L, rand() * W, true);
-  stress.hand.feed(t + .125, rand() > .5 ? L : 0, rand() > .5 ? W : 0);
+// A resting hand contributes no work. The third lap still drives a current.
+const stirred = new Pool();
+for (let i = 0; i <= 360; i++) {
+  const a = i * Math.PI / 60;
+  stirred.hand.feed(i / 120, 5 + Math.cos(a), 2.5 + Math.sin(a), i === 0);
 }
-let low = REST, high = REST;
-for (let i = 0; i < 4000; i++) {
-  stress.step();
-  const state = inventory(stress);
-  low = Math.min(low, state.low);
-  high = Math.max(high, state.high);
+ticks(stirred, 240);
+const twice = stirred.hand.totalImpulse;
+ticks(stirred, 120);
+assert.ok(stirred.hand.totalImpulse - twice > 2);
+const used = stirred.hand.totalImpulse;
+ticks(stirred, 120);
+assert.equal(stirred.hand.totalImpulse, used);
+assert.equal(stirred.hand.impulse, 0);
+
+// A long straight stroke stays within the single-sweep limits.
+const straight = new Pool();
+straight.hand.feed(0, 1, 2.5, true);
+straight.hand.feed(1, 9, 2.5);
+ticks(straight, 120);
+assert.ok(straight.hand.totalImpulse <= 6.5 && straight.hand.totalSupplied <= 3.3);
+
+for (const fullForce of [false, true]) {
+  const stress = new World(), rand = random(91827);
+  for (let i = 0; i < 220; i++) {
+    const t = i * .145;
+    stress.hand.feed(t, rand() * L, rand() * W, true);
+    stress.hand.feed(t + .125, rand() > .5 ? L : 0, rand() > .5 ? W : 0);
+  }
+  let low = REST, high = REST;
+  for (let i = 0; i < 4000; i++) {
+    // Also stress the underlying solver with a fresh full-strength reserve
+    // every 150 ms, far beyond what the page permits.
+    if (fullForce && i % 18 === 0) stress.hand.impulse = stress.hand.supplied = 0;
+    stress.step();
+    const state = inventory(stress);
+    low = Math.min(low, state.low);
+    high = Math.max(high, state.high);
+  }
+  if (fullForce) assert.ok(stress.escaped > 1);
+  else {
+    assert.ok(stress.escaped > 0 && stress.hand.totalImpulse > 150);
+    assert.ok(stress.hand.totalImpulse <= 6.5 + 12 * stress.time);
+    assert.ok(stress.hand.totalSupplied <= 3.3 * (1 + 12 * stress.time / 6.5));
+  }
+  console.log(
+    fullForce ? 'Forced maximum' : 'Shared reserve',
+    '220 strokes, depths',
+    low.toFixed(3),
+    'to',
+    high.toFixed(3),
+    'm,',
+    stress.escaped.toFixed(3),
+    'm³ lost from pool',
+  );
 }
-assert.ok(stress.escaped > 1);
-console.log(
-  '220 strokes, depths',
-  low.toFixed(3),
-  'to',
-  high.toFixed(3),
-  'm,',
-  stress.escaped.toFixed(3),
-  'm³ lost from pool',
-);
 console.log('Checks passed. Largest inventory error', worst.toExponential(3), 'm³');
