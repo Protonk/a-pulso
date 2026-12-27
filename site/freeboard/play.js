@@ -7,9 +7,10 @@ import { Contacts, sampleTime } from './contact.js';
 
 const canvas = document.querySelector('canvas'), hint = document.querySelector('#hint');
 const reset = document.querySelector('#reset'), about = document.querySelector('#about');
-const params = new URLSearchParams(location.search), debug = params.has('dev');
+const params = new URLSearchParams(location.search);
+const experiment = params.has('experiment'), debug = params.has('dev') || experiment;
 const options = debug && params.has('mesh') ? { pattern: params.get('mesh'), nx: 36, ny: 18 } : {};
-let view, pool, keyboard;
+let view, pool, keyboard, preview;
 try {
   view = scene(canvas, options);
 } catch (error) {
@@ -20,7 +21,14 @@ try {
 let recording = [], replay = [], cursor = 0, paused = false;
 let last = performance.now(), elapsed = 0, frameTime = 0, cap = 2;
 const contacts = new Contacts(view, input);
+function clearPreview() {
+  if (!preview) return;
+  preview = null;
+  canvas.inert = false;
+  hint.hidden = false;
+}
 function restart() {
+  clearPreview();
   contacts.clear();
   keyboard = null;
   canvas.style.cursor = '';
@@ -89,7 +97,8 @@ function tick() {
   if (pool.hand.totalImpulse > 0 && hint.style.opacity !== '0') hint.style.opacity = 0;
 }
 function draw() {
-  view.draw(pool.time, pool);
+  const water = preview ?? pool;
+  view.draw(water.time, water);
 }
 function resize() {
   contacts.clear();
@@ -111,7 +120,8 @@ canvas.addEventListener('webglcontextrestored', () => {
   view = scene(canvas, options);
   contacts.clear();
   contacts.view = view;
-  paused = false;
+  paused = !!preview;
+  if (preview) draw();
 });
 function frame(now) {
   const dt = Math.max(0, (now - last) * .001);
@@ -147,10 +157,12 @@ if (debug) {
       if (paused) this.advance(seconds);
     },
     advance(seconds) {
+      clearPreview();
       for (let i = 0; i < Math.round(seconds / DT); i++) tick();
       draw();
     },
     pause(value = true) {
+      if (!value) clearPreview();
       paused = value;
     },
     inspect(x = 5, y = 2.5) {
@@ -169,6 +181,23 @@ if (debug) {
         lower: [u - du, v - dv],
         localEnergy: .5 * (h * (u * u + v * v + du * du + dv * dv) + G * (h - REST) ** 2),
       };
+    },
+  };
+}
+if (experiment) {
+  const lab = await import('./experiment.js');
+  globalThis.freeboard.experiment = {
+    ...lab,
+    fork: (source = pool) => lab.fork(source),
+    // Preview the water inside the rim. The running world and its
+    // downstream sheets and puddles remain untouched until resume.
+    show(branch) {
+      preview = Object.assign(new World(), lab.fork(branch));
+      paused = true;
+      contacts.clear();
+      canvas.inert = true;
+      hint.hidden = true;
+      draw();
     },
   };
 }

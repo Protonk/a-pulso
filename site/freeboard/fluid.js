@@ -258,9 +258,10 @@ export class Pool {
     const k = i + NX * j, s = a - i, t = b - j;
     return (1 - t) * ((1 - s) * h[k] + s * h[k + 1]) + t * ((1 - s) * h[k + NX] + s * h[k + NX + 1]);
   }
-  step() {
+  step(observer) {
     const alongX = this.tick % 2 === 1;
     this.hand.apply(this, this.time + this.tickSeconds);
+    observer?.afterHand?.(this);
     this.flux = this.cfl = 0;
     this.boundary.fill(0);
     let remaining = this.tickSeconds;
@@ -280,8 +281,13 @@ export class Pool {
       this.speed = max(speed, across);
       this.cfl = max(this.cfl, dt / DX * this.speed);
       sweep(this.stage, this, !alongX, dt / DX);
+      // Only accepted pairs of sweeps reach the recorder. A rejected
+      // trial changes the scratch array alone and earns no clock time.
+      observer?.afterTransport?.(this, dt);
       this.overtop(dt);
+      observer?.afterSpill?.(this, dt);
       this.mix(dt);
+      observer?.afterMix?.(this, dt);
       remaining -= dt;
     }
     this.tick++;

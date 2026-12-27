@@ -9,6 +9,12 @@ repository root and open [the pool](http://localhost:8000/freeboard/) in
 a browser with WebGL 2. The [page](../../site/freeboard/) uses the same
 [Lean-generated module](../../site/motion.js) as [Two threads](../Water/README.md).
 
+The optional [station experiment](station.md) uses the same solver.
+At a single cell we can replay a recording on a different current, or let
+the surrounding water participate again. The two answers can differ.
+The [experiment entry](https://protonk.github.io/a-pulso/freeboard/?experiment)
+exposes the controls in JavaScript only.
+
 ## Catch the reflection
 
 Run `node examples/freeboard/check.mjs` with Node 22.7 or later. The script uses the browser's solver

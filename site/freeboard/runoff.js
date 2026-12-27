@@ -173,8 +173,8 @@ export class World extends Pool {
     this.runoff = new Runoff();
     this.out = (s, j, q, u, v, d) => this.runoff.emit(this.tick, s, j, q, u, v, d);
   }
-  step() {
-    super.step();
+  step(observer) {
+    super.step(observer);
     this.runoff.advance(this.tick);
   }
   inspect() {

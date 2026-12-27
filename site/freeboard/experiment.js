@@ -1,0 +1,55 @@
+// The browser console and the Node examples import this same entry point.
+import { Pool, DT } from './fluid.js';
+import { station, fork, step, coast, play } from './station.js';
+export { Pool, DT, station, fork, step, coast, play };
+export { exterior } from './exterior.js';
+
+export const strokes = {
+  A: [5, 4, 1, .32],
+  B: [4.60, .91, 4.23, .25],
+};
+
+// One straight stroke from rest. Times are rounded to the nearest tick
+// for observations only. The hand still follows the specified duration.
+export function trial(stroke = strokes.A, { at = 2.75, dt = DT, probe = station() } = {}) {
+  const [x, start, end, duration] = stroke;
+  if (![x, start, end, duration, at, dt].every(Number.isFinite) || duration <= 0 || dt <= 0 || at < 0) {
+    throw new RangeError('Use finite coordinates, positive durations and a nonnegative observation time');
+  }
+  const pool = new Pool(undefined, dt);
+  pool.hand.feed(0, x, start, true);
+  pool.hand.feed(duration, x, end);
+  const tape = probe.record(pool, Math.round(at / dt));
+  return { pool, tape };
+}
+
+// Work on two private branches. Only the edited one changes its initial
+// contrast. At the station the old tape is also played on the edited start.
+export function compare(pool, { radius = 1, seconds = .5, probe = station() } = {}) {
+  if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Expected nonnegative seconds');
+  const base = fork(pool), edited = probe.flip(pool, radius);
+  const ticks = Math.round(seconds / pool.tickSeconds), duration = ticks * pool.tickSeconds;
+  const original = probe.record(base, ticks), live = probe.record(edited, ticks);
+  const p = original.initial, q = live.initial;
+  const before = play(p, original.events), replay = play(q, original.events);
+  const after = play(q, live.events);
+  const rest = { m: 0, s: 0 };
+  // Preserve both clocks, even when the live branch subdivides differently.
+  const response = tape => play(rest, tape).m;
+  const means = tape => response(tape.events.map(e => ({ ...e, ds: 0 })));
+  const contrasts = tape => response(tape.events.map(e => ({ ...e, dm: 0 })));
+  // Water.Station.mean_gap predicts the edited minus unedited mean.
+  // Water.Station.reply splits the departure from that common recording.
+  const change = {
+    isolated: coast(q, duration).m - coast(p, duration).m,
+    predicted: step({ m: 0, s: q.s - p.s }, before.clock).m,
+    playback: replay.m - before.m,
+    live: live.final.m - original.final.m,
+    clock: step(q, after.clock).m - step(q, before.clock).m,
+    means: means(live) - means(original),
+    contrasts: contrasts(live) - contrasts(original),
+    slope: response(live.slope.events) - response(original.slope.events),
+  };
+  const bound = 3 * Math.PI * Math.SQRT2 / 4 * Math.abs(q.s - p.s);
+  return { base, edited, original, live, before, replay, after, bound, change };
+}

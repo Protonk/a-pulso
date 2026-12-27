@@ -99,6 +99,30 @@ The fixed-depth calculation is one part of a
 transport, forcing by the hand and overflow take the pool outside the
 periodic problem. Nothing here assigns a Toromi lifetime reading to the pool.
 
+## Take a recording back to the library
+
+The [station](../freeboard/station.md) divides both momenta above by the
+current depth. Write the resulting velocity pair as $p=(u,v)$. A recorded
+change is a **difference of velocities** across a solver operation. It
+acts on a different starting pair by addition. Local time runs during
+mixing alone.
+
+- [Reading.lean](Reading.lean) gives the fresh reading of the periodic
+  column, the action spent on each coast and the size of any recorded kick.
+- [Station.lean](Station.lean) gives the recording two interpretations.
+  `Water.Station.play` is a matrix calculation. `extend` realizes the same
+  steps as an `APulso.History`. Each coast attains its endpoint.
+  `discounted` and `charge` connect the calculation to the library payoff.
+- `common` removes all common increments when comparing final **velocities**.
+  `reply` and `from_rest` separate the contributions when the recordings
+  themselves change. A split of the input to a linear velocity calculation
+  gives no such additive split of the nonlinear reading $G$.
+
+The optional [reading module](../../site/freeboard/reading.js) comes from
+`Water.reconstruct` and `APulso.Column.tailFormula`. Open
+[the recorder](../../site/freeboard/station.js) to see how the browser
+uses it.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs
@@ -116,10 +140,11 @@ lake build Water
 lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 node examples/two_threads/playback.mjs
 node examples/freeboard/layers.mjs
+node examples/freeboard/station.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the
-second command to regenerate the module. A new example can follow the same
+second command to regenerate both modules. A new example can follow the same
 pattern as `drift`. Write the scalar calculation, prove its interpretation
 on real inputs and include the expression in `Emit.moduleText`. A proof
 about the real inputs and an independent numerical test catch different

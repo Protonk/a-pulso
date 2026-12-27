@@ -78,6 +78,30 @@ theorem reply (live original : List Event) (edited : Reading) :
   rw [response live edited, response original edited]
   abel
 
+def means (es : List Event) : List Event :=
+  es.map fun e => ((e.1.1, 0), e.2)
+
+def contrasts (es : List Event) : List Event :=
+  es.map fun e => ((0, e.1.2), e.2)
+
+/-- Attribute the response from rest to two disjoint parts of the input.
+Each part keeps every clock, including the ones after zero increments. -/
+theorem split (es : List Event) (p q : Reading) :
+    play es (p+q) = play (means es) p + play (contrasts es) q := by
+  induction es generalizing p q with
+  | nil => rfl
+  | cons e es ih =>
+    obtain ⟨⟨m,s⟩,t⟩ := e
+    have linear : step t (p+q+(m,s)) =
+        step t (p+(m,0)) + step t (q+(0,s)) := by
+      apply Prod.ext <;> simp [step, meanStep, shearStep] <;> ring
+    simp only [means, contrasts, List.map_cons, play, linear]
+    exact ih _ _
+
+theorem from_rest (es : List Event) :
+    play es 0 = play (means es) 0 + play (contrasts es) 0 := by
+  simpa using split es 0 0
+
 theorem mean_gap (es : List Event) (m s r : ℝ) :
     (play es (m,s)).1 - (play es (m,r)).1 =
       crossWeight (√2) (slow exp (clock es)) (fast exp (clock es)) * (s-r) := by
