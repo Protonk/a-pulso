@@ -1,4 +1,4 @@
-import Water.Spill
+import Water.Transit
 
 /-! Run with `lake env lean --run examples/EmitWater.lean` to compare the
 checked-in modules with the formulas. Pass --write to regenerate it.
@@ -74,6 +74,7 @@ def stationText : String :=
     emit "fraction" "depth, lost" (Spill.fraction ⟨"depth"⟩ ⟨"lost"⟩),
     emit "driftError" "travel, v, dx, dt"
       (Spill.driftError (call "abs") ⟨"travel"⟩ ⟨"v"⟩ ⟨"dx"⟩ ⟨"dt"⟩),
+    emit "signError" "m, dm, dv" (Spill.signError (call "abs") ⟨"m"⟩ ⟨"dm"⟩ ⟨"dv"⟩),
     emit "spillContrast" "c, d, r, m, v" (Spill.decode ⟨"c"⟩ ⟨"d"⟩ ⟨"r"⟩ ⟨"m"⟩ ⟨"v"⟩),
     emit "spillRadius" "c, d, r, dm, dv"
       (Spill.radius (call "abs") ⟨"c"⟩ ⟨"d"⟩ ⟨"r"⟩ ⟨"dm"⟩ ⟨"dv"⟩),

@@ -182,6 +182,7 @@ export class World extends Pool {
     // The optional observer matches a release to its actual receiving cell.
     this.packets?.depart(this);
     this.runoff.advance(this.tick, this.packets);
+    this.packets?.report();
   }
   inspect() {
     const stats = super.inspect(), water = this.runoff.inventory(this.time);

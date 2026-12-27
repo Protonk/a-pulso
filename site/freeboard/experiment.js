@@ -4,7 +4,7 @@ import { station, fork, step, coast, play } from './station.js';
 import { contrastPrice } from './reading.js';
 export { Pool, DT, station, fork, step, coast, play };
 export { touch, decodeTouch } from './touch.js';
-export { spill, watchSpill, decodeSpill } from './spill.js';
+export { spill, watchSpill, decodeSpill, spillSign } from './spill.js';
 export { paired } from './paired.js';
 export { matched } from './matched.js';
 export { exterior } from './exterior.js';

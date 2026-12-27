@@ -8,6 +8,7 @@ export const radius = (k, gain, eps, noise, reading, meanError) => ((((((eps * M
 export const price = (meanError, contrastError) => (((3 * (Math.PI / 2)) * meanError) + (((3 * Math.PI) * (Math.SQRT2 / 4)) * contrastError));
 export const fraction = (depth, lost) => ((depth - lost) / (depth + lost));
 export const driftError = (travel, v, dx, dt) => ((dx + (Math.abs(v) * dt)) / (travel - dt));
+export const signError = (m, dm, dv) => ((dv + dm) + ((Math.abs(m) + dm) / 50));
 export const spillContrast = (c, d, r, m, v) => ((((d - ((c - d) * r)) * m) + (((((c + d) * (c - d)) - (d * d)) * r) * v)) / ((c + d) - (d * r)));
 export const spillRadius = (c, d, r, dm, dv) => (((Math.abs((d - ((c - d) * r))) * dm) + (Math.abs(((((c + d) * (c - d)) - (d * d)) * r)) * dv)) / ((c + d) - (d * r)));
 export const remaining = (a, b) => ((((a ** 2) / 2) + (Math.abs((a * b)) / 5)) + ((b ** 2) / 18));

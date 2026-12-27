@@ -23,4 +23,4 @@ srcDir = "examples"
 [[lean_lib]]
 name = "Water"
 srcDir = "examples"
-roots = ["Water", "Water.Station", "Water.Touch", "Water.Mirror", "Water.Spill"]
+roots = ["Water", "Water.Station", "Water.Touch", "Water.Mirror", "Water.Spill", "Water.Transit"]

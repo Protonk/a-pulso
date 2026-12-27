@@ -1,7 +1,7 @@
 // Run with node examples/freeboard/spill.mjs. The decoder only learns
 // the packet label, two depths, the rounded mean, arrival tick and bin.
 import assert from 'node:assert/strict';
-import { spill, decodeSpill, watchSpill } from '../../site/freeboard/experiment.js';
+import { spill, spillSign, decodeSpill, watchSpill } from '../../site/freeboard/experiment.js';
 import { DT, NX, NY, firstLane } from '../../site/freeboard/fluid.js';
 import { World, LANES, lengthOf } from '../../site/freeboard/runoff.js';
 import { CREST } from '../../site/freeboard/dimensions.js';
@@ -36,6 +36,8 @@ function audit(x, to, delay) {
       ['bin', 'depth', 'landed', 'lane', 'lost', 'mean', 'side', 'tick']);
     assert.deepEqual(decodeSpill(JSON.parse(JSON.stringify(record))), answer);
     const s = truth.get(key);
+    const sign = spillSign(record);
+    if (sign !== null) assert.equal(sign, Math.sign(s));
     assert.ok(answer.low <= s && s <= answer.high, [key, answer.low, s, answer.high].join(' '));
     rows.push(row);
   });
@@ -67,6 +69,23 @@ assert.deepEqual(replay.rows, readings);
 for (const key of ['h', 'mx', 'my', 'sx', 'sy', 'escaped']) assert.deepEqual(replay.p[key], world[key]);
 console.log('Contrast at the end of emission tick 260', replay.truth.get('260/2/74'));
 assert.ok(audit(3, 4, .95).rows.some(t => t.record.side % 2 === 1));
+
+// Repeat without acquiring either depth in the record. The clock alone
+// bounds the coefficient used by the sign comparison.
+const reduced = spill({ signOnly: true }).readings;
+assert.equal(reduced.length, readings.length);
+assert.equal(reduced.filter(r => r.sign !== null).length, 204);
+assert.equal(reduced.filter(r => r.sign === 1).length, 102);
+for (const [j, { record, sign }] of reduced.entries()) {
+  const { depth, lost, ...tag } = readings[j].record;
+  assert.deepEqual(record, tag);
+  assert.deepEqual(Object.keys(record).sort(), ['bin', 'landed', 'lane', 'mean', 'side', 'tick']);
+  assert.equal(sign, spillSign(JSON.parse(JSON.stringify(record))));
+  if (sign !== null) assert.equal(sign, Math.sign(replay.truth.get([tag.tick, tag.side, tag.lane].join('/'))));
+}
+assert.equal(spillSign({ ...sample.record, landed: sample.record.tick + 90 }), null);
+assert.throws(() => watchSpill(new World(1.3), () => {}, { signOnly: true }), /standard rim/);
+console.log('With neither depth retained, 204 signs recovered');
 
 // A high plateau forces multiple accepted substeps. Packets combined
 // under a single tag must carry no single-emission certificate.
