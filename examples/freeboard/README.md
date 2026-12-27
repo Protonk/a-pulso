@@ -159,6 +159,61 @@ pool. This changes both the input sampling and the fluid steps. Changing
 the display frame rate leaves the browser’s physics tick at 1/120 s.
 The comparisons above concern that discrete pool.
 
+## Can the surface run back down a crest?
+
+Run `node examples/freeboard/crests.mjs`. Two strokes approach the
+centre from opposite sides and stop at 0.2 s. The two ridges part.
+On the back of one ridge at tick 67, cell (93,36) stands 9.81 cm above
+rest. The height decreases towards positive $y$. The following signed
+components are in m/s along that axis.
+
+| Lower half | Upper half | Mean | Reconstructed surface |
+|---:|---:|---:|---:|
+| −0.461 | −0.066 | −0.264 | +0.267 |
+
+The top runs downhill towards the middle while both layer averages
+point away. This measures horizontal motion on a changing graph. It
+does not establish overturning or dissipation. [The column calculation](../Water/README.md#which-way-does-the-top-go)
+explains the reversal and gives a counterexample to inferring it from
+the two averages and total energy alone.
+
+To see the collision in [the player](https://protonk.github.io/a-pulso/freeboard/?dev),
+the following console command stops at the high crest.
+
+~~~js
+freeboard.replay([
+  [0, 0, 5, .72, true, 0], [0, .2, 5, 2, false, 0],
+  [0, 0, 5, 4.28, true, 1], [0, .2, 5, 3, false, 1]
+], 43 / 120)
+~~~
+
+The next two lines advance to the return and read the column.
+
+~~~js
+freeboard.advance(24 / 120)
+freeboard.inspect(93.5 * 10 / 192, 36.5 * 10 / 192)
+~~~
+
+What does the picture leave out? At the highest cell at tick 43 the
+rise is 33.27 cm. Sample the drawn triangles at that same point. The
+48 × 24 mesh gives 31.25 cm and a 96 × 48 mesh gives 32.99 cm.
+The same push in metres keeps the physics independent of the triangles
+used for picking.
+
+A separate test starts with a 1 mm cosine ripple and zero current.
+Project the heights at all cell centres onto the original cosine.
+Each entry is a fraction of the initial amplitude.
+
+| Wavelength | 48 × 24 before evolution | 96 × 48 before evolution | Solver alone after one tick |
+|---|---:|---:|---:|
+| 1.25 m | 0.907 | 0.971 | 0.982 |
+| 0.3125 m | 0.203 | 0.621 | 0.735 |
+
+The first two columns test the triangles. The last uses the stored depths
+after 1/120 s. These fractions depend on the grid and the phase of the
+ripple. They measure neither a physical decay rate nor the fraction of
+energy lost.
+
 ## What moves
 
 - **Pool.** [fluid.js](../../site/freeboard/fluid.js) keeps depth, total

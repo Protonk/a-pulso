@@ -80,6 +80,41 @@ particular runs. They are not independent samples. In the diagonal run
 the rule “take the sign opposite to the reported mean” succeeds on only
 146 of the 292 packets. A return of `null` leaves the sign undecided.
 
+## Can a sign change back before the answer arrives?
+
+Run `node examples/freeboard/expiry.mjs`. The first packet whose interval
+excludes zero triggers **one reading around the rim**. For each
+dated sign, look up its source in that snapshot. As a separate test,
+read the source again at that packet's own arrival.
+
+The snapshot needs two signed readings along each noncorner face. Take the mean
+velocity $M$ of the water still inside and the surface velocity $V$ from
+the vertex at the face centre. Round each to the nearest mm/s. At zero
+contrast the surface would move at $\tfrac{\pi}{2}(\sqrt{2}-1)m$ for
+true mean $m$. A surface interval wholly above this prediction for every
+allowed $m$ certifies positive contrast. Below it certifies negative
+contrast. Overlap leaves the sign undecided. [Surface.sign](../Water/Surface.lean)
+checks this rule. The allowances include $2\times10^{-7}$ m/s beyond
+rounding for the vertex buffer and $10^{-12}$ m/s for the mean.
+
+| Strokes | First resolved arrival | At this tick, opposite / same / undecided | At individual arrivals, opposite / same / undecided |
+|---|---:|---:|---:|
+| Diagonal | 382 | 24 / 0 / 0 | 19 / 3 / 2 |
+| Straight | 357 | 0 / 234 / 0 | 0 / 234 / 0 |
+
+All the corresponding release ticks precede the snapshot. For lane 87
+on side 3 the packet certifies **positive** at 275. The snapshot says
+**negative** at 382. At 456 the packet lands and the current sign is
+**positive** again. An old sign can agree now even though it failed in
+between. Agreement at the sampled dates cannot establish persistence.
+
+This experiment has more information than the packet alone. The surface
+reading comes from the input to the shader, before lighting or projection.
+Both meters describe the same source column at the same tick. Neither a
+glint in a screenshot nor a packet in flight supplies that pair. The
+[choice of vertical profile](../Water/README.md#which-way-does-the-top-go)
+is essential.
+
 ## Use the player’s water
 
 The following observer receives a callback for each eligible packet
