@@ -73,3 +73,11 @@ The continuous amplitude after the jump is $1+ze^{-(t-\tau)}$.
 to the corresponding fresh $G$ for any vanishing mesh. The
 [calculation](../docs/continuous.md#try-it) compares field, action
 and reading errors on grids whose nodes all miss $\tau$.
+
+## Identical translation readings, opposite changes
+
+Run `python3 -B examples/brocot.py`. Two unforced periodic velocities
+agree at every initial refinement depth. Their first refinement starts
+by growing in one and shrinking in the other. The [calculation](../docs/brocot.md)
+also varies how many interactions it takes for a hidden sign to change
+the power of a single Fourier mode.
