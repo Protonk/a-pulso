@@ -1,4 +1,7 @@
 import { CREST, L, REST } from './dimensions.js';
+import {
+  clock, tilt, exchange, slow, fast, middle, crossWeight, meanStep, shearStep, flux, work as handWork,
+} from '../motion.js';
 
 export const NX = 192, NY = 96, DX = L / NX, DT = 1 / 120, G = 9.81;
 const { min, max, sqrt, ceil, floor, abs } = Math;
@@ -115,7 +118,8 @@ export class Hand {
   }
   push(pool, x, y, nx, ny, ds, speed) {
     if (this.impulse >= 6.5 || this.supplied >= 3.3) return;
-    const { h, mx, my } = pool;
+    const { h, mx, my, sx, sy } = pool;
+    const norm = 1 + tilt * tilt;
     const taper = min(1, (6.5 - this.impulse) / 2.3, (3.3 - this.supplied) / 1.3);
     // Small movements engage a fingertip. A fast stroke couples to
     // a broad front. As the reserve runs low keep a narrow wake alive.
@@ -133,48 +137,88 @@ export class Hand {
         const along = (a * nx + b * ny) / reach, across = (a * ny - b * nx) / radius;
         const f = 1 - along * along - across * across;
         if (f <= 0) continue;
-        const k = j * NX + i, v = (mx[k] * nx + my[k] * ny) / h[k];
-        const dv = -Math.expm1(-.34 * ds * grip * 1.9 * f * f) * (target / .34 - v);
-        const impulse = h[k] * dv, work = area * impulse * (v + .5 * dv);
+        // Couple the hand through the slow cosine. Charge the change
+        // in both layers' kinetic energy, including the existing shear.
+        const k = j * NX + i;
+        const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
+        const dv = -Math.expm1(-.34 * ds * grip * 1.9 * f * f * norm) * (target / .34 - v) / norm;
+        const impulse = h[k] * dv, work = area * handWork(impulse, v, norm, dv);
         if (this.impulse + area * abs(impulse) > 6.5 || this.supplied + max(0, work) > 3.3) return;
         this.impulse += area * abs(impulse);
         this.work += work;
         this.supplied += max(0, work);
         mx[k] += impulse * nx;
         my[k] += impulse * ny;
+        sx[k] += tilt * impulse * nx;
+        sy[k] += tilt * impulse * ny;
       }
     }
   }
 }
 
-// One flux per face, reused with opposite sign by the next cell. Rotate the
-// momentum components and the memory strides for the second direction.
-function sweep(h, m, t, depth, normal, tangent, n, lines, stride, step, ratio) {
+// m,t are depth times the mean normal and tangential velocities.
+// r,s are depth times their half-differences (upper minus lower).
+// Each half carries its own advective momentum. Both see the same head.
+function sweep(from, to, alongX, ratio) {
+  const n = alongX ? NX : NY, lines = alongX ? NY : NX;
+  const stride = alongX ? 1 : NX, step = alongX ? NX : 1;
+  const h = from.h, m = alongX ? from.mx : from.my, t = alongX ? from.my : from.mx;
+  const r = alongX ? from.sx : from.sy, s = alongX ? from.sy : from.sx;
+  const depth = to.h, normal = alongX ? to.mx : to.my, tangent = alongX ? to.my : to.mx;
+  const shear = alongX ? to.sx : to.sy, cross = alongX ? to.sy : to.sx;
   for (let row = 0; row < lines; row++) {
     let k = row * step;
-    let a = h[k], b = m[k], d = t[k], u = b / a, c = sqrt(G * a);
-    let mass = 0, pressure = .5 * G * a * a + b * (u - abs(u) - c), shear = 0;
+    let a = h[k], b = m[k], d = t[k], e = r[k], f = s[k];
+    let u = b / a, v = e / a, c = abs(u) + abs(v) + sqrt(G * a);
+    // The wall reverses the normal velocity of *each* half.
+    let mass = 0, contrast = 0, across = 0, split = 0;
+    let pressure = .5 * G * a * a + flux(b, e, u, v) - c * b;
+    let difference = 2 * e * u - c * e;
     for (let i = 0; i < n; i++) {
-      const r = i === n - 1 ? k : k + stride;
-      const A = h[r], B = i === n - 1 ? -b : m[r], D = t[r], U = B / A, C = sqrt(G * A);
-      const speed = max(abs(u) + c, abs(U) + C);
-      const q = .5 * (b + B - speed * (A - a));
-      const p = .5 * (b * u + B * U + .5 * G * (a * a + A * A) - speed * (B - b));
-      const s = q * (q > 0 ? d / a : D / A);
-      depth[k] = a + ratio * (mass - q);
-      normal[k] = b + ratio * (pressure - p);
-      tangent[k] = d + ratio * (shear - s);
+      const wall = i === n - 1, l = wall ? k : k + stride;
+      const A = h[l], B = wall ? -b : m[l], D = t[l], E = wall ? -e : r[l], F = s[l];
+      const U = B / A, V = E / A, C = abs(U) + abs(V) + sqrt(G * A);
+      const speed = max(c, C);
+      const q = .5 * (b + B - speed * (A - a)), w = .5 * (e + E);
+      const p = .5 * (flux(b, e, u, v) + flux(B, E, U, V) + .5 * G * (a * a + A * A) - speed * (B - b));
+      const z = e * u + E * U - .5 * speed * (E - e);
+      const upper = .5 * (q + w) * (q + w > 0 ? (d + f) / a : (D + F) / A);
+      const lower = .5 * (q - w) * (q - w > 0 ? (d - f) / a : (D - F) / A);
+      const y = upper + lower, x = upper - lower;
+      const H = a + ratio * (mass - q), M = b + ratio * (pressure - p), T = d + ratio * (across - y);
+      const R = e + ratio * (difference - z), S = f + ratio * (split - x);
+      // After horizontal transport the layer depths are (H ± excess)/2.
+      // Transfer the surplus with the donor's velocity to restore equal depths.
+      const excess = ratio * (contrast - w);
+      if (!(H > abs(excess))) throw Error('Invalid layer depth');
+      depth[k] = H;
+      normal[k] = M;
+      tangent[k] = T;
+      shear[k] = exchange(H, M, R, excess);
+      cross[k] = exchange(H, T, S, excess);
       mass = q;
       pressure = p;
-      shear = s;
-      a = A;
-      b = B;
-      d = D;
-      u = U;
-      c = C;
+      contrast = w;
+      difference = z;
+      across = y;
+      split = x;
+      a = A; b = B; d = D; e = E; f = F;
+      u = U; v = V; c = C;
       k += stride;
     }
   }
+}
+
+// The clock is ν(π/2)² dt / h². Choose the effective viscosity so the
+// slow mode decays at 0.09 / s at rest, as in the original pool.
+export const mixing = .09 * REST * REST;
+
+function maxSpeed(grid, alongX) {
+  const h = grid.h, m = alongX ? grid.mx : grid.my, s = alongX ? grid.sx : grid.sy;
+  let speed = 0;
+  // max(|u+v|,|u-v|) = |u| + |v| for the two layer velocities.
+  for (let i = 0; i < size; i++) speed = max(speed, (abs(m[i]) + abs(s[i])) / h[i] + sqrt(G * h[i]));
+  return speed;
 }
 
 export class Pool {
@@ -183,9 +227,9 @@ export class Pool {
     this.h = array().fill(REST);
     this.mx = array();
     this.my = array();
-    this.h2 = array();
-    this.mx2 = array();
-    this.my2 = array();
+    this.sx = array();
+    this.sy = array();
+    this.stage = { h: array(), mx: array(), my: array(), sx: array(), sy: array() };
     this.hand = new Hand();
     this.tick = 0;
     this.speed = sqrt(G * REST);
@@ -209,39 +253,46 @@ export class Pool {
     return (1 - t) * ((1 - s) * h[k] + s * h[k + 1]) + t * ((1 - s) * h[k + NX] + s * h[k + NX + 1]);
   }
   step() {
-    const { h, mx, my, h2, mx2, my2, hand } = this;
-    hand.apply(this, this.time + DT);
-    let remaining = DT;
-    this.flux = 0;
+    const alongX = this.tick % 2 === 1;
+    this.hand.apply(this, this.time + DT);
+    this.flux = this.cfl = 0;
     this.boundary.fill(0);
-    this.cfl = 0;
-    let speed = 0;
-    for (let i = 0; i < size; i++) speed = max(speed, max(abs(mx[i]), abs(my[i])) / h[i] + sqrt(G * h[i]));
+    let remaining = DT;
     while (remaining > 0) {
-      const dt = min(remaining, .76 * DX / speed);
-      const ratio = dt / DX;
+      const speed = maxSpeed(this, alongX);
+      let dt = min(remaining, .76 * DX / speed);
+      let across;
+      // The first sweep can accelerate the second. Its scratch output
+      // can safely be discarded before committing either flux or spill.
+      for (;;) {
+        sweep(this, this.stage, alongX, dt / DX);
+        across = maxSpeed(this.stage, !alongX);
+        if (dt * across <= .76 * DX) break;
+        dt = .75 * DX / across;
+      }
       this.dt = dt;
-      this.speed = speed;
-      this.cfl = max(this.cfl, ratio * speed);
-      if (this.tick % 2) {
-        sweep(h, mx, my, h2, mx2, my2, NX, NY, 1, NX, ratio);
-        sweep(h2, my2, mx2, h, my, mx, NY, NX, NX, 1, ratio);
-      } else {
-        sweep(h, my, mx, h2, my2, mx2, NY, NX, NX, 1, ratio);
-        sweep(h2, mx2, my2, h, mx, my, NX, NY, 1, NX, ratio);
-      }
+      this.speed = max(speed, across);
+      this.cfl = max(this.cfl, dt / DX * this.speed);
+      sweep(this.stage, this, !alongX, dt / DX);
       this.overtop(dt);
-      const drag = Math.exp(-dt * .09);
-      speed = 0;
-      for (let i = 0; i < size; i++) {
-        mx[i] *= drag;
-        my[i] *= drag;
-        speed = max(speed, max(abs(mx[i]), abs(my[i])) / h[i] + sqrt(G * h[i]));
-        if (!(h[i] > 0)) throw Error('Invalid pool depth');
-      }
+      this.mix(dt);
       remaining -= dt;
     }
     this.tick++;
+  }
+  // At fixed depth the two half-column averages determine one profile.
+  // Evolve the first and third cosines together, then take averages again.
+  mix(dt) {
+    const { h, mx, my, sx, sy } = this;
+    for (let i = 0; i < size; i++) {
+      const t = clock(mixing, dt, h[i]);
+      const a = slow(t), b = fast(t), c = middle(a, b), d = crossWeight(a, b);
+      const x = mx[i], y = my[i];
+      mx[i] = meanStep(c, d, x, sx[i]);
+      my[i] = meanStep(c, d, y, sy[i]);
+      sx[i] = shearStep(c, d, x, sx[i]);
+      sy[i] = shearStep(c, d, y, sy[i]);
+    }
   }
   // Dry downstream, broad-crested critical flow. Apply the discharge
   // after the mirror solve, so the rest of the wave still reflects.
@@ -253,7 +304,7 @@ export class Pool {
     if (this.out) this.out(side, j, volume, u, v, head);
   }
   overtop(dt) {
-    const { h, mx, my, crest } = this;
+    const { h, mx, my, sx, sy, crest } = this;
     for (let side = 0; side < 4; side++) {
       const end = side % 2, sign = side === 0 || side === 3 ? -1 : 1;
       const step = end ? NX : 1, n = end ? NY : NX;
@@ -265,34 +316,42 @@ export class Pool {
         const corner = j === 0 || j === n - 1;
         if (corner && end) continue;
         const u = sqrt(2 * G * head / 3);
-        const dh = min(corner ? head * .5 : head, dt / DX * (2 / 3) * head * u);
-        const vx = mx[k] / h[k], vy = my[k] / h[k];
+        const available = min(head, h[k] / 2);
+        const dh = min(corner ? available / 2 : available, dt / DX * (2 / 3) * head * u);
+        // Only the upper layer spills. Refill half its loss from the
+        // lower layer, carrying that water's actual momentum with it.
+        const vx = (mx[k] + sx[k]) / h[k], vy = (my[k] + sy[k]) / h[k];
         this.send(side, j, dh, u, end ? vy : vx, head);
-        h[k] -= dh;
-        mx[k] -= dh * (end ? sign * u : vx);
-        my[k] -= dh * (end ? vy : sign * u);
+        let px = dh * (end ? sign * u : vx), py = dh * (end ? vy : sign * u);
         if (corner) {
           this.send(j === 0 ? 3 : 1, side === 0 ? 0 : NY - 1, dh, u, vy, head);
-          h[k] -= dh;
-          mx[k] -= dh * (j === 0 ? -u : u);
-          my[k] -= dh * vy;
+          px += dh * (j === 0 ? -u : u);
+          py += dh * vy;
         }
+        const lost = corner ? 2 * dh : dh;
+        sx[k] += lost * (mx[k] - sx[k]) / h[k] - px;
+        sy[k] += lost * (my[k] - sy[k]) / h[k] - py;
+        h[k] -= lost;
+        mx[k] -= px;
+        my[k] -= py;
       }
     }
   }
   inspect() {
-    let mass = 0, energy = 0, high = 0, low = Infinity;
-    const { h, mx, my, hand } = this;
+    let mass = 0, energy = 0, shear = 0, high = 0, low = Infinity;
+    const { h, mx, my, sx, sy, hand } = this;
     for (let k = 0; k < size; k++) {
       mass += h[k];
       high = max(high, h[k]);
       low = min(low, h[k]);
+      shear += .5 * (sx[k] ** 2 + sy[k] ** 2) / h[k];
       energy += .5 * ((mx[k] ** 2 + my[k] ** 2) / h[k] + G * (h[k] - REST) ** 2);
     }
     return {
       time: this.time,
       mass: mass * area,
-      energy: energy * area,
+      energy: (energy + shear) * area,
+      shearEnergy: shear * area,
       high,
       low,
       elevation: high - REST,

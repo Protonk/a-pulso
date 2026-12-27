@@ -153,8 +153,12 @@ for (const delay of [.75, 1.35, 1.75]) {
   stroke(p, delay, true);
   ticks(p, 1200);
   const state = inventory(p);
-  if (delay === 1.35) assert.ok(state.ground > .009);
-  else assert.equal(state.escaped, 0);
+  if (delay === 1.35) {
+    // All water that crossed the wall must have reached the ground.
+    near(state.ground, state.escaped);
+    near(state.ground * 1000, hit.litres);
+    assert.equal(state.air + state.coping, 0);
+  } else assert.equal(state.escaped, 0);
   console.log(delay, 's delay, litres after 10 s', (1000 * state.escaped).toFixed(3));
 }
 for (const hz of [30, 90, 144]) assert.deepEqual(pair(1.35, hz), hit);

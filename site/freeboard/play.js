@@ -4,8 +4,8 @@ import { advance, DT, DX, G, NX, NY } from './fluid.js';
 import { REST } from './dimensions.js';
 import { Contacts, sampleTime } from './contact.js';
 
-const canvas = document.querySelector('canvas'), hint = document.querySelector('p');
-const reset = document.querySelector('button');
+const canvas = document.querySelector('canvas'), hint = document.querySelector('#hint');
+const reset = document.querySelector('#reset'), about = document.querySelector('#about');
 const params = new URLSearchParams(location.search), debug = params.has('dev');
 const options = debug && params.has('mesh') ? { pattern: params.get('mesh'), nx: 36, ny: 18 } : {};
 let view, pool, keyboard;
@@ -43,7 +43,7 @@ function sample(e) {
   return [e.pointerId, sampleTime(pool.time, elapsed, last, stamp), e.clientX, e.clientY];
 }
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0 || !contacts.down(...sample(e))) return;
+  if (e.button !== 0 || about.getClientRects().length || !contacts.down(...sample(e))) return;
   keyboard = null;
   if (e.isTrusted) canvas.setPointerCapture(e.pointerId);
   canvas.style.cursor = 'grabbing';
@@ -156,13 +156,16 @@ if (debug) {
       const k = Math.min(NY - 1, Math.max(0, Math.floor(y / DX))) * NX +
         Math.min(NX - 1, Math.max(0, Math.floor(x / DX)));
       const h = pool.h[k], u = pool.mx[k] / h, v = pool.my[k] / h;
+      const du = pool.sx[k] / h, dv = pool.sy[k] / h;
       return {
         ...pool.inspect(),
         frameTime,
         h,
         u,
         v,
-        localEnergy: .5 * (h * (u * u + v * v) + G * (h - REST) ** 2),
+        upper: [u + du, v + dv],
+        lower: [u - du, v - dv],
+        localEnergy: .5 * (h * (u * u + v * v + du * du + dv * dv) + G * (h - REST) ** 2),
       };
     },
   };

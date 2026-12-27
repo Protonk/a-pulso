@@ -70,7 +70,7 @@
         <p>A particle starts at (<i>r</i>, <i>r</i>, 0). With <i>P</i>(<i>t</i>) = −(8/5) sin<sup>4</sup>(π<i>t</i>) on [0, 1], the original vertical velocities are <i>P</i>′(<i>t</i>) cos <i>x</i> in blue and <i>P</i>′(<i>t</i>) cos <i>y</i> in gold. On the diagonal they agree.</p>
         <p>At <i>s</i> = 1/2 the push adds 4 cos <i>y</i> to the velocity in the <i>x</i> direction. In both replays, for <i>t</i> ≥ <i>s</i>,</p>
         <p class="formula"><i>x</i> = <i>r</i> + 4(1 − e<sup><i>s</i>−<i>t</i></sup>) cos <i>r</i>, &emsp; <i>y</i> = <i>r</i>.</p>
-        <p>The push carries gold along the stripes of its force and blue across them. Seen from above, the threads still coincide.</p>
+        <p>The push carries gold along the stripes of its force and blue across them. Seen from above, the threads still coincide. The film evaluates these formulas directly and uses a numerical table for blue’s additional height.</p>
         <p class="links" id="reproduce"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py">Numerical calculation</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/playback.mjs">Playback check</a></p>
       </details>
     </section>
@@ -81,7 +81,7 @@
       <p>The velocity at that instant starts a new, unforced motion. <a href="https://protonk.github.io/toromi/">Toromi</a> assigns it a number <i>G</i> between zero and one. It is positive exactly when the unforced strong solution lasts forever.</p>
       <p>In the film, if we turn the forces off at the push, the threads move together and keep their heights. If we let the forces run to <i>t</i> = 1, both fluids reach that time. Gold is moving horizontally. In blue, the particle that occupied the trough is rising. We prove that the readings at time 1 satisfy</p>
       <p class="formula">0 &lt; <i>G</i><sub>blue</sub> &lt; <i>G</i><sub>gold</sub> = e<sup>−8/e</sup>.</p>
-      <p>The paper gives conditions for reaching a chosen time and bounds on how much an earlier push can change <i>G</i>. How much of the flow’s history would we need to keep to answer the switch-off question again if we changed any one push?</p>
+      <p>We give conditions for reaching a chosen time and bounds on how much an earlier push can change <i>G</i>. How much history would we need to answer the question again if we changed one push?</p>
       <p class="citation"><cite>A pulso: What if we turned the force off?</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf">PDF</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">Manuscript</a></p>
     </section>
 
@@ -105,7 +105,8 @@ example (t : ℝ) (h : 1 ≤ t) :
 
     <section id="freeboard">
       <h2>3. Play</h2>
-      <p><a href="freeboard/">Freeboard</a> is a swimming pool with its own <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">free-surface model</a>. Can two strokes send water over the edge if neither stroke would do it alone?</p>
+      <p>Can two strokes send water over the edge of a pool if neither would do it alone? In <a href="freeboard/">Freeboard</a> the timing is yours.</p>
+      <p>The two experiments use <a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water/README.md">formulas from Lean</a> in different ways. The film draws particle paths. The <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">pool simulation</a> uses a short unforced motion inside each step to update the currents near the surface and the bottom.</p>
     </section>
   </article>
 </main>

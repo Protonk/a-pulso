@@ -1,4 +1,4 @@
-import { BASE as B, CREST as H, L, RIM as R, W } from './dimensions.js';
+import { BASE as B, CREST as H, DROP, L, REST, RIM as R, W } from './dimensions.js';
 
 const { cos, sin, PI } = Math;
 export function random(seed) {
@@ -32,7 +32,7 @@ function ladder(mesh, x) {
     const t = i * PI / 12;
     path.push([.075 + .245 * cos(t), H + .36 + .245 * sin(t)]);
   }
-  path.push([-.17, H + .02]);
+  path.push([-.17, H + .02 - DROP / 2]);
   function tube(points, r) {
     const loops = points.map(([y, z], j) => {
       const [a, b] = points[Math.max(0, j - 1)], [c, d] = points[Math.min(points.length - 1, j + 1)];
@@ -50,7 +50,7 @@ function ladder(mesh, x) {
     }
   }
   tube(path, .037);
-  tube([[-.17, H + .007], [-.17, H + .038]], .087);
+  tube([[-.17, H - .011], [-.17, H + .038 - DROP / 2]], .087);
   mesh.box(x - .05, .27, .31, .1, .10, .075, [.13, .21, .27]);
 }
 
@@ -66,10 +66,10 @@ function coping(mesh) {
     for (let i = 0; i < n; i++) {
       const left = i === 0 ? -1 : i * .5, right = i === n - 1 ? length + 1 : (i + 1) * .5;
       const stone = .97 + .03 * rand();
-      const top = H + rand() * .002;
+      const top = H;
       const face = (d, z, e, w, c, gap = .006) => {
         const p = (t, y, h) => {
-          const a = point(t, y, h), f = t === left ? gap : -gap;
+          const a = point(t, y, h - DROP * y / R), f = t === left ? gap : -gap;
           a[0] += [f, 0, -f, 0][side];
           a[1] += [0, f, 0, -f][side];
           return a;
@@ -105,18 +105,28 @@ export function pool() {
     m.box(1.67, .25, z, .74, .14, .05, [.78, .85, .87]);
     for (let j = 0; j < 3; j++) m.box(1.71, .27 + j * .045, z + .05, .66, .013, .004, [.30, .42, .47]);
   }
-  // Ceramic depth numerals, laid into the deck.
-  const mark = [
-    '010000111000000',
-    '110000001010101',
-    '010000111011111',
-    '010000100010101',
-    '111010111010101',
-  ];
+  // Ceramic depth numerals on the same slope as the deck.
+  const glyph = {
+    '0': ['111','101','101','101','111'],
+    '1': ['010','110','010','010','111'],
+    '2': ['111','001','111','100','111'],
+    '3': ['111','001','111','001','111'],
+    '4': ['101','101','111','001','001'],
+    '5': ['111','100','111','001','111'],
+    '6': ['111','100','111','101','111'],
+    '7': ['111','001','001','010','010'],
+    '8': ['111','101','111','101','111'],
+    '9': ['111','101','111','001','111'],
+    '.': ['0','0','0','0','1'],
+    M: ['00000','10101','11111','10101','10101'],
+  };
+  const label = REST.toFixed(2) + 'M';
   for (let i = 0; i < 5; i++) {
-    for (let j = 0; j < 15; j++) {
-      if (mark[i][j] === '1') {
-        m.box(8.54 + j * .028, W + .095 + i * .028, H + .003, .028, .028, .002, [.06, .2, .32]);
+    const row = Array.from(label, ch => glyph[ch][i]).join('0');
+    for (let j = 0; j < row.length; j++) {
+      if (row[j] === '1') {
+        const d = .095 + i * .028;
+        m.box(8.49 + j * .028, W + d, H - DROP * d / R, .028, .028, .002, [.06, .2, .32]);
       }
     }
   }

@@ -1,8 +1,9 @@
 // Exercise the live pointer path, including the projection and sample clock.
 import assert from 'node:assert/strict';
-import { Contacts, sampleTime } from '../../site/freeboard/contact.js';
-import { advance, DT, Pool } from '../../site/freeboard/fluid.js';
+import { Contacts, sampleTime, waterHeight } from '../../site/freeboard/contact.js';
+import { advance, DT, DX, NX, NY, Pool } from '../../site/freeboard/fluid.js';
 import { camera, surface } from '../../site/freeboard/view.js';
+import { REST } from '../../site/freeboard/dimensions.js';
 
 function rig(w, h) {
   const pool = new Pool(), draw = surface();
@@ -144,8 +145,10 @@ for (let i = 1; i <= 9; i++) {
   duet.step();
   duet.step();
 }
-assert.ok(duet.pool.height(3, 3.3) > 1.2 && duet.pool.height(7, 1.8) > 1.2);
-assert.ok(duet.pool.height(3, 2.5) < 1.08 && duet.pool.height(7, 2.5) < 1.08);
+for (const [x, y] of [[3, 3.3], [7, 1.8]]) {
+  const front = duet.pool.height(x, y), wake = duet.pool.height(x, 2.5);
+  assert.ok(front > REST + .075 && wake < REST - .04 && front - wake > .13);
+}
 assert.ok(duet.pool.hand.totalImpulse < 6.5 && duet.pool.hand.totalSupplied < 3.3);
 // The renderer must see both currents, including their direction.
 const vertices = surface()(duet.pool.time, duet.pool);
@@ -178,3 +181,37 @@ function flick(wait) {
 }
 assert.ok(Math.abs(flick(1) - flick(0)) < 1e-8);
 console.log('Two fingers, surface currents, speed response, parked thumb and hold-then-flick passed');
+
+// The rendered mesh and contact raycast use the solver surface without a
+// decorative height offset, both at rest and after a uniform displacement.
+const atRest = new Pool();
+const drawSurface = surface();
+const restMesh = drawSurface(3, atRest);
+for (let i = 2; i < restMesh.length; i += 7) assert.ok(Math.abs(restMesh[i] - REST) < 1e-6);
+assert.ok(Math.abs(waterHeight(restMesh, 5, 2.5, 0, 0) - REST) < 1e-6);
+atRest.h.fill(REST + .18);
+const raisedMesh = drawSurface(4, atRest);
+assert.ok(Math.abs(waterHeight(raisedMesh, 5, 2.5, 0, 0) - (REST + .18)) < 1e-6);
+
+// Current attributes are the upper-layer velocity, retaining its spatial
+// variation even when the mean flow is small.
+const currents = new Pool();
+for (let j = 0; j < NY; j++) {
+  for (let i = 0; i < NX; i++) {
+    const k = j * NX + i, x = (i + .5) * DX, y = (j + .5) * DX;
+    currents.mx[k] = currents.h[k] * (.12 * x - .04 * y);
+    currents.sx[k] = currents.h[k] * (.03 + .05 * x);
+    currents.my[k] = currents.h[k] * (.03 * x + .08 * y);
+    currents.sy[k] = currents.h[k] * (-.02 + .04 * y);
+  }
+}
+const currentMesh = surface()(0, currents);
+const ux = currentMesh.filter((_, i) => i % 7 === 4);
+assert.ok(Math.min(...ux) < -.1 && Math.max(...ux) > 1.2);
+for (let i = 0; i < currentMesh.length; i += 7 * 37) {
+  const x = currentMesh[i], y = currentMesh[i + 1];
+  const expected = (currents.sample(currents.mx, x, y) + currents.sample(currents.sx, x, y)) /
+    currents.height(x, y);
+  assert.ok(Math.abs(currentMesh[i + 4] - expected) < 1e-5);
+}
+console.log('Rest and raised surface contact plus upper-layer current samples passed');

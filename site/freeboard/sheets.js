@@ -1,9 +1,14 @@
-import { CREST, L, RIM, W } from './dimensions.js';
+import { CREST, DROP, L, RIM, W } from './dimensions.js';
 import { DT, DX, G } from './fluid.js';
-import { ACCEL, flight, grain as hash, GROUP, LANES, PERIOD } from './runoff.js';
+import { ACCEL, LANES, PERIOD } from './runoff.js';
 
 const { min, max, sqrt, abs } = Math;
-const batch = GROUP * DT;
+// Variation affects only the highlights and breakup of the drawn sheet.
+function hash(n) {
+  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
 // Each short strip sweeps the actual parcel trajectory over its release
 // interval. Connect successive releases until they separate into drops.
 export function waterfall() {
@@ -28,7 +33,7 @@ export function waterfall() {
     const flight = max(0, t - flow.lip[k]);
     out[0] = flow.along[lane] + t * flow.cross[k];
     out[1] = flight > 0 ? RIM + flight * flow.exit[k] : t * (flow.speed[k] + .5 * ACCEL * t);
-    out[2] = CREST + .006 + flow.head[k] * .32 / (1 + 3 * t) - .5 * G * flight * flight;
+    out[2] = CREST - DROP * min(1, out[1] / RIM) + .006 + flow.head[k] * .32 / (1 + 3 * t) - .5 * G * flight * flight;
   }
   function drop(a, d, z, size, stretch, col) {
     // An octahedron, elongated along gravity.
@@ -61,30 +66,16 @@ export function waterfall() {
       const k = flow.active[i], age = time - flow.born[k];
       lane = k % LANES;
       side = flow.side[lane];
-      const strength = min(1, sqrt(flow.volume[k] / .000017));
+      const strength = min(1, sqrt(flow.volume[k] / (DT * .00068)));
       const noise = hash(k + 3), variation = hash(lane + 19);
       const fall = max(0, age - flow.lip[k]);
-      if (flow.hop[k]) {
-        const t = fall - flight;
-        trace(k, flow.lip[k] + flight, to);
-        const size = .88 * Math.cbrt(flow.volume[k]);
-        drop(
-          to[0] + t * (flow.cross[k] + flow.splay[k]),
-          to[1] + t * flow.exit[k],
-          size + .5 * G * t * (flow.hop[k] - t),
-          size,
-          1.3,
-          noise,
-        );
-        continue;
-      }
       const w = DX * (.40 + .46 * strength) * min(1, strength * 3.2);
       if (w < .001) continue;
-      trace(k, max(0, age - batch), from);
+      trace(k, max(0, age - DT), from);
       trace(k, age, to);
       const older = (k + PERIOD - LANES) % PERIOD;
       let linked = false;
-      if (flow.volume[older] && !flow.hop[older]) {
+      if (flow.volume[older]) {
         trace(older, age, prev);
         if (abs(prev[2] - to[2]) < .57 && abs(prev[1] - to[1]) < .19 && prev[2] <= from[2]) {
           to.set(prev);
@@ -108,7 +99,7 @@ export function waterfall() {
           shade,
         );
       }
-      if (age <= batch + .0001) {
+      if (age <= DT + .0001) {
         const z = pool.height(
           side % 2 ? (side === 1 ? L : 0) : from[0],
           side % 2 ? from[0] : (side === 2 ? W : 0),

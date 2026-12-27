@@ -12,13 +12,11 @@ We give conditions for reaching the chosen time and bounds on how much an earlie
 
 ## Play
 
-### Two threads
+Two ways to use a [calculation from Lean](examples/Water/README.md) in a browser.
 
-One line of particles makes the same excursion in two flows. Halfway through, both fluids come to rest while the forces are still acting. Give both fluids the same sideways push. You can watch the process from any angle. [Watch Two threads](https://protonk.github.io/a-pulso/)
+[**Two threads**](https://protonk.github.io/a-pulso/) draws the paths of particles. One line makes the same excursion in two flows. Halfway through, both fluids come to rest while the forces are still acting. What happens if we give both the same sideways push?
 
-### Freeboard
-
-Freeboard runs a separate free-surface model in the browser where you can push water around. [Play Freeboard](https://protonk.github.io/a-pulso/freeboard/) · [How the pool works](examples/freeboard/README.md)
+[**Freeboard**](https://protonk.github.io/a-pulso/freeboard/) uses a short unforced motion at each step of a [pool simulation](examples/freeboard/README.md). The water near the bottom can move differently from the water at the surface. Can two strokes spill water if neither would do it alone?
 
 ## The library
 

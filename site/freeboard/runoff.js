@@ -1,4 +1,4 @@
-import { BASE, CREST, L, REST, RIM, W } from './dimensions.js';
+import { BASE, CREST, DROP, L, REST, RIM, W } from './dimensions.js';
 import { DT, DX, firstLane, G, NX, NY, Pool } from './fluid.js';
 
 const { abs, min, max, sqrt, exp, floor, cos, sin } = Math;
@@ -17,14 +17,12 @@ class Ground {
     this.next = field();
     this.px = field();
     this.py = field();
-    this.drag = field();
     this.solid = new Uint8Array(cells);
     for (let k = 0; k < cells; k++) {
       const i = k % COLS, j = floor(k / COLS);
       const x = (i + .5) * CELL - MARGIN, y = (j + .5) * CELL - MARGIN;
       const inside = x > -BASE && x < L + BASE && y > -BASE && y < W + BASE;
       this.solid[k] = inside || i === 0 || i === COLS - 1 || j === 0 || j === ROWS - 1;
-      this.drag[k] = 1.65 + .65 * sin(171.03 * x + sin(y * 8.52) * 14.57);
     }
     this.wet = false;
     this.ring = { x: L + 1.07, y: 3.7, z: .106, angle: .16, u: 0, v: 0 };
@@ -39,14 +37,14 @@ class Ground {
   }
   advance(dt) {
     if (!this.wet) return;
-    const { h, mx, my, next, px, py, solid, drag } = this;
+    const { h, mx, my, next, px, py, solid } = this;
     for (let k = COLS; k < cells - COLS; k++) {
       const d = h[k];
       if (!d) continue;
       const l = solid[k - 1] ? d : h[k - 1], r = solid[k + 1] ? d : h[k + 1];
       const b = solid[k - COLS] ? d : h[k - COLS], f = solid[k + COLS] ? d : h[k + COLS];
       const gravity = .5 * dt * G / CELL;
-      const friction = exp(-dt * (drag[k] + .0012 / d));
+      const friction = exp(-dt * (1.65 + .0012 / d));
       let u = (mx[k] / d + gravity * (l - r)) * friction;
       let v = (my[k] / d + gravity * (b - f)) * friction;
       const a = u > 0 ? k + 1 : k - 1, c = v > 0 ? k + COLS : k - COLS;
@@ -101,16 +99,12 @@ class Ground {
   }
 }
 
-// A packet gathers three ticks of discharge at one face. Even starting
-// from zero speed, it clears the sloping lip and lands within 2.4 seconds.
-export const LANES = 2 * (NX + NY), GROUP = 3, PERIOD = 96 * LANES, ACCEL = .45;
+// One packet per face and tick. The sloping coping supplies g * DROP
+// of specific energy, followed by free fall from its outer edge.
+export const ACCEL = G * DROP / RIM, flight = sqrt(2 * (CREST - DROP) / G);
+const longest = sqrt(2 * RIM / ACCEL) + flight;
+export const LANES = 2 * (NX + NY), PERIOD = (Math.ceil(longest / DT) + 2) * LANES;
 const bank = () => new Float64Array(PERIOD);
-export const flight = sqrt(2 * CREST / G);
-export function grain(n) {
-  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
-  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-}
 export const lengthOf = (side) => side % 2 ? NY : NX;
 export class Runoff {
   constructor() {
@@ -119,8 +113,6 @@ export class Runoff {
     this.speed = bank();
     this.cross = bank();
     this.head = bank();
-    this.hop = bank();
-    this.splay = bank();
     this.born = bank();
     this.lip = bank();
     this.exit = bank();
@@ -136,7 +128,7 @@ export class Runoff {
     }
   }
   emit(tick, side, j, vol, u, v, depth) {
-    const k = (floor(tick / GROUP) * LANES + firstLane(side) + j) % PERIOD;
+    const k = (tick * LANES + firstLane(side) + j) % PERIOD;
     const old = this.volume[k], total = old + vol;
     if (!old) {
       this.active[this.count++] = k;
@@ -146,39 +138,19 @@ export class Runoff {
     this.speed[k] = (old * this.speed[k] + vol * u) / total;
     this.cross[k] = (old * this.cross[k] + vol * v) / total;
     this.head[k] = (old * this.head[k] + vol * depth) / total;
-    const lane = k % LANES;
-    const lipSpeed = sqrt(this.speed[k] ** 2 + 2 * ACCEL * RIM);
-    this.lip[k] = 2 * RIM / (this.speed[k] + lipSpeed);
-    // Some energy is lost to the edge. Small changes in roughness across
-    // the ceramic separate the film into fingers at the lip.
-    this.exit[k] = lipSpeed * (.72 + .18 * grain(lane) + .10 * grain(k + 1));
-    this.hop[k] = 0;
-    this.splay[k] = 0;
+    this.exit[k] = sqrt(this.speed[k] ** 2 + 2 * G * DROP);
+    this.lip[k] = 2 * RIM / (this.speed[k] + this.exit[k]);
   }
   advance(tick) {
     for (let i = this.count - 1; i >= 0; i--) {
       const k = this.active[i], lane = k % LANES;
-      const t = tick * DT - this.born[k] - this.lip[k] - flight;
-      if (t < this.hop[k]) continue;
-      const s = this.side[lane], sign = s === 0 || s === 3 ? -1 : 1;
-      const u = this.exit[k], v = this.cross[k];
+      if (tick * DT - this.born[k] < this.lip[k] + flight) continue;
+      const side = this.side[lane], sign = side === 0 || side === 3 ? -1 : 1;
+      const u = this.exit[k], v = this.cross[k], vol = this.volume[k];
       const along = this.along[lane] + (this.lip[k] + flight) * v;
-      const out = RIM + flight * u;
-      let vol = this.volume[k], spread = 0;
-      const bounce = this.hop[k];
-      if (this.hop[k] > 0) {
-        spread = this.splay[k];
-      } else if (grain(k + 5) < .33) {
-        // A fraction of the impacting water rebounds, with reduced energy.
-        this.hop[k] = flight * (.29 + .52 * grain(k + 13));
-        this.splay[k] = (grain(k + 8) - .5) * 3;
-        this.volume[k] = .22 * vol;
-        vol -= this.volume[k];
-      }
-      const a = along + bounce * (v + spread), d = sign * (out + bounce * u);
-      if (s % 2) this.ground.deposit((s === 1 ? L : 0) + d, a, vol, sign * u, v + spread);
-      else this.ground.deposit(a, (s === 2 ? W : 0) + d, vol, v + spread, sign * u);
-      if (this.hop[k] && !bounce) continue;
+      const out = sign * (RIM + flight * u);
+      if (side % 2) this.ground.deposit((side === 1 ? L : 0) + out, along, vol, sign * u, v);
+      else this.ground.deposit(along, (side === 2 ? W : 0) + out, vol, v, sign * u);
       this.volume[k] = 0;
       this.active[i] = this.active[--this.count];
     }
