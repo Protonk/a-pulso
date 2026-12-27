@@ -18,6 +18,8 @@ import APulso.FiniteKicks
 import APulso.FixedClocks
 import APulso.FixedHorizon
 import APulso.ForceMemory
+import APulso.FrameBalance
+import APulso.FrameFloor
 import APulso.FrameTracking
 import APulso.IndependentOrders
 import APulso.InfiniteMoment
