@@ -147,6 +147,22 @@ for (let i = 1; i <= 9; i++) {
 assert.ok(duet.pool.height(3, 3.3) > 1.2 && duet.pool.height(7, 1.8) > 1.2);
 assert.ok(duet.pool.height(3, 2.5) < 1.08 && duet.pool.height(7, 2.5) < 1.08);
 assert.ok(duet.pool.hand.totalImpulse < 6.5 && duet.pool.hand.totalSupplied < 3.3);
+// The renderer must see both currents, including their direction.
+const vertices = surface()(duet.pool.time, duet.pool);
+assert.ok(vertices.every(Number.isFinite));
+const across = vertices.filter((_, i) => i % 7 === 5);
+assert.ok(Math.min(...across) < -.1 && Math.max(...across) > .1);
+
+// Speed up a one-metre drag through the change from fingertip to broad sweep.
+let previous = 0;
+for (const speed of [.75, 1.5, 3, 4, 5, 5.5, 6, 8, 12]) {
+  const p = new Pool();
+  p.hand.feed(0, 4.5, 2.5, true);
+  p.hand.feed(1 / speed, 5.5, 2.5);
+  for (let j = 0; j <= Math.ceil(1 / (DT * speed)); j++) p.step();
+  assert.ok(p.hand.totalImpulse > previous, `Impulse fell at ${speed} m/s`);
+  previous = p.hand.totalImpulse;
+}
 
 // Waiting with no events must not dilute the first movement.
 function flick(wait) {
@@ -161,4 +177,4 @@ function flick(wait) {
   return pool.hand.totalImpulse;
 }
 assert.ok(Math.abs(flick(1) - flick(0)) < 1e-8);
-console.log('Two fingers, parked thumb and hold-then-flick passed');
+console.log('Two fingers, surface currents, speed response, parked thumb and hold-then-flick passed');

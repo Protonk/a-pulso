@@ -77,6 +77,8 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
         .006 * Math.sin(x * 2.8 - y * 4.9 - t * .81 + Math.sin(x * 4.17 - t * .4)) +
         .004 * Math.sin(x * 7.6 + y * 6.1 + t * 1.4);
       const depth = sim.height(x, y);
+      p.u = sim.sample(sim.mx, x, y) / depth;
+      p.v = sim.sample(sim.my, x, y) / depth;
       const edge = Math.min(x, y, L - x, W - y);
       p.z = depth + ripple * .72 * Math.min(1, edge * 4);
       p.foam = Math.min(.82, Math.max(0, (depth - REST - .235) * 4.5));
@@ -85,6 +87,8 @@ export function surface(nx = 48, ny = 24, pattern = 'short') {
       const p = points[faces[i]];
       data[i * 7 + 2] = p.z;
       data[i * 7 + 3] = p.foam;
+      data[i * 7 + 4] = p.u;
+      data[i * 7 + 5] = p.v;
     }
     return data;
   };

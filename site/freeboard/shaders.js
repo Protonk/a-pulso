@@ -99,6 +99,18 @@ vec3 basin(vec3 N){
   if(floorTile)ao+=.14*(1.-smoothstep(.56,.82,p.x));
   return tile-vec3(1.,.58,.4)*ao;
 }
+// Short, overlapping backtraces along the local current. Fade each
+// reflection out before restarting its trace so it cannot stretch forever.
+vec2 reflections(vec2 q){
+  float caustic=sin(3.1*q.x+sin(q.y*4.+clock*.6)+clock*.51)
+              +cos(3.8*q.y+sin(q.x*5.-clock*.31));
+  vec2 cell=vec2(q.x*2.9+q.y*.63,q.y*3.4-q.x*.7);
+  float seed=hash(floor(cell));
+  vec2 local=fract(cell)-.5-.48*(vec2(seed,fract(seed*43.1))-.5);
+  float shard=abs(local.x+.37*local.y)+abs(local.y)*2.3;
+  float shine=(1.-smoothstep(.09,.19,shard))*smoothstep(.18,1.2,caustic+seed-.3);
+  return vec2(caustic,shine);
+}
 vec3 water(vec3 n){
   // The opaque pass supplies the tile and rail image under each triangle.
   vec2 slope=vec2(dot(n.xy,view.xy),dot(n.xy,vec2(-view.y,view.x)));
@@ -107,8 +119,13 @@ vec3 water(vec3 n){
   vec2 uv=gl_FragCoord.xy/pixels;
   vec3 below=texture(tank,uv+offset*(.20+.80*smoothstep(0.,.48,edge))).rgb;
   float depth=max(.1,p.z);
-  float caustic=sin(3.1*p.x+sin(p.y*4.+clock*.6)+clock*.51)
-              +cos(3.8*p.y+sin(p.x*5.-clock*.31));
+  vec2 current=tint.yz;
+  float speed=length(current);
+  float phase=fract(.8*clock);
+  vec2 flow=mix(reflections(p.xy-1.25*phase*current),
+                reflections(p.xy-1.25*fract(phase+.5)*current),
+                abs(2.*phase-1.));
+  float caustic=flow.x;
   float bright=clamp(.45-.58*slope.x*5.+.3*slope.y*8.+.14*caustic,0.,1.);
   float shallow=smoothstep(-.15,2.6,p.y-.16*p.x);
   vec3 base=mix(vec3(.005,.36,.79),vec3(.0,.834,.925),bright*.46+.47*shallow);
@@ -126,6 +143,9 @@ vec3 water(vec3 n){
   float height=p.z-level;
   base+=clamp(height*2.4,-.27,.33)*vec3(.16,.54,.36);
   base=mix(base,vec3(.73,.99,1.),smoothstep(.12,.38,height)*.48);
+  float moving=smoothstep(.04,.6,speed);
+  base+=moving*vec3(.01,.045,.035)*caustic;
+  base=mix(base,vec3(.87,1.,1.),.84*moving*flow.y);
   base=mix(base,vec3(.95,1.,1.),tint.x);
   return base;
 }

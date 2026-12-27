@@ -124,7 +124,7 @@ export class Hand {
     const width = 1 - .72 * max(fine, tail);
     const radius = 1.92 * width, reach = .82 * width;
     const target = 1.10 * speed / (3.8 + speed);
-    const grip = taper * (1 + 2.7 * fine + 5 * tail);
+    const grip = taper * (1 + 3.1 * fine * fine + 5 * tail);
     const bottom = max(0, ceil((y - radius) / DX - .5)), top = min(NY - 1, floor((y + radius) / DX - .5));
     const left = max(0, ceil((x - radius) / DX - .5)), right = min(NX - 1, floor((x + radius) / DX - .5));
     for (let j = bottom; j <= top; j++) {
@@ -200,9 +200,12 @@ export class Pool {
     return this.tick * DT;
   }
   height(x, y) {
+    return this.sample(this.h, x, y);
+  }
+  sample(h, x, y) {
     const a = max(0, min(NX - 1, x / DX - .5)), b = max(0, min(NY - 1, y / DX - .5));
     const i = min(floor(a), NX - 2), j = min(floor(b), NY - 2);
-    const k = i + NX * j, s = a - i, t = b - j, h = this.h;
+    const k = i + NX * j, s = a - i, t = b - j;
     return (1 - t) * ((1 - s) * h[k] + s * h[k + 1]) + t * ((1 - s) * h[k + NX] + s * h[k + NX + 1]);
   }
   step() {

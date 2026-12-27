@@ -79,7 +79,10 @@ including a crest above the resting hit plane, at desktop and phone sizes.
 - **Picture.** The irregular 48 × 24 mesh samples depth bilinearly.
   Extra triangles at the walls sample every boundary cell. A small optical
   ripple vanishes at the rim. Triangle normals drive highlights and distort
-  a first pass of the tiles and ladder. The ribbons and extra glints on
+  a first pass of the tiles and ladder. Small glints follow the horizontal
+  velocity sampled at the vertices. Two short, overlapping traces estimate
+  their drift without storing particles or feeding back into the water.
+  The ribbons and extra glints on
   droplets visualize the tracked water. Their drawn thickness is stylized.
 
 The approximation smooths short waves and omits vertical circulation,
