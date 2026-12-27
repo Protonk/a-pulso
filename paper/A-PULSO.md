@@ -1061,6 +1061,28 @@ $$
 In particular, at any preassigned finite wait, choose $2\eta<1-g_R(s)$.
 Then $d_i$ separates history $i$ from every other history.
 
+**One bit after the question.** Suppose someone has kept the
+instructions and can carry out the requested edit. At one wait $s$
+ask about the fresh $G$ of that edited run. Allow error $\delta\ge0$ in measuring the fresh answer, with
+$2(\eta+\delta)\le 1-g_R(s)$. Ask for a single bit about the measured
+value $z$.
+$$
+                   z < \tfrac12(1+g_R(s))\quad\text{?}
+$$
+The claim puts $z$ strictly below the midpoint when $i=j$ and
+strictly above it otherwise. So for the same edited run, at **every**
+wait $t\ge0$, report $g_R(t)$ on yes and $1$ on no. The error is
+less than $\eta$, even at $t=0$.
+
+The bit answers just one question about identity. Did the selected
+kick match the hidden direction? A negative answer can leave many
+directions possible. All of them give nearly the same answer to this
+kick, however long we wait.
+
+This comparison requires access to the edited flow and its unforced
+future. The writer in §1.6.3 will have to speak before the kick is
+named. We first construct the table.
+
 #### 1.5.3. Give many directions the same record
 
 To realize §1.5.2, hide the choice of a wave direction in a return
@@ -1346,14 +1368,29 @@ $$
 1-e^{-x}\ge\frac{x}{1+x}\ge\frac{2x}{3}>
 2\,\frac{R^2}{100000}.
 $$
-Indeed, take any $\varepsilon$ with $2\varepsilon<1-e^{-x}$.
-Choose $\beta>0$ with $2\beta+2\varepsilon<1-e^{-x}$. For a
-proposed width $n$, §1.5.2 at wait zero gives $2^n+1$ such returns sharing the
-same record and equally many allowed probes. For probe $i$ the
-fresh answer on return $i$ is within $\beta$ of $e^{-x}$, and on
-any other return it is within $\beta$ of $1$. Two returns must share
-a word. The probe of either separates them by more than
-$2\varepsilon$, contradicting §1.6.2.
+Indeed take $2\varepsilon<1-e^{-x}$. Choose $\beta>0$ with
+$2\beta+2\varepsilon<1-e^{-x}$. Use §1.5.2 with accuracy $\beta$
+at wait zero and more returns than the $M=2^n$ available words.
+For probe $i$ the answer on return $i$ is within $\beta$ of $e^{-x}$
+and on every other return within $\beta$ of $1$.
+Two returns must share a word. The probe of either separates
+them by more than $2\varepsilon$, contradicting §1.6.2.
+
+**Allow the reader to be unsure.** Let each reply carry its own
+radius, valid for every return consistent with the word and question.
+How often can the radius be at most $\varepsilon$ on return $i$
+when asked about its own probe $i$?
+
+At most $M-1$ times. Each such return needs a word to itself.
+Otherwise the interval for its probe has to contain two answers
+more than $2\varepsilon$ apart. At least one word serves several
+returns. The count is sharp on this table. Name $M-1$ returns
+separately, tabulate their answers and give the others one word
+with interval $[0,1]$.
+
+Give three of five returns their own words from a stock of four.
+The other two must share. Either of their probes exposes the
+ambiguity. Compare the single bit in §1.5.2.
 
 #### 1.6.4. Fix the finishing time before the width
 
@@ -4804,6 +4841,170 @@ consequences. The comparison here asks a related question in a
 numerical pool. The identities for a recorded column hold over
 the reals. The measured sizes and signs belong to these runs.
 
+### 2.8. Can the water check our estimate?
+
+At the end of §2.6 we looked up the contrast to learn how far
+our estimate missed. Can we put an error bar on the estimate
+while keeping the contrast hidden?
+
+**Keep seven readings.** Move to cell $(96,32)$. At every tick
+record the two components of the mean there and the depths at
+the five marked cells. The direction of the first sweep in our
+test runs up the page.
+$$
+\begin{array}{c|ccc}
+      & i-1&i&i+1\\ \hline
+  j+1 &\bullet&H&\bullet\\
+  j   &       &h&\\
+  j-1 &       &\bullet&
+\end{array}
+$$
+Round to the nearest $10^{-13}$ in metres or metres per second.
+Keep the readings from rest through tick 128. Discard the hand
+movements. Use `lab` from §2.3.
+
+~~~
+const pair = lab.matched()
+const same = key => JSON.stringify(pair[0][key]) ===
+                    JSON.stringify(pair[1][key])
+console.log(same('history'), same('waiting'))
+~~~
+
+Both pools begin with stroke A. In ticks 127 and 128 two fresh
+contacts per tick follow different scripted paths in the two
+pools. We varied the midpoints, speeds and headings to match the
+readings while separating the contrasts. `matched.js` gives the
+paths. Both tests above return true. Even waiting one extra tick
+without touching the water leaves all seven readings in agreement.
+
+**One price for both.** Combine the slope prediction of $r$ in §2.6 through
+tick 128 with $k$ times the measured mean. Both runs give
+the same proposed contrast $-225.058$ mm/s in both
+pools. For an audit we can open the two saved states. At tick 128
+the contrasts are $-226.15664$ and $-225.96455$ mm/s. Any estimate
+and radius computed from the common record and valid on both runs
+give an interval containing both values. Its radius must be at
+least half the separation, $0.09604$ mm/s rounded down.
+This is `record_radius` applied to a numerical pair. The obstruction
+concerns these rounded local measurements. An observer given the
+full hand movements could replay the calculation.
+
+**Change just the last experiment.** From each saved state make
+two copies. Let one wait a tick. Give the other a stroke during
+that tick. Can the same five depth sensors now do better?
+
+### 2.9. Aim for no push
+
+The hand responds to $m+ks$ with $k=\sqrt2-1$. At the station
+a stroke along the $y$ axis with signed target $v$ and calibrated
+gain $\lambda>0$ changes the mean and contrast respectively by
+$$
+ u=\lambda(v-m-ks),\qquad ku.
+$$
+For a proposed contrast $p$, aim at $v=m+kp$. With that exact
+target the mean receives no push precisely when $p=s$. We need
+to detect a push without seeing the contrast.
+
+**Where to look.** Put the tip of the ordinary hand at $h$ in
+§2.8. It touches just that cell in row $j$ and none ahead. Take
+one unsplit tick with the $y$ sweep first. Require an interior
+station and a stroke within the hand's reserves. Write $\rho$
+for the time step divided by the cell width.
+
+In row $j+1$ only the cell at $H$ can get a different incoming
+mass flux. The next sweep goes sideways. Sum the three final
+depths in that row of the diagram and subtract the same sum on
+the untouched copy. At the two outer faces the fluxes are common.
+The internal fluxes cancel. Mixing preserves depth. Thus this
+difference $\Delta$ is $\rho$ times the change in flux into $H$.
+
+**What else changed?** The incoming flux before the push is
+$\tfrac12(hm+B-c(H-h))$, with $B$ the forward cell's momentum.
+The speed $c$ is the larger of the two cells' speeds. At the
+station the speed is $|m|+|s|+\sqrt{9.81h}$. At the forward cell
+it is unchanged. Even if the maximum switches sides,
+$$
+ 2\Delta=\rho\big(hu-\delta c\,(H-h)\big),\qquad
+ |\delta c|\le(1+k)|u|.
+$$
+The numerical smoothing can therefore alter the reading. If
+$(1+k)|H-h|<h$, it cannot reverse the sign or hide a nonzero
+push. In exact measurements a zero reading tests the proposal
+whenever the target was achieved exactly.
+
+**Allow errors.** Measure $h,H$ as $h_0,H_0$ within $d$ each,
+with $h_0>0$, and $\Delta$ as $z$ within $\eta$. Put
+$$
+ R=\frac{2z}{\rho h_0},\quad N=\frac{2\eta}{\rho h_0},\quad
+ E=\frac{d+(1+k)(|H_0-h_0|+2d)}{h_0}.
+$$
+Indeed $|H-h|\le |H_0-h_0|+2d$. Subtracting $u$ from the
+reading gives
+$$
+ R-u=\frac{2(z-\Delta)}{\rho h_0}
+       +\frac{(h-h_0)u-\delta c\,(H-h)}{h_0}.
+$$
+Thus $|R-u|\le E|u|+N$. When $E<1$, a nonpositive push gives
+$R\le N$, and a nonnegative push gives $R\ge-N$. A reading
+outside $[-N,N]$ still certifies the direction of the push.
+
+### 2.10. Ask the same question of both pools
+
+**From a reading to an interval.** In §2.9 use
+$|u|\le |R|+|R-u|$. For $E<1$ this gives
+$|R-u|\le D=(E|R|+N)/(1-E)$. With $m_0$ within $\mu$ of $m$,
+use the actual calibrated target $v$, even if the hand could
+only approximate the request. Solving for the contrast gives
+$$
+ s_*=\frac{v-m_0-R/\lambda}{k},\qquad
+ |s-s_*|\le \sigma=\frac{\mu+D/\lambda}{k}.
+$$
+Thus $|p-s_*|$ locates the error of the original proposal to
+within $\sigma$. The decoder needs no access to the hidden $s$.
+
+~~~
+const test = p => pair.map(({pool, options}) =>
+  lab.touch(pool, p, options))
+const [left, right] = test(pair[0].proposed)
+console.log(lab.decodeTouch(left.record))
+~~~
+
+Take half a rounding step plus $10^{-14}$ per scalar,
+$d=\mu=6\times10^{-14}$ in the respective units and $\eta=6d$
+for the six depths. We get $E$ about $0.0125$. Only the three
+depths after the stroke differ between the two input records.
+Here $z$ is in picometres and velocities are in mm/s. The
+centres are rounded and the last column rounds outwards.
+$$
+\begin{array}{c|r|r|r|c}
+ & z &s_*&\sigma&\text{bounds on }|p-s|\\ \hline
+ 1 &10.9 &-226.161&0.05083 &[1.051,1.154]\\
+ 2 & 9.0 &-225.969&0.04840 &[0.862,0.959]
+\end{array}
+$$
+Both radii beat the lower bound for the passive record. Pick
+$-226.06$ mm/s between the disjoint intervals for $s$. Start
+again at tick 128. `test(-.22606)` gives $+1.1$ and $-0.8$ pm,
+opposite signs beyond the $0.36$ pm allowance. With ten times
+coarser rounding neither sign clears its allowance. These changes
+are far below display resolution.
+
+**Use the interval.** For every common program of §2.4,
+replacing $(m,s)$ by $(m_0,s_*)$ changes $Q$ by at most
+$3\pi\mu/2+3\pi\sqrt2\,\sigma/4$, here below $0.000170$ in both
+runs. `Water.Touch.payoff_bound` adds the price of a mean error
+to §2.6. This concerns the periodic shear. The real arithmetic
+assumes the calibration and error allowances. The pool trajectories
+and floating-point accuracy are outside that proof.
+
+**Who supplied the distinction?** The passive reader in §2.8
+encounters the same obstacle as the writer in §1.6.3. A single
+reply has to cover both possibilities. The experimenter can
+ask the water a new question. Once we chose a test between the
+intervals, even the sign of the answer distinguished the pair.
+Here it was a height difference after one tick. In §1.5.2 the
+bit came from comparing a lifetime reading with a threshold.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -4851,13 +5052,14 @@ play the local copy. The numerical calculation illustrates the
 movement. The speed inequalities concern the exact fluid.
 
 **Freeboard.** With Node 24 the following checks the JavaScript
-formulas against Lean and runs §§2.3–7. The last command takes
+formulas against Lean and runs §§2.3–10. The last command takes
 the longest. Each process changes the grid in memory alone.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
 node examples/freeboard/station.mjs
 node examples/freeboard/exterior.mjs
+node examples/freeboard/touch.mjs
 for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
 ~~~
 
@@ -4896,6 +5098,6 @@ figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
 accompany the first experiment of §1.9.
 The [Freeboard solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and [station experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.3–7.
+supply the numerical examples in §§2.3–10.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

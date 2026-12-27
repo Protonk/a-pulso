@@ -77,6 +77,14 @@ from the periodic profile to the generated JavaScript. The final checks
 in [Check.lean](Check.lean) identify the statements about recorded inputs.
 Numerical results on the three grids belong to the experiment.
 
+§§2.8–10 ask whether the water can check a proposed reconstruction.
+[The test stroke](../examples/freeboard/touch.md) compares two pools
+with the same rounded local record. [Touch.lean](../examples/Water/Touch.lean)
+turns the measurements and their error allowances into bounds on the
+contrast and the common-program payoff. The Lean calculation is conditional
+on these inputs. [Certificates.lean](../APulso/Certificates.lean) supplies
+the half-gap bound and the exact periodic comparison in §§1.5.2 and 1.6.3.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
@@ -149,7 +157,7 @@ claims with their formal statements still requires reading both.
 | §1.3.1–17 A force and a change of history | [Local construction](../APulso/LocalForced.lean), [endpoint bound](../APulso/H3Limit.lean), [continuation](../APulso/Continuation.lean), [replay](../APulso/Intrinsic.lean) | The floor in `forced_of_discount` is required only on attained prefixes. `Arc.response` uses the original suffix. |
 | §1.3.18–20 Two tests | [Endpoint](../APulso/ForcedValue.lean), [transported tests](../APulso/Tests.lean), [budget](../APulso/ForceBudget.lean) | `forcedEndpoint` distinguishes absence from an attained state with $G=0$. The same original serves every allowed edit. |
 | §1.4 Schedules | [Split cell](../APulso/EditedMesh.lean), [limits](../APulso/MeshLimit.lean), [budget](../APulso/MeshBudget.lean) | Use `Mesh.track_edited` and `Tracks.realized_tendsto` on the eventually attained tail. `Mesh.replay_tendsto` gives the budget case. |
-| §1.5 What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. |
+| §1.5 What the future remembers | [Continuation answers](../APulso/Response.lean), [public record](../APulso/Return.lean), [interaction](../APulso/Resonance.lean), [table](../APulso/Terminal.lean), [intervals](../APulso/Certificates.lean) | `History.future_eq_iff` uses unrestricted future queries. `Modes.terminal_table` uses bounded retrospective kicks at cut 3 and controls all subsequent waits. `Modes.terminal_certificates` compares one bit from the edited flow with the words written before the question. |
 | §1.6.4 Fixed horizon | [Padding with rest](../APulso/FixedHorizon.lean) | `Modes.no_fresh_memory_at` fixes $H$ before the width. The initial coast is public and moves the cut after the second kick to position 4. The edit date can still vary. |
 | §1.6.5 Both clocks | [Interior edit](../APulso/FixedClocks.lean), [horizon edit](../APulso/Physical.lean) | `Modes.no_fresh_memory_between` fixes the physical time $0<\tau<H$ and tests the edited run after the final coast. At $\tau=H$, `History.room.fresh_at_end` gives the answer from $b,d$ alone. |
 | §1.6 What finite precision changes | [Obstruction](../APulso/Terminal.lean), [coarse bound](../APulso/Coarse.lean), [physical times](../APulso/Physical.lean), [continuous forces](../APulso/ContinuousMemory.lean) | `physical_reader` chooses the width before the history. `continuous_reader` only needs pointwise convergence for each question. The negative result concerns instantaneous kicks. |

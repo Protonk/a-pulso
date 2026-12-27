@@ -52,22 +52,24 @@ theorem narrow_lt (a : Fin n → Fin n → ℝ)
 /-- Spend k words naming the first k rows and one word on all the rest.
 On this finite table the reader can store the exact answers of a named
 row. A known common bound suffices for the other word. -/
-theorem name_rows (a : Fin n → Fin n → ℝ) {B : ℝ} (bounded : ∀ i j, |a i j| ≤ B)
+theorem name_rows (a : Fin n → Fin n → ℝ)
+    (bounded : ∀ i j, a i j ∈ Set.Icc (0:ℝ) 1)
     {k : ℕ} (spare : k < m) :
     ∃ (send : Fin n → Fin m) (guess radius : Fin m → Fin n → ℝ),
       (∀ i j, |a i j - guess (send i) j| ≤ radius (send i) j) ∧
-      ∀ i : Fin n, i.val < k → ∀ j, radius (send i) j = 0 := by
+      ∀ i j, radius (send i) j = if i.val < k then 0 else 1/2 := by
   let send (i : Fin n) : Fin m := ⟨min i.val k, lt_of_le_of_lt (min_le_right _ _) spare⟩
   let guess (w : Fin m) (j : Fin n) :=
-    if h : w.val < k ∧ w.val < n then a ⟨w.val,h.2⟩ j else 0
-  let radius (w : Fin m) (_ : Fin n) := if w.val < k then (0:ℝ) else B
+    if h : w.val < k ∧ w.val < n then a ⟨w.val,h.2⟩ j else 1/2
+  let radius (w : Fin m) (_ : Fin n) := if w.val < k then (0:ℝ) else 1/2
   refine ⟨send, guess, radius, ?_, ?_⟩
   · intro i j
     by_cases hi : i.val < k
     · simp [send, guess, radius, min_eq_left hi.le, hi, i.isLt]
-    · simpa [send, guess, radius, min_eq_right (le_of_not_gt hi)] using bounded i j
-  · intro i hi j
-    simp [send, radius, min_eq_left hi.le, hi]
+    · simp [send, guess, radius, min_eq_right (le_of_not_gt hi), abs_le]
+      constructor <;> linarith only [(bounded i j).1, (bounded i j).2]
+  · intro i j
+    simp [send, radius]
 
 namespace Modes
 variable {T R η : ℝ}
@@ -108,6 +110,34 @@ theorem terminal_certificates (ht : 0 < T) (hr : 0 < R) (small : R ≤ 1/24)
       · exact iff_of_false (by linarith only [gap, r.1, meter.1]) ‹i ≠ j›
     simp only [bit]
     exact table i j t ht'
+
+/-- A finite list of returns can always attain the advertised count.
+Together with terminal_certificates this gives the exact maximum on
+the separated tables. The common fallback is [0,1]. -/
+theorem name_returns (w : Fin n → Returns T) (d : Fin n → Ball R) (s : ℝ)
+    (stock : 0 < m) (few : m < n) (he : 0 ≤ ε) (small : ε < 1/2) :
+    ∃ (send : Fin n → Fin m) (guess radius : Fin m → Fin n → ℝ),
+      (∀ i j, |terminal s (w i) (d j) - guess (send i) j| ≤ radius (send i) j) ∧
+      (Finset.univ.filter fun i => radius (send i) i ≤ ε).card = m - 1 := by
+  let k := m - 1
+  have spare : k < m := Nat.sub_lt stock Nat.one_pos
+  obtain ⟨send, guess, radius, valid, sizes⟩ := name_rows
+    (fun i j => terminal s (w i) (d j)) (fun _ _ => fresh_mem _ _) spare
+  refine ⟨send, guess, radius, valid, ?_⟩
+  let f := Fin.castLE (spare.trans few).le
+  have same : (Finset.univ.filter fun i => radius (send i) i ≤ ε) =
+      Finset.univ.image f := by
+    ext i
+    rw [Finset.mem_filter, Finset.mem_image, sizes]
+    constructor
+    · rintro ⟨_, h⟩
+      split at h
+      · exact ⟨⟨i.val, by assumption⟩, Finset.mem_univ _, rfl⟩
+      · exact (small.not_ge h).elim
+    · rintro ⟨j, _, rfl⟩
+      exact ⟨Finset.mem_univ _, by rw [if_pos (show (f j).val < k from j.isLt)]; exact he⟩
+  rw [same, Finset.card_image_of_injective _ (Fin.castLE_injective _),
+    Finset.card_univ, Fintype.card_fin]
 
 end Modes
 end

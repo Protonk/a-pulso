@@ -1,7 +1,7 @@
 import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
-import Water.Station
+import Water.Touch
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -191,6 +191,7 @@ Each check prints the statement including its hypotheses. -/
 -- §1.5.2. Ask one question after erasing the instructions
 -- Modes.terminal_table in §1.5.7 gives the answers for this record.
 #check APulso.Modes.publicRecord
+#check APulso.Modes.terminal_certificates
 
 -- §1.5.3. Give many directions the same record
 #check APulso.Modes.exists_oblique
@@ -223,6 +224,10 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.6.3. Defeat every finite width at one tolerance
 -- The first half of Modes.fresh_scale gives the coarse bound of §1.6.6.
+#check APulso.record_radius
+#check APulso.narrow_lt
+#check APulso.name_rows
+#check APulso.Modes.name_returns
 #check APulso.Modes.no_fresh_memory
 #check APulso.Modes.fresh_scale
 
@@ -767,3 +772,22 @@ Each check prints the statement including its hypotheses. -/
 -- §2.6. Price an estimate, given the actual error in the fast moment
 #check Water.Station.reconstruction_bound
 -- The height estimate, pool trajectories and grid comparisons are numerical.
+
+-- §2.8. Apply record_radius from §1.6.3 to the specified rounded record.
+-- The pair of runs and their agreement are numerical.
+
+-- §2.9. A stroke and the signed sum of three depth changes
+#check Water.Touch.directed
+#check Water.Touch.strip_gap
+#check Water.Touch.speed_change
+#check Water.Touch.face
+#check Water.Touch.jump_bound
+#check Water.Touch.signal_error
+#check Water.Touch.balanced
+#check Water.Touch.signs
+
+-- §2.10. Estimate the contrast and price it on every common program
+#check Water.Touch.close
+#check Water.Touch.certificate
+#check Water.Touch.mean_size
+#check Water.Touch.payoff_bound
