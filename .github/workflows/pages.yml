@@ -6,6 +6,7 @@ on:
     paths:
       - 'site/**'
       - 'examples/two_threads/**'
+      - 'examples/freeboard/**'
       - 'paper/A-PULSO.pdf'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -26,6 +27,8 @@ jobs:
           persist-credentials: false
       - name: Check the film on both sides of every stored date
         run: node examples/two_threads/playback.mjs
+      - name: Check the two-layer motion and replay the release
+        run: node examples/freeboard/layers.mjs
       - name: Include the paper from the same revision
         run: |
           mkdir site/paper
