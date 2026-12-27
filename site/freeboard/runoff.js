@@ -1,3 +1,4 @@
+import { landing } from '../motion.js';
 import { BASE, CREST, DROP, L, REST, RIM, W } from './dimensions.js';
 import { DT, DX, firstLane, G, NX, NY, Pool } from './fluid.js';
 
@@ -34,6 +35,7 @@ class Ground {
     this.mx[k] += u * dh;
     this.my[k] += v * dh;
     this.wet = true;
+    return k;
   }
   advance(dt) {
     if (!this.wet) return;
@@ -141,16 +143,18 @@ export class Runoff {
     this.exit[k] = sqrt(this.speed[k] ** 2 + 2 * G * DROP);
     this.lip[k] = 2 * RIM / (this.speed[k] + this.exit[k]);
   }
-  advance(tick) {
+  advance(tick, packets) {
     for (let i = this.count - 1; i >= 0; i--) {
       const k = this.active[i], lane = k % LANES;
       if (tick * DT - this.born[k] < this.lip[k] + flight) continue;
       const side = this.side[lane], sign = side === 0 || side === 3 ? -1 : 1;
       const u = this.exit[k], v = this.cross[k], vol = this.volume[k];
-      const along = this.along[lane] + (this.lip[k] + flight) * v;
+      const along = landing(this.along[lane], this.lip[k] + flight, v);
       const out = sign * (RIM + flight * u);
-      if (side % 2) this.ground.deposit((side === 1 ? L : 0) + out, along, vol, sign * u, v);
-      else this.ground.deposit(along, (side === 2 ? W : 0) + out, vol, v, sign * u);
+      const cell = side % 2
+        ? this.ground.deposit((side === 1 ? L : 0) + out, along, vol, sign * u, v)
+        : this.ground.deposit(along, (side === 2 ? W : 0) + out, vol, v, sign * u);
+      packets?.arrive(k, cell, tick);
       this.volume[k] = 0;
       this.active[i] = this.active[--this.count];
     }
@@ -175,7 +179,9 @@ export class World extends Pool {
   }
   step(observer) {
     super.step(observer);
-    this.runoff.advance(this.tick);
+    // The optional observer matches a release to its actual receiving cell.
+    this.packets?.depart(this);
+    this.runoff.advance(this.tick, this.packets);
   }
   inspect() {
     const stats = super.inspect(), water = this.runoff.inventory(this.time);

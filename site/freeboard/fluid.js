@@ -1,7 +1,7 @@
 import { CREST, L, REST } from './dimensions.js';
 import {
   clock, tilt as strokeTilt, exchange, slow, fast, middle, crossWeight, meanStep, shearStep, flux, work as handWork,
-  strokeChange, massFlux, transportDepth,
+  strokeChange, massFlux, transportDepth, refill,
 } from '../motion.js';
 
 export const NX = 192, NY = 96, DX = L / NX, DT = 1 / 120, G = 9.81;
@@ -357,8 +357,8 @@ export class Pool {
           py += dh * vy;
         }
         const lost = corner ? 2 * dh : dh;
-        sx[k] += lost * (mx[k] - sx[k]) / h[k] - px;
-        sy[k] += lost * (my[k] - sy[k]) / h[k] - py;
+        sx[k] = refill(h[k], mx[k], sx[k], lost, px);
+        sy[k] = refill(h[k], my[k], sy[k], lost, py);
         h[k] -= lost;
         mx[k] -= px;
         my[k] -= py;
