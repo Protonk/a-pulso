@@ -19,6 +19,8 @@ elementary calculus and convexity.
 2. Now take $s=0$, $H=1$, $K=6$. You know $F\ge0$ on $[0,3/10]$,
    $F'(3/10)\ge0$ and $F(17/20)\le0$. Could $F$ have been nonzero
    anywhere on $[0,17/20]$? Give an argument using this page alone.
+   Before applying the distance bound, explain why your tangent
+   point $u$ lies at or before the negative peak $x$.
 
 ## §1.9.7
 
@@ -96,7 +98,20 @@ the same replay at $H=1/4$ and $H=1/2$.
    substitute zero for the total blue coefficient in that inequality.
    Is it compatible with the inequality? What can you infer about the
    whole vertical field?
-4. Which comparisons of the three fresh readings for blue, gold
-   and the shear now follow by the argument on page 107? State
-   the premise of each strict inequality you use. Reserve new
-   estimates from the curvature equation for the further questions.
+4. Give the strongest comparisons of the three fresh readings for
+   blue, gold and the shear that follow by the argument on page 107.
+   State the premise of each strict inequality. What bound remains
+   when strictness is undecided?
+
+### Check your comparison at the earlier date
+
+Keep your first answer. At $H=1/4$, retain only the shear $h(H)$,
+the allowed Fourier keys and the strict drop at $(1,0,0)$. Give
+two possible **total** vertical fields $v$ with exactly the same
+coefficient at that key. For one, obtain $G(h(H)+v)=G(h(H))$.
+For the other, obtain $G(h(H)+v)<G(h(H))$. In each case compute
+the change from the original blue coefficient.
+
+These are examples at a single date. You need not realize them
+by a replay. Reserve estimates from the curvature equation for
+the further questions.

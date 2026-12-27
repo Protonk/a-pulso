@@ -119,24 +119,15 @@ The other vertical rows have yet to be tested. Vanishing of this
 one coefficient alone cannot establish equality of the whole
 field with the shear or equality of their fresh readings.
 
-## Which conclusions survive a change of hypotheses?
+## What if only evenness survives?
 
-**Hint.** Can two edits give exactly the same change at the
-central key? Which reflection takes you out of $B$?
+**Hint.** Where does the remaining reflection send $B$?
 
-1. Write $v$ for the **total** edited vertical field. If $v=0$,
-   the reading is $G(h)$. Otherwise $0<G(h+v)<G(h)$. Thus
-   $0<G(h+v)\le G(h)$. The original coefficient is $1$. Both
-   $v=0$ and $v=e_z\sin x\cos y$ give the same change of $-1$
-   at $(1,0,0)$, since the latter field has transverse
-   frequencies $\pm1$. The first edit gives equality and the
-   second strict inequality. These are fields at one date. The
-   question of reaching them under a particular drive is separate.
-2. Evenness still supplies the pair $r,-r$ inside $B$. The
-   determinant $\sin(2r)$ and continuity give $L=0$ throughout
-   $B$. The amplitude can be nonzero throughout the interior of
-   the complementary half. For example,
-   $L(r)=\max(0,-\cos r)$ is continuous, even and periodic. It
-   vanishes on $B$ including the endpoints and is positive on
-   $(\pi/2,3\pi/2)$. The missing reflection would have forced
-   $L(\pi-r)=\overline{L(r)}$ there.
+Evenness still supplies the pair $r,-r$ inside $B$. The determinant
+$\sin(2r)$ and continuity give $L=0$ throughout $B$.
+
+Take $L(r)=\max(0,-\cos r)$. It is continuous, even and periodic.
+On $B$ we have $\cos r\ge0$, with equality at both endpoints.
+Hence $L=0$ and $U=0$ throughout the observed window for every $d$.
+Yet $L$ is positive on $(\pi/2,3\pi/2)$. The missing identity
+$L(\pi-r)=\overline{L(r)}$ would have forced zero there.

@@ -95,10 +95,12 @@ Thus $F(c)\ge0$, and equality forces the entire prefix to be zero.
 Both zero and a positive value can occur, for instance with $F=0$
 and $F(t)=(t-s)^2$ respectively.
 
-For the second question take $b=17/20$. If $M_b>0$, its negative
-peak must occur after $3/10$. At $u=3/10$ the value and slope
-are nonnegative. The bound $6(x-u)^2\ge2$ contradicts
-$x-u\le17/20-3/10=11/20$, since $6(11/20)^2<2$.
+For the second question take $b=17/20$. If $M_b>0$, the peak
+satisfies $F(x)=-M_b<0$. Since $F\ge0$ throughout $[0,3/10]$,
+we have $x>3/10$. Thus $u=3/10$ precedes the peak and both the
+value and the slope there are nonnegative. The bound
+$6(x-u)^2\ge2$ contradicts $0<x-u\le17/20-3/10=11/20$, since
+$6(11/20)^2<2$.
 Thus $F$ vanishes through $17/20$. The weaker $x-u>1/2$ alone
 would allow a peak in the last twentieth of this prefix.
 
@@ -134,8 +136,9 @@ below eight. If $F$ vanished on a whole prefix, $Y_H\le6M_H$
 would force $R_2=0$ there. The equation for $F''$ would give
 $a=0$ before $H$, contradicting $a(1/6)>0$. Thus $F(H)>0$.
 
-Write $C(H)$ for blue's edited real vertical coefficient at
-$(1,0,0)$. At this key the sign argument gives the following.
+At $(1,0,0)$ blue's edited real vertical coefficient is
+$C(H)=a(H)/2+4\operatorname{Re}z_0(H)=a(H)/2-16p(H)^2F(H)$.
+At $1/4$ the profile has value $(1/4)^2(1/12)^2=1/2304$.
 
 | Date | Original blue | Edited blue | Edited gold | Shear |
 | --- | --- | --- | --- | --- |
@@ -153,17 +156,30 @@ At $1/2$ the substitution fails. Blue has a nonzero vertical part
 and gold equals the shear. Therefore
 $0<G(v^X)<G(v^Y)=G(h)=\exp(-8/e)$ at that date.
 
+**Check at $1/4$.** Take the two total vertical fields
+
+$$
+ v_1=0,\qquad v_2=e_z\sin x\cos y.
+$$
+
+The second has keys $(\pm1,\pm1,0)$. Both fields have coefficient
+zero at $(1,0,0)$, a change of $-1/4608$ from the original wave.
+Yet $G(h+v_1)=G(h)$ and $0<G(h+v_2)<G(h)$ because $v_2$ is
+nonzero and independent of height. Thus the weak upper bound is
+sharp given only the coefficient drop and the allowed keys.
+
 The [further questions](further.md) revisit the earlier date with
 more information. See [the coefficient and survival theorems](../../APulso/ThreadSeparation.lean)
 and [strict comparison](../../APulso/PlanarReading.lean).
 
 ## §1.9.9
 
-**Hint.** Compare the pairs $r,-r$ and $r,\pi-r$. Which pair
-gives two independent equations? On a window where you have just
-one equation, try making $e^{i(r+d\cos r)}L(r)$ purely imaginary.
+**Hint.** Write each speed as a real linear function of the two
+components of $L(r)$. On a window where you have just one equation,
+try making $e^{i(r+d\cos r)}L(r)$ purely imaginary.
 
-Put $x_r=r+d\cos r$. On $B$, write $L(r)=L(-r)=a+ib$ by evenness.
+Put $x_r=r+d\cos r$. Since $-B=B$, both $r$ and $-r$ are visible
+on this window. Write $L(r)=L(-r)=a+ib$ by evenness.
 For $0<r<\pi/2$ the two reports give
 
 $$
@@ -176,7 +192,8 @@ $$
 
 The determinant is $\sin(x_r-x_{-r})=\sin(2r)\ne0$. This proves
 vanishing at both labels. Continuity fills in $0$ and $\pm\pi/2$.
-We now know $L=0$ on $B$. To cover the other half use
+We now know $L=0$ on $B$. Evenness takes us back into $B$.
+To cover the other half use
 $L(\pi-r)=\overline{L(r)}$, since $\pi-B=[\pi/2,3\pi/2]$.
 Together the halves cover a period.
 
@@ -204,15 +221,33 @@ The two windows are an exercise in using those symmetries.
 **Hint.** What replaces $4z_m$ in the Fourier series on page 108
 when the original wave is still present? Which quantity is sampled?
 
-Use $L(y)=\sum_m c_m e^{imy}$, with the **total** coefficients.
-The same absolute convergence as on page 108 gives continuity.
-The field is real, so the other longitudinal band supplies the
-conjugate and the measured speed is again $2\operatorname{Re}(e^{ix_r}L(r))$.
-The two symmetries hold for this $L$. The argument for $B$ now
-gives $L=0$ everywhere. Integrating against each exponential gives
-$c_m=0$ for every $m$. The test on page 109 then
-gives the shear and its fresh reading $G(h(H))=\exp(-8e^{2(s-H)})$.
-In particular,
+At $a(H)=2$ the original wave contributes $1$ to row zero. The
+amplitude for the **total** vertical field is therefore
+
+$$
+ L(y)=\sum_m c_m e^{imy}=1+\sum_m 4z_m(H)e^{imy}.
+$$
+
+The other longitudinal band supplies the conjugate, since the
+field is real. Thus $U(r)=2\operatorname{Re}(e^{ix_r}L(r))$.
+The identity $(-1)^m c_m=\overline{c_m}$ gives
+
+$$
+ L(\pi-r)=\sum_m(-1)^m c_m e^{-imr}=\overline{L(r)}.
+$$
+
+Since $x_{\pi-r}=\pi-x_r$, we have
+
+$$
+ e^{ix_{\pi-r}}L(\pi-r)=-\overline{e^{ix_r}L(r)},
+ \qquad U(\pi-r)=-U(r).
+$$
+
+The zero speeds on $B$ therefore give zero speeds on $\pi-B$.
+Together these cover the whole diagonal. This step uses only
+one reflection. The second test on page 109 now gives the shear,
+so every $c_m$ vanishes and the fresh reading is
+$G(h(H))=\exp(-8e^{2(s-H)})$. In particular,
 
 $$
  0=c_0=\frac{a(H)}2+4z_0(H)=1+4z_0(H),
