@@ -24,7 +24,7 @@ function program(gl) {
 }
 
 // Jitter interior sites and prefer the short diagonal in each cell.
-export function surface(nx = 48, ny = 24, pattern = 'short', refine = true) {
+export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, indexed = false) {
   const rand = random(86), points = [], faces = [], grid = [];
   const jitter = pattern === 'short' ? .62 : 0;
   for (let j = 0; j <= ny; j++) {
@@ -85,15 +85,24 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true) {
       triangles.push(a,d,f, d,b,e, f,e,c, d,e,f);
     }
   }
-  const indices = refine ? triangles : faces;
-  const data = new Float32Array(indices.length * 7);
-  for (let i = 0; i < indices.length; i++) {
-    const p = points[indices[i]];
-    data[7 * i] = p.x;
-    data[7 * i + 1] = p.y;
-    data[7 * i + 6] = 5;
+  // WebGL reserves the largest index of each type for primitive restart.
+  const Index = points.length <= 65535 ? Uint16Array : Uint32Array;
+  const indices = new Index(refine ? triangles : faces);
+  const data = new Float32Array(points.length * 7);
+  let expanded, dirty = true;
+  function trianglesForContact() {
+    if (!expanded) expanded = new Float32Array(indices.length * 7);
+    if (dirty) {
+      for (let i = 0; i < indices.length; i++) {
+        const start = indices[i] * 7;
+        for (let j = 0; j < 7; j++) expanded[7 * i + j] = data[start + j];
+      }
+      dirty = false;
+    }
+    return expanded;
   }
-  return function update(t, sim) {
+  function update(t, sim) {
+    let i = 0;
     for (const p of points) {
       const { x, y } = p;
       const depth = sim.height(x, y);
@@ -113,16 +122,22 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true) {
           (Math.abs(p.a.z - p.b.z) - .006) * 21));
         p.z = flat + deviation * detail * detail * (3 - 2 * detail);
       }
+      data[i++] = x;
+      data[i++] = y;
+      data[i++] = p.z;
+      data[i++] = p.foam;
+      data[i++] = p.u;
+      data[i++] = p.v;
+      data[i++] = 5;
     }
-    for (let i = 0; i < indices.length; i++) {
-      const p = points[indices[i]];
-      data[i * 7 + 2] = p.z;
-      data[i * 7 + 3] = p.foam;
-      data[i * 7 + 4] = p.u;
-      data[i * 7 + 5] = p.v;
-    }
-    return data;
-  };
+    dirty = true;
+    return indexed ? data : trianglesForContact();
+  }
+  if (indexed) {
+    update.indices = indices;
+    update.expanded = trianglesForContact;
+  }
+  return update;
 }
 
 export function camera(w, h, mesh) {
@@ -154,7 +169,7 @@ export function camera(w, h, mesh) {
 }
 
 export function scene(canvas, options = {}) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
+  const gl = canvas.getContext('webgl2', { antialias: options.antialias ?? true, alpha: true });
   if (!gl) throw Error('Freeboard requires WebGL 2.');
   const prog = program(gl), loc = (name) => gl.getUniformLocation(prog, name);
   const view = loc('view'),
@@ -183,7 +198,11 @@ export function scene(canvas, options = {}) {
     };
   }
   const drawPool = fixed(pool()), drawBuoy = fixed(buoy());
-  const waves = surface(options.nx, options.ny, options.pattern);
+  const waves = surface(options.nx, options.ny, options.pattern, true, true);
+  const water = gl.createBuffer(), elements = gl.createBuffer();
+  const indexType = waves.indices instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT;
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, elements);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, waves.indices, gl.STATIC_DRAW);
   const sheets = waterfall();
   const dye = gl.createTexture();
   gl.activeTexture(gl.TEXTURE2);
@@ -250,7 +269,7 @@ export function scene(canvas, options = {}) {
     const dpr = Math.min(devicePixelRatio, cap, Math.sqrt(4600000 / (w * h)));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    const { c, s, el, up, k, point, project, hit } = camera(w, h, () => drawn);
+    const { c, s, el, up, k, point, project, hit } = camera(w, h, () => drawn && waves.expanded());
     Object.assign(api, { point, project, hit });
     const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
     gl.viewport(0, 0, width, height);
@@ -297,17 +316,18 @@ export function scene(canvas, options = {}) {
       gl.bindTexture(gl.TEXTURE_2D, color);
     }
     opaque(puddles.ring);
-    bind(dynamic);
+    bind(water);
     const data = waves(t, sim);
-    drawn = data;
+    drawn = true;
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
-    gl.drawArrays(gl.TRIANGLES, 0, data.length / 7);
+    gl.drawElements(gl.TRIANGLES, waves.indices.length, indexType, 0);
     if (sim.runoff.count) triangles(sheets(sim));
     if (extra?.length) triangles(extra);
   }
   // A toy can submit ordinary world-space triangles. Keep the GL
   // resources, transforms and depth test owned by the scene.
   function triangles(vertices) {
+    bind(dynamic);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 7);
   }

@@ -22,7 +22,19 @@ p.hand.feed(0, 5, .72, true, 0);
 p.hand.feed(.2, 5, 2, false, 0);
 p.hand.feed(0, 5, 4.28, true, 1);
 p.hand.feed(.2, 5, 3, false, 1);
-while (p.tick < 43) p.step();
+// The GPU and the hand must see the same triangles on successive frames.
+const indexed = surface(48, 24, 'short', true, true);
+assert.ok(indexed.indices instanceof Uint16Array);
+for (const tick of [42, 43]) {
+  while (p.tick < tick) p.step();
+  const vertices = indexed(p.time, p), expected = live(p.time, p);
+  const expanded = new Float32Array(indexed.indices.length * 7);
+  for (const [i, index] of indexed.indices.entries()) {
+    expanded.set(vertices.subarray(index * 7, index * 7 + 7), i * 7);
+  }
+  assert.deepEqual(expanded, expected);
+  assert.deepEqual(indexed.expanded(), expected);
+}
 const k = p.h.indexOf(Math.max(...p.h));
 const drawn = mesh => height(mesh(p.time, p), k % NX, Math.floor(k / NX));
 console.log('Rise at the highest cell at tick 43 (m). Cell, coarse, live, finer',

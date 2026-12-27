@@ -10,6 +10,12 @@ a browser with WebGL 2. The [page](../../site/freeboard/) uses [motion.js](../..
 to advance the currents. The [Lean guide](../Water/README.md) follows
 that calculation from the proof into the browser.
 
+If the water blinks or shows patches, compare the [ordinary pool](https://protonk.github.io/a-pulso/freeboard/)
+with [the same pool without canvas antialiasing](https://protonk.github.io/a-pulso/freeboard/?aa=0).
+Try a stroke in the middle of each. Whether the hint disappears and
+whether a wave reaches the wall are useful observations alongside the
+phone model and browser. Both links use the same water and touch controls.
+
 The optional [station experiment](station.md) uses the same solver.
 At a single cell we can replay a recording on a different current, or let
 the surrounding water participate again. The two answers can differ.

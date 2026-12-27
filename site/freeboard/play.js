@@ -11,6 +11,9 @@ const reset = document.querySelector('#reset'), about = document.querySelector('
 const params = new URLSearchParams(location.search);
 const debug = ['dev', 'toys', 'experiment'].some(key => params.has(key));
 const options = debug && params.has('mesh') ? { pattern: params.get('mesh'), nx: 36, ny: 18 } : {};
+// A second link can isolate display antialiasing on an affected phone.
+// It leaves the simulation, picking mesh and toy controls alone.
+if (params.get('aa') === '0') options.antialias = false;
 let view, toys;
 try {
   view = scene(canvas, options);
