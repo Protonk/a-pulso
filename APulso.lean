@@ -48,6 +48,7 @@ import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
 import APulso.Terminal
+import APulso.ThreadHistory
 import APulso.ThreadMarkers
 import APulso.TurnCost
 import APulso.TwoThreads

@@ -70,13 +70,49 @@ variable {v : ℝ → State} {T : ℝ}
 def rise (v : ℝ → State) (r t : ℝ) :=
   (velocity (v t).val 2 ![horizontal r t, r, 0]).re
 
-theorem rise_cont (hv : Transverse a (a'+a) (1/2) T 4 v) (r : ℝ) :
+theorem rise_cont {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v) (r : ℝ) :
     ContinuousOn (rise v r) (Icc (1/2) T) := by
   have path : Continuous (fun t => ![horizontal r t, r, (0:ℝ)]) := by
     apply continuous_pi
     intro j
     fin_cases j <;> simp [horizontal] <;> fun_prop
   exact Complex.continuous_re.comp_continuousOn (sample_cont hv.path path 2)
+
+/-- Spatial continuity along the thread at a fixed clock. -/
+theorem rise_label_cont (v : ℝ → State) (t : ℝ) : Continuous (fun r => rise v r t) := by
+  apply Complex.continuous_re.comp
+  refine continuous_tsum ?_ (sum_component (v t) 2) ?_
+  · intro k
+    simp only [character, angle, horizontal, Fin.sum_univ_three]
+    fun_prop
+  · intro k r
+    simp [unit]
+
+/-- The integrated rise depends continuously on the label at any attained clock. -/
+theorem rise_integral_cont {v : ℝ → State} {b g : ℝ → ℝ} {T t : ℝ}
+    (hv : Transverse b g (1/2) T 4 v) (ht : t ∈ Icc (1/2:ℝ) T) :
+    Continuous (fun r => ∫ u in (1/2:ℝ)..t, rise v r u) := by
+  have sub : uIcc (1/2:ℝ) t ⊆ Icc (1/2:ℝ) T := by
+    rw [uIcc_of_le ht.1]
+    exact Icc_subset_Icc_right ht.2
+  apply intervalIntegral.continuous_of_dominated_interval (F := rise v)
+    (bound := fun u => 8 * ‖hilbert3 (v u)‖)
+  · intro r
+    exact ((rise_cont hv r).mono sub).aestronglyMeasurable measurableSet_uIcc
+      |>.mono_measure (MeasureTheory.Measure.restrict_mono uIoc_subset_uIcc le_rfl)
+  · intro r
+    apply Eventually.of_forall
+    intro u _
+    unfold rise
+    apply (Complex.abs_re_le_norm _).trans
+    rw [← TorusTime.evaluates]
+    exact (TorusTime.evaluation _ _).le_of_opNorm_le (TorusTime.evaluation_bound _ _) _
+  · exact (continuousOn_const.mul (hv.path.regular.norm.mono sub)).intervalIntegrable
+  · exact Eventually.of_forall fun u _ => rise_label_cont v u
+
+/-- Start the tracer at any lifted height at the push. -/
+def tracer (v : ℝ → State) (z r t : ℝ) : Point :=
+  ![horizontal r t, r, z + ∫ u in (1/2:ℝ)..t, rise v r u]
 
 theorem blue_at_push (v : ℝ → State) (r : ℝ) :
     blue v r (1/2) = original r (1/2) := by
@@ -87,16 +123,15 @@ theorem blue_rise (hv : Transverse a (a'+a) (1/2) T 4 v)
     HasDerivWithinAt (fun u => blue v r u 2) (rise v r t) (Icc (1/2:ℝ) T) t :=
   (height_deriv (rise_cont hv r) ht).const_add (P (1/2) * cos r)
 
-/-- The integrated blue trajectory follows the full velocity in every
-coordinate, including a right derivative at the push and a left derivative
-at the last clock. The horizon T may be arbitrarily far past switch-off. -/
-theorem blue_follows (hv : Transverse a (a'+a) (1/2) T 4 v)
-    (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) (j : Fin 3) :
-    HasDerivWithinAt (fun u => blue v r u j) (velocity (v t).val j (blue v r t)).re
+/-- The integrated trajectory follows the full velocity for every push height.
+The derivatives at the two ends are taken within the replay interval. -/
+theorem tracer_follows {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
+    (z r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) (j : Fin 3) :
+    HasDerivWithinAt (fun u => tracer v z r u j) (velocity (v t).val j (tracer v z r t)).re
       (Icc (1/2:ℝ) T) t := by
   have vertical := vertical_replay hv.path hv.jump t ht
   have eq (i : Fin 3) (h : ∀ k, ((v t).val - (carrier 4 (1/2) t).val) k i = 0) :
-      velocity (v t).val i (blue v r t) = velocity (carrier 4 (1/2) t).val i (blue v r t) := by
+      velocity (v t).val i (tracer v z r t) = velocity (carrier 4 (1/2) t).val i (tracer v z r t) := by
     apply tsum_congr
     intro k
     have e := h k
@@ -104,15 +139,22 @@ theorem blue_follows (hv : Transverse a (a'+a) (1/2) T 4 v)
     exact congrArg (_ * ·) e
   fin_cases j <;> simp only [Fin.reduceFinMk]
   · rw [eq 0 vertical.first]
-    simp [-one_div,blue,carrier,kick,read_cosine,angle,vector,hMode,Fin.sum_univ_three]
+    simp [-one_div,tracer,carrier,kick,read_cosine,angle,vector,hMode,Fin.sum_univ_three]
     exact (horizontal_deriv r t).hasDerivWithinAt
   · rw [eq 1 vertical.second]
-    simp [-one_div,blue,carrier,kick,read_cosine,angle,vector,hMode,Fin.sum_univ_three]
+    simp [-one_div,tracer,carrier,kick,read_cosine,angle,vector,hMode,Fin.sum_univ_three]
     exact (hasDerivAt_const t r).hasDerivWithinAt
-  · have e : velocity (v t).val 2 (blue v r t) = velocity (v t).val 2 ![horizontal r t,r,0] :=
-      height_independent vertical _ _ (blue v r t 2)
+  · have e : velocity (v t).val 2 (tracer v z r t) = velocity (v t).val 2 ![horizontal r t,r,0] :=
+      height_independent vertical _ _ (tracer v z r t 2)
     rw [e]
-    exact blue_rise hv r t ht
+    exact (height_deriv (rise_cont hv r) ht).const_add z
+
+/-- The blue film starts at the height reached by the original drive. -/
+theorem blue_follows (hv : Transverse a (a'+a) (1/2) T 4 v)
+    (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) (j : Fin 3) :
+    HasDerivWithinAt (fun u => blue v r u j) (velocity (v t).val j (blue v r t)).re
+      (Icc (1/2:ℝ) T) t :=
+  tracer_follows hv (P (1/2) * cos r) r t ht j
 
 theorem same_overhead (v : ℝ → State) (r t : ℝ) :
     blue v r t 0 = gold r t 0 ∧ blue v r t 1 = gold r t 1 := ⟨rfl,rfl⟩
@@ -132,11 +174,16 @@ theorem blue_coasts (hv : Transverse a (a'+a) (1/2) T 4 v) (t : ℝ) (ht : t ∈
   have e := arc.identify (sub_nonneg.mpr ht.1)
   simpa using And.intro e.1 e.2.1
 
-theorem rise_eq (hv : Transverse a (a'+a) (1/2) T 4 v)
+theorem rise_at_tracer {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
+    (z r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) :
+    rise v r t = (velocity (v t).val 2 (tracer v z r t)).re :=
+  congrArg Complex.re (height_independent (vertical_replay hv.path hv.jump t ht)
+    (horizontal r t) r (tracer v z r t 2)).symm
+
+theorem rise_eq {b g : ℝ → ℝ} (hv : Transverse b g (1/2) T 4 v)
     (r t : ℝ) (ht : t ∈ Icc (1/2:ℝ) T) :
     rise v r t = (velocity (v t).val 2 (blue v r t)).re :=
-  congrArg Complex.re (height_independent (vertical_replay hv.path hv.jump t ht)
-    (horizontal r t) r (blue v r t 2)).symm
+  rise_at_tracer hv (P (1/2) * cos r) r t ht
 
 /-- A pair of strict velocity signs at switch-off persists on a
 nondegenerate interval of the actual coast. -/
