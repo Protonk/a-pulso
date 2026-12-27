@@ -11,7 +11,7 @@ Adam (adam@adampunk.com)
 ## 0. Introduction
 
 Sections 1, 2 and 3 can be read independently. Begin with the
-question and its proof, the experiment and its library, or the
+question and its proof, the demonstrations and the library, or the
 instructions for reproducing the work.
 
 §1 The Navier–Stokes problem and proof
@@ -4530,13 +4530,287 @@ In `APulso/ThreadHistory.lean`, `Covers.one_height_iff` uses
 one height including its turn count. In `APulso/ThreadTurns.lean`,
 `Covers.two_wrapped` uses two exact positions without turn counts.
 
+### 2.3. What reaches a cell in Freeboard?
+
+In [*Freeboard*](https://protonk.github.io/a-pulso/freeboard/)
+a hand pushes water across a pool. A wave goes out and comes back.
+If we change
+the current at one place, can we let the rest of the pool
+supply its old answers?
+
+**Choose a place.** The pool is ten metres by five. Each of
+$192\times96$ cells has a depth $h$ and two horizontal currents,
+one for each half of the water column. Take one component, say
+$y$, and write $m+s$ for the upper velocity, $m-s$ for the lower.
+Thus $m$ is the mean and $s$ the contrast. Computations use
+metres and seconds throughout. The solver stores
+$hm$ and $hs$. At each observation we divide by the depth
+*at that observation*.
+
+**Make a current.** Open the [experiment](https://protonk.github.io/a-pulso/freeboard/?experiment).
+There are no extra controls on the screen. In the JavaScript console
+the following calls start two pools from rest.
+
+~~~
+const lab = freeboard.experiment
+const a = lab.trial()
+const b = lab.trial(lab.strokes.B)
+console.table([a.tape.final, b.tape.final])
+~~~
+
+The first stroke goes from $y=4$ to $1$ at $x=5$ in $0.32$ seconds.
+The second goes from $0.91$ to $4.23$ at $x=4.60$ in $0.25$ seconds.
+Both miss cell $(163,48)$, counting from zero. We chose the strokes
+for a close match there after $2.75$ seconds. At the browser tick
+of $1/120$ second, neither pool has spilled. Depths are in metres,
+velocities in millimetres per second.
+
+$$
+\begin{array}{c|rrr}
+ & h & m & s\\ \hline
+ A & 1.100823 &-1.147 & 32.446\\
+ B & 1.100832 &-1.307 &-29.401
+\end{array}
+$$
+
+The mean velocity **vectors** differ by only $0.212$ mm/s.
+The $y$ contrasts differ by almost $62$ mm/s.
+A signed surface velocity would also
+distinguish them. This is a local match. Incoming waves can differ
+greatly. To find out what changing $s$ does we will use two copies
+of A.
+
+The two branches in §2.5 will keep the waves already on their way.
+The question is what happens when those waves encounter a changed
+current. To make that comparison we need to say exactly what a
+recording delivers to one cell.
+
+### 2.4. Make a program out of the water
+
+**One step.** Take the angle $z$ from $0$ at the surface to $\pi/2$
+at the bottom. There is exactly one profile $a\cos z+b\cos 3z$
+with the two half averages $m+s,m-s$. Set
+$$
+ k=\sqrt2-1,\qquad r=s-km,\qquad v=\tfrac{\sqrt2}{4}r,\qquad
+ a=\tfrac\pi2(m+v),\qquad b=\tfrac{3\pi}2v.
+$$
+Extend periodically, with velocity perpendicular to the direction
+of variation. Its self-advection vanishes. The unforced Navier–Stokes
+motion multiplies $a,b$ by $e^{-t},e^{-9t}$. Measuring the two
+moments again gives a linear map $S_t$ of the pair $(m,s)$.
+Written in the coordinates we record, it is
+$$
+ S_t=\begin{pmatrix} c_t+d_t&d_t\\ d_t&c_t-d_t\end{pmatrix},
+ \quad c_t=\tfrac12(e^{-t}+e^{-9t}),\quad
+ d_t=\tfrac{\sqrt2}4(e^{-t}-e^{-9t}).
+$$
+Freeboard uses it for mixing, with local time
+$t=0.09(1.12/h)^2\Delta t$ for a physical step of $\Delta t$
+seconds at fixed depth.
+
+A hand impulse changes $s$ by
+$k$ times the change in $m$. It leaves $r$ alone. Mixing multiplies
+$r$ by $e^{-9t}$. In the absence of overflow, only the horizontal
+step can make or bring in a nonzero $r$ from rest.
+
+**Many steps.** Record the changes of $(m,s)$ due to the hand,
+horizontal transport and spill separately. An entry $(\delta,t)$ adds
+the signed change $\delta$ and then applies $S_t$. Use $t=0$ until
+the mixing step. Adding the periodic profile of $\delta$ realizes the
+kick. The record can now be played on any initial pair.
+Every requested coast attains its endpoint.
+
+**Two readings.** For this scalar periodic motion the remaining
+action and fresh reading are
+$$
+ F(a,b)=a^2/2+|ab|/5+b^2/18,\qquad G=e^{-F}.
+$$
+The mixed term comes from squaring the sum of the absolute Fourier
+masses. A coast spends the drop of $F$ across that coast. If these
+drops sum to $A$, the program pays $Q=e^{-A}G$ at its final
+profile. The walls, changing depth and horizontal transport belong
+to the pool approximation. We assign $G$ to the extracted profile
+alone.
+
+A kick with amplitudes $\delta a,\delta b$ costs
+$3(|\delta a|+|\delta b|/3)$ times the exponential of minus the
+action already spent. The sum bounds the absolute difference
+between $Q$ and the fresh reading at the **start** of the list.
+
+**Library.** The three files to open are in `examples`.
+
+- `Water.lean` identifies the matrix step in `local_coast`.
+- `Water/Reading.lean` evaluates $G$ in `profile_reading`.
+- In `Water/Station.lean`, `extend` builds the history, `discounted`
+  gives its payoff and `charge` bounds the difference.
+
+### 2.5. Play the recording to a changed current
+
+At $2.75$ seconds reverse the $y$ contrast inside a disk about
+the station. The edit fixes both means, the depth and the sum
+of the two layers' kinetic energies. A hand stroke cannot make
+this edit directly. Continue for half a second.
+
+~~~
+const run = lab.compare(a.pool, { radius: 1 })
+console.table(run.change)
+lab.show(run.edited)
+~~~
+
+The last line pauses the display to show the edited branch.
+Use `freeboard.pause(false)` to resume the original pool.
+
+**What can be predicted without seeing the edited water?** Let
+$p$ and $q$ be the old and edited pairs at the station. Write
+$P_D(p)$ for the result of playing a list $D$ on $p$ and
+$T_D$ for the sum of its local times. In a common recording
+all the added increments cancel on subtraction. With $D$ from
+the unedited pool,
+$$
+ P_D(q)-P_D(p)=S_{T_D}(q-p).
+$$
+The resulting mean change for $q-p=(0,-2s)$ is
+$-2s\,\tfrac{\sqrt2}{4}(e^{-T_D}-e^{-9T_D})$. The original
+list will give this answer for **every** disk containing the
+station. The prediction uses the original clocks too. Holding
+the initial depth fixed instead would give a different clock.
+
+**What happens in the pool?** Take edited minus unedited in mm/s.
+At a radius of one metre the fixed-depth prediction is $-6.812$.
+Playback gives $-6.607$. Allowing both pools to continue gives
+$-3.565$. Write $E$ for the new list measured in the edited pool.
+What remains to explain is
+$$
+ P_E(q)-P_D(q)=(S_{T_E}-S_{T_D})q+P_E(0)-P_D(0).
+$$
+The first term changes the clock on the initial pair. To measure
+the second, play each list from rest. First keep only its mean
+increments, then only its contrast increments. Each time keep
+every clock. The two differences add to the second term, even
+when the lists have different lengths. The effect of retiming
+the increments is included here.
+
+See `common`, `mean_gap`, `reply` and `from_rest`
+in `Water.Station`. These identities concern velocities.
+
+**Compare the payoffs.** On A's half-second recording the total
+charge is $0.769144$, below the initial $G=0.999516$ to the
+precision shown. Charging all the way from rest would exceed one.
+Playing this same half second on $p$ and $q$ gives $Q$ values
+$0.972428$ and $0.969266$. In `Water.Station`, `contrast_bound`
+limits their absolute difference for any common program to
+$3\pi\sqrt2\,|2s|/4$, here about $0.21623$. This bound concerns
+the discounted reading. It gives no bound on the mean in the
+two live pools.
+
+### 2.6. What could we have measured instead?
+
+Playing the full record back on its original column reproduces
+a motion we already knew. A competing measurement can fail.
+Suppose we keep only the heights at the station and its two
+neighbours in the $y$ direction. At each tick estimate the
+slope by a centred difference averaged over the beginning and
+end of the tick. Add $-9.81$ times this slope times the tick
+length to $m$, leave $s$ alone and mix at the new depth.
+
+From rest this predicts $r$ through $2.75$ seconds with a root
+mean square error of $1.03\%$ of the root mean square signal
+in A. At $(96,48)$ under the hand the error is $28.14\%$.
+The estimate omits horizontal transport of the currents and
+the exchange between layers.
+
+**Repeat after the edit.** Use each pool's heights over the
+half second of §2.5 to play this approximation from rest.
+Subtract the two final means. The last column gives this
+independent estimate. The preceding two give the actual
+contributions from rest. Units are mm/s, with radius in metres.
+$$
+\begin{array}{c|r|rr|r}
+ \text{radius}&\text{live minus playback}&
+ \text{mean kicks}&\text{contrast kicks}&\text{slope}\\ \hline
+ 0.10&5.322&1.126&4.196&0.815\\
+ 0.50&3.345&3.204&0.141&3.200\\
+ 1.00&3.042&3.106&-0.064&3.331
+\end{array}
+$$
+The clock term on the initial pair is below $0.001$ in magnitude.
+The slope estimate comes close at half a metre and misses most
+of the difference at ten centimetres. It uses measurements
+during the edited run. It cannot predict that run in advance.
+
+**Use the estimate.** At the end of A's first $2.75$ seconds
+retain the measured $m$. Replace $s$ by $km+\widehat r$, using the
+height prediction $\widehat r$ from rest. We would have used
+$32.804$ in place of $32.446$ mm/s.
+
+~~~
+const guess = lab.play(a.tape.slope.estimate, run.original.events)
+console.log(run.before.Q, guess.Q, a.tape.slope.bound)
+~~~
+
+On the common half second this changes $Q$ from $0.972428$ to
+$0.972442$. For **every** common program, `reconstruction_bound`
+in `Water.Station` bounds the absolute change by
+$3\pi\sqrt2\,|r-\widehat r|/4$, here about $0.00120$. We can
+price the substitution because this experiment also measures
+the actual contrast. The height history alone gives us no such
+error measurement.
+
+### 2.7. Try to change the explanation
+
+A disk of radius ten centimetres contains just nine cell centres
+in the browser. If the contrast increments account for most of
+the difference there, is that because the disk is small, or
+because it covers so few cells?
+
+**Keep the metres.** Repeat A from rest on three grids. Fix the
+tick at $1/600$ second on all three. Odd refinement factors keep
+the centre of the station at the same physical point. Make the
+same edit there at $2.75$ seconds and repeat the comparison
+half a second later. Under each radius we give the live mean
+minus playback and then the two contributions from rest, all
+in mm/s. The separate clock term is below $0.001$ in magnitude.
+
+$$
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{0.10\ \mathrm{m}}&
+  \multicolumn{3}{c}{0.50\ \mathrm{m}}\\
+ \text{grid}&\text{gap}&\text{mean}&\text{contrast}
+   &\text{gap}&\text{mean}&\text{contrast}\\ \hline
+ 192\times96  &5.441&1.363&4.078&3.354&3.189& 0.164\\
+ 576\times288 &4.707&2.226&2.481&3.335&3.465&-0.130\\
+ 960\times480 &4.477&2.716&1.761&3.301&3.458&-0.157
+\end{array}
+$$
+
+At ten centimetres the larger contributor changes. At half a
+metre the mean remains the larger contributor, but the smaller
+one changes sign. Refinement also changes the water arriving at
+the station before the edit. The finest pool has already lost
+$13.29$ mL by that time. These runs establish no limiting order.
+In all six comparisons playback overstates the decrease of
+the mean.
+
+**Another intervention.** The [experiment guide](https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/station.md)
+also takes a second stroke of the hand, measures the momentum
+it actually delivers and gives those same increments to a copy.
+Outside a chosen disk the copy gets the water of the run without
+that stroke after each tick. This replacement can add or remove
+water and momentum. It asks how much the surrounding water matters
+under a specified intervention.
+
+In §1.11 an exact periodic fluid makes a change and receives its
+consequences. The comparison here asks a related question in a
+numerical pool. The identities for a recorded column hold over
+the reals. The measured sizes and signs belong to these runs.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
 
 **Reproduce the proof.** The repository contains the Lean library,
 a client that prints the formal statements in the order of the
-argument, the demonstration and this manuscript. With Git and
+argument, the demonstrations and this manuscript. With Git and
 Elan installed, start in a directory where you want a fresh copy.
 
 ~~~
@@ -4564,8 +4838,7 @@ line in a local copy. A successful build checks the formal statements.
 Comparing their hypotheses and conclusions with the printed claim
 is a separate part of verification.
 
-**Reproduce the demonstration.** From the repository root, run
-the following with uv and Python 3.11 to 3.14.
+**Two threads.** From the repository root, with uv and Python 3.11 to 3.14, run
 
 ~~~
 uv run --script examples/two_threads/build.py
@@ -4576,6 +4849,17 @@ The first command recomputes the motion and compares it with the
 distributed data. Open `http://127.0.0.1:8000/` in a browser to
 play the local copy. The numerical calculation illustrates the
 movement. The speed inequalities concern the exact fluid.
+
+**Freeboard.** With Node 24 the following checks the JavaScript
+formulas against Lean and runs §§2.3–7. The last command takes
+the longest. Each process changes the grid in memory alone.
+
+~~~
+lake env lean --run examples/EmitWater.lean
+node examples/freeboard/station.mjs
+node examples/freeboard/exterior.mjs
+for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
+~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
 XeLaTeX and Poppler installed. The font and package requirements
@@ -4610,5 +4894,8 @@ connects the printed steps to the source files. The interactive
 figure [*Two threads*](https://protonk.github.io/a-pulso/) and its
 [numerical calculation](https://github.com/Protonk/a-pulso/blob/main/examples/two_threads/build.py)
 accompany the first experiment of §1.9.
+The [Freeboard solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
+and [station experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
+supply the numerical examples in §§2.3–7.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

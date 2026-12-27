@@ -4,8 +4,9 @@
 
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the problem and proof, §2 for the
-[Two threads demonstration](https://protonk.github.io/a-pulso/) and
-library, or §3 for practical verification and replication. The sources
+[Two threads](https://protonk.github.io/a-pulso/) and
+[Freeboard](https://protonk.github.io/a-pulso/freeboard/?experiment)
+demonstrations and the library, or §3 for practical verification and replication. The sources
 are in §4. The abstract and methodology remain TBD.
 
 The first page of §1 is a map. Each subsequent page contains one
@@ -67,6 +68,14 @@ disappeared. §§1.11.8–11 show that the original wave can exceed
 its opening amplitude with no further input. In `APulso.Trip`,
 `live_vs_recorded` compares the two experiments and `amplification`
 gives the finite gain. Neither theorem truncates the dynamics.
+
+§§2.3–7 turn a measurement inside Freeboard into a program for the
+library. [One cell, two ways to continue](../examples/freeboard/station.md)
+gives the console calls and the spatial comparison. The
+[Lean guide](../examples/Water/README.md) follows the same calculation
+from the periodic profile to the generated JavaScript. The final checks
+in [Check.lean](Check.lean) identify the statements about recorded inputs.
+Numerical results on the three grids belong to the experiment.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).

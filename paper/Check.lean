@@ -1,6 +1,7 @@
 import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
+import Water.Station
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -741,3 +742,28 @@ Each check prints the statement including its hypotheses. -/
 -- §1.11.11. Above the starting amplitude
 #check APulso.Trip.gain
 #check APulso.Trip.amplification
+
+-- §2.3–4. From the measured pair to an attained periodic history
+#check Water.read_amplitudes
+#check Water.Station.decode
+#check Water.column
+#check Water.local_coast
+#check Water.Station.hand
+#check Water.Station.damp
+#check APulso.Column.profile_size
+#check APulso.Column.profile_action
+#check APulso.Column.profile_reading
+#check Water.Station.extend
+#check Water.Station.discounted
+#check Water.Station.charge
+
+-- §2.5. What a common recording predicts, and what changes under a new one
+#check Water.Station.common
+#check Water.Station.mean_gap
+#check Water.Station.reply
+#check Water.Station.from_rest
+#check Water.Station.contrast_bound
+
+-- §2.6. Price an estimate, given the actual error in the fast moment
+#check Water.Station.reconstruction_bound
+-- The height estimate, pool trajectories and grid comparisons are numerical.
