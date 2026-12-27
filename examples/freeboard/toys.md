@@ -126,6 +126,54 @@ with both layer averages pointing forwards. The drag samples a
 patch of water at each bead. A single point on the surface does
 not determine the torque.
 
+To repeat a trial, save `const source = wheel.pool;` while paused.
+Each new hoop copies `source`, so you can reuse it after replacing
+the original toy. Save `const { angle } = wheel.read();` too and pass
+`{ source, angle, mode: 'locked', paused: true }` to `toys.hoop` to
+start at the same angle in radians. One tick takes `toys.DT` seconds.
+
+### Two releases from rest
+
+After one powered turn, save the water and the angle. Fit a fresh
+locked hoop to each copy. Hold one for a quarter second and the other
+for half a second. Which will turn faster after one free tick? Will
+the order hold after half a second of free motion?
+
+~~~js
+{
+  const drive = toys.hoop({ paused: true, source: new toys.Pool() });
+  if (!await drive.advanceAsync(6)) {
+    throw new Error('Drive interrupted');
+  }
+  const source = drive.pool;
+  const { angle } = drive.read();
+  const trials = [];
+  for (const hold of [0.25, 0.5]) {
+    const trial = toys.hoop({ source, angle, mode: 'locked', paused: true });
+    if (!await trial.advanceAsync(hold)) {
+      throw new Error('Hold interrupted');
+    }
+    trial.free();
+    trial.advance(toys.DT);
+    const firstTick = trial.read().omega;
+    if (!await trial.advanceAsync(59 * toys.DT)) {
+      throw new Error('Release interrupted');
+    }
+    trials.push({ hold, firstTick, halfSecond: trial.read().omega });
+    trial.close();
+  }
+  console.table(trials);
+}
+~~~
+
+Both hoops start their free motion at zero speed and the same angle.
+The water has spent different times pushing against stationary beads.
+The shorter hold gives about 0.034 versus 0.019 rad/s on the first
+tick and 0.300 versus 0.220 rad/s after 60 ticks. Try another pair of
+holds. Does the ordering persist?
+
+### Reverse the motor
+
 A more surprising trial starts with ten forward laps. Give the motor
 half a second in reverse, brake to rest, then release immediately.
 

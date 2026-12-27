@@ -91,7 +91,7 @@ free.free();
 const coasting = advance(unbraked, free, 60);
 assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
 console.log('Free after half a second', coasting.omega);
-for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.5]) {
+for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
   const p = fork(pool), r = makeHoop({ angle });
   r.lock();
   const held = advance(p, r, Math.round(wait / DT));
@@ -130,7 +130,8 @@ for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.5]) {
   const a = advance(p, r, 1), b = advance(p, r, 59);
   assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
   if (!long) {
-    assert.equal(b.omega.toFixed(3), '0.220');
+    const expected = wait === 0.25 ? ['0.034', '0.300'] : ['0.019', '0.220'];
+    assert.deepEqual([a.omega.toFixed(3), b.omega.toFixed(3)], expected);
   }
   console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
 }
