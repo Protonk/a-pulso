@@ -12,6 +12,8 @@ a browser with WebGL 2. The [page](../../site/freeboard/) uses the same
 The optional [station experiment](station.md) uses the same solver.
 At a single cell we can replay a recording on a different current, or let
 the surrounding water participate again. The two answers can differ.
+A [test stroke](touch.md) checks an estimate of the current using only
+local readings and the calibration of the hand.
 The [experiment entry](https://protonk.github.io/a-pulso/freeboard/?experiment)
 exposes the controls in JavaScript only.
 

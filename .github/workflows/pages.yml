@@ -29,10 +29,11 @@ jobs:
         run: node examples/two_threads/playback.mjs
       - name: Check the two-layer motion and replay the release
         run: node examples/freeboard/layers.mjs
-      - name: Reproduce the station readings and exterior intervention
+      - name: Reproduce the station readings, exterior intervention and touch
         run: |
           node examples/freeboard/station.mjs
           node examples/freeboard/exterior.mjs
+          node examples/freeboard/touch.mjs
       - name: Include the paper from the same revision
         run: |
           mkdir site/paper

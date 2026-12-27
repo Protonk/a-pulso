@@ -120,9 +120,12 @@ mixing alone.
 
 The optional [reading module](../../site/freeboard/reading.js) comes from
 `Water.reconstruct`, `APulso.Column.tailFormula` and
-`Water.Station.contrastPrice`. Open
-[the recorder](../../site/freeboard/station.js) to see how the browser
-uses it.
+`Water.Station.contrastPrice`, together with [Touch.lean](Touch.lean).
+The ordinary pool also uses the stroke, mass flux and depth updates from
+`Water.Touch`. A [test stroke](../freeboard/touch.md) uses the sum of three
+depth changes to estimate the contrast. `signal_error` bounds the effect
+of numerical diffusion, `certificate` gives the error in the estimate and
+`payoff_bound` prices it on every common program of the periodic shear.
 
 ## Reuse the formulas
 
@@ -142,6 +145,7 @@ lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 node examples/two_threads/playback.mjs
 node examples/freeboard/layers.mjs
 node examples/freeboard/station.mjs
+node examples/freeboard/touch.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the
