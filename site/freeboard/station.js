@@ -1,6 +1,6 @@
 import { DX, G, NX, NY, Pool, mixing } from './fluid.js';
 import { clock, tilt, surfaceVelocity, slow, fast, middle, crossWeight, meanStep, shearStep } from '../motion.js';
-import { amplitudes, remaining } from './reading.js';
+import { amplitudes, contrastPrice, remaining } from './reading.js';
 
 // A branch owns its contacts, reserves and sweep parity. The scratch stage
 // is overwritten on the next sweep. Droplets outside the rim never feed back.
@@ -73,7 +73,7 @@ export function station(i = 163, j = 48, axis = 'y') {
   const stride = axis === 'y' ? NX : 1;
   const left = (axis === 'y' ? j : i) > 0 ? k - stride : k;
   const right = (axis === 'y' ? j < NY - 1 : i < NX - 1) ? k + stride : k;
-  const slope = p => (p.h[right] - p.h[left]) / (2 * DX);
+  const heightSlope = p => (p.h[right] - p.h[left]) / (2 * DX);
 
   function read(p) {
     const h = finite(p.h[k]);
@@ -99,19 +99,24 @@ export function station(i = 163, j = 48, axis = 'y') {
       afterMix(p) { current = read(p); },
     };
     for (let n = 0; n < ticks; n++) {
-      const before = slope(pool);
+      const before = heightSlope(pool);
       pool.step(observer);
       // Competing prediction. After initialization this uses heights alone,
       // once per tick, even if the solver needed several substeps.
-      const gradient = .5 * (before + slope(pool));
+      const gradient = .5 * (before + heightSlope(pool));
       const dm = -G * dt * gradient, t = tau(dt, current.h);
       pressure.push({ kind: 'slope', dm, ds: 0, t });
       predicted = fast(t) * (predicted - tilt * dm);
       error += (predicted - current.r) ** 2;
       signal += current.r ** 2;
     }
-    return { i, j, axis, start, ticks, dt, initial, final: current, events,
-      slope: { events: pressure, predicted: finite(predicted), relativeError: signal ? Math.sqrt(error / signal) : null } };
+    // Use the endpoint mean only after the height prediction. Pricing the
+    // substitution requires a reference measurement of the actual residual.
+    const estimate = column(current.m, predicted + tilt * current.m);
+    const slope = { events: pressure, predicted, estimate,
+      bound: contrastPrice(current.r - predicted),
+      relativeError: signal ? Math.sqrt(error / signal) : null };
+    return { i, j, axis, start, ticks, dt, initial, final: current, events, slope };
   }
 
   // Counterfactual edit. Change just this contrast component inside the

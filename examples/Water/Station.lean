@@ -207,9 +207,14 @@ theorem charge (es : List Event) (p : Reading) :
     rw [observable_restart _ live, update, ← mul_sub, abs_mul, abs_of_pos (exp_pos _), spent]
     exact mul_le_mul_of_nonneg_left (ih _) (exp_pos _).le
 
+def contrastPrice {R : Type} [Mul R] [Div R] [OfNat R 3] [OfNat R 4]
+    (absolute : R → R) (pi rootTwo error : R) :=
+  3 * pi * (rootTwo / 4) * absolute error
+
 theorem contrast_bound (cs : List Instruction) (m s r : ℝ) :
     |payoff cs (state (m,s)) - payoff cs (state (m,r))| ≤
-      3 * π * (√2 / 4) * |s-r| := by
+      contrastPrice abs π (√2) (s-r) := by
+  unfold contrastPrice
   have eq : (state (m,s)).val - (state (m,r)).val = (state (0,s-r)).val := by
     have h := congrArg Subtype.val (state_add (m,r) (0,s-r))
     simp only [addKick, Prod.mk_add_mk, add_zero, add_sub_cancel] at h
@@ -221,6 +226,17 @@ theorem contrast_bound (cs : List Instruction) (m s r : ℝ) :
     abs_of_pos (by positivity : 0 < π/2), abs_of_pos (by positivity : 0 < 3*π/2),
     abs_of_pos (by positivity : 0 < √2/4)]
   exact le_of_eq (by ring)
+
+/-- Retain the measured mean and substitute any estimate for the fast
+moment. One bound prices the substitution for every common program. -/
+theorem reconstruction_bound (cs : List Instruction) (p : Reading) (estimate : ℝ) :
+    |payoff cs (state p) - payoff cs (state (p.1, estimate + tilt (√2) * p.1))| ≤
+      contrastPrice abs π (√2) (fastMoment p - estimate) := by
+  have e : fastMoment p - estimate = p.2 - (estimate + tilt (√2) * p.1) := by
+    unfold fastMoment
+    ring
+  rw [e]
+  exact contrast_bound cs p.1 p.2 _
 
 end
 end Water.Station

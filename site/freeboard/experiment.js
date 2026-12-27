@@ -1,6 +1,7 @@
 // The browser console and the Node examples import this same entry point.
 import { Pool, DT } from './fluid.js';
 import { station, fork, step, coast, play } from './station.js';
+import { contrastPrice } from './reading.js';
 export { Pool, DT, station, fork, step, coast, play };
 export { exterior } from './exterior.js';
 
@@ -50,6 +51,6 @@ export function compare(pool, { radius = 1, seconds = .5, probe = station() } = 
     contrasts: contrasts(live) - contrasts(original),
     slope: response(live.slope.events) - response(original.slope.events),
   };
-  const bound = 3 * Math.PI * Math.SQRT2 / 4 * Math.abs(q.s - p.s);
+  const bound = contrastPrice(q.s - p.s);
   return { base, edited, original, live, before, replay, after, bound, change };
 }

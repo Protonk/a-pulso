@@ -136,9 +136,48 @@ multiplies it by $e^{-9t}$ on the local clock. A’s slope estimate has
 at (96, 48) under the hand. `tape.slope.events` gives the competing
 list. It ignores advection, repartition, overflow and numerical diffusion.
 
+**Can we substitute the estimate?** Retain the measured terminal mean.
+Use the height prediction of $r$ to recover the missing contrast.
+For A the estimate gives 32.804 mm/s in place of 32.446 mm/s.
+
+~~~js
+const guess = lab.play(a.tape.slope.estimate, run.original.events)
+console.table([run.before.Q, guess.Q, a.tape.slope.bound])
+~~~
+
+The half-second payoff changes from 0.972428 to 0.972442.
+`Water.Station.reconstruction_bound` gives a single bound on this
+substitution for **every** common program. Here it is 0.00120. This
+is a retrospective assessment. Evaluating the bound requires the
+actual error in $r$, which the height record alone does not supply.
+
+## Does the grid change the answer?
+
 Try `lab.trial(lab.strokes.A, { dt: lab.DT / 2 })` to halve the solver
-tick. The change in the dominant term persists. The mesh is unchanged.
-A sharp edit only a few cells wide may be sensitive to numerical mixing.
+tick. The change in the dominant term persists. Changing the grid gives
+a different answer. With Node 24, run the [spatial comparison](refine.mjs)
+in three fresh processes. The last run advances 460,800 cells per sweep.
+
+~~~sh
+for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
+~~~
+
+Each process substitutes two grid constants in memory before loading
+the solver. Odd factors preserve the station's exact location. At the
+same 1/600 s tick, with the original stroke rerun on each grid, the
+10 cm edit gives these contributions to the mean in mm/s.
+
+| Grid | Mean increments | Contrast increments | Live minus playback |
+| ---: | ---: | ---: | ---: |
+| 192 × 96 | 1.363 | 4.078 | 5.441 |
+| 576 × 288 | 2.226 | 2.481 | 4.707 |
+| 960 × 480 | 2.716 | 1.761 | 4.477 |
+
+The larger contributor switches. The 50 cm edit still gives the larger
+role to mean increments on every grid. The finest pool loses 13.29 mL
+before the edit. All runs keep the same physical stroke and radius,
+but the water arriving at the edit changes with resolution. These are
+measurements on three meshes, with no inference to a limiting flow.
 
 ## Let the hand make the edit
 

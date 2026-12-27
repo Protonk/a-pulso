@@ -71,6 +71,13 @@ for (const pool of [a.pool, trial(strokes.A, { dt: DT / 2 }).pool]) {
       near(before.raw, .769505, 1e-6);
       near(before.Q, .972428, 1e-6);
       near(edited.Q, .969266, 1e-6);
+      const { slope } = a.tape;
+      const substitute = play(slope.estimate, original.events);
+      near(slope.bound, .00119508, 1e-8);
+      near(substitute.Q, .972442, 1e-6);
+      assert.ok(Math.abs(before.Q - substitute.Q) <= slope.bound);
+      console.log('Estimated contrast, payoff, common-program bound',
+        slope.estimate.s, substitute.Q, slope.bound);
       console.log('Half-second suffix, raw, cost, fresh G, common Q pair, gap bound',
         before.raw, before.cost, before.G, before.Q, edited.Q, bound);
     }

@@ -119,7 +119,8 @@ mixing alone.
   gives no such additive split of the nonlinear reading $G$.
 
 The optional [reading module](../../site/freeboard/reading.js) comes from
-`Water.reconstruct` and `APulso.Column.tailFormula`. Open
+`Water.reconstruct`, `APulso.Column.tailFormula` and
+`Water.Station.contrastPrice`. Open
 [the recorder](../../site/freeboard/station.js) to see how the browser
 uses it.
 
