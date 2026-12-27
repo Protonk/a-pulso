@@ -60,7 +60,6 @@ private theorem bound (k p : Lattice) (x y : Hilbert) :
   · ring
   · rfl
 
-
 private def pair (k p : Lattice) := (term k p).mkContinuous₂ (cost k p) (bound k p)
 
 private theorem cost_sum (k : Lattice) : Summable (cost k) := by
@@ -73,17 +72,23 @@ private theorem pair_bound (k p : Lattice) : ‖pair k p‖ ≤ cost k p := by
   exact LinearMap.mkContinuous₂_norm_le (term k p) (C := cost k p)
     (by unfold cost; positivity) (bound k p)
 
-set_option maxHeartbeats 500000 in
-private theorem sums (k : Lattice) : Summable (pair k) :=
-  Summable.of_norm_bounded (f := pair k) (cost_sum k) (pair_bound k)
+def retained (P : Lattice → Prop) [DecidablePred P] (u : Coeffs) (p : Lattice) :
+    CVec := if P p then u p else 0
 
-private def row (k : Lattice) : Hilbert →L[ℝ] Hilbert →L[ℝ] CVec :=
-  ∑' p, pair k p
+private def kept (P : Lattice → Prop) (k : Lattice) := {p | P p ∧ P (k-p)}
 
-private theorem row_eq (k : Lattice) (x y : Hilbert) :
-    row k x y = ∑' p, raw k p x y := by
+private theorem kept_sum (P : Lattice → Prop) (k : Lattice) :
+    Summable (fun p : kept P k => pair k p) := by
+  exact Summable.of_norm_bounded (f := fun p : kept P k => pair k p)
+    ((cost_sum k).comp_injective (Subtype.val_injective (p := kept P k))) (fun p => pair_bound k p)
+
+private def row (P : Lattice → Prop) (k : Lattice) :
+    Hilbert →L[ℝ] Hilbert →L[ℝ] CVec := ∑' p : kept P k, pair k p
+
+private theorem row_eq (P : Lattice → Prop) (k : Lattice) (x y : Hilbert) :
+    row P k x y = ∑' p : kept P k, raw k p x y := by
   have a := (ContinuousLinearMap.apply ℝ (Hilbert →L[ℝ] CVec) x).hasSum
-    (sums k).hasSum
+    (kept_sum P k).hasSum
   exact ((ContinuousLinearMap.apply ℝ CVec y).hasSum a).tsum_eq.symm
 
 private def project (k : Lattice) : CVec →L[ℝ] CVec :=
@@ -96,20 +101,26 @@ private def project (k : Lattice) : CVec →L[ℝ] CVec :=
           mul_div_assoc] }
     1 (by intro z; rw [one_mul]; exact LocalH3.projection_norm k z)
 
-private theorem row_modes (k : Lattice) (x y : Hilbert) (a b : Coeffs)
+private theorem row_modes (P : Lattice → Prop) [DecidablePred P] (k : Lattice) (x y : Hilbert) (a b : Coeffs)
     (hx : ⇑(PeriodicL2.unweight x) = a) (hy : ⇑(PeriodicL2.unweight y) = b) :
-    project k (row k x y) = bilinear a b k := by
+    project k (row P k x y) = bilinear (retained P a) (retained P b) k := by
   rw [row_eq]
-  simp only [raw,hx,hy]
-  rfl
+  change projection k _ = _
+  unfold bilinear
+  congr 1
+  rw [tsum_subtype (kept P k) (fun p => raw k p x y)]
+  apply tsum_congr
+  intro p
+  by_cases hp : P p <;> by_cases hq : P (k-p) <;>
+    simp [Set.indicator,kept,retained,hp,hq,raw,hx,hy,advectTerm]
 
 private theorem modes (u : State) : ⇑(PeriodicL2.unweight (hilbert3 u)) = u.val :=
   funext (PeriodicL2.unweight_modes u.property.1.1 (fun _ => rfl))
 
-theorem nonlinear_deriv (u : State) (k : Lattice) :
-    HasDerivWithinAt (fun t => bilinear (PeriodicIVP.flow.value u t).val
-      (PeriodicIVP.flow.value u t).val k)
-      (bilinear (vectorField 1 u.val) u.val k + bilinear u.val (vectorField 1 u.val) k)
+theorem retained_deriv (P : Lattice → Prop) [DecidablePred P] (u : State) (k : Lattice) :
+    HasDerivWithinAt (fun t => bilinear (retained P (PeriodicIVP.flow.value u t).val)
+      (retained P (PeriodicIVP.flow.value u t).val) k)
+      (bilinear (retained P (vectorField 1 u.val)) (retained P u.val) k + bilinear (retained P u.val) (retained P (vectorField 1 u.val)) k)
       (Ici 0) 0 := by
   have d := PeriodicIVP.flow.equation u 0 le_rfl (PeriodicIVP.flow.positive u)
   have b0 := (MildState.product_admissible u.property.1 u.property.1
@@ -119,12 +130,20 @@ theorem nonlinear_deriv (u : State) (k : Lattice) :
     simp [vectorField,PeriodicStability.laplacian,u.property.1.1,b0]
   have vel : ⇑(PeriodicL2.unweight d.du) = vectorField 1 u.val :=
     funext (PeriodicL2.unweight_modes v0 (by simpa only [PeriodicIVP.flow.initial] using d.equation))
-  have h := ((row k).hasFDerivAt.comp_hasDerivWithinAt 0 d.right).clm_apply d.right
+  have h := ((row P k).hasFDerivAt.comp_hasDerivWithinAt 0 d.right).clm_apply d.right
   have r := (project k).hasFDerivAt.comp_hasDerivWithinAt 0 h
   simp only [Function.comp_def, PeriodicIVP.flow.initial, map_add,
-    row_modes _ _ _ _ _ (modes _) (modes _), row_modes _ _ _ _ _ vel (modes _),
-    row_modes _ _ _ _ _ (modes _) vel] at r
+    row_modes P _ _ _ _ _ (modes _) (modes _), row_modes P _ _ _ _ _ vel (modes _),
+    row_modes P _ _ _ _ _ (modes _) vel] at r
   exact r
+
+theorem nonlinear_deriv (u : State) (k : Lattice) :
+    HasDerivWithinAt (fun t => bilinear (PeriodicIVP.flow.value u t).val
+      (PeriodicIVP.flow.value u t).val k)
+      (bilinear (vectorField 1 u.val) u.val k + bilinear u.val (vectorField 1 u.val) k)
+      (Ici 0) 0 := by
+  have all (v : Coeffs) : retained (fun _ => True) v = v := by funext p; simp [retained]
+  simpa only [all] using retained_deriv (fun _ => True) u k
 
 theorem field_deriv (u : State) (k : Lattice) :
     HasDerivWithinAt (fun t => vectorField 1 (PeriodicIVP.flow.value u t).val k)

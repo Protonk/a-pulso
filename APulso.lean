@@ -53,6 +53,7 @@ import APulso.ThreadHistory
 import APulso.ThreadMarkers
 import APulso.ThreadRange
 import APulso.ThreadTurns
+import APulso.TripExperiment
 import APulso.TurnCost
 import APulso.TwoThreads
 import APulso.Uniform

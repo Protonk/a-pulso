@@ -33,17 +33,11 @@ theorem weighted_rate (hp : Planar v.val) (ht : 0 ≤ t) :
   simp only [loss,balance,SlowMode.stock,Pi.sub_apply]
   ring
 
-theorem loss_row (hp : Planar v.val) (hy : EvenY v.val) (ht : 0 ≤ t) :
-    4 * ‖(PeriodicIVP.flow.value v t).val upper.k‖^2 ≤ loss (PeriodicIVP.flow.value v t) := by
-  have live := attained hp ht
-  have h := dissipation _ (hp.coast live t ⟨ht,le_rfl⟩)
-    (EvenY.propagates v hy ht live.2) upper.k
-  have len : length upper.k ^ 2 = 5 := by
-    change length (1,2,0) ^ 2 = 5
-    norm_num [length,EuclideanSpace.real_norm_sq_eq,vector,Fin.sum_univ_three,Matrix.cons_val_two]
-  rw [excess,len] at h
-  unfold loss
-  linarith only [h]
+theorem loss_row (hp : Planar v.val) (hy : EvenY v.val) (ht : 0 ≤ t) (k : Lattice) :
+    (length k ^ 2 - 1) * excess (PeriodicIVP.flow.value v t) k ≤
+      loss (PeriodicIVP.flow.value v t) :=
+  let live := attained hp ht
+  dissipation _ (hp.coast live t ⟨ht,le_rfl⟩) (EvenY.propagates v hy ht live.2) k
 
 theorem weighted_anti (hp : Planar v.val) (hy : EvenY v.val) (hs : 0 ≤ s) (st : s ≤ t) :
     weighted v t ≤ weighted v s := by
@@ -54,12 +48,16 @@ theorem weighted_anti (hp : Planar v.val) (hy : EvenY v.val) (hs : 0 ≤ s) (st 
       (((hp.enstrophy_cont ht).sub (continuousOn_const.mul
         (SlowMode.stock_cont (attained hp ht)))).mono (Icc_subset_Icc_left hs))
   · intro r hr
-    have hh := loss_row hp hy (hs.trans hr.1)
+    have hh := loss_row hp hy (hs.trans hr.1) kick.k
+    rw [kick_length,one_pow,sub_self,zero_mul] at hh
     exact mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg
-      (by norm_num) (exp_pos _).le) (le_trans (by positivity) hh)
+      (by norm_num) (exp_pos _).le) hh
 
+/-- Occupation of any higher row at a single time forces a strict loss at
+all later times. No hypothesis on the duration of the visit is needed. -/
 theorem weighted_strict (hp : Planar v.val) (hy : EvenY v.val) (hs : 0 ≤ s) (st : s < t)
-    (active : (PeriodicIVP.flow.value v s).val upper.k ≠ 0) : weighted v t < weighted v s := by
+    {k : Lattice} (high : 4 < length k ^ 2) (active : (PeriodicIVP.flow.value v s).val k ≠ 0) :
+    weighted v t < weighted v s := by
   refine lt_of_le_of_ne (weighted_anti hp hy hs st.le) ?_
   intro eq
   have h : HasDerivWithinAt (weighted v) 0 (Ici s) s := by
@@ -70,7 +68,8 @@ theorem weighted_strict (hp : Planar v.val) (hy : EvenY v.val) (hs : 0 ≤ s) (s
       (eq ▸ weighted_anti hp hy (hs.trans hr) rt.le)
   have e := (uniqueDiffWithinAt_Ici s).eq_deriv (Ici s) (weighted_rate hp hs) h
   have pos : 0 < loss (PeriodicIVP.flow.value v s) :=
-    lt_of_lt_of_le (by positivity) (loss_row hp hy hs)
+    lt_of_lt_of_le (by unfold excess; have : 1 < length k ^ 2 := by linarith
+                       positivity) (loss_row hp hy hs k)
   exact (ne_of_lt (mul_neg_of_neg_of_pos
     (mul_neg_of_neg_of_pos (by norm_num) (exp_pos _)) pos)) e
 
@@ -85,7 +84,10 @@ theorem paid {A ε : ℝ} (hA : A ≠ 0) (he : ε ≠ 0) (ht : 0 < t) :
     (show ∀ᶠ r in 𝓝[>] (0:ℝ), 0 < r ∧ r < t from
       inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (gt_mem_nhds ht)))).exists
   rw [← weighted_start A]
-  exact (weighted_strict p y h0.le h1 hr).trans_le (weighted_anti p y le_rfl h0.le)
+  have high : 4 < length upper.k ^ 2 := by
+    change 4 < length (1,2,0) ^ 2
+    norm_num [length,EuclideanSpace.real_norm_sq_eq,vector,Fin.sum_univ_three,Matrix.cons_val_two]
+  exact (weighted_strict p y h0.le h1 high hr).trans_le (weighted_anti p y le_rfl h0.le)
 
 end
 end APulso.Trip

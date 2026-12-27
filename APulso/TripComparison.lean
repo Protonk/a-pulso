@@ -47,18 +47,6 @@ theorem signed (A : ℝ) (he : ε ≠ 0) (ht : 0 ≤ t) :
   have pos := sq_pos_of_ne_zero (mul_ne_zero he (exp_pos (-r)).ne')
   nlinarith [sq_nonneg (c (live A ε r).val)]
 
-theorem comparison (A : ℝ) (he : 0 < ε) (ht : 0 ≤ t) :
-    ε * exp (-t) ≤ a (live A ε t).val ∧
-    |c (live A ε t).val| ≤ 11/10 * a (live A ε t).val := by
-  obtain ⟨lo,hi⟩ := envelope A ε ht
-  have pos := pos_of_mul_pos_right (signed A he.ne' ht) he.le
-  constructor
-  · apply le_of_sq_le_sq _ pos.le
-    linarith only [lo,hi,sq_nonneg (c (live A ε t).val)]
-  · apply le_of_sq_le_sq _ (by positivity)
-    rw [sq_abs]
-    linarith only [lo,hi,sq_nonneg (a (live A ε t).val),sq_nonneg (ε * exp (-t))]
-
 theorem outlasts (hA : A ≠ 0) (he : ε ≠ 0) (ht : 0 < t) :
     let Y := PeriodicIVP.flow.value (Wave.cosine kick ε) t
     0 < ε * a (live A ε t).val ∧ |a Y.val| < |a (live A ε t).val| := by

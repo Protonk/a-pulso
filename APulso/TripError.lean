@@ -1,46 +1,10 @@
-import APulso.TripRead
-import APulso.TripPlayback
+import APulso.TripWork
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 namespace APulso.Trip
 open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 open Toromi.Sobolev Toromi.PeriodicStability Toromi.PeriodicL2 Set Real
 noncomputable section
-
-private def pair {u v : ℝ → Coeffs} {U V : ℝ → Hilbert} {t : ℝ}
-    (s : SuccessorStrong.ExactAt u U t) (r : SuccessorStrong.ExactAt v V t) :
-    StrongPairAt U V t 1 where
-  ref := v t
-  err := u t-v t
-  ref_admissible := r.legal
-  err_admissible := SuccessorStrong.admissible_sub s.legal r.legal
-  ref5 := r.spatial
-  err5 := SuccessorStrong.regular_sub s.spatial r.spatial
-  exact_mode k := by rw [add_sub_cancel]; exact s.mode k
-  reference_mode := r.mode
-  du := s.du
-  dv := r.du
-  residual := 0
-  du_right := s.right
-  dv_right := r.right
-  exact_equation k := by rw [add_sub_cancel]; exact s.equation k
-  reference_equation k := by rw [show (0 : Hilbert) k = 0 from rfl,add_zero]; exact r.equation k
-
-private theorem grad {t : ℝ} (ht : 0 ≤ t) :
-    (∑' p, profile 1 (Wave.cosine shear (20 * exp (-4*t))).val p) ≤ 40 := by
-  let x := 20 * exp (-4*t)
-  have e : (∑' p, profile 1 (Wave.cosine shear x).val p) =
-      length shear.k * wiener (Wave.cosine shear x).val := by
-    unfold wiener
-    rw [← tsum_mul_left]
-    apply tsum_congr
-    intro p
-    by_cases h : p = shear.k ∨ p = -shear.k
-    · rcases h with rfl | rfl <;> simp [profile,MildState.length_neg]
-    simp [profile, Wave.cosine, Wave.harmonic, Wave.rows_off shear _ (k := p) (by simpa using h)]
-  rw [e,Wave.cosine_wiener,shear_norm,shear_length,abs_of_pos (show 0 < x by unfold x; positivity)]
-  unfold x
-  linarith [exp_le_one_iff.mpr (show -4*t ≤ 0 by linarith)]
 
 private theorem start (ε : ℝ) :
     energy (stateDifference (initial 20 ε) (Wave.cosine shear 20)) = ε^2/2 := by
@@ -54,11 +18,10 @@ private theorem start (ε : ℝ) :
   norm_num [div_pow, sq_abs]
   ring
 
-
-private theorem control {ε t : ℝ} (ht : 0 ≤ t) (hT : t ≤ 1/8)
+theorem control {ε t : ℝ} (ht : 0 ≤ t) (hT : t ≤ 1/8)
     (live : before (PeriodicIVP.flow.limit (initial 20 ε)) t) :
     energy (stateDifference (PeriodicIVP.flow.value (initial 20 ε) t)
-      (Wave.cosine shear (20 * exp (-4*t)))) ≤ 12000 * ε^2 := by
+      (Wave.cosine shear (20 * exp (-4*t)))) ≤ 28 * ε^2 := by
   let x := initial 20 ε
   let y := Wave.cosine shear 20
   let U := fun r => hilbert3 (PeriodicIVP.flow.value x r)
@@ -77,40 +40,45 @@ private theorem control {ε t : ℝ} (ht : 0 ≤ t) (hT : t ≤ 1/8)
     (unweight.continuous.comp_continuousOn ((PeriodicIVP.flow.continuous3 x t ht live).sub
       (PeriodicIVP.flow.continuous3 y t ht ly))).norm.pow 2
   have rate (r : ℝ) (hr : r ∈ Ico 0 t) :
-      ∃ D, HasDerivWithinAt E D (Ici r) r ∧ D ≤ 80*E r := by
-    let p := pair (PeriodicIVP.flow.equation x r hr.1 (fun _ h => hr.2.trans (live _ h)))
-      (PeriodicIVP.flow.equation y r hr.1 (fun _ h => hr.2.trans (ly _ h)))
-    have eq : p.ref = (Wave.cosine shear (20 * exp (-4*r))).val :=
-      congrArg Subtype.val (shear_coast 20 hr.1).2
-    have sum : Summable (profile 1 p.ref) := by
-      rw [eq]
-      apply summable_of_ne_finset_zero (s := {shear.k,-shear.k})
-      intro k hk
-      simp [profile, Wave.cosine, Wave.harmonic, Wave.rows_off shear _ hk]
-    obtain ⟨d,hd,hb⟩ := strong_energy_at_bound p sum (G := 40) (F := 0)
-      (by rw [eq]; exact grad hr.1) (by simp [p,pair])
-    exact ⟨d,hd.Ici_of_Ioi,by norm_num [E,U,V] at hb ⊢; exact hb⟩
+      ∃ D, HasDerivWithinAt E D (Ici r) r ∧ D ≤ 40 * exp (-4*r) * E r := by
+    obtain ⟨d,hd,hb⟩ := work_rate x y hr.1 (fun _ h => hr.2.trans (live _ h))
+      (fun _ h => hr.2.trans (ly _ h)) (shear_coast 20 hr.1).2
+    rw [abs_of_pos (by positivity), ← mul_assoc, show (2:ℝ)*20 = 40 by norm_num] at hb
+    exact ⟨d,hd,hb⟩
   choose! d hd bound using rate
   have e0 : E 0 = ε^2/2 := by rw [same,PeriodicIVP.flow.initial,PeriodicIVP.flow.initial]; exact start ε
-  have est := SlowMode.decrease ht (f := fun r => exp (-80*r) * E r)
-    (d := fun r => exp (-80*r) * (d r - 80 * E r))
-    ((by fun_prop : Continuous (fun r : ℝ => exp (-80*r))).continuousOn.mul ec)
+  let L := fun r : ℝ => 10 * (1 - exp (-4*r))
+  have deriv (r : ℝ) : HasDerivAt (fun s => exp (-L s))
+      (exp (-L r) * (-(40 * exp (-4*r)))) r := by
+    convert! (((((hasDerivAt_id' r).const_mul (-4)).exp.const_sub 1).const_mul 10).neg.exp) using 1
+    simp [L]
+    ring
+  have est := SlowMode.decrease ht (f := fun r => exp (-L r) * E r)
+    (d := fun r => exp (-L r) * (d r - 40 * exp (-4*r) * E r))
+    ((by unfold L; fun_prop : Continuous (fun r : ℝ => exp (-L r))).continuousOn.mul ec)
     (fun r hr => by
-      convert! (((hasDerivAt_id' r).const_mul (-80)).exp.hasDerivWithinAt.mul (hd r hr)) using 1
+      convert! ((deriv r).hasDerivWithinAt.mul (hd r hr)) using 1
       ring)
     (fun r hr => mul_nonpos_of_nonneg_of_nonpos (exp_pos _).le (sub_nonpos.mpr (bound r hr)))
-  rw [e0,mul_zero,exp_zero,one_mul,neg_mul,exp_neg,inv_mul_le_iff₀ (exp_pos _),same,
+  rw [e0,show L 0 = 0 by simp [L],neg_zero,exp_zero,one_mul,exp_neg,
+    inv_mul_le_iff₀ (exp_pos _),same,
     show PeriodicIVP.flow.value y t = _ from (shear_coast 20 ht).2] at est
   apply est.trans
-  have small : exp (80*t) ≤ 24000 := by
+  have decay : 3/5 ≤ exp (-4*t) := by
+    rw [neg_mul,exp_neg,le_inv_comm₀ (by norm_num) (exp_pos _)]
+    apply (sq_le_sq₀ (exp_pos _).le (by norm_num)).mp
+    rw [sq,← exp_add]
+    exact (exp_le_exp.mpr (by linarith : 4*t + 4*t ≤ 1)).trans
+      (exp_one_lt_d9.le.trans (by norm_num))
+  have small : exp (L t) ≤ 56 := by
     calc
-      _ ≤ exp (10 * 1) := exp_le_exp.mpr (by linarith)
-      _ = exp 1 ^ 10 := by rw [← exp_nat_mul]; norm_num
-      _ ≤ (2.72:ℝ)^10 := pow_le_pow_left₀ (exp_pos _).le (exp_one_lt_d9.le.trans (by norm_num)) _
+      _ ≤ exp (4 * 1) := exp_le_exp.mpr (by unfold L; linarith)
+      _ = exp 1 ^ 4 := by rw [← exp_nat_mul]; norm_num
+      _ ≤ (2.72:ℝ)^4 := pow_le_pow_left₀ (exp_pos _).le (exp_one_lt_d9.le.trans (by norm_num)) _
       _ ≤ _ := by norm_num
   nlinarith [mul_le_mul_of_nonneg_right small (sq_nonneg ε)]
 
-private theorem nonlinear (v : State) (k : Lattice) :
+theorem nonlinear (v : State) (k : Lattice) :
     ‖bilinear v.val v.val k‖ ≤ length k * energy v := by
   have h := lower_order v.property.1.1 (by decide : 0 ≤ 5) v.property.2
   have a : Summable (fun p => ‖v.val p‖^2) := by simpa [regular,profile] using h
@@ -133,11 +101,11 @@ theorem errors {ε t : ℝ} (ht : 0 ≤ t) (hT : t ≤ 1/8)
     (live : before (PeriodicIVP.flow.limit (initial 20 ε)) t) :
     let v := PeriodicIVP.flow.value (initial 20 ε) t
     let w := stateDifference v (Wave.cosine shear (20 * exp (-4*t)))
-    |a (bilinear w.val w.val)| ≤ 25000 * ε^2 ∧ |b (bilinear w.val w.val)| ≤ 300000 * ε^2 := by
+    |a (bilinear w.val w.val)| ≤ 56 * ε^2 ∧ |b (bilinear w.val w.val)| ≤ 700 * ε^2 := by
   intro v w
-  have budget : energy w ≤ 12000 * ε^2 := control ht hT live
+  have budget : energy w ≤ 28 * ε^2 := control ht hT live
   have side (k : Lattice) (hk : length k ≤ 5/2) :
-      |(bilinear w.val w.val k 1).im| ≤ 30000 * ε^2 := by
+      |(bilinear w.val w.val k 1).im| ≤ 70 * ε^2 := by
     apply ((Complex.abs_im_le_norm _).trans ((PiLp.norm_apply_le _ _).trans (nonlinear w k))).trans
     exact (mul_le_mul hk budget (energy_nn w) (by norm_num)).trans_eq (by ring)
   have up := side (1,2,0) (by
