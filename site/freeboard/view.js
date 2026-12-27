@@ -1,0 +1,206 @@
+import { NX, NY } from './fluid.js';
+import { waterfall } from './sheets.js';
+import { COLS, ROWS } from './runoff.js';
+import { fragment, vertex } from './shaders.js';
+import { buoy, pool, random } from './model.js';
+import { CREST, L, REST, W } from './dimensions.js';
+
+function program(gl) {
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(prog, shader);
+  }
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  return prog;
+}
+
+// Jitter interior sites and prefer the short diagonal in each cell.
+export function surface(nx = 48, ny = 24, pattern = 'short') {
+  const rand = random(86), points = [], faces = [], grid = [];
+  const jitter = pattern === 'short' ? .62 : 0;
+  for (let j = 0; j <= ny; j++) {
+    for (let i = 0; i <= nx; i++) {
+      const interior = i > 0 && i < nx && j > 0 && j < ny;
+      const x = (i + (interior ? (rand() - .5) * jitter : 0)) * L / nx;
+      const y = (j + (interior ? (rand() - .5) * jitter : 0)) * W / ny;
+      const c = points.push({ x, y, z: 0, foam: 0 }) - 1;
+      grid.push(c);
+      if (i * j === 0) continue;
+      const a = grid[grid.length - nx - 3], b = grid[grid.length - nx - 2], d = grid[grid.length - 2];
+      if ((i === 1 || i === nx || j === 1 || j === ny) && NX % nx === 0 && NY % ny === 0) {
+        // A fan in each outer cell samples every finite-volume boundary face.
+        const mid = points.push({ x: (i - .5) * L / nx, y: (j - .5) * W / ny, z: 0, foam: 0 }) - 1;
+        const fan = (from, to, n) => {
+          const u = points[from], v = points[to];
+          let prev = from;
+          for (let k = 0; k < n; k++) {
+            const w = (k + .5) / n;
+            const next = points.push({ x: u.x + (v.x - u.x) * w, y: u.y + (v.y - u.y) * w, z: 0, foam: 0 }) -
+              1;
+            faces.push(mid, prev, next);
+            prev = next;
+          }
+          faces.push(mid, prev, to);
+        };
+        fan(a, b, j === 1 ? NX / nx : 0);
+        fan(b, c, i === nx ? NY / ny : 0);
+        fan(c, d, j === ny ? NX / nx : 0);
+        fan(d, a, i === 1 ? NY / ny : 0);
+        continue;
+      }
+      const length = (u, v) => Math.hypot(points[u].x - points[v].x, points[u].y - points[v].y);
+      const split = pattern === 'short'
+        ? length(a, c) < length(b, d)
+        : pattern === 'alternate' && (i + j) % 2;
+      if (split) faces.push(a, b, c, a, c, d);
+      else faces.push(a, b, d, b, c, d);
+    }
+  }
+  const data = new Float32Array(faces.length * 7);
+  for (let i = 0; i < faces.length; i++) {
+    const p = points[faces[i]];
+    data[7 * i] = p.x;
+    data[7 * i + 1] = p.y;
+    data[7 * i + 6] = 5;
+  }
+  return function update(t, sim) {
+    for (const p of points) {
+      const { x, y } = p;
+      const ripple = .009 * Math.sin(x * 3.5 + y * 2.4 + t * .77 + Math.sin(y * 3.1 + t * .5)) +
+        .006 * Math.sin(x * 2.8 - y * 4.9 - t * .81 + Math.sin(x * 4.17 - t * .4)) +
+        .004 * Math.sin(x * 7.6 + y * 6.1 + t * 1.4);
+      const depth = sim.height(x, y);
+      const edge = Math.min(x, y, L - x, W - y);
+      p.z = depth + ripple * .72 * Math.min(1, edge * 4);
+      p.foam = Math.min(.82, Math.max(0, (depth - REST - .235) * 4.5));
+    }
+    for (let i = 0; i < faces.length; i++) {
+      const p = points[faces[i]];
+      data[i * 7 + 2] = p.z;
+      data[i * 7 + 3] = p.foam;
+    }
+    return data;
+  };
+}
+
+export function scene(canvas, options = {}) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
+  if (!gl) throw Error('Freeboard requires WebGL 2.');
+  const prog = program(gl), loc = (name) => gl.getUniformLocation(prog, name);
+  const view = loc('view'),
+    scale = loc('scale'),
+    move = loc('move'),
+    clock = loc('clock'),
+    ring = loc('ring');
+  gl.uniform1f(loc('level'), REST);
+  gl.uniform1f(loc('crest'), CREST);
+  gl.enable(gl.DEPTH_TEST);
+  const dynamic = gl.createBuffer();
+  function bind(buffer) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    for (let i = 0; i < 3; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, i === 2 ? 1 : 3, gl.FLOAT, false, 28, i * 12);
+    }
+  }
+  function fixed(mesh) {
+    const buffer = gl.createBuffer();
+    bind(buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.data), gl.STATIC_DRAW);
+    return () => {
+      bind(buffer);
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.data.length / 7);
+    };
+  }
+  const drawPool = fixed(pool()), drawBuoy = fixed(buoy());
+  const waves = surface(options.nx, options.ny, options.pattern);
+  const sheets = waterfall();
+  const wet = new Uint8Array(COLS * ROWS);
+  let hasPuddles = false;
+  const ground = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, ground);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, COLS, ROWS, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+  gl.uniform1i(loc('wet'), 1);
+  gl.activeTexture(gl.TEXTURE0);
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+  }
+  let c, s, el, up, k, w, h;
+  function resize(cap = 2) {
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    const dpr = Math.min(devicePixelRatio, cap, Math.sqrt(4600000 / (w * h)));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const portrait = w / h < .91;
+    const a = portrait ? 1.14 : .59, e = portrait ? .89 : .67;
+    c = Math.cos(a);
+    s = Math.sin(a);
+    el = Math.sin(e);
+    up = Math.cos(e);
+    k = Math.min(
+      w * (portrait ? .90 : .79) / (10.68 * c + 5.68 * s),
+      h * .755 / ((10.68 * s + 5.68 * c) * el + CREST * up),
+    );
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform4f(view, c, -s, el, up);
+    gl.uniform2f(scale, 2 * k / w, 2 * k / h);
+    gl.uniform2f(loc('pixels'), canvas.width, canvas.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  }
+  function point(x, y, z = REST) {
+    const dx = (x - w * .5) / k, dy = ((y - h * .5) / k + up * (z - .67)) / el;
+    return [L * .5 + c * dx + s * dy, W * .5 - s * dx + c * dy];
+  }
+  function draw(t, sim) {
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(clock, t);
+    const puddles = sim.runoff.ground;
+    const { x: bx, y: by, z: bz, angle } = puddles.ring;
+    if (puddles.wet || hasPuddles) {
+      hasPuddles = puddles.wet;
+      for (let i = 0; i < wet.length; i++) wet[i] = Math.min(255, Math.sqrt(puddles.h[i]) * 2400);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, ROWS, gl.RED, gl.UNSIGNED_BYTE, wet);
+      gl.activeTexture(gl.TEXTURE0);
+    }
+    gl.uniform3f(ring, bx, by, bz);
+    gl.uniform4f(move, 0, 0, 0, 0);
+    drawPool();
+    gl.uniform4f(move, bx, by, bz, angle);
+    drawBuoy();
+    gl.uniform4f(move, 0, 0, 0, 0);
+    gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, canvas.width, canvas.height);
+    bind(dynamic);
+    const data = waves(t, sim);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, data.length / 7);
+    if (sim.runoff.count) {
+      const strips = sheets(sim);
+      gl.bufferData(gl.ARRAY_BUFFER, strips, gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.TRIANGLES, 0, strips.length / 7);
+    }
+  }
+  resize();
+  function project(x, y, z = REST) {
+    x -= L * .5;
+    y -= W * .5;
+    return [w * .5 + k * (c * x - s * y), h * .5 + k * (el * (s * x + c * y) - up * (z - .67))];
+  }
+  return { draw, point, resize, project };
+}

@@ -1,0 +1,195 @@
+// Run with Node >= 22.7 or Deno. The test imports the browser's actual solver.
+import assert from 'node:assert/strict';
+import { advance, DX, firstLane, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
+import { World } from '../../site/freeboard/runoff.js';
+import { CREST, L, REST, W } from '../../site/freeboard/dimensions.js';
+import { random } from '../../site/freeboard/model.js';
+import { surface } from '../../site/freeboard/view.js';
+import { waterfall } from '../../site/freeboard/sheets.js';
+
+const ticks = (p, n) => {
+  for (let i = 0; i < n; i++) p.step();
+};
+const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
+let worst = 0;
+function inventory(p) {
+  const state = p.inspect();
+  const { mass, escaped, air, ground, coping, error, low, cfl } = state;
+  near(mass + escaped, L * W * REST);
+  near(air + ground + coping, escaped);
+  assert.ok(low > 0 && cfl <= .76000001);
+  assert.ok(p.hand.impulse <= 6.5 && p.hand.supplied <= 3.3);
+  worst = Math.max(worst, Math.abs(error));
+  return state;
+}
+
+const resting = new World();
+resting.hand.feed(0, 4, 3, true);
+resting.hand.feed(5, 4, 3);
+ticks(resting, 1200);
+assert.equal(inventory(resting).energy, 0);
+assert.equal(resting.escaped, 0);
+
+// Send a low, nearly one-dimensional Gaussian pulse into each wall.
+// At the same probe the returned peak must be moving inward.
+for (let side = 0; side < 4; side++) {
+  const p = new Pool(), m = side % 2 ? p.mx : p.my, sign = side === 0 || side === 3 ? -1 : 1;
+  for (let j = 0; j < NY; j++) {
+    for (let i = 0; i < NX; i++) {
+      const k = i + NX * j;
+      const dist = ([j, NX - 1 - i, NY - 1 - j, i][side] + .5) * DX;
+      const wave = .08 * Math.exp(-((dist - 1.5) ** 2) / .12);
+      p.h[k] += wave;
+      m[k] = sign * wave * Math.sqrt(G * REST);
+    }
+  }
+  const k = [24 * NX + 96, 48 * NX + 167, 71 * NX + 96, 48 * NX + 24][side];
+  const before = p.inspect();
+  assert.ok(m[k] * sign > .15);
+  ticks(p, 96);
+  assert.ok(m[k] * sign < -.14 && p.h[k] > REST + .045);
+  assert.equal(p.escaped, 0);
+  near(p.inspect().mass, before.mass);
+  assert.ok(p.inspect().energy < before.energy);
+}
+
+// Corner cell, both outgoing faces. Compare with the same closed basin.
+let closedHeight;
+const closed = new World(Infinity), oblique = new World();
+for (const p of [closed, oblique]) {
+  p.hand.feed(0, 6.8, 1.8, true);
+  p.hand.feed(.45, 9.5, 4.5);
+  ticks(p, 72);
+  const k = NX * NY - 1 - 14 * NX - 14;
+  assert.ok(p.mx[k] > .4 && p.my[k] > .4);
+  ticks(p, 24);
+  if (p === oblique) {
+    assert.ok(p.flux > 0 && p.h[NX * NY - 1] < closedHeight);
+  } else closedHeight = p.h[NX * NY - 1];
+  near(p.boundary[firstLane(1) + NY - 1], p.boundary[firstLane(2) + NX - 1]);
+  ticks(p, 24);
+  assert.ok(p.mx[k] < -.2 && p.my[k] < -.2);
+  inventory(p);
+}
+assert.equal(closed.escaped, 0);
+assert.ok(oblique.escaped > .01 && oblique.inspect().mass < closed.inspect().mass);
+assert.ok(oblique.inspect().energy < closed.inspect().energy);
+
+function stroke(p, t, reverse = false, segments = 1) {
+  for (let j = 0; j <= segments; j++) {
+    const f = j / segments;
+    p.hand.feed(t + .32 * f, 5, reverse ? 1 + 3 * f : 4 - 3 * f, j === 0);
+  }
+}
+for (const reverse of [false, true]) {
+  const p = new World();
+  stroke(p, 0, reverse);
+  ticks(p, 720);
+  assert.equal(inventory(p).escaped, 0);
+}
+
+const sheets = waterfall(), mesh = surface();
+function checkEdges(p) {
+  const data = mesh(p.time, p), faces = new Set();
+  for (let i = 0; i < data.length; i += 7) {
+    const x = data[i], y = data[i + 1];
+    if (x !== 0 && y !== 0 && x !== L && y !== W) continue;
+    const u = x === 0 || x === L ? y : x;
+    if (Math.abs(u / DX % 1 - .5) > .001) continue;
+    near(data[i + 2], p.height(x, y), 1e-5);
+    faces.add(x + ',' + y);
+  }
+  assert.equal(faces.size, 2 * (NX + NY));
+}
+function pair(delay, hz = 60, segments = 1) {
+  const p = new World();
+  stroke(p, 0, false, segments);
+  stroke(p, delay, true, segments);
+  let elapsed = 0, peak = 0;
+  function step() {
+    p.step();
+    for (let k = 0; k < p.h.length; k++) peak = Math.max(peak, p.h[k]);
+    if (p.tick % 24 === 0) inventory(p);
+    if (delay === 1.35) {
+      if (p.flux > 0) checkEdges(p);
+      if (p.tick === 216) assert.ok(p.my[80 * NX + 96] > .35);
+      if (p.tick === 264) assert.ok(p.runoff.inventory(p.time).coping > .006);
+      if (p.tick === 288) assert.ok(p.my[80 * NX + 96] < -.45);
+      if (p.tick === 336) {
+        assert.ok(p.runoff.inventory(p.time).air > .007);
+        const geometry = sheets(p);
+        assert.ok(geometry.length > 500 && geometry.every(Number.isFinite));
+      }
+    }
+  }
+  for (let frame = 0; frame < hz * 3.5; frame++) elapsed = advance(elapsed, 1 / hz, step);
+  assert.equal(p.tick, 420);
+  return { delay, peak: peak - REST, litres: p.escaped * 1000, energy: inventory(p).energy };
+}
+const sweep = Array.from({ length: 18 }, (_, i) => pair((35 + 10 * i) / 100));
+console.log('Delay (s)    Peak (cm)    Spill (L)  at 3.5 s');
+for (const { delay, peak, litres } of sweep) {
+  console.log(
+    delay.toFixed(2).padStart(6),
+    (100 * peak).toFixed(1).padStart(12),
+    litres.toFixed(3).padStart(12),
+    ' ',
+    '▮'.repeat(Math.round(litres * 2)),
+  );
+}
+const hit = sweep[10];
+assert.ok(hit.litres > 7 && hit.peak > CREST - REST);
+assert.equal(sweep[4].litres, 0);
+assert.equal(sweep[14].litres, 0);
+for (const delay of [.75, 1.35, 1.75]) {
+  const p = new World();
+  stroke(p, 0);
+  stroke(p, delay, true);
+  ticks(p, 1200);
+  const state = inventory(p);
+  if (delay === 1.35) assert.ok(state.ground > .009);
+  else assert.equal(state.escaped, 0);
+  console.log(delay, 's delay, litres after 10 s', (1000 * state.escaped).toFixed(3));
+}
+for (const hz of [30, 90, 144]) assert.deepEqual(pair(1.35, hz), hit);
+for (const n of [8, 38, 300]) {
+  const other = pair(1.35, 60, n);
+  near(other.litres, hit.litres);
+  near(other.energy, hit.energy);
+}
+
+const end = new World();
+const initial = end.runoff.ground.ring.x;
+end.hand.feed(0, 7.5, 3.7, true);
+end.hand.feed(.36, 9.9, 3.7);
+ticks(end, 90);
+assert.equal(end.runoff.ground.ring.x, initial);
+ticks(end, 510);
+assert.ok(end.runoff.ground.ring.x > initial + .25);
+assert.ok(inventory(end).ground > .009);
+assert.ok(end.runoff.ground.h.every((d, k) => d >= 0 && (!end.runoff.ground.solid[k] || d === 0)));
+
+const stress = new World(), rand = random(91827);
+for (let i = 0; i < 220; i++) {
+  const t = i * .145;
+  stress.hand.feed(t, rand() * L, rand() * W, true);
+  stress.hand.feed(t + .125, rand() > .5 ? L : 0, rand() > .5 ? W : 0);
+}
+let low = REST, high = REST;
+for (let i = 0; i < 4000; i++) {
+  stress.step();
+  const state = inventory(stress);
+  low = Math.min(low, state.low);
+  high = Math.max(high, state.high);
+}
+assert.ok(stress.escaped > 1);
+console.log(
+  '220 strokes, depths',
+  low.toFixed(3),
+  'to',
+  high.toFixed(3),
+  'm,',
+  stress.escaped.toFixed(3),
+  'm³ lost from pool',
+);
+console.log('Checks passed. Largest inventory error', worst.toExponential(3), 'm³');
