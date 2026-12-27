@@ -51,6 +51,15 @@ for (const mode of ['free', 'locked']) {
   assert.equal(still.inspect().energy, 0);
 }
 
+// A solid rotation fixes the sign, location and scale of the meter.
+const test = new Pool();
+for (let k = 0; k < test.h.length; k++) {
+  test.mx[k] = test.h[k] * (y - (Math.floor(k / NX) + .5) * DX);
+  test.my[k] = test.h[k] * ((k % NX + .5) * DX - x);
+}
+for (const offset of [0, .5]) {
+  for (const point of rotor.sample(test, offset)) near(point.mean, 1.75);
+}
 const long = process.argv.includes('--laps');
 const laps = long ? 10 : 1;
 const pool = new Pool(), hoop = makeHoop();
@@ -74,13 +83,20 @@ free.free();
 const coasting = advance(coast, free, 60);
 assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
 console.log('Free after half a second', coasting.omega);
-for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.25]) {
+for (const wait of long ? [0, .25, .5, 1, 2, 4, 8] : [.5]) {
   const p = fork(pool), r = makeHoop({ angle });
   r.lock();
   const held = advance(p, r, Math.round(wait / DT));
   near(held.angle, angle % turn);
   assert.equal(held.omega, 0);
   if (wait) assert.ok(held.load < 0 && held.waterWork < 0);
+  if (wait === .5) {
+    const average = rows => Object.fromEntries(['mean', 'upper', 'lower', 'surface'].map(key =>
+      [key, rows.reduce((sum, row) => sum + row[key], 0) / rows.length]));
+    const beads = average(r.sample(p)), gaps = average(r.sample(p, .5));
+    assert.ok(beads.upper > 0 && beads.lower > 0 && beads.surface < 0 && gaps.surface > 0);
+    console.table({ beads, gaps });
+  }
   r.free();
   const a = advance(p, r, 1), b = advance(p, r, 59);
   assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);

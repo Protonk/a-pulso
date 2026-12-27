@@ -118,7 +118,7 @@ export function workshop(host) {
     fork: (source = host.visible().pool) => kit.fork(source),
     show: source => install(() => ({}), { source, paused: true }, true),
     hoop({ source, paused, ...options } = {}) {
-      return open(() => beadsToy(options), { source, paused });
+      return open(({ pool }) => beadsToy(pool, options), { source, paused });
     },
   });
 }

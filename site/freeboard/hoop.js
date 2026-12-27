@@ -1,6 +1,6 @@
 // Permeable beads on a rigid rotor. The pivot may take force but no
 // moment about its centre. Mass and work are per unit water density.
-import { tilt, strokeChange, work } from '../motion.js';
+import { tilt, strokeChange, surfaceVelocity, work } from '../motion.js';
 import { DX, NX, NY } from './fluid.js';
 import { L, W } from './dimensions.js';
 
@@ -47,6 +47,19 @@ export function makeHoop({
     mode = next;
     omega = target;
     shaft = load = 0; // no completed interval in the new mode yet
+  }
+
+  // Point readings in the direction of a positive turn. Offset is
+  // measured in bead spacings. The patch force uses many cells instead.
+  function sample(pool, offset = 0) {
+    if (!Number.isFinite(offset)) throw new RangeError('Use a finite offset in bead spacings');
+    return place(rotation + (offset % beads) * turn / beads).map(({ x: X, y: Y }) => {
+      const h = pool.height(X, Y);
+      const tangent = (u, v) => ((X - x) * pool.sample(v, X, Y) -
+        (Y - y) * pool.sample(u, X, Y)) / (h * radius);
+      const m = tangent(pool.mx, pool.my), s = tangent(pool.sx, pool.sy);
+      return { x: X, y: Y, mean: m, upper: m + s, lower: m - s, surface: surfaceVelocity(m, s) };
+    });
   }
 
   // A cell at offset (a,b) sees rigid velocity omega*T, T=(-b,a).
@@ -105,7 +118,7 @@ export function makeHoop({
   }
 
   return {
-    couple,
+    couple, sample,
     centres: () => place(rotation).map(c => ({ ...c })),
     power(target = speed) {
       speed = drive(target);
@@ -119,7 +132,7 @@ export function makeHoop({
     lock: () => set('locked', 0),
     read: () => ({
       ticks, mode, omega, speed, angle: start + rotation, turns: rotation / turn,
-      load, shaft, power: shaft * omega, shaftWork, waterWork, switchWork,
+      load, shaft, power: mode === 'powered' ? shaft * omega : 0, shaftWork, waterWork, switchWork,
       kinetic: .5 * inertia * omega * omega,
     }),
   };

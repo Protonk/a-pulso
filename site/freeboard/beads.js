@@ -27,11 +27,11 @@ function cap(radius, sides, colour) {
   return new Float32Array(vertices);
 }
 
-export function beadsToy({ specks = 140, ...options } = {}) {
+export function beadsToy(pool, { specks = 140, ...options } = {}) {
   if (!Number.isInteger(specks) || specks < 0 || specks > 1000) {
     throw new RangeError('Choose between 0 and 1000 floating specks');
   }
-  const { couple, centres, ...controls } = makeHoop(options);
+  const { couple, centres, sample, ...controls } = makeHoop(options);
   const rand = random(724);
   const dots = Array.from({ length: specks }, () => ({ x: L * rand(), y: W * rand() }));
   const size = Math.min(.155, (options.width ?? .24) * .72);
@@ -57,7 +57,8 @@ export function beadsToy({ specks = 140, ...options } = {}) {
   }
   const keys = { KeyP: controls.power, KeyF: controls.free, KeyL: controls.lock, KeyR: controls.reverse };
   return {
-    controls: { ...controls, centres, specks: () => dots.map(d => ({ ...d })) },
+    controls: { ...controls, centres, sample: offset => sample(pool, offset),
+      specks: () => dots.map(d => ({ ...d })) },
     beforeStep: couple,
     afterStep(pool) {
       let n = 0;

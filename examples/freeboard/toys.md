@@ -61,7 +61,10 @@ play call `wheel.pause(false)`.
 const wheel = toys.hoop({ paused: true, source: new toys.Pool() })
 wheel.advance(6)
 wheel.lock()
-wheel.advance(1)
+wheel.advance(.5)
+console.table(wheel.sample())
+console.table(wheel.sample(.5))
+wheel.advance(.5)
 wheel.free()
 wheel.read().omega
 wheel.advance(.5)
@@ -72,6 +75,22 @@ wheel.close()
 The brake takes the rotor to zero instantly. At release the only way
 it can start turning again is through the water. The answer depends
 on how long the beads obstructed the current.
+
+The two tables ask what happens at the beads and halfway between
+them. `sample(offset)` measures the current along the positive
+direction of rotation at each of these locations. Offset is in bead
+spacings. After that half-second stop, averaging the eight samples
+in each group gives the following velocities in m/s.
+
+| Location | Mean | Upper | Lower | Reconstructed surface |
+|---|---:|---:|---:|---:|
+| Bead centres | +0.252 | +0.075 | +0.429 | −0.230 |
+| Midpoints of the arcs | +0.635 | +0.761 | +0.509 | +0.693 |
+
+The surface runs backwards at the stopped beads on average, even
+with both layer averages pointing forwards. The drag samples a
+patch of water at each bead. A single point on the surface does
+not determine the torque.
 
 A more surprising trial starts with ten forward laps. Give the motor
 half a second in reverse, brake to rest, then release immediately.
@@ -195,7 +214,8 @@ meter.close()
   toy away. Inspect `handle.error` or `toys.lastError`. A manual
   `advance` also rethrows the error to its caller.
 - In Node, import `makeHoop` and `Pool` from the same module. Run
-  `rotor.couple(pool)` once just before each `pool.step()`.
+  `rotor.couple(pool)` once just before each `pool.step()`. Use
+  `rotor.sample(pool, offset)` for the point readings.
 
 ## Check the host
 
