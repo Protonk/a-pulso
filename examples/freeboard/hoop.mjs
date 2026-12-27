@@ -65,6 +65,7 @@ for (let k = 0; k < test.h.length; k++) {
 for (const offset of [0, 0.5]) {
   for (const point of rotor.sample(test, offset)) {
     near(point.mean, 1.75);
+    near(point.contact, point.mean);
   }
 }
 const long = process.argv.includes('--laps');
@@ -117,9 +118,12 @@ for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
       const speeds = [0, 1, 2].map((t) => coast(red, t).surface);
       near(red.h, p.height(red.x, red.y));
       near(red.surface, speeds[0]);
-      assert.deepEqual([red.upper, red.lower, ...speeds].map((v) => v.toFixed(3)), [
+      near(red.contact, red.upper / Math.SQRT2 + (1 - 1 / Math.SQRT2) * red.lower);
+      near(coast(red, 0).a, Math.PI * (2 + Math.SQRT2) / 8 * red.contact);
+      assert.deepEqual([red.upper, red.lower, red.contact, ...speeds].map((v) => v.toFixed(3)), [
         '0.038',
         '0.399',
+        '0.144',
         '-0.258',
         '-0.022',
         '0.073',

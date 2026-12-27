@@ -42,6 +42,28 @@ any two different contrasts (`Water.mean_detects`). This is an exact
 statement for the column. Small differences may disappear in floating
 point.
 
+## What a bead samples
+
+The hand and the hoop use the same blend of the two layers.
+At the red bead take the components along the tangent to the
+circle. The upper and lower velocities are $u=(m+s)/h$ and
+$v=(m-s)/h$. The point reading `red.contact` in §2.2 is
+
+$$
+w=\frac{m+(\sqrt{2}-1)s}{h}=\frac{1}{\sqrt{2}}u+
+\left(1-\frac{1}{\sqrt{2}}\right)v.
+$$
+
+The slow cosine fitted to these velocities has amplitude
+$a=\pi(2+\sqrt{2})w/8$. The fast cosine can reverse
+the sign at the surface. [`Water.contact_layers` and
+`Water.slow_from_contact`](../Water.lean) give both identities
+with arguments $m/h$ and $s/h$, the values saved in `red.m` and `red.s`.
+The [hoop](../../site/freeboard/hoop.js) computes the blend in each
+cell under the beads. The centre reading alone cannot give the torque.
+
+## Reading the surface
+
 The surface and the upper half can move in opposite directions.
 The glints use the current at the surface. From the same momenta,
 `Water.surface_eq` gives this component of the velocity.

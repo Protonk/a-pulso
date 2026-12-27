@@ -2,7 +2,7 @@
 // The decoder gets heights, one mean component and the stroke calibration.
 import { DX, NX, NY } from './fluid.js';
 import { fork } from './station.js';
-import { tilt } from '../motion.js';
+import { contactBlend, tilt } from '../motion.js';
 import { distortion, price, radius, recover, signal } from './reading.js';
 
 function requireTest(test, reason) {
@@ -93,7 +93,7 @@ export function prepareTouch(pool, proposed, {
   const meter = (v) => quantum ? Math.round(v / quantum) * quantum : v;
   const h = meter(pool.h[n]), H = meter(pool.h[next]);
   const m = meter((x ? pool.mx : pool.my)[n] / pool.h[n]);
-  const { start, end, target, gain } = plan(pool, ((x ? i : j) + 0.5) * DX, m + tilt * proposed);
+  const { start, end, target, gain } = plan(pool, ((x ? i : j) + 0.5) * DX, contactBlend(tilt, m, proposed));
   const fixed = ((x ? j : i) + 0.5) * DX;
   const limit = (x ? NX : NY) * DX;
   requireTest(

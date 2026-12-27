@@ -1,6 +1,6 @@
 // Permeable beads on a rigid rotor. The pivot may take force but no
 // moment about its centre. Mass and work are per unit water density.
-import { strokeChange, surfaceVelocity, tilt, work } from '../motion.js';
+import { contactBlend, strokeChange, surfaceVelocity, tilt, work } from '../motion.js';
 import { DX, NX, NY } from './fluid.js';
 import { L, W } from './dimensions.js';
 
@@ -84,7 +84,19 @@ export function makeHoop({
       const m = tangent(pool.mx, pool.my), s = tangent(pool.sx, pool.sy);
       // Keep the interpolated depth and both moments together. A snapshot
       // can then go straight into coast() after the hoop has moved on.
-      return { x: X, y: Y, h, m, s, mean: m, upper: m + s, lower: m - s, surface: surfaceVelocity(m, s) };
+      const contact = contactBlend(tilt, m, s);
+      return {
+        x: X,
+        y: Y,
+        h,
+        m,
+        s,
+        mean: m,
+        upper: m + s,
+        lower: m - s,
+        contact,
+        surface: surfaceVelocity(m, s),
+      };
     });
   }
 
@@ -112,8 +124,8 @@ export function makeHoop({
           cell.k = k;
           cell.tx = y - cellY;
           cell.ty = cellX - x;
-          cell.u = (mx[k] + tilt * sx[k]) / h[k];
-          cell.v = (my[k] + tilt * sy[k]) / h[k];
+          cell.u = contactBlend(tilt, mx[k], sx[k]) / h[k];
+          cell.v = contactBlend(tilt, my[k], sy[k]) / h[k];
           cell.gain = -Math.expm1(-drag * dt * weight * weight);
           const coupledMass = area * h[k] * cell.gain / norm;
           coupledInertia += coupledMass * (cell.tx ** 2 + cell.ty ** 2);

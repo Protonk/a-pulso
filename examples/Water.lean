@@ -20,6 +20,7 @@ def crossWeight [Sub R] [Mul R] [Div R] [OfNat R 4] (rootTwo a b : R) :=
   (a-b)*rootTwo/4
 
 variable [Add R] [Mul R]
+def contactBlend (k m s : R) := m + k*s
 def meanStep (c d m s : R) := (c+d)*m + d*s
 def shearStep [Sub R] (c d m s : R) := d*m + (c-d)*s
 def flux (m s u v : R) := m*u + s*v
@@ -106,6 +107,23 @@ def reconstruct [Add R] [Sub R] [Mul R] [Div R] [OfNat R 1] [OfNat R 2] [OfNat R
   (pi/2 * (m+y), 3*pi/2 * y)
 
 def amplitudes (m s : ℝ) := reconstruct π (√2) m s
+
+/-- At one point the bead samples a weighted average of the two layers.
+Here m and s have already been divided by the depth. -/
+theorem contact_layers (m s : ℝ) :
+    contactBlend (tilt (√2)) m s =
+      (√2 / 2) * (m + s) + (1 - √2 / 2) * (m - s) := by
+  unfold contactBlend tilt
+  ring
+
+/-- In the two-cosine fit this same reading determines the slow
+contribution to the surface velocity, even if the surface runs back. -/
+theorem slow_from_contact (m s : ℝ) :
+    (amplitudes m s).1 = π * (2 + √2) / 8 * contactBlend (tilt (√2)) m s := by
+  simp only [amplitudes, reconstruct, contactBlend, tilt]
+  ring_nf
+  rw [sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  ring
 
 theorem read_amplitudes (m s : ℝ) :
     Column.moments (amplitudes m s).1 (amplitudes m s).2 = (m,s) := by

@@ -1,6 +1,7 @@
 import { CREST, L, REST } from './dimensions.js';
 import {
   clock,
+  contactBlend,
   crossWeight,
   exchange,
   fast,
@@ -203,7 +204,7 @@ export class Hand {
           continue;
         }
         const k = j * NX + i, nx = a / r, ny = b / r;
-        const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
+        const v = (contactBlend(tilt, mx[k], sx[k]) * nx + contactBlend(tilt, my[k], sy[k]) * ny) / h[k];
         const f = r / radius, dv = 0.92 * f * (1 - f * f) ** 2;
         if (!this.charge(pool, k, nx, ny, v, norm, dv)) {
           return;
@@ -248,7 +249,7 @@ export class Hand {
         // In the browser the hand follows the slow cosine. Charge the change
         // in both layers' kinetic energy, including the existing shear.
         const k = j * NX + i;
-        const v = ((mx[k] + tilt * sx[k]) * nx + (my[k] + tilt * sy[k]) * ny) / h[k];
+        const v = (contactBlend(tilt, mx[k], sx[k]) * nx + contactBlend(tilt, my[k], sy[k]) * ny) / h[k];
         const dv = strokeChange(this.strength(ds, grip, f), target, v, norm);
         if (!this.charge(pool, k, nx, ny, v, norm, dv)) {
           return;

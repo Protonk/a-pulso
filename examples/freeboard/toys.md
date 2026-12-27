@@ -104,6 +104,12 @@ stop above, the speed half a second after release is about 0.220 rad/s.
 
 Each sample includes the depth `h`, mean `m` and half-difference `s`
 of the two layer velocities, so it can go straight into `toys.coast`.
+At the red bead, `red.contact` gives the velocity the drag rule
+would use at the centre of its patch. With the brake still on,
+it reads +0.144 m/s. The surface there runs the other way.
+Compare `toys.coast(red, 0).a` with `red.contact`. In this fit
+they always have the same sign.
+
 The three calls start from the same red bead sample. Holding the depth
 fixed and letting just that profile mix gives surface velocities of
 −0.258, −0.022 and +0.073 m/s. The hoop and pool stay paused during
