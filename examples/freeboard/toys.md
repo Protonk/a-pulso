@@ -87,10 +87,10 @@ console.table([pair.read(), mirror.read(), toys.twoTaps(0, 0).read()])
 
 Each neighbouring record contains depth in metres and two unsigned
 velocities along the pool's short side in m/s. The layer labels survive.
-The side labels are gone. At tick four either assignment of sides and
-all sixteen assignments of signs give a list of 32 possible first-sweep
-momenta per unit density and width, in m²/s. For the first two runs
-the list misses zero. With both taps in line the list includes zero.
+The side labels are gone. At tick four both placements and all sixteen
+assignments of signs give 32 candidates for `momentum`, the depth times
+the mean x velocity in m²/s after the first sweep. For the first two
+runs the list misses zero. With both taps in line the list includes zero.
 
 Each `read()` runs a fresh copy. It returns `momentum` in the x sweep,
 then the surface x velocities `surface` and `next` in m/s at the ends of

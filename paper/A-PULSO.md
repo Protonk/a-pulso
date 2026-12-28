@@ -7234,15 +7234,17 @@ Math.min(...a.candidates.map(Math.abs))
 console.table([a.read(), b.read(), taps(0, 0).read()])
 ~~~
 
-Across the 32 choices the smallest change in momentum
-per unit density and width has magnitude about
+The first sweep reports `momentum`, the depth times the
+mean velocity along the short side. Among the 32 choices
+its smallest absolute value is about
 $2.85\times10^{-6}$ m²/s. The first two trials give
-opposite signs in `momentum`. With the taps in line the
+opposite signs. With the taps in line the
 two neighbours match and the change vanishes.
 
 **Then the long side.** Turn the current in one cell of
 the next row. Each trial starts from the same saved pool.
-The two layers turn together at fixed speed.
+The two layers turn together at fixed speed. The number
+we supply is their velocity along the short side in m/s.
 
 ~~~
 console.table([0.25, -0.25, -0.16592978342].map(x => a.read(x)))
