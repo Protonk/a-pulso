@@ -8,6 +8,8 @@ import { Traces } from '../../site/freeboard/traces.js';
 import { fastMean, slowMean, surfaceVelocity } from '../../site/motion.js';
 import { REST } from '../../site/freeboard/dimensions.js';
 
+const midpoint = ({ a, b }) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
 // A current reverses three quarters of the way through the tick. Its
 // final sign gives the wrong direction of travel. An orthogonal current
 // forces substeps without changing this uniform part of the pool.
@@ -23,8 +25,9 @@ for (const speed of [0, 3]) {
   pool.my.fill(REST * (first - third));
   pool.sy.fill(REST * ((Math.SQRT2 - 1) * first + (Math.SQRT2 + 1) * third));
   const tip = { x: 5, y: 2.5 };
-  light.marks.push({ age: 0, life: 1, a: tip, b: { ...tip } });
-  light.drifters.push({ ...tip });
+  const mark = { age: 0, life: 1, a: { ...tip }, b: { x: tip.x + 0.1, y: tip.y } };
+  light.marks.push({ age: 0, life: 1, a: tip, b: { ...tip } }, mark);
+  light.drifters.push({ ...tip }, midpoint(mark));
   const bare = fork(pool);
   bare.step();
   pool.step(light);
@@ -40,6 +43,9 @@ for (const speed of [0, 3]) {
   assert.ok(Math.abs(light.marks[0].age - DT) < 1e-15);
   assert.deepEqual(light.marks[0].b, tip);
   assert.deepEqual(light.drifters[0], tip);
+  // In this uniform patch the midpoints agree even after a reversal.
+  const centre = midpoint(mark), point = light.drifters[1];
+  assert.ok(Math.hypot(centre.x - point.x, centre.y - point.y) < 1e-13);
 }
 
 // Audit the moving tip with three-point Gauss quadrature of each
@@ -117,6 +123,9 @@ const mark = traces.marks.filter((m) => m.age > 0.06 && m.age + 16 * DT < m.life
   .sort((a, b) => distance(a) - distance(b))[0];
 assert.ok(mark && distance(mark) < DX * DX);
 const start = { ...mark.a };
+// Give a third point its own trajectory starting on the painted join.
+const witness = midpoint(mark);
+traces.drifters.push(witness);
 const rise = (a) => p.height(a.x, a.y) - REST;
 const z0 = rise(start);
 let mean = 0, exact = 0, contrast = 0;
@@ -140,6 +149,11 @@ for (let i = 0; i < 16; i++) {
   advance(audit);
 }
 const end = mark.a, y1 = ridge(), z1 = rise(end);
+assert.ok(traces.drifters.includes(witness));
+const centre = midpoint(mark);
+const gap = Math.hypot(witness.x - centre.x, witness.y - centre.y);
+assert.ok(gap > 0.000027 && gap < 0.000029);
+console.log('Midpoint of the tips, transported point and distance (m)', centre, witness, gap);
 const delta = cm(end.y) - cm(start.y);
 // Water.Surface.along followed by Water.Surface.sign.
 const limit = surfaceVelocity(mean + 16 * DT * (0.0005 + 1e-12), 0) + 0.01 + 1e-12;

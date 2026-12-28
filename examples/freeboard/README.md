@@ -277,6 +277,13 @@ IDs, endpoints `a` and `b`, and ages in simulation seconds. These are
 simulation coordinates. Inferring a tip's identity and position from
 screen pixels is a further question.
 
+At tick 67 add a passive point at the midpoint of the two tips.
+Give it the same transport rule. At tick 83 its distance from the
+new midpoint is about $0.028$ mm. This comparison uses unrounded
+simulation coordinates. Only the tips travel in the original mark.
+In the uniform control the third point stays at the midpoint to
+within $10^{-13}$ m even as the current reverses.
+
 A current can reverse during a tick. The script starts with a column
 whose surface runs forwards for three quarters of a tick, then backwards.
 The tip travels forwards overall. Sampling just the last velocity would
