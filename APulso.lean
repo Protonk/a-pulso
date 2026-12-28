@@ -95,6 +95,9 @@ import APulso.Recoil
 import APulso.RecordLines
 import APulso.RelayAcceleration
 import APulso.RelayAxes
+import APulso.RelayBalance
+import APulso.RelayBalanceLaw
+import APulso.RelayBalanceRates
 import APulso.RelayComparison
 import APulso.RelayFamily
 import APulso.RelayLaunch
