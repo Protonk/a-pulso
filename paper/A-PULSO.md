@@ -85,6 +85,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.16 When does a donor help a growing row?
 
+§1.17 Must the recipient be empty?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -6302,6 +6304,298 @@ In §1.16.1 the middle row received as much as it sent, yet
 Can the flow sustain the required simultaneous transfers
 while keeping every growing row out of direct reach of
 every donor?
+
+### 1.17. Must the recipient be empty?
+
+#### 1.17.1. Two rates with the same loss
+
+A row can have zero gain while its velocity is changing.
+Can we still use the erasure in §1.16.4 to tell whether a
+donor will help it? We first give a test that works with
+some motion left in the row. Then we give the observer
+that row's entire future.
+
+On an unforced coast fix $q\ne0$ and $k\ne0$ with $q\ne\pm k$.
+Put $v=u_q$, $\lambda=|q|^2$ and $d=v'=B-\lambda v$.
+Here $B=B(u,u)_q$. Write $P$ for erasure of the pair of $k$,
+$B^-=B(Pu,Pu)_q$ and $C=B-B^-$. Use the real pairing
+$[v,y]=\operatorname{Re}\langle v,y\rangle$. The two readings are
+$$
+       g=g_q=[v,d],\qquad D=D_{qk}(u)=[v,C].
+$$
+Erase afresh at each date. In particular
+$$
+ (B^-)'=B(Pu',Pu)_q+B(Pu,Pu')_q .
+$$
+We retain the derivative of the original motion. Starting
+a coast at $Pu$ would generally give a different derivative.
+The retained row calculation of §1.11.5 applies at each
+attained date, also with $P$ the identity.
+
+Differentiate both readings from the right. Substituting
+$d'=B'-\lambda d$ in the first and $v'=B-\lambda v$ in
+the second gives
+$$
+ \begin{aligned}
+ g'+\lambda g &= |d|^2+[v,B'] =: U,\\
+ D'+\lambda D &= [B,C]+[v,C'] =: V .
+ \end{aligned}
+$$
+At an empty row both terms involving a changing input vanish.
+At an occupied row they need not vanish even if $g=D=0$.
+
+#### 1.17.2. How much motion can remain?
+
+Let $\Delta=|B|^2-|B^-|^2$. Expanding the squares in §1.17.1
+gives
+$$
+ \begin{aligned}
+ U &=\Delta+|B^--\lambda v|^2-2\lambda D+[v,B'],\\
+ 2V&=\Delta+|C|^2+2[v,C'] .
+ \end{aligned}
+$$
+
+**At balance.** Suppose $w_k<0$ and $g=D=0$ at launch.
+If $U,V>0$ there, then at every sufficiently small positive
+time $q$ grows and $k$ is a donor helping it. Indeed the
+two right derivatives are positive and $w_k$ is continuous.
+By Cauchy–Schwarz it suffices that
+$$
+                |v|\,|B'|<\Delta,\qquad
+               2|v|\,|C'|<\Delta .
+$$
+At $v=0$ both conditions reduce to the one in §1.16.4.
+The comparison for $v\ne0$ depends on how fast each input
+changes.
+
+**Starting below balance.** Let $T>0$ be attained and suppose
+$U\ge m$ and $V\ge n$ on $[0,T)$. Put
+$L=(e^{\lambda T}-1)/\lambda$. Then
+$$
+ \begin{aligned}
+ e^{\lambda T}g(T)&\ge g(0)+mL,\\
+ e^{\lambda T}D(T)&\ge D(0)+nL .
+ \end{aligned}
+$$
+For instance $e^{\lambda t}g(t)-m(e^{\lambda t}-1)/\lambda$
+is continuous with nonnegative right derivative before $T$,
+hence nondecreasing. The second comparison is the same.
+Even if both readings start negative, positive right sides
+and $w_k(T)<0$ certify direct help at $T$.
+
+#### 1.17.3. A row moving at zero gain
+
+How much can the sign of $\Delta$ alone tell us? In §1.14.2
+choose only $a_{-1}=a_1=1$ in the shear. It is $2e_x\cos y$
+at launch. Its two coefficients decay as $e^{-t}$ and
+the vertical rows obey
+$$
+ c_j'=-(1+j^2)c_j-i e^{-t}(c_{j-1}+c_{j+1}).
+$$
+Take **row 0** as the recipient. Its key is $(1,0,0)$.
+Test the pair of row $-1$. For any $\alpha>0$ start with
+$$
+ \begin{array}{c|rrrrr}
+ j & -2 & -1 & 0 & 1 & 2 \\ \hline
+ c_j/\alpha & 7+2i & -2 & 1 & -2+i & -7-8i .
+ \end{array}
+$$
+Allow any finite set of further vertical rows outside these
+five. Include conjugates throughout. All these coasts are
+global. At row 0 the two vertical inputs are
+$$
+ B=\alpha(1+4i),\quad B^-=\alpha(1+2i),\quad
+ \Delta=12\alpha^2 .
+$$
+The velocity starts at $\alpha$ and moves in the direction
+$4i\alpha$. The part lost by erasure is $2i\alpha$. Thus
+$g(0)=D(0)=0$. The neighbours have
+$$
+ w_{-1}(0)=-4\alpha^2,\qquad w_1(0)=22\alpha^2 .
+$$
+To go one step further, the derivatives at $-1$ and $1$ are
+$\alpha(6-8i)$ and $\alpha(-4+4i)$. Hence
+$c_0''(0)=\alpha(-5-10i)$ and
+$$
+ g'(0)=|c_0'(0)|^2+[c_0(0),c_0''(0)]=11\alpha^2 .
+$$
+The recipient starts growing. Is any donor helping it?
+
+#### 1.17.4. Turn just the outer two rows
+
+At every date the vertical field still has only a vertical
+component and is independent of $z$. The shear has zero
+nonlinear work. Only the vertical neighbours $-1,1$ can
+supply a donor helping row 0. Indeed its input uses just
+those two rows and the shear. This argument continues to
+apply when infinitely many vertical rows are occupied.
+
+By §1.17.3 and continuity, for all sufficiently small positive
+times the left neighbour gives up work and the right one
+receives it. Some donor helps row 0 **if and only if**
+$$
+ D(t)=\operatorname{Re}\big(\overline{c_0(t)}
+                   (-i e^{-t}c_{-1}(t))\big)>0 .
+$$
+The two factors already give $D'(0)=8\alpha^2-8\alpha^2=0$.
+The left neighbour is giving something up all the while.
+
+Set $c_{-3}=\alpha z$, $c_3=-\alpha z$ at launch and leave
+the other outer rows empty. Differentiating the row equation
+once gives $c_{-1}''(0)=\alpha(-18+59i-z)$. Thus
+$$
+ \begin{aligned}
+ D''(0)/\alpha^2
+ &=\operatorname{Re}\big((-5+10i)2i
+          +2(-4i)(-8-8i)+75+32i+iz\big)\\
+ &=-9-\operatorname{Im}z .
+ \end{aligned}
+$$
+Move $z$ on the circle $|z|=15$. At $12-9i$ this derivative
+vanishes. On the side with imaginary part below $-9$ the
+donor helps immediately. On the other side no donor helps
+this growing row at any sufficiently small positive time.
+The initial magnitude at every key is fixed. How much can
+the recipient itself tell us about the turn?
+
+#### 1.17.5. What the recipient cannot see
+
+**The entire velocity at row 0 is unchanged.** More generally,
+two launches in the same shear of §1.17.3 have this property
+whenever their sums $c_j+c_{-j}$ agree at launch for every $j$.
+The indices $j,-j$ here both have first coordinate 1. They
+are reflections, each with its own conjugate.
+
+To see this for the actual coasts, let $z_j$ be the difference
+of their coefficients and $y_j=z_j+z_{-j}$. Both sequences
+satisfy the same row equation since reflection exchanges the
+neighbours. Fix $T>0$ and on $[0,T]$ put
+$$
+ M=2+W_0(u)+W_0(\widetilde u),\qquad
+ A(t)=\int_0^t M(s)^2\,ds .
+$$
+This continuous $M$ bounds $2e^{-t}$ and every $|z_j|$.
+In particular $|y_j|\le2M$. Each $y_j$ starts at zero and
+its input has length at most $2M^2$. Integrating with the
+heat factor gives $|y_j(t)|\le2A(t)$.
+
+If $X$ bounds the squared lengths of both neighbours at a
+date, the equation and completion of a square give
+$$
+ (|y_j|^2)'\le -2|y_j|^2+2M|y_j|\sqrt X\le M^2X/2 .
+$$
+Starting at $4A^2$ and repeating this estimate $m$ times
+bounds every $|y_j|^2$ by
+$$
+                  \frac{8A^{m+2}}{2^m(m+2)!}.
+$$
+Indeed each step integrates the preceding bound against
+$dA/2$. At $T$ let $m$ tend to infinity. Then $2z_0=y_0=0$.
+This proves equality at every date, without inferring a
+future from agreement of derivatives at launch.
+
+#### 1.17.6. Change just the next derivative
+
+Write $D^{(m)}(0)$ for the successive right derivatives of
+the effect in §1.17.4, with order zero the effect itself.
+For $m\ge2$ add $w$ to $c_{-(m+1)}$ at launch and subtract
+$w$ from $c_{m+1}$. The recipient keeps its entire velocity
+by §1.17.5. The effects need not agree.
+
+**The first possible change.** All orders below $m$ are
+unchanged. At order $m$ the change is exactly
+$$
+          \operatorname{Re}\big(\overline{c_0(0)}
+                                    (-i)^{m+1}w\big).
+$$
+Indeed each differentiation of the row equation can move at
+most one index. More explicitly, write $L_j^\mu=e^{\mu t}c_j$.
+Then
+$$
+ (L_j^\mu)'=(\mu-1-j^2)L_j^\mu
+             -i(L_{j-1}^{\mu-1}+L_{j+1}^{\mu-1}) .
+$$
+Iteration gives continuous derivatives of every finite
+order, taken from the right at launch. In the product
+$\overline{L_0^{-1}}(-i L_{-1}^0)$ the first factor needs
+at least $m+1$ steps to see either edit. The second needs
+$m$ steps to see the left edit. At this order every
+derivative must land on the second factor and every step
+must go left. This gives $(-i)^m w$ in that row and the
+stated change after multiplication.
+
+For $c_0(0)\ne0$ write $Q=\overline{c_0(0)}(-i)^{m+1}$.
+A real change $\delta$ costs at least $|\delta|/|c_0(0)|$
+in $|w|$, attained at $w=\delta/Q$. The coefficient still
+present in the recipient is what makes this choice possible.
+
+#### 1.17.7. Hold every initial magnitude fixed
+
+Fix $\alpha>0$ in §1.17.3. Choose any finite $n\ge2$.
+We will keep the recipient's velocity for all time and
+every initial coefficient length fixed while the first
+$n$ readings $D(0),\ldots,D^{(n-1)}(0)$ vanish and
+$D^{(n)}(0)$ runs continuously through $[-1,1]$.
+
+Start with the five rows. In order $m=2,\ldots,n-1$, use
+§1.17.6 to cancel the current value of $D^{(m)}(0)$.
+Each choice survives all later choices. The same procedure
+can prescribe any finite list starting at order two.
+The resulting profile occupies only $|j|\le n$.
+
+Let $b$ be its value of $D^{(n)}(0)$, put $R=|b|+1$ and
+use $Q$ from §1.17.6 with $m=n$. For $-1\le r\le1$ make
+the last edit at $-(n+1),n+1$ with
+$$
+           w(r)=\frac{r-b+i\sqrt{R^2-(r-b)^2}}{Q}.
+$$
+These two rows were empty. Their new lengths are both
+$R/\alpha$ for every $r$. The change in the derivative is
+$r-b$, giving $D^{(n)}(0)=r$ as required.
+
+For $r\ne0$ that derivative keeps its sign for a short time.
+Each lower derivative starts at zero, so successively each
+has the same strict sign for sufficiently small positive
+times. Thus while row 0 grows, **some donor helps it for
+$r>0$ and no donor helps it for $r<0$**. The interval can
+depend on $r$. At zero we have one more vanishing derivative.
+We have made no choice of the subsequent sign there.
+
+#### 1.17.8. The cost of choosing a sign
+
+A fixed change in §1.17.6 becomes expensive as the recipient
+empties. Does changing the answer in §1.17.7 require large
+coefficients elsewhere?
+
+Fix $n\ge2$, any nonnegative weights $h_j$ and $\varepsilon>0$.
+We can arrange the two answers with
+$$
+       0<|c_0(0)|<\varepsilon,\qquad
+       \sum_j h_j |c_j(0)|<\varepsilon
+$$
+throughout the family. Here we count one representative
+of each vertical pair. The horizontal shear stays fixed.
+
+Take the family in §1.17.7 with $\alpha=1$. Call the
+weighted sum $M$. It is finite and independent of $r$.
+Multiply the entire vertical launch by
+$s=\varepsilon/(M+2)$. This gives both inequalities.
+The row equation is linear in the vertical coefficients,
+so every derivative of either factor in §1.17.6 at launch
+scales by $s$. Hence the first $n$ readings still vanish
+and the next is $s^2r$. The five inner rows now have
+$\alpha=s$. Their signs in §1.17.3 persist and the reflected
+edits still leave the recipient's history unchanged across
+the family.
+
+Thus smallness of the whole vertical field can coexist with
+either answer. In this experiment the gap $\Delta=12s^2$
+shrinks too. This is why taking $s$ small does not recover
+the conclusion for an empty recipient in §1.16.4.
+
+We chose the order before the scale. If the recipient's
+history and a bound on the weighted sum are both fixed
+first, how many orders can still be kept at zero?
 
 ## 2. Freeboard
 

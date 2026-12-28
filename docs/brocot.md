@@ -365,9 +365,26 @@ majorant on a final interval, [many growing rows each have many
 donors among their helpers](../APulso/LateDonors.lean) in every
 sufficiently late window. The instant comes from an increase in
 [a finite band](../APulso/BandWindow.lean). We have no general
-estimate supplying this majorant. A second way forward would be
-to quantify the empty-row test for small occupied rows. How small
-must the old coefficient be for the new input to determine the
-sign before it changes appreciably?
+estimate supplying this majorant.
+
+## An occupied recipient
+
+[§1.17](../paper/A-PULSO.md#117-must-the-recipient-be-empty) keeps
+a nonzero coefficient at zero gain. The [two rates](../APulso/RecipientRate.lean)
+have the same linear loss. The input gap still suffices
+[at balance](../APulso/BalancedRecipient.lean) if it exceeds both
+products involving the old velocity and the changing inputs.
+[Over an interval](../APulso/RecipientWindow.lean) both readings
+can even start negative.
+
+In the cosine shear, [reflected changes](../APulso/CentreProfile.lean)
+can leave the recipient's entire velocity unchanged while changing
+whether *any* donor helps it. Fix a finite order. At that order
+[a change of phase](../APulso/HelpChoice.lean) chooses either sign
+with all launch magnitudes fixed. The lower derivatives of help
+vanish. The [cost](../APulso/HelpCost.lean) of either sign in the
+vertical field can be arbitrarily small if the central velocity
+can shrink too. What if we fix that velocity history and a bound
+on the weighted sum before choosing the order?
 
 Run `lake build APulso` to check the linked Lean modules.

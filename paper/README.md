@@ -101,6 +101,12 @@ same help either way. Compare the totals in §1.16.2, then look at
 an empty row in §1.16.4. The remaining steps ask what it would
 cost to avoid direct help on the way to a finite stop.
 
+§1.17 leaves a little motion in that row. Try turning the two
+outer coefficients in §1.17.4. The recipient grows in either case.
+In §1.17.5 follow its entire velocity, then ask whether any donor
+is helping it. The last step distinguishes paying for a change
+of a given size from paying for its sign.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -235,6 +241,9 @@ claims with their formal statements still requires reading both.
 | §1.16.4 An empty row | [Derivatives](../APulso/EmptyRecipient.lean), [application](../APulso/ShearRelay.lean) | `direct_after_erasure` compares input lengths at launch. `Interference.Relay.immediately` follows the intact coast. |
 | §1.16.5–6 Many donors | [Lists](../APulso/DonorSpread.lean), [band](../APulso/SlopeBand.lean) | `direct_outside` allows a list of recipients. For each passing recipient, `DirectlySupplied.history` allows a fresh list of donors. |
 | §1.16.7–8 The cost of avoiding help | [Window](../APulso/BandWindow.lean), [rate](../APulso/BandRate.lean), [alternatives](../APulso/LateDonors.lean) | `band_crossing` places the rise. Compare `direct_of_overlap` with `price_of_avoidance` under the same hypothetical stop. |
+| §1.17.1–2 At balance | [Two derivatives](../APulso/RecipientRate.lean), [input lengths](../APulso/BalancedRecipient.lean), [interval](../APulso/RecipientWindow.lean) | Compare `direct_at_balance` with `direct_in_window`. The latter allows both initial readings to be negative. |
+| §1.17.3–5 A moving recipient | [Donors](../APulso/ShearCentre.lean), [launch](../APulso/HelpBalance.lean), [reflection](../APulso/CentreTrace.lean), [edits](../APulso/CentreProfile.lean) | `InWind.only_left` tests all donors at the centre. `Profile.outer_pair` in [HelpCost](../APulso/HelpCost.lean) gives the second derivative. `same_centre` gives equality of velocities at every date. |
+| §1.17.6–8 A sign at any finite order | [Derivatives](../APulso/HelpOrders.lean), [next pair](../APulso/HelpEdge.lean), [phase](../APulso/HelpChoice.lean), [cost](../APulso/HelpCost.lean) | Use `Profile.fixed_centre` with `vary_norm` for the same initial magnitudes. In `small` the order and weights precede the scale, which precedes the sign. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

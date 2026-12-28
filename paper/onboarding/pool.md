@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 152](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=152)
+[Read page 158](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=158)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 153](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=153)
+[Read page 159](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=159)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 154](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=154)
+[Read page 160](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=160)
 
 ### A second column
 
@@ -62,7 +62,7 @@ the live pool at the same date?
 Before running the stroke, predict which of the two sums will be
 zero. What would you change in a control run?
 
-[Read page 155](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=155)
+[Read page 161](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=161)
 
 ### Two ordinary tiles
 

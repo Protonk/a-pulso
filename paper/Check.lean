@@ -1105,6 +1105,73 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.direct_of_majorant
 #check APulso.Brocot.price_of_avoidance
 
+-- §1.17.1. Two rates with the same loss
+#check APulso.Trip.retained_deriv_at
+#check APulso.Brocot.input_deriv
+#check APulso.Brocot.removed_deriv
+#check APulso.Brocot.effect_eq_removed
+#check APulso.Brocot.gain_deriv
+#check APulso.Brocot.help_deriv
+
+-- §1.17.2. How much motion can remain?
+#check APulso.Brocot.gainDrive_eq
+#check APulso.Brocot.helpDrive_eq
+#check APulso.Brocot.drive_bounds
+#check APulso.Brocot.direct_of_drives
+#check APulso.Brocot.direct_at_balance
+#check APulso.Brocot.damped_lower
+#check APulso.Brocot.direct_in_window
+
+-- §1.17.3. A row moving at zero gain
+#check APulso.Interference.Cosine.Profile.core
+#check APulso.Interference.Cosine.Profile.global
+#check APulso.Interference.Cosine.Profile.chain
+#check APulso.Interference.Cosine.Profile.Agrees.inputs
+#check APulso.Interference.Cosine.Profile.Agrees.gap
+#check APulso.Interference.Cosine.Profile.Agrees.balanced
+#check APulso.Interference.Cosine.Profile.Agrees.work
+#check APulso.Interference.Cosine.Profile.Agrees.rates
+#check APulso.Interference.Cosine.Profile.Agrees.gain_rate
+
+-- §1.17.4. Turn just the outer two rows
+#check APulso.Interference.Cosine.InWind.only_left
+#check APulso.Interference.Cosine.Profile.Agrees.opening
+#check APulso.Interference.Cosine.Profile.Agrees.quiet
+#check APulso.Interference.Cosine.Profile.core_second
+#check APulso.Interference.Cosine.Profile.outer_pair
+#check APulso.Interference.Cosine.Profile.edit_norm
+
+-- §1.17.5. What the recipient cannot see
+#check APulso.Slice.Chain.paired
+#check APulso.Slice.Chain.warning
+#check APulso.Slice.Chain.zero_centre
+#check APulso.Interference.Cosine.same_centre
+#check APulso.Interference.Cosine.Profile.edit_film
+
+-- §1.17.6. Change just the next derivative
+#check APulso.Slice.Chain.layer_rate
+#check APulso.Interference.Cosine.Profile.order_rate
+#check APulso.Interference.Cosine.Profile.reads_effect
+#check APulso.Interference.Cosine.Profile.lower_orders
+#check APulso.Interference.Cosine.Profile.next_order
+#check APulso.Interference.Cosine.Profile.edit_bound
+#check APulso.Interference.Cosine.Profile.correction_add
+#check APulso.Interference.Cosine.Profile.price
+
+-- §1.17.7. Hold every initial magnitude fixed
+#check APulso.Interference.Cosine.Profile.prescribe
+#check APulso.Interference.Cosine.Profile.arc_cont
+#check APulso.Interference.Cosine.Profile.vary_norm
+#check APulso.Interference.Cosine.Profile.vary_order
+#check APulso.Slice.positive_ladder
+#check APulso.Interference.Cosine.Profile.decision
+#check APulso.Interference.Cosine.Profile.fixed_centre
+
+-- §1.17.8. The cost of choosing a sign
+#check APulso.Interference.Cosine.Profile.scale_order
+#check APulso.Interference.Cosine.Profile.vary_size
+#check APulso.Interference.Cosine.Profile.small
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
