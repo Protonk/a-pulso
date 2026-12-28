@@ -42,6 +42,24 @@ theorem first_rate (α a : ℂ) :
   apply (Complex.reCLM.hasFDerivAt.comp_hasDerivWithinAt 0 (d.mul e)).congr_deriv
   simp [run,PeriodicIVP.flow.initial,empty,centre,wind,field]
 
+theorem generated (α a : ℂ) :
+    run α a 0 nextRow = 0 ∧
+    HasDerivWithinAt (fun t => run α a t nextRow 1) (-6*I*a/5) (Ici 0) 0 := by
+  constructor
+  · rw [run,PeriodicIVP.flow.initial]
+    exact off _ _ _ (by decide)
+  · rw [← generated_field α a]
+    exact coord α a _ _
+
+/-- With the sine shear, every absolute reading begins to change
+under the kick, at the very same rate. -/
+theorem sine_change (r : ℝ) :
+    HasDerivWithinAt (fun t => effect (1+r*I) (-I) t - effect (r*I) (-I) t)
+      (-2) (Ici 0) 0 := by
+  apply ((first_rate _ _).sub (first_rate _ _)).congr_deriv
+  simp [Complex.mul_re,Complex.mul_im]
+  ring
+
 /-- The change in the comparison of labels r and s under the unit kick. -/
 def disclosure (a : ℂ) (r s t : ℝ) :=
   (effect (1+r*I) a t - effect (1+s*I) a t) -

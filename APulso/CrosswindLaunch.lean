@@ -67,5 +67,23 @@ theorem field : vectorField 1 (state α a).val target 2 = -I*α + a*star α := b
     Matrix.cons_val_two,freq,PiLp.inner_apply,Fin.sum_univ_three,smul_eq_mul]
   linear_combination -(a * (starRingEnd ℂ) α) * Complex.I_sq
 
+/-- A horizontal row absent at launch. The two horizontal waves
+generate it even in the case of permanent agreement. -/
+def nextRow : Lattice := (2,1,0)
+
+set_option maxHeartbeats 3000000 in
+theorem generated_field : vectorField 1 (state α a).val nextRow 1 = -6*I*a/5 := by
+  rw [vectorField,bilinear,tsum_eq_sum (s := keys) (fun p hp => by simp [advectTerm,off α a p hp])]
+  have len : length nextRow ^ 2 = 5 := by
+    norm_num [nextRow,length,EuclideanSpace.real_norm_sq_eq,vector,Fin.sum_univ_three,Matrix.cons_val_two]
+  rw [projection,← Complex.ofReal_pow,len]
+  norm_num [keys,Finset.sum_insert,Finset.sum_singleton,PeriodicStability.laplacian,
+    advectTerm,atRow,nextRow,H,V,Launch.raw,Profile.launch,profile,Wave.rows,mode,X,Z,
+    Matrix.cons_val_two,freq,PiLp.inner_apply,Fin.sum_univ_three,smul_eq_mul,map_ofNat]
+  split_ifs with hz
+  · simp [smul_eq_mul]
+    ring
+  exact (hz rfl).elim
+
 end
 end APulso.Crosswind
