@@ -132,6 +132,7 @@ import APulso.ThreadTurns
 import APulso.ThreeRows
 import APulso.ThreeTables
 import APulso.ThroughOthers
+import APulso.TimeInterior
 import APulso.TriangleShift
 import APulso.TripExperiment
 import APulso.TurnCost
