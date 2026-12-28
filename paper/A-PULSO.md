@@ -87,6 +87,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.17 Must the recipient be empty?
 
+§1.18 A decision without its direction
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -6713,6 +6715,274 @@ $$
 Can the number of passages from help to hindrance in one
 coast still be arbitrarily large?
 
+### 1.18. A decision without its direction
+
+#### 1.18.1. What would a third coast have to do?
+
+Suppose two coasts give the same readings at launch.
+In one the donor begins to help, in the other to hinder.
+Could the donor in a third coast stay at balance? We give
+observations that exclude the third coast
+while admitting both of the first two. There will even be a
+common interval on which help once lost cannot return.
+
+Use the shear of §1.17.3. Write $c_j$ for launch values and
+$v(t)=c_0(t)$. Follow the effect of the left pair,
+$$
+        D(t)=[v(t),-i e^{-t}c_{-1}(t)] .
+$$
+Take any coast in this shear with a positive attained time.
+Observe
+$$
+ \begin{aligned}
+    v(0)&=1, &v'(0)&=4i, &v''(0)&=-5-10i,\\
+    D(0)&=0, &w_{-1}(0)&\le-4, &\Delta(0)&\ge0 .
+ \end{aligned}
+$$
+Allow all the vertical rows together the stock
+$$
+   \sum_j W_j |c_j|\le 20W_2,\qquad W_j=(1+j^2)^{5/2}.
+$$
+Count each $(1,j,0)$ once. No upper index is prescribed.
+
+**What is already fixed?** The row equation of §1.17.3
+gives $c_{-1}+c_1=-4+i$. Differentiate it once at the
+centre, using the equations of its two neighbours. This
+gives $c_{-2}+c_2=-6i$. The recipient has $g(0)=0$ and
+$g'(0)=11$. Its entire velocity history in the five-row
+example with $\alpha=1$ would give the same three readings
+of $v$. Those three suffice here.
+
+#### 1.18.2. A slope that must fall
+
+Since $D(0)=0$, write $c_{-1}=-a$ with $a$ real. Put
+$c_{-2}=x+iy$ and $z=\operatorname{Im}c_{-3}$. Then
+$$
+       \Delta(0)=8a-a^2,\qquad w_{-1}(0)=-ay .
+$$
+Thus $a\ge0$ and $ay\ge4$. Since the real part at row 2
+is $-x$ and $W_3\ge5W_2$, the stock gives
+$$
+                        2|x|+5|z|\le20 .
+$$
+This inequality remains valid however the rest of the
+stock is distributed.
+
+**Differentiate the effect.** In §1.17.3 the equation at
+row $-1$ gives $c_{-1}'(0)=2a+y-i(x+1)$. Differentiate
+once more, substituting the equations at $-2$ and $0$.
+The product rule in §1.18.1 gives
+$$
+ \begin{aligned}
+   D'(0)&=4a-1-x,\\
+   D''(0)&=-34a+5+10x-8y-z .
+ \end{aligned}
+$$
+The unknown $x$ enters with opposite signs. The following
+combination puts its coefficient within the stock bound.
+$$
+ \begin{aligned}
+  2D''(0)+15D'(0)&=5x-2z-5-8a-16y\\
+                 &\le45-8a-16y\le-1/4 .
+ \end{aligned}
+$$
+Indeed $5x-2z\le50$, while $(8a+16y)^2\ge512ay\ge2048$
+and $8a+16y>0$.
+
+If $D'(0)=0$ then $D''(0)\le-1/8$. Otherwise the first
+derivative decides. Either way $D$ has a strict sign at all
+sufficiently small positive times in this coast. The left
+neighbour is still giving up work by continuity.
+
+**Could another donor help?** If $D'(0)\le0$, then
+$x\ge4a-1$. Since $x\le10$, we have $a\le11/4$. Also
+$y>0$. Thus the right neighbour has
+$$
+ w_1(0)=(4-a)(6+y)+x-1
+      \ge22-2a+(4-a)y>0 .
+$$
+By continuity and §1.17.4 no other donor can help at
+those early dates. Hence some donor helps just after
+launch exactly when $D'(0)>0$. The observations in
+§1.18.1 do not include this derivative.
+
+#### 1.18.3. Neither direction is excluded
+
+In §1.17.3 set $\alpha=1$ and keep just five rows.
+For $|x|\le15/2$ take
+$$
+ \begin{array}{c|rrrrr}
+ j & -2 & -1 & 0 & 1 & 2 \\ \hline
+ c_j & x+2i & -2 & 1 & -2+i & -x-8i .
+ \end{array}
+$$
+The reflected sums are unchanged. By §1.17.5 the velocity
+of the recipient is identical for all time in these global
+coasts. The outer two magnitudes are at most 8 and 11.
+The three inner rows cost at most $W_0+5W_1\le W_2$.
+Thus they fit together under the allowance of §1.18.1.
+
+At zero the gap is 12, the effect is zero and the work
+rates are $-4$ on the left and $15+x$ on the right.
+By §1.18.2,
+$$
+                     D'(0)=7-x .
+$$
+At $x=7$ the second derivative is $-9$. Hence for all
+sufficiently early positive dates in each coast, some
+donor helps the growing recipient exactly when $x<7$.
+Indeed the right neighbour is still gaining work, so
+§1.17.4 leaves only the left pair.
+
+**Two ways to compare.** Take $x=-15/2$ and $x=15/2$.
+At every Fourier key the initial magnitudes agree.
+The signs of help differ. Or take $x=7-h$ and $x=7+h$
+for any $0<h\le1/2$. Each starting coefficient is now
+within $h$ of its value at $x=7$. The first derivatives
+of help are $h$ and $-h$.
+
+#### 1.18.4. One interval for all the coasts
+
+Return to the effect $D$ of the marked left pair. There
+is a single $\delta>0$ for all coasts in §1.18.1.
+For any positive attained time $T$,
+$$
+   0<s<t<\min(T,\delta),\quad D(s)\le0
+      \quad\Longrightarrow\quad D(t)<D(s).
+$$
+
+**Bound the rate of change.** Put $M=20W_2$. On an
+attained interval $[0,t]$ with $t\le1/4$ let $B$ be the
+supremum of all vertical row magnitudes there. It is finite
+since the sum of velocity magnitudes is continuous. After
+heat decay each row starts with at most $M$ and receives
+at most $2Bt$ from its neighbours. Thus $B\le M+B/2$.
+
+Every fixed derivative of $D$ is now bounded uniformly.
+Indeed each differentiation uses only finitely many rows,
+one step farther out at most, with fixed coefficients and
+powers of $e^{-t}$. Each row is bounded by $2M$.
+Choose $K>0$ bounding $|2D'''+15D''|$ throughout.
+For $\delta=\min(1/4,1/(4K))$, §1.18.2 gives
+$$
+  2D''(t)+15D'(t)\le-1/4+Kt<0
+$$
+at the dates in the claim. All derivatives here may be
+taken from the right.
+
+**Follow the weighted slope.** The last inequality says
+$e^{15t/2}D'(t)$ is strictly decreasing. If it were
+nonnegative at $s$, then $D'$ would be positive before
+$s$, so $D(s)>D(0)=0$. It must therefore be negative at
+$s$ and remain negative afterwards within the interval.
+Integrating proves the claim.
+
+#### 1.18.5. Choose the crossing date
+
+Can we shorten this common interval until every coast
+keeps its opening sign? In §1.18.3 there is a $T>0$ such
+that **every** $t\in(0,T)$ occurs as the sole crossing
+in $(0,T)$ for some $6<x<7$. For that coast
+$$
+ \begin{array}{c|ccc}
+       s & 0<s<t & s=t & t<s<T \\ \hline
+       D(s) & >0 & 0 & <0 .
+ \end{array}
+$$
+The recipient grows on $(0,T]$. On $[0,T]$ the left work
+stays below $-2$, the right work above 11 and the gap
+above 6. In particular the donor is still giving up work
+as it ceases to help.
+
+**First fix the interval.** Start at $x=7$. Choose
+$0<U<\delta$ small enough for the growth and the three
+strict margins. By §1.17.10 the change $x-7$ at row $-2$
+with its opposite at row 2 leaves the growth unchanged
+and preserves the margins throughout $[0,U]$ for all
+$x$ sufficiently close to 7. Choose $6<l<7$ so this holds
+on $[l,7]$. By §1.18.3 choose $0<T\le U$ so that on
+$(0,T)$ the effect is positive for $l$ and negative for 7.
+
+**Now specify the date.** At that $t$ the effect depends
+continuously on $x$ by §1.17.10. Choose an intermediate
+$x$ making it zero. By §1.18.4 an earlier nonpositive
+value would make it strictly negative at $t$. The same
+step gives strict negativity after $t$. This proves all
+three entries.
+
+#### 1.18.6. Two ways to escape the test
+
+Keep the entire velocity history of the recipient in
+§1.18.3. Here are two global coasts with
+$$
+                 D(0)=D'(0)=D''(0)=0 .
+$$
+In each case the first nonzero derivative has order three.
+
+**Spend more.** Take $x=7$ in §1.18.3. Add $-9i$ at row
+$-3$ and $9i$ at row 3. The two work rates and the gap are
+unchanged. In §1.18.2 the term $-z$ now cancels the $-9$
+in the second derivative. Row $-3$ alone costs $9W_3>20W_2$.
+
+**Allow erasure to lengthen the input.** Stay within the
+original stock allowance. Take just five rows.
+$$
+ \begin{array}{c|rrrrr}
+ j & -2 & -1 & 0 & 1 & 2 \\ \hline
+ c_j & -9-\frac{17}8 i & 2 & 1 & -6+i & 9-\frac{31}8 i .
+ \end{array}
+$$
+The outer lengths are at most $37/4$ and $49/5$, and
+$|c_1|\le61/10$. With $9W_1\le W_2$ and $50W_0\le W_2$
+the sum fits under $20W_2$. Now $a=-2$, so $w_{-1}=-17/4$
+but $\Delta=-20$. The formulas for $D'$ and $D''$ in
+§1.18.2 again give zero.
+
+Both changes preserve every reflected sum. To check the
+third derivatives, differentiate the row equation once
+more in the product for $D$ as in §1.17.6. The two values,
+in order, are $-67$ and $-507/4$. Thus a test that looks
+only for a nonzero derivative through order two misses
+both departures.
+
+#### 1.18.7. Can another row always postpone the decision?
+
+Keep any finite allowance $M$ for $\sum_j W_j|c_j|$.
+Impose any further conditions on the launch coefficients
+that are closed under coordinatewise limits. For each
+sequence compute $d_n$ by differentiating the expression
+for $D$ at zero $n$ times with the row equations. On every
+actual coast these are the right derivatives.
+
+One of the following holds.
+
+- There are $N$ and $\varepsilon>0$ such that for every
+  allowed sequence some $n\le N$ has $|d_n|\ge\varepsilon$.
+- One allowed sequence has $d_n=0$ for **all** $n$.
+
+**Keep the whole allowance in the limit.** Each coefficient
+lies in the closed disk of radius $M/W_j$. In the compact
+product of these disks the stock condition is closed,
+since it bounds every finite partial sum. Intersect with
+the other closed conditions. Each $d_n$ is continuous there
+since it uses finitely many coefficients.
+
+If the first possibility fails, for each $N$ the closed
+set given by $|d_n|\le1/(N+1)$ for all $n\le N$ is
+nonempty. These sets decrease. A point in their intersection
+gives the second possibility.
+
+For the coasts of §1.18.1 we have $N=2$ and may take
+$\varepsilon=1/68$. If both $|d_1|$ and $|d_2|$ were smaller,
+then $2d_2+15d_1>-17/68$, contradicting §1.18.2.
+
+The compactness argument gives a sequence of coefficients
+in the second case. It allows infinite support. It gives
+no inference from vanishing derivatives to vanishing
+effect at positive times. With the same recipient history
+and a larger finite allowance, can one launch make every
+derivative vanish?
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
@@ -6932,6 +7202,57 @@ Doubling the wait multiplies each contribution by the sum of
 its two decay factors. That multiplier is smaller for the fast
 cosine. So the exact sums at one and two seconds determine both
 starting amplitudes. Use `run.close()` to return to the pool.
+
+### 2.5. Will a resting cell move?
+
+Two taps land eight cells to either side of a station. Move
+one tap two rows towards the near wall. After three ticks
+the station is still at rest. In the console of
+[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+compare moving the right tap with moving the left.
+
+~~~
+var taps = freeboard.toys.twoTaps
+var a = taps(0, 2), b = taps(2, 0)
+console.table(a.records)
+console.table(b.records)
+~~~
+
+The two tables agree. Each gives the depths of the two
+neighbours along the short side and the speeds of their
+upper and lower layers in that direction. We have lost
+which neighbour is which and which way each layer moves.
+
+**First the short side.** Tick four moves water along
+this axis first. Each neighbour has four possible pushes,
+one for each choice of signs in its layers. If the two
+lists share a value, the pushes can balance. The list below
+includes all sixteen pairs in both placements.
+
+~~~
+Math.min(...a.candidates.map(Math.abs))
+console.table([a.read(), b.read(), taps(0, 0).read()])
+~~~
+
+Across the 32 choices the smallest change in momentum
+per unit density and width has magnitude about
+$2.85\times10^{-6}$ m²/s. The first two trials give
+opposite signs in `momentum`. With the taps in line the
+two neighbours match and the change vanishes.
+
+**Then the long side.** Turn the current in one cell of
+the next row. Each trial starts from the same saved pool.
+The two layers turn together at fixed speed.
+
+~~~
+console.table([0.25, -0.25, -0.16592978342].map(x => a.read(x)))
+~~~
+
+The first sweep gives the same momentum each time. After
+the second sweep and mixing, the surface velocity in m/s can
+point either way.
+In the last trial `surface` is within $10^{-12}$ of zero.
+One tick later `next` is about $+0.00636$ m/s.
 
 ## 3. Methodology and replication
 

@@ -109,6 +109,12 @@ How many launches do you need to see those answers in order?
 Follow §1.17.10 from the last date to the first. In §1.17.11
 the necessary condition for losing help applies to any coast.
 
+§1.18 fixes a stock allowance. In §1.18.2 look for the sign
+the observations force and the sign they leave open. Then put down
+a date and ask where the effect is zero. Compare the order of choice
+in §§1.18.4–5. The two escapes in §1.18.6 preserve the whole velocity
+history of the recipient.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -118,7 +124,9 @@ gives their exact relation for the [fitted column](../examples/Water/README.md).
 The spill and the motion of the hoop are measurements in Freeboard.
 In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
 Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)
-explains what their two sums reveal.
+explains what their two sums reveal. In §2.5 the [two taps](../examples/freeboard/decision.mjs)
+test the [unsigned observations](../examples/Water/Face.lean) at the first
+sweep. Which measurements can still change by the end of the tick?
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -248,6 +256,9 @@ claims with their formal statements still requires reading both.
 | §1.17.6–8 A sign at any finite order | [Derivatives](../APulso/HelpOrders.lean), [next pair](../APulso/HelpEdge.lean), [phase](../APulso/HelpChoice.lean), [cost](../APulso/HelpCost.lean) | Use `Profile.fixed_centre` with `vary_norm` for the same initial magnitudes. In `small` the order and weights precede the scale, which precedes the sign. |
 | §1.17.9–10 One coast for each list | [Dependence](../APulso/HelpPath.lean), [gap](../APulso/HelpGap.lean), [interval](../APulso/HelpSigns.lean), [preparation](../APulso/HelpPhase.lean), [one earlier date](../APulso/HelpTurn.lean), [all the dates](../APulso/HelpDates.lean) | In `Profile.common_dates` choose the number of dates, then read the quantifiers. `Record` keeps the signs of work and the erasure gap throughout the interval. |
 | §1.17.11 Losing help | [Last visit](../APulso/LastLevel.lean), [necessary condition](../APulso/HelpLoss.lean), [crossing](../APulso/HelpDates.lean) | `loss_of_help` works on any attained unforced interval. `Record.between` uses it in the shear. |
+| §1.18.1–2 A decision at launch | [Derivatives](../APulso/ContactSeries.lean), [stock](../APulso/DecisionStock.lean), [estimate](../APulso/ContactDecision.lean), [actual coast](../APulso/DecisionCoast.lean) | Use `Recipient.centre` for the two reflected sums. `InWind.decision` bounds a signed combination. `InWind.donors` tests all possible donors. |
+| §1.18.3–5 Opposite signs and a common interval | [Five rows](../APulso/DecisionExamples.lean), [row bounds](../APulso/ContactBound.lean), [one interval](../APulso/ContactWindow.lean), [one date](../APulso/DecisionDate.lean) | Compare `choice_twins` with `choice_near`. In `no_return` the interval precedes the coast. In `choose_date` the date also precedes the coast. |
+| §1.18.6–7 Beyond the allowance | [Counterexamples](../APulso/DecisionExamples.lean), [compactness](../APulso/StockCompact.lean), [alternative](../APulso/ContactDecision.lean) | The examples `delayed` and `longer_input` agree with the reference history. `reading_alternative` concerns launch coefficients. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

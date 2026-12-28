@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 161](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=161)
+[Read page 168](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=168)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 162](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=162)
+[Read page 169](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=169)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 163](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=163)
+[Read page 170](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=170)
 
 ### A second column
 
@@ -62,7 +62,7 @@ the live pool at the same date?
 Before running the stroke, predict which of the two sums will be
 zero. What would you change in a control run?
 
-[Read page 164](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=164)
+[Read page 171](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=171)
 
 ### Two ordinary tiles
 
@@ -70,3 +70,18 @@ zero. What would you change in a control run?
 be worn.” Which measurement tests that inference? Could you use
 the two sums from the moving pool to recover a starting profile
 by the calculation at the end of the page?
+
+## §2.5
+
+Can you tell that the first sweep will start the water moving
+without knowing which way? What pair of entries in the two lists
+of possible pushes would defeat that prediction?
+
+[Read page 172](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=172)
+
+### A still surface
+
+A partner sees a surface speed of zero to the precision of the
+instrument at the end of tick four. They conclude that the pushes
+balanced. Which two readings would you show them? Can you decide
+what they will see at tick five just from the unsigned records?

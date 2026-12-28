@@ -41,7 +41,7 @@ One host can do this a pair at a time.
 | Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
 | Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
 | Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints in the solution separate. Try §1.12.8 unaided. |
-| Pool | §§2.1–4 | Keep the initial surface speed and the depth. Could both contributions shrink while the magnitude of their sum grows? Ask for a profile. Then try cancelling two opposite profiles. |
+| Pool | §§2.1–5 | Keep the initial surface speed and the depth. Could both contributions shrink while the magnitude of their sum grows? Ask for a profile. For the two taps, ask when the prediction first applies and what happens by the end of the tick. |
 
 Give one reader in each pair the other reader's exact sentence as
 a proposal to check. Leave its status open. If a proposed proof

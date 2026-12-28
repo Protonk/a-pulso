@@ -2,6 +2,7 @@ import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
 import Water.Surface
+import Water.Face
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -1201,6 +1202,73 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.loss_of_help
 #check APulso.Interference.Cosine.Profile.Record.between
 
+-- §1.18.1. What would a third coast have to do?
+#check APulso.Interference.Cosine.Recipient
+#check APulso.Interference.Cosine.Recipient.centre
+#check APulso.Interference.Cosine.InWind.growth
+#check APulso.Interference.Cosine.Profile.of_film
+#check APulso.Interference.Cosine.Stock
+#check APulso.Interference.Cosine.InWind.law
+#check APulso.Interference.Cosine.InWind.left
+#check APulso.Interference.Cosine.InWind.gap
+
+-- §1.18.2. A slope that must fall
+#check APulso.Interference.Cosine.Contact.Centre.budget
+#check APulso.Interference.Cosine.Contact.Centre.orders
+#check APulso.Interference.Cosine.Contact.price
+#check APulso.Interference.Cosine.Contact.order_rate
+#check APulso.Interference.Cosine.Contact.launch
+#check APulso.Interference.Cosine.InWind.decision
+#check APulso.Interference.Cosine.InWind.departure
+#check APulso.Interference.Cosine.InWind.test_and_work
+#check APulso.Interference.Cosine.InWind.donors
+
+-- §1.18.3. Neither direction is excluded
+#check APulso.Interference.Cosine.Profile.choice_rows
+#check APulso.Interference.Cosine.Profile.choice_global
+#check APulso.Interference.Cosine.Profile.choice_film
+#check APulso.Interference.Cosine.Profile.choice_recipient
+#check APulso.Interference.Cosine.Profile.choice_stock
+#check APulso.Interference.Cosine.Profile.choice_work
+#check APulso.Interference.Cosine.Profile.choice_gap
+#check APulso.Interference.Cosine.Profile.choice_balanced
+#check APulso.Interference.Cosine.Profile.choice_orders
+#check APulso.Interference.Cosine.Profile.choice_second
+#check APulso.Interference.Cosine.Profile.choice_opening
+#check APulso.Interference.Cosine.Profile.choice_twins
+#check APulso.Interference.Cosine.Profile.choice_near
+
+-- §1.18.4. One interval for all the coasts
+#check APulso.Interference.Cosine.Stock.single
+#check APulso.Interference.Cosine.InWind.short_bound
+#check APulso.Interference.Cosine.Contact.bound
+#check APulso.Interference.Cosine.Contact.window
+#check APulso.Interference.Cosine.Contact.falling
+#check APulso.Interference.Cosine.Contact.no_recovery
+#check APulso.Interference.Cosine.no_return
+
+-- §1.18.5. Choose the crossing date
+#check APulso.Interference.Cosine.Profile.edit_contact
+#check APulso.Interference.Cosine.Profile.choice_return
+#check APulso.Interference.Cosine.Profile.choose_date
+
+-- §1.18.6. Two ways to escape the test
+#check APulso.Interference.Cosine.Profile.delayed_same
+#check APulso.Interference.Cosine.Profile.delayed_orders
+#check APulso.Interference.Cosine.Profile.delayed_stock
+#check APulso.Interference.Cosine.Profile.longer_film
+#check APulso.Interference.Cosine.Profile.longer_rows
+#check APulso.Interference.Cosine.Profile.longer_stock
+#check APulso.Interference.Cosine.Profile.longer_orders
+
+-- §1.18.7. Can another row always postpone the decision?
+#check APulso.Interference.Cosine.InWind.threshold
+#check APulso.Interference.Cosine.stock_closed
+#check APulso.Interference.Cosine.stock_compact
+#check APulso.Interference.Cosine.compact_alternative
+#check APulso.Interference.Cosine.Contact.continuous_reading
+#check APulso.Interference.Cosine.reading_alternative
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
@@ -1224,3 +1292,10 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Surface.opposed_eq
 #check Water.Surface.opposed_equal
 #check Water.Surface.opposed_identifies
+
+-- §2.5. Will a resting cell move?
+-- The two taps and the transverse current are measured in examples/freeboard/decision.mjs.
+#check Water.stress
+#check Water.Face.normal_eq
+#check Water.Face.complete
+#check Water.Face.still_iff

@@ -719,3 +719,20 @@ The live sums are from two pairs at one time. The [reconstruction](../../example
 uses one isolated pair at two times. We arranged opposite initial
 profiles, identical fixed depths and two known, different rates.
 An equal initial sum of zero alone would not establish those conditions.
+
+## §2.5
+
+**Hint.** Which readings come before the sweep along the long side?
+Which come after it?
+
+One common value in the two lists allows equal pushes. Swapping
+sides reverses the sign of their difference. The first two runs
+have disjoint lists. The aligned taps give a control with matching
+lists.
+
+In the last trial the first sweep carries about $0.00153$ m²/s,
+yet the surface finishes within $10^{-12}$ m/s of zero. It moves
+at about $+0.00636$ m/s a tick later. Turning the current in the
+next row leaves the records unchanged. The settings $+0.25$ and
+$-0.25$ give opposite signs even at tick five. Compare the
+[three edited runs](../../examples/freeboard/decision.mjs).
