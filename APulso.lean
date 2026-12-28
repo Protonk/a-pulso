@@ -26,6 +26,7 @@ import APulso.DateScale
 import APulso.DecisionDate
 import APulso.DonorExample
 import APulso.DrawdownTail
+import APulso.EarlyRelease
 import APulso.EqualClasses
 import APulso.EraseReturn
 import APulso.ExactDates
@@ -90,6 +91,7 @@ import APulso.PointSpeed
 import APulso.Pointwise
 import APulso.ProductHistory
 import APulso.ProductRecovery
+import APulso.ProfileShape
 import APulso.QuietWork
 import APulso.RecipientWindow
 import APulso.Reciprocity
@@ -123,6 +125,7 @@ import APulso.ShearSigns
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
+import APulso.SwitchCost
 import APulso.TailRise
 import APulso.Terminal
 import APulso.ThreadHistory
