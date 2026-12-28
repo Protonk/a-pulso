@@ -56,7 +56,7 @@ function trial(dt, options) {
 
 // The clamp replaces exterior water with the unforced reference at each
 // tick. This measures sensitivity to that intervention, including its edge.
-for (const [dt, expectedLive, expectedClamp] of [[DT, 66.15, 55.86], [DT / 2, 60.47, 50.12]]) {
+for (const [dt, expectedLive, expectedClamp] of [[DT, 66.145, 55.819], [DT / 2, 60.445, 50.072]]) {
   const [live, clamped] = trial(dt, { radius: 1 });
   assert.ok(Math.abs(live - expectedLive) < 0.01);
   assert.ok(Math.abs(clamped - expectedClamp) < 0.01);
@@ -64,5 +64,5 @@ for (const [dt, expectedLive, expectedClamp] of [[DT, 66.15, 55.86], [DT / 2, 60
 const [live, wide] = trial(DT, { radius: 2 });
 assert.ok(Math.abs(wide - live) < 0.2);
 const [, delayed] = trial(DT, { radius: 1, delay: 0.4 });
-assert.ok(Math.abs(delayed - 56.08) < 0.01);
+assert.ok(Math.abs(delayed - 56.031) < 0.01);
 trial(DT, { radius: 1, length: 0 });

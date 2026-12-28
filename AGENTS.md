@@ -22,6 +22,11 @@ step to the next. For example, two transported tips can be joined by a
 stroke. Only the tips have trajectories. Keep that distinction in the
 renderer, the toys and the claims we make about them.
 
+Prefer to put a better supported equation into the ordinary pool. Use
+the toys to isolate its effects and keep controls for comparison. Check
+stability and the cost of sustained play. An unfamiliar response, or
+one we can hardly see, can be worth keeping for a person to try.
+
 ## JavaScript
 
 Keep the pool and its examples in one dialect of

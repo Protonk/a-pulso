@@ -10,6 +10,7 @@ import {
   massFlux,
   middle,
   normalFlux,
+  shearFace,
   shearFlux,
   surfaceVelocity,
   tangentFlux,
@@ -48,6 +49,9 @@ for (
   const speed = Math.max(waveSpeed(G, h, m / h, s / h), waveSpeed(G, H, M / H, S / H));
   const normal = normalFlux(G, speed, h, H, m, M, flux(m, s, m / h, s / h), flux(M, S, M / H, S / H));
   const shear = shearFlux(speed, m / h, M / H, s, S);
+  const left = Pool.normalStress(h, m, s), right = Pool.normalStress(H, M, S);
+  const fitted = normalFlux(G, speed, h, H, m, M, left.mean, right.mean);
+  const difference = shearFace(speed, s, S, left.contrast, right.contrast);
   for (const sign of [-1, 1]) {
     const u = (m + sign * s) / h, v = (M + sign * S) / H;
     const q = (h * u + H * v - speed * (H - h)) / 4;
@@ -55,6 +59,9 @@ for (
     const force = pressure + (h * u * u + H * v * v - speed * (H * v - h * u)) / 4;
     near(2 * q, massFlux(m, M, speed, h, H) + sign * middle(s, S));
     near(2 * force, normal + sign * shear);
+    const first = left.mean + sign * left.contrast, second = right.mean + sign * right.contrast;
+    assert.ok(first >= h * u * u && second >= H * v * v);
+    near(fitted + sign * difference, normalFlux(G, speed, h, H, h * u, H * v, first, second));
     near(tangentFlux(2 * q, h, H, 2 * h, -3 * H), q * (q > 0 ? 2 : -3));
   }
 }
@@ -71,6 +78,19 @@ function moments(h, a, b, t) {
 }
 const column = new Pool();
 for (const [i, h, a, b] of [[0, REST, 1, 0], [1, 0.75, 0.3, -0.9], [2, 1.4, 1, 3]]) {
+  // Integrate the squared profile separately in each half, before fitting it back.
+  const [m, s] = moments(h, a, b, 0);
+  const stress = Pool.normalStress(h, m, s), swapped = Pool.normalStress(h, m, -s);
+  near(stress.mean - swapped.mean, Math.PI ** 2 / 8 * (5 - 4 * Math.SQRT2) * m * s / h);
+  for (const sign of [1, -1]) {
+    let sum = 0;
+    const count = 8192;
+    for (let n = 0; n < count; n++) {
+      const z = Math.PI / 4 * ((1 - sign) / 2 + (n + 0.5) / count);
+      sum += (a * Math.cos(z) + b * Math.cos(3 * z)) ** 2;
+    }
+    near(stress.mean + sign * stress.contrast, h * sum / count, 1e-7);
+  }
   column.h[i] = h;
   [column.mx[i], column.sx[i]] = moments(h, a, b, 0);
   [column.my[i], column.sy[i]] = moments(h, b, a, 0);
@@ -181,16 +201,17 @@ function controls(pools) {
   assert.equal(kept.escaped + swapped.escaped, 0);
 
   const [a, b] = without;
-  while (a.time < 1.9) {
-    a.step();
-    b.step();
-    for (const key of ['h', 'mx', 'my']) {
-      assert.deepEqual(a[key], b[key]);
-    }
-  }
+  // A swap changes the fitted stress before viscosity gets a turn.
+  a.step();
+  b.step();
+  assert.deepEqual(a.h, b.h);
+  assert.ok(a.my.some((m, k) => Math.abs(m - b.my[k]) > 0.0005));
+  a.step();
+  b.step();
+  assert.ok(a.h.some((h, k) => Math.abs(h - b.h[k]) > 1e-5));
   assert.equal(a.escaped + b.escaped, 0);
   const spill = without.map(litres);
-  assert.ok(Math.abs(spill[0] - spill[1]) < 0.002 && spill[0] - spill[2] > 0.08);
+  assert.deepEqual(spill.map((v) => v.toFixed(3)), ['10.292', '11.877', '10.200']);
   console.log('Litres without mixing after release', spill.map((n) => n.toFixed(3)).join('  '));
 }
 
@@ -234,9 +255,9 @@ function experiment(kept, checkControls = false) {
 
 const a = experiment(release(5, 5, 1.35), true);
 assert.ok(a.profiles[1] > a.profiles[0] + 0.3);
-assert.ok(a.spill[0] > a.spill[1] + 0.5 && a.spill[1] > 6);
+assert.ok(a.spill[1] > a.spill[0] + 0.35 && a.spill[0] > 8);
 assert.ok(a.spill[0] > a.spill[2] + 0.05);
 
-// Both comparisons reverse on a slant.
+// Reflection increases the spill on a slant.
 const b = experiment(release(3, 4, 0.95));
 assert.ok(b.spill[1] > b.spill[0] + 0.04 && b.spill[2] > b.spill[0] + 0.08);

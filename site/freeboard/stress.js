@@ -2,21 +2,12 @@ import { DT, DX, NX, NY, Pool } from './fluid.js';
 import { REST } from './dimensions.js';
 import { amplitudes, collisionShift, contrastSquare, meanSquare } from './reading.js';
 import { strip } from './strip.js';
+import { flux } from '../motion.js';
 
-// Change just the normal stresses. The shared pressure, speed rule,
-// tangential donors, vertical exchange, mixing and spill stay in Pool.
-class Fitted extends Pool {
-  stresses = { mean: new Float64Array(NX * NY), contrast: new Float64Array(NX * NY) };
-  profileStress(grid, alongX) {
-    const m = alongX ? grid.mx : grid.my, s = alongX ? grid.sx : grid.sy;
-    const { mean, contrast } = this.stresses;
-    for (let k = 0; k < grid.h.length; k++) {
-      const h = grid.h[k];
-      const { a, b } = amplitudes(m[k] / h, s[k] / h);
-      mean[k] = h * meanSquare(a, b);
-      contrast[k] = h * contrastSquare(a, b);
-    }
-    return this.stresses;
+// Hold each half uniform during normal transport as a control.
+export class Slabs extends Pool {
+  static normalStress(h, m, s) {
+    return { mean: flux(m, s, m / h, s / h), contrast: 2 * s * (m / h) };
   }
 }
 
@@ -95,8 +86,8 @@ export function stress() {
     ticks,
     common,
     shift,
-    slabs: collision(Pool),
-    profile: collision(Fitted),
+    slabs: collision(Slabs),
+    profile: collision(Pool),
     refit: {
       fixed: strip(2, fitted, dt, ticks, { common, fit: twoSlabs }),
       local: strip(2, fitted, dt, ticks, { fit: twoSlabs }),
@@ -187,5 +178,5 @@ stress.returnStroke = function (delay = 1.35, divisor = 1) {
     const { mass, escaped, low, energy } = pool.inspect();
     return { litres: 1000 * escaped, cfl, low, energy, balance: mass + escaped - REST * DX * DX * NX * NY };
   }
-  return { delay, divisor, slabs: run(Pool), profile: run(Fitted) };
+  return { delay, divisor, slabs: run(Slabs), profile: run(Pool) };
 };

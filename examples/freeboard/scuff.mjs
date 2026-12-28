@@ -52,7 +52,7 @@ function alongWall(pool, row) {
   return { left, right, sum: left + right };
 }
 console.log('Surface velocity along the far wall at 2.5 s (mm/s)');
-for (const [row, expected] of [[j, 0.212], [j + 1, 0.008]]) {
+for (const [row, expected] of [[j, 0.194], [j + 1, 0.007]]) {
   const control = alongWall(smooth, row), actual = alongWall(worn, row);
   console.log('Row', row, 'smooth', control, 'worn', actual);
   assert.ok(Math.abs(control.sum) < 1e-9);
@@ -67,8 +67,8 @@ const copy = { h: left.h, m: -left.m, s: -left.s, mixing: right.mixing };
 const sum = (t) => coast(left, t).surface + coast(copy, t).surface;
 const first = sum(1), second = sum(2);
 assert.equal(sum(0), 0);
-assert.equal((1000 * first).toFixed(3), '0.422');
-assert.equal((1000 * second).toFixed(3), '-0.508');
+assert.equal((1000 * first).toFixed(3), '0.357');
+assert.equal((1000 * second).toFixed(3), '-0.536');
 const t = clock(left.mixing, 1, left.h), s = clock(copy.mixing, 1, copy.h);
 const slowSum = slow(t) + slow(s), fastSum = fast(t) + fast(s);
 const contribution = (second - fastSum * first) / (slowSum - fastSum);
@@ -81,5 +81,5 @@ for (const pool of [worn, smooth]) {
   while (pool.time < 3.5) {
     pool.step();
   }
-  assert.equal((1000 * pool.escaped).toFixed(3), '7.591');
+  assert.equal((1000 * pool.escaped).toFixed(3), '8.618');
 }

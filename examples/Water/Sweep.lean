@@ -1,4 +1,3 @@
-import Water.Face
 import Water.Touch
 import Water.Arrival
 
@@ -49,7 +48,7 @@ theorem layers (m s M S a h H : ℝ) :
   unfold massFlux middle
   constructor <;> ring
 
-/-- The same normal pressure and numerical speed act on both layers.
+/-- In the uniform-layer control the same normal pressure and numerical speed act on both layers.
 The shear part of the stress survives even at zero mean current. -/
 theorem momenta (g a h H m M s S : ℝ) (hh : 0 < h) (hH : 0 < H) :
     let x := flux m s (m/h) (s/h)
@@ -61,21 +60,11 @@ theorem momenta (g a h H m M s S : ℝ) (hh : 0 < h) (hH : 0 < H) :
   simp only [flux,normal,shear]
   constructor <;> field_simp <;> ring
 
-/-- The pool's live face reduces to the two-tap test at a resting receiver. -/
-theorem into_rest (g d h u v : ℝ) :
-    let m := h * middle u v
-    let s := h * middle u (-v)
-    let a := max (Real.sqrt (g*d)) (speed abs Real.sqrt g h (m/h) (s/h))
-    normal g a h d m 0 (flux m s (m/h) (s/h)) 0 = Face.normal g d h u v := by
-  simp only [Face.normal,normal,speed]
-  ring
-
 /-- Mirrored velocities seal each layer. The normal stress remains. -/
-theorem mirror (g a h m s : ℝ) :
+theorem mirror (g a h m s q : ℝ) :
     massFlux m (-m) a h h = 0 ∧ middle s (-s) = 0 ∧
-    normal g a h h m (-m) (flux m s (m/h) (s/h)) (flux (-m) (-s) (-m/h) (-s/h)) =
-      flux m s (m/h) (s/h) + g/2*(h*h) + a*m := by
-  simp only [massFlux,normal,middle,flux]
+    normal g a h h m (-m) q q = q + g/2*(h*h) + a*m := by
+  simp only [massFlux,normal,middle]
   refine ⟨?_,?_,?_⟩ <;> ring
 
 private theorem covers {g a h m s : ℝ} (hh : 0 < h)

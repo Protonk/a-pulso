@@ -211,11 +211,12 @@ for (const { delay, litres } of sweep) {
 }
 const atDelay = (delay) => sweep.find((run) => run.delay === delay);
 const hit = atDelay(1.35);
-assert.ok(hit.litres > 7 && hit.peak > CREST - REST);
+near(hit.litres, 8.618, 0.0005);
+assert.ok(hit.peak > CREST - REST);
 assert.equal(atDelay(0.75).litres, 0);
 assert.equal(atDelay(1.75).litres, 0);
 const dryEnergy = [0.75, 1.75].map((delay) => atDelay(delay).energy);
-assert.deepEqual(dryEnergy.map((energy) => energy.toFixed(3)), ['0.825', '1.529']);
+assert.deepEqual(dryEnergy.map((energy) => energy.toFixed(3)), ['0.826', '1.524']);
 console.log('Energy readings for the two dry trials at 3.5 s', dryEnergy);
 for (const delay of [0.75, 1.35, 1.75]) {
   const p = new World();

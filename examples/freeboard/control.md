@@ -26,8 +26,8 @@ console.log(p.asOfTick, p.receivedTick, p.proposed, p.low, p.high)
 console.log(lab.decodeTouch(p.record))
 ~~~
 
-The contrast at (91,49) at tick 6 was proposed to be −41.162 mm/s.
-At tick 7 the three depths give an interval inside [−39.998, −39.861]
+The contrast at (91,49) at tick 6 was proposed to be −41.183 mm/s.
+At tick 7 the three depths give an interval inside [−39.968, −39.831]
 mm/s for the value at tick 6. In the record, `still` is the forward
 strip at the other station (139,49).
 
@@ -58,27 +58,27 @@ reading for the **end of the release tick**.
 
 ~~~js
 const run = lab.spill()
-const row = run.readings.find(p => p.asOfTick === 275 &&
+const row = run.readings.find(p => p.asOfTick === 270 &&
   p.record.side === 3 && p.record.lane === 88)
 console.log(row, lab.decodeSpill(row.record))
 const leaner = lab.spill({signOnly: true})
 console.table(leaner.readings.filter(p => p.sign !== null))
 ~~~
 
-The packet starts on the motion clock at tick 274. The source mean is
-recorded at tick 275. Bin 85 receives the packet at tick 427. The
-interval [19.06, 99.10] mm/s covers the source contrast of +24.86 mm/s
-at 275. By 427 that contrast is −2.03 mm/s.
+The packet starts on the motion clock at tick 269. The source mean is
+recorded at tick 270. Bin 86 receives the packet at tick 416. The
+interval [19.49, 102.67] mm/s covers the source contrast of +21.04 mm/s
+at 270. By 416 that contrast is −4.65 mm/s.
 
 | Run | Packets | Interval excludes zero | Opposite at arrival | Sign with depths erased | Opposite at arrival |
 |---|---:|---:|---:|---:|---:|
-| Diagonal strokes, default | 292 | 24 | 21 | 19 | 16 |
-| Straight strokes, `{straight: true}` | 902 | 234 | 0 | 204 | 0 |
+| Diagonal strokes, default | 294 | 20 | 20 | 16 | 16 |
+| Straight strokes, `{straight: true}` | 916 | 228 | 0 | 188 | 0 |
 
 The straight strokes produce reflected pairs. Counts describe these
 particular runs. They are not independent samples. In the diagonal run
 the rule “take the sign opposite to the reported mean” succeeds on only
-146 of the 292 packets. A return of `null` leaves the sign undecided.
+152 of the 294 packets. A return of `null` leaves the sign undecided.
 
 ## Can a sign change back before the answer arrives?
 
@@ -99,12 +99,14 @@ rounding for the vertex buffer and $10^{-12}$ m/s for the mean.
 
 | Strokes | First resolved arrival | At this tick, opposite / same / undecided | At individual arrivals, opposite / same / undecided |
 |---|---:|---:|---:|
-| Diagonal | 382 | 24 / 0 / 0 | 19 / 3 / 2 |
-| Straight | 357 | 0 / 234 / 0 | 0 / 234 / 0 |
+| Diagonal, 0.95 s | 381 | 20 / 0 / 0 | 20 / 0 / 0 |
+| Diagonal, 0.94 s | 384 | 14 / 0 / 0 | 13 / 1 / 0 |
+| Straight | 354 | 0 / 228 / 0 | 0 / 222 / 6 |
 
-All the corresponding release ticks precede the snapshot. For lane 87
-on side 3 the packet certifies **positive** at 275. The snapshot says
-**negative** at 382. At 456 the packet lands and the current sign is
+All the corresponding release ticks precede the snapshot. Start the
+diagonal return 10 ms earlier than usual. For lane 88 on side 3 the
+packet certifies **positive** at 276. The snapshot says
+**negative** at 384. At 465 the packet lands and the current sign is
 **positive** again. An old sign can agree now even though it failed in
 between. Agreement at the sampled dates cannot establish persistence.
 

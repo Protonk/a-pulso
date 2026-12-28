@@ -11,17 +11,18 @@ in three adjacent rows, repeated across the width of the calculation.
 | Lower | 0 | 0 | −1 |
 
 Look at the middle immediately after the first transport. In the
-ordinary pool the two contributions to its mean momentum balance.
-Its *contrast* has changed. By the end of the first viscous step,
-its mean momentum is positive.
+ordinary pool the mean momentum is negative. In a control that holds
+each half uniform the pushes balance, but the *contrast* changes.
+After the first viscous step the pool still reads negative and the
+control reads positive.
 
 ## Two ways to average
 
 Freeboard fits $a\cos x+b\cos(3x)$ to the two half averages, measuring
 $x$ from the surface to the bed on $[0,\pi/2]$. It uses that profile
-for mixing. For normal transport it squares each half average.
-The [private branch](../../site/freeboard/stress.js) averages the square
-of the profile in each half instead. The difference in each is exactly
+for mixing and averages its square in each half for normal transport.
+The [control](../../site/freeboard/stress.js) squares the two averages.
+The difference in each half is exactly
 the within-half variance. Both calculations use Freeboard's two sweeps,
 speed rule, pressure, tangential donors and vertical exchange.
 
@@ -174,7 +175,7 @@ Repeat the [return stroke](README.md) with each transport rule.
 The gesture is the same. The current affects how hard the hand pushes.
 At 1.35 s delay the litres lost by 3.5 s are
 
-| Tick | Player | Fitted stresses |
+| Tick | Uniform halves | Player with fitted stresses |
 |---|---:|---:|
 | 1/120 s | 7.591 | 8.618 |
 | 1/240 s | 2.918 | 3.507 |
@@ -182,8 +183,7 @@ At 1.35 s delay the litres lost by 3.5 s are
 
 At 1/120 s both controls at 0.75 and 1.75 s stay dry. Water balances
 in these trials. The volumes are sensitive to the tick and remain
-unconverged. The existing speed limit controls the layer depths.
-We have no stability or accuracy guarantee for the modified momentum
-equation. Horizontal diffusion, projection onto two layers, the hand
-and the outlet all affect this comparison. The ordinary player keeps
-its existing transport rule.
+unconverged. The speed limit controls the layer depths. It gives
+no stability or accuracy guarantee for the momentum equation.
+Horizontal diffusion, projection onto two layers, the hand
+and the outlet all affect this comparison.

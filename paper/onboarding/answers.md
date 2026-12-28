@@ -617,10 +617,10 @@ run the following after the reader chooses a measurement.
 })
 ~~~
 
-The energy readings in the two dry trials are about $0.825$ and
-$1.529$. One difference suffices to rule out identical water.
-At $1.36$ seconds the loss is about $7.53$ litres, a little less
-than $7.59$ at $1.35$. That check establishes the comparison for
+The energy readings in the two dry trials are about $0.826$ and
+$1.524$. One difference suffices to rule out identical water.
+At $1.36$ seconds the loss is about $8.49$ litres, a little less
+than $8.62$ at $1.35$. That check establishes the comparison for
 one extra wait. The original three waits do not give a local
 maximum or a monotonicity law.
 
@@ -645,8 +645,8 @@ Times below are relative to release. Speeds are in rad/s.
 
 | Hold | Release | One tick ($1/120$ s) | $0.5$ s |
 | --- | ---: | ---: | ---: |
-| $0.25$ s | 0 | +0.034 | +0.300 |
-| $0.50$ s | 0 | +0.019 | +0.220 |
+| $0.25$ s | 0 | +0.034 | +0.308 |
+| $0.50$ s | 0 | +0.019 | +0.226 |
 
 Same initial water and bead positions, different times resisting
 stationary beads. The shorter hold gives the faster turn at both
@@ -680,27 +680,27 @@ the later readings.
 }
 ~~~
 
-Both start at about $-0.258$ m/s. The two-second readings are
-about $+0.073$ and $-0.215$ m/s. Each call uses a saved profile
+Both start at about $-0.282$ m/s. The two-second readings are
+about $+0.074$ and $-0.235$ m/s. Each call uses a saved profile
 in isolation. A claim about the live pool would need a measurement
 there, where water can move sideways and beads can exert forces.
 
 **Try a change.** Can the magnitude of the sum grow while both
 terms shrink? Take slow contribution $+1$ and fast contribution
-$-1.258$ so the same surface speed is seen initially. In this
+$-1.282$ so the same surface speed is seen initially. In this
 model both terms decay exponentially. When the slow factor has
 fallen to $1/2$ the fast factor is $1/512$.
-The new speed $1/2-1.258/512$ is larger in magnitude than
-$-0.258$. This example concerns the isolated profile.
+The new speed $1/2-1.282/512$ is larger in magnitude than
+$-0.282$. This example concerns the isolated profile.
 
-**When did the magnitude grow?** A profile from the workshop has
-slow and fast contributions $-0.300,+0.042$ m/s. The initial sum is
-$-0.258$. At two seconds the magnitude is smaller. Is that how
+**When did the magnitude grow?** Take a profile with
+slow and fast contributions $-0.324,+0.042$ m/s. The initial sum is
+$-0.282$. At two seconds the magnitude is smaller. Is that how
 it started? Try an observation before one second.
 
 ~~~js
 {
-  const slow = -0.300, fast = 0.042;
+  const slow = -0.324, fast = 0.042;
   const m = 2 * (slow - fast / 3) / Math.PI;
   const s = 2 * Math.SQRT2 * (slow + fast / 3) / Math.PI - m;
   const sample = { h: red.h, m, s };
@@ -711,13 +711,13 @@ it started? Try an observation before one second.
 }
 ~~~
 
-At the saved depth the readings in m/s are $-0.25800$, $-0.25907$,
-$-0.25534$, $-0.24177$. Both contributions shrank between the first
+At the saved depth the readings in m/s are $-0.28200$, $-0.28242$,
+$-0.27723$, $-0.26171$. Both contributions shrank between the first
 two measurements. Their sum grew in magnitude.
 
 For an analytic check, with slow rate $k>0$ the two terms are
 $a e^{-kt}$ and $b e^{-9kt}$. Their sum starts with derivative
-$-k(a+9b)=-0.078k$. A later reading on its own misses that initial
+$-k(a+9b)=-0.054k$. A later reading on its own misses that initial
 change. The [column formulas](../../examples/Water/Station.lean)
 recover the two contributions from the mean and half-difference
 used in the code. At a fixed depth those two numbers suffice for
@@ -732,7 +732,7 @@ The numerical replays of the original pool trials are also in
 **Hint.** Label each sum with a pair of locations and a time.
 Which of these change between the first two measurements?
 
-One row in, both tiles are ordinary. Their sum is $+0.008$ mm/s.
+One row in, both tiles are ordinary. Their sum is $+0.007$ mm/s.
 The columns have exchanged water with their neighbours during the
 stroke. Repeat with ordinary glaze everywhere, keeping the stroke
 and the observation time fixed. Both sums vanish to roundoff in
@@ -768,7 +768,7 @@ a fixed speed. Check the other component of velocity at distance eleven.
 At distance twelve, the tick count agrees and the elapsed time to
 the [first nonzero sample](../../examples/freeboard/arrival.mjs)
 falls by a factor of eight. The wait for 1 mm/s falls only from
-0.150 to about 0.128 seconds. The first trace is very small on the
+0.150 to 0.125 seconds. The first trace is very small on the
 finest clock. These times do not establish a physical propagation
 speed. At distance eleven, on tick eleven the left station has
 negative velocity along the strip while both transverse layer

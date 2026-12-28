@@ -134,7 +134,7 @@ for (const [i, row] of clocks.entries()) {
   }
   const first = y.findIndex((v) => v !== 0), threshold = y.findIndex((v) => Math.abs(v) >= 0.001);
   assert.equal(first, 12);
-  assert.equal(threshold, [18, 33, 63, 123][i]);
+  assert.equal(threshold, [18, 32, 62, 120][i]);
   assert.equal(p.time, 0.5);
   assert.equal(row.dt, p.tickSeconds);
   assert.equal(row.firstTick, first);

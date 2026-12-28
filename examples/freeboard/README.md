@@ -17,7 +17,7 @@ whether a wave reaches the wall are useful observations alongside the
 phone model and browser. Both links use the same water and touch controls.
 
 [A three-column collision](stress.md) compares the stresses in the
-ordinary pool with those obtained by carrying the fitted profile to a face.
+ordinary pool with a control that holds each half-column uniform.
 
 The optional [station experiment](station.md) uses the same solver.
 At a single cell we can replay a recording on a different current, or let
@@ -46,15 +46,15 @@ from the **start** of the first push. Each stroke alone stays inside.
 
 | Delay (s) | Peak above rest through 3.5 s (cm) | Escaped by 3.5 s (L) |
 | ---: | ---: | ---: |
-| 0.75 | 32.8 | 0 |
-| 0.85 | 32.8 | 0 |
-| 1.25 | 41.8 | 5.673 |
-| 1.35 | 43.6 | 7.591 |
-| 1.45 | 42.2 | 5.059 |
-| 1.75 | 32.8 | 0 |
+| 0.75 | 33.5 | 0 |
+| 0.85 | 33.5 | 0 |
+| 1.25 | 43.0 | 7.175 |
+| 1.35 | 44.4 | 8.618 |
+| 1.45 | 42.5 | 5.357 |
+| 1.75 | 33.5 | 0 |
 
 At 1.35 s the second push follows the returning crest. Water crosses
-the near wall while the rest of the wave reflects. By 10 s all 7.591 L
+the near wall while the rest of the wave reflects. By 10 s all 8.618 L
 have landed. The 0.75 s and 1.75 s runs stay dry outside through 10 s.
 The litre counts describe this discretization at this resolution.
 
@@ -89,9 +89,9 @@ There is no further push.
 
 | At release | Two-layer kinetic energy | Profile kinetic energy | Escaped by 3.5 s (L) |
 | --- | ---: | ---: | ---: |
-| Keep | 2.1554 | 2.3253 | 7.591 |
-| Swap | 2.1554 | 2.6730 | 6.745 |
-| Reflect | 2.1554 | 2.3253 | 7.492 |
+| Keep | 2.1567 | 2.3287 | 8.618 |
+| Swap | 2.1567 | 2.6728 | 8.979 |
+| Reflect | 2.1567 | 2.3287 | 8.521 |
 
 The two energy columns use unit density. The first assigns a constant
 velocity to each half. The second integrates the squared speed of the
@@ -99,20 +99,18 @@ two cosines through the depth, with the same factor of one half.
 
 **When does the difference first appear?** After the swap the mean
 momenta differ on the first tick, the heights on the second. The rim
-is still dry. Horizontal transport treats the layers symmetrically
-under a swap. Vertical mixing distinguishes the bed from the surface.
-With mixing disabled at release the original and swapped pools still
-agree in height and mean momentum at 1.9 s. They eventually spill 9.093
-and 9.094 L by 3.5 s. Overflow itself distinguishes the upper layer.
+is still dry. This remains true with vertical mixing disabled from
+release. The heights initially see the same total discharge, while
+the normal momentum flux already uses the mean square of the fitted
+current. [Interchanging the two halves](../Water/README.md#what-averaging-loses)
+usually changes that square. Without mixing the three pools spill
+10.292, 11.877 and 10.200 L respectively.
 
-Reflection can change horizontal momentum transport directly. For
-example, the flux depends on products of velocity components, even
-at fixed speed. The reflected pool spills 9.001 L with mixing disabled.
-
-**Which way does it go?** Try the same 0.32 s strokes from (3, 4) to
-(4, 1) and back, starting the return at 0.95 s. At 1.275 s the rim is
-dry. Both edits now *increase* the spill, from 2.457 L to 2.508 L
-for the swap and 2.549 L for the reflection.
+**Which way does it go?** Reflection reduces the spill in that trial.
+Try the same 0.32 s strokes from (3, 4) to (4, 1) and back, starting
+the return at 0.95 s. At 1.275 s the rim is dry. Both edits now
+*increase* the spill, from 2.644 L to 2.692 L for the swap and
+2.747 L for the reflection.
 
 These edits are experiments on the solver state. A hand on the screen
 cannot simply exchange the layers. The glints can also reveal differences
@@ -136,10 +134,10 @@ first two readings are root mean squares over the pool one second later.
 
 | $n$ | Upper current | Elevation from rest (mm) | Depth-mean speed (mm/s) | Response ratio |
 | ---: | --- | ---: | ---: | ---: |
-| 1 | Circulation | 0.031 | 5.674 | 0.1605 |
-| 1 | Gradient | 1.367 | 0.422 | 0.1151 |
-| 2 | Circulation | 0.039 | 5.228 | 0.1479 |
-| 2 | Gradient | 0.193 | 0.445 | 0.0205 |
+| 1 | Circulation | 0.047 | 5.675 | 0.1606 |
+| 1 | Gradient | 1.367 | 0.463 | 0.1152 |
+| 2 | Circulation | 0.060 | 5.222 | 0.1478 |
+| 2 | Gradient | 0.199 | 0.463 | 0.0212 |
 
 The ratio compares the later depth and mean velocity with the initial
 contrast. With resting depth $h_0$ and depth-mean velocity $U$, it is
@@ -160,19 +158,19 @@ rest to the original 1.35 s spill, then leave that rate fixed.
 
 | Position along pool (m) | Delay (s) | Two layers (L) | One current (L) |
 | ---: | ---: | ---: | ---: |
-| 5 | 1.25 | 5.673 | 5.449 |
-| 5 | 1.35 | 7.591 | 7.591 |
-| 5 | 1.45 | 5.059 | 5.124 |
-| 2.5 | 1.35 | 18.738 | 19.821 |
+| 5 | 1.25 | 7.175 | 6.349 |
+| 5 | 1.35 | 8.618 | 8.618 |
+| 5 | 1.45 | 5.357 | 5.885 |
+| 2.5 | 1.35 | 19.093 | 23.017 |
 
-One rate (0.15877 per second) captures much of the timing at the centre.
+One rate (0.12666 per second) captures much of the timing at the centre.
 Move the same gestures halfway to the end wall and the predictions
-differ by over a litre. The gestures agree across models. The hand
+differ by nearly four litres. The gestures agree across models. The hand
 responds to the water, so the delivered impulses can differ.
 
 The absolute amounts are sensitive to the numerical scheme. On the
 same 192 × 96 grid, running the central pair with physics ticks of
-1/120, 1/240 and 1/480 s gives 7.591, 2.918 and 1.605 L in the two-layer
+1/120, 1/240 and 1/480 s gives 8.618, 3.507 and 2.017 L in the two-layer
 pool. This changes both the input sampling and the fluid steps. Changing
 the display frame rate leaves the browser’s physics tick at 1/120 s.
 The comparisons above concern that discrete pool.
@@ -181,13 +179,13 @@ The comparisons above concern that discrete pool.
 
 Run `node examples/freeboard/crests.mjs`. Two strokes approach the
 centre from opposite sides and stop at 0.2 s. The two ridges part.
-On the back of one ridge at tick 67, cell (93,36) stands 9.81 cm above
+On the back of one ridge at tick 67, cell (93,36) stands 9.49 cm above
 rest. The height decreases towards positive $y$. The following signed
 components are in m/s along that axis.
 
 | Lower half | Upper half | Mean | Reconstructed surface |
 |---:|---:|---:|---:|
-| −0.461 | −0.066 | −0.264 | +0.267 |
+| −0.466 | −0.060 | −0.263 | +0.280 |
 
 The top runs downhill towards the middle while both layer averages
 point away. This measures horizontal motion on a changing graph. It
@@ -213,9 +211,9 @@ freeboard.inspect(93.5 * 10 / 192, 36.5 * 10 / 192)
 ~~~
 
 What does the picture leave out? At the highest cell at tick 43 the
-rise is 33.27 cm. Sample the drawn triangles at that same point. The
-original 48 × 24 mesh gives 31.25 cm, the current mesh 32.66 cm
-and a fixed 96 × 48 mesh 32.99 cm.
+rise is 33.61 cm. Sample the drawn triangles at that same point. The
+original 48 × 24 mesh gives 31.55 cm, the current mesh 33.00 cm
+and a fixed 96 × 48 mesh 33.33 cm.
 The same push in metres keeps the physics independent of the triangles
 used for picking.
 
@@ -238,7 +236,7 @@ energy lost.
 
 Run `node examples/freeboard/traces.mjs`. From tick 67 to 83, follow
 a tip of a bright fleck near (93,36) and the ridge on the same cross
-section. The ridge retreats from $y=1.79$ to $1.30$ m. Meanwhile the
+section. The ridge retreats from $y=1.78$ to $1.27$ m. Meanwhile the
 tip advances towards the middle. The height of the water at the tip
 drops by about 10 cm. The camera sees a combination of these motions.
 
@@ -268,8 +266,8 @@ $$
 [Surface.along](../Water/Surface.lean) gives the identity under the
 stated stepping rule. Rounding costs one centimetre across the trip,
 however many positions lie in between. The two rounded positions
-give +3 cm (1.91 to 1.94 m). The unrounded trip is +3.77 cm.
-With the means rounded to mm/s the integrated mean is −1.93 cm.
+give +4 cm (1.89 to 1.93 m). The unrounded trip is +4.03 cm.
+With the means rounded to mm/s the integrated mean is −1.945 cm.
 Even allowing for both meters, the integrated contrast along the path
 is positive. This reading combines a tracked mark with a mean meter.
 
@@ -286,7 +284,7 @@ two approaching strokes supplies the profiles at tick 67. Inside a disk
 of radius 45 cm around (93,36), replace the $y$ coefficients $(a,b,0)$ of
 the first, third and fifth cosines by $(a,8b/17,-15b/17)$. Each column
 keeps both layer averages and its integrated kinetic energy. At the centre
-the top goes from +0.267 to −0.454 m/s. The two branches receive the
+the top goes from +0.280 to −0.454 m/s. The two branches receive the
 same subsequent stroke from (4.2,2.4) to (5.7,1.5) in 0.2 s. Water affects
 the impulse delivered by that gesture.
 
@@ -295,9 +293,9 @@ original. The isolated reading uses the starting depth and no further input.
 
 | Program | Mean along $y$ (mm/s) | Rise (mm) |
 |---|---:|---:|
-| Isolated column | +18.590 | fixed depth |
-| Pool, `{push: false}` | +7.129 | +0.576 |
-| Pool, default stroke | +7.378 | +0.083 |
+| Isolated column | +18.959 | fixed depth |
+| Pool, `{push: false}` | +6.746 | +0.869 |
+| Pool, default stroke | +7.102 | +0.010 |
 
 The experiment carries one extra number $q$ per column. Its actual $y$
 profile has coefficients $(a,b+3q,5q)$ where $(a,b)$ reconstruct the two
@@ -321,9 +319,10 @@ supplies no energy balance for the extended system.
 - **Pool.** [fluid.js](../../site/freeboard/fluid.js) keeps depth, total
   horizontal momentum and the difference in momentum between the two
   halves of each column. The grid has 192 × 96 cells in a 10 × 5 m basin.
-  Each half transports momentum with its own velocity under a shared
-  hydrostatic head. Opposing currents can transport momentum even at
-  zero mean velocity. After a sweep, the thicker layer transfers its
+  The normal momentum flux uses the mean square of the fitted current
+  in each half under a shared hydrostatic head. Opposing currents can
+  transport momentum even at zero mean velocity.
+  After a sweep, the thicker layer transfers its
   surplus with its own velocity, restoring equal thickness. This follows
   the layer exchange idea of [Audusse, Bristeau, Perthame and Sainte-Marie](https://numdam.org/item/10.1051/m2an/2010036.pdf).
   The [face calculations](../Water/README.md#cross-a-face) use Rusanov

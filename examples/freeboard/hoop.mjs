@@ -119,14 +119,16 @@ for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
       near(red.h, p.height(red.x, red.y));
       near(red.surface, speeds[0]);
       near(red.contact, red.upper / Math.SQRT2 + (1 - 1 / Math.SQRT2) * red.lower);
-      near(coast(red, 0).a, Math.PI * (2 + Math.SQRT2) / 8 * red.contact);
+      const saved = coast(red, 0);
+      assert.deepEqual([red.h, saved.a, saved.b].map((v) => v.toFixed(3)), ['1.110', '0.201', '-0.482']);
+      near(saved.a, Math.PI * (2 + Math.SQRT2) / 8 * red.contact);
       assert.deepEqual([red.upper, red.lower, red.contact, ...speeds].map((v) => v.toFixed(3)), [
-        '0.038',
-        '0.399',
-        '0.144',
-        '-0.258',
-        '-0.022',
-        '0.073',
+        '0.036',
+        '0.424',
+        '0.150',
+        '-0.282',
+        '-0.029',
+        '0.074',
       ]);
       console.log('Surface at the red bead, then one and two seconds of mixing alone', speeds);
 
@@ -144,7 +146,7 @@ for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
   const a = advance(p, r, 1), b = advance(p, r, 59);
   assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
   if (!long) {
-    const expected = wait === 0.25 ? ['0.034', '0.300'] : ['0.019', '0.220'];
+    const expected = wait === 0.25 ? ['0.034', '0.308'] : ['0.019', '0.226'];
     assert.deepEqual([a.omega.toFixed(3), b.omega.toFixed(3)], expected);
   }
   console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
@@ -167,7 +169,7 @@ if (long) {
     }
     if ([1, 60, 120, 240].includes(i)) {
       console.log('After counterstroke, tick and speed', i, r.omega);
-      assert.equal(Math.sign(r.omega), i < 240 ? -1 : 1);
+      assert.equal(Math.sign(r.omega), i < 120 ? -1 : 1);
     }
   }
   console.log('First positive tick', first);

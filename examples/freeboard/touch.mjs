@@ -44,9 +44,9 @@ const runs = passive(1e-13);
 const first = compare(runs, runs[0].proposed);
 const [a, b] = first;
 assert.ok(a.high < b.low);
-assert.ok(a.missLow > 0.001051 && a.missHigh < 0.001154);
-assert.ok(b.missLow > 0.000862 && b.missHigh < 0.000959);
-assert.ok(a.bound < 0.000170 && b.bound < 0.000162);
+assert.ok(a.missLow > 0.001339 && a.missHigh < 0.001451);
+assert.ok(b.missLow > 0.001151 && b.missHigh < 0.001258);
+assert.ok(a.bound < 0.000186 && b.bound < 0.000177);
 // Put a round number in the gap. Restart at the original observation time.
 const mid = Math.round((a.high + b.low) * 5e4) / 1e5;
 assert.ok(a.high < mid && mid < b.low);
@@ -78,7 +78,7 @@ const probe = station(96, 32);
 const truth = runs.map((run) => probe.read(run.pool));
 const half = Math.abs(truth[0].s - truth[1].s) / 2;
 console.log('Half the separation (mm/s)', 1000 * half);
-assert.ok(half > 0.00009604);
+assert.ok(half > 0.00009437);
 const suffix = probe.record(fork(runs[0].pool), 30).events;
 for (const pair of [first, second]) {
   pair.forEach((t, i) => {

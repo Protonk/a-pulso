@@ -14,8 +14,9 @@ for (const push of [false, true]) {
     near(initial.gap[key], 0);
   }
   assert.ok(initial.original.surface > 0.26 && initial.alternative.surface < -0.45);
-  assert.ok(isolated > 0.018 && finish.gap.mean > 0.007 && finish.gap.mean < 0.008);
-  assert.ok(finish.gap.h > (push ? 0.00008 : 0.00057) && finish.gap.h < (push ? 0.00009 : 0.00058));
+  assert.ok(isolated > 0.018);
+  assert.ok(Math.abs(finish.gap.mean - (push ? 0.007102 : 0.006746)) < 1e-6);
+  assert.ok(Math.abs(finish.gap.h - (push ? 0.00000994 : 0.00086851)) < 1e-8);
   console.log({ push, isolated, live: finish.gap.mean, rise: finish.gap.h });
 }
 const first = fifth({ ticks: 1 });

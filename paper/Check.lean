@@ -1766,6 +1766,11 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Column.coast
 #check Water.column
 #check Water.local_coast
+#check Water.Stress.halves
+#check Water.Stress.cost
+#check Water.Stress.swap
+#check Water.Stress.swap_eq_iff
+#check Water.Stress.layers
 
 -- §2.4. One worn tile
 -- The pool comparison and isolated reconstruction are in examples/freeboard/scuff.mjs.
@@ -1776,7 +1781,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §2.5. Will a resting cell move?
 -- The two taps and the transverse current are measured in examples/freeboard/decision.mjs.
-#check Water.stress
+#check Water.Sweep.into_rest
 #check Water.Face.normal_eq
 #check Water.Face.complete
 #check Water.Face.still_iff

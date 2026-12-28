@@ -65,7 +65,7 @@ async function check() {
         });
         return [gl.getContextAttributes().antialias, gl.getError(), home === freeboard.pool, litres];
       }),
-      [false, 0, true, ['0.000', '7.591', '0.000']],
+      [false, 0, true, ['0.000', '8.618', '0.000']],
     );
     await visit('?toys');
     // The optical display is a console-only snapshot. Borrow it over a

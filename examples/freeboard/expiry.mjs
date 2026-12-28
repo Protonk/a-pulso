@@ -106,20 +106,25 @@ function trial(x, to, delay) {
 }
 
 const diagonal = trial(3, 4, 0.95);
-assert.deepEqual(diagonal.photo, [24, 0, 0]);
-assert.deepEqual(diagonal.now, [19, 3, 2]);
-const sample = diagonal.rows.find((r) => r.side === 3 && r.lane === 87 && r.asOfTick === 275);
+assert.deepEqual(diagonal.photo, [20, 0, 0]);
+assert.deepEqual(diagonal.now, [20, 0, 0]);
+
+// Bring the hand back 10 ms earlier. One sign changes back before its packet lands.
+const earlier = trial(3, 4, 0.94);
+assert.deepEqual(earlier.photo, [14, 0, 0]);
+assert.deepEqual(earlier.now, [13, 1, 0]);
+const sample = earlier.rows.find((r) => r.side === 3 && r.lane === 88 && r.asOfTick === 276);
 assert.deepEqual(sample, {
   side: 3,
-  lane: 87,
-  asOfTick: 275,
+  lane: 88,
+  asOfTick: 276,
   then: 1,
-  photoTick: 382,
+  photoTick: 384,
   photo: -1,
-  receivedTick: 456,
+  receivedTick: 465,
   now: 1,
 });
 console.log('A return', sample);
 const straight = trial(5, 5, 1.35);
 assert.equal(straight.photo[0], 0);
-assert.deepEqual(straight.now, [0, 234, 0]);
+assert.deepEqual(straight.now, [0, 222, 6]);

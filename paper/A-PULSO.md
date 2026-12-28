@@ -9663,9 +9663,11 @@ metres. Multiply by $1000$ to read it in litres.
 1000 * freeboard.toys.returnStroke(1.35, 3.5).pool.escaped
 ~~~
 
-The first replay gives about $7.6$ litres by then. With $0.75$ or
+The first replay gives about $8.6$ litres by then. With $0.75$ or
 $1.75$ in place of $1.35$ the reading is zero. Either stroke
-on its own also leaves the deck dry.
+on its own also leaves the deck dry. The volume depends on the
+size of the time step. At twice as many ticks per second the
+same return spills about $3.5$ litres.
 
 The hand made the same return stroke three times. What changed
 was the water it met. Can the water give back a push even when
@@ -9695,9 +9697,9 @@ the direction the motor drove it as forward. Each water reading
 gives the horizontal velocity along the tangent to the circle
 there. Positive means forward and negative means backward.
 
-At that spot the upper half of the water column averages $+0.038$ m/s
-(`red.upper`) and the lower half $+0.399$ m/s (`red.lower`).
-The reconstructed surface velocity is $-0.258$ m/s (`red.surface`).
+At that spot the upper half of the water column averages $+0.036$ m/s
+(`red.upper`) and the lower half $+0.424$ m/s (`red.lower`).
+The reconstructed surface velocity is $-0.282$ m/s (`red.surface`).
 
 Both halves are moving forward on average. The surface there
 runs back. Which way will the hoop turn when we release the
@@ -9709,11 +9711,11 @@ await h.advanceAsync(0.5)
 console.log(h.read().omega)
 ~~~
 
-From rest it has reached about $0.220$ radians per second
+From rest it has reached about $0.226$ radians per second
 **forward**. Now look back at `red.contact`, saved while the brake
 was on. At the centre of the red bead the drag rule combines
 about 71% of the upper reading and 29% of the lower. That gives
-$+0.144$ m/s at one point. To find the turn of the hoop, the
+$+0.150$ m/s at one point. To find the turn of the hoop, the
 pool uses the water throughout all eight patches under the beads.
 
 Use `h.close()` to put the hoop away. For comparison, let an
@@ -9749,13 +9751,13 @@ the same sample.
 [0, 1, 2].map(t => toys.coast(red, t).surface)
 ~~~
 
-The surface velocity along the circle starts at $-0.258$ metres
-per second. After one second it is $-0.022$. After two seconds
-it is $+0.073$. There was no further stroke.
+The surface velocity along the circle starts at $-0.282$ metres
+per second. After one second it is $-0.029$. After two seconds
+it is $+0.074$. There was no further stroke.
 
 Where did the turn come from? Look at `a` and `b` in
 `toys.coast(red, 0)`. These are the two contributions to the
-surface velocity, $+0.193$ and $-0.451$ metres per second.
+surface velocity, $+0.201$ and $-0.482$ metres per second.
 For any saved sample the initial `a` is $\pi(2+\sqrt2)/8$ times
 its `contact` reading. The two always agree in sign.
 
@@ -9773,9 +9775,14 @@ The Lean library supplies the pool with this unforced solution
 of the Navier–Stokes equations.
 
 Freeboard runs this motion briefly at each place and takes the
-two averages again. In the pool, waves and the beads also
-change the current. The two seconds above belong to the saved
+two averages again. The two seconds above belong to the saved
 column alone.
+
+The pool also uses the curve when water moves between cells.
+For momentum perpendicular to a shared face it averages the
+square of that velocity component in each half. Even where
+opposing currents average to zero, their squares can still
+contribute. The passage between cells is a numerical approximation.
 
 ### 2.4. One worn tile
 
@@ -9807,10 +9814,10 @@ function sum(j) {
 ~~~
 
 In the row crossing the scuff the two signed readings add to
-$+0.212$ mm/s. One row farther in, **both tiles are ordinary**.
-The sum there is still $+0.008$ mm/s. Water arriving at those
+$+0.194$ mm/s. One row farther in, **both tiles are ordinary**.
+The sum there is still $+0.007$ mm/s. Water arriving at those
 tiles has changed. With ordinary glaze throughout, both sums
-vanish to rounding precision. Both pools spill 7.591 litres by
+vanish to rounding precision. Both pools spill 8.618 litres by
 3.5 seconds.
 
 **Keep only the difference in mixing.** Give the second column
@@ -9826,7 +9833,7 @@ function together(t) {
 [0, 1, 2].map(together)
 ~~~
 
-The three sums in mm/s are $0$, $+0.422$ and $-0.508$. With equal
+The three sums in mm/s are $0$, $+0.357$ and $-0.536$. With equal
 rates the sum would always be zero, whatever the starting profile.
 With these two rates each cosine contributes to the mismatch.
 Doubling the wait multiplies each contribution by the sum of
@@ -9868,7 +9875,7 @@ console.table([a.read(), b.read(), taps(0, 0).read()])
 The first sweep reports `momentum`, the depth times the
 mean velocity along the short side. Among the 32 choices
 its smallest absolute value is about
-$2.85\times10^{-6}$ m²/s. The first two trials give
+$2.87\times10^{-6}$ m²/s. The first two trials give
 opposite signs. With the taps in line the
 two neighbours match and the change vanishes.
 
@@ -9878,7 +9885,7 @@ The two layers turn together at fixed speed. The number
 we supply is their velocity along the short side in m/s.
 
 ~~~
-console.table([0.25, -0.25, -0.16592978342].map(x => a.read(x)))
+console.table([0.25, -0.25, -0.16587825957].map(x => a.read(x)))
 ~~~
 
 The first sweep gives the same momentum each time. After
@@ -9943,7 +9950,7 @@ time falls from 0.100 to 0.0125 seconds. At the fastest
 clock this reading is about $-10^{-16}$ m/s, small
 enough to worry about rounding. Wait instead for a
 speed across the current of at least 1 mm/s.
-`thresholdSeconds` falls from 0.150 to about 0.128.
+`thresholdSeconds` falls from 0.150 to 0.125.
 Which wait would we notice in the pool?
 
 ### 2.7. Do the currents run together?

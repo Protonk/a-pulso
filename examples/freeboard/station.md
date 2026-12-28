@@ -38,10 +38,10 @@ console.table([a.tape.final, b.tape.final])
 ~~~
 
 Each stroke moves straight along $y$. A goes from 4 to 1 m at $x=5$ m
-in 0.32 s. B goes from 0.91 to 4.23 m at $x=4.60$ m in 0.25 s. These
+in 0.32 s. B goes from 0.919 to 4.233 m at $x=4.565$ m in 0.257 s. These
 were chosen for a close **local** match at 2.75 s. No impulse reaches
-the station directly. The depths differ by 8.4 micrometres, the mean
-vectors by 0.212 mm/s and the signed $y$ contrasts by 61.85 mm/s.
+the station directly. The depths differ by 0.805 micrometres, the mean
+vectors by 0.0146 mm/s and the signed $y$ contrasts by 61.62 mm/s.
 The surrounding water differs, as does the signed surface velocity.
 This pair supplies a question. To test the effect of the contrast we
 use two copies of A.
@@ -81,9 +81,9 @@ costs three times its negative-order size. `raw` adds these charges and
 reading assigns a lifetime to the free-surface pool.
 
 `run.before` and `run.replay` use the **same** half-second recording.
-Their discounted readings are 0.972428 and 0.969266. The difference
-is below `run.bound` (0.216228) by the common-program comparison.
-The charge on that suffix is 0.769144, below the fresh initial reading.
+Their discounted readings are 0.971881 and 0.968714. The difference
+is below `run.bound` (0.216170) by the common-program comparison.
+The charge on that suffix is 0.767776, below the fresh initial reading.
 The charge all the way from rest exceeds one. The bound on $Q$ says
 nothing about the size of a velocity change or about two different programs.
 
@@ -117,9 +117,9 @@ inputs. It does not identify the physical cause of each increment.
 
 | Radius (m) | Playback | Live | Means | Contrasts | Slope |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.10 | −6.607 | −1.285 | 1.126 | 4.196 | 0.815 |
-| 0.50 | −6.607 | −3.262 | 3.204 | 0.141 | 3.200 |
-| 1.00 | −6.607 | −3.565 | 3.106 | −0.064 | 3.331 |
+| 0.10 | −6.601 | −1.417 | 0.990 | 4.194 | 0.776 |
+| 0.50 | −6.601 | −3.136 | 3.308 | 0.157 | 2.755 |
+| 1.00 | −6.601 | −3.501 | 3.145 | −0.046 | 2.735 |
 
 Here the units are **mm/s** and the clock term is below 0.001 mm/s in
 magnitude. The last column is a competing measurement, excluded from
@@ -132,22 +132,22 @@ subtract. The resulting estimate misses much of the narrow edit.
 The same approximation predicts the fast component
 $r=s-(\sqrt{2}-1)m$ from rest. The hand leaves $r$ unchanged and mixing
 multiplies it by $e^{-9t}$ on the local clock. A’s slope estimate has
-1.03% relative root mean square error through 2.75 s here, and 28.14%
+1.82% relative root mean square error through 2.75 s here, and 27.61%
 at (96, 48) under the hand. `tape.slope.events` gives the competing
 list. It ignores advection, repartition, overflow and numerical diffusion.
 
 **Can we substitute the estimate?** Retain the measured terminal mean.
 Use the height prediction of $r$ to recover the missing contrast.
-For A the estimate gives 32.804 mm/s in place of 32.446 mm/s.
+For A the estimate gives 32.640 mm/s in place of 32.437 mm/s.
 
 ~~~js
 const guess = lab.play(a.tape.slope.estimate, run.original.events)
 console.table([run.before.Q, guess.Q, a.tape.slope.bound])
 ~~~
 
-The half-second payoff changes from 0.972428 to 0.972442.
+The half-second payoff changes from 0.971881 to 0.971889.
 `Water.Station.reconstruction_bound` gives a single bound on this
-substitution for **every** common program. Here it is 0.00120. This
+substitution for **every** common program. Here it is 0.000677. This
 is a retrospective assessment. Evaluating the bound requires the
 actual error in $r$, which the height record alone does not supply.
 
@@ -171,12 +171,12 @@ original stroke rerun on each grid, the
 
 | Grid | Mean increments | Contrast increments | Live minus playback |
 | ---: | ---: | ---: | ---: |
-| 192 × 96 | 1.363 | 4.078 | 5.441 |
-| 576 × 288 | 2.226 | 2.481 | 4.707 |
-| 960 × 480 | 2.716 | 1.761 | 4.477 |
+| 192 × 96 | 1.283 | 4.073 | 5.356 |
+| 576 × 288 | 1.733 | 2.482 | 4.215 |
+| 960 × 480 | 1.892 | 1.763 | 3.655 |
 
 The larger contributor switches. The 50 cm edit still gives the larger
-role to mean increments on every grid. The finest pool loses 13.29 mL
+role to mean increments on every grid. The finest pool loses 65.74 mL
 before the edit. All runs keep the same physical stroke and radius,
 but the water arriving at the edit changes with resolution. These are
 measurements on three meshes, with no inference to a limiting flow.
@@ -194,8 +194,8 @@ Start after the previous stroke ends. A second stroke travels 24 cm in
 receives those **same momentum increments**, then after each tick the
 water outside the disk is replaced by water from the branch without the
 second stroke. `test.reach` reports the greatest distance directly
-touched, 0.809 m here. After one second the mean changes by 66.155 mm/s
-live and 55.859 mm/s in the control. At 2 m the control gives 66.281 mm/s.
+touched, 0.809 m here. After one second the mean changes by 66.145 mm/s
+live and 55.819 mm/s in the control. At 2 m the control gives 66.270 mm/s.
 
 The replacement can add or remove water and momentum. It introduces
 an edge and is separate from spill accounting. Vary `delay` in seconds

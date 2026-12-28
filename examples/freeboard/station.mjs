@@ -24,7 +24,7 @@ for (const { pool, tape } of [a, b]) {
   assert.ok(replay(tape).cost > 1);
   const { final, slope } = tape;
   near(play(tape.initial, slope.events).r, slope.predicted);
-  assert.ok(slope.relativeError < 0.011);
+  assert.ok(slope.relativeError < 0.019);
   console.log(
     'Untouched cell, h m s r, relative slope error',
     final.h,
@@ -36,9 +36,9 @@ for (const { pool, tape } of [a, b]) {
 }
 const k = 163 + 48 * NX, x = (p) => p.mx[k] / p.h[k];
 const A = a.tape.final, B = b.tape.final;
-near(A.h, B.h, 0.000009);
-near(Math.hypot(x(a.pool) - x(b.pool), A.m - B.m), 0.0002115, 1e-7);
-near(A.s - B.s, 0.061847, 1e-6);
+near(A.h, B.h, 0.000001);
+near(Math.hypot(x(a.pool) - x(b.pool), A.m - B.m), 0.0000146, 1e-7);
+near(A.s - B.s, 0.061615, 1e-6);
 
 const under = trial(strokes.A, { probe: station(96, 48) }).tape;
 assert.ok(touches(under) > 0);
@@ -47,7 +47,7 @@ for (const e of under.events) {
     near(e.ds, tilt * e.dm);
   }
 }
-near(under.slope.relativeError, 0.281, 0.001);
+near(under.slope.relativeError, 0.276, 0.001);
 console.log('Under the hand, relative slope error', under.slope.relativeError);
 
 console.log('Hz  radius (m)  isolated, playback, live, clock, means, contrasts, slope (mm/s)');
@@ -77,18 +77,18 @@ for (const pool of [a.pool, trial(strokes.A, { dt: DT / 2 }).pool]) {
     }
     if (radius === 0.5) {
       assert.ok(d.means > 15 * d.contrasts && d.contrasts > 0);
-      near(d.means, d.slope, 0.00008);
+      near(d.means - d.slope, pool.tickSeconds === DT ? 0.000552 : 0.000509, 1e-6);
     }
     if (radius === 1 && pool.tickSeconds === DT) {
-      near(d.playback, -0.0066071, 1e-7);
-      near(d.live, -0.0035654, 1e-7);
-      near(before.raw, 0.769505, 1e-6);
-      near(before.Q, 0.972428, 1e-6);
-      near(edited.Q, 0.969266, 1e-6);
+      near(d.playback, -0.00660087, 1e-7);
+      near(d.live, -0.00350090, 1e-7);
+      near(before.raw, 0.768156, 1e-6);
+      near(before.Q, 0.971881, 1e-6);
+      near(edited.Q, 0.968714, 1e-6);
       const { slope } = a.tape;
       const substitute = play(slope.estimate, original.events);
-      near(slope.bound, 0.00119508, 1e-8);
-      near(substitute.Q, 0.972442, 1e-6);
+      near(slope.bound, 0.00067698, 1e-8);
+      near(substitute.Q, 0.971889, 1e-6);
       assert.ok(Math.abs(before.Q - substitute.Q) <= slope.bound);
       console.log(
         'Estimated contrast, payoff, common-program bound',

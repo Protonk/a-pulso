@@ -10,13 +10,14 @@ function observe(pool, k) {
   return { h, upper: Math.abs(m + s) / h, lower: Math.abs(m - s) / h };
 }
 
-// Water.Face.normal_eq. Only the inward sum requires the two signs.
+// Water.Face.normal_eq. Fit the profile anew for each choice of signs.
 function normalFluxes({ h, upper, lower }, depth) {
   const speed = Math.max(Math.sqrt(G * depth), Math.max(upper, lower) + Math.sqrt(G * h));
-  const fixed = h * (upper * upper + lower * lower) + G * (depth * depth + h * h);
-  return [upper + lower, upper - lower, -upper + lower, -upper - lower].map((sum) =>
-    (fixed + speed * h * sum) / 4
-  );
+  const pressure = G * (depth * depth + h * h) / 2;
+  return [[upper, lower], [upper, -lower], [-upper, lower], [-upper, -lower]].map(([u, v]) => {
+    const m = h * (u + v) / 2, s = h * (u - v) / 2;
+    return (Pool.normalStress(h, m, s).mean + pressure + speed * m) / 2;
+  });
 }
 
 export function twoTaps(left = 0, right = 2) {

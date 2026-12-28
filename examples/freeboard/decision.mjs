@@ -1,7 +1,8 @@
 // node examples/freeboard/decision.mjs
 // Can an observer predict that an x momentum will appear without knowing its sign?
 import assert from 'node:assert/strict';
-import { flux, middle } from '../../site/motion.js';
+import { middle, normalFlux } from '../../site/motion.js';
+import { amplitudes, meanSquare } from '../../site/freeboard/reading.js';
 import { DX, G, NX } from '../../site/freeboard/fluid.js';
 import { DT, fork, Pool, station, twoTaps } from '../../site/freeboard/toys.js';
 
@@ -33,12 +34,12 @@ function observe(pool) {
 // resting centre, both normal faces use this same expression from sweep().
 function choices({ h, upper, lower }, depth) {
   const speed = Math.max(Math.sqrt(G * depth), Math.max(upper, lower) + Math.sqrt(G * h));
-  const pressure = 0.5 * G * (depth * depth + h * h);
   const alternatives = [];
   for (const u of [upper, -upper]) {
     for (const v of [lower, -lower]) {
       const m = h * middle(u, v), s = h * middle(u, -v);
-      const normal = 0.5 * (flux(m, s, m / h, s / h) + pressure + speed * m);
+      const { a, b } = amplitudes(m / h, s / h);
+      const normal = normalFlux(G, speed, h, depth, m, 0, h * meanSquare(a, b), 0);
       alternatives.push({ h, m, s, normal });
     }
   }
@@ -112,7 +113,7 @@ assert.deepEqual(mirror.records, records);
 assert.deepEqual(mirror.candidates, original.candidates);
 assert.notDeepEqual(symmetric.records, records);
 const gap = checkCandidates(original, first);
-assert.ok(gap > 1.78e-5);
+assert.ok(Math.abs(DT / DX * gap - 2.874e-6) < 1e-10);
 assert.equal(checkCandidates(symmetric, control), 0);
 
 // Turn both layers of one cell in the next row at fixed speed. At the
@@ -139,6 +140,7 @@ for (let n = 0; n < 40; n++) {
   }
 }
 const x = middle(low, high), quiet = original.read(x);
+assert.ok(Math.abs(original.read(-0.16587825957).surface) < 1e-12);
 assert.equal(quiet.momentum, positive.momentum);
 assert.ok(Math.abs(quiet.surface) < 1e-12);
 assert.ok(Math.abs(quiet.next) > 0.006);

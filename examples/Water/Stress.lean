@@ -1,8 +1,8 @@
 import Water.Sweep
 import Water.Surface
 
-/-! Normal momentum crossing a face. The player squares two slab averages.
-The experiment averages the square of the profile fitted to those slabs.
+/-! Normal momentum crossing a face. The player averages the square
+of the fitted profile. The control squares two slab averages.
 The horizontal coupling is a discrete model in both cases. -/
 
 namespace Water.Stress
@@ -136,6 +136,30 @@ theorem cost (m s : ℝ) :
   unfold loss flux
   unfold u at x y ⊢
   constructor <;> linarith [z.1,z.2]
+
+/-- Interchanging the upper and lower averages fixes the uniform-layer
+stress. In the fitted column it changes the stress by a mixed term. -/
+theorem swap (m s : ℝ) :
+    let p := amplitudes m s
+    let q := amplitudes m (-s)
+    meanSquare p.1 p.2 - meanSquare q.1 q.2 = π^2/8 * (5 - 4*√2) * m*s := by
+  simp only [amplitudes,reconstruct,meanSquare,tilt]
+  ring_nf
+  rw [show (√2:ℝ)^3 = (√2)^2 * √2 by ring, sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+  ring
+
+/-- The fitted normal stress ignores a swap precisely for equal or
+opposite half-column velocities. -/
+theorem swap_eq_iff (m s : ℝ) :
+    let p := amplitudes m s
+    let q := amplitudes m (-s)
+    meanSquare p.1 p.2 = meanSquare q.1 q.2 ↔ m = 0 ∨ s = 0 := by
+  have coeff : 5 - 4*√2 ≠ (0:ℝ) := by
+    intro h
+    nlinarith [sq_sqrt (show (0:ℝ) ≤ 2 by norm_num)]
+  dsimp only
+  rw [← sub_eq_zero, swap]
+  simp [mul_eq_zero, coeff, pi_ne_zero]
 
 /-- Both parts of the correction enter before the conservative update.
 The face speed, pressure and momentum jump are held fixed. -/

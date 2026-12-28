@@ -44,16 +44,18 @@ point.
 
 ## Cross a face
 
-The horizontal step has its own assumptions. Freeboard replaces the
-vertical profile by two half-depth averages and uses a hydrostatic
-pressure. At a face, the two normal velocities are $(m+s)/h$ and
-$(m-s)/h$. [Sweep.lean](Sweep.lean) supplies the wave speed, normal
-momentum flux, shear flux and choice of donor for tangential momentum.
+The horizontal step uses a hydrostatic pressure. At a face, the two
+half-depth averages of normal velocity are $(m+s)/h$ and $(m-s)/h$.
+They determine the profile whose squared velocity carries normal
+momentum. [Sweep.lean](Sweep.lean) supplies the wave speed, normal
+flux and choice of donor for tangential momentum. [Stress.lean](Stress.lean)
+supplies the two mean squares and the flux of the contrast.
 The two sweeps use the same [conservative update](Touch.lean) for
 depth and all four momentum components.
 
-* `layers` and `momenta` recover the two separate layer fluxes from
-  their sum and difference. `tangent_eq` identifies each donor with
+* `Sweep.layers` and `Stress.layers` recover the two separate layer
+  fluxes from their sum and difference. `Sweep.momenta` treats the
+  uniform-layer control. `tangent_eq` identifies each donor with
   the incoming water used by the [arrival test](Arrival.lean).
 * `layers_positive` checks one cell with positive neighbouring depths.
   When both face speeds times $\Delta t/\Delta x$ are below one,
@@ -85,9 +87,14 @@ $$
 [Stress.halves](Stress.lean) integrates the squared velocity of
 `Column.profile`. `Stress.cost` gives the excess of $Q$ over
 $(m/h)^2+(s/h)^2$ as the average of the two within-half variances.
-The trial branch passes $hQ$ and $hR$ to the mean and contrast fluxes.
+The player passes $hQ$ and $hR$ to the mean and contrast fluxes.
 `Stress.layers` shows this acts separately on the two half-column
 stresses. The same slab momenta enter the numerical damping.
+Interchange the two half averages. By `Stress.swap` the original
+minus the swapped normal stress is $\pi^2(5-4\sqrt2)ms/(8h)$.
+It vanishes exactly when $m$ or $s$ is zero (`Stress.swap_eq_iff`).
+At a resting receiver [Face.complete](Face.lean) enumerates the four
+possible pushes for two unsigned layer readings.
 
 [Collision.opposite](Collision.lean) gives two preparations with opposite
 first transfers at a common face speed. `Collision.indistinguishable`

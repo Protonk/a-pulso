@@ -37,10 +37,10 @@ agreement to first order while increasing the contrast gap, then corrected
 the residual mismatch. Reproduction needs only the chords.
 
 From the heights through tick 128 the slope calculation gives the same
-proposal in both runs, about −225.058 mm/s. After the tests we can audit
+proposal in both runs, about −230.433 mm/s. After the tests we can audit
 the hidden values with `pair.map(p => lab.station(96, 32).read(p.pool).s)`.
-They differ by 0.192088 mm/s. Any one interval covering both must have
-radius at least 0.09604 mm/s. This obstruction concerns this rounded
+They differ by 0.188750 mm/s. Any one interval covering both must have
+radius at least 0.09437 mm/s. This obstruction concerns this rounded
 record, with these sensors. A reader with the full inputs could replay.
 
 ## What can the water add?

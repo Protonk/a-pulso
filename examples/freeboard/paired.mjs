@@ -12,7 +12,7 @@ assert.equal(trial.receivedTick, 7);
 assert.throws(() => paired({ x: 5, endY: 2.3 }), /separate/);
 assert.doesNotThrow(() => paired({ x: 4.75, endY: 2.3 }));
 assert.ok(trial.gap < -trial.record.riseError);
-assert.ok(trial.missLow > 0.00116 && trial.missHigh < 0.00131);
+assert.ok(trial.missLow > 0.001215 && trial.missHigh < 0.001352);
 assert.ok(trial.bound < 0.000227);
 assert.deepEqual(decodeTouch(JSON.parse(JSON.stringify(trial.record))), {
   gap: trial.gap,

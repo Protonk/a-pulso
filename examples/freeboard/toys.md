@@ -99,7 +99,7 @@ to replace the current in just the next row at column 97. Both layers
 turn towards the station at a fixed speed of $\sqrt{1/8}$ m/s.
 
 ~~~js
-console.table([0.25, -0.25, -0.16592978342].map(x => pair.read(x)))
+console.table([0.25, -0.25, -0.16587825957].map(x => pair.read(x)))
 const preview = toys.show(pair.snapshot(-0.25))
 preview.close()
 ~~~
@@ -116,9 +116,9 @@ to put each assignment into the solver and find the cancellation.
 
 ## What crosses the face?
 
-Two neighbours push into a resting column. The ordinary player and
-a private branch read the same layer averages. The branch integrates
-the square of the fitted current in each half.
+Two neighbours push into a resting column. The player (`profile`)
+integrates the square of the fitted current in each half. Compare
+it with a control (`slabs`) that squares each half's average.
 
 ~~~js
 const stress = freeboard.toys.stress
@@ -212,10 +212,10 @@ along y. `thresholdSeconds` records the first sample to reach it.
 
 | Ticks/s | First nonzero (s) | First speed ≥ 1 mm/s (s) | Final y (m/s) |
 |---:|---:|---:|---:|
-| 120 | 0.1000 | 0.150000 | −0.005623 |
-| 240 | 0.0500 | 0.137500 | −0.005177 |
-| 480 | 0.0250 | 0.131250 | −0.005052 |
-| 960 | 0.0125 | 0.128125 | −0.005008 |
+| 120 | 0.1000 | 0.150000 | −0.005909 |
+| 240 | 0.0500 | 0.133333 | −0.005362 |
+| 480 | 0.0250 | 0.129167 | −0.005205 |
+| 960 | 0.0125 | 0.125000 | −0.005147 |
 
 The first nonzero reading at 960 ticks/s is about −1.1 × 10⁻¹⁶ m/s.
 Rounding can affect the first nonzero tick. The four trials give
@@ -353,19 +353,19 @@ wheel.close()
 The brake takes the rotor to zero instantly. At release the only way
 it can start turning again is through the water. The answer depends
 on how long the beads obstructed the current. With the half-second
-stop above, the speed half a second after release is about 0.220 rad/s.
+stop above, the speed half a second after release is about 0.226 rad/s.
 
 Each sample includes the depth `h`, mean `m` and half-difference `s`
 of the two layer velocities, so it can go straight into `toys.coast`.
 At the red bead, `red.contact` gives the velocity the drag rule
 would use at the centre of its patch. With the brake still on,
-it reads +0.144 m/s. The surface there runs the other way.
+it reads +0.150 m/s. The surface there runs the other way.
 Compare `toys.coast(red, 0).a` with `red.contact`. In this fit
 they always have the same sign.
 
 The three calls start from the same red bead sample. Holding the depth
 fixed and letting just that profile mix gives surface velocities of
-−0.258, −0.022 and +0.073 m/s. The hoop and pool stay paused during
+−0.282, −0.029 and +0.074 m/s. The hoop and pool stay paused during
 this calculation. The next `wheel.advance` continues from the stopped
 hoop with all eight beads in that same water.
 
@@ -381,8 +381,8 @@ in each group gives the following velocities in m/s.
 
 | Location | Mean | Upper | Lower | Reconstructed surface |
 |---|---:|---:|---:|---:|
-| Bead centres | +0.252 | +0.075 | +0.429 | −0.230 |
-| Midpoints of the arcs | +0.635 | +0.761 | +0.509 | +0.693 |
+| Bead centres | +0.265 | +0.073 | +0.457 | −0.254 |
+| Midpoints of the arcs | +0.646 | +0.775 | +0.517 | +0.707 |
 
 The surface runs backwards at the stopped beads on average, even
 with both layer averages pointing forwards. The drag samples a
@@ -432,7 +432,7 @@ the order hold after half a second of free motion?
 Both hoops start their free motion at zero speed and the same angle.
 The water has spent different times pushing against stationary beads.
 The shorter hold gives about 0.034 versus 0.019 rad/s on the first
-tick and 0.300 versus 0.220 rad/s after 60 ticks. Try another pair of
+tick and 0.308 versus 0.226 rad/s after 60 ticks. Try another pair of
 holds. Does the ordering persist?
 
 ### Reverse the motor
@@ -447,30 +447,32 @@ back.reverse()
 back.advance(.5)
 back.lock()
 back.free()
-back.advance(1)
+back.advance(.5)
+back.read().omega
+back.advance(.5)
 back.read().omega
 back.advance(1)
 back.read().omega
 back.close()
 ~~~
 
-At one second it turns backwards at −0.00765 rad/s. At two seconds
-it turns forwards at +0.03549 rad/s. The first positive tick in this
-run is 138 after release. These are numerical observations on this grid.
+At half a second it turns backwards at −0.04685 rad/s. At one second
+it turns forwards at +0.00428 rad/s and at two seconds it reaches
++0.04747 rad/s. The first positive tick in this run is 103 after release. These are numerical observations on this grid.
 
 Run `node examples/freeboard/hoop.mjs --laps` for the whole series.
 The default drive makes a turn in six seconds. The mean torque per unit
-density drops from 6.665 on the first turn to 5.229 on the tenth. Most
+density drops from 6.634 on the first turn to 5.104 on the tenth. Most
 of the drop happens by the second turn. After ten laps the following
 speeds are measured half a second after release.
 
 | Previous restraint | Angular speed (rad/s) |
 |---|---:|
-| Let go at full speed | 0.647 |
-| Stop, release immediately | 0.519 |
-| Hold 0.5 s | 0.222 |
-| Hold 1 s | 0.150 |
-| Hold 4 s | 0.034 |
+| Let go at full speed | 0.655 |
+| Stop, release immediately | 0.527 |
+| Hold 0.5 s | 0.231 |
+| Hold 1 s | 0.158 |
+| Hold 4 s | 0.036 |
 | Hold 8 s | 0.011 |
 
 ### Controls and units

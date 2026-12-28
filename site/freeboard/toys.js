@@ -18,7 +18,7 @@ export { exterior } from './exterior.js';
 
 export const strokes = Object.freeze({
   A: Object.freeze([5, 4, 1, 0.32]),
-  B: Object.freeze([4.60, 0.91, 4.23, 0.25]),
+  B: Object.freeze([4.565, 0.919, 4.233, 0.257]),
 });
 
 // One straight stroke from rest. Times are rounded to the nearest tick
