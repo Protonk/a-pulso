@@ -1,5 +1,6 @@
 import { CREST, L, REST } from './dimensions.js';
 import {
+  bilinear,
   clock,
   contactBlend,
   crossWeight,
@@ -37,6 +38,17 @@ export const outward = (side) => side === 0 || side === 3 ? -1 : 1;
 export const rimCell = (side, lane) => firstCell[side] + lane * (isEndWall(side) ? NX : 1);
 
 const array = () => new Float64Array(size);
+
+// The four columns surrounding a sample, clamped at the wall.
+export function stencil(x, y) {
+  const a = max(0, min(NX - 1, x / DX - 0.5)), b = max(0, min(NY - 1, y / DX - 0.5));
+  const i = min(floor(a), NX - 2), j = min(floor(b), NY - 2);
+  return { k: i + NX * j, s: a - i, t: b - j };
+}
+
+export function interpolate(h, { k, s, t }) {
+  return bilinear(s, t, h[k], h[k + 1], h[k + NX], h[k + NX + 1]);
+}
 
 // Fixed physics ticks. Drop excess wall time after a long interruption.
 export function advance(elapsed, seconds, tick) {
@@ -425,10 +437,7 @@ export class Pool {
     return this.sample(this.h, x, y);
   }
   sample(h, x, y) {
-    const a = max(0, min(NX - 1, x / DX - 0.5)), b = max(0, min(NY - 1, y / DX - 0.5));
-    const i = min(floor(a), NX - 2), j = min(floor(b), NY - 2);
-    const k = i + NX * j, s = a - i, t = b - j;
-    return (1 - t) * ((1 - s) * h[k] + s * h[k + 1]) + t * ((1 - s) * h[k + NX] + s * h[k + NX + 1]);
+    return interpolate(h, stencil(x, y));
   }
   step(observer) {
     const alongX = this.tick % 2 === 1;

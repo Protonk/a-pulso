@@ -172,11 +172,11 @@ function tick(session) {
   if (run !== session) {
     return;
   }
-  pool.step();
+  pool.step(session.traces);
   if (run !== session) {
     return;
   }
-  session.traces.advance(pool);
+  session.traces.illuminate(pool);
   hooks?.afterStep?.(pool);
   if (run === session && session.hint && pool.hand.totalImpulse > 0) {
     session.hint = false;

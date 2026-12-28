@@ -1,6 +1,5 @@
 import { makeHoop } from './hoop.js';
 import { L, W } from './dimensions.js';
-import { move } from './traces.js';
 import { random } from './model.js';
 
 // Faceted caps with a bright crown. Material 0 uses the supplied RGB.
@@ -68,6 +67,7 @@ export function beadsToy({ specks = 140, ...options } = {}) {
   }
   const keys = { KeyP: controls.power, KeyF: controls.free, KeyL: controls.lock, KeyR: controls.reverse };
   return {
+    drifters: particles,
     readOnly: ['read', 'centres', 'sample', 'specks'],
     controls: {
       ...controls,
@@ -75,18 +75,9 @@ export function beadsToy({ specks = 140, ...options } = {}) {
       sample: (offset) => sample(water, offset),
       specks: () => particles.map((particle) => ({ ...particle })),
     },
-    beforeStep(pool) {
-      water = pool;
-      couple(pool);
-    },
+    beforeStep: couple,
     afterStep(pool) {
-      let survivors = 0;
-      for (const particle of particles) {
-        if (move(pool, particle)) {
-          particles[survivors++] = particle;
-        }
-      }
-      particles.length = survivors;
+      water = pool;
     },
     key(code) {
       if (!Object.hasOwn(keys, code)) {

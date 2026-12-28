@@ -145,6 +145,12 @@ export function workshop(host) {
         throw new TypeError('Expected toy hooks');
       }
       run.hooks = wrapHooks(hooks);
+      if ('drifters' in hooks) {
+        if (!Array.isArray(hooks.drifters)) {
+          throw new TypeError('Supply a list of points to follow on the surface');
+        }
+        run.traces.drifters = hooks.drifters;
+      }
       attachControls(hooks);
       initialMesh = host.geometry(run);
     } catch (e) {

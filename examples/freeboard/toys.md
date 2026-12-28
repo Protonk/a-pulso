@@ -551,6 +551,10 @@ gauge.loads().length
   paused, a key or control can update the mesh on the next frame.
   `handle.advance(0)` redraws immediately. Return true from `key`
   to consume a shortcut. Editable fields keep their keys.
+- To follow the same surface current as the bright flecks, return a
+  `drifters` array of private, mutable `{ x, y }` points in metres.
+  The player moves them on each accepted substep and removes points
+  that leave the water. The hoop uses this for its pink specks.
 - The functions in `controls` become methods on the active handle.
   List pure accessors in `readOnly` to use them after close or failure.
   The hoop keeps `read`, `centres`, `specks` and `sample`. Calling

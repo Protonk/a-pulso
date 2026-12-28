@@ -2,18 +2,90 @@
 // Follow a real mark in the two-stroke collision. Use rounded positions
 // and means for the reading. Keep the full state for a separate audit.
 import assert from 'node:assert/strict';
-import { DT, DX, NX, Pool } from '../../site/freeboard/fluid.js';
+import { DT, DX, mixingAt, NX, Pool, scuff } from '../../site/freeboard/fluid.js';
+import { fork } from '../../site/freeboard/station.js';
 import { Traces } from '../../site/freeboard/traces.js';
-import { surfaceVelocity } from '../../site/motion.js';
+import { fastMean, slowMean, surfaceVelocity } from '../../site/motion.js';
 import { REST } from '../../site/freeboard/dimensions.js';
+
+// A current reverses three quarters of the way through the tick. Its
+// final sign gives the wrong direction of travel. An orthogonal current
+// forces substeps without changing this uniform part of the pool.
+for (const mean of [slowMean, fastMean]) {
+  assert.equal(mean(0), 1);
+  assert.equal(mean(1e-20), 1);
+}
+for (const speed of [0, 3]) {
+  const pool = new Pool(), light = new Traces();
+  const tau = 0.09 * DT, a = -1, b = Math.exp(6 * tau);
+  const first = a * 2 / Math.PI, third = b * 2 / (3 * Math.PI);
+  pool.mx.fill(speed * REST);
+  pool.my.fill(REST * (first - third));
+  pool.sy.fill(REST * ((Math.SQRT2 - 1) * first + (Math.SQRT2 + 1) * third));
+  const tip = { x: 5, y: 2.5 };
+  light.marks.push({ age: 0, life: 1, a: tip, b: { ...tip } });
+  light.drifters.push({ ...tip });
+  const bare = fork(pool);
+  bare.step();
+  pool.step(light);
+  for (const field of ['h', 'mx', 'my', 'sx', 'sy']) {
+    assert.deepEqual(pool[field], bare[field]);
+  }
+  assert.equal(pool.dt < DT, speed > 0);
+  const k = 96 + NX * 48;
+  const final = surfaceVelocity(pool.my[k], pool.sy[k]) / pool.h[k];
+  const integral = (a * (1 - Math.exp(-tau)) + b * (1 - Math.exp(-9 * tau)) / 9) / 0.09;
+  assert.ok(final < 0 && tip.y > 2.5);
+  assert.ok(Math.abs(tip.y - 2.5 - integral) < 1e-13);
+  assert.ok(Math.abs(light.marks[0].age - DT) < 1e-15);
+  assert.deepEqual(light.marks[0].b, tip);
+  assert.deepEqual(light.drifters[0], tip);
+}
+
+// Audit the moving tip with three-point Gauss quadrature of each
+// surrounding column's mean and contrast over its local clock.
+function meter(pool, x, y, dt) {
+  const i = x / DX - 0.5, j = y / DX - 0.5;
+  const node = Math.sqrt(3 / 5) / 2;
+  let mean = 0, contrast = 0;
+  for (const a of [Math.floor(i), Math.floor(i) + 1]) {
+    for (const b of [Math.floor(j), Math.floor(j) + 1]) {
+      const k = a + b * NX;
+      const weight = (1 - Math.abs(i - a)) * (1 - Math.abs(j - b)) / pool.height(x, y);
+      const m = pool.my[k], s = pool.sy[k];
+      const third = (s - (Math.SQRT2 - 1) * m) / (2 * Math.SQRT2);
+      for (const [r, w] of [[0.5 - node, 5 / 18], [0.5, 8 / 18], [0.5 + node, 5 / 18]]) {
+        const t = mixingAt(k) * dt * r / pool.h[k] ** 2;
+        const u = (m + third) * Math.exp(-t), v = third * Math.exp(-9 * t);
+        mean += w * weight * (u - v);
+        contrast += w * weight * ((Math.SQRT2 - 1) * u + (Math.SQRT2 + 1) * v);
+      }
+    }
+  }
+  return { mean, contrast };
+}
+
+// One footprint straddles the worn tile. Each column runs on its own clock.
+{
+  const pool = new Pool(), light = new Traces();
+  pool.my.fill(0.4);
+  pool.sy.fill(-0.8);
+  const { x, y } = scuff;
+  const halfway = { x: x + DX / 2, y }, next = { x: x + DX, y };
+  light.drifters.push(halfway, next);
+  const { mean, contrast } = meter(pool, halfway.x, y, DT);
+  light.afterSpill(pool, DT);
+  assert.ok(Math.abs(halfway.y - y - DT * surfaceVelocity(mean, contrast)) < 1e-13);
+  assert.ok(halfway.y > next.y);
+}
 
 const p = new Pool(), traces = new Traces();
 const x = 93.5 * DX, y = 36.5 * DX;
 const cm = (z) => Math.round(z * 100) / 100;
 const mm = (z) => Math.round(z * 1000) / 1000;
-const advance = () => {
-  p.step();
-  traces.advance(p);
+const advance = (observer = traces) => {
+  p.step(observer);
+  traces.illuminate(p);
 };
 const through = (n) => {
   while (p.tick < n) {
@@ -52,16 +124,20 @@ const picture = traces.paint().slice();
 assert.ok(picture.some((c) => c > 0));
 assert.deepEqual(traces.paint(), picture);
 
+const audit = {
+  afterSpill(pool, dt) {
+    const { x, y } = mark.a;
+    const { mean: m, contrast: s } = meter(pool, x, y, dt);
+    mean += dt * mm(m);
+    exact += dt * m;
+    contrast += dt * s;
+    traces.afterSpill(pool, dt);
+    assert.ok(traces.marks.includes(mark));
+    assert.ok(Math.abs(mark.a.y - y - dt * surfaceVelocity(m, s)) < 1e-12);
+  },
+};
 for (let i = 0; i < 16; i++) {
-  const { x, y } = mark.a;
-  p.step();
-  const h = p.height(x, y), m = p.sample(p.my, x, y) / h, s = p.sample(p.sy, x, y) / h;
-  mean += DT * mm(m);
-  exact += DT * m;
-  contrast += DT * s;
-  traces.advance(p);
-  assert.ok(traces.marks.includes(mark));
-  assert.ok(Math.abs(mark.a.y - y - DT * surfaceVelocity(m, s)) < 1e-12);
+  advance(audit);
 }
 const end = mark.a, y1 = ridge(), z1 = rise(end);
 const delta = cm(end.y) - cm(start.y);

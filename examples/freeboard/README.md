@@ -245,9 +245,17 @@ IDs, endpoints `a` and `b`, and ages in simulation seconds. These are
 simulation coordinates. Inferring a tip's identity and position from
 screen pixels is a further question.
 
-At each tick the old endpoint samples the new current. Call its
-depth mean $m_i$ and its contrast $s_i$. The same linear formula gives
-the surface velocity at a point and the displacement over a trip
+A current can reverse during a tick. The script starts with a column
+whose surface runs forwards for three quarters of a tick, then backwards.
+The tip travels forwards overall. Sampling just the last velocity would
+send it backwards.
+
+For each accepted substep, hold the sampling point at the old tip.
+After transport and spill, each of its four neighbouring columns supplies
+the [average over its viscous step](../Water/Travel.lean), using its
+own depth and mixing rate. Interpolate the averaged momenta and divide
+by interpolated depth. Call the resulting mean and contrast $m_i,s_i$.
+Move the tip, then sample afresh. Summing these moves gives
 
 $$
 y_N-y_0=\tfrac{\pi}{2}\left[(\sqrt2-1)\sum_i m_i\Delta t_i+
@@ -256,8 +264,9 @@ $$
 
 [Surface.along](../Water/Surface.lean) gives the identity under the
 stated stepping rule. Rounding costs one centimetre across the trip,
-however many positions lie in between. The measured displacement is
-+4 cm. With the means rounded to mm/s the integrated mean is −1.93 cm.
+however many positions lie in between. The two rounded positions
+give +3 cm (1.91 to 1.94 m). The unrounded trip is +3.77 cm.
+With the means rounded to mm/s the integrated mean is −1.93 cm.
 Even allowing for both meters, the integrated contrast along the path
 is positive. This reading combines a tracked mark with a mean meter.
 
@@ -373,8 +382,8 @@ supplies no energy balance for the extended system.
   Facets reflect the sky. Curvature brightens crests. [Flecks](../../site/freeboard/traces.js)
   appear with convergence on a wave, steep slopes or opposing surface
   and bulk motion. Both endpoints follow the signed horizontal surface
-  velocity each tick. Their positions survive redraws. Their density,
-  shape, initial orientation and fading are visual choices. They carry
+  velocity over each accepted substep. Their positions survive redraws.
+  Their density, shape, initial orientation and fading are visual choices. They carry
   no water or momentum. Over the rim, [the falling sheet](../../site/freeboard/sheets.js)
   joins nearby packet trajectories. Its tears and drop shapes are
   drawing choices. The packets determine where the water lands.

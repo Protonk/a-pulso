@@ -123,7 +123,10 @@ async function check() {
       const h = t.hoop({ paused: true });
       const outside = home.runoff.count > 0 && h.pool.runoff.count === home.runoff.count &&
         h.pool.runoff.volume.buffer !== home.runoff.volume.buffer;
+      const initial = h.specks();
       h.advance(0.3);
+      const moved = h.specks();
+      const drifting = moved.length > 0 && moved.some((p, i) => p.x !== initial[i].x || p.y !== initial[i].y);
       const parked = state(), trial = t.arrival(11), row = trial.history[11];
       const arrival = typeof t.arrival.clocks === 'function' &&
         t.current === h && trial.pool !== h.pool && state() === parked &&
@@ -177,6 +180,7 @@ async function check() {
       again.close();
       return {
         outside,
+        drifting,
         arrival,
         crossing,
         inert,

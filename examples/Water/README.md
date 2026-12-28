@@ -126,6 +126,27 @@ At a known mean, this signed measurement already determines the contrast
 (`Water.surface_detects`). The picture uses samples of the surface
 velocity to shade a mesh, so a glint only gives a cue to motion.
 
+How far does a tip of a bright fleck move? In one column, put
+$D(t)=(1-e^{-t})/t$ for $t\ne 0$ and $D(0)=1$. The surface can
+reverse during a step. Over its duration $\Delta t$, the signed
+displacement in the fitted column is
+
+$$
+\Delta t\,\big(aD(\tau)+bD(9\tau)\big).
+$$
+
+[Travel.integrated](Travel.lean) identifies the average with the
+integral of the surface velocity of the attained periodic solution
+over a unit interval of rescaled time. `Travel.moments` gives the same
+answer from the two averaged moments. The [player](../../site/freeboard/traces.js)
+samples the four surrounding columns at the start of each viscous step.
+It interpolates their time-averaged surface momenta, divides by interpolated
+depth and moves the tip. `Travel.sample` checks that this gives the same
+reading as interpolating the averaged moments, even across a change in
+mixing rate. Holding the horizontal sampling point fixed over that step
+is an approximation. [Follow a tip](../freeboard/traces.mjs) to compare
+the formula with direct quadrature.
+
 There is a way to keep the speed fixed while editing the current.
 Write $M$ and $S$ for the two horizontal vectors with components $m$ and
 $s$. Reflect $S$ across the line of $M$, using $-S$ when $M=0$. At every

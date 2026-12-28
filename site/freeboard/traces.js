@@ -1,7 +1,7 @@
 // The endpoints of each short bright sliver travel independently with
 // the signed surface current. The slivers have no mass or momentum.
-import { surfaceVelocity } from '../motion.js';
-import { DX, NX, NY } from './fluid.js';
+import { clock, fastMean, slowMean, surfaceMean, surfaceVelocity } from '../motion.js';
+import { DX, interpolate, mixingAt, NX, NY, stencil } from './fluid.js';
 import { L, REST, W } from './dimensions.js';
 import { random } from './model.js';
 
@@ -9,34 +9,68 @@ const pixels = 128;
 export const WIDTH = L * pixels, HEIGHT = W * pixels;
 const { abs, max, min, sqrt, floor } = Math;
 
-export function move(p, tip) {
-  const { x, y } = tip;
-  const scale = p.tickSeconds / p.height(x, y);
-  tip.x += scale * surfaceVelocity(p.sample(p.mx, x, y), p.sample(p.sx, x, y));
-  tip.y += scale * surfaceVelocity(p.sample(p.my, x, y), p.sample(p.sy, x, y));
-  return tip.x >= 0 && tip.x <= L && tip.y >= 0 && tip.y <= W;
-}
-
 export class Traces {
   constructor() {
     this.marks = [];
+    this.drifters = [];
     this.next = 0;
     this.random = random(321);
     this.data = new Uint8Array(WIDTH * HEIGHT);
+    this.sampled = new Uint8Array(NX * NY);
+    this.meanX = new Float64Array(NX * NY);
+    this.meanY = new Float64Array(NX * NY);
   }
-  // Called once per physics tick, including during replay. A camera
-  // change, slower display or another inspection cannot move a mark.
-  advance(p) {
-    const marks = this.marks, rand = this.random;
+  // Average the surface momentum over this column's actual viscous clock.
+  column(p, k, dt) {
+    if (this.sampled[k]) {
+      return;
+    }
+    const t = clock(mixingAt(k), dt, p.h[k]);
+    const first = slowMean(t), third = fastMean(t);
+    this.meanX[k] = surfaceMean(first, third, p.mx[k], p.sx[k]);
+    this.meanY[k] = surfaceMean(first, third, p.my[k], p.sy[k]);
+    this.sampled[k] = 1;
+  }
+  move(p, tip, dt) {
+    const site = stencil(tip.x, tip.y), k = site.k;
+    this.column(p, k, dt);
+    this.column(p, k + 1, dt);
+    this.column(p, k + NX, dt);
+    this.column(p, k + NX + 1, dt);
+    const scale = dt / interpolate(p.h, site);
+    tip.x += scale * interpolate(this.meanX, site);
+    tip.y += scale * interpolate(this.meanY, site);
+    return tip.x >= 0 && tip.x <= L && tip.y >= 0 && tip.y <= W;
+  }
+  // Called after each accepted transport and spill, just before mixing.
+  // Tips sharing a column can reuse its integral for this substep only.
+  afterSpill(p, dt) {
+    const { marks, drifters } = this;
+    if (!marks.length && !drifters.length) {
+      return;
+    }
+    this.sampled.fill(0);
     let n = 0;
     for (const mark of marks) {
-      mark.age += p.tickSeconds;
-      if (mark.age >= mark.life || !move(p, mark.a) || !move(p, mark.b)) {
+      mark.age += dt;
+      if (mark.age >= mark.life || !this.move(p, mark.a, dt) || !this.move(p, mark.b, dt)) {
         continue;
       }
       marks[n++] = mark;
     }
     marks.length = n;
+    n = 0;
+    for (const point of drifters) {
+      if (this.move(p, point, dt)) {
+        drifters[n++] = point;
+      }
+    }
+    drifters.length = n;
+  }
+
+  // New light is sampled once at the completed tick, including during replay.
+  illuminate(p) {
+    const marks = this.marks, rand = this.random;
     const { h, mx, my, sx, sy } = p;
     // Cycle through one ninth of the sites per tick. Light up a steep
     // gathering front, or the region where the top runs against the bulk.
