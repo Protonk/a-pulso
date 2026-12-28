@@ -117,25 +117,45 @@ private theorem row_modes (P : Lattice → Prop) [DecidablePred P] (k : Lattice)
 private theorem modes (u : State) : ⇑(PeriodicL2.unweight (hilbert3 u)) = u.val :=
   funext (PeriodicL2.unweight_modes u.property.1.1 (fun _ => rfl))
 
-theorem retained_deriv (P : Lattice → Prop) [DecidablePred P] (u : State) (k : Lattice) :
-    HasDerivWithinAt (fun t => bilinear (retained P (PeriodicIVP.flow.value u t).val)
-      (retained P (PeriodicIVP.flow.value u t).val) k)
-      (bilinear (retained P (vectorField 1 u.val)) (retained P u.val) k + bilinear (retained P u.val) (retained P (vectorField 1 u.val)) k)
-      (Ici 0) 0 := by
-  have d := PeriodicIVP.flow.equation u 0 le_rfl (PeriodicIVP.flow.positive u)
+theorem retained_cont (P : Lattice → Prop) [DecidablePred P] (u : State) (k : Lattice)
+    {T : ℝ} (live : T ∈ (flowPrefix u).attained) :
+    ContinuousOn (fun t => bilinear (retained P (PeriodicIVP.flow.value u t).val)
+      (retained P (PeriodicIVP.flow.value u t).val) k) (Icc 0 T) := by
+  have c := PeriodicIVP.flow.continuous3 u T live.1 live.2
+  have r := (project k).continuous.comp_continuousOn
+    (((row P k).continuous.comp_continuousOn c).clm_apply c)
+  exact r.congr (fun t _ => (row_modes P k _ _ _ _ (modes _) (modes _)).symm)
+
+theorem retained_deriv_at (P : Lattice → Prop) [DecidablePred P] (a : State) (k : Lattice)
+    {s : ℝ} (live : s ∈ (flowPrefix a).attained) :
+    let u := PeriodicIVP.flow.value a s
+    HasDerivWithinAt (fun t => bilinear (retained P (PeriodicIVP.flow.value a t).val)
+      (retained P (PeriodicIVP.flow.value a t).val) k)
+      (bilinear (retained P (vectorField 1 u.val)) (retained P u.val) k +
+        bilinear (retained P u.val) (retained P (vectorField 1 u.val)) k)
+      (Ici s) s := by
+  let u := PeriodicIVP.flow.value a s
+  have d := PeriodicIVP.flow.equation a s live.1 live.2
   have b0 := (MildState.product_admissible u.property.1 u.property.1
     (convolution_converges (lower_order u.property.1.1 (by decide : 0 ≤ 5) u.property.2)
       (lower_order u.property.1.1 (by decide : 1 ≤ 5) u.property.2))).1
   have v0 : vectorField 1 u.val 0 = 0 := by
     simp [vectorField,PeriodicStability.laplacian,u.property.1.1,b0]
   have vel : ⇑(PeriodicL2.unweight d.du) = vectorField 1 u.val :=
-    funext (PeriodicL2.unweight_modes v0 (by simpa only [PeriodicIVP.flow.initial] using d.equation))
-  have h := ((row P k).hasFDerivAt.comp_hasDerivWithinAt 0 d.right).clm_apply d.right
-  have r := (project k).hasFDerivAt.comp_hasDerivWithinAt 0 h
-  simp only [Function.comp_def, PeriodicIVP.flow.initial, map_add,
-    row_modes P _ _ _ _ _ (modes _) (modes _), row_modes P _ _ _ _ _ vel (modes _),
-    row_modes P _ _ _ _ _ (modes _) vel] at r
+    funext (PeriodicL2.unweight_modes v0 d.equation)
+  have h := ((row P k).hasFDerivAt.comp_hasDerivWithinAt s d.right).clm_apply d.right
+  have r := (project k).hasFDerivAt.comp_hasDerivWithinAt s h
+  simp only [Function.comp_def, map_add, row_modes P _ _ _ _ _ (modes _) (modes _),
+    row_modes P _ _ _ _ _ vel (modes _), row_modes P _ _ _ _ _ (modes _) vel] at r
   exact r
+
+theorem retained_deriv (P : Lattice → Prop) [DecidablePred P] (u : State) (k : Lattice) :
+    HasDerivWithinAt (fun t => bilinear (retained P (PeriodicIVP.flow.value u t).val)
+      (retained P (PeriodicIVP.flow.value u t).val) k)
+      (bilinear (retained P (vectorField 1 u.val)) (retained P u.val) k + bilinear (retained P u.val) (retained P (vectorField 1 u.val)) k)
+      (Ici 0) 0 := by
+  simpa only [PeriodicIVP.flow.initial] using
+    retained_deriv_at P u k ⟨le_rfl,PeriodicIVP.flow.positive u⟩
 
 theorem nonlinear_deriv (u : State) (k : Lattice) :
     HasDerivWithinAt (fun t => bilinear (PeriodicIVP.flow.value u t).val
