@@ -84,6 +84,13 @@ theorem edit_film (r : ℕ) (w : ℂ) (t : ℝ) (ht : 0 ≤ t) :
   simp only [edit]
   split_ifs <;> first | omega | ring
 
+theorem norm_at {p q : Profile} (eq : ∀ j, ‖p.c j‖ = ‖q.c j‖) (k : Lattice) :
+    ‖p.state.val k‖ = ‖q.state.val k‖ := by
+  have nz (x : ℂ) : ‖Z x‖ = ‖x‖ := (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (Z_norm x)
+  change ‖p.launch.raw k‖ = ‖q.launch.raw k‖
+  simp only [Launch.raw,launch]
+  split_ifs <;> simp [nz,eq]
+
 theorem edit_norm {r : ℕ} (hr : p.width < r) {w v : ℂ} (same : ‖w‖ = ‖v‖)
     (k : Lattice) : ‖(p.edit r w).state.val k‖ = ‖(p.edit r v).state.val k‖ := by
   have eq (j : ℤ) : ‖(p.edit r w).c j‖ = ‖(p.edit r v).c j‖ := by
@@ -91,10 +98,7 @@ theorem edit_norm {r : ℕ} (hr : p.width < r) {w v : ℂ} (same : ‖w‖ = ‖
     · simp only [edit,p.off _ h]
       split_ifs <;> simp [same]
     rw [p.unchanged w (by omega),p.unchanged v (by omega)]
-  have nz (x : ℂ) : ‖Z x‖ = ‖x‖ := (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (Z_norm x)
-  change ‖(p.edit r w).launch.raw k‖ = ‖(p.edit r v).launch.raw k‖
-  simp only [Launch.raw,launch]
-  split_ifs <;> simp [nz,eq]
+  exact norm_at eq k
 
 /-- The initial work only involves the two neighbouring vertical rows. -/
 theorem load (j : ℤ) : p.launch.load j = -Complex.I * (p.c (j-1) + p.c (j+1)) := by

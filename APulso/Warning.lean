@@ -134,15 +134,13 @@ private theorem propagate (c : Chain z K N b H)
         (ih (j+1) (by rw [← le_sub_iff_add_le, abs_le]; omega) mem)
         ((j:ℝ)*N)
 
-/-- An initially quiet symmetric band controls the actual signed central
-row. With bounded action, its size relative to |K| decays with the band
-width, uniformly in the wind frequency and observation time. -/
-theorem Chain.warning (c : Chain z K N b H) (hH : 0 ≤ H) (cm : ContinuousOn M (Icc 0 H))
+theorem Chain.control (c : Chain z K N b H) (hH : 0 ≤ H) (cm : ContinuousOn M (Icc 0 H))
     (wind : ∀ t ∈ Icc 0 H, |b * Real.exp (-(N^2*t))| ≤ M t)
-    (row : ∀ j, ∀ t ∈ Icc 0 H, ‖z j t‖ ≤ M t)
-    (m : ℕ) (silent : ∀ j : ℤ, |j| ≤ (m:ℤ) → pair z j 0 = 0) :
+    (row : ∀ j, ∀ t ∈ Icc 0 H, ‖z j t‖ ≤ 2 * M t)
+    (m : ℕ) (silent : ∀ j : ℤ, |j| ≤ (m:ℤ) → z j 0 = 0) (n : ℕ)
+    (j : ℤ) (near : |j| + (n:ℤ) ≤ (m:ℤ)) :
     let A := ∫ t in 0..H, M t ^ 2
-    ‖z 0 H‖ ^ 2 ≤ 2 * K^2 * A^2 * (A/2)^m / (m+2).factorial := by
+    ‖z j H‖ ^ 2 ≤ 8 * K^2 * A^(n+2) / (2^n * (n+2).factorial) := by
   let W := IccExtend hH (fun t : Icc 0 H => M t ^ 2)
   have cw : Continuous W := (continuousOn_iff_continuous_domRestrict.mp
     (cm.pow 2)).Icc_extend'
@@ -154,13 +152,26 @@ theorem Chain.warning (c : Chain z K N b H) (hH : 0 ≤ H) (cm : ContinuousOn M 
       cw.stronglyMeasurable.stronglyMeasurableAtFilter cw.continuousAt
   have finish : A H = ∫ t in 0..H, M t ^ 2 :=
     intervalIntegral.integral_congr (by rw [uIcc_of_le hH]; exact agree)
+  have est := propagate c wind row (by simp [A]) dA m silent n j near (right_mem_Icc.mpr hH)
+  rw [bound,finish] at est
+  exact est
+
+/-- An initially quiet symmetric band controls the actual signed central
+row. With bounded action, its size relative to |K| decays with the band
+width, uniformly in the wind frequency and observation time. -/
+theorem Chain.warning (c : Chain z K N b H) (hH : 0 ≤ H) (cm : ContinuousOn M (Icc 0 H))
+    (wind : ∀ t ∈ Icc 0 H, |b * Real.exp (-(N^2*t))| ≤ M t)
+    (row : ∀ j, ∀ t ∈ Icc 0 H, ‖z j t‖ ≤ M t)
+    (m : ℕ) (silent : ∀ j : ℤ, |j| ≤ (m:ℤ) → pair z j 0 = 0) :
+    let A := ∫ t in 0..H, M t ^ 2
+    ‖z 0 H‖ ^ 2 ≤ 2 * K^2 * A^2 * (A/2)^m / (m+2).factorial := by
   have cap (j : ℤ) (t : ℝ) (ht : t ∈ Icc 0 H) : ‖pair z j t‖ ≤ 2 * M t := by
     rw [two_mul]
     exact (norm_add_le _ _).trans (add_le_add (row j t ht) (row (-j) t ht))
-  have est := propagate c.paired wind cap (by simp [A]) dA m silent m 0 (by simp)
-    (right_mem_Icc.mpr hH)
+  have est := c.paired.control hH cm wind cap m silent m 0 (by simp)
+  dsimp only at est
   rw [pair, neg_zero, ← two_smul ℝ, norm_smul, Real.norm_of_nonneg (by norm_num),
-    bound, pow_add, finish] at est
+    pow_add (∫ t in 0..H, M t ^ 2)] at est
   dsimp only
   rw [div_pow]
   field_simp at est ⊢

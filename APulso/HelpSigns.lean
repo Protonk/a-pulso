@@ -1,0 +1,88 @@
+import APulso.HelpPath
+
+/-! Keeping the neighbours on opposite sides of zero work throughout
+a closed interval is stable under sufficiently small edits. So is any
+finite list of strict observations of the effect. -/
+
+namespace APulso.Interference.Cosine.Profile
+open Toromi Toromi.Sobolev Toromi.SuccessorProcedure
+open APulso.Brocot APulso.Slice Set Filter Topology
+noncomputable section
+
+variable (p : Profile) (r : ℕ) {T : ℝ}
+
+def Opposite (T : ℝ) : Prop := ∀ t ∈ Icc 0 T,
+  rowWork (p.coast t) (V (-1)) < 0 ∧ 0 < rowWork (p.coast t) (V 1)
+
+def Sees (t : ℝ) (b : Bool) : Prop :=
+  if b then 0 < contact (p.coast t) t (-1) else contact (p.coast t) t (-1) < 0
+
+private theorem edit_cont (hT : T ≤ 1) (j : ℤ) :
+    Continuous (fun x : ℂ × Icc 0 T => (p.edit r x.1).z j x.2) := by
+  have c (u : Profile) : Continuous (fun x : ℂ × Icc 0 T => u.z j x.2) :=
+    (u.chain.cont j).comp_continuous (continuous_subtype_val.comp continuous_snd)
+      (fun x => ⟨x.2.property.1,x.2.property.2.trans hT⟩)
+  apply ((c p).add (continuous_fst.mul (c (unitEdit r)))).congr
+  intro x
+  exact (p.edit_path r _ _ _ x.2.property.1).symm
+
+private theorem work_cont (hT : T ≤ 1) (j : ℤ) :
+    Continuous (fun x : ℂ × Icc 0 T => rowWork ((p.edit r x.1).coast x.2) (V j)) := by
+  have c := p.edit_cont r hT
+  have f : Continuous (fun x : ℂ × Icc 0 T => factor 1 1 2 x.2) := by unfold factor; fun_prop
+  apply (Complex.continuous_re.comp ((Complex.conjCLE.continuous.comp (c j)).mul
+    (f.mul ((c (j-1)).add (c (j+1)))))).congr
+  intro x
+  rw [((p.edit r x.1).wind x.2.property.1).work_at]
+  simp only [Function.comp_apply,z,trace_eq,coast]
+  rfl
+
+private theorem work_zero (j : ℤ) (t : ℝ) (ht : 0 ≤ t) :
+    rowWork ((p.edit r 0).coast t) (V j) = rowWork (p.coast t) (V j) := by
+  have same (i : ℤ) : ((p.edit r 0).coast t).val (V i) 2 = (p.coast t).val (V i) 2 := by
+    simpa only [zero_mul,add_zero,z,trace_eq] using p.edit_path r 0 i t ht
+  rw [((p.edit r 0).wind ht).work_at,(p.wind ht).work_at,same,same,same]
+
+private theorem uniform_signs {X : Type} [TopologicalSpace X] [CompactSpace X]
+    {f g : ℂ × X → ℝ} (cf : Continuous f) (cg : Continuous g)
+    (at_zero : ∀ x, f (0,x) < 0 ∧ 0 < g (0,x)) :
+    ∀ᶠ w in 𝓝 (0:ℂ), ∀ x, f (w,x) < 0 ∧ 0 < g (w,x) := by
+  let S := {x | f x < 0} ∩ {x | 0 < g x}
+  have op : IsOpen S := (isOpen_lt cf continuous_const).inter (isOpen_lt continuous_const cg)
+  have sub : ({0} : Set ℂ) ×ˢ (univ : Set X) ⊆ S := by
+    rintro ⟨w,t⟩ ⟨hw,_⟩
+    change w = 0 at hw
+    subst w
+    exact at_zero t
+  obtain ⟨U,V,hU,_,hu,hv,sub'⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_univ op sub
+  filter_upwards [hU.mem_nhds (hu (mem_singleton _))] with w hw x
+  exact sub' (show (w,x) ∈ U ×ˢ V from ⟨hw,hv (mem_univ _)⟩)
+
+theorem keep_opposite (hT : T ≤ 1) (h : p.Opposite T) :
+    ∀ᶠ w in 𝓝 (0:ℂ), (p.edit r w).Opposite T := by
+  have hold := uniform_signs (p.work_cont r hT (-1)) (p.work_cont r hT 1) (by
+    intro t
+    simp only [p.work_zero r _ _ t.property.1]
+    exact h t t.property)
+  filter_upwards [hold] with w hw t ht
+  exact hw ⟨t,ht⟩
+
+theorem keep_seen {t : ℝ} {b : Bool} (ht : 0 ≤ t) (h : p.Sees t b) :
+    ∀ᶠ w in 𝓝 (0:ℂ), (p.edit r w).Sees t b := by
+  let f := fun w => contact ((p.edit r w).coast t) t (-1)
+  have eq (w : ℂ) : f w = (star ((p.coast t).val (V 0) 2) * (factor 1 1 2 t *
+      (p.z (-1) t + w * (unitEdit r).z (-1) t))).re := by
+    rw [← p.edit_path r w _ t ht]
+    simp only [f,contact,p.edit_film r w t ht,z,trace_eq,coast]
+  have c : Continuous f := by simp_rw [funext eq]; fun_prop
+  have zero : f 0 = contact (p.coast t) t (-1) := by
+    simp [eq,z,trace_eq,contact,coast]
+  unfold Sees at h ⊢
+  rw [← zero] at h
+  cases b
+  · exact c.continuousAt.eventually (gt_mem_nhds h)
+  · exact c.continuousAt.eventually (lt_mem_nhds h)
+
+end
+end APulso.Interference.Cosine.Profile

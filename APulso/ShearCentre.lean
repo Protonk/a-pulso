@@ -76,17 +76,45 @@ theorem InWind.away (h : InWind u t) (p : Lattice) (l : p ≠ V (-1)) (r : p ≠
   · intro e
     exact r (by rw [← sub_sub_cancel (V 0) p,e]; rfl)
 
-theorem InWind.adjacent (h : InWind u t) (j : ℤ) (hj : j = -1 ∨ j = 1) :
-    orderedWork u (V 0) (V j) = contact u t j := by
-  have dot : inner ℂ (freq (V j)) (u.val (V 0 - V j)) = (Real.exp (-t) : ℂ) := by
-    obtain ⟨x,y⟩ := h.components (V 0 - V j)
-    rw [if_pos (by rcases hj with rfl|rfl <;> decide)] at x
+theorem InWind.neighbour (h : InWind u t) (n j : ℤ) (hj : j = n-1 ∨ j = n+1) :
+    orderedWork u (V n) (V j) =
+      (star (u.val (V n) 2) * (Slice.factor 1 1 2 t * u.val (V j) 2)).re := by
+  have dot : inner ℂ (freq (V j)) (u.val (V n - V j)) = (Real.exp (-t) : ℂ) := by
+    obtain ⟨x,y⟩ := h.components (V n - V j)
+    have e : V n - V j = H 1 ∨ V n - V j = -H 1 := by
+      rcases hj with rfl|rfl <;> simp [V,H]
+    rw [if_pos e] at x
     simp only [PiLp.inner_apply,Fin.sum_univ_three,x,y]
     simp [freq,V,Matrix.cons_val_two]
-  rw [orderedWork_eq,Sobolev.work,dot,h.vertical 0,h.vertical j,Z_inner]
-  unfold contact Slice.factor
-  norm_num
+  rw [orderedWork_eq,Sobolev.work,dot,h.vertical n,h.vertical j,Z_inner]
+  norm_num [Slice.factor,Z,Matrix.cons_val_two]
   ring
+
+theorem InWind.adjacent (h : InWind u t) (j : ℤ) (hj : j = -1 ∨ j = 1) :
+    orderedWork u (V 0) (V j) = contact u t j :=
+  h.neighbour 0 j (by simpa)
+
+theorem InWind.work_at (h : InWind u t) (n : ℤ) :
+    rowWork u (V n) =
+      (star (u.val (V n) 2) * (Slice.factor 1 1 2 t *
+        (u.val (V (n-1)) 2 + u.val (V (n+1)) 2))).re := by
+  have away (p) (hp : p ∉ ({V (n-1),V (n+1)} : Finset Lattice)) :
+      orderedWork u (V n) p = 0 := by
+    simp only [Finset.mem_insert,Finset.mem_singleton,not_or] at hp
+    apply off h
+    right
+    constructor
+    · intro e
+      apply hp.1
+      rw [← sub_sub_cancel (V n) p,e]
+      rfl
+    · intro e
+      apply hp.2
+      rw [← sub_sub_cancel (V n) p,e]
+      simp [V,H]
+  rw [← (orderedWork_sum u (V n)).tsum_eq,tsum_eq_sum away,
+    Finset.sum_pair (by simp [V]; omega),h.neighbour _ _ (.inl rfl),h.neighbour _ _ (.inr rfl),
+    mul_add,mul_add,Complex.add_re]
 
 theorem InWind.centre_gain (h : InWind u t) :
     gain u (V 0) = contact u t (-1) + contact u t 1 - ‖u.val (V 0) 2‖ ^ 2 := by
