@@ -25,11 +25,16 @@ have bounds. In particular we do not know if 46 suffice at width six.
 **Which way do they part?** At width five there are examples with
 either sign on reading 38, always subtracting the empty launch's reading
 from the unit launch's. Within each pair the first 37 readings agree.
-The two pairs need not have the same record as each other. They cannot
-be joined by a continuous change of pairs that preserves the two centre
-values and the 37 agreements. Such a change would pass through a zero
-of the next difference, contrary to recovery at 38. The [general
-argument](../APulso/NextReading.lean) is §1.19.26.
+The two pairs have different records. The [fixed-record calculation](one_record.md)
+shows that any one record admits at most two tables. If one has an empty
+centre, the occupied alternative is unique even if its size is left free.
+
+The two examples also cannot be joined by a continuous change of pairs
+that preserves the two centre values and the 37 agreements. Such a
+change would pass through a zero of the next difference, contrary to
+recovery at 38. The [general
+argument](../APulso/NextReading.lean) is §1.19.26. The fixed-record
+calculation gives a separate test and requires additional computation.
 
 Run from the root with assertions enabled. The last script uses NumPy
 and needs about a gigabyte of working space. The others use the Python

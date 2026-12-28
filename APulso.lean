@@ -56,6 +56,7 @@ import APulso.NineRecord
 import APulso.OddCount
 import APulso.NextReading
 import APulso.OneCoordinate
+import APulso.OneOrbit
 import APulso.OneRecord
 import APulso.OrbitSizes
 import APulso.OrbitTests

@@ -8,6 +8,40 @@ namespace APulso.Interference.Cosine.Profile.Products
 noncomputable section
 variable {m N : ℕ} {L M : Table m →ₗ[ℝ] ℝ}
 
+/-- A failed extra reading has an actual unit-against-empty witness.
+Normalization preserves both agreements, though it may change the record. -/
+theorem bad_extra_iff (centre : WithCentre m N) (L : Table m →ₗ[ℝ] ℝ) :
+    (∃ u v : LaunchData m, readings N u = readings N v ∧
+      L (gram u) = L (gram v) ∧ gram u ≠ gram v) ↔
+    ∃ g : Table m, UnitDifference g ∧ measure m N g = 0 ∧ L g = 0 := by
+  constructor
+  · rintro ⟨u,v,same,extra,ne⟩
+    have size : ‖u 0‖^2 ≠ ‖v 0‖^2 := fun e => ne (recover_with_centre centre same e)
+    obtain ⟨U,V,one,zero,diff⟩ := normalize (atCol m 0) size
+    refine ⟨gram U - gram V,(unit_iff _).mpr ⟨U,V,one,zero,rfl⟩,?_,?_⟩
+    · rw [diff,map_smul,(invisible_diff same).2.2,smul_zero]
+    rw [diff,map_smul,map_sub,extra,sub_self,smul_zero]
+  rintro ⟨g,unit,same,extra⟩
+  obtain ⟨u,v,_,_,rfl⟩ := (unit_iff g).mp unit
+  rw [map_sub,sub_eq_zero] at same extra
+  exact ⟨u,v,same,extra,sub_ne_zero.mp unit.ne⟩
+
+theorem unit_in_slice {g : Table m} (unit : UnitDifference g) (same : measure m N g = 0) :
+    g ∈ Slice m N := by
+  obtain ⟨u,v,_,_,rfl⟩ := (unit_iff g).mp unit
+  exact ⟨⟨(gram_difference u v).1,(gram_difference u v).2,same⟩,unit.1⟩
+
+/-- Distinct normalized directions give distinct hyperplanes of probes. -/
+theorem same_probe_zeros {g k : Table m} (hg : g 0 0 = 1) (hk : k 0 0 = 1)
+    (zeros : ∀ P : Table m →ₗ[ℝ] ℝ, P g = 0 → P k = 0) : g = k := by
+  let entry (i j) : Table m →ₗ[ℝ] ℝ := ⟨⟨fun a => a i j,fun _ _ => rfl⟩,fun _ _ => rfl⟩
+  funext i j
+  have eq := zeros (entry i j - g i j • entry 0 0)
+    (show g i j - g i j * g 0 0 = 0 by rw [hg,mul_one,sub_self])
+  change k i j - g i j * k 0 0 = 0 at eq
+  rw [hk,mul_one,sub_eq_zero] at eq
+  exact eq.symm
+
 theorem extra_ne_zero (centre : WithCentre m N) (nonzero : ∀ x ∈ Slice m N, L x ≠ 0)
     {g : Table m} (hg : Invisible N g) (ng : g ≠ 0) : L g ≠ 0 := by
   have h := nonzero _ (in_slice hg (fun e => ng (centre _ hg e)))

@@ -1,11 +1,13 @@
 """Withhold thirteen readings and test a subtable. See eleven_rows.md.
 
 Run python3 -B examples/vanishing_minors.py [width ...] with NumPy.
+At width five, --centre replaces reading 38 by the centre square.
+Use --quartic to test rank at most three on the first 37 readings alone.
 Rows encode polynomials or combinations of surviving monomials modulo P.
 """
+from argparse import ArgumentParser
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
-import sys
 
 import numpy as np
 
@@ -73,11 +75,17 @@ def eliminate(a):
     return free, lift
 
 
-def pencil(m):
+def pencil(m, *, centre=False, n=None):
+    if n is None:
+        n = N
     pairs, h = readings(m)
-    record = np.array([[x % P for x in row] for row in h[:-N]], dtype=np.int16)
+    record = np.array([[x % P for x in row] for row in h[:-n]], dtype=np.int16)
+    if centre:
+        record[-1] = [int(pair == (0, 0)) for pair in pairs]
     free, kernel = eliminate(record.copy())
-    assert len(free) == N and not multiply(record, kernel).any()
+    assert len(free) == n and not multiply(record, kernel).any()
+    if n == 14 and m == 5 and not centre:
+        assert pairs[0] == (0, 0) and free[0] == 0
     # Keep the centre, first five sums and first five left entries.
     # Only the minor test is projected. The record uses all launch rows.
     cols = list(range(6)) + list(range(m+1, m+6))
@@ -86,46 +94,59 @@ def pencil(m):
 
 
 @lru_cache(None)
-def monomials(d):
-    return list(combinations_with_replacement(range(N), d))
+def _monomials(d, n):
+    return list(combinations_with_replacement(range(n), d))
 
 
-def prepend(d):
-    index = {x: i for i, x in enumerate(monomials(d))}
-    for j in range(N):
-        yield [index[tuple(sorted((j,) + x))] for x in monomials(d-1)]
+def monomials(d, n=None):
+    return _monomials(d, N if n is None else n)
 
 
-def quintics(g):
+def prepend(d, n=None):
+    if n is None:
+        n = N
+    index = {x: i for i, x in enumerate(monomials(d, n))}
+    for j in range(n):
+        yield [index[tuple(sorted((j,) + x))] for x in monomials(d-1, n)]
+
+
+def minors_of_order(g, degree):
     # Laplace expansion on the first row. Keep all minors of one size.
+    n = g.shape[2]
     previous = {(): np.ones((1, 1), dtype=np.int16)}
-    for d in range(1, 6):
+    for d in range(1, degree+1):
         cols = list(combinations(range(11), d))
         old = {c: i for i, c in enumerate(combinations(range(11), d-1))}
         terms = [(i, old[c[:k]+c[k+1:]], j, (-1)**k)
                  for i, c in enumerate(cols) for k, j in enumerate(c)]
         dst, src, entry, sign = map(list, zip(*terms))
         rows = list(combinations(range(6), d))
-        minors = np.zeros((len(rows), len(cols), len(monomials(d))), dtype=np.int16)
-        weights = np.zeros((N, len(cols), len(old)), dtype=np.int16)
+        minors = np.zeros((len(rows), len(cols), len(monomials(d, n))), dtype=np.int16)
+        weights = np.zeros((n, len(cols), len(old)), dtype=np.int16)
         for r, indices in enumerate(rows):
             factors = g[indices[0], entry] * np.array(sign, dtype=np.int16)[:, None]
             weights[:, dst, src] = factors.T % P
-            for w, targets in zip(weights, prepend(d)):
+            for w, targets in zip(weights, prepend(d, n)):
                 minors[r][:, targets] += multiply(w, previous[indices[1:]])
         minors %= P
         previous = dict(zip(rows, minors))
-    return minors.reshape(-1, len(monomials(5)))
+    return minors.reshape(-1, len(monomials(degree, n)))
 
 
-def check_expansion(g, minors):
+def quintics(g):
+    return minors_of_order(g, 5)
+
+
+def check_expansion(g, minors, degree=5):
     # A direct determinant check on substitutions, independent of the span test.
+    n = g.shape[2]
     for seed in (33, 34, 35):
-        x = np.random.default_rng(seed).integers(P, size=N, dtype=np.int64)
-        values = np.prod(x[np.array(monomials(5))], axis=1) % P
+        x = np.random.default_rng(seed).integers(P, size=n, dtype=np.int64)
+        values = np.prod(x[np.array(monomials(degree, n))], axis=1) % P
         matrix = (g @ x) % P
         expected = [det_mod([[int(matrix[i, j]) for j in c] for i in r], P)
-                    for r in combinations(range(6), 5) for c in combinations(range(11), 5)]
+                    for r in combinations(range(6), degree)
+                    for c in combinations(range(11), degree)]
         assert np.array_equal((minors @ values) % P, expected)
 
 
@@ -159,18 +180,31 @@ def advance(d, previous, current, maps, pairs):
         free, step = eliminate(relations)
         survivors = survivors[free]
         reduction = step if reduction is None else multiply(reduction, step)
+        del relations, step
     print(f'Degree {d}: {len(generators)} generators, {len(survivors)} left.', flush=True)
     new = [generators[k] for k in survivors]
-    return new, {i: multiply(temp[i], reduction) for i in ACTIVE} if new else {}
+    return new, {i: multiply(temp.pop(i), reduction) for i in ACTIVE} if new else {}
 
 
-def certify(m):
+def certify(m, *, centre=False, quartic=False):
     if not __debug__:
         raise RuntimeError('Run with assertions enabled')
     if not 5 <= m <= 8:
         raise ValueError('Use widths 5 through 8')
-    count, g = pencil(m)
-    print(f'Width {m}: {count} readings, {N} free coordinates.', flush=True)
+    if (centre or quartic) and m != 5:
+        raise ValueError('The two extra tests require width five')
+    n = 14 if quartic else N
+    count, g = pencil(m, centre=centre, n=n)
+    record = f'{count-1} readings and the centre square' if centre else f'{count} readings'
+    print(f'Width {m}: {record}, {n} free coordinates.', flush=True)
+    if quartic:
+        minors = minors_of_order(g, 4)
+        check_expansion(g, minors, 4)
+        free, _ = eliminate(minors)
+        assert minors.shape == (4950, 2380) and not len(free)
+        print(f'Degree 4: {minors.shape[1]} monomials, {len(free)} left.', flush=True)
+        print(f'{record}: no nonzero invisible table of rank at most three.', flush=True)
+        return
     minors = quintics(g)
     check_expansion(g, minors)
     free, reduction = eliminate(minors)
@@ -179,15 +213,22 @@ def certify(m):
     previous = monomials(4)
     current = [monomials(5)[i] for i in free]
     maps = {i: reduction[targets] for i, targets in enumerate(prepend(5)) if i in ACTIVE}
+    del minors, reduction
     for d, survivors in enumerate((4837, 4018, 1764, 0), 6):
         pairs = [(12, 11), (12, 10)] if d <= 7 else [(12, 11)]
         new, maps = advance(d, previous, current, maps, pairs)
         assert len(new) == survivors
         previous, current = current, new
     assert not current
-    print(f'{count} readings: no nonzero invisible table of rank at most four.', flush=True)
+    print(f'{record}: no nonzero invisible table of rank at most four.', flush=True)
 
 
 if __name__ == '__main__':
-    for width in sys.argv[1:] or ['5']:
-        certify(int(width))
+    parser = ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--centre', action='store_true')
+    mode.add_argument('--quartic', action='store_true')
+    parser.add_argument('widths', type=int, nargs='*', default=[5])
+    args = parser.parse_args()
+    for width in args.widths:
+        certify(width, centre=args.centre, quartic=args.quartic)
