@@ -1671,6 +1671,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.gap
 #check APulso.Crosswind.Relay.phase_law
 #check APulso.Crosswind.Relay.private_at
+#check APulso.Crosswind.Relay.radial
+#check APulso.Crosswind.Relay.kick_at_meeting
 #check APulso.Crosswind.Relay.signal_law
 #check APulso.Crosswind.Relay.joint_law
 

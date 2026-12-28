@@ -9162,6 +9162,17 @@ For $r\ne s$, **the kick is private at a given date
 exactly when $\Im b=0$ or $J_\rho(t)=0$**. This
 includes $b=0$ by §1.19.48.
 
+Suppose the two readings meet at $C=D_1(t;\rho)=D_i(t;\rho)$.
+Then for **every phase** of the seed the formula for
+$D_\beta$ gives $D_\alpha(t;b)=C|\alpha|^2$. Give
+arbitrary vertical labels $u,v$ the same increment $d$.
+Expanding the four squares, the change in their comparison is
+$$
+      2C\Re\big(\bar d(u-v)\big).
+$$
+If $C\ne0$, precisely the increments perpendicular to
+$u-v$ are private. If $C=0$, every increment is private.
+
 What does the new wave retain? Translation gives
 $a(t;b)=z^2a(t;\rho)$. Since $a(t;\rho)$ is purely
 imaginary,

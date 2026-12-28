@@ -58,6 +58,27 @@ theorem private_at (hrs : r ≠ s) (ht : 0 ≤ t) :
   rw [← mul_eq_zero_iff_right (norm_ne_zero_iff.mpr h),e]
   simp [sub_ne_zero.mpr hrs]
 
+/-- When the two real-seed readings agree, every phase at this
+amplitude gives the same response on each circle of vertical inputs. -/
+theorem radial (ht : 0 ≤ t) (meet : gap ‖b‖ t = 0) :
+    marked (launch α b) t = ‖α‖^2 * marked (launch 1 ‖b‖) t := by
+  have eq := rotate α ‖b‖ (b.arg/2) ht
+  have n : ‖star (phase (b.arg/2)) * α‖ = ‖α‖ := by
+    simp [phase,Complex.norm_exp]
+  rw [angle,axes _ _ ht,← (sub_eq_zero.mp meet),← add_mul] at eq
+  rw [eq,← n,Complex.sq_norm,Complex.normSq_apply,sq,sq]
+
+/-- At a meeting the comparison sees only the component of the
+increment along the separation of the two vertical labels. -/
+theorem kick_at_meeting (u v d : ℂ) (ht : 0 ≤ t) (meet : gap ‖b‖ t = 0) :
+    (marked (launch (u+d) b) t - marked (launch (v+d) b) t) -
+      (marked (launch u b) t - marked (launch v b) t) =
+      2 * marked (launch 1 ‖b‖) t * (star d * (u-v)).re := by
+  rw [radial _ b ht meet,radial (v+d) b ht meet,radial u b ht meet,radial v b ht meet]
+  simp only [Complex.sq_norm,Complex.normSq_apply,Complex.star_def,Complex.mul_re,
+    Complex.conj_re,Complex.conj_im,Complex.add_re,Complex.add_im,Complex.sub_re,Complex.sub_im]
+  ring
+
 /-- The same phase factor multiplies a different observation in the
 real-seed motion, the imaginary part of the new horizontal row. -/
 def wave (b : ℂ) (t : ℝ) := (PeriodicIVP.flow.value (launch 0 b) t).val mode.k 1

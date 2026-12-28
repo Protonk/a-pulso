@@ -347,7 +347,7 @@ claims with their formal statements still requires reading both.
 | §1.19.46 Leave a wave out | [Launch](../APulso/RelayLaunch.lean) · [Rates](../APulso/RelayRates.lean) · [Family](../APulso/RelayFamily.lean) | In `Crosswind.Relay`, `same_kick` identifies the velocity increment. `vacant` and `born` give the horizontal row's value and initial rate. |
 | §1.19.47 Account for the recipient | [Finite sums](../APulso/LaunchAcceleration.lean) · [Product](../APulso/MarkedRate.lean) · [Calculation](../APulso/RelayAcceleration.lean) | `Trip.acceleration_right` uses finite support at launch. `Crosswind.Relay.isolate` identifies the surviving input in the second derivative. |
 | §1.19.48 Read the sign | [Right derivative](../APulso/OpeningSign.lean) · [Comparison](../APulso/RelayComparison.lean) · [Signal](../APulso/RelaySignal.lean) | In `Crosswind.Relay`, `visible_sign` holds on a short interval. `same_privacy` compares two all-time conditions. `active_hidden` supplies the common nonzero change. |
-| §1.19.49 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. Compare `phase_law` with `signal_law` to see what depends on the date. |
+| §1.19.49 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. At equality, `kick_at_meeting` tests any shared increment. Compare `phase_law` with `signal_law` to see what depends on the date. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
