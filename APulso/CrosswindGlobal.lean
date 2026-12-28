@@ -1,5 +1,5 @@
 import APulso.CrosswindLaunch
-import APulso.PlanarCoast
+import APulso.PlanarFamily
 
 namespace APulso.Crosswind
 open Toromi Toromi.Sobolev Toromi.PeriodicStability
@@ -28,28 +28,32 @@ theorem vert (α a : ℂ) : Vertical ((state α a).val - (state 0 a).val) := by
     simp only [Pi.sub_apply,atRow,add_sub_add_right_eq_sub,Launch.raw,Profile.launch]
     split_ifs <;> simp [Z]
 
-theorem global (α a : ℂ) : 0 < observable (state α a) := by
-  apply observable_pos_of_planar (planar a)
-  · exact (observable_pos_iff_global _).mpr (planar a).global
-  · exact vert α a
+theorem state_add (α β a : ℂ) :
+    (state (α+β) a).val = (state α a).val + (state β a).val - (state 0 a).val := by
+  ext k i
+  simp only [Pi.sub_apply,Pi.add_apply,atRow,Launch.raw,Profile.launch,profile]
+  split_ifs <;> simp [Z,mul_add] <;> fin_cases i <;> simp [Matrix.cons_val_two] <;> ring
+
+def family (a : ℂ) : Family where
+  launch x := state x a
+  planar := planar a
+  vert x := vert x a
+  add x y := state_add x y a
+
+theorem global (α a : ℂ) : 0 < observable (state α a) := (family a).global α
 
 variable (α a : ℂ) {t : ℝ}
 
 theorem live (ht : 0 ≤ t) : t ∈ (flowPrefix (state α a)).attained :=
-  (exactWeight _).global_of_pos (global α a) t ht
+  (family a).live α ht
 
 theorem base (ht : 0 ≤ t) : Planar (PeriodicIVP.flow.value (state 0 a) t).val :=
-  (planar a).coast (live 0 a ht) t (Set.right_mem_Icc.mpr ht)
+  (family a).base ht
 
 theorem vertical (ht : 0 ≤ t) :
     Vertical ((PeriodicIVP.flow.value (state α a) t).val -
-      (PeriodicIVP.flow.value (state 0 a) t).val) := by
-  have plane := (planar a).coast (live 0 a ht)
-  exact (Arc.of_coast (live α a ht)).vertical_difference (Arc.of_coast (live 0 a ht))
-    (fun x hx => (plane x hx).plane)
-    (fun _ _ => by rw [sub_zero]; exact Vertical.zero)
-    (by rw [PeriodicIVP.flow.initial,PeriodicIVP.flow.initial]; exact vert α a)
-    t (Set.right_mem_Icc.mpr ht)
+      (PeriodicIVP.flow.value (state 0 a) t).val) :=
+  (family a).vertical α ht
 
 end
 end APulso.Crosswind

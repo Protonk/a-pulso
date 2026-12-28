@@ -21,28 +21,13 @@ theorem same_kick (s : ℝ) (a : ℂ) :
   rw [← h]
   abel
 
-private theorem horizontal (α a : ℂ) {t : ℝ} (ht : 0 ≤ t) :
-    run α a t (H 1) 0 = run 0 a t (H 1) 0 := by
-  exact sub_eq_zero.mp ((vertical α a ht).first _)
-
 theorem split_effect (x s : ℝ) {a : ℂ} (ha : a.re = 0) {t : ℝ} (ht : 0 ≤ t) :
     effect (x+s*I) a t = effect x a t + effect (s*I) a t := by
-  have add (k : Lattice) : run (x+s*I) a t k 2 = run x a t k 2 + run (s*I) a t k 2 := by
-    have h : run (x+s*I) a t = run x a t + run (s*I) a t - run 0 a t := coast_add x _ a ht
-    have z : run 0 a t k 2 = 0 := (base a ht).flat k
-    rw [h,Pi.sub_apply,PiLp.sub_apply,z,sub_zero]
-    rfl
-  obtain ⟨h₁,h₂,h₃⟩ := real_axis x ha ht
-  obtain ⟨g₁,g₂⟩ := imag_axis s ha ht
-  change (run x a t (V 0) 2).im = 0 at h₁
-  change (run x a t target 2).re = 0 at h₂
-  change (run x a t (H 1) 0).im = 0 at h₃
-  change (run (s*I) a t (V 0) 2).re = 0 at g₁
-  change (run (s*I) a t target 2).im = 0 at g₂
-  rw [horizontal _ _ ht] at h₃
-  simp only [effect,add,horizontal _ a ht]
-  simp [Complex.mul_re,Complex.mul_im,h₁,h₂,h₃,g₁,g₂]
-  ring
+  have sym (y : ℝ) : FourierFlip.Fixed 2 2 (state y a) ∧
+      FourierFlip.Fixed 0 2 (state (y*I) a) := by
+    simpa [show (a.im:ℂ)*I = a from Complex.ext (by simp [ha]) (by simp)] using
+      axis_symmetries y a.im
+  exact (family a).split_effect x (s*I) (sym x).1 (sym s).2 ht
 
 theorem hidden {a : ℂ} (ha : a.re = 0) (r s : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     disclosure a r s t = 0 := by

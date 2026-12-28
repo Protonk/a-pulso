@@ -29,10 +29,8 @@ theorem single_wind (α : ℂ) {t : ℝ} (ht : 0 ≤ t) :
 private theorem coord (α a : ℂ) (k : Lattice) (j : Fin 3) :
     HasDerivWithinAt (fun t => run α a t k j) (vectorField 1 (state α a).val k j)
       (Ici 0) 0 := by
-  have d := OpeningWeight.coefficient_right PeriodicIVP.flow (state α a) k le_rfl
-    (PeriodicIVP.flow.positive _)
-  rw [PeriodicIVP.flow.initial] at d
-  exact (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) j).hasFDerivAt.comp_hasDerivWithinAt 0 d
+  simpa only [PeriodicIVP.flow.initial] using
+    Trip.coordinate_right (state α a) k j le_rfl (PeriodicIVP.flow.positive (state α a))
 
 theorem first_rate (α a : ℂ) :
     HasDerivWithinAt (effect α a)
