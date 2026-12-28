@@ -17,9 +17,8 @@ theorem layer_zero (μ : ℝ) (j : ℤ) : p.layer 0 μ j 0 = p.c j := by
 theorem layer_step (n : ℕ) (μ : ℝ) (j : ℤ) :
     p.layer (n+1) μ j 0 =
       ((μ - (1+(j:ℝ)^2) : ℝ) : ℂ) * p.layer n μ j 0 +
-      -Complex.I * (p.layer n (μ-1) (j-1) 0 + p.layer n (μ-1) (j+1) 0) := by
-  have speed : factor 1 1 2 0 = -Complex.I := by norm_num [factor]; ring
-  simp only [layer,Chain.layer,speed,one_pow,mul_one]
+      -Complex.I * (p.layer n (μ-1) (j-1) 0 + p.layer n (μ-1) (j+1) 0) :=
+  Contact.layer_step p.z n μ j
 
 private theorem layer_inside (n : ℕ) (μ : ℝ) (j : ℤ) (h : n + j.natAbs ≤ m) :
     (p.edit (m+1) w).layer n μ j 0 = p.layer n μ j 0 := by
@@ -46,11 +45,11 @@ private theorem terms_inside (n i j : ℕ) (c : n+i ≤ m) (l : n+j < m) :
     (p.edit (m+1) w).terms n i j 0 = p.terms n i j 0 := by
   induction n generalizing i j with
   | zero =>
-    simp only [terms]
+    simp only [terms_zero]
     rw [p.layer_inside m w i _ 0 (by simp; omega),
       p.layer_inside m w j _ (-1) (by simp; omega)]
   | succ n ih =>
-    simp only [terms]
+    simp only [terms_succ]
     rw [ih (i+1) j (by omega) (by omega),ih i (j+1) (by omega) (by omega)]
 
 theorem lower_orders (l : ℕ) (h : l < m) :
@@ -65,14 +64,14 @@ theorem next_order :
         (star (p.c 0) * ((-Complex.I)^(m+1) * w)).re := by
     induction n generalizing j with
     | zero =>
-      simp only [terms]
+      simp only [terms_zero]
       rw [layer_zero,layer_zero,p.unchanged w (by simp),
         p.layer_edge m w j 0 (-1) (by decide) (by simp; omega),show j = m by omega,pow_succ,
         ← Complex.add_re]
       congr 1
       ring
     | succ n ih =>
-      simp only [terms]
+      simp only [terms_succ]
       rw [p.terms_inside m w n 1 j (by omega) (by omega),ih (j+1) (by omega),
         add_assoc]
   exact edge m 0 rfl

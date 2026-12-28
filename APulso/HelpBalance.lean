@@ -51,7 +51,7 @@ theorem Agrees.gap (h : p.Agrees a) :
   ring
 
 theorem Agrees.quiet (h : p.Agrees a) : p.order 0 0 = 0 ∧ p.order 1 0 = 0 := by
-  simp only [order,terms,layer_step,layer_zero]
+  simp only [order,terms_zero,terms_succ,layer_step,layer_zero]
   norm_num [h (-2) (by decide),h (-1) (by decide),h 0 (by decide),h 1 (by decide),
     core,Complex.mul_re,Complex.mul_im]
   ring

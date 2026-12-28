@@ -10,6 +10,7 @@ import APulso.Concentration
 import APulso.CrossingCoast
 import APulso.DateIdentification
 import APulso.DateScale
+import APulso.DecisionExamples
 import APulso.DonorExample
 import APulso.DrawdownTail
 import APulso.EraseReturn

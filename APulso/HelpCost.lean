@@ -23,7 +23,7 @@ theorem price (δ : ℝ) : ‖p.correction n δ‖ = |δ| / ‖p.c 0‖ := by
 /-- With only the five initial rows, the second derivative is negative.
 The next pair can move it through zero at fixed magnitude. -/
 theorem core_second (a : ℝ) : (core a).order 2 0 = -9*a^2 := by
-  norm_num [order,terms,layer_step,layer_zero,core,Complex.mul_re,Complex.mul_im]
+  norm_num [order,terms_zero,terms_succ,layer_step,layer_zero,core,Complex.mul_re,Complex.mul_im]
   ring
 
 theorem outer_pair (a : ℝ) (z : ℂ) :
@@ -63,11 +63,11 @@ theorem scale_order : (p.scale s).order n 0 = s^2 * p.order n 0 := by
   have eq (m i j : ℕ) : (p.scale s).terms m i j 0 = s^2 * p.terms m i j 0 := by
     induction m generalizing i j with
     | zero =>
-      simp only [terms,scale_layer,star_mul',Complex.star_def,Complex.conj_ofReal]
+      simp only [terms_zero,scale_layer,star_mul',Complex.star_def,Complex.conj_ofReal]
       simp [Complex.mul_re,Complex.mul_im]
       ring
     | succ m ih =>
-      simp only [terms,ih,mul_add]
+      simp only [terms_succ,ih,mul_add]
   exact eq n 0 0
 
 /-- Any fixed nonnegative row weights can be used. Count one of each

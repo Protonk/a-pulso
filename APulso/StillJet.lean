@@ -51,7 +51,7 @@ theorem layer_rate (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ)
   | succ n ih =>
     exact ((ih μ j).const_mul _).add (((ih _ (j-1)).add (ih _ (j+1))).const_mul _)
 
-private theorem jet_eq (hz : Chain z K N b H) (n : ℕ) (j : ℤ) :
+theorem jet_eq (hz : Chain z K N b H) (n : ℕ) (j : ℤ) :
     EqOn (jet n (z j)) (layer z K N b n 0 j) (Ico 0 H) := by
   induction n with
   | zero => intro t _; simp [jet,layer]
