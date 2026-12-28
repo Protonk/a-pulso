@@ -34,8 +34,10 @@ same instant as an old kick has no effect on the order of addition.
 
 A colleague finds two returns with the same saved word. What else
 must agree before you can conclude that one answer fails? Could
-you ask a different question of each return?
+you ask a different question of each return? If an error of exactly
+$\varepsilon$ is allowed, how far apart must the answers be?
 
-Let the edit date depend on the width. How small may the remaining
-gap become? Explain how the construction still fits, which estimate
-controls the wait and precisely what the reader gains at equality.
+Let the edit date depend on the width. As it approaches $H$ from
+below, what happens to the time left for the return? What happens
+to the displayed accuracy? Explain how the construction fits, which
+estimate controls the wait and what the reader gains at $\tau=H$.

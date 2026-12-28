@@ -19,7 +19,8 @@ last crossing secure that a first crossing could lose?
 
 Suppose instead that only $e^{-2\lambda(s-b)}U(b)<U(s)/2$
 is known. Can the test on the page fail? Give data for the
-two endpoints. Which conclusion about the integral survives?
+two endpoints and check both inequalities with the same data.
+Which conclusion about the integral survives?
 
 ## §1.20.19
 
@@ -55,5 +56,6 @@ The observer waits to hear the tolerance, then chooses an
 admissible window and the list. Which choices can still change
 the row? Under the extra slope hypothesis, can you promise a
 window of length at most $2/(c^2N)$ with the stated integer $m$?
-Which inequality would you need to turn the shorter window
-into a consequence of the energy bound alone?
+Using only the energy term in the same estimate, solve for
+the largest allowed $E(b)$ before substituting for $m$.
+What does the bound by the initial energy give you?

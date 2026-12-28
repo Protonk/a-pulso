@@ -16,7 +16,9 @@ $N\ge1$.
 
 1. For every sufficiently large $N$, use restart at
    $t=H-N^{-2}$ to show $Y(t)>N/16384$. Why is the inequality
-   strict?
+   strict? If the time remaining were $h$ and you used the
+   restart estimate with integer $m$, which way would you need
+   the inequality between $m^{-2}$ and $h$ to go?
 2. What follows from just these readings as $t\uparrow H$?
    Now let a second observer restart at any attained $r$ between
    $t$ and $H$. Can you improve the conclusion about $Y$?
@@ -44,6 +46,8 @@ $b=H-1/(2N)$ and $t=H-1/N^2$.
 3. You have only right derivatives. Could the minimum in the
    argument occur solely at the right endpoint? Must the derivative
    ever strictly exceed the secant slope? Try a straight line.
+   Mark the high reading and the positive derivative on your
+   time axis. Which one supplies the date for the next step?
 
 ## §1.13.9
 
@@ -58,6 +62,7 @@ $|k|^2g_k\le EY$ for every row.
 
 At the date found in §1.13.8, suppose only $m$ rows have $g_k>0.
 Before dividing, show $EY>0$. Give a lower bound on $m$ in terms of
-$C,N,E,Y$. Why does a large value of $P-D$ rule out one row
-accounting for the whole rise? State what this count does not say
-about the rows' histories.
+$C,N,E,Y$. Can you give a lower bound using just $C,N$ and
+the initial energy? When does it rule out one row accounting
+for the whole rise? State what this count does not say about
+the rows' histories.

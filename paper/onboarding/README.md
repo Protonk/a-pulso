@@ -63,7 +63,8 @@ python3 paper/onboarding/step.py 2.1 --question
 ~~~
 
 At the pause, say what you expect and which observation would change
-your mind. Then make the measurement or read the rest. Continue with
+your mind. Then make the measurement or read the rest. Give your
+verdict on that prediction before opening the question. Continue with
 §2.2 and §2.3 in the same session. Save the red bead sample before
 releasing the hoop. In §2.4 start a new return stroke. The toys in
 §§2.5–7 use separate pools. For §2.8 the host can replay the collision

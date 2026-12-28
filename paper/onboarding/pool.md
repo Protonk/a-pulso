@@ -121,10 +121,16 @@ the evidence? Would the product at the finish change?
 
 Give your prediction before the replay. Choose the coordinates
 to save at each of the two ticks and say what you will compare.
+What will count as still halfway?
 
 [Read page 239](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=239)
 
 ### A third path
+
+Take the reported distance as rounded to the nearest
+$0.001$ mm. Could the speck be exactly at the midpoint?
+Would the result pass a tolerance of $0.02$ mm? Of $0.04$ mm?
+What else would you need to decide whether someone could see it?
 
 A colleague suggests that whenever the three displacements differ
 the speck must leave the midpoint. Give a one-step test of that

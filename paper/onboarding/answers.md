@@ -154,24 +154,28 @@ from the same state with the same discount. All families finish at $H$.
 ## §1.6.5
 
 **Hint.** Write down the complete input to the reader for the two
-returns. What is the smallest value the displayed tolerance can
-approach over the permitted dates?
+returns. Could the midpoint serve both? As $\tau$ approaches $H$
+from below, evaluate the exponent first, then its exponential.
 
 Two of $2^n+1$ histories share a word. They have identical public
 data too. The earlier construction gives one question on which the
 answers differ by more than $2\varepsilon$. That question may be
 chosen after the collision. With the same input the reader must
 return the same number. The two acceptable intervals are disjoint.
-Two different questions would allow two different answers.
+At separation exactly $2\varepsilon$ they share the midpoint,
+which would serve both. Two different questions would allow two
+different answers.
 
 For each width use the new positive ceiling $\min(\tau,H-\tau)$
 to fit $2h$. During the wait the separation is controlled by
 §1.5.7 and $1-g_R(s)\ge1-g_R(H-\tau)>2\varepsilon$, leaving
 room for the two errors $\beta$. The fixed error
 $R^2e^{-4H}/100000$ is no larger than any such $\varepsilon$.
-The argument survives arbitrarily small positive slack. At $\tau=H$
-there is no room for the final coast and the reader already knows
-both summands of the edited endpoint $b+d$.
+As $\tau$ approaches $H$ from below, the time left tends to zero
+but $e^{-4(H-\tau)}$ tends to one. The displayed $\varepsilon$
+therefore tends to $R^2/100000$. At $\tau=H$ there is no room for
+the final coast and the reader already knows both summands of the
+edited endpoint $b+d$.
 
 ## §1.9.6
 
@@ -610,14 +614,19 @@ argument for actual flows has uniformity over dates.
 
 ## §1.13.7
 
-**Hint.** If the restarted coast lasts longer than $N^{-2}$,
-where does it reach?
+**Hint.** Two seconds remain. Would a guarantee of more than
+one second suffice to reach the horizon? What about a guarantee
+of more than two?
 
 At $t=H-N^{-2}$ the remaining time to the horizon is exactly
 $N^{-2}$. If $Y(t)\le N/16384$, the estimate gives a coast lasting
 strictly longer than that, contradicting maximality of $H$. Thus
 $Y(H-N^{-2})>N/16384$ for all sufficiently large integers $N$.
-Those readings alone give unboundedness on every terminal interval.
+In general the guarantee $T>m^{-2}$ covers $h$ whenever
+$m^{-2}\ge h$, or $m\le 1/\sqrt h$. Rounding up can shorten the
+guarantee too far.
+
+The sampled readings alone give unboundedness on every terminal interval.
 The restart estimate gives more. Fix $N$ and apply it again at
 **any** attained $r$ with $H-N^{-2}\le r<H$. A coast lasting more
 than $N^{-2}$ would reach $H$ from there too. Thus $Y(r)>N/16384$
@@ -653,14 +662,16 @@ The right derivative there is nonnegative, so adding back the
 line gives at least its positive slope. A straight line attains
 equality everywhere. Since $E'=-2Y$ and
 $Y'=2(P-D)$, this says $2(P-D)-2CN(1+Y)>0$. The point lies in
-$[b,t)$, strictly before $H$.
+$[b,t)$, strictly before the high reading at $t$. This distinction
+matters even for a polynomial. On $[0,1]$, $3x-2x^2$ rises from
+zero to one, yet its derivative at one is $-1$.
 
 ## §1.13.9
 
 **Hint.** Sum the upper bound only over rows with positive $g_k$.
 What happens to the sum when you include nonpositive terms?
 
-At the date from §1.13.8,
+At the derivative witness $s$ from §1.13.8, with $s<t$,
 $$
 CN(1+Y)<P-D=\sum_k|k|^2g_k.
 $$
@@ -672,8 +683,9 @@ $$
 m>\frac{CN(1+Y)}{EY}.
 $$
 At these dates $E,Y>0$ and $E\le E(0)$, so the lower bound is
-at least $CN/E(0)$. It eventually exceeds one. The count concerns
-one instant only. It says nothing about whether those rows
+at least $CN/E(0)$. It exceeds one for $N>E(0)/C$, without
+a separate lower bound on $Y(s)$. The count concerns one
+instant only. It says nothing about whether those rows
 were growing earlier or will keep growing later.
 
 ## §1.19.15
@@ -969,8 +981,9 @@ They supply no fluid trajectory.
 
 ## §1.20.19
 
-**Hint.** Which pair of sequences enters each Cauchy–Schwarz
-bound? At which date do you add the squared entries?
+**Hint.** Cancel common factors before using the numbers.
+Which pair of sequences enters each Cauchy–Schwarz bound?
+At which date do you add the squared entries?
 
 The ratio of the energy estimate to the slope estimate is
 $m^2 E(b)/Y(b)=300/15=20$. With separate earlier dates, neither
@@ -993,10 +1006,17 @@ common tolerance across visits.
 With $m=\lfloor c\sqrt N\rfloor$, the lag $2/m^2$ is at least
 $2/(c^2N)$, with equality only when $c\sqrt N$ is integral. For
 $c\sqrt N\ge2$ we have $m\ge c\sqrt N/2$, giving the upper bound
-$8/(c^2N)$. Using just the energy part of this estimate would
-require $104(2L)^2m^3 E(b)\le N$, hence $E(b)=O(N^{-1/2})$
-at these earlier dates. The bound $E(b)\le E(0)$ alone does
-not give that rate.
+$8/(c^2N)$. To pay from the energy term alone we need
+$$
+104(2L)^2m^3 E(b)\le N
+\quad\Longleftrightarrow\quad
+E(b)\le \frac{N}{416L^2\lfloor c\sqrt N\rfloor^3}.
+$$
+The right side is of order $N^{-1/2}$. For example,
+$E(b)\le 1/(416L^2c^3\sqrt N)$ would suffice since
+$m\le c\sqrt N$. The fixed bound $E(b)\le E(0)$ gives no such
+decay. This is the price of this particular estimate. Whether
+the shorter window always exists remains open.
 
 ## §2.1
 
@@ -1197,8 +1217,15 @@ has their midpoint moved? Where was the third displacement sampled?
 Save the two tips and the independent speck at each tick. Subtract
 the average of the two tip positions from the speck position.
 The initial difference vanishes. In the [replay](../../examples/freeboard/traces.mjs)
-the final difference has length about $0.028$ mm. Use unrounded
-pool coordinates. Rounding to centimetres can hide it.
+the final difference has length about $0.028$ mm. Under the stated
+rounding rule it lies between $0.0275$ and $0.0285$ mm. Even the
+lower bound is positive. The speck has left the midpoint. It fails
+the $0.02$ mm test and passes the $0.04$ mm test.
+
+These are pool coordinates. To test visibility, measure at the
+intended display scale and specify how a viewer could distinguish
+the marks. The rounding interval describes the reported simulation
+value. It gives no bound on the error from the choice of time step.
 
 The new midpoint moves by $(u+v)/2$. Along a line, displacements
 $1,3$ at the tips and $2$ at the speck all differ but preserve

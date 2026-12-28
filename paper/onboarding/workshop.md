@@ -44,7 +44,7 @@ Supply a requested earlier passage separately and record its number.
 | Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
 | Fixed dates | §§1.6.4–5 | The dates alternate between $H$ and $H/(n+2)$. Which widths admit exact answers? Which have a common accuracy obstruction? |
 | Playback | §§1.11.1, 1.11.3–5 | Reverse the shear alone. Which of the outgoing signal and the first returning contribution changes sign? Trace the two factors. |
-| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Give the three hints one at a time. Try §1.12.8 unaided. |
+| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Save the first argument before the examples. If needed, [split the problem](comparison.md#run-a-pair). Try §1.12.8 unaided. |
 | Rise | §§1.13.7–9 | Move the test to $H-2/N^2$. Can you still force a lower bound proportional to $N$? Choose the integer in the restart test. |
 | Removal | §§1.20.1–5 | Before §1.20.2 compare $g_0+5g_2$ with $g_0+5g_2+ag_1$. Could the new coefficient hide the launch sign? |
 | Timing | §§1.20.6–10 | Which observer can identify the launch, one who sees the initial rate of an outer vertical row or one who sees the entire horizontal shear? Give the launch data from §1.20.1. |
@@ -119,13 +119,20 @@ informative as the one below.
   by $R^2 e^{-4H}/100000$. At the horizon the edited state is
   known exactly. There is no final interval left in which to
   complete the construction. On the alternating schedule every
-  interior date still has a positive gap on both sides.
+  interior date still has a positive gap on both sides. Now replace
+  the odd dates by $H-H/(n+2)$. If the reader says the gap closes,
+  ask which gap. The time left tends to zero. The lower bound
+  $2\varepsilon$ on the answer separation tends to $R^2/50000$.
 * **Playback.** The outgoing coefficient rate contains one factor
   of $A$. Returning to $K$ uses the shear again, giving $A^2$.
 * **Rise.** For large $N$ try the restart test with
   $\lfloor N/2\rfloor$. The guaranteed duration must cover $2/N^2$.
   To keep $N/32768$ as the low threshold with room to spare, take
-  $\lfloor N/\sqrt2\rfloor\ge 2N/3$ for $N\ge25$.
+  $\lfloor N/\sqrt2\rfloor\ge 2N/3$ for $N\ge25$. At $N=8$,
+  compare $1/36<2/64\le1/25$. For $N\ge8$ the changed interval
+  still has length at least $1/(4N)$, giving the same contradiction
+  from energy loss if no low point exists. Count rows at the
+  earlier derivative witness. There $m>CN/E(0)$ suffices.
 * **Removal and timing.** The two outer gains add to $-600$
   in either launch. With weights $1,5$ the sums are $1400$ and
   $-6600$. Adding $ag_1$ subtracts $200a$ from both. Either outer
@@ -160,7 +167,8 @@ For the two taps, ask when the prediction first applies and what
 happens by the end of the tick. For the current, compare two meanings
 of arrival. For the probe, ask who chooses the sign and how often. For the white
 stroke, record a prediction before giving the three displacements.
-Keep coordinates in the pool separate from screen pixels.
+Save the verdict before asking about the two tolerances. Keep
+coordinates in the pool separate from screen pixels.
 
 ### Across the two sections
 

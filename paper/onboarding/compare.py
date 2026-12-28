@@ -52,8 +52,9 @@ def routes():
     yield "Dates", [
         reading("1.6.4"), question("1.6.4"), change_text("1.6.5"), question("1.6.5"),
         r"""Fix $H,R$. At even widths the edit is at $H$, at odd widths
-it is at $H/(n+2)$. Which widths permit an exact answer? Give one
+it is at $H-H/(n+2)$. Which widths permit an exact answer? Give one
 positive accuracy that fails throughout the other subsequence.
+What happens to the separation bound along that subsequence?
 Explain what fits in the available time and which wait estimate you use."""
     ]
     yield "Threshold", [
@@ -72,9 +73,11 @@ forced infima? Give complete records and check the hypotheses."""
         reading("1.13.7"), question("1.13.7"), change_text("1.13.8"),
         previous_question("1.13.8"), reading("1.13.9"), question("1.13.9"),
         r"""Move the observation to $H-2/N^2$. Keep the low threshold
-$N/32768$. Choose an integer for restart and prove that the rise
-still exceeds a fixed positive multiple of $N$ for all large $N$.
-Can a straight line have right derivative strictly above its secant slope?"""
+$N/32768$. Choose an integer for restart. Find a low reading on
+the changed interval and prove that the rise still exceeds a fixed
+positive multiple of $N$ for all large $N$. Where can you count
+the rows? Can a straight line have right derivative strictly above
+its secant slope?"""
     ]
     yield "Removal", [
         reading("1.20.1"), change_question("1.20.1"),
@@ -105,10 +108,12 @@ invoke the shorter window argument? State exactly what is missing.
 Would a single key chosen before the list suffice?"""
     ]
     pause = step.passage("2.8", "pause", pages).split("\n\n", 1)[1]
+    prediction = pause + "\n\n" + PREDICT
+    criterion = "\nWhat will count as still halfway?"
     reveal = step.passage("2.8", "reveal", pages)
     yield "Pool", [
-        pause + "\n\n" + PREDICT,
-        (reveal.replace("The renderer joins the two tips afresh. ", ""), reveal),
+        (prediction.replace(criterion, "", 1), prediction),
+        reveal + "\n\nWhat is your verdict on your prediction? Give your reason.",
         question("2.8"),
         """A replay keeps the moving tips but drops the loose speck
 and skips drawing every second frame. Can the next drawn midpoint
