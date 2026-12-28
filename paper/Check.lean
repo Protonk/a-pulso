@@ -4,6 +4,7 @@ import RestoreShear
 import Water.Surface
 import Water.Face
 import Water.Arrival
+import Water.Crossing
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -1371,6 +1372,35 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.ThreeRows.detects
 #check APulso.Interference.Cosine.Profile.ThreeRows.sharp
 
+-- §1.19.17. How large could the centre have been?
+#check APulso.Interference.Cosine.Profile.ThreeRows.area_eq
+#check APulso.Interference.Cosine.Profile.ThreeRows.four_iff
+#check APulso.Interference.Cosine.Profile.ThreeRows.minimum
+#check APulso.Interference.Cosine.Profile.ThreeRows.on_line
+#check APulso.Interference.Cosine.Profile.ThreeRows.three_fail
+#check APulso.Interference.Cosine.Profile.ThreeRows.larger
+
+-- §1.19.18. The table supplied by one launch
+#check APulso.Interference.Cosine.Profile.Products.realize
+#check APulso.Interference.Cosine.Profile.Products.gram_coords
+#check APulso.Interference.Cosine.Profile.Products.symmetric
+#check APulso.Interference.Cosine.Profile.Products.layer
+#check APulso.Interference.Cosine.Profile.Products.pair_eq
+#check APulso.Interference.Cosine.Profile.Products.measure_table
+
+-- §1.19.19. Test the difference of two explanations
+#check APulso.Interference.Cosine.Profile.Products.ambiguous_iff
+#check APulso.Interference.Cosine.Profile.Products.small_diff
+#check APulso.Interference.Cosine.Profile.Products.Separates
+#check APulso.Interference.Cosine.Profile.Products.recover
+#check APulso.Interference.Cosine.Profile.Products.seen_norm
+#check APulso.Interference.Cosine.Profile.Products.stable
+
+-- §1.19.20. Can the same opening have two continuations?
+#check APulso.Interference.Cosine.Profile.Products.history
+#check APulso.Interference.Cosine.Profile.Products.future
+#check APulso.Interference.Cosine.Profile.Products.three_history
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
@@ -1408,3 +1438,15 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Arrival.finish_zero_iff
 #check Water.Arrival.incoming_zero_iff
 #check Water.Arrival.one_face_iff
+
+-- §2.7. Do the currents run together?
+-- The two probe paths and the final products are measured in examples/freeboard/crossing.mjs.
+#check Water.Crossing.increasing
+#check Water.Crossing.span
+#check Water.Crossing.top_eq
+#check Water.Crossing.control
+#check Water.Crossing.changed
+#check Water.Crossing.probe
+#check Water.Crossing.seven
+#check Water.Crossing.predict
+#check Water.Crossing.finish

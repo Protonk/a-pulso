@@ -182,6 +182,58 @@ The first nonzero reading at 960 ticks/s is about −1.1 × 10⁻¹⁶ m/s.
 Rounding can affect the first nonzero tick. The four trials give
 no rule for that tick under further refinement.
 
+## Do the currents run together?
+
+This toy starts a fresh private pool per call, with two currents along
+adjacent rows. It leaves the displayed pool and any mounted toy alone.
+Two moving probes read only speeds. Neither is a particle.
+
+~~~js
+const cross = freeboard.toys.crossing;
+const p = cross(), q = cross(0.19);
+console.table([p.control, q.control]);
+console.table([p.speeds, q.speeds]);
+console.table([p, q].map((run) => ({
+  predicted: cross.predict(run.speeds),
+  measured: run.product,
+})));
+~~~
+
+Each list contains seven speeds in m/s from 0 to 0.6 s inclusive,
+0.1 s apart. The probes interpolate at column 95 between the centres
+of rows 47 and 48. They start together on 47 and finish together
+halfway across. `product` multiplies the signed surface velocities of
+the two rows at the finish, in m²/s². Its sign tells us whether they
+run together. Zero means at least one surface is still along this axis.
+
+**Keep the dates and change the path.** At local column time $t$ let
+$z=(1-e^{-8t})/(1-e^{-8T})$, where $T$ is the final local time. Over
+this window the stations stay level and share one clock. Divide out
+the slow decay. The two signed surface components become $a+bz$ and
+$c+dz$. `cross(shift)` adds the shift to $b$ and subtracts it from $c$
+before launch. It accepts 0 through 0.25 m/s.
+
+The control reads with weights proportional to $1,z$. Its middle
+coefficient $b+c$ stays fixed under this change, even in the signed
+trace. The second probe uses $1,z^2$. Removing the decay and the
+averaging denominator gives the absolute value of one cubic. Seven
+values determine its square and therefore the cubic up to a common
+sign. Both signs give the same product at $z=1$.
+
+`cross.predict` expects the seven numbers from `speeds`, in order.
+It interpolates cubics using alternate samples and tries both signs
+at each of those dates after fixing the first. It checks all seven
+normalised speeds to $10^{-11}$ and rejects absent fits or products
+spanning more than $10^{-10}$. These are numerical tolerances for
+these pool runs. Avoid inferring a direction from the sign of a
+rounding residual at zero. Try shifts 0.18, 0.19 and 0.20.
+
+[Water.Crossing](../Water/Crossing.lean) treats isolated columns over
+the reals. Run `node examples/freeboard/crossing.mjs` to check both
+columns against the solver, including the ticks between readings.
+The control speeds agree to rounding in the two runs above. The final
+products are about $-0.032315$ and $0.00008976$.
+
 ## Move a detector past two bends
 
 This optical experiment borrows the display and parks the pool. An

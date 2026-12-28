@@ -773,3 +773,17 @@ finest clock. These times do not establish a physical propagation
 speed. At distance eleven, on tick eleven the left station has
 negative velocity along the strip while both transverse layer
 velocities are zero.
+
+## §2.7
+
+**Hint.** First average $-1,3$, then average $1,1$. On the second
+path, think of the whole list as readings of one polynomial.
+
+Both pairs average to 1. Their products have opposite signs.
+On the second path the seven speeds after rescaling give seven
+absolute values of one cubic. Its square has degree at most six.
+Any two cubics fitting these data have identical squares, so one
+is the other or its negative. Zero samples never require a sign.
+A common reversal changes neither the speeds nor the final product.
+The [two pool runs](../../examples/freeboard/crossing.mjs) also
+check the common clock assumption between the sample dates.

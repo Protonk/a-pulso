@@ -118,9 +118,11 @@ history of the recipient.
 §1.19 counts the dates of balance over the whole coast. For the
 obstruction at launch read §§1.19.4–6. For the obstruction at late
 dates follow the term with a fixed sign in §1.19.10. Then compare
-the two things we may hold fixed in §§1.19.12–13. The last page of
-the proof gives a separate calculation for three launch rows.
-[Repeat it with more rows](../examples/contact.py).
+the two things we may hold fixed in §§1.19.12–13. The three-row calculation
+in §§1.19.15–17 tests which readings a single launch can supply.
+§§1.19.18–20 follow the products into the future. The separate
+[nine-row experiment](../examples/nine_rows.md) tests a particular
+observation count with rational arithmetic outside the kernel.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -138,6 +140,9 @@ In §2.6 change [the length of the tick](../examples/freeboard/arrival.mjs)
 and compare two ways to tell when the current reaches a station.
 [The one-face test](../examples/Water/Arrival.lean) concerns the two
 stored moments in that final sweep. The arrival times are measurements.
+In §2.7 [move a probe](../examples/freeboard/crossing.mjs) between two rows.
+[Water.Crossing](../examples/Water/Crossing.lean) derives the two records
+for a common column clock and checks what seven speeds determine.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -275,6 +280,9 @@ claims with their formal statements still requires reading both.
 | §1.19.8–10 A central reading | [Bound](../APulso/AfterRows.lean), [comparison](../APulso/ContactWitness.lean), [limit](../APulso/ContactLimit.lean), [sign](../APulso/AfterContact.lean), [compact family](../APulso/ContactCount.lean) | Use `visible_iff` for the class and `late_reading` to recognise its members at a slightly smaller margin. |
 | §1.19.11–13 The size of the recipient | [Reference](../APulso/AfterCore.lean), [history](../APulso/DecisionHistory.lean), [rescaled test](../APulso/RescaledDecision.lean), [small stock](../APulso/SmallSigns.lean) | Compare `InWind.from_reference` with `Profile.small_signs`. The wind stays fixed in both. |
 | §1.19.14–16 Three launch rows | [Opposite signs](../APulso/VanishingCentre.lean), [five readings](../APulso/ThreeRows.lean) | `moving_zero_limit` concerns the rescaled centre. `ThreeRows.sharp` concerns the first nonzero derivative of the marked effect. |
+| §1.19.17 Four readings | [Line and unrestricted launches](../APulso/FourReadings.lean) | Compare `ThreeRows.minimum` with `ThreeRows.larger`. The condition on the two central inputs leaves the marked neighbour free. |
+| §§1.19.18–19 One table from one launch | [Coordinates](../APulso/LaunchProducts.lean), [difference test](../APulso/ProductRecovery.lean) | `Products.ambiguous_iff` is exact. `Products.Separates` is sufficient for recovery and a uniform bound on product errors. |
+| §1.19.20 Two dates | [Products on the coast](../APulso/ProductHistory.lean) | `Products.history` uses the table twice. `Products.three_history` starts with the five readings alone. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

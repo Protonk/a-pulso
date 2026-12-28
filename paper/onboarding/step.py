@@ -17,7 +17,7 @@ SEQUENCES = {
     ),
     "centre.md": ("1.12.7", "1.12.8"),
     "contact.md": ("1.19.15", "1.19.16"),
-    "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6"),
+    "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
@@ -29,6 +29,7 @@ REVEAL = {
     "2.4": "In the row crossing the scuff",
     "2.5": "~~~\nMath.min(...a.candidates",
     "2.6": "~~~\nconsole.table(arrival.clocks())",
+    "2.7": "~~~\n[p.product, q.product]",
 }
 
 

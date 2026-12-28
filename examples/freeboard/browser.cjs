@@ -128,6 +128,9 @@ async function check() {
       const arrival = typeof t.arrival.clocks === 'function' &&
         t.current === h && trial.pool !== h.pool && state() === parked &&
         row.leftX < 0 && row.left === 0 && row.right > 0 && trial.history[12].left < 0;
+      const [one, two] = [t.crossing(), t.crossing(0.19)];
+      const crossing = t.crossing.predict(one.speeds) < 0 && t.crossing.predict(two.speeds) > 0 &&
+        t.current === h && state() === parked;
       const m = t.show(t.fork());
       const stale = !h.close() && !h.advance(0.1) && t.current === m;
       const inert = document.querySelector('canvas').inert;
@@ -175,6 +178,7 @@ async function check() {
       return {
         outside,
         arrival,
+        crossing,
         inert,
         stale,
         restored,

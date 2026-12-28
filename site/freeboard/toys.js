@@ -7,6 +7,7 @@ export { makeHoop } from './hoop.js';
 export { makeBends } from './bends.js';
 export { twoTaps } from './decision.js';
 export { arrival } from './arrival.js';
+export { crossing } from './crossing.js';
 export { fifth } from './fifth.js';
 export { decodeTouch, touch } from './touch.js';
 export { decodeSpill, spill, spillSign, watchSpill } from './spill.js';

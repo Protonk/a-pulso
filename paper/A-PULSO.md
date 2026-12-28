@@ -7578,10 +7578,192 @@ $$
 $$
 The first four agree with complete silence.
 
-With more launch rows, the reflected sums still feed
-the recipient. Can the successive derivatives of the
-marked effect always recover the squared magnitudes
-of those sums?
+What if the initial centre and its total input are
+known to lie on a single real line in the complex plane?
+
+#### 1.19.17. How large could the centre have been?
+
+Keep the first four readings $d_0,\ldots,d_3$ of
+§1.19.15 fixed. Compare two proposed launches and
+write $h$ for the change in $|a|^2$. Subtracting the
+four equations shows that the changes in the products
+must be exactly
+$$
+\begin{array}{c|rrrrr}
+ & |a|^2 & [a,b] & [a,w] & |b|^2 & [b,w]\\ \hline
+ \text{change} & h & -2h/3 & 0 & 5h/9 & h
+\end{array}
+$$
+Conversely these changes keep all four readings fixed.
+
+**Can the new products be realized together?** Think
+of $a,b$ as two vectors in the plane. Write
+$$
+ J=|a|^2|b|^2-[a,b]^2
+   =(\Re a\Im b-\Im a\Re b)^2 .
+$$
+It is zero exactly when the vectors lie on one line
+through zero. After the change its value is
+$$
+ J+h\big(|b+2a/3|^2+|a|^2/9\big)+h^2/9 .
+$$
+For $h>0$ this is strictly positive. Thus a launch
+with $J=0$ has the smallest possible centre square.
+Two such launches giving the same readings must have
+$h=0$. **Four readings recover all five products**
+under this promise. There is no restriction on $w$.
+Three readings can fail. The triples $(1,-2/3,0)$
+and $(0,1,-1)$ both give $0,-1,10$.
+
+Without the promise, **every** increase $h>0$ is
+possible. Write $A,B,C$ for the new $|a|^2,[a,b],|b|^2$.
+Choose the new vectors as
+$$
+       (\sqrt A,0),\qquad (B/\sqrt A,\sqrt{C-B^2/A}).
+$$
+The second square root is positive. The two equations
+for the products with the new $w$ therefore have a
+solution for any two right sides. The four readings
+place no upper bound on the initial centre square.
+
+#### 1.19.18. The table supplied by one launch
+
+Allow launch rows $|j|\le m$ in the same cosine wind.
+How do we test whether the products left undetermined
+by a list of readings can actually vary together?
+
+Put $\theta_j=(-i)^{|j|}$ and $r_j(t)=\theta_j c_j(t)$.
+Write $r_j$ without a date for its initial value. Form
+two lists of complex numbers
+$$
+ \begin{aligned}
+ S_0&=r_0,\quad S_k=r_{-k}+r_k &&(1\le k\le m),\\
+ W_k&=r_{-k} &&(1\le k\le m).
+ \end{aligned}
+$$
+They may be chosen freely. The right entry is then
+$r_k=S_k-W_k$. Using two real components per column,
+form the table of products
+$$
+                    P=S^{\mathsf T}[S\mid W].
+$$
+For example its first row gives the products of the
+initial centre with all the sums and all the left
+entries. Its first square block is symmetric.
+
+**The first $N$ readings are a linear function $H_N P$.**
+To see this, rotate the recurrence of §1.19.4 by
+$\theta_j$. The coefficient from a neighbour $k$ becomes
+$\theta_j(-i)/\theta_k$. It is $+1$ if $|k|>|j|$ and
+$-1$ otherwise. All coefficients are real. Reflection
+$j\mapsto-j$ interchanges the two neighbour terms,
+so a derivative at the centre uses opposite initial
+rows with equal weights.
+
+Apply the product rule as in §1.19.15. The first
+factor uses only $S$, the second uses $S,W$.
+Expanding their real product gives a linear
+combination of entries of $P$. This defines $H_N$
+on all tables with symmetric first block, including
+ones that no launch can supply.
+
+#### 1.19.19. Test the difference of two explanations
+
+Take two launches at width $m$. Write $P,P'$ for
+their tables and $d,d'$ for their lists of $N$ readings.
+By §1.19.18,
+$$
+                 d-d'=H_N(P-P').
+$$
+There is ambiguity about the table exactly when the
+kernel contains a **nonzero difference** of the form
+$$
+ S^{\mathsf T}[S\mid W]-{S'}^{\mathsf T}[S'\mid W'] .
+$$
+Both lists on each side are free, so any such
+difference gives a pair of launches in the same wind.
+
+**A sufficient test.** The displayed difference factors
+through four real coordinates. Its rows are combinations
+of the two rows of $[S\mid W]$ and the two rows of
+$[S'\mid W']$. Every five by five minor vanishes.
+
+Suppose that among tables with symmetric first block
+the only element of $\ker H_N$ with all these minors
+zero is zero. Then equal readings force equal tables.
+In particular they determine $|S_k|^2$ for each $k$.
+The test can allow a nonzero kernel. A nonzero table
+with vanishing minors would still need to be realized
+as a difference to refute recovery.
+
+**What if the readings are close?** Use the largest
+absolute entry for each norm. Intersect the unit
+sphere of tables with the symmetry and minor
+conditions. This is a compact set. Under the test,
+$\|H_N U\|$ has a positive lower bound $\eta$ there.
+Apply this to $(P-P')/\|P-P'\|$ when the tables
+differ. In all cases
+$$
+                 \eta\|P-P'\|\le\|d-d'\|.
+$$
+The estimate concerns errors in the derivatives
+supplied to us. Estimating them from measurements
+at nearby times is a separate question.
+
+#### 1.19.20. Can the same opening have two continuations?
+
+Suppose two launches supply the same table.
+Use primes for the second coast. For every pair
+of dates $s,t\ge0$ and every row $j$, we claim
+$$
+          [c_0(s),r_j(t)]=[c'_0(s),r'_j(t)] .
+$$
+At $s=t$, $j=-1$, multiplication by $e^{-t}$ gives
+the entire signed effect $D(t)$. At $j=0$ we can
+compare the recipient with itself across dates.
+
+**Carry one real product.** Fix a complex number $e$.
+Take its real product with each rotated row and undo
+the turn,
+$$
+                 u_j(t)=\theta_j^{-1}[e,r_j(t)] .
+$$
+The rotated equations have real coefficients by
+§1.19.18, so $u$ satisfies the original row equations.
+It is bounded on every compact interval by the
+row bound times $|e|$. Do the same on the other
+coast using any fixed $e'$.
+
+If the projected rows agree initially, they agree
+thereafter by uniqueness in §1.17.5. If only their
+reflected sums agree initially, we still have
+agreement at the centre. These statements apply to
+the difference of the two projected families.
+
+**Use this twice.** First fix any initial index $k$.
+Take $e=r_k$ and $e'=r'_k$. Equality of the tables
+gives equality of the projected reflected sums,
+including the doubled centre. For $k>0$ use the
+sum minus the left entry. Indices beyond the
+launch width start at zero. At time $s$ this gives
+$$
+               [r_k,c_0(s)]=[r'_k,c'_0(s)] .
+$$
+Now fix $s$ and use $e=c_0(s)$ and $e'=c'_0(s)$.
+The last equality holds for every $k$, so this time
+all projected rows agree initially. Carrying them to
+$t$ proves the claim.
+
+Thus the five observations of §1.19.15 fix all these
+comparisons. They need not fix the recipient itself.
+For example, reverse every initial vertical row.
+The wind stays the same. Every vertical row reverses
+at every date by the scaling argument of §1.19.13.
+All the products stay fixed.
+
+Can we pass the test of §1.19.19 with
+fewer readings than formal table entries at
+every sufficiently large width?
 
 ## 2. Freeboard
 
@@ -7915,6 +8097,77 @@ speed across the current of at least 1 mm/s.
 `thresholdSeconds` falls from 0.150 to about 0.128.
 Which wait would we notice in the pool?
 
+### 2.7. Do the currents run together?
+
+Two neighbouring rows are moving along the pool.
+At the end of six tenths of a second, are their
+surface currents going the same way?
+
+A probe starts on the first row and finishes halfway
+to the second. It reads the speed along the pool
+without the sign, every tenth of a second including
+both endpoints. Here are two runs with different
+initial currents. In the console of
+[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+compare the two lists.
+
+~~~
+var cross = freeboard.toys.crossing
+var p = cross(), q = cross(0.19)
+console.table([p.control, q.control])
+~~~
+
+The readings agree to rounding. At the finish,
+multiply the two signed surface velocities. What
+sign would you expect for that product in each run?
+
+~~~
+[p.product, q.product]
+~~~
+
+The first is negative, the second positive. The
+probe was averaging two opposing currents in the
+first run and two currents moving together in the
+second.
+
+**Keep the dates and move the probe.**
+The second probe starts and ends at the same
+places but stays closer to the first row in between.
+
+~~~
+console.table([p.speeds, q.speeds]);
+[cross.predict(p.speeds), cross.predict(q.speeds)]
+~~~
+
+The predictions use only the seven speeds. Compare
+them with the two products above.
+
+**Why can that work?** Here the water stays level
+at both stations. Until the ends of the currents
+can affect them, both columns follow the two decays
+of §2.3. Divide out the slower decay and use the
+fraction $z$ of the change in the ratio of the two
+decays as a clock, from zero to one. Each signed
+reading now follows a line, say $a+bz$ and $c+dz$.
+
+The first probe mixes them in proportions $1:z$.
+The middle term depends only on $b+c$. In the second
+run we increased $b$ by $0.19$ and reduced $c$ by
+the same amount. Even a signed reading on this path
+would agree at every date in the column calculation.
+
+The second probe uses $1:z^2$. Undo the averaging by multiplying by
+$1+z^2$. The speed now gives $|a+bz+cz^2+dz^3|$.
+At any one date either sign fits. Can we choose
+the sign afresh at every date?
+
+The square has degree at most six. Seven values
+fix it. If two cubics $P,Q$ have this square, then
+$(P-Q)(P+Q)$ is the zero polynomial. One factor
+must vanish identically. The same choice of sign
+works for the whole run. Reversing both currents
+together leaves their product unchanged.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -7958,7 +8211,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
 WebGL 2. The first command below checks the browser formulas
 against the library. With Node 24, the others repeat the
-stroke, hoop, worn tile, two taps and current measurements.
+stroke, hoop, worn tile, two taps, current and probe measurements.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
@@ -7967,6 +8220,7 @@ node examples/freeboard/hoop.mjs
 node examples/freeboard/scuff.mjs
 node examples/freeboard/decision.mjs
 node examples/freeboard/arrival.mjs
+node examples/freeboard/crossing.mjs
 ~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
@@ -8002,6 +8256,6 @@ connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.1–6.
+supply the numerical examples in §§2.1–7.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

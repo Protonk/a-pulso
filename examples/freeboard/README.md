@@ -31,7 +31,8 @@ to run the hoop, write a toy or put everything back.
 from unsigned readings and see a later surface reading cancel within
 one tick. [A current one cell away](toys.md#how-long-can-a-cell-stay-still-beside-a-current)
 lets you compare the first tick with a nonzero reading and the first
-with a speed of at least 1 mm/s.
+with a speed of at least 1 mm/s. [The moving probe](toys.md#do-the-currents-run-together)
+uses seven unsigned speeds to tell whether two surface currents run together.
 
 ## Catch the reflection
 
