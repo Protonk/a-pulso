@@ -11,6 +11,7 @@ import APulso.CrossingCoast
 import APulso.DateIdentification
 import APulso.DateScale
 import APulso.DecisionDate
+import APulso.DecisionHistory
 import APulso.DonorExample
 import APulso.DrawdownTail
 import APulso.EraseReturn

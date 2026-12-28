@@ -122,17 +122,16 @@ private theorem drift_bound (h : Chain z 1 1 2 T)
     (product_le (bound 0 _ ht) outer)).trans_eq
   ring
 
-/-- A persistent lower bound on the rescaled central power forces a
-linear decrease up to a bounded error. No other row is prescribed. -/
-theorem contact_bound (h : Chain z 1 1 2 T) (ht : 0 ≤ T)
+/-- Charge an exponentially decreasing error to the central row. -/
+theorem contact_allowance (h : Chain z 1 1 2 T) (ht : 0 ≤ T)
     (bound : ∀ j, ∀ t ∈ Icc 0 T, ‖scaled z j t‖ ≤ M)
-    {δ : ℝ} (lower : ∀ t ∈ Icc 0 T, δ ≤ ‖scaled z 0 t‖^2) :
-    exp (4*T) * order z 0 T ≤ 8*M^2 - δ*T := by
-  let p := fun s => 8*M^2 - δ*s - (7+4*s)*exp (-s)*M^2
-  have dp (s : ℝ) : HasDerivAt p ((3+4*s)*exp (-s)*M^2 - δ) s := by
+    {δ A : ℝ} (ha : 0 ≤ A) (lower : ∀ t ∈ Icc 0 T, δ ≤ ‖scaled z 0 t‖^2 + A*exp (-t)) :
+    exp (4*T) * order z 0 T ≤ 8*M^2 + A - δ*T := by
+  let p := fun s => 8*M^2 + A - δ*s - ((7+4*s)*M^2+A)*exp (-s)
+  have dp (s : ℝ) : HasDerivAt p ((3+4*s)*exp (-s)*M^2 + A*exp (-s) - δ) s := by
     have ds := hasDerivAt_id' s
-    apply (((ds.const_mul δ).const_sub (8*M^2)).sub
-      ((((ds.const_mul 4).const_add 7).mul (ds.neg.exp)).mul_const (M^2))).congr_deriv
+    apply (((ds.const_mul δ).const_sub (8*M^2 + A)).sub
+      (((((ds.const_mul 4).const_add 7).mul_const (M^2)).add_const A).mul (ds.neg.exp))).congr_deriv
     simp only [Pi.neg_apply]
     ring
   have ct : ContinuousOn (test z) (Icc 0 T) :=
@@ -143,14 +142,23 @@ theorem contact_bound (h : Chain z 1 1 2 T) (ht : 0 ≤ T)
     apply (product_le (bound 0 0 zero) (neighbour_bound h bound zero)).trans_eq
     simp [p]
     ring
-  have cmp (s) (hs : s ∈ Ico 0 T) : drift z s ≤ (3+4*s)*exp (-s)*M^2 - δ := by
+  have cmp (s) (hs : s ∈ Ico 0 T) : drift z s ≤ (3+4*s)*exp (-s)*M^2 + A*exp (-s) - δ := by
     have mem : s ∈ Icc 0 T := ⟨hs.1,hs.2.le⟩
-    exact (drift_bound h bound mem).trans (sub_le_sub_left (lower _ mem) _)
+    exact (drift_bound h bound mem).trans (by linarith only [lower s mem])
   rw [← test_eq]
   have endpt := image_le_of_deriv_right_le_deriv_boundary ct
     (fun _ hs => test_rate h hs) start (by unfold p; fun_prop)
     (fun s _ => (dp s).hasDerivWithinAt) cmp (right_mem_Icc.mpr ht)
   exact endpt.trans (sub_le_self _ (by positivity))
+
+/-- A persistent lower bound on the rescaled central power forces a
+linear decrease up to a bounded error. No other row is prescribed. -/
+theorem contact_bound (h : Chain z 1 1 2 T) (ht : 0 ≤ T)
+    (bound : ∀ j, ∀ t ∈ Icc 0 T, ‖scaled z j t‖ ≤ M)
+    {δ : ℝ} (lower : ∀ t ∈ Icc 0 T, δ ≤ ‖scaled z 0 t‖^2) :
+    exp (4*T) * order z 0 T ≤ 8*M^2 - δ*T := by
+  simpa using contact_allowance h ht bound (δ := δ) (A := 0) le_rfl
+    (fun s hs => by simpa using lower s hs)
 
 /-- A common deadline for all chains with an initial size bound and a
 floor on the magnitude of the central row. Its phase need not be known. -/
