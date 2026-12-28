@@ -13,6 +13,13 @@ import APulso.ComplexFour
 import APulso.Concentration
 import APulso.CornerTest
 import APulso.CrossingCoast
+import APulso.CrosswindAxes
+import APulso.CrosswindComparison
+import APulso.CrosswindGlobal
+import APulso.CrosswindLaunch
+import APulso.CrosswindRate
+import APulso.CrosswindSum
+import APulso.CrosswindWork
 import APulso.CycleLines
 import APulso.DateIdentification
 import APulso.DateScale
@@ -31,6 +38,7 @@ import APulso.FixedHorizon
 import APulso.ForceMemory
 import APulso.FourProductRows
 import APulso.FourReadings
+import APulso.FourierFlip
 import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking
