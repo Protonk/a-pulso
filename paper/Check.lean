@@ -1456,6 +1456,66 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.last_gap
 #check APulso.Interference.Cosine.Profile.Products.stable_next_iff
 
+-- §1.19.27. How many tables fit one record?
+#check APulso.Interference.Cosine.Profile.Products.gram_centre
+#check APulso.Interference.Cosine.Profile.Products.gram_difference
+#check APulso.Interference.Cosine.Profile.Products.Invisible
+#check APulso.Interference.Cosine.Profile.Products.invisible_diff
+#check APulso.Interference.Cosine.Profile.Products.WithCentre
+#check APulso.Interference.Cosine.Profile.Products.recover_with_centre
+#check APulso.Interference.Cosine.Profile.Products.stable_extra
+#check APulso.Interference.Cosine.Profile.Products.stable_with_centre
+#check APulso.Interference.Cosine.Profile.Products.AtMostTwo
+#check APulso.Interference.Cosine.Profile.Products.same_alternative
+#check APulso.Interference.Cosine.Profile.Products.fixed_difference
+
+-- §1.19.28. What a third table would require
+#check APulso.Interference.Cosine.Profile.Products.Slice
+#check APulso.Interference.Cosine.Profile.Products.NoThree
+#check APulso.Interference.Cosine.Profile.Products.FullFour
+#check APulso.Interference.Cosine.Profile.Products.in_slice
+#check APulso.Interference.Cosine.Profile.Products.same_line
+#check APulso.Interference.Cosine.Profile.Products.BelowFour
+#check APulso.Interference.Cosine.Profile.Products.belowFour_of_line
+#check APulso.Interference.Cosine.Profile.Products.at_most_two
+
+-- §1.19.29. A cycle that rules out a line
+#check APulso.Interference.Cosine.Profile.Products.no_three_of_embedding
+#check APulso.Incidence.common_minor_line_bound
+#check APulso.Incidence.ShareLine
+#check APulso.Incidence.cycle_closed
+#check APulso.Incidence.eq_of_coprime
+#check APulso.Incidence.no_shared_line
+
+-- §1.19.30. How to count a whole orbit
+#check APulso.Incidence.independent_evaluations
+#check APulso.Incidence.sumMask
+#check APulso.Incidence.sublist_bit
+#check APulso.Incidence.CommonSize
+#check APulso.Incidence.orbitLengths
+#check APulso.Incidence.orbit_mask
+#check APulso.Incidence.orbit_size
+#check APulso.Incidence.one_orbit
+#check APulso.Incidence.orbit_spans
+#check APulso.Incidence.others43_indivisible
+#check APulso.Incidence.coprime43
+
+-- §1.19.31. Which extra readings fail?
+#check APulso.Interference.Cosine.Profile.Products.bad_extra_iff
+#check APulso.Interference.Cosine.Profile.Products.unit_in_slice
+#check APulso.Interference.Cosine.Profile.Products.same_probe_zeros
+#check APulso.Interference.Cosine.Profile.Products.stable_of_slice
+#check APulso.Interference.Cosine.Profile.Products.bracket_reading
+
+-- §1.19.32. Can two comparisons identify a direction?
+#check APulso.Interference.Cosine.Profile.Products.same_direction_of_ratio
+#check APulso.Incidence.nonzero_everywhere
+#check APulso.Incidence.coordinate_fibre_dvd
+#check APulso.Incidence.constant_or_injective
+#check APulso.Incidence.class_size
+#check APulso.Incidence.coordinate_injective
+#check APulso.Incidence.ratio_injective
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

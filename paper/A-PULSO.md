@@ -8032,6 +8032,285 @@ The estimate allows either sign.
 For $m\ge4$ and $N=8m-3$, can we rule out a zero
 of $\ell_N$ on the directions still invisible to $H_N$?
 
+#### 1.19.27. How many tables fit one record?
+
+Fix the first $N$ readings. The same list might have
+come from an empty centre or an occupied one. Leave
+the size of the occupied centre free. Do the readings
+already determine which of the two will be larger at
+the next observation?
+
+Call $G$ **invisible** if $H_NG=0$, its first block
+is symmetric and all its five by five minors vanish.
+Every difference of tables on our list is invisible.
+Consider the test
+$$
+              G\text{ invisible},\quad G_{00}=0
+                       \quad\Longrightarrow\quad G=0 .
+$$
+If it holds, the list and $P_{00}=|S_0|^2$ together
+determine $P$. Indeed subtract two proposed tables.
+As in §1.19.19 the same test on the unit sphere
+gives a uniform $\eta>0$ with
+$$
+    \eta\|G\|\le \max(\|H_NG\|, |G_{00}|)
+$$
+for every difference $G$ of launch tables, even
+when their readings differ.
+
+This determines the empty alternative. To determine
+the other as well, two more tests suffice. Require
+
+* each nonzero invisible $G$ to have a nonzero
+  four by four minor,
+* no three distinct points of
+  $X=\{G:G\text{ invisible},\ G_{00}=1\}$ to lie
+  on one line.
+
+**Under the three tests at most two tables fit the
+list.** We prove this next. Thus when both alternatives
+exist, even the occupied size is fixed. Subtracting
+the empty table from the occupied one gives a single
+difference $K$. The next difference $\ell_N K$ is
+fixed down to its sign and magnitude. It is nonzero
+if $N+1$ readings decide emptiness. We still have
+to observe which of the two readings occurs.
+
+#### 1.19.28. What a third table would require
+
+Suppose $A,B,E$ are three distinct launch tables
+with one record. Write $G=A-E$, $J=B-E$. The third
+comparison is $A-B=G-J$.
+All three differences are invisible. Their centre
+entries $a,b,a-b$ are nonzero by the first test.
+
+Normalize by these entries. The three points of $X$
+satisfy
+$$
+ \frac{G-J}{a-b}
+      =\frac{a}{a-b}\,\frac{G}{a}
+       -\frac{b}{a-b}\,\frac{J}{b}.
+$$
+The coefficients add to one and neither vanishes.
+If $G/a$ and $J/b$ differ, we have three distinct
+points on a line, contrary to the last test.
+
+It remains possible that $G/a=J/b$. Now the
+**launch tables themselves** are on a line.
+Set $t=a/b$. Then $t\ne0,1$ and
+$$
+                 A=t B+(1-t) E .
+$$
+Choose a four by four square on which $B-E$ has
+nonzero determinant, using the second test. On this
+square write $B-E=UV$ as in §1.19.19. The first
+two columns of $U$ supply the two real components
+from $B$, the last two those from $E$ with their
+signs reversed. The rows of $V$ use the corresponding
+components without a sign change.
+
+Both factors are invertible. On exactly this square,
+$$
+          A=U\,\operatorname{diag}(t,t,t-1,t-1)\,V .
+$$
+The middle factor is also invertible. But $A$ is the
+table of one launch and factors through just two
+real coordinates. Its determinant on this square
+must vanish. This proves the claim.
+
+#### 1.19.29. A cycle that rules out a line
+
+We need a way to check the last test. Allow $X$ to
+sit inside a larger finite set $Y$, keeping collinear
+triples collinear. Suppose any two points of $Y$
+determine a unique line and each line contains at most
+five points of $Y$. For example take all complex
+solutions of the same equations if there are finitely
+many. On a line through two solutions the linear
+constraints hold throughout. Some minor must survive
+somewhere on that line. Its determinant is a polynomial
+of degree at most five in the line parameter.
+
+Suppose a group of permutations preserving lines
+acts transitively on $Y$, so it can take any one point
+to any other. Suppose it contains a permutation
+cycling a set $B$ of prime size $p\ge5$ and fixing
+every point outside it. Require $p$ coprime to $|Y|$.
+
+**No line carries three points of $Y$.** Indeed,
+suppose a line carries a moved point, a fixed point
+and a third. If the third is fixed, the cycle preserves
+the line through the two fixed points. Otherwise take
+a power sending the moved point to the third. It sends
+the line to itself since the image still contains the
+fixed point and the third. Either way a nontrivial
+power preserves the line. Starting at
+the moved point, its iterates visit all of $B$ since
+$p$ is prime. With the fixed
+point this makes at least six.
+
+Now mark each point by its membership in $B$ after
+each permutation in the group. Equal marks define
+classes. Every permutation carries classes to classes
+by composition. Transitivity gives them all the same
+size. The identity mark makes $B$ a union of classes.
+Their size divides both $|Y|$ and $p$, so it is one.
+
+Any three points on a line would remain on a line
+under every permutation. By the first argument they
+would have identical marks. This is impossible.
+
+#### 1.19.30. How to count a whole orbit
+
+How might we check transitivity without first
+listing every point? Here is a test to try with
+eleven launch rows and 37 readings. We prove the
+implication. Supplying its input for the measurement
+map is a separate problem.
+
+Suppose $Y$ is nonempty with at most $16\,745$
+points. To see how such a bound can arise, evaluate
+a list of $16\,745$ functions at $y\in Y$ to get a
+column $v(y)$ starting with one. Require the columns
+to distinguish the points and satisfy
+$$
+                       T v(y)=c(y)v(y)
+$$
+for one matrix $T$ with simple eigenvalues. For
+instance, take monomials in the entries of a table
+$y$. If multiplying each monomial by a coordinate
+$c$ gives a combination of the list on $Y$, the
+coefficients give the rows of $T$.
+
+Equal eigenvalues would give proportional columns,
+hence equal columns by their first entry. Thus the
+columns have distinct eigenvalues and are independent.
+
+The orbit of a point is the set of all its images
+under our group. Suppose the size of each orbit is
+a sum of entries from each of these lists.
+Each occurrence is available once. This condition
+would hold if each list described a permutation from
+the group, since an orbit contains whole cycles.
+
+$$
+\begin{gathered}
+ 2,43,51,54,55,297,793,1034,1828,2375,3320,6893\\
+ 1,11,38,49,482,1252,3152,3598,3728,4434\\
+ 1,1,5,6,13,98,170,412,1665,3791,10583\\
+ 1,1,5,7,18,39,154,735,1080,5131,9574
+\end{gathered}
+$$
+
+For each list start with a mark at zero. For an
+entry $k$, keep all the marks and add a copy of
+each old mark $k$ places to the right. Induction
+shows that every sum from the list is marked.
+After all entries, the only places marked on all
+four lists are $0$ and $16\,745$.
+
+Choose one point. Its orbit has positive size and
+so fills $Y$. If we used evaluation columns, they now
+form a basis. Every nonzero linear function of the
+column survives at some point.
+
+If the first row comes from a permutation of $Y$,
+raise it to the least common multiple of the lengths
+other than 43. None of those lengths is divisible by
+43. Only a single 43-cycle remains, and 43 is prime
+to $16\,745$. This supplies the cycle in §1.19.29.
+
+#### 1.19.31. Which extra readings fail?
+
+Suppose we may add one linear measurement $L(P)$
+to the first $N$ readings. We want it to work on
+every record. Keep the first test of §1.19.27.
+Among the points of $X$ let $R$ consist of the
+differences supplied by a unit centre against an
+empty centre.
+
+**Recovery fails exactly when $L(K)=0$ for some
+$K\in R$.** Such a pair witnesses failure. Conversely
+suppose two distinct tables agree on all our readings.
+Their centre squares differ by the first test. The
+mixing in §1.19.21 divides their difference by the
+difference of the centre squares. It preserves both
+agreements, though it may change the common record.
+The new pair supplies the required $K$.
+
+Thus each $K\in R$ excludes one hyperplane of
+measurements. The centre square lies outside them all.
+Distinct $K$ exclude distinct hyperplanes. If $K$
+and $J$ differ at entry $ij$, the measurement
+$$
+                   P_{ij}-K_{ij}P_{00}
+$$
+vanishes on $K$ and survives on $J$.
+
+**For a stability test**, require $L$ nonzero on all
+of $X$. Every nonzero invisible $G$ divides by its
+centre entry to give a point of $X$. Thus $H_N$
+together with $L$ passes the test of §1.19.19.
+For some $d_L>0$ every difference of launch tables satisfies
+$$
+       d_L\|G\|\le\max(\|H_N G\|,|L(G)|).
+$$
+
+The bound depends on $L$. Take $K\in R$. Replace
+$K_{ij}$ in the first display by rationals just below
+and just above it. On this very pair the two
+readings of the difference have opposite signs.
+Their magnitudes can be made smaller than
+$d\|K\|$ for any prescribed $d>0$.
+
+#### 1.19.32. Can two comparisons identify a direction?
+
+Take the finite set $Y$ of §§1.19.29–30 with a
+transitive group and a permutation with the first
+list of cycle lengths. Let $L,M$ be extra readings
+whose values on $X$ extend to $Y$. Suppose the group
+preserves zeros of $M$. If $M$ is nonzero somewhere,
+it is nonzero everywhere. A zero could be moved to
+any other point.
+
+Write $q=L/M$. Suppose the group preserves equality
+of $q$ and we can find two different values.
+**Then $q$ distinguishes every point of $Y$.**
+For example the preservation conditions hold for
+rational linear measurements when the group acts
+on entries by field automorphisms. Such a change
+fixes the coefficients and carries each value to its
+image, preserving zeros and equalities.
+
+Indeed, the classes of equal value have the same size
+by transitivity. Suppose a class contains a point moved
+by the single 43-cycle and one fixed by it. Applying
+the cycle repeatedly puts all 43 moved points $B$
+in this class. Now use the **original permutation**
+from §1.19.30. It takes $B$ to itself, hence preserves
+the class containing $B$.
+
+The class size is therefore 43 plus a sum from the
+remaining entries of the first list. It also divides
+$16\,745$. The only possibility is $16\,745$. To
+check, start the marks of §1.19.30 at 43 and use
+the remaining entries. For each divisor below 130
+test it and its partner against the marks. This
+exhausts the factor pairs since $130^2>16\,745$.
+
+A class of that size would make $q$ constant. Thus
+each class stays inside or outside $B$. Their common
+size divides 43 as well, so is one.
+
+For two distinct tables on one record let $G$ be
+their difference. Under the centre test of §1.19.27,
+$$
+               \frac{L(G)}{M(G)}=q(G/G_{00}).
+$$
+The ratio identifies $G/G_{00}$ even across different
+records. It requires the two differences. Observing
+one launch alone need not supply either.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

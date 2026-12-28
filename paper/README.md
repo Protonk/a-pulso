@@ -133,6 +133,14 @@ one such test say anything about the other rows? The separate
 [eleven-row](../examples/eleven_rows.md) calculations test particular
 observation counts outside the kernel.
 
+In §§1.19.27–32 hold the entire record fixed. How many different
+tables could have produced it? The [width-five calculation](../examples/one_record.md)
+finds at most two for 37 readings. It explains where the four
+lists in §1.19.30 come from. The modular calculations and the lifting
+argument that supplies the permutations are outside Lean. The kernel
+checks what follows from the specified inputs. For a shorter record
+[three tables](../examples/three_tables.py) can agree.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -297,6 +305,11 @@ claims with their formal statements still requires reading both.
 | §1.19.24 Four rows | [Reconstruct the difference](../APulso/FourProductRows.lean) | `Products.kept_unique` requires an invertible principal block. `Products.kept_count` counts the retained entries. |
 | §1.19.25 A lower bound | [The two outer rows](../APulso/OuterPair.lean) | `Products.delayed_difference` constructs a failure below $5m$. `Products.necessary` applies the bound to any positive launch width. |
 | §1.19.26 The next difference | [A continuous change of launches](../APulso/NextReading.lean) | `Products.no_crossing` lets the common readings change. Compare the tests in `Products.decides_next_iff` and `Products.stable_next_iff`. |
+| §§1.19.27–28 One record | [Centre square](../APulso/CentreReading.lean) · [Three launch tables](../APulso/ThreeTables.lean) · [Two alternatives](../APulso/OneRecord.lean) | `Products.at_most_two` takes three tests on invisible differences. With both alternatives present, `Products.fixed_difference` fixes the signed next difference. |
+| §1.19.29 Lines and cycles | [Minor on a line](../APulso/MinorLine.lean) · [Prime cycle](../APulso/CycleLines.lean) · [Equal classes](../APulso/EqualClasses.lean) · [Incidence test](../APulso/RecordLines.lean) | `Incidence.no_shared_line` can use permutations of a larger set. Apply `Products.no_three_of_embedding` to the real directions. |
+| §1.19.30 The orbit | [Cycle lengths](../APulso/OrbitSizes.lean) · [Counting with eigenvectors](../APulso/OneOrbit.lean) | `Incidence.orbit_mask` checks the integer calculation on the four lists. `Incidence.orbit_spans` requires the orbit sizes to pass those tests. |
+| §1.19.31 Extra measurements | [Exact failure and a stability test](../APulso/ExtraReading.lean) | `Products.bad_extra_iff` needs an actual pair. `Products.stable_of_slice` tests the full real slice. |
+| §1.19.32 Ratios | [One coordinate](../APulso/OneCoordinate.lean) · [Orbit tests](../APulso/OrbitTests.lean) | `Incidence.ratio_injective` uses the permitted sizes of a class containing the cycle. `Products.same_direction_of_ratio` compares two pairs of launches. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
