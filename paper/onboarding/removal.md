@@ -31,6 +31,10 @@ Find the leading term of the difference in middle squared
 amplitude (positive launch minus negative launch) at small $t>0$.
 Does its sign order the readings for the entire coast?
 
+Before opening §1.20.2, replace the first meter by $a g_0+b g_2$
+at launch. Count each of the two displayed neighbours once.
+Exactly which weights hide the sign? Check $a=1$, $b=5$.
+
 ## §1.20.2
 
 [Read page 215](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=215)

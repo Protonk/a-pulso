@@ -23,13 +23,15 @@ every starting state, date and stable test.
 Suppose each stable test has its own threshold for each error.
 Above that threshold the estimate holds for every state and date.
 
-You have one unforced coast with discount $p\ge\eta>0$ at its date.
-Invent your own tests. What would you ask the forced run to learn
-how close its endpoint is to $S_ta$? What would each reply tell you?
+Fix one unforced coast with discount $p\ge\eta>0$ at its date.
+Before choosing the acceleration, which endpoint can you name?
+Write down two stable tests now. What does each reply tell you?
 
-For a given $\alpha>0$, can you guarantee $3X(S_ta-c)<\alpha$
-for the forced endpoint $c$ at all sufficiently large accelerations?
-What does your argument give for another coast?
+Given $\alpha>0$, choose errors for those tests. Show that the
+forced run arrives and that $3X(S_ta-c)<\alpha$ at its endpoint
+$c$ for all sufficiently large accelerations. Can you meet the
+same target for a finite list of coasts? Which part of this
+argument would need attention for an infinite list?
 
 ## §1.12.8
 
@@ -52,7 +54,12 @@ records in $[0,1]$ starting at one. Keep the comparison for test one,
 but allow its threshold to depend on the date. At each fixed $t$,
 the forced reading still converges to the unforced reading as
 $\lambda\to\infty$. We see each forced record through $t=\lambda$,
-always at least $1/2$ so far. Does that give a lower bound for $G(a)$?
-Does it give the same lower bound for $F_\lambda(a)$ for any one
-$\lambda$? Try numerical records. State what this tells us about
-the inference and what it leaves open about the fluid.
+always at least $1/2$ so far.
+
+1. Choose a date first. Which records include it? Bound the
+   unforced reading there and then $G(a)$.
+2. Choose one $\lambda$ first. Must the same bound hold for
+   $F_\lambda(a)$? Give one unforced record and a family of forced
+   records. Check their starting values, every displayed prefix,
+   each fixed-date limit and each infimum. Which conclusions concern
+   the records alone?

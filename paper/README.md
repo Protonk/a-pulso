@@ -176,6 +176,15 @@ ever grew cannot spend an interval doing zero work. §1.20.17 uses
 this fact to choose a tolerance after the date and scales but before
 the list of rows to exclude.
 
+How recently did the selected row do positive work? The question
+comes from [Red Sky's comparison of two dates](https://github.com/Protonk/redsky/blob/9f442ff8cc9b522eb7ae4e170d2f1145457f431d/docs/work-window.md).
+§§1.20.18–20 derive the comparison here. Taking the last crossing
+of a positive level keeps the squared amplitude above half its
+final value from the work event to the visit. A second bound uses
+the earlier squared slope. It gives a window of order $1/N$ under
+the stated extra hypothesis. Whether that window is always available
+at a hypothetical finite stop remains open.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -195,6 +204,10 @@ stored moments in that final sweep. The arrival times are measurements.
 In §2.7 [move a probe](../examples/freeboard/crossing.mjs) between two rows.
 [Water.Crossing](../examples/Water/Crossing.lean) derives the two records
 for a common column clock and checks what seven speeds determine.
+In §2.8 [follow a white stroke](../examples/freeboard/traces.mjs).
+[Water.Travel](../examples/Water/Travel.lean) checks the average
+and the sampling rule. The gap between a third point and the
+midpoint of the tips is a measurement from the numerical replay.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -367,6 +380,7 @@ claims with their formal statements still requires reading both.
 | §1.20.6–10 Earlier growth | [Selecting dates](../APulso/WorkIntervals.lean) · [Growth](../APulso/RedistributionHistory.lean) · [Small work](../APulso/QuietWork.lean) · [Shear](../APulso/WindWork.lean) | Compare the two clauses of `QuietAfterGrowth` with `wind_history` and `wind_signs`. |
 | §1.20.11–15 A disc at any interior date | [Real bounds](../APulso/TimeCoast.lean) · [Ray](../APulso/TimeContinuationHeat.lean) · [Majorant](../APulso/TimeMajorant.lean) · [Iteration](../APulso/TimeContinuation.lean) · [Restart](../APulso/TimeEquation.lean) | The real trajectory is compared directly to the iterates on a diameter. The next disc may be smaller. |
 | §1.20.16–17 Which zeros persist? | [Analyticity](../APulso/TimeInterior.lean) · [Exceptions](../APulso/WorkZeros.lean) · [Joint bound](../APulso/VisibleWork.lean) | `work_analytic` only requires attainment up to each interior date. `late_visible_work` assumes a finite stop. |
+| §1.20.18–20 Earlier work on the same row | [Final interval](../APulso/WorkTail.lean) · [Two bounds](../APulso/WindowBudget.lean) · [Selection](../APulso/RecentWork.lean) | In `late_recent_work` the tolerance precedes the list and the window. The row may depend on both. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

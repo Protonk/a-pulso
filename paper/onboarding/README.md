@@ -9,6 +9,7 @@ proof.
 | --- | --- | --- |
 | [Two clocks](clocks.md) | 1.1.1–2 | Replay a force and interpret a missing photograph. |
 | [A coast and its continuation](coasts.md) | 1.2.4–6 | Price two different interventions followed by an arbitrary common schedule. |
+| [Fix two dates](dates.md) | 1.6.4–5 | Move an edit toward the finish and test what happens on arrival. |
 | [A peak and a Fourier coefficient](peaks.md) | 1.9.6–8 | Use a bound on prefixes, then decide what a single coefficient tells you about the fluid. |
 | [Two windows on a moving thread](windows.md) | 1.9.9–10, after the peak | Decide what two observers can deduce from equally long stretches of the thread. |
 | [Half a movie and one height](history.md) | 1.9.11, then 1.10.1–7 | Change the earlier drive without changing the replay velocity. Choose what to measure to recover the particles. |
@@ -19,7 +20,8 @@ proof.
 | [One date and many rows](interval.md) | 1.20.6–10 | Try to hide an appreciable part of the rise in rows with very little work. |
 | [A disc at one date](disc.md) | 1.20.11–15 | Try a ray on the imaginary axis and change the size of the time step. |
 | [A date with no accidental zeros](zeros.md) | 1.20.16–17 | Test what isolated zeros say about an interval. Let an observer see the tolerance before excluding rows. |
-| [At the pool](pool.md) | 2.1–7 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current and a moving probe. |
+| [A supply of work before the visit](recent.md) | 1.20.18–20 | Locate work on one row and test what would let you shorten the window. |
+| [At the pool](pool.md) | 2.1–8 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current, a moving probe and a white stroke. |
 
 ## Take one step
 
@@ -63,7 +65,9 @@ python3 paper/onboarding/step.py 2.1 --question
 At the pause, say what you expect and which observation would change
 your mind. Then make the measurement or read the rest. Continue with
 §2.2 and §2.3 in the same session. Save the red bead sample before
-releasing the hoop. In §2.4 start a new return stroke. The toys in §§2.5–7 use separate pools.
+releasing the hoop. In §2.4 start a new return stroke. The toys in
+§§2.5–7 use separate pools. For §2.8 the host can replay the collision
+with `node examples/freeboard/traces.mjs` after the prediction.
 
 ## After a first attempt
 

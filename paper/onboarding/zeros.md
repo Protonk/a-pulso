@@ -40,7 +40,8 @@ $\delta$ after fixing the scales. Assume $N\ge1$.
 
 After hearing $\delta$, a reader excludes the $N$ keys they
 think most likely to satisfy all three tests. Explain why this
-cannot exhaust the witnesses. What lower bound on the number
-of signed witnesses follows? Can the reader win if allowed to
+cannot exhaust the witnesses. Give a lower bound on the number
+of signed witnesses and explain whether you can fix one key
+before seeing the list. Can the reader win if allowed to
 choose each finite scale after hearing $\delta$? Does the argument
 supply a tolerance for a second date?

@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 SEQUENCES = {
     "clocks.md": ("1.1.1", "1.1.2"),
     "coasts.md": ("1.2.4", "1.2.5", "1.2.6"),
+    "dates.md": ("1.6.4", "1.6.5"),
     "peaks.md": ("1.9.6", "1.9.7", "1.9.8"),
     "windows.md": ("1.9.9", "1.9.10"),
     "history.md": (
@@ -26,7 +27,8 @@ SEQUENCES = {
     "interval.md": ("1.20.6", "1.20.7", "1.20.8", "1.20.9", "1.20.10"),
     "disc.md": ("1.20.11", "1.20.12", "1.20.13", "1.20.14", "1.20.15"),
     "zeros.md": ("1.20.16", "1.20.17"),
-    "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"),
+    "recent.md": ("1.20.18", "1.20.19", "1.20.20"),
+    "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
@@ -39,11 +41,13 @@ REVEAL = {
     "2.5": "~~~\nMath.min(...a.candidates",
     "2.6": "~~~\nconsole.table(arrival.clocks())",
     "2.7": "~~~\n[p.product, q.product]",
+    "2.8": "**What travels.**",
 }
 
 
-def manuscript():
-    text = (HERE.parent / "A-PULSO.md").read_text(encoding="utf-8")
+def manuscript(text=None):
+    if text is None:
+        text = (HERE.parent / "A-PULSO.md").read_text(encoding="utf-8")
     pattern = r"^#{3,4} (1\.\d+\.\d+|2\.\d+)\. .*?(?=^#{1,4} |\Z)"
     pages = {}
     for match in re.finditer(pattern, text, re.M | re.S):
@@ -62,8 +66,9 @@ def hint(step):
     return matches[0].strip()
 
 
-def exercise(step):
-    questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
+def exercise(step, questions=None):
+    if questions is None:
+        questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
     sections = re.findall(rf"^## §{re.escape(step)}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
     if len(sections) != 1:
         raise ValueError(f"Expected one exercise for §{step}")

@@ -186,6 +186,11 @@ detect a discrepancy on infinitely many of the offending pairs?
 some open ball of radius $\delta/4$ contain infinitely many endpoints
 from one side? Try both cases.
 
+**Third hint.** Suppose each such ball meets only finitely many
+pairs. After retaining $j$ pairs, draw balls around both endpoints
+of every retained pair. How many indices has this ruled out? Which
+two cross-distances must you protect when adding the next pair?
+
 ### One test for infinitely many pairs
 
 Use the distance $d(x,y)=\min(1,3X(x-y))$. Truncation preserves

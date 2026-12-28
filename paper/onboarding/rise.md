@@ -41,8 +41,9 @@ $b=H-1/(2N)$ and $t=H-1/N^2$.
    Compare this rise with
    $CN\big(2(t-r)+E(r)-E(t)\big)$. Explain why there is a point
    $s\in[r,t)$ where $P(s)-D(s)>CN(1+Y(s))$.
-3. Why does this give a date strictly before $H$, rather than only
-   information at the endpoint?
+3. You have only right derivatives. Could the minimum in the
+   argument occur solely at the right endpoint? Must the derivative
+   ever strictly exceed the secant slope? Try a straight line.
 
 ## §1.13.9
 
@@ -56,7 +57,7 @@ $|k|^2g_k\le EY$ for every row.
 ### How many rows must help?
 
 At the date found in §1.13.8, suppose only $m$ rows have $g_k>0.
-Use the one-row bound to give a lower bound on $m$ in terms of
+Before dividing, show $EY>0$. Give a lower bound on $m$ in terms of
 $C,N,E,Y$. Why does a large value of $P-D$ rule out one row
 accounting for the whole rise? State what this count does not say
 about the rows' histories.

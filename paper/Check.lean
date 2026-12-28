@@ -5,6 +5,7 @@ import Water.Surface
 import Water.Face
 import Water.Arrival
 import Water.Crossing
+import Water.Travel
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -1796,6 +1797,22 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.quiet_bound
 #check APulso.Brocot.late_visible_work
 
+-- §1.20.18. How recently did the same row do positive work?
+#check APulso.Brocot.work_integral
+#check APulso.Brocot.last_level
+#check APulso.Brocot.work_on_tail
+
+-- §1.20.19. Use the earlier slope or the earlier energy
+#check APulso.Brocot.slowKeys
+#check APulso.Brocot.low_sum
+#check APulso.Brocot.high_sum
+#check APulso.Brocot.slowKeys_budget
+
+-- §1.20.20. How far back must we look?
+-- Substitute the two proposed choices of m in the budget hypothesis.
+#check APulso.Brocot.absoluteRedistribution_union
+#check APulso.Brocot.late_recent_work
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
@@ -1850,3 +1867,9 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Crossing.seven
 #check Water.Crossing.predict
 #check Water.Crossing.finish
+
+-- §2.8. Does the middle of a white stroke travel with the water?
+-- The tip and the extra point are measured in examples/freeboard/traces.mjs.
+#check Water.Travel.integrated
+#check Water.Travel.sample
+#check Water.Surface.along

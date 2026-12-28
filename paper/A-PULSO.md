@@ -1499,9 +1499,10 @@ Given $n$ bits, take $2^n+1$ returns with this accuracy $\beta$.
 As before, two returns sharing a word give answers more than
 $2\varepsilon$ apart on a single question.
 
-This conclusion stops at the horizon itself. When $\tau=H$ the
-reader knows $b$ and the exact answer is $G(b+d)$. No extra bits
-are needed.
+Thus even if the edit date varies with the width, the same error
+$R^2 e^{-4H}/100000\le\varepsilon$ fails for every $0<\tau<H$.
+When $\tau=H$ the reader knows $b$ and the exact answer is
+$G(b+d)$. No extra bits are needed.
 
 #### 1.6.6. Answer at coarser tolerance with one constant
 
@@ -5154,9 +5155,10 @@ For large $N$ it therefore exceeds
 $$
  CN\big(2(t-r)+E(r)-E(t)\big).
 $$
-The continuous function $Y(s)-CN(2s-E(s))$ has increased
-from $r$ to $t$. Its right derivative must be positive
-somewhere in $[r,t)$. This proves the claim.
+Put $F(s)=Y(s)-CN(2s-E(s))$. Since $F(t)>F(r)$, subtract
+its secant line on $[r,t]$. The continuous difference vanishes
+at both ends, so it attains a minimum at some $s<t$.
+There $F'_+(s)$ is at least the positive secant slope, as required.
 
 #### 1.13.9. Bound the contribution of one growing row
 
@@ -9891,6 +9893,128 @@ The last follows from §1.20.8. The sign of the present work
 remains undecided. Even with $c_k=\lambda_k|u_k|^2$, can we
 take a single positive tolerance as the dates approach $H$?
 
+#### 1.20.18. How recently did the same row do positive work?
+
+In §1.20.17 we could name a row with positive redistribution
+and nonzero work at $s$. Somewhere earlier it had gained
+squared amplitude. Can we locate a substantial supply of work
+on that row shortly before $s$?
+
+First take any attained interval $[b,s]$ on one unforced coast.
+Fix a key $k$, write $\lambda=|k|^2$, $U(t)=|u_k(t)|^2$ and suppose
+$$
+              e^{-\lambda(s-b)}U(b)<U(s)/2 .
+$$
+This test uses half the heat rate for squared amplitude.
+At the full rate the row equation gives
+$$
+ U(s)-e^{-2\lambda(s-b)}U(b)
+       =2\int_b^s e^{-2\lambda(s-t)}w_k(t)\,dt .
+$$
+Indeed differentiate $e^{2\lambda(t-s)}U(t)$ and integrate its
+continuous right derivative. Since $e^{-2\lambda(s-b)}\le
+e^{-\lambda(s-b)}$, the signed integral with its factor two
+exceeds $U(s)/2$.
+
+To locate the work, use the slower rate again. Put
+$$
+         f(t)=e^{\lambda(t-s)}\big(U(t)-U(s)/2\big).
+$$
+Then $f(s)=U(s)/2>\max(0,f(b))$. Choose a level strictly
+between this maximum and $f(s)$. By continuity the last visit
+to the level exists. From there to $s$ the function stays
+positive. By the secant argument of §1.13.8 it has a positive
+right derivative at some $t$ in this last stretch, strictly
+before $s$. At that instant, substituting $U'=2w_k-2\lambda U$
+gives
+$$
+ 0<e^{\lambda(s-t)} f'_+(t)
+   =2w_k(t)-\lambda\big(U(t)+U(s)/2\big).
+$$
+Thus on this same row we have
+$$
+ \boxed{\quad w_k(t)>\lambda\big(U(t)/2+U(s)/4\big),\qquad
+              U(z)>U(s)/2\quad(t\le z\le s).\quad}
+$$
+In particular $w_k(t)>\lambda U(s)/2$. The bound alone
+does not settle the sign of $U'(t)$.
+
+#### 1.20.19. Use the earlier slope or the earlier energy
+
+Keep $0\le b<s$ and put $d=s-b$, $\lambda_k=|k|^2$.
+Group together the rows on which the test of §1.20.18 fails,
+$$
+ T=\{k\mid |u_k(s)|^2/2\le e^{-\lambda_k d}|u_k(b)|^2\}.
+$$
+Take an integer $m\ge1$ with $d\ge2/m^2$. For the sum of
+amplitudes at $s$ we claim
+$$
+       X(T)^2\le104m\min\{m^2 E(b),Y(b)\}.
+$$
+
+Omit the zero key since the mean vanishes. Write
+$W_k=e^{-\lambda_k d/2}$. Then $W_k\le1$ and
+$\lambda_k W_k\le m^2$ by $e^x\ge x$ at $x=\lambda_k d/2$.
+Split at the cube $|k|_\infty\le m$. By §1.13.7,
+$$
+ \sum_{k\ne0}\frac{W_k^2}{\lambda_k}
+ \le \sum_{\rm inside}\frac1{\lambda_k}
+      +m^2\sum_{\rm outside}\frac1{\lambda_k^2}
+ \le 26m+26m .
+$$
+The same split gives
+$$
+ \sum_{k\ne0}W_k^2
+ \le m^2\sum_{\rm inside}\frac1{\lambda_k}
+      +m^4\sum_{\rm outside}\frac1{\lambda_k^2}
+ \le 52m^3 .
+$$
+
+On $T$, $|u_k(s)|\le\sqrt2\, W_k |u_k(b)|$.
+Pair $W_k/|k|$ with $|k||u_k(b)|$ by Cauchy–Schwarz.
+This gives $X(T)^2\le104mY(b)$. Pair $W_k$ with
+$|u_k(b)|$ instead to get $104m^3 E(b)$. Both estimates
+use one common earlier date for all the rows.
+
+#### 1.20.20. How far back must we look?
+
+Assume a finite stop $H$. Fix $0\le r<H$ and $L\ge1$.
+Use §1.20.17 with earlier date $r$ and factor $2L$. For
+each sufficiently large $N$ choose $s$, then the scales,
+then any sufficiently small positive tolerance. For every
+list $F$ of at most $N$ signed keys we have
+$4L A(S_F\cup Z_\delta)<6P(s)$.
+
+Now choose any $b\ge0$ and integer $m\ge1$ satisfying
+$$
+ s-b\ge 2/m^2,\qquad
+ (2L)^2\cdot104m\min\{m^2 E(b),Y(b)\}\le N .
+$$
+For $T$ of §1.20.19 we have $(2L)^2 X(T)^2\le N$.
+Our visit has $P-D>N(1+Y)$. Thus the first estimate in
+§1.20.6 gives $4L A(T)\le6(D+NY)<6P$. Adding,
+$$
+             2L A(S_F\cup Z_\delta\cup T)<6P .
+$$
+As in §1.20.17 a key outside this union has positive
+redistribution. **That very key** passes the work test
+at $s$, grew since $r$ and satisfies §1.20.18 on $[b,s]$.
+The tolerance works for every admissible window. The key
+can depend on the window and the list.
+
+Take $b=s-2/m^2$. Since $E(b)\le E(0)$, choosing
+$m=\lfloor cN^{1/3}\rfloor$ with a sufficiently small
+fixed $c>0$ gives a window of order $N^{-2/3}$.
+For a shorter window try $m=\lfloor c\sqrt N\rfloor$.
+If $Y(b)\le K\sqrt N$ for a fixed $K>0$ and
+$104(2L)^2 cK\le1$, the window now has length at most
+$8/(c^2 N)$ once $c\sqrt N\ge2$. Both choices give $b\ge0$
+eventually since $s\to H>0$.
+
+Can we locate the work within $C/N$ of the visit without
+the extra slope hypothesis? Even this would leave open
+the sign and a uniform tolerance for the work at $s$.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
@@ -10300,6 +10424,54 @@ $(P-Q)(P+Q)$ is the zero polynomial. One factor
 must vanish identically. The same choice of sign
 works for the whole run. Reversing both currents
 together leaves their product unchanged.
+
+### 2.8. Does the middle of a white stroke travel with the water?
+
+Make two waves meet. On the line $x=5$ move two fingers from
+$y=0.72$ and $4.28$ metres to $2$ and $3$ respectively in
+$0.2$ seconds. At tick 67 choose a white stroke near the collision.
+Put a loose speck exactly halfway between its tips. At tick 83
+will it still be halfway between them?
+Use the coordinates in the pool. What would you expect if
+all three points saw the same current at every step?
+
+**From hand to water.** The browser admits up to 75 milliseconds
+per frame, in ticks of $1/120$ second. It clips up to two finger
+paths to the last drawn surface and projects each wet stretch
+onto a fixed horizontal plane. A short tap can give a radial kick.
+The two fingers draw on shared allowances for impulse and positive
+work. Turning and resting replenish them.
+
+On a $192\times96$ grid the pool carries depth and the horizontal
+momentum of each layer. It stores the mean and half-difference
+of these momenta.
+The order of the two sweeps alternates. Fast waves can require
+several substeps. After each pair of sweeps, water can spill
+from the upper layer. The columns then mix at their new depths.
+
+**What travels.** A seeded draw picks places for white strokes
+using the slope, rise, convergence and opposition between the
+surface and the bulk. Each tip moves separately. Before mixing,
+take the surface momentum averaged over the mixing interval
+in each neighbouring column. Interpolate these averages at the
+old tip, divide by the interpolated depth and multiply by the
+duration. Apply this displacement to the tip. A loose speck takes
+the same step at its own position.
+
+The renderer joins the two tips afresh. A stroke expires on a
+timer or when either tip leaves the pool. The replay
+`node examples/freeboard/traces.mjs` follows stroke 1100.
+The speck starts near $(4.80564,1.88224)$ metres. Sixteen ticks
+later it is **0.028 millimetres** from the new midpoint in pool
+coordinates. In a uniform current the three displacements agree,
+even if the flow reverses.
+
+**On the deck.** Escaped water travels in packets. The picture
+joins nearby paths into sheets and draws drops. Landings add water
+and momentum to a shallow film, updated every third tick. Sixteen
+samples around the floating ring drive its lift, drift and turn.
+The ring exerts no force on the film. In the pool the beads fixed
+to the hoop of §2.2 exchange impulses with the water.
 
 ## 3. Methodology and replication
 

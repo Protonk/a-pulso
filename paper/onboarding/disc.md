@@ -35,6 +35,14 @@ What would it take to make this an example of a fluid solution?
 
 ## §1.20.13
 
+If starting here, $A_k$ bounds the $k$th row at every possible
+restart and $m=\sum_k A_k<\infty$. The iteration $\Phi$ starts
+with a heat term bounded by $A_k$. On $D_R=\{|z-R|<R\}$ with
+$2R\le\eta^2$, the integral term is bounded by $\eta D_k$ when
+the quadratic input is bounded by $|k|D_k$ along the ray. The
+starting point $0$ lies on the boundary. On the real diameter
+the given coast solves the same integral equation.
+
 [Read page 225](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=225)
 
 ### Spend more on each iteration

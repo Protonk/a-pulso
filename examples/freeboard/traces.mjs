@@ -126,6 +126,7 @@ const start = { ...mark.a };
 // Give a third point its own trajectory starting on the painted join.
 const witness = midpoint(mark);
 traces.drifters.push(witness);
+console.log('Tick, mark, tips and speck (m)', p.tick, mark.id, mark.a, mark.b, witness);
 const rise = (a) => p.height(a.x, a.y) - REST;
 const z0 = rise(start);
 let mean = 0, exact = 0, contrast = 0;
@@ -153,7 +154,8 @@ assert.ok(traces.drifters.includes(witness));
 const centre = midpoint(mark);
 const gap = Math.hypot(witness.x - centre.x, witness.y - centre.y);
 assert.ok(gap > 0.000027 && gap < 0.000029);
-console.log('Midpoint of the tips, transported point and distance (m)', centre, witness, gap);
+console.log('Tick, mark, tips and speck (m)', p.tick, mark.id, mark.a, mark.b, witness);
+console.log('Midpoint of the tips and distance to speck (m)', centre, gap);
 const delta = cm(end.y) - cm(start.y);
 // Water.Surface.along followed by Water.Surface.sign.
 const limit = surfaceVelocity(mean + 16 * DT * (0.0005 + 1e-12), 0) + 0.01 + 1e-12;

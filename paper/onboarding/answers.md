@@ -139,6 +139,40 @@ before opening the [worked argument](solutions.md#which-run-reached-the-kick).
 
 See [stability and residual comparison for a list](../../APulso/Payoff.lean).
 
+## §1.6.4
+
+**Hint.** Write the index of the cut and its clock time on
+separate lines. What is the velocity at the end of the new coast?
+
+The cut is fourth and the date is $H-h$. Changing $h$ could move
+that date. The proof needs only that $2h\le H$ and that the earlier
+construction can supply the desired family. It does not show that
+the chosen values of $h$ actually vary. The prefix contributes zero
+action and ends at rest. The replay therefore begins the old schedule
+from the same state with the same discount. All families finish at $H$.
+
+## §1.6.5
+
+**Hint.** Write down the complete input to the reader for the two
+returns. What is the smallest value the displayed tolerance can
+approach over the permitted dates?
+
+Two of $2^n+1$ histories share a word. They have identical public
+data too. The earlier construction gives one question on which the
+answers differ by more than $2\varepsilon$. That question may be
+chosen after the collision. With the same input the reader must
+return the same number. The two acceptable intervals are disjoint.
+Two different questions would allow two different answers.
+
+For each width use the new positive ceiling $\min(\tau,H-\tau)$
+to fit $2h$. During the wait the separation is controlled by
+§1.5.7 and $1-g_R(s)\ge1-g_R(H-\tau)>2\varepsilon$, leaving
+room for the two errors $\beta$. The fixed error
+$R^2e^{-4H}/100000$ is no larger than any such $\varepsilon$.
+The argument survives arbitrarily small positive slack. At $\tau=H$
+there is no room for the final coast and the reader already knows
+both summands of the edited endpoint $b+d$.
+
 ## §1.9.6
 
 **Hint.** Name the endpoint of the prefix on which the maximum is
@@ -612,8 +646,12 @@ $$
 $$
 For large $N$ the rise exceeds $CN$ times this expression.
 Therefore $Y-CN(2s-E(s))$ increases from $r$ to $t$. Its
-right derivative is positive at some $s\in[r,t)$. Otherwise the
-function would be nonincreasing. Since $E'=-2Y$ and
+right derivative is positive at some $s\in[r,t)$. Subtract the
+line joining the endpoint values. If the minimum of the remainder
+is negative, a minimizer lies inside. If it is zero, take $r$.
+The right derivative there is nonnegative, so adding back the
+line gives at least its positive slope. A straight line attains
+equality everywhere. Since $E'=-2Y$ and
 $Y'=2(P-D)$, this says $2(P-D)-2CN(1+Y)>0$. The point lies in
 $[b,t)$, strictly before $H$.
 
@@ -628,7 +666,8 @@ CN(1+Y)<P-D=\sum_k|k|^2g_k.
 $$
 Each positive summand is at most $EY$ and each nonpositive
 summand can only lower the total. If there are $m$ positive rows,
-then $P-D\le mEY$, so
+then $0<P-D\le mEY$. In particular $EY>0$ since both factors
+are nonnegative and a finite sum of zeros cannot be positive. Thus
 $$
 m>\frac{CN(1+Y)}{EY}.
 $$
@@ -673,6 +712,11 @@ For the middle the difference of second derivatives of the squared
 amplitude is $2(8000)$. Thus the difference is
 $8000t^2+o(t^2)$, positive for sufficiently small positive times.
 This calculation gives only a local ordering.
+
+The positive launch minus the negative launch gives $2000(b-a)$
+on the changed meter. Exactly the equal weights hide the sign.
+With weights $1,5$ the readings are $1400$ and $-6600$.
+These are gains, with one copy of each neighbour.
 
 ## §1.20.2
 
@@ -899,12 +943,60 @@ $c_k=|w_k(s)|/\delta$.
 The bound holds for every list at the chosen tolerance, so
 the proposed list still leaves a witness outside. There must
 be at least $N+1$ signed keys meeting the three conditions.
+A preselected key can itself be placed on the list since $N\ge1$.
 Different keys may have grown at different dates. The scales
 in the hint admit every key into $Z_\delta$ for the announced
 $\delta>0$, defeating this test if that choice is allowed.
 The [joint estimate](../../APulso/VisibleWork.lean) gives
 a tolerance after choosing one date and the scales. It gives
 no common positive lower bound on tolerances at later dates.
+
+## §1.20.18
+
+**Hint.** Compute both endpoint values of $f$. For the second
+experiment compare the two discount factors before choosing $U(b)$.
+
+Here $f(b)=1/2$ and $f(s)=1$. Take level $3/4$. After a first
+crossing the function might fall through zero. After the last
+crossing it stays positive, which supplies the bound on $U(z)$
+through the visit. A rising value of $f$ alone would not supply it.
+
+Keep $U(s)=2$ and the same discount, and take $U(b)=8$.
+The full rate leaves $8/16=1/2<1$ while the slower one leaves
+$8/4=2$. The signed integral with factor two still exceeds one.
+The two numbers test the implication between endpoint inequalities.
+They supply no fluid trajectory.
+
+## §1.20.19
+
+**Hint.** Which pair of sequences enters each Cauchy–Schwarz
+bound? At which date do you add the squared entries?
+
+The ratio of the energy estimate to the slope estimate is
+$m^2 E(b)/Y(b)=300/15=20$. With separate earlier dates, neither
+squared sum need be bounded by its largest value at a single
+date. For example, put a one at $(j,j)$ and zeros elsewhere
+in a table of $n$ rows and $n$ earlier dates. Every column has
+squared sum one. Reading each row at its own peak costs $n$.
+This tests the summation step alone.
+
+## §1.20.20
+
+**Hint.** Fix the date and the scales. Put the remaining choices in
+order. Inverting a positive number reverses inequalities.
+
+One tolerance works for every allowed list and window at that
+visit. Either choice may affect the key, and the earlier time
+of positive work may depend on the key. The proof gives no
+common tolerance across visits.
+
+With $m=\lfloor c\sqrt N\rfloor$, the lag $2/m^2$ is at least
+$2/(c^2N)$, with equality only when $c\sqrt N$ is integral. For
+$c\sqrt N\ge2$ we have $m\ge c\sqrt N/2$, giving the upper bound
+$8/(c^2N)$. Using just the energy part of this estimate would
+require $104(2L)^2m^3 E(b)\le N$, hence $E(b)=O(N^{-1/2})$
+at these earlier dates. The bound $E(b)\le E(0)$ alone does
+not give that rate.
 
 ## §2.1
 
@@ -1096,3 +1188,21 @@ is the other or its negative. Zero samples never require a sign.
 A common reversal changes neither the speeds nor the final product.
 The [two pool runs](../../examples/freeboard/crossing.mjs) also
 check the common clock assumption between the sample dates.
+
+## §2.8
+
+**Hint.** Write the new tip positions as $a+u$ and $b+v$. How far
+has their midpoint moved? Where was the third displacement sampled?
+
+Save the two tips and the independent speck at each tick. Subtract
+the average of the two tip positions from the speck position.
+The initial difference vanishes. In the [replay](../../examples/freeboard/traces.mjs)
+the final difference has length about $0.028$ mm. Use unrounded
+pool coordinates. Rounding to centimetres can hide it.
+
+The new midpoint moves by $(u+v)/2$. Along a line, displacements
+$1,3$ at the tips and $2$ at the speck all differ but preserve
+the midpoint. A speck displacement of $4$ breaks the agreement.
+Skipping the drawing leaves the two simulated tip positions intact
+as long as the mark survives. The renderer reconstructs the join
+from them. No third trajectory was present until we added one.
