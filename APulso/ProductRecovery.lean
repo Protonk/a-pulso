@@ -89,17 +89,19 @@ private theorem closed : IsClosed {g : Table m | Symmetric g ∧ Small g} := by
   change Continuous (fun g : Table m => g (r i) (c j))
   fun_prop
 
-theorem lower (h : Separates m N) : ∃ d : ℝ, 0 < d ∧
-    ∀ g : Table m, Symmetric g → Small g → d * ‖g‖ ≤ ‖measure m N g‖ := by
+theorem lower_for {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (L : Table m →ₗ[ℝ] E)
+    (h : ∀ g, Symmetric g → Small g → L g = 0 → g = 0) : ∃ d : ℝ, 0 < d ∧
+    ∀ g : Table m, Symmetric g → Small g → d * ‖g‖ ≤ ‖L g‖ := by
   have compact := (isCompact_sphere (0 : Table m) 1).inter_right closed
   have pos : ∀ g ∈ Metric.sphere (0 : Table m) 1 ∩ {g | Symmetric g ∧ Small g},
-      0 < ‖measure m N g‖ := by
+      0 < ‖L g‖ := by
     rintro g ⟨unit,sym,small⟩
     apply norm_pos_iff.mpr
     intro zero
     simp [h g sym small zero] at unit
   obtain ⟨d,hd,estimate⟩ := compact.exists_forall_le'
-    ((measure m N).continuous_of_finiteDimensional.norm.continuousOn) pos
+    (L.continuous_of_finiteDimensional.norm.continuousOn) pos
   refine ⟨d,hd,?_⟩
   intro g sym small
   by_cases zero : g = 0
@@ -117,6 +119,10 @@ theorem lower (h : Separates m N) : ∃ d : ℝ, 0 < d ∧
   have e := estimate _ ⟨unit,hs,sm⟩
   rw [map_smul,norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity),inv_mul_eq_div] at e
   exact (le_div_iff₀ ng).mp e
+
+theorem lower (h : Separates m N) : ∃ d : ℝ, 0 < d ∧
+    ∀ g : Table m, Symmetric g → Small g → d * ‖g‖ ≤ ‖measure m N g‖ :=
+  lower_for (measure m N) h
 
 /-- Both norms are maxima. This controls product errors from errors in
 the supplied list, with no bound on the size of the launches. -/
