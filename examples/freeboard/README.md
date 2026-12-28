@@ -27,6 +27,10 @@ The [toys entry](https://protonk.github.io/a-pulso/freeboard/?toys)
 exposes `freeboard.toys` in JavaScript only. See the [developer guide](toys.md)
 to run the hoop, write a toy or put everything back.
 
+[Two taps](toys.md#which-way-will-the-water-go) let you predict motion
+from unsigned readings and see a later surface reading cancel within
+one tick.
+
 ## Catch the reflection
 
 Run `node examples/freeboard/check.mjs` with Node 22.7 or later. The script uses the browser's solver

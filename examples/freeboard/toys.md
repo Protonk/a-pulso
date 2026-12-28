@@ -71,6 +71,49 @@ over the rim after 3.5 seconds in each trial.
 })
 ~~~
 
+## Which way will the water go?
+
+Two taps eight cells to either side of a station leave it at rest for
+three ticks. The arguments move the taps by whole rows towards the
+near wall. The station stays at column 97, row 49.
+
+~~~js
+const pair = toys.twoTaps(0, 2)
+const mirror = toys.twoTaps(2, 0)
+console.table(pair.records)
+Math.min(...pair.candidates.map(Math.abs))
+console.table([pair.read(), mirror.read(), toys.twoTaps(0, 0).read()])
+~~~
+
+Each neighbouring record contains depth in metres and two unsigned
+velocities along the pool's short side in m/s. The layer labels survive.
+The side labels are gone. At tick four either assignment of sides and
+all sixteen assignments of signs give a list of 32 possible first-sweep
+momenta per unit density and width, in m²/s. For the first two runs
+the list misses zero. With both taps in line the list includes zero.
+
+Each `read()` runs a fresh copy. It returns `momentum` in the x sweep,
+then the surface x velocities `surface` and `next` in m/s at the ends of
+ticks four and five. Supply an x velocity between −0.25 and 0.25 m/s
+to replace the current in just the next row at column 97. Both layers
+turn towards the station at a fixed speed of $\sqrt{1/8}$ m/s.
+
+~~~js
+console.table([0.25, -0.25, -0.16592978342].map(x => pair.read(x)))
+const preview = toys.show(pair.snapshot(-0.25))
+preview.close()
+~~~
+
+The transverse sweep can carry momentum from this cell into the
+station before the surface reading. The last setting cancels the
+reading to within $10^{-12}$ m/s for one tick. The preview shows
+the edited pool before tick four. Neither reading nor taking a
+snapshot replaces the live pool.
+
+[The face calculation](../Water/Face.lean) gives the four possible
+normal fluxes on each side. Run `node examples/freeboard/decision.mjs`
+to put each assignment into the solver and find the cancellation.
+
 ## Move a detector past two bends
 
 This optical experiment borrows the display and parks the pool. An
