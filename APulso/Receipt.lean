@@ -60,7 +60,7 @@ def Rows.pair (k : Lattice) : Rows where
     intro j
     simp only [Finset.mem_insert, Finset.mem_singleton, neg_eq_iff_eq_neg, neg_neg, or_comm]
 
-private theorem rowWork_neg (u : State) (k : Lattice) : rowWork u (-k) = rowWork u k := by
+theorem rowWork_neg (u : State) (k : Lattice) : rowWork u (-k) = rowWork u k := by
   have bu : admissible (bilinear u.val u.val) := MildState.product_admissible
     u.property.1 u.property.1
     (convolution_converges (lower_order u.property.1.1 (by decide : 0 ≤ 5) u.property.2)

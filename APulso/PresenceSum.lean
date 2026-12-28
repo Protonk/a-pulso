@@ -42,6 +42,26 @@ theorem presence_inputs (u : State) (k q : Lattice) :
   simp only [bilinear,l,r,add,incoming,sub_sub_cancel,sub_neg_eq_add,
     show q-(q+k) = -k by abel]
 
+theorem presence_terms (u : State) (k q : Lattice) :
+    (inner ℂ (u.val q) (incoming u q (q-k))).re +
+    (inner ℂ (u.val q) (incoming u q (q+k))).re +
+    ((inner ℂ (u.val q) (incoming u q k)).re + (inner ℂ (u.val q) (incoming u q (-k))).re) =
+      effect u k u.val q := by
+  rw [← Complex.add_re, ← inner_add_right, ← Complex.add_re, ← inner_add_right,
+    ← Complex.add_re, ← inner_add_right, ← presence_inputs]
+  unfold effect
+  split
+  · rename_i hq
+    simp only [Rows.pair,mem_insert,mem_singleton] at hq
+    have eq : pairPart k u.val = pairPart q u.val := by
+      rcases hq with rfl | rfl
+      · rfl
+      · funext p
+        simp [pairPart, Rows.pair,or_comm]
+    rw [eq, (input_unchanged u q u.property.1).1, (input_unchanged u q u.property.1).2]
+    simp
+  · rfl
+
 /-- Each signed index moves both members in each of two slots. -/
 theorem presence_sum (u : State) (q : Lattice) :
     HasSum (fun k => effect u k u.val q) (4 * rowWork u q) := by
@@ -57,20 +77,7 @@ theorem presence_sum (u : State) (q : Lattice) :
   change _ = (inner ℂ (u.val q) (incoming u q (q-k))).re +
     (inner ℂ (u.val q) (incoming u q (q+k))).re +
     ((inner ℂ (u.val q) (incoming u q k)).re + (inner ℂ (u.val q) (incoming u q (-k))).re)
-  rw [← Complex.add_re, ← inner_add_right, ← Complex.add_re, ← inner_add_right,
-    ← Complex.add_re, ← inner_add_right, ← presence_inputs]
-  unfold effect
-  split
-  · rename_i hq
-    simp only [Rows.pair,mem_insert,mem_singleton] at hq
-    have eq : pairPart k u.val = pairPart q u.val := by
-      rcases hq with rfl | rfl
-      · rfl
-      · funext p
-        simp [pairPart, Rows.pair,or_comm]
-    rw [eq, (input_unchanged u q u.property.1).1, (input_unchanged u q u.property.1).2]
-    simp
-  · rfl
+  exact (presence_terms u k q).symm
 
 end
 end APulso.Brocot
