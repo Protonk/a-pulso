@@ -60,16 +60,19 @@ theorem prepare (hn : 2 ≤ n) :
     · exact keep.free i lo lt
     have l : (p.vary i 0).c (-((i+1:ℕ):ℤ)) = p.arc i 0 := by
       rw [vary,edit]
-      simp only [p.off (-((i+1:ℕ):ℤ)) (by omega),if_true,if_neg (show -((i+1:ℕ):ℤ) ≠ ((i+1:ℕ):ℤ) by omega)]
+      simp only [p.off (-((i+1:ℕ):ℤ)) (by omega),if_true,
+        if_neg (show -((i+1:ℕ):ℤ) ≠ ((i+1:ℕ):ℤ) by omega)]
       ring
     have r : (p.vary i 0).c (i+1:ℕ) = -p.arc i 0 := by
       rw [vary,edit]
-      simp only [p.off (i+1:ℕ) (by omega),if_true,if_neg (show ((i+1:ℕ):ℤ) ≠ -((i+1:ℕ):ℤ) by omega)]
+      simp only [p.off (i+1:ℕ) (by omega),if_true,
+        if_neg (show ((i+1:ℕ):ℤ) ≠ -((i+1:ℕ):ℤ) by omega)]
       ring
     rw [point,l,r]
     simp only [true_and]
     unfold arc
-    simp only [center,star_one,one_mul,zero_sub,pivot,mul_div_cancel₀ _ (show (-Complex.I)^(i+1) ≠ 0 from pivot_ne i),
+    simp only [center,star_one,one_mul,zero_sub,pivot,
+      mul_div_cancel₀ _ (show (-Complex.I)^(i+1) ≠ 0 from pivot_ne i),
       Complex.add_im,Complex.ofReal_im,zero_add,Complex.mul_I_im,Complex.ofReal_re]
     apply Real.sqrt_pos_of_pos
     nlinarith [sq_abs (p.order i 0),abs_nonneg (p.order i 0)]

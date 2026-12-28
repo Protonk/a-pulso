@@ -70,7 +70,7 @@ structure Record (ref p : Profile) (T : ℝ) (times : Fin l → ℝ) (bits : Fin
   film : ∀ t, 0 ≤ t → (p.coast t).val (V 0) = (ref.coast t).val (V 0)
   norm : ∀ k, ‖p.state.val k‖ = ‖ref.state.val k‖
   growing : ∀ t ∈ Ioc 0 T, 0 < gain (p.coast t) (V 0)
-  giving : p.Opposite T
+  giving : p.Margins T
   seen : ∀ i, p.Sees (times i) (bits i)
 
 variable {ref : Profile} {η : ℝ} {times : Fin l → ℝ} {bits : Fin l → Bool}
@@ -86,7 +86,7 @@ theorem Ready.turn_one (h : p.Ready (m+1)) (hm : 2 ≤ m)
     have lim := h.adjust_limit hm
     have seen : ∀ᶠ w in 𝓝 (0:ℂ), ∀ i, (p.edit (m+1) w).Sees (times i) (bits i) :=
       eventually_all.mpr fun i => p.keep_seen _ (dates i).le (record.seen i)
-    filter_upwards [h.adjust_norm hm,lim.eventually (p.keep_opposite _ hT record.giving),
+    filter_upwards [h.adjust_norm hm,lim.eventually (p.keep_margins _ hT record.giving),
       lim.eventually seen,lim.eventually (close.keep _)] with s norm giving tested near
     refine ⟨?_,near⟩
     refine ⟨fun t ht => (p.edit_film _ _ _ ht).trans (record.film t ht),
