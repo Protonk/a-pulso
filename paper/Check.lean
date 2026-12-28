@@ -3,6 +3,7 @@ import APulso
 import RestoreShear
 import Water.Surface
 import Water.Face
+import Water.Arrival
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -1269,6 +1270,107 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Contact.continuous_reading
 #check APulso.Interference.Cosine.reading_alternative
 
+-- §1.19.1. Count dates in a whole coast
+#check APulso.Interference.Cosine.Reference
+#check APulso.Interference.Cosine.history
+
+-- §1.19.2. Continue the row computation
+#check APulso.Interference.Cosine.ComplexCoast.term
+#check APulso.Interference.Cosine.ComplexCoast.entire
+#check APulso.Interference.Cosine.ComplexCoast.term_bound
+#check APulso.Interference.Cosine.ComplexCoast.bound
+#check APulso.Interference.Cosine.ComplexCoast.chain
+#check APulso.Interference.Cosine.ComplexCoast.matches_chain
+#check APulso.Interference.Cosine.InWind.trace_path
+#check APulso.Interference.Cosine.InWind.effect_path
+
+-- §1.19.3. Put a complex clock on a real reading
+#check APulso.Interference.Cosine.ComplexCoast.signal_real
+#check APulso.Interference.Cosine.ComplexCoast.signal_holo
+#check APulso.Interference.Cosine.ComplexCoast.signal_bound
+#check APulso.Interference.Cosine.ComplexCoast.row_joint
+#check APulso.Interference.Cosine.ComplexCoast.order_joint
+
+-- §1.19.4. How far can a derivative reach?
+#check APulso.Interference.Cosine.Contact.layer_step
+#check APulso.Interference.Cosine.Contact.order_rate
+#check APulso.Interference.Cosine.Contact.growth
+
+-- §1.19.5. Turn launch into a question at infinity
+#check APulso.Interference.Cosine.Contact.down
+#check APulso.Interference.Cosine.Contact.inverse_decay
+
+-- §1.19.6. No first motion after infinite-order silence
+#check APulso.LateSign.HalfPlaneTail.zero_of_flat
+#check APulso.Interference.Cosine.ComplexCoast.analytic
+#check APulso.Interference.Cosine.ComplexCoast.silence
+#check APulso.Interference.Cosine.InWind.flat_silence
+#check APulso.Interference.Cosine.InWind.launch_silence
+
+-- §1.19.7. From one coast to a family
+#check APulso.uniform_zero_count
+#check APulso.Interference.Cosine.ComplexCoast.window
+
+-- §1.19.8. Bound all rows after removing the common decay
+#check APulso.Interference.Cosine.Contact.scaled_rate
+#check APulso.Interference.Cosine.Contact.scaled_envelope
+#check APulso.Interference.Cosine.Contact.scaled_bound
+#check APulso.Interference.Cosine.ComplexCoast.scaled_box
+
+-- §1.19.9. One reading of the recipient
+#check APulso.Interference.Cosine.Contact.variation
+#check APulso.Interference.Cosine.Contact.compare_power
+#check APulso.Interference.Cosine.ComplexCoast.one_reading
+#check APulso.Interference.Cosine.InWind.from_reading
+#check APulso.Interference.Cosine.ComplexCoast.compact_family
+#check APulso.Interference.Cosine.ComplexCoast.central_limit
+#check APulso.Interference.Cosine.ComplexCoast.visible_iff
+#check APulso.Interference.Cosine.ComplexCoast.late_reading
+#check APulso.Interference.Cosine.ComplexCoast.reading_iff
+
+-- §1.19.10. Why the marked effect must turn negative
+#check APulso.Interference.Cosine.Contact.contact_allowance
+#check APulso.Interference.Cosine.ComplexCoast.after_deadline
+#check APulso.Interference.Cosine.ComplexCoast.decisions
+
+-- §1.19.11. What the five rows retain
+#check APulso.Interference.Cosine.Contact.Core.lower
+#check APulso.Interference.Cosine.Contact.late_contact_uniform
+
+-- §1.19.12. How much history did we use?
+#check APulso.Interference.Cosine.ComplexCoast.real_row
+#check APulso.Interference.Cosine.InWind.from_reference
+#check APulso.Interference.Cosine.history
+#check APulso.Interference.Cosine.Contact.rescaled_hit
+#check APulso.Interference.Cosine.InWind.rescaled_zero
+#check APulso.Interference.Cosine.InWind.rescaled_rate
+#check APulso.Interference.Cosine.rescaled_history
+
+-- §1.19.13. Keep the stock and let the recipient shrink
+#check APulso.Interference.Cosine.Profile.combine_row
+#check APulso.Interference.Cosine.Profile.scale_row
+#check APulso.Interference.Cosine.Profile.scale_effect
+#check APulso.Interference.Cosine.Profile.scale_work
+#check APulso.Interference.Cosine.Profile.small_signs
+
+-- §1.19.14. Can a moving recipient have zero limit?
+#check APulso.Interference.Cosine.Profile.centre_limit
+#check APulso.Interference.Cosine.Profile.edit_film
+#check APulso.Interference.Cosine.Profile.moving_zero_limit
+
+-- §1.19.15. Five observations on three launch rows
+#check APulso.Interference.Cosine.Profile.ThreeRows.represent
+#check APulso.Interference.Cosine.Profile.ThreeRows.first_four
+#check APulso.Interference.Cosine.Profile.ThreeRows.four
+#check APulso.Interference.Cosine.Profile.ThreeRows.recover
+
+-- §1.19.16. When the first four readings vanish
+#check APulso.Interference.Cosine.Profile.ThreeRows.identity
+#check APulso.Interference.Cosine.Profile.ThreeRows.uniform
+#check APulso.Interference.Cosine.Profile.ThreeRows.silent_centre
+#check APulso.Interference.Cosine.Profile.ThreeRows.detects
+#check APulso.Interference.Cosine.Profile.ThreeRows.sharp
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
@@ -1299,3 +1401,10 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Face.normal_eq
 #check Water.Face.complete
 #check Water.Face.still_iff
+
+-- §2.6. A current one cell away
+-- The arrival ticks and threshold crossings are measured in examples/freeboard/arrival.mjs.
+#check Water.Arrival.step_injective
+#check Water.Arrival.finish_zero_iff
+#check Water.Arrival.incoming_zero_iff
+#check Water.Arrival.one_face_iff

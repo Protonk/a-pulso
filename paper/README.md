@@ -115,6 +115,13 @@ a date and ask where the effect is zero. Compare the order of choice
 in §§1.18.4–5. The two escapes in §1.18.6 preserve the whole velocity
 history of the recipient.
 
+§1.19 counts the dates of balance over the whole coast. For the
+obstruction at launch read §§1.19.4–6. For the obstruction at late
+dates follow the term with a fixed sign in §1.19.10. Then compare
+the two things we may hold fixed in §§1.19.12–13. The last page of
+the proof gives a separate calculation for three launch rows.
+[Repeat it with more rows](../examples/contact.py).
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -127,6 +134,10 @@ Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water
 explains what their two sums reveal. In §2.5 the [two taps](../examples/freeboard/decision.mjs)
 test the [unsigned observations](../examples/Water/Face.lean) at the first
 sweep. Which measurements can still change by the end of the tick?
+In §2.6 change [the length of the tick](../examples/freeboard/arrival.mjs)
+and compare two ways to tell when the current reaches a station.
+[The one-face test](../examples/Water/Arrival.lean) concerns the two
+stored moments in that final sweep. The arrival times are measurements.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -259,6 +270,11 @@ claims with their formal statements still requires reading both.
 | §1.18.1–2 A decision at launch | [Derivatives](../APulso/ContactSeries.lean), [stock](../APulso/DecisionStock.lean), [estimate](../APulso/ContactDecision.lean), [actual coast](../APulso/DecisionCoast.lean) | Use `Recipient.centre` for the two reflected sums. `InWind.decision` bounds a signed combination. `InWind.donors` tests all possible donors. |
 | §1.18.3–5 Opposite signs and a common interval | [Five rows](../APulso/DecisionExamples.lean), [row bounds](../APulso/ContactBound.lean), [one interval](../APulso/ContactWindow.lean), [one date](../APulso/DecisionDate.lean) | Compare `choice_twins` with `choice_near`. In `no_return` the interval precedes the coast. In `choose_date` the date also precedes the coast. |
 | §1.18.6–7 Beyond the allowance | [Counterexamples](../APulso/DecisionExamples.lean), [compactness](../APulso/StockCompact.lean), [alternative](../APulso/ContactDecision.lean) | The examples `delayed` and `longer_input` agree with the reference history. `reading_alternative` concerns launch coefficients. |
+| §1.19.1–3 Continue the rows | [Terms](../APulso/ComplexCoastTerms.lean), [rows](../APulso/ComplexCoast.lean), [joint continuity](../APulso/ComplexCoastJoint.lean), [effect](../APulso/ComplexCoastContact.lean), [actual coast](../APulso/ContactTrace.lean) | `InWind.effect_path` identifies the marked effect at attained dates. |
+| §1.19.4–7 Infinite-order silence | [Derivative bounds](../APulso/ContactGrowth.lean), [decay](../APulso/ContactFlat.lean), [silence](../APulso/ContactSilence.lean), [uniform count](../APulso/UniformZeros.lean) | The constant in `Contact.growth` is chosen before the starting order. `ComplexCoast.silence` includes launch. |
+| §1.19.8–10 A central reading | [Bound](../APulso/AfterRows.lean), [comparison](../APulso/ContactWitness.lean), [limit](../APulso/ContactLimit.lean), [sign](../APulso/AfterContact.lean), [compact family](../APulso/ContactCount.lean) | Use `visible_iff` for the class and `late_reading` to recognise its members at a slightly smaller margin. |
+| §1.19.11–13 The size of the recipient | [Reference](../APulso/AfterCore.lean), [history](../APulso/DecisionHistory.lean), [rescaled test](../APulso/RescaledDecision.lean), [small stock](../APulso/SmallSigns.lean) | Compare `InWind.from_reference` with `Profile.small_signs`. The wind stays fixed in both. |
+| §1.19.14–16 Three launch rows | [Opposite signs](../APulso/VanishingCentre.lean), [five readings](../APulso/ThreeRows.lean) | `moving_zero_limit` concerns the rescaled centre. `ThreeRows.sharp` concerns the first nonzero derivative of the marked effect. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

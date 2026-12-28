@@ -574,6 +574,29 @@ forced record eventually approaches zero, so $F_\lambda=0$ for all
 $\lambda$. These numerical records test the inference. The printed
 argument for actual flows has uniformity over dates.
 
+## §1.19.15
+
+**Hint.** Follow the shorter path from row $-2$ to one of the
+two factors in $D$. Which term in the equation for that factor
+would your partner drop?
+
+At zero $c_{-2}=0$, so the truncated calculation still gives $d_1$.
+But $c_{-2}'(0)=-i c_{-1}(0)$. It enters $c_{-1}''(0)$ and hence
+$d_2$. For example, take $a=w=1$, $b=0$. The missing contribution
+to $d_2$ is $-[a,w]=-1$. The [five readings](../../APulso/ThreeRows.lean)
+keep these paths through initially empty rows.
+
+## §1.19.16
+
+**Hint.** Start with $a=1$. Can the initial left input point
+directly against the recipient?
+
+Take $a=1$, $w=-1$, $b=0$. Then $D(0)=-1$ while $D'(0)=3$.
+Continuity keeps the effect negative for a short time. The
+[combination](../../APulso/ThreeRows.lean) detects motion without
+identifying the first nonzero sign. If the first four readings are
+zero, the fifth alone gives $26(|a|^2+|b|^2)/7$.
+
 ## §2.1
 
 **Hint.** Is escaped volume a measurement of the current? At what
@@ -736,3 +759,17 @@ at about $+0.00636$ m/s a tick later. Turning the current in the
 next row leaves the records unchanged. The settings $+0.25$ and
 $-0.25$ give opposite signs even at tick five. Compare the
 [three edited runs](../../examples/freeboard/decision.mjs).
+
+## §2.6
+
+**Hint.** Compare a first nonzero sample with a first sample over
+a fixed speed. Check the other component of velocity at distance eleven.
+
+At distance twelve, the tick count agrees and the elapsed time to
+the [first nonzero sample](../../examples/freeboard/arrival.mjs)
+falls by a factor of eight. The wait for 1 mm/s falls only from
+0.150 to about 0.128 seconds. The first trace is very small on the
+finest clock. These times do not establish a physical propagation
+speed. At distance eleven, on tick eleven the left station has
+negative velocity along the strip while both transverse layer
+velocities are zero.

@@ -418,7 +418,32 @@ not fix the date.
 
 For a larger finite allowance, the [compactness argument](../APulso/StockCompact.lean)
 reduces failure of a uniform finite test on a closed class of sequences
-to one sequence with every launch derivative zero. The step from
-those data to silence at positive times remains open here.
+to one sequence with every launch derivative zero. [Infinite-order
+silence](../APulso/ContactSilence.lean) forces the marked effect to
+vanish at every positive time. The argument includes the launch itself.
+
+## How many dates of balance?
+
+Fix $|c_j(0)|\le B$ separately for each vertical row. A weighted
+stock bound of $B$ suffices. Write $Z_j=e^t c_j$, $M=e^2B$ and
+$\ell=\lim Z_0(t)$. The [one-date test](../APulso/ContactLimit.lean)
+$|Z_0(s)|^2-4M^2e^{-s}\ge\delta>0$ puts the launch in a compact
+family with $|\ell|^2\ge\delta$. The date can vary with the launch.
+
+In this family $e^{4t}D(t)\le12M^2-\delta t$. On the bounded interval
+before this forces a negative sign, [a finite cover and Rolle's theorem](../APulso/ContactCount.lean)
+give a uniform finite count of distinct zeros. [The actual coasts](../APulso/DecisionHistory.lean)
+inherit the count at all attained dates. Agreement with just the real
+part of the five-row recipient on a positive open interval suffices
+with $\delta=9/16$. [Scaling the vertical motion](../APulso/SmallSigns.lean)
+shows why a stock allowance alone cannot work.
+
+At $\ell=0$ [two coasts](../APulso/VanishingCentre.lean) share a
+moving recipient while the marked effects have opposite signs. For
+launches supported on rows $-1,0,1$, [five readings](../APulso/ThreeRows.lean)
+of the effect through order four suffice to detect any motion of
+the recipient, including this case. [Try wider launches](../examples/contact.py)
+with `python3 -B examples/contact.py`. Only the launch is finitely
+supported in this calculation.
 
 Run `lake build APulso` to check the linked Lean modules.

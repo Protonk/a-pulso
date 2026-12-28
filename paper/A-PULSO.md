@@ -89,6 +89,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.18 A decision without its direction
 
+§1.19 How often can one row change sides?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -6983,6 +6985,604 @@ effect at positive times. With the same recipient history
 and a larger finite allowance, can one launch make every
 derivative vanish?
 
+### 1.19. How often can one row change sides?
+
+#### 1.19.1. Count dates in a whole coast
+
+In §1.17.9 the recipient had the same history however
+many times the sign changed. What had to grow?
+
+Keep the cosine shear of §1.17.3. Follow the effect
+of the left pair on the centre as in §1.18.1,
+$$
+       D(t)=[c_0(t),-i e^{-t}c_{-1}(t)],\qquad
+       [v,w]=\Re(\bar v w).
+$$
+It is positive for help, negative for hindrance and
+zero at balance.
+
+**Claim.** Give each initial vertical row the same finite allowance
+$|c_j|\le B$. In particular a bound $B$ on the stock of
+§1.18.1 will do. Suppose the real part of $c_0(t)$ agrees
+with the five-row example of §1.17.3 at $\alpha=1$ on
+some open interval of positive attained dates. Then there
+is a number $L(B)$ such that at most $L(B)$ distinct
+attained dates have $D(t)=0$. Count launch and include
+even a touch that leaves the sign unchanged.
+
+So the largest initial row in §1.17.9 must eventually
+exceed any fixed bound as the prescribed number of
+alternations grows. Between consecutive opposite signs
+there must be a zero. This counts the effect of the
+marked pair even if the pair ceases to be a donor.
+
+**What we will use.** One late reading of $|e^t c_0(t)|$
+will also work if it clears the margin in §1.19.9.
+The bound then depends on $B$ and that margin.
+The rest of the history may vary. Both arguments have two ends to look after.
+
+- Near launch, could infinitely many zero dates run down
+  to zero? We have right derivatives of all orders there.
+  Their Taylor series need not be used.
+- Far from launch, what stops the sign from turning
+  again and again as the rows die away?
+
+#### 1.19.2. Continue the row computation
+
+We will take coordinatewise limits of launches. Such a
+limit need only have $|c_j|\le B$ for every integer $j$.
+Construct its rows directly. Write $\lambda_j=1+j^2$,
+$h(s)=-i e^{-s}$ and allow a complex clock $s$. Start with
+$u_{0,j}(s)=e^{-\lambda_j s}c_j$. Add one interaction at
+a time by setting
+$$
+ u_{m+1,j}(s)=\int_0^s e^{-\lambda_j(s-w)}h(w)
+       (u_{m,j-1}(w)+u_{m,j+1}(w))\,dw .
+$$
+Each term is entire. On the segment to $s$ with
+$\Re s\ge0$ both factors outside the sum have modulus
+at most one. Induction along this segment gives
+$$
+ |u_{m,j}(s)|\le B\frac{(2|s|)^m}{m!},\qquad
+ |c_j(s)|\le B e^{2|s|},\quad c_j(s)=\sum_{m\ge0}u_{m,j}(s).
+$$
+The convergence is uniform on bounded parts of the closed
+half-plane. For fixed $j$ the derivative of term $m+1$
+is $-\lambda_j$ times that term plus $h$ times the two
+neighbours at order $m$. Thus the derivative series
+converges there too. We have the row equations, including
+right derivatives at zero, and holomorphic rows in the
+open half-plane.
+
+At any attained date these are the actual rows. Indeed
+the difference solves the same equations with zero initial
+values. On the compact interval to that date each family
+is bounded uniformly in the row index, for the actual
+flow by its continuous sum of absolute coefficients.
+The estimate in §1.19.8 below with zero initial bound
+gives equality. Continuing the rows alone makes no claim
+of attainment.
+
+#### 1.19.3. Put a complex clock on a real reading
+
+For a holomorphic function on the open right half-plane
+write $f^\#(s)=\overline{f(\bar s)}$. It is holomorphic
+there, as is seen by conjugating the local power series.
+Put
+$$
+ P=c_0^\# h c_{-1},\qquad
+ \mathcal D=\tfrac12(P+P^\#).
+$$
+For $t\ge0$ this gives $D(t)$. In particular the
+conjugation in $[c_0,hc_{-1}]$ is taken at the reflected
+clock when we leave the axis. By §1.19.2
+$$
+          |\mathcal D(s)|\le B^2 e^{4|s|}
+          \qquad(\Re s\ge0).
+$$
+
+**Keep track of the launch too.** Give the box of initial
+rows its product topology. On a real interval $[0,T]$,
+each term of §1.19.2 is jointly continuous in the launch
+and time. Only finitely many initial rows occur in the
+term and the integral has continuous integrand and
+moving upper limit. The same uniform bound proves joint
+continuity of each summed row.
+
+For any fixed $n$, repeated use of the row equations
+expresses $D^{(n)}(t)$ by finitely many current rows and
+the clock. This gives joint continuity even at $t=0$.
+The number of rows grows with $n$. We need to control
+that growth to pass from vanishing derivatives at zero
+to vanishing effect at positive times.
+
+#### 1.19.4. How far can a derivative reach?
+
+Fix an interval of nonnegative dates on which
+$|c_j(t)|\le C$ for every $j$. For **each** $q>0$ and
+all sufficiently large $n$, we claim that throughout it
+$$
+             |D^{(n)}(t)|\le C^2(q n^2)^n .
+$$
+Write $L_{m,\mu,j}$ for derivative $m$ of $e^{\mu t}c_j(t)$.
+The row equations give
+$$
+ L_{m+1,\mu,j}=(\mu-\lambda_j)L_{m,\mu,j}
+          -i(L_{m,\mu-1,j-1}+L_{m,\mu-1,j+1}).
+$$
+Choose $\beta=\sqrt{q/24}$ first. Take $n$ so large that
+$R=\beta n$ satisfies $R^2\ge\max(n+2,e^{2/\beta})$.
+For $m\le n$, $\mu\le0$, $m-\mu\le n+1$ we have
+$$
+         |L_{m,\mu,j}|\le C\big(3(R+|j|)^2\big)^m.
+$$
+At order zero this follows from the row bound. In the
+step to $m+1$, the diagonal multiplier costs at most
+$(R+|j|)^2$. Moving one place from $j$ in the order $m$
+bound costs at most
+$$
+       (1+1/R)^{2m}\le e^{2/\beta}\le R^2 .
+$$
+Thus all three terms fit. The restriction on $m-\mu$
+is preserved going down one order to either neighbour.
+
+Put $e^{-t}$ on row zero in the product for $D$. Its
+$n$th derivative has $2^n$ terms counting repetitions.
+Each uses indices $0,-1$ with derivative orders adding to
+$n$. The resulting bound is $C^2(6(R+1)^2)^n$, as required.
+
+#### 1.19.5. Turn launch into a question at infinity
+
+Suppose $D^{(n)}(a)=0$ for all $n\ge0$ at one date $a\ge0$.
+By §1.19.2 we can take $C=B e^{2(a+1)}$ in §1.19.4 on
+the whole interval $[a,a+1]$.
+
+If $|D^{(n)}|\le A L^n$ there with $A\ge0$, $L>0$, then
+for $0\le x\le1$ and $0\le j\le n$,
+$$
+           |D^{(j)}(a+x)|\le A L^j e^{Lx}.
+$$
+Start at $j=n$ and descend. The derivative of each
+right side is the next right side. Each lower derivative
+on the left starts at zero, so integration gives the bound.
+
+**Choose the order after the clock.** Fix any integer
+$k\ge0$ and take $q=e^{-(k+2)}$. For large real $r$ put
+$$
+       n=\lceil r\rceil,\quad x=\frac1{r+1},\quad
+       L=n^2,\quad A=C^2 q^n.
+$$
+Now $n^2x\le n$. Applying §1.19.4 and descending to
+$j=0$ gives
+$$
+   e^{kr}|D(a+1/(r+1))|
+     \le C^2 e^{kr-(k+2)n+n}\le C^2 e^{-r}.
+$$
+The freedom to choose $q$ matters here. At the new
+clock $r$ we have decay faster than **every** exponential.
+A single fixed constant multiplying $n^2$ in the
+derivative estimate would miss this conclusion.
+
+#### 1.19.6. No first motion after infinite-order silence
+
+Use the same change of clock in the complex plane.
+For $\Re z\ge0$ put
+$$
+             F(z)=\mathcal D\left(a+\frac1{1+z}\right).
+$$
+The argument has positive real part and modulus at most
+$a+1$. Thus $F$ is continuous and bounded by $C^2$ on
+the closed right half-plane and holomorphic inside it.
+
+**Why the half-plane suffices.** Fix a positive integer
+$k$. The function $e^{kz}F(z)$ is bounded on the imaginary
+axis by $C^2$ and on the positive real ray by §1.19.5
+and continuity. It grows at most as $C^2e^{k|z|}$.
+The Phragmén–Lindelöf principle in each right quadrant
+therefore bounds it throughout the half-plane.
+
+To see the quadrant step, rotate the quadrant so its
+bisector is the positive ray. In that coordinate $w$,
+multiply by $e^{-\eta w^{3/2}}$ with $\eta>0$.
+Here $\Re w^{3/2}\ge |w|^{3/2}\cos(3\pi/8)$.
+Apply the maximum principle on larger and larger quarter
+disks and let $\eta$ decrease to zero.
+
+The bound so far may depend on $k$. Divide $e^{kz}F(z)$
+by $1+\eta z$ and use half-disks instead. The quotient
+vanishes at infinity and has modulus at most $C^2$ on
+the imaginary axis. Letting $\eta$ decrease to zero gives
+$|F(r)|\le C^2e^{-kr}$ for every $r>0$ and every $k$.
+
+Hence $D$ vanishes on $(a,a+1)$. Real analyticity extends
+this to all positive dates and continuity includes zero.
+On an actual coast this conclusion holds at every
+attained date, on either side of the observation.
+
+#### 1.19.7. From one coast to a family
+
+Take a compact set $K$ of launches in the box of
+§1.19.1. Suppose each has $D(t)\ne0$ at **some** positive
+time. The witness may vary with the launch and may be
+outside the interval we are about to inspect.
+
+Fix $T>0$. By §1.19.6, at each point of $K\times[0,T]$
+some derivative of $D$ is nonzero, allowing order zero.
+By §1.19.3 there is a neighbourhood of the launch and
+a relative interval about the date on whose product
+that same derivative stays above some positive number
+in absolute value.
+
+**Keep a finite cover by such products.** Let $N$ be the
+largest order used and $\varepsilon$ the smallest positive
+lower bound. Every launch at every date in the interval
+has some $n\le N$ with $|D^{(n)}|\ge\varepsilon$.
+This gives a finite test for departure from balance.
+The bound alone leaves the sign undetermined.
+
+There is more. In a product using order $n$, any one
+launch has at most $n$ distinct zero dates in the indicated
+interval. Otherwise repeated application of Rolle's theorem
+would give a zero of that derivative inside. For $n=0$
+the interval already has no zeros. Adding the orders
+over the finite cover gives a common bound.
+
+This argument includes zeros at launch and allows
+several zeros to approach one another. It gives neither
+a minimum distance between them nor a numerical value
+for the bound. We still need a reason for every launch
+to have a witness and for the late zeros to stop.
+
+#### 1.19.8. Bound all rows after removing the common decay
+
+Write $Z_j(t)=e^t c_j(t)$. Then
+$$
+ Z_j'=-j^2 Z_j-i e^{-t}(Z_{j-1}+Z_{j+1}).
+$$
+We shall use $|Z_j(t)|\le M=e^2B$ for $j\in\mathbb Z$,
+$t\ge0$. Only a bound
+on the initial rows and boundedness on each compact
+time interval are required.
+
+**Take the supremum on a finite interval first.**
+Fix $T>0$ and set
+$$
+ E(t)=e^{2(1-e^{-t})},\qquad
+ S=\sup_{j\in\mathbb Z,\ 0\le t\le T}\frac{|Z_j(t)|}{E(t)} .
+$$
+Use the integrating factor for the diagonal term.
+The multiplier $e^{-j^2(t-s)}$ from time $s$ to $t$
+is at most one. Consequently
+$$
+ |Z_j(t)|\le B+\int_0^t 2e^{-s} E(s)S\,ds
+       = B+(E(t)-1)S .
+$$
+If $S>B$, division by $E(t)$ gives
+$$
+   \frac{|Z_j(t)|}{E(t)}\le S-\frac{S-B}{E(t)}
+              \le S-\frac{S-B}{e^2}<S.
+$$
+This contradicts the definition of $S$ since the gap
+is uniform. Thus $S\le B$, independently of $T$.
+For two bounded row computations starting together
+the same argument on their difference gives
+$S=0$.
+
+The central equation in particular gives
+$|Z_0'|\le 2Me^{-t}$. This will let us use a reading
+at one date to constrain other dates.
+
+#### 1.19.9. One reading of the recipient
+
+Fix $\delta>0$. A sufficient observation is
+$$
+   |Z_0(s)|^2-4M^2e^{-s}\ \ge\ \delta
+$$
+at any one attained date $s$. With a common $B$ and
+$\delta$ we shall bound the number of zero dates for
+all such coasts together. We do not have to fix $s$.
+
+**Which other dates does this constrain?** Write
+$Y(t)=|Z_0(t)|^2$. By §1.19.8 we have
+$|Y'(t)|\le4M^2e^{-t}$. Integrating between $s$ and $t$
+in either order gives
+$$
+  Y(s)-4M^2e^{-s}\le Y(t)+4M^2e^{-t}.
+$$
+In particular the launch belongs to the family
+$$
+ K=\{c:\ |c_j|\le B\ \text{for all }j,\quad
+       Y(t)+4M^2e^{-t}\ge\delta\ \text{for all }t\ge0\}.
+$$
+Here $Y$ uses the rows of §1.19.2. For each fixed $t$
+the inequality defines a closed subset of the compact
+box by §1.19.3. Their intersection $K$ is compact.
+This is why we keep an inequality at every date after
+using just one observation. A sequence of observation
+dates could itself escape to infinity.
+
+**What does the test detect?** The integrated bound on
+$Z_0'$ makes $Z_0(t)$ Cauchy at infinity. Write $\ell$
+for its limit. Letting either clock tend to infinity in
+the comparison gives
+$$
+       Y(s)-4M^2e^{-s}\le |\ell|^2\le Y(t)+4M^2e^{-t}.
+$$
+Inside the box, membership in $K$ is equivalent to
+$|\ell|^2\ge\delta$. Every smaller positive margin passes
+at all sufficiently late dates. Thus on the continued
+rows some positive margin passes exactly when $\ell\ne0$.
+
+#### 1.19.10. Why the marked effect must turn negative
+
+The central row occurs in the equation for the left
+row. To see what this does to its effect on the
+centre, put
+$$
+ W=-i e^{2t}c_{-1},\quad W'=-(Z_0+Z_{-2}),\quad
+ F=e^{4t}D=[Z_0,W].
+$$
+Differentiation exposes a term of fixed sign,
+$$
+ F'=[Z_0',W]-[Z_0,Z_{-2}]-|Z_0|^2 .
+$$
+By §1.19.8, $|W(t)|\le M(1+2t)$. In the equation for
+$Z_{-2}$ the diagonal coefficient is $-4$ and the input
+has modulus at most $2Me^{-t}$. Thus
+$$
+ |Z_{-2}(t)|\le Me^{-4t}
+       +2M\int_0^t e^{-4(t-s)}e^{-s}\,ds\le Me^{-t}.
+$$
+Using $|Z_0'|\le2Me^{-t}$ gives
+$$
+          F'\le (3+4t)e^{-t}M^2-Y(t).
+$$
+
+**Add up the errors.** We have $F(0)\le M^2$. The first
+term in the last bound integrates to $7M^2$ on the
+positive ray. In $K$ the possible shortfall of $Y$
+below $\delta$ costs at most another $4M^2$ in total.
+Consequently
+$$
+       e^{4t}D(t)\le12M^2-\delta t .
+$$
+Every member has $D<0$ after $T=12M^2/\delta$.
+This supplies both the witness and the end of the search
+in §1.19.7. Take $B>0$, since with $B=0$ the family
+is empty. We now have the bound from a single reading.
+
+#### 1.19.11. What the five rows retain
+
+Take precisely the five rows of §1.17.3 at $\alpha=1$.
+To put this reference in the preceding argument we need
+only one real component. Set
+$$
+ x_j=\Re\big(i^j(Z_j+Z_{-j})/2\big),\qquad j\ge0 .
+$$
+Initially $x_0=1$, $x_1=-1/2$, and the rest vanish.
+The equations are
+$$
+ \begin{aligned}
+ x_0'&=-2e^{-t}x_1,\\
+ x_j'&=-j^2 x_j+e^{-t}(x_{j-1}-x_{j+1})\quad(j\ge1).
+ \end{aligned}
+$$
+In the derivative of $x_0^2+2\sum_{j=1}^n x_j^2$
+the interior products cancel. What remains is
+$$
+      -4\sum_{j=1}^n j^2 x_j^2-4e^{-t}x_n x_{n+1}.
+$$
+If $|x_j|\le C$ on $[0,t]$, this is at most $C^2/n^2$
+by completing the square in $x_n$. Such a bound follows
+from §1.19.8. Integrate, keep just rows zero and two
+and let $n$ grow. Then
+$$
+     x_0^2+2x_2^2\le3/2,\qquad x_0-x_2\le3/2 .
+$$
+The last inequality uses Cauchy–Schwarz with weights
+$1,2$. Since $(e^t x_1)'=x_0-x_2$, we get
+$e^t x_1\le-1/2+3t/2$. Integrating
+$x_0'\ge(1-3t)e^{-2t}$ now gives
+$$
+       \Re Z_0(t)=x_0(t)\ge
+       \tfrac34+\tfrac{1+6t}4e^{-2t}\ge\tfrac34 .
+$$
+
+#### 1.19.12. How much history did we use?
+
+Suppose we have the agreement in §1.19.1. On the given
+interval the actual rows agree with their continuations
+by §1.19.2. The real parts of both central rows are
+real analytic on $(0,\infty)$. Equality on the interval
+therefore gives equality on that whole ray and by
+continuity also at launch. This uses exact agreement,
+however short the interval.
+
+It follows from §1.19.11 that $Y(t)\ge9/16$. Thus all
+these launches lie in $K$ of §1.19.9 with $\delta=9/16$.
+By §1.19.7 and §1.19.10 we have three conclusions with
+the constants fixed before choosing the coast.
+
+- Through $T=12M^2/\delta$, some derivative of $D$ of order
+  at most $N$, including order zero, has absolute value
+  at least $\varepsilon>0$ at each date.
+- At every later date the effect of the left pair
+  is strictly negative.
+- Over the whole coast there are at most $L$ distinct
+  zero dates of this effect.
+
+Each assertion about the flow applies at attained dates.
+We have proved §1.19.1. In particular no larger finite
+stock allowance buys infinite-order balance with this
+recipient. The finite list tells us when we have looked
+far enough to find a nonzero derivative. Its lower
+bound alone gives no direction to the change.
+
+**Keep one test even at late dates.** Choose $N$ and
+$\varepsilon$ for $D$ on $[0,T+1]$ by §1.19.7. Switch to
+$F=e^{4t}D$. If the first
+$N+1$ derivatives of $F$, starting with order zero,
+all have size below $\varepsilon/5^N$, then
+$$
+  D^{(j)}=e^{-4t}(\partial_t-4)^j F
+$$
+has size below $\varepsilon$ for every $j\le N$ by
+the binomial formula. After $T+1$, the estimate of §1.19.10
+gives $F\le-\delta$. The smaller of the two positive margins works
+at all dates. This is a test of the rescaled quantity.
+Multiplying a small measurement by $e^{4t}$ also
+multiplies any error in it.
+
+#### 1.19.13. Keep the stock and let the recipient shrink
+
+Could we have used just the stock? Give all the initial
+vertical rows together **any** positive allowance $B$
+in the weighted sum of §1.18.1. Choose a length $n$ and
+a time $\rho>0$.
+
+There are $n$ increasing dates in $(0,\rho)$ at which
+every list of $n$ strict signs of $D$ occurs under this
+allowance. For that length the recipient can have one
+and the same history across all the lists. The work of the left row
+is negative throughout the observation interval.
+
+**Change the size of the vertical motion alone.** In
+§1.17.9 take the common dates before $\rho$ and one
+launch for each list. Let $A$ bound the stocks of these
+finitely many finite profiles. Choose
+$$
+            0<s<\min(\rho,B/(1+A)).
+$$
+Multiply all vertical launch coefficients by $s$, keeping
+the cosine wind fixed. The row equations are linear in
+the vertical coefficients. By uniqueness the vertical
+rows at every later date are multiplied by $s$ as well.
+
+The stock is multiplied by $s$. The work of the left
+row and its effect on row zero are both multiplied by
+$s^2$. This preserves the strict signs. The recipient
+has $s$ times the five-row history. Its rescaled centre
+still has a nonzero limit by §1.19.11.
+
+Taking alternating lists gives arbitrarily many
+crossings. What we let change with the length was
+the size of the recipient. Having a nonzero limit for
+each coast is weaker than having a common lower bound
+on its magnitude.
+
+#### 1.19.14. Can a moving recipient have zero limit?
+
+Use only launch rows $-1,0,1$. First leave the left row
+empty. Let $A$ and $B$ be the limiting rescaled centres
+for the two launches with $(c_0,c_1)=(1,0),(0,1)$
+respectively. The limits exist by §1.19.9. The vertical
+equations admit complex superposition, with conjugates
+included at the opposite keys. Thus the limit starting
+from $(a,b)$ is $aA+bB$.
+
+Make this limit zero. Now add $w$ at row $-1$ and
+subtract $w$ at row $1$. The two changes are opposite
+under reflection, so the whole central history stays
+fixed by §1.17.5. Try both signs of the edit.
+
+- If $B\ne0$, use $(a,b)=(1,-A/B)$. Taking $w=i$ or
+  $w=-i$ gives $D(0)=1$ or $-1$.
+- If $B=0$, use $(a,b)=(0,1)$. Then $c_0'(0)=-i$.
+  Taking $w=1$ or $w=-1$ gives $D(0)=0$ and
+  $D'(0)=\Re(\overline{-i}(-iw))=1$ or $-1$.
+
+In either case these two global coasts have the same
+recipient, nonzero at all sufficiently small positive
+dates, and opposite strict effects there. Both have
+$\ell=0$. The sign we have changed is the effect of the
+marked pair. We have imposed no work condition on it.
+
+At zero limit no reading can pass the test of §1.19.9.
+Can the marked effect stay **identically** zero while
+the recipient moves? By §1.19.6 it would suffice to
+achieve balance to every order at just one date.
+
+#### 1.19.15. Five observations on three launch rows
+
+We can settle this for every launch supported on
+$-1,0,1$. Allow arbitrary complex entries there and set
+$$
+ a=c_0,\qquad b=-i(c_{-1}+c_1),\qquad w=-i c_{-1}.
+$$
+Here $a$ is the recipient's initial velocity, $b$ its
+total vertical input from the two neighbours and $w$
+the part from the left. Only $a,b$ enter the central
+history by §1.17.5. What can we recover by observing
+$D$ alone?
+
+**Keep every row created after launch.** To compute
+$d_n=D^{(n)}(0)$, use the recurrence of §1.19.4 with
+$L_{0,\mu,j}=c_j$ at zero. In the product rule this gives
+$$
+ d_n=\sum_{k=0}^n \binom{n}{k}
+      [L_{k,-1,0},-iL_{n-k,0,-1}] .
+$$
+Only the order-zero entries outside the three launch
+rows are set to zero. Substitution gives
+$$
+\begin{pmatrix}d_0\\d_1\\d_2\\d_3\\d_4\end{pmatrix}
+=
+\begin{pmatrix}
+0&0&1&0&0\\
+-1&0&-4&0&1\\
+8&-3&13&0&-10\\
+-39&44&-14&-3&70\\
+64&-396&-288&68&-360
+\end{pmatrix}
+\begin{pmatrix}|a|^2\\{[a,b]}\\{[a,w]}\\|b|^2\\{[b,w]}\end{pmatrix}.
+$$
+For example the first two entries are $[a,w]$ and
+$[b,w]-4[a,w]-|a|^2$. The final term in the second
+entry comes from the centre acting back on the left.
+
+Elimination gives a unique value for each of the five
+real products. A common phase of $a,b,w$ is
+invisible to these observations.
+
+#### 1.19.16. When the first four readings vanish
+
+Combine the equations in §1.19.15 to remove every
+term containing $w$. This gives
+$$
+ \begin{aligned}
+  6648d_0+4780d_1+1276d_2&+150d_3+7d_4\\
+       &=26(|a|^2+|b|^2).
+ \end{aligned}
+$$
+Every weight on the left is positive. At least one
+reading is therefore at least
+$26(|a|^2+|b|^2)/12861$.
+
+If $a=b=0$, the two outer launch entries are opposite
+and the central history is zero by §1.17.5. Thus if
+the recipient moves at **any** date, at least one of
+the five readings is strictly positive. In particular
+the effect cannot stay identically zero. This holds
+also for the zero limits of §1.19.14. A positive
+derivative somewhere in the list does not say which
+sign of the effect occurs first.
+
+**Can we stop one order earlier?** Take
+$$
+       a=1,\qquad b=-2/3+i/3,\qquad w=3i .
+$$
+Then $[a,b]=-2/3$, $[a,w]=0$, $|b|^2=5/9$ and
+$[b,w]=1$. The five readings are
+$$
+                 0,\quad 0,\quad 0,\quad 0,\quad 52/9 .
+$$
+The first four agree with complete silence.
+
+With more launch rows, the reflected sums still feed
+the recipient. Can the successive derivatives of the
+marked effect always recover the squared magnitudes
+of those sums?
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
@@ -7256,6 +7856,65 @@ point either way.
 In the last trial `surface` is within $10^{-12}$ of zero.
 One tick later `next` is about $+0.00636$ m/s.
 
+### 2.6. A current one cell away
+
+Start both layers of a strip of water moving along the
+long side of the pool. One row over, three stations are
+at rest. The two outside stations are twelve columns
+in from the ends of the current. What will they feel
+first? In the console of
+[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+look at the last three ticks.
+
+~~~
+var arrival = freeboard.toys.arrival
+console.table(arrival(12).history.slice(-3))
+~~~
+
+`neighbour` measures the current beside the left
+station. The entries `left`, `right` and `middle` give
+signed mean velocities across the current. `leftX` looks
+along it. All four readings at the stations remain
+zero through tick eleven. On tick twelve the two
+outside stations move across the current in opposite
+directions. The middle one is still at rest.
+
+**Why wait?** Beside a uniform stretch the water is
+level. The pressures balance and neither layer crosses
+from one row to the next. In this run each tick takes
+one sweep along the pool and one across it. Each sweep
+along the pool lets a change at either end reach one
+column farther in. Move the two stations a column
+closer to those ends, keeping the current fixed.
+
+~~~
+console.table(arrival(11).history.slice(-3))
+~~~
+
+On tick eleven `leftX` changes while `left` stays zero.
+This tick sweeps across the pool first. In the last
+sweep water passes to the left through the outer face
+of each station, in both layers. The right station
+receives water already moving across the current.
+The left station sends out its own water. It can lose
+depth while keeping both transverse velocities zero.
+On tick twelve `left` is negative.
+
+**Change only the clock.** Return to distance twelve.
+
+~~~
+console.table(arrival.clocks())
+~~~
+
+From 120 to 960 ticks per second, the first nonzero
+reading at the left station stays on tick twelve. Its
+time falls from 0.100 to 0.0125 seconds. At the fastest
+clock this reading is about $-10^{-16}$ m/s, small
+enough to worry about rounding. Wait instead for a
+speed across the current of at least 1 mm/s.
+`thresholdSeconds` falls from 0.150 to about 0.128.
+Which wait would we notice in the pool?
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -7299,13 +7958,15 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
 WebGL 2. The first command below checks the browser formulas
 against the library. With Node 24, the others repeat the
-stroke, hoop and worn tile measurements.
+stroke, hoop, worn tile, two taps and current measurements.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
 node examples/freeboard/check.mjs
 node examples/freeboard/hoop.mjs
 node examples/freeboard/scuff.mjs
+node examples/freeboard/decision.mjs
+node examples/freeboard/arrival.mjs
 ~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
@@ -7341,6 +8002,6 @@ connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.1–4.
+supply the numerical examples in §§2.1–6.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.
