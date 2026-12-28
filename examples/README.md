@@ -81,3 +81,28 @@ agree at every initial refinement depth. Their first refinement starts
 by growing in one and shrinking in the other. The [calculation](../docs/brocot.md)
 also varies how many interactions it takes for a hidden sign to change
 the power of a single Fourier mode.
+
+## How much can one marked effect recover?
+
+Run `python3 -B examples/contact.py`. It builds the matrix of §1.19.15
+and repeats the experiment with more vertical launch rows in the same
+cosine wind. At width $m$ the initial rows have $|j|\le m$. The recurrence
+includes the rows reached after launch.
+
+Write $r_j=(-i)^{|j|}c_j$ and take $r_0$, the $m$ sums $r_{-j}+r_j$
+and the $m$ left entries $r_{-j}$ as launch coordinates. The central
+row only sees the first $m+1$ coordinates. In derivatives of the effect
+$[r_0,e^{-t}r_{-1}]$, each real product therefore includes at least
+one of these. Count each unordered pair once, including squares.
+This gives $(m+1)(3m+2)/2$ columns.
+
+Use that many consecutive derivatives starting at order zero. The
+script checks for a pivot in every column and solves for a combination
+giving the squared magnitude of the initial centre plus the squared
+magnitudes of all the reflected sums. Each printed sign is the sign
+of one weight, in order of differentiation.
+
+[The three-row calculation](../APulso/ThreeRows.lean) is proved in
+the library. For widths 2 through 5 these are experiments with rational
+numbers. In particular at width 4 the weights are all negative. Can the
+matrix lose rank at a larger width?
