@@ -6001,6 +6001,10 @@ Can two strokes put water over the rim when either stroke alone
 leaves the deck dry? Try the second stroke a little earlier or
 later. **Reset** gives you still water for each attempt.
 
+Near the ladder a hairline crack marks the glaze of the far wall.
+The wall stays sealed. A scuff on the floor below it changes the
+local mixing in every trial (§2.4).
+
 **Keep the strokes and change the wait.** Open
 [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
 and use the browser console. This replay starts from rest.
@@ -6153,11 +6157,9 @@ The return stroke follows the middle of the pool. At two points
 equally far to either side, should the water be moving equally
 fast in opposite directions along the far wall?
 
-There is a hairline in the glaze on the far wall and a scuff on
-the floor beside it. The wall stays sealed and the floor stays
-level. We model the scuff by letting the two contributions from
-§2.3 decay 10% faster over one square about 5 cm across. The
-change acts at every mixing step.
+Over the scuff in §2.1 the two contributions from §2.3 decay
+10% faster at every mixing step. The worn square is about
+5 cm across. The floor stays level.
 
 **Repeat the stroke.** In the console of
 [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
