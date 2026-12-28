@@ -33,7 +33,7 @@ python3 -B examples/nine_rows.py
 python3 -B examples/vanishing_minors.py
 ~~~
 
-The general implications in §§1.19.18–23 are in Lean. The counts in
+The general implications in §§1.19.18–24 are in Lean. The counts in
 this table use additional finite calculations outside Lean. They concern
 exact derivatives. They give no sampling or noise guarantee for video.
 
@@ -54,7 +54,10 @@ Two launches agree for $N$ readings if the difference $G$ of their
 tables is in $\ker H_N$. [Mixing the launches](../APulso/AbsentProduct.lean)
 turns any example with $G_{00}\ne0$ into one with centre values
 one and zero. The common record can change. The construction allows
-arbitrary sizes in the other rows.
+arbitrary sizes in the other rows. In this form the [first row of
+the difference](../APulso/UnitDifference.lean) gives the real part
+of every coordinate of the unit launch. What remains must be a sum
+of three products with signs $+,-,-$.
 
 For an upper bound it suffices to rule out all nonzero elements of
 $\ker H_N$ of rank at most four, by [the difference test](../APulso/ProductRecovery.lean).

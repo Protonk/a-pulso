@@ -1421,7 +1421,18 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.absence_iff
 #check APulso.Interference.Cosine.Profile.Products.test_profiles
 
--- §1.19.23. Why count in eights?
+-- §1.19.23. Read one component from the difference
+#check APulso.Interference.Cosine.Profile.Products.unit_first_row
+#check APulso.Interference.Cosine.Profile.Products.UnitDifference
+#check APulso.Interference.Cosine.Profile.Products.unit_iff
+#check APulso.Interference.Cosine.Profile.Products.unit_small
+#check APulso.Interference.Cosine.Profile.Products.centre_ambiguity_iff
+#check APulso.Interference.Cosine.Profile.Products.unit_test_iff
+#check APulso.Interference.Cosine.Profile.Products.unitDirections
+#check APulso.Interference.Cosine.Profile.Products.compact_directions
+#check APulso.Interference.Cosine.Profile.Products.directions_iff
+
+-- §1.19.24. Why count in eights?
 #check APulso.Interference.Cosine.Profile.Products.rebuild
 #check APulso.Interference.Cosine.Profile.Products.four_unique
 #check APulso.Interference.Cosine.Profile.Products.kept_unique

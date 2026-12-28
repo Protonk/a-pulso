@@ -83,6 +83,7 @@ import APulso.TurnCost
 import APulso.TracerPair
 import APulso.Uniform
 import APulso.UniformTests
+import APulso.UnitDifference
 import APulso.VerticalReplay
 import APulso.WarningCoast
 import APulso.WhichWay

@@ -7849,7 +7849,54 @@ $$
 Hence all the products agree, including the comparisons
 at two dates in §1.19.20.
 
-#### 1.19.23. Why count in eights?
+#### 1.19.23. Read one component from the difference
+
+Try to hide a unit centre opposite an empty one.
+Write $K=P(u)-P(v)$, with $u_0=1$ and $v_0=0$.
+Suppose someone proposes $K$ as an explanation of
+a failure to distinguish these centres. How do we
+tell whether two launches can supply it?
+
+**The first row forces a choice.** We must have
+$K_{00}=1$ and $K_{0j}=[1,u_j]=\operatorname{Re}u_j$
+for every $j$. Remove that component from the products.
+The exact remaining test is to find three real lists
+$x,y,z$, all zero at index zero, with
+$$
+         K_{ij}-K_{0i}K_{0j}=x_i x_j-y_i y_j-z_i z_j .
+$$
+Indeed $x$ is the imaginary part of $u$, and $y,z$
+are the two parts of $v$. Conversely, given $K_{00}=1$
+and such lists, set
+$$
+               u_j=K_{0j}+\mathrm i x_j,\qquad
+               v_j=y_j+\mathrm i z_j .
+$$
+These launches give $K$ entry by entry. Every four
+by four minor of the remainder must vanish since it
+factors through three real coordinates. The signs in
+the displayed test still matter.
+
+Let $\mathcal K$ consist of the tables that pass the
+exact test, including $K_{00}=1$. The readings can
+miss a difference in centre size exactly when some
+$K\in\mathcal K$ satisfies $H_N K=0$, by §1.19.21.
+
+**For stability keep the limits.** Take the closure
+$\mathcal D$ of the set of $K/\|K\|$ for
+$K\in\mathcal K$. It is compact on the unit sphere.
+The uniform estimate for the whole table holds for
+some $\eta>0$ exactly when
+$$
+                       \mathcal D\cap\ker H_N=\varnothing .
+$$
+Indeed, a positive bound on $\|H_N K\|/\|K\|$ passes
+to these limits by continuity. In the other direction
+compactness gives a positive lower bound, and
+§1.19.21 carries it to every pair. A limit direction
+need not retain the unit value at the centre.
+
+#### 1.19.24. Why count in eights?
 
 Two more launch rows, one on either side of the centre,
 add one sum and one left entry. How many more numbers
