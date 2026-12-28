@@ -48,6 +48,7 @@ import APulso.IndependentOrders
 import APulso.InfiniteMoment
 import APulso.KickFamily
 import APulso.KickRank
+import APulso.KickWindow
 import APulso.KickWitness
 import APulso.LateClock
 import APulso.LateDomain

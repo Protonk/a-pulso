@@ -2,7 +2,7 @@
 
 Adam (adam@adampunk.com)
 
-**Abstract.** We prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Section 1 contains the statement of the problem and its proof. Section 2 describes our mathematical library and experimental apparatus. Section 3 describes our methods and gives instructions for replicating the work. Recently announced results for the forced equations and other related work are discussed in Section 4.
+**Abstract.** We prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Section 1 contains the statement of the problem and its proof. Section 2 introduces our mathematical library and experimental apparatus. Section 3 describes our methods and gives instructions for replicating the work. Section 4 discusses OpenAI’s September 2026 announcement of finite-time blow-up with forcing, Alpöge and Buckmaster’s November 2026 announcement of blow-up without forcing, and related work.
 
 > “Back and forth. Back and forth. Tidal wave!”\
 > \- Calvin, experimenting on boundary conditions.\
@@ -8653,6 +8653,22 @@ freely along $i w_0$. If the entire kick lies on
 one line, any list perpendicular to that line
 entry by entry passes.
 
+**Can we use the test without observing tables?**
+Suppose the sufficient test of §1.19.19 holds for
+some number $M$ of readings. Write $C$ for the
+table with entries $[w_k,d_j]+[d_k,w_j]$. This is
+exactly the change in the table difference.
+If the comparison of signed effects is unchanged
+on $0\le t<T$ for any $T>0$, taking successive
+right derivatives there gives $H_M C=0$. Now
+$$
+                 2C=P(d+w)-P(d-w).
+$$
+Both lists on the right are allowed launches. Thus
+§1.19.19 gives $C=0$. Conversely $C=0$ preserves the
+comparison at every date by §1.19.38. Agreement on
+an arbitrarily short initial interval suffices.
+
 #### 1.19.40. How much absolute history must we keep?
 
 At a fixed width, suppose we want to tell whether
@@ -8710,7 +8726,10 @@ differences. Suppose $P(u+w)\ne P(u)$ and the record
 at $u$ survives. Then all six launches share it, since
 each table changes by $P(u+w)-P(u)$. Moving one
 centre from empty to occupied meets both
-nonvanishing conditions.
+nonvanishing conditions. Under the test in §1.19.39
+we can check preservation of table differences on
+the signed effects alone. The number $M$ used for
+that test may exceed the shared record length $N$.
 
 **Some nonzero table with symmetric front and rank
 at most two is killed by $H_N$.** It can therefore

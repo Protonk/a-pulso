@@ -533,6 +533,15 @@ two](../APulso/SharedKick.lean) if the kick changes a centre square.
 The [28-reading test](#two-earlier-rank-tests) rules this out.
 Thus the longest shared record has length **at least 11 and at most
 27** at width five under these conditions. The length bounds use
-finite computations outside Lean. The upper bound assumes preservation
-of table differences, a sufficient condition for preserving the
-comparisons.
+finite computations outside Lean. The same bounds hold if we only require
+the differences of the signed effects to be preserved on any
+positive interval starting at launch.
+
+Indeed let $d$ be the difference of two starting lists. The change
+$C$ in their table difference under the common kick satisfies
+$2C=P(d+w)-P(d-w)$. Unchanged comparisons give $H_{38} C=0$ by
+right differentiation, however short the interval. The
+[38-reading test](eleven_rows.md#eleven-rows-38-readings) then
+forces $C=0$. This [implication](../APulso/KickWindow.lean)
+uses 38 readings of a **difference**. The bound of 27 concerns
+the length of a shared **absolute** record.

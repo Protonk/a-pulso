@@ -1569,6 +1569,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.commonKick_iff
 #check APulso.Interference.Cosine.Profile.Products.cross_iff_residual
 #check APulso.Interference.Cosine.Profile.Products.cross_iff_turn
+#check APulso.Interference.Cosine.Profile.Products.CompareOn.records
+#check APulso.Interference.Cosine.Profile.Products.cross_of_readings
+#check APulso.Interference.Cosine.Profile.Products.compareOn_iff
 
 -- §1.19.40. How much absolute history must we keep?
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.shift
