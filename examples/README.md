@@ -111,3 +111,10 @@ At width four, [nine rows](nine_rows.md) asks which of the remaining
 ambiguities can be supplied by two launches. Run `python3 -B examples/nine_rows.py`
 for the two matrix tests and `python3 -B examples/restore_products.py`
 to reconstruct a table with five readings withheld.
+
+At width five, [eleven rows](eleven_rows.md) asks whether the initial
+centre could have been empty. Compare `python3 -B examples/empty_centre.py 5`
+with `python3 -B examples/vanishing_minors.py` (NumPy).
+The first finds an ambiguity after 37 readings. The second eliminates
+all ambiguity about the products after 38. Omit the width argument in
+the first command to run through width eight.
