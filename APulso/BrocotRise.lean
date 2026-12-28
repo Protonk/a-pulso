@@ -140,11 +140,12 @@ theorem last_large (stop : PeriodicIVP.flow.limit a = some H)
   unfold start at impossible
   linarith
 
-private theorem low_visit (hb : 0 ≤ b) (bt : b ≤ t)
+theorem low_visit (hb : 0 ≤ b) (bt : b ≤ t)
     (live : t ∈ (flowPrefix a).attained) (wide : 1/4 ≤ (N:ℝ) * (t-b))
+    (δ : ℝ) (hδ : 0 < δ)
     (cheap : 2*(t-b) + energy (PeriodicIVP.flow.value a b) -
-      energy (PeriodicIVP.flow.value a t) < 1/65536) :
-    ∃ s ∈ Icc b t, slopeSize (PeriodicIVP.flow.value a s) < (N:ℝ)/32768 := by
+      energy (PeriodicIVP.flow.value a t) < δ/2) :
+    ∃ s ∈ Icc b t, slopeSize (PeriodicIVP.flow.value a s) < (N:ℝ)*δ := by
   by_contra! all
   have c := ((sobolev_path _ a (by decide : 1 ≤ 3) live.1 live.2).pow 2).mono
     (Icc_subset_Icc_left hb)
@@ -154,7 +155,7 @@ private theorem low_visit (hb : 0 ≤ b) (bt : b ≤ t)
   simp only [Pi.pow_apply] at lower
   have bal := FlowEnergy.balance a hb bt live.2
   unfold energy at cheap
-  linarith only [lower,bal,wide,cheap,bt]
+  linarith only [lower,bal,mul_le_mul_of_nonneg_right wide hδ.le,cheap,bt]
 
 /-- Stop the observation at the first crossing after the low visit.
 This keeps the squared slope at the witness below the test level. -/
@@ -172,8 +173,8 @@ theorem late_rise_below (stop : PeriodicIVP.flow.limit a = some H)
   obtain ⟨lt,last,wide⟩ := span H hn
   have live := past (show start H n ∈ Ico 0 H from ⟨h0.trans lt.le,last⟩)
   have big := last_large stop (by omega : 0 < n) live.1
-  obtain ⟨b,hb,small⟩ := low_visit h0 lt.le live wide
-    (p _ ⟨le_rfl,lt.trans last⟩ _ ⟨lt.le,last⟩)
+  obtain ⟨b,hb,small⟩ := low_visit h0 lt.le live wide (1/32768) (by norm_num)
+    (by linarith only [p _ ⟨le_rfl,lt.trans last⟩ _ ⟨lt.le,last⟩])
   let Y := fun t => slopeSize (PeriodicIVP.flow.value a t)
   have c : ContinuousOn Y (Icc b (start H n)) :=
     ((sobolev_path _ a (by decide : 1 ≤ 3) live.1 live.2).pow 2).mono
