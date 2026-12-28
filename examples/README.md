@@ -133,4 +133,5 @@ to share a single record. Run `python3 -B examples/common_kick.py`.
 through three derivatives, then interrupts one horizontal wave in two ways.
 Run `python3 -B examples/relay.py`.
 With both transports restored, [follow the two changes](relay.md#does-the-comparison-turn-while-the-wave-is-growing)
-as they exchange order. Run `python3 -B examples/relay_turn.py` (NumPy).
+as they exchange order, then [follow the wave past its peak](relay.md#follow-the-wave-past-its-peak).
+Run `python3 -B examples/relay_turn.py` (NumPy).

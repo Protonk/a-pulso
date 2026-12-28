@@ -100,3 +100,43 @@ tabulated $\Delta$ for the full flow would give two distinct
 returns to privacy by continuity. A positive lower bound on $S$
 throughout both intervals would show that the wave is still visible
 at each return. The experiment supplies neither bound.
+
+## Follow the wave past its peak
+
+Continue the same run through $t=0.24$. At every step read three
+quantities from the right-hand side of the equations.
+
+* $S'$ is the rate of the measured wave. Its net supply from other
+  rows is $S'+4S$ since diffusion contributes $-4S$.
+* In the vertical equation at $p$, the pair $\pm A$ contributes
+  $L_\alpha=i(a F_{p-A}+\bar a F_{p+A})$ to $F'_p$. The column
+  labelled “via $p$” takes $\Re(\bar F_q(-ih L_\alpha))$ in the same
+  four-launch combination as $\Delta$.
+* $\Delta'$ uses the whole product rule for $D_\alpha$. The difference
+  from the preceding column includes changes at $q$, changes in $h$
+  and all other terms at $p$. The wave can affect these too. No row
+  is switched off.
+
+| Time | $S'$ | Via $p$ | Rest | $\Delta'$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.075 | +46.090 | +1.924 | −0.122 | +1.802 |
+| 0.154 | +8.444 | +1.127 | −2.176 | −1.049 |
+| 0.180 | −1.940 | +0.292 | −0.884 | −0.592 |
+| 0.200 | −7.757 | −0.005 | −0.187 | −0.192 |
+| 0.240 | −14.358 | −0.133 | +0.360 | +0.228 |
+
+Near the first two reversals the wave is growing and its direct
+contribution through $p$ is positive both times. The rest outweighs
+it the second time.
+
+From $0.16$ through $0.24$ the sampled $\Delta$ stays negative.
+A negative rate widens the gap. On the finest grid the first
+negative $S'$ occurs at $0.17450$, the first negative contribution
+via $p$ at $0.19950$, and the first positive $\Delta'$ at $0.21250$
+within that interval. The five runs agree on the order. These are
+sample times in a numerical experiment.
+
+[Section 1.19.50](../APulso/RelayBalanceLaw.lean) gives a separate
+exact test. It starts with $A$ occupied and varies the vertical
+input at $p+A=(3,-1)$. This fixes the whole horizontal motion while
+allowing either sign for the initial rate of the comparison.
