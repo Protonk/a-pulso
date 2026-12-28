@@ -16,28 +16,36 @@ private theorem init (j : ℤ) : initial p.state j = p.c j := by
   rw [← trace_start]
   exact p.start j
 
-theorem scale_row (j : ℤ) (ht : 0 ≤ t) :
-    (p.scale s).z j t = s * p.z j t := by
-  let y := ComplexCoast.path (initial p.state)
-  let x := fun i u => (s:ℂ) * y i u
-  have h : Chain y 1 1 2 t := ComplexCoast.chain (initial_bound p.state) t ht
+/-- Superpose two vertical profiles, leaving the wind untouched. -/
+theorem combine_row {p q r : Profile} (a b : ℂ) (eq : ∀ i, r.c i = a * p.c i + b * q.c i)
+    (j : ℤ) (ht : 0 ≤ t) : r.z j t = a * p.z j t + b * q.z j t := by
+  let y (v : Profile) := ComplexCoast.path (initial v.state)
+  let x := fun i u => a * y p i u + b * y q i u
+  have h (v) : Chain (y v) 1 1 2 t := ComplexCoast.chain (initial_bound v.state) t ht
   have law : Chain x 1 1 2 t := by
-    refine ⟨fun i => (h.cont i).const_mul _,?_⟩
-    intro i r hr
-    apply ((h.law i r hr).const_mul (s:ℂ)).congr_deriv
+    refine ⟨fun i => (((h p).cont i).const_mul a).add (((h q).cont i).const_mul b),?_⟩
+    intro i u hu
+    apply ((((h p).law i u hu).const_mul a).add (((h q).law i u hu).const_mul b)).congr_deriv
     simp only [x,Complex.real_smul]
     ring
-  have cap (i) (r) (hr : r ∈ Icc 0 t) :
-      ‖x i r‖ ≤ ‖(s:ℂ)‖ * (wiener p.state.val * Real.exp (2*t)) := by
-    unfold x
-    rw [norm_mul]
-    exact mul_le_mul_of_nonneg_left (ComplexCoast.box (initial_bound p.state) i hr)
-      (norm_nonneg _)
-  have start (i) : x i 0 = initial (p.scale s).state i := by
-    simp [x,y,ComplexCoast.path,ComplexCoast.initial,init,scale]
+  let M (v : Profile) := wiener v.state.val * Real.exp (2*t)
+  have cap (i) (u) (hu : u ∈ Icc 0 t) :
+      ‖x i u‖ ≤ ‖a‖ * M p + ‖b‖ * M q := by
+    apply (norm_add_le ..).trans
+    rw [norm_mul,norm_mul]
+    exact add_le_add
+      (mul_le_mul_of_nonneg_left (ComplexCoast.box (initial_bound p.state) i hu) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_left (ComplexCoast.box (initial_bound q.state) i hu) (norm_nonneg _))
+  have start (i) : x i 0 = initial r.state i := by
+    simpa [x,y,ComplexCoast.path,ComplexCoast.initial,init] using (eq i).symm
   unfold z
-  rw [(p.scale s).gap.trace_path ((p.scale s).live ht),p.gap.trace_path (p.live ht)]
+  rw [r.gap.trace_path (r.live ht),p.gap.trace_path (p.live ht),q.gap.trace_path (q.live ht)]
   exact (ComplexCoast.matches_chain law ht cap start j).symm
+
+theorem scale_row (j : ℤ) (ht : 0 ≤ t) :
+    (p.scale s).z j t = s * p.z j t := by
+  simpa using combine_row (p := p) (q := p) (r := p.scale s) 0 (s:ℂ)
+    (fun _ => by simp [scale]) j ht
 
 private theorem component (ht : 0 ≤ t) (j : ℤ) :
     ((p.scale s).coast t).val (V j) 2 = s * (p.coast t).val (V j) 2 := by

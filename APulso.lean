@@ -7,7 +7,6 @@ import APulso.Certificates
 import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
-import APulso.ContactLimit
 import APulso.CrossingCoast
 import APulso.DateIdentification
 import APulso.DateScale
@@ -66,7 +65,6 @@ import APulso.ShearSigns
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
-import APulso.SmallSigns
 import APulso.TailRise
 import APulso.Terminal
 import APulso.ThreadHistory
@@ -79,6 +77,7 @@ import APulso.TurnCost
 import APulso.TracerPair
 import APulso.Uniform
 import APulso.UniformTests
+import APulso.VanishingCentre
 import APulso.VerticalReplay
 import APulso.WarningCoast
 import APulso.WhichWay
