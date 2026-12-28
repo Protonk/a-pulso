@@ -20,6 +20,11 @@ theorem weight_sq (j : ℤ) : weight j ^ 2 = (1 + (j:ℝ)^2)^5 := by
 
 theorem weight_neg (j : ℤ) : weight (-j) = weight j := by simp [weight]
 
+theorem third_weight : 5 * weight 2 ≤ weight 3 := by
+  have nn := weight_pos 3
+  nlinarith [show (5 * weight 2)^2 ≤ weight 3^2 by
+    rw [mul_pow,weight_sq,weight_sq]; norm_num]
+
 theorem Profile.stock_iff (p : Profile) (M : ℝ) :
     Stock p.c M ↔ p.size weight ≤ M := by
   refine ⟨fun h => h _,fun h S => ?_⟩

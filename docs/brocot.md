@@ -397,7 +397,28 @@ above six throughout the interval. [Losing help](../APulso/HelpLoss.lean)
 requires a sufficiently negative pairing of the recipient with
 the rate of change of the removed input.
 
-What if we fix the central history and a common bound on the
-weighted initial sum before choosing the number of turns?
+## A decision without its direction
+
+Keep the shear. The central value and its first two right derivatives
+are $1,4i,-5-10i$. Suppose the left pair has zero effect $D$ at launch,
+its work is at most $-4$ and its removal does not lengthen the input.
+Under [one stock bound](../APulso/DecisionStock.lean),
+$\sum_j (1+j^2)^{5/2}|c_j|\le20\cdot 5^{5/2}$,
+[the coast](../APulso/DecisionCoast.lean) satisfies
+$2D''(0)+15D'(0)\le-1/4$. A donor helps just after launch exactly
+when $D'(0)>0$. [Two launches](../APulso/DecisionExamples.lean)
+give opposite answers with identical central velocity histories and
+the same magnitude at every initial key.
+
+[One short interval](../APulso/ContactWindow.lean) works for all
+these coasts. Once $D$ is nonpositive at a positive date, it keeps
+falling there. [Choose any sufficiently early date](../APulso/DecisionDate.lean).
+It can be the sole crossing in the interval. The observations do
+not fix the date.
+
+For a larger finite allowance, the [compactness argument](../APulso/StockCompact.lean)
+reduces failure of a uniform finite test on a closed class of sequences
+to one sequence with every launch derivative zero. The step from
+those data to silence at positive times remains open here.
 
 Run `lake build APulso` to check the linked Lean modules.

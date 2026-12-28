@@ -91,6 +91,20 @@ theorem choice_norm (k : Lattice) : ‖(choice x).state.val k‖ = ‖(choice (-
   interval_cases j <;> norm_num [a,b,c,d,e,f,g,i,l,r,Complex.sq_norm,Complex.normSq_apply,
     Complex.mul_re,Complex.mul_im]
 
+theorem five_stock (p : Profile) (width : p.width = 2) (left : ‖p.c (-1)‖ = 2)
+    (centre : p.c 0 = 1) :
+    Stock p.c (20 * weight 2) ↔
+    weight 2 * (‖p.c (-2)‖ + ‖p.c 2‖) + weight 1 * (2 + ‖p.c 1‖) + weight 0 ≤
+      20 * weight 2 := by
+  rw [stock_iff,size,width]
+  norm_num only [Nat.cast_ofNat]
+  rw [show Finset.Icc (-2:ℤ) 2 = {-2,-1,0,1,2} by decide]
+  simp only [Finset.sum_insert (by decide : (-2:ℤ) ∉ ({-1,0,1,2} : Finset ℤ)),
+    Finset.sum_insert (by decide : (-1:ℤ) ∉ ({0,1,2} : Finset ℤ)),
+    Finset.sum_insert (by decide : (0:ℤ) ∉ ({1,2} : Finset ℤ)),
+    Finset.sum_pair (by decide : (1:ℤ) ≠ 2),weight_neg,left,centre,norm_one,mul_one]
+  ring_nf
+
 private theorem inner_cost : 5 * weight 1 + weight 0 ≤ weight 2 := by
   have w : weight 0 ≤ weight 1 := by
     apply (sq_le_sq₀ (weight_pos _).le (weight_pos _).le).mp
@@ -120,14 +134,7 @@ theorem choice_stock (hx : |x| ≤ 15/2) :
     rw [d,Complex.sq_norm]
     norm_num [Complex.normSq_apply]
   have width : (choice x).width = 2 := rfl
-  rw [stock_iff,size,width]
-  norm_num only [Nat.cast_ofNat]
-  rw [show Finset.Icc (-2:ℤ) 2 = {-2,-1,0,1,2} by decide]
-  simp only [Finset.sum_insert (by decide : (-2:ℤ) ∉ ({-1,0,1,2} : Finset ℤ)),
-    Finset.sum_insert (by decide : (-1:ℤ) ∉ ({0,1,2} : Finset ℤ)),
-    Finset.sum_insert (by decide : (0:ℤ) ∉ ({1,2} : Finset ℤ)),
-    Finset.sum_pair (by decide : (1:ℤ) ≠ 2),weight_neg,b,c,norm_neg,norm_one,
-    Complex.norm_ofNat,mul_one]
+  rw [five_stock _ width (by rw [b]; norm_num) c]
   linarith only [inner_cost,mul_le_mul_of_nonneg_left left (weight_pos 2).le,
     mul_le_mul_of_nonneg_left right (weight_pos 2).le,
     mul_le_mul_of_nonneg_left one (weight_pos 1).le]
@@ -225,6 +232,82 @@ theorem choice_twins :
     fun t ht => (choice_film _ t ht).trans (choice_film _ t ht).symm,?_⟩
   filter_upwards [choice_opening _ a,choice_opening _ b] with t l r
   exact ⟨l.2.2.2.1.mpr (by norm_num),fun n => (by norm_num : ¬(15:ℝ)/2<7) (r.2.2.2.1.mp n)⟩
+
+/-- A larger allowance can hide the decision through the second
+derivative without changing the central history or either work rate. -/
+def delayed := (core 1).edit 3 (-9*I)
+
+theorem delayed_same :
+    delayed.Agrees 1 ∧
+    (∀ t, 0 ≤ t → (delayed.coast t).val (V 0) = ((core 1).coast t).val (V 0)) :=
+  ⟨core_agrees.edit (by decide : 2 < 3) _,(core 1).edit_film 3 _⟩
+
+theorem delayed_orders :
+    delayed.order 0 0 = 0 ∧ delayed.order 1 0 = 0 ∧ delayed.order 2 0 = 0 ∧
+    delayed.order 3 0 = -67 := by
+  refine ⟨delayed_same.1.quiet.1,delayed_same.1.quiet.2,?_,?_⟩
+  · simpa [delayed,Complex.mul_im] using outer_pair 1 (-9*I)
+  norm_num [order,terms_zero,terms_succ,layer_step,layer_zero,delayed,edit,core,
+    Complex.mul_re,Complex.mul_im]
+
+theorem delayed_stock : ¬ Stock delayed.c (20 * weight 2) := by
+  intro paid
+  have s := paid {-3}
+  norm_num [delayed,edit,core,weight_neg] at s
+  linarith [third_weight,weight_pos 2]
+
+/-- Keep the allowance and reverse the sign of the erasure gap.
+In this case two derivatives also fail to detect departure. -/
+def longer_input := ((core 1).edit 1 4).edit 2 (-16 - 33/8*I)
+
+theorem longer_film (t : ℝ) (ht : 0 ≤ t) :
+    (longer_input.coast t).val (V 0) = ((core 1).coast t).val (V 0) :=
+  (((core 1).edit 1 4).edit_film 2 _ t ht).trans ((core 1).edit_film 1 _ t ht)
+
+theorem longer_rows :
+    longer_input.c (-2) = -9 - 17/8*I ∧ longer_input.c (-1) = 2 ∧
+    longer_input.c 0 = 1 ∧ longer_input.c 1 = -6+I ∧ longer_input.c 2 = 9 - 31/8*I := by
+  norm_num [longer_input,edit,core]
+  split_ands <;> ring
+
+theorem longer_stock : Stock longer_input.c (20 * weight 2) := by
+  obtain ⟨a,b,c,d,e⟩ := longer_rows
+  rw [five_stock _ rfl (by rw [b]; norm_num) c]
+  have left : ‖longer_input.c (-2)‖ ≤ 37/4 := by
+    apply (sq_le_sq₀ (norm_nonneg _) (by norm_num)).mp
+    rw [a,Complex.sq_norm]
+    norm_num [Complex.normSq_apply,Complex.mul_re,Complex.mul_im]
+  have right : ‖longer_input.c 2‖ ≤ 49/5 := by
+    apply (sq_le_sq₀ (norm_nonneg _) (by norm_num)).mp
+    rw [e,Complex.sq_norm]
+    norm_num [Complex.normSq_apply,Complex.mul_re,Complex.mul_im]
+  have one : ‖longer_input.c 1‖ ≤ 61/10 := by
+    apply (sq_le_sq₀ (norm_nonneg _) (by norm_num)).mp
+    rw [d,Complex.sq_norm]
+    norm_num [Complex.normSq_apply]
+  have w (i : ℤ) (k : ℝ) (hk : 0 < k) (cost : k^2 * (1+(i:ℝ)^2)^5 ≤ (1+(2:ℝ)^2)^5) :
+      k * weight i ≤ weight 2 := by
+    apply (sq_le_sq₀ (mul_nonneg hk.le (weight_pos _).le) (weight_pos _).le).mp
+    rw [mul_pow,weight_sq,weight_sq]
+    simpa using cost
+  linarith only [weight_pos 2,w 0 50 (by norm_num) (by norm_num),w 1 9 (by norm_num) (by norm_num),
+    mul_le_mul_of_nonneg_left (add_le_add left right) (weight_pos 2).le,
+    mul_le_mul_of_nonneg_left one (weight_pos 1).le]
+
+theorem longer_orders :
+    rowWork longer_input.state (V (-1)) = -17/4 ∧
+    erasureGap longer_input.state (V (-1)) (V 0) = -20 ∧
+    longer_input.order 0 0 = 0 ∧ longer_input.order 1 0 = 0 ∧
+    longer_input.order 2 0 = 0 ∧ longer_input.order 3 0 = -507/4 := by
+  obtain ⟨a,b,c,d,e⟩ := longer_rows
+  refine ⟨?_,?_,?_⟩
+  · norm_num [work,a,b,c,Complex.mul_re,Complex.mul_im]
+  · unfold erasureGap inputAt state
+    rw [← Launch.masked,Launch.load_eq,Launch.load_eq,Launch.load_without,load,
+      Z_norm,Z_norm,Complex.sq_norm,Complex.sq_norm]
+    norm_num [Launch.term,launch,b,d,Complex.normSq_apply,Complex.mul_re,Complex.mul_im]
+  norm_num [order,terms_zero,terms_succ,layer_step,layer_zero,longer_input,edit,core,
+    Complex.mul_re,Complex.mul_im]
 
 end
 end APulso.Interference.Cosine.Profile

@@ -27,10 +27,6 @@ structure Centre (c : ℤ → ℂ) : Prop where
 
 theorem Centre.budget (h : Centre c) (cap : Stock c (20 * weight 2)) :
     2 * |(c (-2)).re| + 5 * ‖c (-3)‖ ≤ 20 := by
-  have high : 5 * weight 2 ≤ weight (-3) := by
-    have nn := weight_pos (-3)
-    nlinarith [show (5 * weight 2)^2 ≤ weight (-3)^2 by
-      rw [mul_pow,weight_sq,weight_sq]; norm_num]
   have pair : (c 2).re = -(c (-2)).re := by
     have re := congrArg Complex.re h.two
     norm_num [Complex.mul_re] at re
@@ -38,11 +34,10 @@ theorem Centre.budget (h : Centre c) (cap : Stock c (20 * weight 2)) :
   have a := Complex.abs_re_le_norm (c (-2))
   have b := Complex.abs_re_le_norm (c 2)
   rw [pair,abs_neg] at b
-  rw [weight_neg] at high
   have s := cap {-2,2,-3}
   norm_num [Finset.sum_insert,weight_neg] at s
   apply le_of_mul_le_mul_left _ (weight_pos 2)
-  linarith only [s,mul_le_mul_of_nonneg_right high (norm_nonneg (c (-3))),
+  linarith only [s,mul_le_mul_of_nonneg_right third_weight (norm_nonneg (c (-3))),
     mul_le_mul_of_nonneg_left (add_le_add a b) (weight_pos 2).le]
 
 /-- A signed combination eliminates the unknown first derivative.
