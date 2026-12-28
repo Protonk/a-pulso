@@ -9184,6 +9184,72 @@ The factors that can change with time are different
 readings of the real-seed motion. Whether their
 later zeros must agree remains open.
 
+#### 1.19.50. If the wave grows, do the readings move apart?
+
+We can prescribe the two initial rates independently.
+Here we **start with the wave present**. Keep the keys
+of §1.19.46 and put $R=p+A=(3,-1)$. For real $B,c,m$
+and $\alpha=x+iy$, launch
+$$
+ \begin{aligned}
+ U_H&=(1,0),& U_K&=iB(-1,2),& U_A&=(0,1),\\
+ F_q&=\alpha,& F_{(1,1)}&=i\alpha,&
+ F_p&=icy,\qquad F_R=my .
+ \end{aligned}
+$$
+Include the conjugate partners. At fixed $B$ the entire
+horizontal motion is common to all these coasts by
+§1.19.45. Adding one to $\alpha$ leaves $y$ fixed, so
+this is still the same kick.
+
+Write $S=\Re a$ as before and take $r=1,s=0$ in §1.19.48.
+Thus $\Delta=(D_{1+i}-D_1)-(D_i-D_0)$. It also compares
+two perpendicular directions of equal length in the
+**label plane**. By additivity of the vertical solutions,
+expanding the products gives
+$$
+       2\Delta(t)=D_{1+i}(t)-D_{1-i}(t).
+$$
+
+Take right derivatives at launch, where $S=1$.
+The supply from $-H,K$ gives $4B$
+as in §1.19.46. Diffusion costs $4$. At $H$ the pair
+$-A,K$ contributes $-B$ in the first component. Hence
+$$
+        S'(0)=4(B-1),\qquad h'(0)=-1-B.
+$$
+At $q$ the new input from $p$ is $-iF_p=cy$. At $p$ the
+waves $A,-A$ transport from $(-1,-1)$ and $R$ respectively.
+Diffusion at the occupied $p$ now contributes $-2F_p$.
+Including the inputs from §1.19.46 gives
+$$
+ F'_q=iB\bar\alpha+cy,\qquad
+ F'_p=-2icy-i\alpha+\bar\alpha+imy .
+$$
+Only $F'_p$ depends on $m$, through **the measured wave
+itself**. Its contribution from $R$ is $i\bar a F_R=imy$.
+
+Differentiate $D_\alpha=[F_q,-ihF_p]$ at zero. We get
+$$
+ \begin{aligned}
+ D_\alpha(0)&=cxy,\\
+ D'_\alpha(0)&=-x^2+(Bc+c^2-1)y^2+
+                    \big(m-2-c(3+B)\big)xy .
+ \end{aligned}
+$$
+The comparison keeps only the mixed coefficient. Thus
+$\Delta(0)=c$. For any desired rates $S'(0)=u$ and
+$\Delta'(0)=v$, take
+$$
+             B=1+u/4,\qquad m=v+2+c(3+B).
+$$
+For example take $c=1$ and $B=2$. The wave grows at rate
+$4$. With $m=8$ the comparison grows at rate $1$. Reverse
+the sign of that one vertical input and the comparison
+falls at rate $15$, with the whole horizontal future fixed.
+Take $B=-2$ instead. The wave weakens at rate $12$ and
+the same two choices give $\Delta'(0)=5,-11$ respectively.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

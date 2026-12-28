@@ -1676,6 +1676,23 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.signal_law
 #check APulso.Crosswind.Relay.joint_law
 
+-- §1.19.50. If the wave grows, do the readings move apart?
+#check APulso.Crosswind.Balance.family
+#check APulso.Crosswind.Balance.common
+#check APulso.Crosswind.Balance.same_kick
+#check APulso.Crosswind.Balance.work
+#check APulso.Crosswind.Balance.orientations
+#check APulso.Crosswind.Balance.signal_eq
+#check APulso.Crosswind.Balance.signal_rate
+#check APulso.Crosswind.Balance.wind
+#check APulso.Crosswind.Balance.recipient
+#check APulso.Crosswind.Balance.neighbour
+#check APulso.Crosswind.Balance.carried
+#check APulso.Crosswind.Balance.reading
+#check APulso.Crosswind.Balance.reading_rate
+#check APulso.Crosswind.Balance.first
+#check APulso.Crosswind.Balance.prescribe
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

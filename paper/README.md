@@ -162,6 +162,10 @@ to that wave? At a later date two readings of one horizontal motion
 decide whether the change is still visible. [Two ways of removing
 the wave](../examples/relay.md) test the limits of the calculation.
 
+In §1.19.50 the wave starts present. What does knowing its whole
+future tell us about the rate at which two readings draw apart?
+Keep the wave and reverse the sign of one vertical input.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -348,6 +352,7 @@ claims with their formal statements still requires reading both.
 | §1.19.47 Account for the recipient | [Finite sums](../APulso/LaunchAcceleration.lean) · [Product](../APulso/MarkedRate.lean) · [Calculation](../APulso/RelayAcceleration.lean) | `Trip.acceleration_right` uses finite support at launch. `Crosswind.Relay.isolate` identifies the surviving input in the second derivative. |
 | §1.19.48 Read the sign | [Right derivative](../APulso/OpeningSign.lean) · [Comparison](../APulso/RelayComparison.lean) · [Signal](../APulso/RelaySignal.lean) | In `Crosswind.Relay`, `visible_sign` holds on a short interval. `same_privacy` compares two all-time conditions. `active_hidden` supplies the common nonzero change. |
 | §1.19.49 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. At equality, `kick_at_meeting` tests any shared increment. Compare `phase_law` with `signal_law` to see what depends on the date. |
+| §1.19.50 Two independent rates | [Launch](../APulso/RelayBalance.lean) · [Inputs](../APulso/RelayBalanceRates.lean) · [Rates](../APulso/RelayBalanceLaw.lean) | In `Crosswind.Balance`, `common` fixes the horizontal motion. `carried` isolates the vertical input and `prescribe` gives both initial rates. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
