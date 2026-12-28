@@ -3,6 +3,8 @@
 Run python3 -B examples/vanishing_minors.py [width ...] with NumPy.
 At width five, --centre replaces reading 38 by the centre square.
 Use --quartic to test rank at most three on the first 37 readings alone.
+Use --rank-three for the same test on just the first 31 readings.
+Use --cubic 28 to test rank at most two on the first 28 readings.
 Rows encode polynomials or combinations of surviving monomials modulo P.
 """
 from argparse import ArgumentParser
@@ -22,13 +24,15 @@ ACTIVE = (0, 1, 2, 10, 11, 12)
 
 def multiply(a, b):
     """Modular product. Dense dot products are exact integers in binary64."""
-    assert a.dtype == b.dtype == np.int16
+    assert a.dtype in (np.int8, np.int16) and b.dtype in (np.int8, np.int16)
     assert a.shape[1] * (P-1)**2 < 2**31
-    right = b.astype(np.float64)
     out = np.empty((len(a), b.shape[1]), dtype=np.int16)
-    for i in range(0, len(a), 256):
-        block = a[i:i+256].astype(np.float64) @ right
-        out[i:i+256] = block.astype(np.int32) % P
+    for j in range(0, b.shape[1], 3072):
+        right = b[:, j:j+3072].astype(np.float64)
+        for i in range(0, len(a), 256):
+            block = a[i:i+256].astype(np.float64) @ right
+            out[i:i+256, j:j+3072] = block.astype(np.int32) % P
+        del right
     return out
 
 
@@ -150,17 +154,19 @@ def check_expansion(g, minors, degree=5):
         assert np.array_equal((minors @ values) % P, expected)
 
 
-def advance(d, previous, current, maps, pairs):
+def advance(d, previous, current, maps, pairs, next_active=ACTIVE):
     # Write b = x_j w. Use x_i b as a temporary generator for i <= j.
     # Otherwise reduce x_i w first, then multiply by x_j using an earlier map.
     first = np.array([b[0] for b in current])
-    assert first.max() <= 2
+    assert all(i in maps for i in range(first.max()+1))
     index = {b: k for k, b in enumerate(previous)}
     tail = np.array([index[b[1:]] for b in current])
-    generators = [(i,) + b for i in range(N) for b in current if i <= b[0]]
+    generators = [(i,) + b for i in range(first.max()+1) for b in current if i <= b[0]]
+    # Store only reduced entries in the maps. Subtract in int16 below.
+    assert P <= 127
     temp = {}
-    for i in ACTIVE:
-        out = np.zeros((len(current), len(generators)), dtype=np.int16)
+    for i in maps:
+        out = np.zeros((len(current), len(generators)), dtype=np.int8)
         direct = np.flatnonzero(i <= first)
         offset = sum(np.count_nonzero(k <= first) for k in range(i))
         out[direct, offset + np.arange(len(direct))] = 1
@@ -168,12 +174,15 @@ def advance(d, previous, current, maps, pairs):
             rows = np.flatnonzero(first == j)
             out[rows] = multiply(maps[i][tail[rows]], temp[j])
         temp[i] = out
+    del out
 
     # Either order of multiplying x_i and x_j gives the same polynomial.
     survivors = np.arange(len(generators))
     reduction = None
     for i, j in pairs:
-        relations = (multiply(maps[i], temp[j]) - multiply(maps[j], temp[i])) % P
+        relations = multiply(maps[i], temp[j])
+        relations -= multiply(maps[j], temp[i])
+        relations %= P
         relations = relations[relations.any(axis=1)]
         if reduction is not None:
             relations = multiply(relations, reduction)
@@ -183,7 +192,49 @@ def advance(d, previous, current, maps, pairs):
         del relations, step
     print(f'Degree {d}: {len(generators)} generators, {len(survivors)} left.', flush=True)
     new = [generators[k] for k in survivors]
-    return new, {i: multiply(temp.pop(i), reduction) for i in ACTIVE} if new else {}
+    return new, {i: multiply(temp.pop(i), reduction).astype(np.int8)
+                 for i in next_active} if new else {}
+
+
+def rank_three():
+    """At width five the 31-reading kernel misses all nonzero ranks below four."""
+    n = 20
+    count, g = pencil(5, n=n)
+    assert count == 31
+    print(f'Width 5: {count} readings, {n} free coordinates.', flush=True)
+    minors = minors_of_order(g, 4)
+    check_expansion(g, minors, 4)
+    free, reduction = eliminate(minors)
+    assert len(free) == 4895
+    print(f'Degree 4: {minors.shape[1]} monomials, {len(free)} left.', flush=True)
+    previous = monomials(3, n)
+    current = [monomials(4, n)[i] for i in free]
+    active = (0, 1, 2, 3, 4, 14, 15, 16, 17, 18, 19)
+    maps = {i: reduction[targets].astype(np.int8)
+            for i, targets in enumerate(prepend(4, n)) if i in active}
+    del minors, reduction
+    # Keep maps for just the leading indices and commuting pairs of the next degree.
+    steps = [(14, 7776, (0, 1, 16, 17, 18, 19)), (16, 4220, (0, 18, 19)), (18, 0, ())]
+    for d, (last, survivors, keep) in enumerate(steps, 5):
+        pairs = [(19, j) for j in range(18, last-1, -1)]
+        new, maps = advance(d, previous, current, maps, pairs, keep)
+        assert len(new) == survivors
+        previous, current = current, new
+    print(f'{count} readings: no nonzero invisible table of rank at most three.', flush=True)
+
+
+def cubic(count):
+    """Test whether the three-row minors span all cubics in the free coordinates."""
+    n = 51 - count
+    length, g = pencil(5, n=n)
+    assert length == count
+    print(f'Width 5: {count} readings, {n} free coordinates.', flush=True)
+    minors = minors_of_order(g, 3)
+    check_expansion(g, minors, 3)
+    free, _ = eliminate(minors)
+    print(f'Degree 3: {minors.shape[1]} monomials, {len(free)} left.', flush=True)
+    assert not len(free)
+    print(f'{count} readings: no nonzero invisible table of rank at most two.', flush=True)
 
 
 def certify(m, *, centre=False, quartic=False):
@@ -228,7 +279,21 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--centre', action='store_true')
     mode.add_argument('--quartic', action='store_true')
+    mode.add_argument('--rank-three', action='store_true')
+    mode.add_argument('--cubic', type=int, metavar='N')
     parser.add_argument('widths', type=int, nargs='*', default=[5])
     args = parser.parse_args()
-    for width in args.widths:
-        certify(width, centre=args.centre, quartic=args.quartic)
+    if args.rank_three or args.cubic is not None:
+        if not __debug__:
+            raise RuntimeError('Run with assertions enabled')
+        if args.widths != [5]:
+            parser.error('these tests require width five')
+        if args.rank_three:
+            rank_three()
+        elif 28 <= args.cubic <= 50:
+            cubic(args.cubic)
+        else:
+            parser.error('--cubic expects a reading count from 28 to 50')
+    else:
+        for width in args.widths:
+            certify(width, centre=args.centre, quartic=args.quartic)

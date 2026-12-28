@@ -10,10 +10,8 @@ from functools import lru_cache
 from math import comb
 
 
-def readings(m):
+def rotated_rows(m):
     size = 2 * m + 1
-    # A product of two left entries cannot occur. The centre only sees sums.
-    products = [(i, j) for i in range(m + 1) for j in range(i, size)]
 
     @lru_cache(None)
     def row(n, j, decay=0):
@@ -35,6 +33,15 @@ def readings(m):
             -(1 + j*j + decay) * x + (y if j <= 0 else -y) + (z if j >= 0 else -z)
             for x, y, z in zip(stay, left, right)
         )
+
+    return row
+
+
+def readings(m):
+    row = rotated_rows(m)
+    size = 2 * m + 1
+    # A product of two left entries cannot occur. The centre only sees sums.
+    products = [(i, j) for i in range(m + 1) for j in range(i, size)]
 
     def derivative(n):
         # D = [exp(-t) r_0, r_{-1}]. Match Contact.terms and collect real products.

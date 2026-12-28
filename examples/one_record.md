@@ -379,3 +379,105 @@ the error bound obtained by changing one factor at a time.
 Return to the original next derivative row $\ell_N$. Its error
 on **each** launch is at most $4rM\|\ell_N\|_1$. Separating
 these intervals gives the ordering in the table.
+
+### Can three disagreements belong to the same three launches?
+
+There is a test even before looking at the common readings. From
+the preceding examples take $G=A-C$ and $J=B-C$ with front squares
+$g,j$. Stack the six real rows of the three fronts into $S$ in the
+order $A,B,C$. Here $\det(g+j)=4(\det S)^2\ne0$. The only possible
+common table is
+$$
+                    C=-2g(g+j)^{-1}J .
+$$
+This recovers all eleven columns. The [common table test](../APulso/CornerTest.lean)
+requires each of $C,G+C,J+C$ to be a [launch table](../APulso/LineRecord.lean).
+To match a *prescribed* record $r$, also check $H_N C=r$.
+
+**Reverse all three comparisons** in the 31-reading example.
+Each of $-G,-J,J-G$ still occurs between two launches with identical
+readings, by exchanging them. But the formula now requires $-C$
+at the common corner. Its centre square would be $-1$. No three
+launches realize these oriented differences together, even if we
+allow their common record to change.
+
+## Two earlier rank tests
+
+~~~sh
+python3 -B examples/vanishing_minors.py --cubic 28
+python3 -B examples/vanishing_minors.py --rank-three
+~~~
+
+These tests need NumPy. The second can use about 4 GB of memory.
+They use all 51 linear coordinates and the [same elimination and lifting
+argument](eleven_rows.md#eleven-rows-38-readings) as for 38 readings,
+with prime 101. The minor expansion now adds at most 23 residues before
+reduction. The finite spans are outside Lean.
+
+* At 28 readings there are 23 free coordinates. The 3,300 minors
+  of order three span all 2,300 cubics. Every nonzero difference
+  has rank at least three. Hence [three tables on a line](../APulso/LineRank.lean)
+  are impossible on a single record. When they do occur at some
+  shorter length, [the segment](../APulso/LineRecord.lean) between
+  them consists entirely of tables on that same record.
+* At 31 readings there are 20 free coordinates. Reduce by the
+  4,950 minors of order four, then commute multiplication by the
+  indicated variables in the surviving lists.
+
+| Degree | Starting list | Pairs used | Left |
+| ---: | ---: | --- | ---: |
+| 4 | 8,855 | minors | 4,895 |
+| 5 | 11,236 | $(19,k)$ for $k=18,\ldots,14$ | 7,776 |
+| 6 | 10,657 | $(19,k)$ for $k=18,17,16$ | 4,220 |
+| 7 | 4,220 | $(19,18)$ | 0 |
+
+Thus the quartics multiplied by cubics span all forms of degree
+seven, over the rationals and hence over the complex numbers.
+Every nonzero table with symmetric front killed by $H_{31}$ has
+rank at least four, even over $\mathbb C$. This is exactly the
+[hypothesis](../APulso/ComplexFour.lean) that makes the direction
+of a disagreement determine the [unordered pair](../APulso/PairPlacement.lean)
+on a specified record. There can still be several different pairs,
+as in the 31-reading example. Both rank tests persist on adding
+further readings.
+
+## Keep every comparison and change the centre
+
+Run `python3 -B examples/placements.py`. This example uses rational
+launches and the standard library. It compares two triples. Use
+the same imaginary rows in each, one per position. The real rows
+are $xp+yq$ in the first triple and $yp+xq$ in the second. Take
+$$
+               (x,y)=(0,1),\ (3/4,5/4),\ (4/3,5/3).
+$$
+Since $y^2-x^2=1$, [exchanging the coefficients](../APulso/TriangleShift.lean)
+adds the same rectangular part of $pp^{\mathsf T}-qq^{\mathsf T}$
+to all three tables. All differences within a triple are preserved.
+
+Here is how the script finds the rows. For $k=0,1,2,3$ impose
+$S_i=0$ for $i<k$, $S_k=1$, then set the first $10-k$ derivatives
+of the rotated row $r_{-1}$ to zero, counting its value. These
+are eleven linear equations. Take the first two solutions as
+$p,q$, the last two and the unit row at $S_5$ as the three
+imaginary rows. These five rows are independent on the front.
+
+All six launches give zero through reading nine. Reading ten
+has three values, one per position. Reading eleven distinguishes
+the corresponding members in the two triples. Yet on comparing
+any two positions, [the difference of the two signed effects](../APulso/ProductHistory.lean)
+is identical for **all times** across the two triples. The
+initial centre squares are $(0,9/16,16/9)$ and $(1,25/16,25/9)$.
+An observer of all the differences alone cannot even decide
+whether the first centre was empty.
+
+The span of the front rows has dimension five here. Every nonzero
+complex linear combination of the two differences has rank at
+least four. Indeed the coefficients of the three tables sum to
+zero. If two are nonzero the two independent planar vectors and
+the two corresponding imaginary rows give rank four. If all
+three are nonzero the imaginary rows give rank three, and the
+planar part survives since the three planar outer products are
+linearly independent. This explains why a lower bound on ranks
+in that span alone cannot force independence of all six rows.
+The example makes no claim that the differences belong to
+$\ker H_{31}$.

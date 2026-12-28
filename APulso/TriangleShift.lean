@@ -130,6 +130,30 @@ theorem Rival.lift (h : Rival a b x z y) {p q : Column m} {i j : Fin (m+1)}
   have hy : y = 0 := by simpa [hz] using h₁.det
   simp [hy,hz] at ne
 
+/-- Exchanging the two coefficients on y² − x² = 1 adds the same
+table for every point of the curve and every imaginary part. -/
+def exchange (p q : Column m) : Table m :=
+  fun i j => p (front i) * p j - q (front i) * q j
+
+theorem exchange_gram (p q r : Column m) (h : y^2 - x^2 = 1) :
+    gram (launch p q y x r) = gram (launch p q x y r) + exchange p q := by
+  funext i j
+  simp [gram,bracket,Complex.mul_re,launch,exchange]
+  linear_combination (p (front i)*p j - q (front i)*q j) * h
+
+theorem exchange_centre {p q : Column m} (hp : p 0 = 1) (hq : q 0 = 0) :
+    exchange p q 0 0 = 1 := by
+  change p 0 * p 0 - q 0 * q 0 = 1
+  rw [hp,hq]
+  norm_num
+
+theorem exchange_readings (p q r s : Column m) (h : y^2 - x^2 = 1)
+    (k : b^2 - a^2 = 1) (N : ℕ) :
+    readings N (launch p q y x r) - readings N (launch p q b a s) =
+      readings N (launch p q x y r) - readings N (launch p q a b s) := by
+  unfold readings
+  rw [exchange_gram p q r h,exchange_gram p q s k,map_add,map_add,add_sub_add_right_eq_sub]
+
 example : Rival 3 1 (4/5) (6/5) (4/5) := by
   rw [rival_iff (by norm_num)]
   norm_num [gap]

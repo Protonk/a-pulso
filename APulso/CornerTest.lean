@@ -64,5 +64,44 @@ theorem common_iff {N : ℕ} {g h : Table 5}
   refine ⟨u,v,w,?_⟩
   simp [readings,ew,eu,ev,hg,hh]
 
+private theorem no_opposite {u v : LaunchData 5} (h : gram u = -gram v) :
+    gram v = 0 := by
+  funext i j
+  have a := compatible_gram u i i 0
+  have b := compatible_gram v i i 0
+  rw [h] at a
+  simp only [Pi.neg_apply,mul_zero,zero_mul,sub_zero,ne_eq,OfNat.ofNat_ne_zero,
+    not_false_eq_true,zero_pow,add_zero] at a b
+  exact b.2 (by linarith only [a.1,b.1]) j
+
+/-- Reversing two comparisons of an independent triple cannot give two
+comparisons with a common base, even if the record may change. -/
+theorem no_reverse {u v w : LaunchData 5}
+    (hn : (squarePart (gram u - gram w) + squarePart (gram v - gram w)).det ≠ 0) :
+    ¬ ∃ x y z : LaunchData 5, gram x - gram z = -(gram u - gram w) ∧
+      gram y - gram z = -(gram v - gram w) := by
+  rintro ⟨x,y,z,hx,hy⟩
+  let M := squarePart (gram u - gram w) + squarePart (gram v - gram w)
+  have rev (g : Table 5) : squarePart (-g) = -squarePart g := rfl
+  have swap : squarePart (gram x - gram z) + squarePart (gram y - gram z) = -M := by
+    rw [hx,hy,rev,rev,← neg_add]
+  have hi : (-M)⁻¹ = -M⁻¹ := by
+    apply Matrix.inv_eq_right_inv
+    rw [neg_mul_neg,Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hn)]
+  have hz : gram z = -gram w := by
+    have d : (squarePart (gram x - gram z) + squarePart (gram y - gram z)).det ≠ 0 := by
+      rw [swap,Matrix.det_neg]
+      exact mul_ne_zero (by norm_num) hn
+    rw [← recover_common d,← recover_common hn]
+    unfold commonTable
+    rw [swap,hi,hx,hy,rev,neg_mul_neg,show Matrix.of (-(gram v - gram w)) =
+      -Matrix.of (gram v - gram w) from rfl,Matrix.mul_neg,smul_neg]
+    rfl
+  rw [hz,neg_sub,sub_neg_eq_add,sub_eq_add_neg,add_comm (gram w)] at hx hy
+  have zu := no_opposite (add_right_cancel hx)
+  have zv := no_opposite (add_right_cancel hy)
+  rw [zu,zv,no_opposite hz,sub_zero] at hn
+  exact hn (by change ((0 : Matrix (Fin 6) (Fin 6) ℝ) + 0).det = 0; simp)
+
 end
 end APulso.Interference.Cosine.Profile.Products
