@@ -37,8 +37,8 @@ def readings(m):
         )
 
     def derivative(n):
-        # D = [r_0, exp(-t) r_{-1}]. Collect unordered real products.
-        terms = [(comb(n, k), row(k, 0), row(n - k, -1, 1)) for k in range(n + 1)]
+        # D = [exp(-t) r_0, r_{-1}]. Match Contact.terms and collect real products.
+        terms = [(comb(n, k), row(k, 0, 1), row(n - k, -1)) for k in range(n + 1)]
         return [
             sum(b * (x[i]*y[j] + (x[j]*y[i] if i != j else 0)) for b, x, y in terms)
             for i, j in products

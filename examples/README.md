@@ -106,3 +106,8 @@ of one weight, in order of differentiation.
 the library. For widths 2 through 5 these are experiments with rational
 numbers. In particular at width 4 the weights are all negative. Can the
 matrix lose rank at a larger width?
+
+At width four, [nine rows](nine_rows.md) asks which of the remaining
+ambiguities can be supplied by two launches. Run `python3 -B examples/nine_rows.py`
+for the two matrix tests and `python3 -B examples/restore_products.py`
+to reconstruct a table with five readings withheld.

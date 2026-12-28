@@ -49,6 +49,7 @@ import APulso.OddCount
 import APulso.OverlapLimit
 import APulso.PointSpeed
 import APulso.Pointwise
+import APulso.ProductRecovery
 import APulso.RecipientWindow
 import APulso.Reciprocity
 import APulso.Recoil
