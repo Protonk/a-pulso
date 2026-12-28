@@ -118,3 +118,9 @@ with `python3 -B examples/vanishing_minors.py` (NumPy).
 The first finds an ambiguity after 37 readings. The second eliminates
 all ambiguity about the products after 38. Omit the width argument in
 the first command to run through width eight.
+
+How many different tables could share **one** such record?
+Run `python3 -B examples/three_at_31.py --empty` and repeat without
+`--empty`. [One record](one_record.md) explains why the two occupied
+alternatives in the first experiment part in opposite directions
+from the same empty centre.

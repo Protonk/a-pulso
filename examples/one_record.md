@@ -316,7 +316,66 @@ remaining columns are in its range since the same vector annihilates
 them, so solve for the five columns of $W$.
 
 All three launches have empty centres. They agree on 22 readings
-and split three ways on the next one. The least number of readings
-guaranteeing at most two tables on every record is between 23 and
-37 inclusive. This example leaves open how late three tables can
-agree when one centre is occupied and another is empty.
+and split three ways on the next one.
+
+## A choice of signs on a single record
+
+Run [three_at_31.py](three_at_31.py) from the root. It uses only
+Python's standard library. Count the initial value as reading one.
+
+~~~sh
+python3 -B examples/three_at_31.py --empty
+python3 -B examples/three_at_31.py
+~~~
+
+Write $C,A,B$ in the order of the [starting guesses](three_seeds.json).
+The entries below are real centre amplitudes, rounded for display.
+Each row is a separate experiment.
+
+| Readings in common | $C$ | $A$ | $B$ | Next reading, least first |
+| --- | ---: | ---: | ---: | --- |
+| 30 | 0 | 1 | 1.273901 | $A,C,B$ |
+| 31 | 1 | 1.016621 | 0.999917 | $A,C,B$ |
+
+After 30 readings even fixing the empty comparison leaves both
+signs possible. After 31 the second example still gives three
+different tables. **The least count guaranteeing at most two
+tables on every record lies between 32 and 37 inclusive.**
+The second example leaves open whether an empty centre could
+join two occupied ones that late.
+
+### How to verify a triple
+
+Each launch has 11 complex coordinates, stored as a real row
+followed by an imaginary row. Set the imaginary parts of the
+three centres to zero. For the longer record fix the first centre
+at one. For the shorter record fix it at zero, make the first
+launch's $S_1$ real and fix the second centre at one. These
+choices leave $2N$ variables for $N$ equalities to the first
+record in each of the other two launches. The code keeps the
+pins as equations in the system of size 66.
+
+Use invertible rational row operations on $H_N$ before forming
+the equations $F=0$. Iterate with approximate inverses to find
+a candidate $z$. Only the final box matters. In the sup norm put
+$r=10^{-24}$, take a rational approximate inverse $R$ of $F'(z)$
+and bound $\delta=\|I-RF'(z)\|$ by integer arithmetic as in
+[empty_centre.py](empty_centre.py). Set $Q$ to four times the
+largest absolute row sum of the reduced measurements. Each
+entry of a table difference uses four real products, so its
+quadratic contribution to $F$ on a step $h$ is bounded after
+measurement by $Q\|h\|^2$. The script verifies
+$$
+ \|R\|\|F(z)\|+\delta r+\|R\|Qr^2 < r,\qquad
+ \delta+2\|R\|Qr<1 .
+$$
+Thus $x\mapsto x-RF(x)$ is a contraction into the closed box.
+The bound $\delta<1$ implies $R$ is invertible, so its fixed
+point solves all the equations.
+
+Put $M=\|z\|+r$. The six real front rows stay independent since
+their determinant at $z$ exceeds $6!\,6rM^5$ in absolute value,
+the error bound obtained by changing one factor at a time.
+Return to the original next derivative row $\ell_N$. Its error
+on **each** launch is at most $4rM\|\ell_N\|_1$. Separating
+these intervals gives the ordering in the table.
