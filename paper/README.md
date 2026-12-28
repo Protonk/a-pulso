@@ -27,7 +27,8 @@ The [reading workshop](onboarding/) has independent entrances at
 Take a proof step at a time or stop before a Freeboard measurement
 and make a prediction. Later exercises ask you to
 [recover a particle movie](onboarding/history.md) and
-[change which tests are available](onboarding/centre.md).
+[change which tests are available](onboarding/centre.md) or
+[erase a Fourier pair](onboarding/removal.md).
 For a sitting with fresh readers see [the host's guide](onboarding/workshop.md).
 
 ## Read the argument
@@ -169,8 +170,11 @@ Keep the wave and reverse the sign of one vertical input.
 In §1.20 remove one Fourier pair and compare the two values of
 production. Why do the neighbours disclose the change first?
 §1.20.5 separates the two readings at every key. For the role of
-the earlier motion read §§1.20.7–9. The date is chosen before the
-tolerance. The interval of zero work may differ for each row.
+the earlier motion read §§1.20.7–10. Two identical shear histories
+give opposite effects on production. In §§1.20.11–16 a row that
+ever grew cannot spend an interval doing zero work. §1.20.17 uses
+this fact to choose a tolerance after the date and scales but before
+the list of rows to exclude.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -359,6 +363,10 @@ claims with their formal statements still requires reading both.
 | §1.19.48 Read the sign | [Right derivative](../APulso/OpeningSign.lean) · [Comparison](../APulso/RelayComparison.lean) · [Signal](../APulso/RelaySignal.lean) | In `Crosswind.Relay`, `visible_sign` holds on a short interval. `same_privacy` compares two all-time conditions. `active_hidden` supplies the common nonzero change. |
 | §1.19.49 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. At equality, `kick_at_meeting` tests any shared increment. Compare `phase_law` with `signal_law` to see what depends on the date. |
 | §1.19.50 Two independent rates | [Launch](../APulso/RelayBalance.lean) · [Inputs](../APulso/RelayBalanceRates.lean) · [Rates](../APulso/RelayBalanceLaw.lean) | In `Crosswind.Balance`, `common` fixes the horizontal motion. `carried` isolates the vertical input and `prescribe` gives both initial rates. |
+| §1.20.1–5 Work and deletion | [Middle row](../APulso/MiddleSign.lean) · [Deletion](../APulso/ProductionRemoval.lean) · [Sum](../APulso/Redistribution.lean) · [Separated readings](../APulso/SeparateRows.lean) | Each deletion starts with the whole state. Counting signed keys gives six times production. |
+| §1.20.6–10 Earlier growth | [Selecting dates](../APulso/WorkIntervals.lean) · [Growth](../APulso/RedistributionHistory.lean) · [Small work](../APulso/QuietWork.lean) · [Shear](../APulso/WindWork.lean) | Compare the two clauses of `QuietAfterGrowth` with `wind_history` and `wind_signs`. |
+| §1.20.11–15 A disc at any interior date | [Real bounds](../APulso/TimeCoast.lean) · [Ray](../APulso/TimeContinuationHeat.lean) · [Majorant](../APulso/TimeMajorant.lean) · [Iteration](../APulso/TimeContinuation.lean) · [Restart](../APulso/TimeEquation.lean) | The real trajectory is compared directly to the iterates on a diameter. The next disc may be smaller. |
+| §1.20.16–17 Which zeros persist? | [Analyticity](../APulso/TimeInterior.lean) · [Exceptions](../APulso/WorkZeros.lean) · [Joint bound](../APulso/VisibleWork.lean) | `work_analytic` only requires attainment up to each interior date. `late_visible_work` assumes a finite stop. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

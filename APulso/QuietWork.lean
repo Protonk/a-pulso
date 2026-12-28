@@ -2,7 +2,7 @@ import APulso.RedistributionHistory
 import Mathlib.Analysis.Analytic.Uniqueness
 
 /-! The tolerance is chosen after the date. An earlier gain followed by
-an interval of exact balance is the remaining exception. -/
+an interval of exact balance is excluded later in WorkZeros. -/
 
 namespace APulso.Brocot
 open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
@@ -60,7 +60,7 @@ theorem quietTotal_limit (u : State) (S : Set Lattice) (c : Lattice → ℝ)
   · exact Eventually.of_forall fun _ _ => by split <;> simp
 
 open scoped Classical in
-private theorem quiet_bound (hb : 0 ≤ b) (bs : b < s) (hs : s < H)
+theorem quiet_bound (hb : 0 ≤ b) (bs : b < s) (hs : s < H)
     (stop : PeriodicIVP.flow.limit a = some H)
     (live : s ∈ (flowPrefix a).attained) (zeros : InteriorZeros a s)
     {N : ℕ} (hn : 1 ≤ N) (S : Set Lattice) (ordinary : ∀ k ∈ S, ¬ QuietAfterGrowth a b s k)

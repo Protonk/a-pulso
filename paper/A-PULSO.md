@@ -9570,10 +9570,10 @@ and the choice of date give a whole interval about $s$ where
 $$
              w_k=0,\qquad \mathcal R_k>0,\qquad g_k<0 .
 $$
-The row grew earlier. Now its squared amplitude is decreasing
-at precisely the heat rate and its removal lowers production.
-The earlier dates of growth need not coincide for different
-rows.
+The growth date may depend on the row. Can one row grow
+earlier and then spend an interval decreasing in squared
+amplitude at precisely the heat rate while its removal
+lowers production?
 
 #### 1.20.9. How small can the work be?
 
@@ -9610,9 +9610,286 @@ What would exclude the keys set aside? It would suffice for
 each scalar $t\mapsto w_k(S_ta)$ to be real analytic on
 $(0,H)$. Vanishing on the later interval would force it to
 vanish at the earlier growth date, where $w_k\ge g_k>0$.
-We have proved this implication. Establishing the needed
-continuation from an interval for these general coasts and
-finding a tolerance common to late dates are separate questions.
+We will prove this analyticity on any unforced coast. First
+we check why earlier growth matters.
+
+#### 1.20.10. Keep the whole history of one row
+
+The two conditions in §1.20.9 play different roles. Drop
+the requirement of earlier growth. Can a row follow heat on
+an interval and still change production throughout it?
+
+Return to the two global coasts of §1.20.1. This time watch
+the horizontal pair at $h=(0,1,0)$ and $-h$. In both coasts
+the velocity is the sum of $20e^{-t}e_x\cos y$ and a vertical
+field independent of $z$, as in §1.14.2. In particular no
+velocity has a $y$ component. Put the derivative on the
+output as in §1.1.4. Every input to $h$ contains a factor
+$h\cdot u_p=0$. Hence in both coasts, for all $t\ge0$,
+$$
+ B_h(t)=0,\qquad u_h(t)=10e^{-t}e_x,\qquad w_h(t)=0 .
+$$
+Here $B_h$ denotes the coefficient of $B(u,u)$. The middle
+identity follows by integrating the row equation.
+
+Erase this pair from the state at any date. Only a vertical
+field independent of $z$ remains. Its self-advection vanishes,
+so its production is zero. Consequently
+$$
+             \mathcal R_h(t)=P(t).
+$$
+At launch the two values are $8000$ and $-8000$. By continuity
+they retain opposite signs on a common interval of positive
+length. Even the complete history of the coefficient and its
+input fails to determine which sign we see in the deletion
+experiment.
+
+The horizontal row has been shrinking from the start. We now
+restore the requirement of earlier growth. It will rule out
+the later interval of zero work altogether.
+
+#### 1.20.11. Bound the rows before choosing a restart
+
+Consider any unforced coast $u(t)=S_ta$ on $0\le t<H$.
+Here $H$ need not be a maximal time. We shall prove that
+each $u_k$ is real analytic on $(0,H)$ by continuing it to
+complex times near each interior date.
+
+Fix an attained $T<H$ and bound $\|u(t)\|_3$ by $C$ on
+$[0,T]$. This uses continuity in §1.1.1. The product estimate
+of §1.3.7 gives $\|B(u,u)\|_2\le64C^2$, hence for $k\ne0$
+$$
+                  |B_k(t)|\le64C^2/|k|^2 .
+$$
+With $\lambda_k=|k|^2$, integration from any $b\ge0$ gives
+for $0\le x\le T-b$
+$$
+ u_k(b+x)=e^{-x\lambda_k}u_k(b)
+      +\int_0^x e^{-(x-y)\lambda_k}B_k(b+y)\,dy .
+$$
+Indeed multiply the row by $e^{x\lambda_k}$ and integrate
+its continuous right derivative.
+
+First use $b=0$. The integral of the exponential alone is
+at most $1/\lambda_k$ for $k\ne0$. Thus one sequence works
+over the entire prefix,
+$$
+ |u_k(t)|\le A_k=|a_k|+64C^2/|k|^4\quad(k\ne0),
+ \qquad A_0=0,\qquad m=\sum_k A_k<\infty .
+$$
+Summability follows from §1.1.4. We can now choose the length
+of a short time interval using $m$ alone, and move its starting
+point $b$ to put the date of interest inside it.
+
+#### 1.20.12. Recover one derivative on a complex disc
+
+For a complex array $v$ use the quadratic expression
+$$
+ Q_k(v)=\Pi_k\sum_p(-i\, k\cdot v_p)v_{k-p},\qquad Q_0=0 .
+$$
+This agrees with $B_k$ on the coast by incompressibility.
+The dot product shown is linear in $v_p$. For the complex
+calculation we impose no relation between opposite keys.
+
+Starting at $b$, define one iteration by
+$$
+ (\Phi v)_k(z)=e^{-z\lambda_k}u_k(b)+
+ z\int_0^1 e^{-(1-s)z\lambda_k}Q_k(v(sz))\,ds .
+$$
+For real $z=x$ the path $v(x)=u(b+x)$ satisfies this
+equation by $y=sx$ in §1.20.11.
+
+Take $D_R=\{z\in\mathbb C\mid |z-R|<R\}$ with $R>0$.
+Its real diameter is $(0,2R)$ and $sz\in D_R$ for
+$0<s\le1$ and $z\in D_R$. Moreover
+$$
+           |z|^2<2R\,\Re z .
+$$
+Choose $\eta>0$ with $2R\le\eta^2$. If the input to the
+integral is bounded by $|Q_k(v(sz))|\le |k|D_k$, the whole
+integral term, including $z$, has length at most $\eta D_k$.
+Indeed, for $k\ne0$ put $y=\lambda_k\Re z>0$. Then
+$$
+ |z|\,|k|\int_0^1 e^{-(1-s)y}\,ds
+ \le\eta\sqrt y\min(1,1/y)\le\eta .
+$$
+This estimate holds up to arbitrarily large frequencies and
+for rays approaching the imaginary axis inside the disc.
+
+#### 1.20.13. One summable bound for all the iterates
+
+For nonnegative sequences write $(F*G)_k=\sum_p F_pG_{k-p}$.
+If $|v_p|\le M_p$ for every $p$, then
+$$
+            |Q_k(v)|\le |k|(M*M)_k
+$$
+since projection does not increase length. By §1.20.12
+the bound needed for the next iterate is $A+\eta M*M$.
+Here $A$ already bounds the starting state at any restart.
+
+Choose $\eta>0$ so that $\eta m\le1/8$ and set
+$$
+ M^{(0)}=A,\qquad M^{(n+1)}=A+\eta M^{(n)}*M^{(n)} .
+$$
+The entries are nondecreasing, by induction from $M^{(1)}\ge A$.
+If the current sum is $p$,
+the next sum is $m+\eta p^2$, since every ordered pair
+occurs once in the convolution. Thus $p\le2m$ implies
+$m+\eta p^2\le2m$.
+
+Let $M$ be the entrywise limit. Each finite partial sum
+is at most $2m$, so $M$ is summable. Passing to the limit
+in each convolution, dominated by $M*M$, gives
+$$
+           A+\eta M*M\le M,\qquad \sum_k M_k\le2m .
+$$
+It follows that the iterations of $\Phi$ starting at the
+zero array all satisfy $|v_k(z)|\le M_k$ on $D_R$ and
+at zero. The same bound holds for the given real path
+on the diameter whenever $b+2R\le T$.
+
+#### 1.20.14. Integrate from the edge of the disc
+
+Each iteration preserves continuity on $D_R\cup\{0\}$ and
+holomorphy on $D_R$, row by row. To see this, assume both
+properties for $v$. In $Q_k(v)$ the summands have them and
+their lengths are bounded by $|k|M_p M_{k-p}$. The sum
+converges uniformly by §1.20.13, so it has both properties.
+
+There is a point to check in the integral. Its starting
+point $0$ is on the boundary. For fixed $k$ put
+$$
+ f(z)=e^{z\lambda_k}Q_k(v(z)),\qquad
+ F(z)=z\int_0^1 f(sz)\,ds .
+$$
+The function $f$ is bounded, say by $C_k$, since $\Re z<2R$
+and $k$ is fixed. Thus $|F(z)|\le |z|C_k$, giving continuity
+at zero.
+
+Inside the disc $f$ has a holomorphic primitive $G$, taken
+component by component. For $0<\theta\le1$,
+$$
+ z\int_\theta^1 f(sz)\,ds=G(z)-G(\theta z).
+$$
+The right side is holomorphic in $z$. It differs from $F(z)$
+by at most $2R C_k\theta$ throughout the disc. Hence $F$ is
+holomorphic there by uniform convergence. There was no need
+to give $G$ a value at zero.
+
+Finally $(\Phi v)_k(z)=e^{-z\lambda_k}(u_k(b)+F(z))$.
+This proves the assertion, beginning with the zero array.
+
+#### 1.20.15. Identify the motion on the real diameter
+
+Suppose $v,\widetilde v$ satisfy the bound $M$ and differ
+by at most $d$ in every row, throughout the disc. Change
+the two factors in the convolution one at a time. Then
+$$
+ |Q_k(v)-Q_k(\widetilde v)|
+ \le |k|d\sum_p(M_p+M_{k-p})
+ =2|k|d\sum_p M_p .
+$$
+By §§1.20.12–13 the difference after one iteration is at most
+$$
+             2\eta d\sum_p M_p\le4\eta m d\le d/2 .
+$$
+The argument works unchanged on the real diameter alone.
+The value at the single integration point $s=0$ has no effect.
+
+Starting from zero, the first difference is bounded by
+$\sum_p M_p$. Successive differences decrease geometrically,
+so each row has a uniform limit, holomorphic by §1.20.14.
+On the real diameter compare each iterate directly with
+$x\mapsto u(b+x)$. This path satisfies the same integral
+equation and its initial discrepancy from the zero iterate
+is at most $\sum_p M_p$. After $n$ iterations the discrepancy
+is at most $2^{-n}\sum_p M_p$. Thus the complex limit agrees
+with the prescribed coast there.
+
+Given $0<t<H$, first choose $t<T<H$ and obtain $m$ from
+§1.20.11. Choose $\eta>0$ with $\eta m\le1/8$, then
+$$
+       0<R<\min(t,T-t,\eta^2/2),\qquad b=t-R .
+$$
+The centre of the disc now corresponds to $t$. Restriction
+to the real diameter proves real analyticity of $u_k$ at $t$.
+
+#### 1.20.16. When one zero gives the whole history
+
+On the real time axis the squared amplitude is a real
+quadratic polynomial in the real and imaginary parts of
+the coefficient. It is real analytic by §1.20.15. From the
+row equation,
+$$
+           w_k(t)=\tfrac12 (|u_k(t)|^2)'
+                         +\lambda_k|u_k(t)|^2 .
+$$
+The right derivative used for the coast agrees here with
+the derivative of the analytic function. Thus $w_k$ is
+real analytic on $(0,H)$.
+
+If this work vanishes on any open subinterval, it vanishes
+on $(0,H)$ by the identity theorem and at zero by continuity.
+Then $g_k=-\lambda_k|u_k|^2\le0$ throughout. In particular
+a row that grew at any date cannot later spend an interval
+decaying at precisely the heat rate in squared amplitude.
+
+If the work is ever nonzero, its interior zeros are isolated. There are only finitely
+many on each compact subinterval of $(0,H)$, since an
+accumulation point there would force identical vanishing.
+Thus there are at most countably many such dates for this
+key, and still at most countably many on taking their union
+over all keys. Outside this union, simultaneously for every
+row,
+$$
+         w_k(s)=0\quad\Longrightarrow\quad
+         w_k(t)=0\quad(0\le t<H).
+$$
+The same implication holds at every date selected in
+§1.20.7 by the open interval obtained there for each zero.
+
+This conclusion concerns work within one unforced coast.
+It gives no sign for the effect of deleting the row, as
+§1.20.10 shows. It makes no assertion across a kick.
+
+#### 1.20.17. Choose the tolerance before the list
+
+Suppose again that the unforced coast stops at finite $H$.
+Fix $0\le b<H$ and $L\ge1$. For all sufficiently large $N$
+choose the date $s$ of §1.20.8 with $2L$ in place of $L$.
+The argument there also allows $b=0$ since the launch has
+summable coefficients. Write $u=S_sa$ and $v=S_ba$.
+
+Choose any finite nonnegative scales $c_k$ after seeing the
+state. For every sufficiently small $\delta>0$ and **every**
+list $F$ of at most $N$ signed keys put
+$$
+ \begin{aligned}
+ S_F&=F\cup\{k\mid |u_k|\le\sqrt N\,|v_k|\},\\
+ Z_\delta&=\{k\mid |w_k(s)|\le\delta c_k\}.
+ \end{aligned}
+$$
+Then, with $A$ the sum of absolute deletion effects in §1.20.6,
+$$
+                2L A(S_F\cup Z_\delta)<6P(s).
+$$
+
+Indeed §1.20.8 gives $4L A(S_F)<6P(s)$ for all the lists.
+By §1.20.16 no keys need be set aside in §1.20.9. Use all
+keys there to get $4L A(Z_\delta)<6P(s)$. This second bound
+makes no reference to $F$. Add the bounds and divide by two.
+
+If no key outside the union had $\mathcal R_k(s)>0$, the
+signed total $6P(s)$ could be at most $A(S_F\cup Z_\delta)$,
+contradicting the bound. Take a key with positive redistribution
+outside the union. It satisfies all three conditions
+$$
+ \mathcal R_k(s)>0,\qquad |w_k(s)|>\delta c_k,\qquad
+ g_k(r)>0\ \text{for some }r\in[b,s).
+$$
+The last follows from §1.20.8. The sign of the present work
+remains undecided. Even with $c_k=\lambda_k|u_k|^2$, can we
+take a single positive tolerance as the dates approach $H$?
 
 ## 2. Freeboard
 

@@ -68,10 +68,10 @@ theorem slope : HasDerivWithinAt (fun t => slopeSize (coast s t))
   rw [PeriodicIVP.flow.initial,(totals s).2.1,(totals s).2.2]
   cases s <;> norm_num
 
-private theorem live {t : ℝ} (ht : 0 ≤ t) : t ∈ (flowPrefix (u s)).attained :=
+theorem live {t : ℝ} (ht : 0 ≤ t) : t ∈ (flowPrefix (u s)).attained :=
   (exactWeight (u s)).global_of_pos (global s) t ht
 
-private theorem wind_at (t : ℝ) (k : Lattice) :
+theorem wind_at (t : ℝ) (k : Lattice) :
     (Slice.breeze (N := 1) one_pos 20 t).val k =
       if k = H 1 ∨ k = -H 1 then X (10 * Real.exp (-t)) else 0 := by
   have r : (Slice.horizontal (N := 1) one_pos).k = H 1 := by simp [Slice.horizontal,H]
@@ -81,7 +81,7 @@ private theorem wind_at (t : ℝ) (k : Lattice) :
     norm_num [Slice.horizontal,X,Matrix.cons_val_two,← Complex.exp_conj]
   all_goals ring
 
-private theorem gap :
+theorem gap :
     Vertical ((coast s 0).val - (Slice.wind (N := 1) one_pos 20).val) := by
   have eq : (Slice.wind (N := 1) one_pos 20).val = (launch s).base.state.val := by
     rw [← Slice.breeze_zero]

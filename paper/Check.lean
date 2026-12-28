@@ -1750,6 +1750,52 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.late_small_work
 #check APulso.Brocot.QuietAfterGrowth.not_analytic
 
+-- §1.20.10. Keep the whole history of one row
+#check APulso.Interference.MiddleSign.wind_input
+#check APulso.Interference.MiddleSign.wind_history
+#check APulso.Interference.MiddleSign.wind_deletion
+#check APulso.Interference.MiddleSign.wind_signs
+
+-- §1.20.11. Bound the rows before choosing a restart
+#check Toromi.LocalH3.bilinear_h2
+#check Toromi.OpeningWeight.duhamel_from
+#check APulso.TimeContinuation.coast_inputs
+
+-- §1.20.12. Recover one derivative on a complex disc
+#check APulso.TimeContinuation.quad_eq
+#check APulso.TimeContinuation.step
+#check APulso.TimeContinuation.coast_step
+#check APulso.TimeContinuation.disc_bound
+#check APulso.TimeContinuation.scaled_mem
+#check APulso.TimeContinuation.ray_bound
+
+-- §1.20.13. One summable bound for all the iterates
+#check APulso.TimeContinuation.quad_bound
+#check APulso.TimeContinuation.exists_majorant
+#check APulso.TimeContinuation.step_bound
+
+-- §1.20.14. Integrate from the edge of the disc
+#check APulso.TimeContinuation.quad_continuous
+#check APulso.TimeContinuation.quad_analytic
+#check APulso.TimeContinuation.step_analytic
+
+-- §1.20.15. Identify the motion on the real diameter
+#check APulso.TimeContinuation.quad_diff
+#check APulso.TimeContinuation.continuation
+#check APulso.Brocot.coefficient_analytic
+
+-- §1.20.16. When one zero gives the whole history
+#check APulso.Brocot.amplitude_sq_analytic
+#check APulso.Brocot.work_analytic
+#check APulso.Brocot.finite_work_zeros
+#check APulso.Brocot.countable_work_exceptions
+#check APulso.Brocot.InteriorZeros.work_history
+#check APulso.Brocot.no_quiet_after_growth
+
+-- §1.20.17. Choose the tolerance before the list
+#check APulso.Brocot.quiet_bound
+#check APulso.Brocot.late_visible_work
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -1,7 +1,7 @@
 import APulso.TimeCoast
 import APulso.TimeContinuation
 import APulso.TimeEquation
-import APulso.QuietWork
+import APulso.RowGain
 
 /-! Analyticity on attained positive time intervals. A separate disc
 is allowed at every date. No radius is required at launch or at a stop. -/
