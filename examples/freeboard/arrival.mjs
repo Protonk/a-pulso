@@ -12,10 +12,14 @@ for (const distance of [0, 1.5, 32]) {
 }
 
 // Launch independently and check all three pairs of stations in one run.
-const pool = new Pool();
-for (let i = 64; i < 128; i++) {
-  pool.mx[47 * NX + i] = 0.4 * REST;
+function launch(dt) {
+  const pool = new Pool(undefined, dt);
+  for (let i = 64; i < 128; i++) {
+    pool.mx[47 * NX + i] = 0.4 * REST;
+  }
+  return pool;
 }
+const pool = launch(DT);
 const neighbour = station(95, 47, 'x'), initial = neighbour.read(pool);
 
 // With level water and my = sy = 0 the y sweep has zero mass
@@ -116,3 +120,27 @@ console.table([
   { distance: 12, ...a },
   { distance: 31, ...far.history[32] },
 ]);
+
+// Read the momentum and depth arrays directly at the left station.
+// The threshold time is the first sampled crossing, without interpolation.
+const clocks = arrival.clocks(), k = 48 * NX + 75;
+assert.equal(clocks.length, 4);
+for (const [i, row] of clocks.entries()) {
+  const frequency = 120 * 2 ** i, p = launch(1 / frequency);
+  const y = [0];
+  for (let tick = 1; tick <= frequency / 2; tick++) {
+    p.step();
+    y.push(p.my[k] / p.h[k]);
+  }
+  const first = y.findIndex((v) => v !== 0), threshold = y.findIndex((v) => Math.abs(v) >= 0.001);
+  assert.equal(first, 12);
+  assert.equal(threshold, [18, 33, 63, 123][i]);
+  assert.equal(p.time, 0.5);
+  assert.equal(row.dt, p.tickSeconds);
+  assert.equal(row.firstTick, first);
+  assert.equal(row.firstSeconds, first * p.tickSeconds);
+  assert.equal(row.firstY, y[first]);
+  assert.equal(row.thresholdSeconds, threshold * p.tickSeconds);
+  assert.equal(row.finalY, y.at(-1));
+}
+console.table(clocks);

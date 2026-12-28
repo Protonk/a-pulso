@@ -7,7 +7,30 @@ export function arrival(distance = 12) {
   if (!Number.isInteger(distance) || distance < 1 || distance > 31) {
     throw new RangeError('Choose a distance from 1 to 31 cells');
   }
-  const pool = new Pool();
+  return run(distance, DT, distance + 1);
+}
+
+// Keep the stations fixed. Compare the first nonzero sample with
+// the first sample whose magnitude reaches one millimetre per second.
+arrival.clocks = function () {
+  return [1, 2, 4, 8].map((divisor) => {
+    const dt = DT / divisor;
+    const { history } = run(12, dt, Math.round(0.5 / dt));
+    const first = history.find((row) => row.left !== 0);
+    const threshold = history.find((row) => Math.abs(row.left) >= 0.001);
+    return {
+      dt,
+      firstTick: first?.tick ?? null,
+      firstSeconds: first ? first.tick * dt : null,
+      firstY: first?.left ?? null,
+      thresholdSeconds: threshold ? threshold.tick * dt : null,
+      finalY: history.at(-1).left,
+    };
+  });
+};
+
+function run(distance, tickSeconds, ticks) {
+  const pool = new Pool(undefined, tickSeconds);
   const start = 47 * NX + 64;
   pool.mx.fill(0.4 * pool.h[start], start, start + 64);
 
@@ -28,10 +51,10 @@ export function arrival(distance = 12) {
   }
 
   const history = [read()];
-  while (pool.tick <= distance) {
+  while (pool.tick < ticks) {
     pool.step({
       afterTransport(_, dt) {
-        if (dt !== DT) {
+        if (dt !== tickSeconds) {
           throw new Error('Counting columns requires one pair of sweeps per tick');
         }
       },

@@ -155,6 +155,33 @@ It also checks that each tick takes one accepted pair of sweeps.
 both transverse momenta to stay zero through exchange and mixing.
 The tick counts belong to this grid.
 
+### Does the wait last as long on a faster clock?
+
+Keep the grid, current and stations fixed at distance 12. Vary only
+the length of a tick. This runs 900 ticks in four private pools
+synchronously, so the browser may pause briefly.
+
+~~~js
+console.table(freeboard.toys.arrival.clocks())
+~~~
+
+At the left station the first nonzero y velocity (`firstY`, in m/s)
+occurs on tick 12 in each run. Its time (`firstSeconds`) halves
+with the tick length `dt`. Now wait for a speed of at least 1 mm/s
+along y. `thresholdSeconds` records the first sample to reach it.
+`finalY` gives the signed velocity in m/s at half a second.
+
+| Ticks/s | First nonzero (s) | First speed ≥ 1 mm/s (s) | Final y (m/s) |
+|---:|---:|---:|---:|
+| 120 | 0.1000 | 0.150000 | −0.005623 |
+| 240 | 0.0500 | 0.137500 | −0.005177 |
+| 480 | 0.0250 | 0.131250 | −0.005052 |
+| 960 | 0.0125 | 0.128125 | −0.005008 |
+
+The first nonzero reading at 960 ticks/s is about −1.1 × 10⁻¹⁶ m/s.
+Rounding can affect the first nonzero tick. The four trials give
+no rule for that tick under further refinement.
+
 ## Move a detector past two bends
 
 This optical experiment borrows the display and parks the pool. An

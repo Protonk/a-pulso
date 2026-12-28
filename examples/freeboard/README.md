@@ -29,7 +29,9 @@ to run the hoop, write a toy or put everything back.
 
 [Two taps](toys.md#which-way-will-the-water-go) let you predict motion
 from unsigned readings and see a later surface reading cancel within
-one tick.
+one tick. [A current one cell away](toys.md#how-long-can-a-cell-stay-still-beside-a-current)
+lets you compare the first tick with a nonzero reading and the first
+with a speed of at least 1 mm/s.
 
 ## Catch the reflection
 
