@@ -1,4 +1,4 @@
-import APulso.Redistribution
+import APulso.WorkIntervals
 
 /-! The selection of pairs can depend on the state at the late visit. -/
 
@@ -45,16 +45,16 @@ theorem redistribution_price (u : State) (S : Set Lattice) {L : ℝ} (hL : 0 ≤
 chosen tolerance on the work. Both the allowance and the factor are arbitrary. -/
 theorem late_redistribution {a : State} {H : ℝ} (stop : PeriodicIVP.flow.limit a = some H)
     {B L : ℝ} (hB : 0 ≤ B) (hL : 0 ≤ L) :
-    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
-      s ∈ (flowPrefix a).attained ∧
+    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ioo (opening H N) (start H N),
+      s ∈ (flowPrefix a).attained ∧ InteriorZeros a s ∧
         let u := PeriodicIVP.flow.value a s
         slopeSize u < (N:ℝ)/16384 ∧
         (1 + L^2 * B) * N * (1 + slopeSize u) < production u - loss u ∧
         ∀ S : Set Lattice, amplitudeSum u S ^ 2 ≤ B * N →
           2 * L * absoluteRedistribution u S < 6 * production u := by
-  filter_upwards [late_rise_below stop (1 + L^2 * B) (by positivity)] with n h
-  obtain ⟨s,hs,live,cap,rise⟩ := h
-  refine ⟨s,hs,live,cap,rise,?_⟩
+  filter_upwards [late_interior_rise stop (M := 1 + L^2 * B) (by positivity)] with n h
+  obtain ⟨s,hs,live,zeros,cap,rise⟩ := h
+  refine ⟨s,hs,live,zeros,cap,rise,?_⟩
   let u := PeriodicIVP.flow.value a s
   change (1 + L^2 * B) * n * (1 + slopeSize u) < production u - loss u at rise
   intro S budget
@@ -75,9 +75,9 @@ theorem late_redistribution_list {a : State} {H : ℝ} (stop : PeriodicIVP.flow.
           2 * L * (∑ k ∈ S, |redistribution u k|) < 6 * production u := by
   have e : 0 ≤ energy a := sq_nonneg _
   filter_upwards [late_redistribution stop (mul_nonneg hB e) hL] with n h
-  obtain ⟨s,hs,live,cap,rise,all⟩ := h
+  obtain ⟨s,hs,live,_,cap,rise,all⟩ := h
   let u := PeriodicIVP.flow.value a s
-  refine ⟨s,hs,live,cap,?_,?_⟩
+  refine ⟨s,⟨hs.1.le,hs.2⟩,live,cap,?_,?_⟩
   · have y : 0 ≤ slopeSize u := sq_nonneg _
     apply lt_of_le_of_lt _ rise
     exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_left (Nat.cast_nonneg _)

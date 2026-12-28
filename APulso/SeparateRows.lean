@@ -1,30 +1,8 @@
 import APulso.ThreeEdges
-import APulso.RedistributionRise
+import APulso.ProductionRemoval
 
 /-! An arbitrarily fast opening rise on global coasts. Every signed key
 with nonzero redistribution is shrinking and receives zero net work. -/
-
-namespace APulso.Brocot
-open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
-open Toromi.Lifetime
-noncomputable section
-
-theorem shrinks_of_zero_work {u : State} {k : Lattice}
-    (active : redistribution u k ≠ 0) (zero : rowWork u k = 0) : gain u k < 0 := by
-  have pos : 0 < ‖u.val k‖ := by
-    by_contra! h
-    have b := redistribution_bound u k
-    rw [le_antisymm h (norm_nonneg _),zero_mul] at b
-    exact active (abs_nonpos_iff.mp b)
-  have nz : k ≠ 0 := by
-    rintro rfl
-    simp [u.property.1.1] at pos
-  have len := zero_lt_one.trans_le (frequency_gap nz)
-  rw [gain,zero]
-  exact sub_neg.mpr (by positivity)
-
-end
-end APulso.Brocot
 
 namespace APulso.Interference.Separate
 open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure

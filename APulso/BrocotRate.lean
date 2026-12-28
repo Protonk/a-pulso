@@ -89,6 +89,19 @@ private theorem transfer_sum (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u
   rw [inner_smul_left,inner_smul_right,Complex.conj_ofReal,Complex.re_ofReal_mul,
     Complex.re_ofReal_mul,← mul_assoc,← sq,Real.sq_sqrt (hw k).1]
 
+theorem transfer_continuousOn (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2)
+    {v : ℝ → State} {I : Set ℝ} (c : ContinuousOn (fun t => hilbert3 (v t)) I) :
+    ContinuousOn (fun t => transfer w (v t)) I := by
+  have cm : ContinuousOn (fun t => mild (v t)) I :=
+    Topology.IsInducing.subtypeVal.continuousOn_iff.mpr c
+  have cp := MildState.bounded_product.continuous.comp_continuousOn (cm.prodMk cm)
+  unfold transfer
+  simp_rw [(transfer_sum hw _).tsum_eq]
+  exact Complex.continuous_re.comp_continuousOn
+    (((reader hw).continuous.comp_continuousOn c).inner
+      ((scale (n := 2) (by decide) hw).continuous.comp_continuousOn
+        (continuous_subtype_val.comp_continuousOn cp)))
+
 private theorem dissipation_sum (hw : ∀ k, 0 ≤ w k ∧ w k ≤ length k ^ 2) (u : State) :
     HasSum (fun k => w k * length k ^ 2 * ‖u.val k‖ ^ 2)
       (inner ℂ (reader hw (hilbert3 u))
