@@ -21,6 +21,7 @@ import APulso.FiniteKicks
 import APulso.FixedClocks
 import APulso.FixedHorizon
 import APulso.ForceMemory
+import APulso.FourReadings
 import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking
@@ -49,6 +50,7 @@ import APulso.OddCount
 import APulso.OverlapLimit
 import APulso.PointSpeed
 import APulso.Pointwise
+import APulso.ProductHistory
 import APulso.ProductRecovery
 import APulso.RecipientWindow
 import APulso.Reciprocity

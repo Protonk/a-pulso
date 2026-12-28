@@ -85,7 +85,7 @@ def row : ℕ → ℝ → ℤ → (ℤ → ℝ) →ₗ[ℝ] ℝ
       (if j ≤ 0 then (1:ℝ) else -1) • row n (μ-1) (j-1) +
       (if 0 ≤ j then (1:ℝ) else -1) • row n (μ-1) (j+1)
 
-private theorem side (j : ℤ) :
+theorem side (j : ℤ) :
     turn j * -I = Complex.ofReal (if j ≤ 0 then 1 else -1) * turn (j-1) := by
   unfold turn
   split
@@ -141,7 +141,7 @@ private theorem scale (x y : ℂ) (r : ℝ) : bracket (r • x) y = r • bracke
   simp [bracket,Complex.mul_re,Complex.real_smul]
   ring
 
-private theorem cell_eq (p : Profile) (hp : p.width ≤ m) (i j : ℤ) :
+theorem cell_eq (p : Profile) (hp : p.width ≤ m) (i j : ℤ) :
     cell m i j (table m p) = bracket (raw p i + raw p (-i)) (raw p j) := by
   have fold : (if i = 0 then (2:ℝ) else 1) • seen p i.natAbs =
       raw p i + raw p (-i) := by
