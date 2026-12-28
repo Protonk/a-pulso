@@ -1034,6 +1034,77 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.Supplied.helper
 #check APulso.Brocot.Supplied.helper_history
 
+-- §1.16.1. Change the row before the helper
+-- The Boolean full selects h = 2 when true and h = 1 when false.
+#check APulso.Interference.Relay.launch
+#check APulso.Interference.Relay.global
+#check APulso.Interference.Relay.sent
+#check APulso.Interference.Relay.work
+#check APulso.Interference.Relay.gains
+#check APulso.Interference.Relay.rising
+#check APulso.Interference.Relay.readings
+#check APulso.Interference.Relay.no_direct
+
+-- §1.16.2. Compare three totals
+#check APulso.Brocot.orderedWork_sum
+#check APulso.Brocot.orderedWork_swap
+#check APulso.Brocot.orderedWork_summable
+#check APulso.Brocot.work_difference
+#check APulso.Brocot.overlap_sum
+#check APulso.Brocot.growingWork_sum
+#check APulso.Brocot.lost_on_nongrowing
+#check APulso.Brocot.direct_of_totals
+#check APulso.Brocot.direct_of_drawdown
+#check APulso.Interference.Relay.totals
+
+-- §1.16.3. Count both inputs to the same transfer
+#check APulso.Brocot.sameSide
+#check APulso.Brocot.donor_test
+#check APulso.Brocot.donor_of_sameSide_lt
+#check APulso.Brocot.cost_of_no_direct
+#check APulso.Brocot.assigned_sum
+#check APulso.Brocot.uncovered_total_le
+#check APulso.Brocot.compensated_paid
+#check APulso.Brocot.compensation_le_overlap
+#check APulso.Brocot.some_donor_helps
+#check APulso.Interference.Relay.equality
+
+-- §1.16.4. Look outside the occupied rows
+#check APulso.Brocot.empty_work_rate
+#check APulso.Brocot.empty_gain_rate
+#check APulso.Brocot.empty_effect_rate
+#check APulso.Brocot.direct_after_erasure
+#check APulso.Interference.Relay.vacant
+#check APulso.Interference.Relay.rates
+#check APulso.Interference.Relay.immediately
+
+-- §1.16.5. Many recipients with many donors
+#check APulso.Brocot.DirectlySupplied
+#check APulso.Brocot.DirectlySupplied.donor
+#check APulso.Brocot.DirectlySupplied.history
+#check APulso.Brocot.ManyDirect
+#check APulso.Brocot.direct_of_overlap
+
+-- §1.16.6. A test on a finite band
+#check APulso.Brocot.bandSlope_sum
+#check APulso.Brocot.bandGain_sum
+#check APulso.Brocot.meter_balance
+#check APulso.Brocot.direct_outside
+#check APulso.Brocot.band_tail
+#check APulso.Brocot.rising_loss
+#check APulso.Brocot.rising_band
+
+-- §1.16.7. A rise inside the band
+#check APulso.Brocot.low_visit
+#check APulso.Brocot.band_crossing
+
+-- §1.16.8. The price of avoiding direct help
+#check APulso.Brocot.band_witness
+#check APulso.Brocot.late_band
+#check APulso.Brocot.late_donors
+#check APulso.Brocot.direct_of_majorant
+#check APulso.Brocot.price_of_avoidance
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -95,6 +95,12 @@ hypothetical finite endpoint. In §1.15.5 follow the rows giving
 up work. In §§1.15.6–9 follow the pairs helping a given growing
 row. What would it take to identify a member of both groups?
 
+§1.16 asks whether the groups must meet even if we name no one.
+In §1.16.1 change only the first of three rows. The last gets the
+same help either way. Compare the totals in §1.16.2, then look at
+an empty row in §1.16.4. The remaining steps ask what it would
+cost to avoid direct help on the way to a finite stop.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -225,6 +231,10 @@ claims with their formal statements still requires reading both.
 | §1.15.3–4 Bound the rise | [Cube](../APulso/DrawdownLattice.lean), [input](../APulso/DrawdownInput.lean), [bound](../APulso/Drawdown.lean), [integration](../APulso/DrawdownClock.lean) | `Brocot.drawdown_bound` uses only negative work and squared slope. `drawdown_log` follows the rise along a coast. |
 | §1.15.5–6 An earlier date | [Omitted work](../APulso/WorkMask.lean), [remainder](../APulso/DrawdownTail.lean), [first visit](../APulso/BrocotRise.lean), [common date](../APulso/LateSupply.lean) | `excess_unbounded` uses a single lower bound for all lists. `late_supply` chooses a time for both tests. |
 | §1.15.7–9 Help received | [Sum](../APulso/PresenceSum.lean), [lists](../APulso/PresenceList.lean), [earlier velocity](../APulso/PresenceEnvelope.lean), [helpers](../APulso/RecentSupply.lean), [history](../APulso/LateSupply.lean) | `Supplied.small` bounds the part of the help covered by either exclusion. `Supplied.helper_history` finds earlier growth outside both. |
+| §1.16.1–3 Do the groups meet? | [Two launches](../APulso/ShearRelay.lean), [inputs](../APulso/DonorTest.lean), [assignment](../APulso/CompensatedWork.lean), [totals](../APulso/WorkTotals.lean) | `direct_of_totals` finds a growing row helped by a donor. `Interference.Relay.equality` and `no_direct` show why the test is strict. |
+| §1.16.4 An empty row | [Derivatives](../APulso/EmptyRecipient.lean), [application](../APulso/ShearRelay.lean) | `direct_after_erasure` compares input lengths at launch. `Interference.Relay.immediately` follows the intact coast. |
+| §1.16.5–6 Many donors | [Lists](../APulso/DonorSpread.lean), [band](../APulso/SlopeBand.lean) | `direct_outside` allows a list of recipients. For each passing recipient, `DirectlySupplied.history` allows a fresh list of donors. |
+| §1.16.7–8 The cost of avoiding help | [Window](../APulso/BandWindow.lean), [rate](../APulso/BandRate.lean), [alternatives](../APulso/LateDonors.lean) | `band_crossing` places the rise. Compare `direct_of_overlap` with `price_of_avoidance` under the same hypothetical stop. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

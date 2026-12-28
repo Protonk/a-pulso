@@ -157,6 +157,16 @@ theorem vacant :
   congr 1
   ring
 
+theorem rates :
+    let v := PeriodicIVP.flow.value (u true)
+    HasDerivWithinAt (fun t => gain (v t) (V (-1))) 1024 (Set.Ici 0) 0 ∧
+    HasDerivWithinAt (fun t => effect (v t) (V 0) (v t).val (V (-1))) 1024 (Set.Ici 0) 0 := by
+  obtain ⟨empty,initial,erased⟩ := vacant
+  have g := empty_gain_rate empty
+  have d := empty_effect_rate (k := V 0) empty (by decide)
+  norm_num [initial,erased,Z_norm] at g d
+  exact ⟨g,d⟩
+
 /-- The absence of direct help cannot last even for a short time. The destination
 here is outside the support of both launches. -/
 theorem immediately :

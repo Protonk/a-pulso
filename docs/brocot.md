@@ -344,4 +344,30 @@ At [common late times](../APulso/LateSupply.lean) many growing rows
 also require many helpers that have grown since that date.
 Does one of these helpers give up work at the same time?
 
+## Direct help
+
+[§1.16](../paper/A-PULSO.md#116-when-does-a-donor-help-a-growing-row)
+compares the gross work sent with the net losses $F$. Their difference
+$\Theta$ is the sum, row by row, of the smaller of the two amounts
+received and sent. If growing rows receive more net work than this,
+[some donor helps one of them](../APulso/WorkTotals.lean).
+The test uses all the ordered terms in the equation but needs no
+choice of a particular helper or recipient.
+
+At [equality in a shear](../APulso/ShearRelay.lean) no donor helps
+any growing row. That absence lasts only an instant. At an empty
+row the effect of removing a donor is initially zero. If the
+removal reduces the incoming magnitude, the intact flow
+[shows direct help immediately](../APulso/EmptyRecipient.lean).
+
+At a hypothetical finite stop, if $Y\Theta$ has an integrable
+majorant on a final interval, [many growing rows each have many
+donors among their helpers](../APulso/LateDonors.lean) in every
+sufficiently late window. The instant comes from an increase in
+[a finite band](../APulso/BandWindow.lean). We have no general
+estimate supplying this majorant. A second way forward would be
+to quantify the empty-row test for small occupied rows. How small
+must the old coefficient be for the new input to determine the
+sign before it changes appreciably?
+
 Run `lake build APulso` to check the linked Lean modules.

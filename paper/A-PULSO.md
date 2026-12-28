@@ -83,6 +83,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.15 What must shrink for the slope to rise?
 
+§1.16 When does a donor help a growing row?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -5987,6 +5989,319 @@ $-2$ helps the pair of $-1$ while itself receiving positive work.
 
 Must any of these growing rows be helped directly by a pair
 that is giving up work in total?
+
+### 1.16. When does a donor help a growing row?
+
+#### 1.16.1. Change the row before the helper
+
+In §1.15.2 we could see the donor at work. Now keep the
+recipient, its gain and the help it gets from its neighbour
+fixed. Can the neighbour cease to be a donor?
+
+Use the shear of §1.14.2 with $a_1=a_{-1}=16$. In the
+coordinates $b_j=i^jc_j$ take
+$$
+                  (b_0,b_1,b_2)=(h,4,2),\qquad h=1,2 .
+$$
+Include conjugates and set the other coefficients to zero.
+Both coasts are global. The input at $j$ in these coordinates
+is $16(b_{j-1}-b_{j+1})$. Thus row $0$ sends $64h$ to row
+$1$, which sends $128$ to row $2$. These are the only nonzero
+transfers apart from their conjugates.
+$$
+\begin{array}{c|rrr|rrr}
+ &w_0&w_1&w_2&g_0&g_1&g_2\\ \hline
+ h=1&-64&-64&128&-65&-96&108\\
+ h=2&-128&0&128&-132&-32&108
+\end{array}
+$$
+Each shear key has zero work and gain $-256$. Hence
+$Y'=4(-256+g_0+2g_1+5g_2)$ is $108$ and $352$ respectively.
+
+In both launches $D_{2,1}(u)=128$. At $h=1$ the helper
+gives up $64$ in total. At $h=2$ it receives exactly as much
+as it sends. It still shrinks, by diffusion alone.
+
+At $h=2$ the only donor pair is that of $0$ and the only growing
+pair is that of $2$. There is no shear at distance two, so
+$D_{2,0}(u)=0$. **No donor helps a growing row.** How much
+work has to be received and sent at the same time for this
+to happen?
+
+#### 1.16.2. Compare three totals
+
+Return to any state. For the ordered inputs of §1.14.5 put
+$$
+ A_{qp}=\operatorname{Re}\langle u_q,T_{qp}\rangle,\qquad
+ w_q=\sum_p A_{qp}.
+$$
+Here $q-p$ transports $p$ into $q$. Reversing the transfer
+gives $A_{pq}=-A_{qp}$. Indeed projection drops out against
+the test row, $p\cdot u_{q-p}=q\cdot u_{q-p}$ by incompressibility,
+and $u_{p-q}=\overline{u_{q-p}}$. The sums below converge
+absolutely since $|A_{qp}|\le x_q |p|x_p x_{q-p}$ and
+$W_0,W_1$ are finite.
+
+At $p$ let $I_p=\sum_q(A_{pq})_+$ and $O_p=\sum_q(-A_{pq})_+$.
+The difference is $w_p$. Compare the **gross** work sent
+$\mathcal T=\sum_p O_p$ with the **net** losses $F$ of §1.15.1.
+$$
+ \Theta=\mathcal T-F
+        =\sum_p\big(O_p-(-w_p)_+\big)
+        =\sum_p\min(I_p,O_p).
+$$
+This counts the part both received and sent at the same row.
+It says nothing about which came first. Compare this difference
+with a third total, the net work received by growing rows.
+We will prove
+$$
+ \boxed{\quad \Theta<F_\uparrow=\sum_{g_q>0} w_q
+  \quad\Longrightarrow\quad
+  \text{some donor helps a growing row.}\quad}
+$$
+Even $\mathcal T+Y<2F$ suffices, since
+$F-F_\uparrow\le\sum_{g_q\le0}\lambda_q x_q^2\le Y$.
+
+In §1.16.1 count both signs. The two launches have the same
+$F=F_\uparrow=256$. Gross work is $384$ and $512$, so
+$\Theta$ is $128$ and $256$. The strict test succeeds at
+$h=1$. At equality the conclusion fails.
+
+#### 1.16.3. Count both inputs to the same transfer
+
+Mark each donor by $d_k=1$ and put $d_k=0$ otherwise.
+For a fixed recipient $q$ form
+$$
+ r_q=\sum_p(1-d_p-d_{q-p})A_{qp}.
+$$
+This keeps the work from two unmarked inputs and subtracts
+the work from two donors. A mixed pair drops out. Indeed
+§1.15.7 and $d_{-k}=d_k$ give
+$$
+ \sum_{k:w_k<0}D_{qk}(u)
+   =2\sum_p(d_p+d_{q-p})A_{qp}=2(w_q-r_q).
+$$
+Each marked input is counted at both signs of its key.
+Thus $r_q<w_q$ suffices for a donor to help $q$.
+A signed sum can conceal opposing effects.
+
+Suppose no donor helps any growing row. Then $w_q\le r_q$
+wherever $g_q>0$. We claim, with the last two bounds valid
+at every state,
+$$
+ F_\uparrow\le \rho=\sum_{g_q>0}(r_q)_+
+       \le \mathcal C=\sum_{w_p\ge0}O_p
+       \le \Theta .
+$$
+For the middle inequality fix a growing $q$, so $w_q>0$.
+There are just two ways to contribute positively to $r_q$.
+
+* Both inputs are unmarked and $A_{qp}>0$. Count the work
+  sent by $p$ at its destination $q$.
+* Both inputs are donors and $A_{qp}<0$. Count the work
+  sent by $q$ at its source $q$.
+
+Each sender is unmarked. A transfer is counted at its
+destination only for an unmarked transporting key, at its
+source only for a marked one. Reversing direction preserves
+that mark, so no transfer is counted twice. This proves
+$\rho\le\mathcal C$. Finally $O_p\le I_p$ at every unmarked
+row, giving $\mathcal C\le\Theta$.
+
+Thus in the absence of direct help $F_\uparrow\le\Theta$,
+as required. In §1.16.1 at $h=2$ the two ends of this chain
+are both $256$. Every inequality in it is an equality.
+
+#### 1.16.4. Look outside the occupied rows
+
+How long does the absence of direct help in §1.16.1 last?
+Look at the vertical row $-1$, with key $(1,-1,0)$. It is
+empty. Its gain is zero. At $h=2$ its nonlinear input is
+$-32i\,e_z$. Erasing the donor pair of $0$ takes that input
+to zero.
+
+**An empty recipient.** At any state suppose $u_q=0$ and
+$w_k<0$, with $q\ne\pm k$. Write $B$ for the input at $q$
+and $B^-$ for its value with the pair of $k$ erased. If
+$$
+                              |B^-|<|B|,
+$$
+then at every sufficiently small positive time on the unforced
+coast, $q$ is growing and the pair of $k$ is a donor helping it.
+
+Indeed $u_q'=B$ at launch. Along the coast, erase the pair
+afresh at each time when computing $B^-(t)$. Both inputs have
+right derivatives by the calculation with retained rows in
+§1.11.5.
+The effect of keeping the pair is
+$$
+ D_{qk}(u(t))=\operatorname{Re}\langle u_q(t),B(t)-B^-(t)\rangle .
+$$
+This and $g_q(t)$ vanish at zero. In each derivative the term
+differentiating the input vanishes there too. Thus at launch
+$$
+ \begin{aligned}
+ g_q'&=|B|^2,\\
+ D_{qk}'&=|B|^2-\operatorname{Re}\langle B,B^-\rangle
+                  \ge |B|(|B|-|B^-|).
+ \end{aligned}
+$$
+Both derivatives are positive and $w_k$ stays negative by
+continuity. This proves the claim.
+
+In the example both derivatives are $1024$. The donor at
+$0$ immediately helps a growing row. This conclusion does
+not require us to decide whether row $1$ continues to receive
+as much as it sends.
+
+#### 1.16.5. Many recipients with many donors
+
+Suppose the unforced coast from $a$ has a finite endpoint $H$.
+Fix $0\le b<H$, $v=u(b)$ and $M\ge1$. Here is a sufficient
+condition using only the totals of §1.16.2,
+$$
+                      Y\Theta\ \text{is integrable on }[b,H).
+$$
+For every sufficiently large integer $N$ there is then one
+attained $s\ge b$ in $[H-1/(2N),H-1/N^2)$ with **more than
+$N$ growing keys** $q$ of length at most $N$, each with
+**more than $N$ helpers** $k$ satisfying
+$$
+       w_k(s)<0,\qquad x_k(s)>M\sqrt N\,|v_k|.
+$$
+Count signed keys. Each such helper grew at some time in
+$[b,s)$ and is shrinking at $s$. The helpers may differ from
+one recipient to the next. We choose the date afresh, without
+requiring it to be the date of §1.15.6.
+
+**First fix a recipient.** At the current state take the test
+of §1.15.9 with $L=4$ and add one condition,
+$$
+         64N(C_q+M^2 U_q)<\lambda_q g_q,\qquad 2r_q<w_q .
+$$
+The first inequality gives growth. For any list of at most
+$N$ possible helpers, the sum of $|D_{qk}(u)|$ on the list
+and all keys with $x_k\le M\sqrt N\,|v_k|$ is less than $w_q$.
+But the second inequality makes the signed sum over donors
+greater than $w_q$ by §1.16.3. A donor outside both exclusions
+therefore helps $q$. This proves the count for each passing
+recipient. Earlier growth follows
+from the increase in $x_k^2$ as in §1.15.5.
+
+#### 1.16.6. A test on a finite band
+
+We want many recipients to pass at once. Work with the part
+of the squared slope up to length $N$ and its rate,
+$$
+ Y_N=\sum_{|q|\le N}\lambda_q x_q^2,\qquad
+ \beta_N=\sum_{|q|\le N}\lambda_q g_q=\tfrac12Y_N'.
+$$
+Set $E_0=E(a)$, $Z=W_1(v)$ and
+$\Gamma=E_0+64(E_0+M^2 Z^2)$. We claim it suffices to have
+$$
+                  \beta_N>\Gamma N Y+2N^2\rho .
+$$
+Indeed suppose at most $N$ keys in the band pass both
+inequalities of §1.16.5. They contribute at most $NE_0Y$
+by §1.13.9. On keys failing the first inequality sum its
+left side to get at most $64N(E_0+M^2Z^2)Y$. Each remaining
+key is growing but fails the second inequality. Hence
+$$
+         \lambda_q g_q\le\lambda_q w_q\le2N^2(r_q)_+ .
+$$
+Sum to obtain the contradiction. The restriction to a band
+is what lets us charge at most $2N^2$ per unit in $\rho$.
+
+**How much lies in the band?** At an instant when $P>D$,
+Cauchy–Schwarz and §1.15.3 give
+$$
+ D<P\le\sqrt Y\Big(\sum_q\lambda_q|B_q|^2\Big)^{1/2}
+      \le4W_0\sqrt{YD},\qquad
+ D\le16 W_0^2Y\le2496 Y^{3/2}\sqrt D .
+$$
+Thus
+$D\le(2496Y)^2Y$. Since $N^2(Y-Y_N)\le D$, whenever
+$0<N$ and $Y\le N/16384$ at such an instant,
+$$
+                            Y_N\ge Y/2 .
+$$
+
+#### 1.16.7. A rise inside the band
+
+Keep the same window as §1.16.5. For every sufficiently
+large $N$ we can find $r\le t$ in it, both after $b$, with
+$$
+ \begin{aligned}
+        Y_N(r)&\le N/131072,\qquad Y_N(t)\ge N/65536,\\
+        N/131072&\le Y(s)<N/16384\qquad(r\le s\le t).
+ \end{aligned}
+$$
+
+At the right endpoint of the window $Y>N/16384$ by §1.13.7.
+Earlier in the window $Y<N/131072$ somewhere. Otherwise
+the integral of $Y$ there would be at least $1/(4\cdot131072)$,
+since the width is at least $1/(4N)$. But $2\int Y$ is
+the drop of $E$ and tends to zero on these late intervals.
+
+After this low visit stop at the first time $z$ with
+$Y=N/16384$. Take $r$ to be the last visit to $N/131072$
+before $z$. Then $Y_N(r)\le Y(r)$. Between $r$ and $z$
+take the last visit $d$ to $N/32768$. All three dates
+exist by continuity.
+
+Since $Y(z)>Y(d)$ there is a $t\in[d,z)$ with $P>D$ by
+the right derivative test of §1.13.8. At that instant
+$$
+                 N/32768\le Y(t)<N/16384 .
+$$
+Now §1.16.6 gives the required lower bound for $Y_N(t)$.
+
+We used a rise of the full slope to locate the endpoint $t$.
+The rise of $Y_N$ from $r$ to $t$ will supply the instant
+for the donor test. The two rates need never be compared at
+that instant.
+
+#### 1.16.8. The price of avoiding direct help
+
+Fix $A>0$ and any integrable real function $f$ on $[b,H)$.
+For every sufficiently large $N$, somewhere on the interval
+$[r,t]$ of §1.16.7,
+$$
+                      \beta_N>A N Y+N f .
+$$
+Otherwise integrate, using $2\beta_N=Y_N'$ and $E'=-2Y$,
+$$
+ \frac{N}{131072}\le Y_N(t)-Y_N(r)
+       \le AN\big(E(r)-E(t)\big)+2N\int_r^t f(s)\,ds .
+$$
+Divide by $N$. The right side tends to zero. Nothing has
+been evaluated at $H$.
+
+Take $A=1+\Gamma+262144K$ with $K\ge0$ and replace $f$
+by $262144f$. At the resulting instant $s$, either the
+conclusion about many recipients and donors in §1.16.5
+holds or
+$$
+                     Y(s)\rho(s)>K Y(s)+f(s).
+$$
+Indeed if this strict inequality fails, the lower bound
+$Y\ge N/131072$ gives
+$2N^2\rho\le262144N(KY+f)$, and §1.16.6 applies.
+Taking $K=0$ and $f=Y\Theta$ proves §1.16.5 since
+$\rho\le\Theta$.
+
+If no donor helps any growing row on $[b,H)$, the second
+alternative must hold for every proposed $K,f$ at some
+instant in each sufficiently late window. Thus the work
+$\mathcal C$ sent by rows that receive at least as much as
+they send must exceed every fixed bound. Even $Y\mathcal C$
+admits no integrable upper bound on this interval.
+
+In §1.16.1 the middle row received as much as it sent, yet
+§1.16.4 found a new recipient outside the three rows.
+Can the flow sustain the required simultaneous transfers
+while keeping every growing row out of direct reach of
+every donor?
 
 ## 2. Freeboard
 
