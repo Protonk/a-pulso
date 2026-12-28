@@ -71,8 +71,9 @@ with `node examples/freeboard/traces.mjs` after the prediction.
 
 ## After a first attempt
 
-To host a group of fresh Luna readers, see
-[the workshop](workshop.md). The [worked answers](answers.md)
+To compare two versions with 12, 14 or 16 fresh Luna readers, use
+[the paired readings](comparison.md). For a wider selection of routes,
+see [the workshop](workshop.md). The [worked answers](answers.md)
 include hints, control experiments and ways to try a changed case.
 The [further questions](further.md) go beyond the printed steps.
 Their [solutions](solutions.md) are separate.

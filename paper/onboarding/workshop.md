@@ -4,6 +4,11 @@ The question for the host is what a reader can **do** after a page.
 Pick a claim that could be carried into a different problem. Keep
 the reader's first attempt even if a later answer is better.
 
+For the narrower [paired comparison](comparison.md) of the revised
+readings, use the prepared stops there. Save the changed cases before
+exchanging claims. The broader workshop below also allows discussion
+between stops.
+
 ## Plan a pass through §1
 
 Choose a single revision. From the repository root run
@@ -28,20 +33,20 @@ tools. Send only the next passage when the reader is ready. Keep
 the same reader for the whole route. Close a pair's first attempts
 before exchanging claims.
 
-Each row gives the host a changed case to hold back. On the two
-routes without exercises, ask for the line that justifies the first
-conclusion and any premise the reader needs from earlier pages.
+Each row gives the host a changed case to hold back. On Playback,
+which has no prepared exercises, ask for the line that justifies
+the first conclusion and any premise needed from earlier pages.
 Supply a requested earlier passage separately and record its number.
 
 | Route | Steps, in order | A change to try after the first argument |
 | --- | --- | --- |
 | Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
 | Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
-| Fixed dates | §§1.6.4–5 | Let the prescribed edit date approach $H$ from below as the width grows. Does the construction still defeat a fixed positive accuracy? What changes at equality? |
+| Fixed dates | §§1.6.4–5 | The dates alternate between $H$ and $H/(n+2)$. Which widths admit exact answers? Which have a common accuracy obstruction? |
 | Playback | §§1.11.1, 1.11.3–5 | Reverse the shear alone. Which of the outgoing signal and the first returning contribution changes sign? Trace the two factors. |
-| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints separate. Try §1.12.8 unaided. |
+| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Give the three hints one at a time. Try §1.12.8 unaided. |
 | Rise | §§1.13.7–9 | Move the test to $H-2/N^2$. Can you still force a lower bound proportional to $N$? Choose the integer in the restart test. |
-| Removal | §§1.20.1–5 | Keep only the two outer readings and sum them. Which evidence for the middle survives if the readings are weighted by squared frequency? |
+| Removal | §§1.20.1–5 | Before §1.20.2 compare $g_0+5g_2$ with $g_0+5g_2+ag_1$. Could the new coefficient hide the launch sign? |
 | Timing | §§1.20.6–10 | Which observer can identify the launch, one who sees the initial rate of an outer vertical row or one who sees the entire horizontal shear? Give the launch data from §1.20.1. |
 | Disc | §§1.20.11–15 | Restart at $t-R/2$ instead of $t-R$. How must you change the restrictions on $R$? Which parts of the proof still work? |
 | Zeros | §§1.20.16–17 | A reader chooses the scales last, but each must lie below a known envelope chosen first. Does this change which tolerances work? |
@@ -113,14 +118,18 @@ informative as the one below.
   the new interior date. The displayed accuracy is bounded below
   by $R^2 e^{-4H}/100000$. At the horizon the edited state is
   known exactly. There is no final interval left in which to
-  complete the construction.
+  complete the construction. On the alternating schedule every
+  interior date still has a positive gap on both sides.
 * **Playback.** The outgoing coefficient rate contains one factor
   of $A$. Returning to $K$ uses the shear again, giving $A^2$.
 * **Rise.** For large $N$ try the restart test with
   $\lfloor N/2\rfloor$. The guaranteed duration must cover $2/N^2$.
+  To keep $N/32768$ as the low threshold with room to spare, take
+  $\lfloor N/\sqrt2\rfloor\ge 2N/3$ for $N\ge25$.
 * **Removal and timing.** The two outer gains add to $-600$
   in either launch. With weights $1,5$ the sums are $1400$ and
-  $-6600$. Either outer gain alone distinguishes the launches.
+  $-6600$. Adding $ag_1$ subtracts $200a$ from both. Either outer
+  gain alone distinguishes the launches.
   Even all the horizontal coefficients in §1.20.10 fail.
 * **Disc.** The target is now $R/2$ units after the restart.
   Require $R/2<t$, $3R/2<T-t$ and $2R\le\eta^2$. The target only
@@ -144,12 +153,14 @@ informative as the one below.
 
 ### A separate route through the pool
 
-For §§2.1–7 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
+For §§2.1–8 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
 Keep the initial surface speed and the depth. Could both contributions
 shrink while the magnitude of their sum grows? Ask for a profile.
 For the two taps, ask when the prediction first applies and what
 happens by the end of the tick. For the current, compare two meanings
-of arrival. For the probe, ask who chooses the sign and how often.
+of arrival. For the probe, ask who chooses the sign and how often. For the white
+stroke, record a prediction before giving the three displacements.
+Keep coordinates in the pool separate from screen pixels.
 
 ### Across the two sections
 
