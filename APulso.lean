@@ -94,9 +94,11 @@ import APulso.Reciprocity
 import APulso.Recoil
 import APulso.RecordLines
 import APulso.RelayAcceleration
+import APulso.RelayComparison
 import APulso.RelayFamily
 import APulso.RelayLaunch
 import APulso.RelayRates
+import APulso.RelaySignal
 import APulso.ReleasePrice
 import APulso.Repair
 import APulso.RescaledDecision
