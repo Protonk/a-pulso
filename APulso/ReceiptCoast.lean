@@ -9,7 +9,7 @@ open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
 open Toromi.Lifetime Set Filter Topology
 noncomputable section
 
-private theorem early (u : State) : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ (flowPrefix u).attained := by
+theorem early_attained (u : State) : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ (flowPrefix u).attained := by
   cases e : PeriodicIVP.flow.limit u with
   | none =>
     filter_upwards [self_mem_nhdsWithin] with t ht
@@ -42,7 +42,7 @@ theorem early_difference (S : Rows) (u : State) {q : Lattice}
     (by rw [show v = omitRows S u from rfl,rate_change S u hq]; exact more)
   have lim := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl (0:ℝ))).mp
     (d.mono Ioi_subset_Ici_self)
-  filter_upwards [early u,early v,lim.eventually (lt_mem_nhds h),self_mem_nhdsWithin]
+  filter_upwards [early_attained u,early_attained v,lim.eventually (lt_mem_nhds h),self_mem_nhdsWithin]
     with t hu hv ht ht0
   have p : 0 < t := ht0
   simp only [slope_def_field,Pi.sub_apply,PeriodicIVP.flow.initial,eq,sub_self,sub_zero] at ht

@@ -1,11 +1,12 @@
 import APulso.ShearWork
+import APulso.EmptyRecipient
 
 /-! Change only the row upstream of the helper. The recipient's gain
 and the helper's effect stay fixed while the helper ceases to be a donor. -/
 
 namespace APulso.Interference.Relay
 open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
-open Toromi.Lifetime APulso.Brocot Finset
+open Toromi.Lifetime APulso.Brocot Finset Filter Topology
 noncomputable section
 
 def wind (m : ℤ) : ℂ := if m = 1 ∨ m = -1 then 16 else 0
@@ -145,6 +146,33 @@ theorem equality : uncoveredTotal (u true) = 256 ∧ compensation (u true) = 256
   have cap := compensation_le_overlap (u true)
   rw [a,b,if_pos rfl] at cap
   constructor <;> linarith only [h,cap,c,uncovered_total_le (u true)]
+
+theorem vacant :
+    let a := u true
+    let v := omitRows (Rows.pair (V 0)) a
+    a.val (V (-1)) = 0 ∧ bilinear a.val a.val (V (-1)) = Z (-32*Complex.I) ∧
+      bilinear v.val v.val (V (-1)) = 0 := by
+  simp only [u,← Launch.masked,Launch.row,Launch.load_eq,Launch.load_without]
+  norm_num [Launch.load,launch,Launch.term,cargo,wind]
+  congr 1
+  ring
+
+/-- The absence of direct help cannot last even for a short time. The destination
+here is outside the support of both launches. -/
+theorem immediately :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ (flowPrefix (u true)).attained ∧
+      let v := PeriodicIVP.flow.value (u true) t
+      0 < gain v (V (-1)) ∧ rowWork v (V 0) < 0 ∧
+        0 < effect v (V 0) v.val (V (-1)) := by
+  obtain ⟨empty,initial,erased⟩ := vacant
+  apply direct_after_erasure empty (by decide)
+  · norm_num [(work true).1]
+  · dsimp only
+    rw [initial,erased,norm_zero,norm_pos_iff]
+    intro h
+    have z := Z_norm (-32*Complex.I)
+    rw [h] at z
+    norm_num at z
 
 end
 end APulso.Interference.Relay
