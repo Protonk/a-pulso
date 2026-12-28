@@ -85,8 +85,5 @@ theorem correction_add (h : p.c 0 ≠ 0) (δ : ℝ) :
     (p.edit (m+1) (p.correction m δ)).order m 0 = p.order m 0 + δ := by
   rw [next_order,← mul_assoc,correction,mul_div_cancel₀ _ (by simp [h]),Complex.ofReal_re]
 
-theorem correction_neg (δ : ℝ) : p.correction m (-δ) = -p.correction m δ := by
-  simp [correction,neg_div]
-
 end
 end APulso.Interference.Cosine.Profile

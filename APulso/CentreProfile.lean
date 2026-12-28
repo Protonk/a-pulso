@@ -84,15 +84,15 @@ theorem edit_film (r : ℕ) (w : ℂ) (t : ℝ) (ht : 0 ≤ t) :
   simp only [edit]
   split_ifs <;> first | omega | ring
 
-theorem edit_norm {r : ℕ} (hr : p.width < r) (w : ℂ) (k : Lattice) :
-    ‖(p.edit r w).state.val k‖ = ‖(p.edit r (-w)).state.val k‖ := by
-  have eq (j : ℤ) : ‖(p.edit r w).c j‖ = ‖(p.edit r (-w)).c j‖ := by
+theorem edit_norm {r : ℕ} (hr : p.width < r) {w v : ℂ} (same : ‖w‖ = ‖v‖)
+    (k : Lattice) : ‖(p.edit r w).state.val k‖ = ‖(p.edit r v).state.val k‖ := by
+  have eq (j : ℤ) : ‖(p.edit r w).c j‖ = ‖(p.edit r v).c j‖ := by
     by_cases h : p.width < j.natAbs
     · simp only [edit,p.off _ h]
-      split_ifs <;> simp
-    rw [p.unchanged w (by omega),p.unchanged (-w) (by omega)]
+      split_ifs <;> simp [same]
+    rw [p.unchanged w (by omega),p.unchanged v (by omega)]
   have nz (x : ℂ) : ‖Z x‖ = ‖x‖ := (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (Z_norm x)
-  change ‖(p.edit r w).launch.raw k‖ = ‖(p.edit r (-w)).launch.raw k‖
+  change ‖(p.edit r w).launch.raw k‖ = ‖(p.edit r v).launch.raw k‖
   simp only [Launch.raw,launch]
   split_ifs <;> simp [nz,eq]
 
