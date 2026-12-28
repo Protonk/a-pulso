@@ -148,6 +148,14 @@ comparisons even while one loses its empty centre. The width-five
 rank tests and numerical instances are in [one record](../examples/one_record.md).
 The general implications and the comparison at all dates are in Lean.
 
+In §§1.19.39–41 give every launch the same velocity increment.
+[One kick](../examples/one_record.md#one-velocity-increment-for-everyone)
+distinguishes preserving each label's own readings from requiring
+one record across every label. In §§1.19.42–44 change the phase of
+a second horizontal wave. A common kick can change the individual
+readings while leaving all comparisons fixed forever, or change
+the comparisons immediately. Both horizontal waves evolve.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -323,6 +331,12 @@ claims with their formal statements still requires reading both.
 | §1.19.36 A common launch | [Formula](../APulso/SharedCorner.lean) · [Test](../APulso/CornerTest.lean) | `Products.common_iff` tests the three candidates. `Products.no_reverse` rules out reversing all three comparisons. |
 | §1.19.37 Change the three tables | [Plane](../APulso/TriangleShift.lean) | `Products.Triangle.exists_rival_iff` gives the strict side test. `Products.Triangle.Rival.lift` retains arbitrary imaginary lists. |
 | §1.19.38 Compare at every date | [Exchange](../APulso/TriangleShift.lean) · [Two dates](../APulso/ProductHistory.lean) | `Products.Triangle.exchange_gram` adds a common table. `Products.history_difference` and `Products.contact_difference` propagate equality of differences. |
+| §1.19.39 One velocity increment | [Kick](../APulso/CommonKick.lean) · [Fields](../APulso/KickWitness.lean) | `Products.commonKick_iff` and `Products.cross_iff_residual` test the table differences. `Products.KickFamily.same_increment` recovers equality of field increments. |
+| §1.19.40 All later comparisons | [Family](../APulso/KickFamily.lean) · [Coasts](../APulso/KickWitness.lean) | `Products.KickFamily.coast_witness` starts with failure of `DecidesCentre` and supplies two families of actual coasts. |
+| §1.19.41 One record for everyone | [Three parameters](../APulso/KickRank.lean) · [All fronts](../APulso/SharedKick.lean) | `Products.shared_kick` gives a nonzero table killed by the readings with all three-row minors zero. |
+| §1.19.42 A second horizontal wave | [Global coasts](../APulso/CrosswindGlobal.lean) · [Addition](../APulso/CrosswindSum.lean) · [Ordered work](../APulso/CrosswindWork.lean) | `Crosswind.comparison` identifies the measured difference in ordered contributions. |
+| §1.19.43 Initial rates | [Launch](../APulso/CrosswindLaunch.lean) · [Derivatives](../APulso/CrosswindRate.lean) | `Crosswind.opening` and `Crosswind.separates` give the initial rate and interval of separation. `Crosswind.generated` follows the new horizontal row. |
+| §1.19.44 All later dates | [Reflection](../APulso/FourierFlip.lean) · [Two axes](../APulso/CrosswindAxes.lean) · [Comparison](../APulso/CrosswindComparison.lean) | `Crosswind.split_effect` cancels the mixed terms. `Crosswind.private_iff` gives the exact phase test for this family. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

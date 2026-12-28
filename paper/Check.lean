@@ -1564,6 +1564,51 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.history_difference
 #check APulso.Interference.Cosine.Profile.Products.contact_difference
 
+-- §1.19.39. One kick for every launch
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.same_increment
+#check APulso.Interference.Cosine.Profile.Products.commonKick_iff
+#check APulso.Interference.Cosine.Profile.Products.cross_iff_residual
+#check APulso.Interference.Cosine.Profile.Products.cross_iff_turn
+
+-- §1.19.40. How much absolute history must we keep?
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.shift
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.pairwise
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.squares
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.distinct
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.witness
+#check APulso.Interference.Cosine.Profile.Products.KickFamily.coast_witness
+
+-- §1.19.41. One record for all six launches
+#check APulso.Interference.Cosine.Profile.Products.measure_kick_zero
+#check APulso.Interference.Cosine.Profile.Products.shared_kick
+
+-- §1.19.42. Let another wave participate
+#check APulso.Crosswind.state
+#check APulso.Crosswind.same_kick
+#check APulso.Crosswind.global
+#check APulso.Crosswind.vertical
+#check APulso.Crosswind.coast_add
+#check APulso.Crosswind.single_wind
+#check APulso.Crosswind.part
+#check APulso.Crosswind.comparison
+
+-- §1.19.43. Which phase discloses the kick?
+#check APulso.Crosswind.field
+#check APulso.Crosswind.first_rate
+#check APulso.Crosswind.start
+#check APulso.Crosswind.opening
+#check APulso.Crosswind.separates
+#check APulso.Crosswind.sine_change
+#check APulso.Crosswind.generated
+
+-- §1.19.44. Why the comparison stays silent
+#check APulso.FourierFlip.coast
+#check APulso.Crosswind.real_axis
+#check APulso.Crosswind.imag_axis
+#check APulso.Crosswind.split_effect
+#check APulso.Crosswind.hidden
+#check APulso.Crosswind.private_iff
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

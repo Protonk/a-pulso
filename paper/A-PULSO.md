@@ -8602,6 +8602,311 @@ at $W_1$ to one. The initial reading is the product
 in row zero at $W_1$. It increases by one for every
 member of the family.
 
+#### 1.19.39. One kick for every launch
+
+The exchange in §1.19.38 generally adds a different
+velocity at each point. What if the kick itself must
+be the same?
+
+Write $u=(S,W)$ for the list in §1.19.18 and $P(u)$
+for its table. Call the $S$ entries the front. Adding
+a fixed list $w$ adds the same velocity each time,
+since undoing the rotations and supplying conjugate
+partners are real linear operations. Keep the
+horizontal wind fixed.
+
+At row $k$, column $j$, addition of $w$ changes
+the table by
+$$
+       [w_k,w_j]+[w_k,u_j]+[u_k,w_j].
+$$
+Take two lists with difference $d$. Subtracting
+these changes shows that **the kick preserves
+their table difference** exactly when
+$$
+        [w_k,d_j]+[d_k,w_j]=0
+$$
+for every front index $k$ and every index $j$.
+For example $d=t\,i w$ passes for every real $t$,
+by skew symmetry of the quarter turn.
+
+Suppose $w_0\ne0$. Every solution has the form
+$$
+ \begin{gathered}
+          d=t\,i w+e,\qquad e_0=0,\\
+          [w_k,e_j]=[e_k,w_j]=0 .
+ \end{gathered}
+$$
+Indeed the test at $(0,0)$ gives $d_0=t\,i w_0$.
+Subtract the turn. Row zero then puts every $e_j$
+on the line of $i w_0$. If $e_k\ne0$, the diagonal
+test puts $w_k$ on the line of $w_0$. Thus
+$[w_k,e_j]=0$, and the test gives the other zero.
+If $e_k=0$ the test gives both zeros directly.
+The converse follows by addition.
+
+If the front of $w$ spans the plane, $e$ vanishes.
+If the front lies on one line and
+some later entry leaves it, $e$ vanishes
+on the front and its remaining entries may vary
+freely along $i w_0$. If the entire kick lies on
+one line, any list perpendicular to that line
+entry by entry passes.
+
+#### 1.19.40. How much absolute history must we keep?
+
+At a fixed width, suppose we want to tell whether
+the centre was empty at launch. We have the first
+$N$ readings of the signed effect at launch, its
+value and successive right derivatives. Would fewer readings suffice if we also
+knew **every difference between labelled histories
+at every later date**?
+
+Give each member of the family a label, with zero
+the one of interest. A comparison reports $D_r(t)-D_s(t)$
+for any two labels $r,s$ at the same date $t$.
+An absolute reading concerns one member alone.
+
+**In the worst case the required number is unchanged.**
+Even supplying the first $N$ readings separately
+at every label cannot lower it.
+
+Indeed, whenever the single record fails to decide,
+take two lists $u,v$ with that record, $u_0=0$ and
+$v_0\ne0$. Put $w=v-u$. At each real label $r\ge0$
+consider two possible launches
+$$
+          u_r=u+r\,i w,\qquad v_r=u_r+w .
+$$
+The lists $u_r-u_s$ pass the test of §1.19.39.
+Comparing with label zero gives
+$$
+          P(v_r)-P(u_r)=P(v)-P(u).
+$$
+Apply $H_N$. The image of the right side vanishes, so the
+alternatives agree on the first $N$ readings at
+each label. Subtract the identity at two labels.
+By §1.19.38 their difference in signed effects
+is the same in both families for the entire coast.
+
+These are distinct tables even within one family.
+The centre squares at label $r$ are
+$$
+                r^2|w_0|^2,\qquad (1+r^2)|w_0|^2 .
+$$
+Thus label zero still admits either answer. Conversely,
+if $N$ readings decide for a single launch, use those
+at label zero alone.
+
+The record at label zero need not be the record at
+label one. Requiring a single record for all launches
+changes the problem.
+
+#### 1.19.41. One record for all six launches
+
+Let $u,v,z$ give distinct tables sharing one record.
+Add the same $w$, with $w_0\ne0$, preserving table
+differences. Suppose $P(u+w)\ne P(u)$ and the record
+at $u$ survives. Then all six launches share it, since
+each table changes by $P(u+w)-P(u)$. Moving one
+centre from empty to occupied meets both
+nonvanishing conditions.
+
+**Some nonzero table with symmetric front and rank
+at most two is killed by $H_N$.** It can therefore
+give a whole segment on some record by §1.19.35.
+
+If the front of $w$ spans the plane, the three lists
+have the form $u+t\,i w$ by §1.19.39. Three distinct
+parameters give the same readings. These are quadratics
+in $t$, so their leading coefficients vanish. The coefficient
+of $t^2$ in the table is $P(w)$ since the quarter
+turn preserves products. Its centre entry is nonzero.
+
+If all of $w$ lies on one line, take $P(u+w)-P(u)$.
+Its entries are
+$$
+        [w_k,u_j+w_j]+[u_k,w_j].
+$$
+Writing $w_j=a_j w_0$ displays two outer products.
+
+It remains that $w_k=a_k w_0$ on the front alone.
+Write $v-u=s\,i w+e$, $z-u=t\,i w+f$ as in
+§1.19.39. Both remainders vanish on the front.
+Choose real $x,y$, not both zero, with $xs+yt=0$.
+Put $V=P(v)-P(u)$ and $Z=P(z)-P(u)$. Expand
+$V_{kj}=[u_k,v_j-u_j]+[v_k-u_k,v_j]$ and likewise
+for $Z$. The choice of $x,y$ cancels the turn in
+the second slot of the first product, giving
+$$
+ \begin{aligned}
+ (xV+yZ)_{kj}
+   &=[u_k,xe_j+yf_j]\\
+   &\quad +a_k[i w_0,xs v_j+yt z_j].
+ \end{aligned}
+$$
+The first term has rank at most one since $e_j,f_j$
+lie on the line of $i w_0$. The second also has rank
+at most one. Both $V,Z$ have symmetric front and are
+killed by $H_N$. Use this combination if nonzero.
+If it vanishes, the three original tables lie on a
+line, so $V$ itself suffices by §1.19.35.
+
+#### 1.19.42. Let another wave participate
+
+Can the flow make a common change visible in a
+comparison? Keep the same vertical kick and change
+only the phase of one horizontal wave.
+
+Suppress the last key coordinate, always zero.
+Launch the horizontal velocity
+$$
+          2e_x\cos y+2e_y\Re(a e^{2ix})
+$$
+and give the vertical velocity just two coefficients
+and their conjugate partners,
+$$
+           F_{(1,0)}=\alpha,\qquad F_{(1,1)}=i\alpha .
+$$
+Here $a,\alpha$ are complex. Let the whole velocity
+coast. The horizontal motion is planar and global by
+§1.11.2. Adding the vertical field gives global
+coasts with that same horizontal motion by §1.7.1
+and §1.7.2. If $U$ denotes this motion, the vertical
+component $f$ satisfies
+$$
+            \partial_t f+U\cdot\nabla f=\Delta f .
+$$
+Hence vertical coefficients add under addition of
+$\alpha$. Write $F_k(t)$ for these coefficients.
+
+Read the contribution from $p=(1,-1)$ to $q=(1,0)$.
+Let $h(t)$ be the actual $x$ coefficient at
+$q-p=(0,1)$. Use
+$$
+       D_\alpha(t)=[F_q(t),-i h(t) F_p(t)] .
+$$
+For $a=0$ this is §1.19.1. For every $a$ the ordered
+term of §1.14.5 satisfies
+$$
+ \Re\langle u_q,T_{qp}\rangle
+       =\left.\Re\langle u_q,T_{qp}\rangle\right|_{\alpha=0}
+          +D_\alpha .
+$$
+Indeed $p\cdot u_{q-p}=h$ by incompressibility.
+The projection drops out against $u_q$. Horizontal
+and vertical components pair separately.
+
+**Compare two labels $r\ne s$.** At each real label
+$r$ change $\alpha=ir$ to $1+ir$. This adds the same
+velocity to every launch. For $a=0$ this is precisely
+§1.19.40 with $u=0$ and $w=(1,1,0)$ in the order
+$S_0,S_1,W_1$. For arbitrary $a$ the change in
+the difference of the two ordered contributions
+is exactly
+$$
+    \Delta=(D_{1+ir}-D_{1+is})-(D_{ir}-D_{is}) .
+$$
+
+#### 1.19.43. Which phase discloses the kick?
+
+For the two labels of §1.19.42 we claim
+$$
+    \Delta(t)=0\text{ for every }t\ge0
+              \quad\Longleftrightarrow\quad \Re a=0 .
+$$
+First look at the empty row $p=(1,-1)$. The vertical
+equation there gives
+$$
+               F'_p(0)=-i\alpha+a\bar\alpha .
+$$
+The first wind carries the centre into $p$. The new
+wave at $(2,0)$ carries the coefficient at $(-1,-1)$
+into the same row. That coefficient is $-i\bar\alpha$
+and the multiplier is $ia$. These are the only two
+inputs at launch. Diffusion contributes zero there.
+
+Since $h(0)=1$ and $F_p(0)=0$, only the derivative
+of $F_p$ contributes. Thus
+$$
+     D'_\alpha(0)=[\alpha,-i(-i\alpha+a\bar\alpha)] .
+$$
+At label $r$ the kick changes this derivative by
+$-1+\Im a-2r\Re a$. Subtract the change at $s$.
+The first two terms cancel, leaving
+$$
+       \Delta(0)=0,\qquad \Delta'(0)=-2(\Re a)(r-s).
+$$
+For $\Re a\ne0$ the comparison changes at **every
+sufficiently small positive time**.
+
+Compare $a=1$ and $a=-i$. These give $2\cos(2x)$
+and $2\sin(2x)$ in the $y$ direction. In the sine
+case $D'_\alpha(0)=-2(\Re\alpha)^2$. The kick
+changes each initial rate by $-2$.
+
+In both cases the horizontal waves also produce a
+new row. At $(2,1)$ their two ordered inputs before
+projection sum to $-ia(1,2)$. Removing the component
+along $(2,1)$ gives initial $y$ derivative $-6ia/5$
+in a row that started empty.
+
+The vanishing of $\Delta'(0)$ in the sine case
+leaves every later comparison to be settled.
+
+#### 1.19.44. Why the comparison stays silent
+
+Suppose $\Re a=0$. Separate real and imaginary
+vertical amplitudes. We show that for real $b,r$,
+$$
+                D_{b+ir}=D_b+D_{ir}
+$$
+throughout the coast. This will give $\Delta=0$ by
+subtraction with $b=1$.
+
+For integers $R,S$ reflect each Fourier coefficient by
+$$
+         u_k\longmapsto -i^{R k_x+S k_y}\overline{u_k}.
+$$
+This carries solutions to solutions. The powers of
+$i$ multiply when keys add. The two minus signs
+in the quadratic term cancel, and conjugation
+reverses the sign of its factor $-i$. The projection
+and diffusion are real. The reflection preserves
+the norms, so uniqueness propagates either symmetry
+from the initial data.
+
+For $\alpha=b$ use $(R,S)=(2,2)$. At both horizontal
+keys the real coefficient at $(0,1)$ and the imaginary
+one at $(2,0)$ are fixed. The factors including
+the minus sign at $(1,0),(1,1)$ are $+1,-1$, fixing
+$b,ib$ after conjugation.
+
+For $\alpha=ir$ use $(R,S)=(0,2)$. The horizontal
+keys keep the same factors. The two vertical factors
+are now $-1,+1$, fixing $ir,-r$. In each case the
+conjugate partners are fixed as well.
+
+Consequently $h$ stays real. At $q,p$ the same
+reflections give
+$$
+ \begin{array}{c|cc}
+       \alpha & F_q & F_p\\ \hline
+       b & \text{real} & \text{imaginary}\\
+       ir & \text{imaginary} & \text{real}
+ \end{array}
+$$
+Add the two vertical solutions in the common
+horizontal motion. Each mixed product in
+$[F_q,-i h F_p]$ pairs a real number with a purely
+imaginary one. Both vanish at every date. This
+proves the identity and completes §1.19.43.
+
+In the sine example the absolute change is the
+whole function $D_1(t)$, common to every label.
+Its initial derivative is $-2$. The comparison loses
+a change that is already occurring in the fluid.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
