@@ -1,8 +1,12 @@
-"""Read one proof step or Freeboard experiment, with an optional exercise."""
+"""Plan a reading, print a passage or exercise, and keep a workshop record."""
 
 import argparse
+from hashlib import sha256
+from itertools import groupby
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 
 HERE = Path(__file__).resolve().parent
@@ -16,7 +20,10 @@ SEQUENCES = {
         "1.10.4", "1.10.5", "1.10.6", "1.10.7",
     ),
     "centre.md": ("1.12.7", "1.12.8"),
+    "rise.md": ("1.13.7", "1.13.8", "1.13.9"),
     "contact.md": ("1.19.15", "1.19.16"),
+    "removal.md": ("1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5"),
+    "interval.md": ("1.20.6", "1.20.7", "1.20.8", "1.20.9"),
     "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
@@ -36,7 +43,12 @@ REVEAL = {
 def manuscript():
     text = (HERE.parent / "A-PULSO.md").read_text(encoding="utf-8")
     pattern = r"^#{3,4} (1\.\d+\.\d+|2\.\d+)\. .*?(?=^#{1,4} |\Z)"
-    return {m[1]: m[0].strip() for m in re.finditer(pattern, text, re.M | re.S)}
+    pages = {}
+    for match in re.finditer(pattern, text, re.M | re.S):
+        if match[1] in pages:
+            raise ValueError(f"Duplicate step §{match[1]}")
+        pages[match[1]] = match[0].strip()
+    return pages
 
 
 def hint(step):
@@ -48,12 +60,29 @@ def hint(step):
     return matches[0].strip()
 
 
-def passage(step, view="all"):
-    pages = manuscript()
+def exercise(step):
+    questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
+    sections = re.findall(rf"^## §{re.escape(step)}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
+    if len(sections) != 1:
+        raise ValueError(f"Expected one exercise for §{step}")
+    pdf = "https://protonk.github.io/a-pulso/paper/A-PULSO.pdf"
+    link = rf"^\[Read page (\d+)\]\({re.escape(pdf)}#page=\1\)$"
+    parts = re.split(link, sections[0], flags=re.M)
+    if len(parts) != 3 or not parts[2].strip():
+        raise ValueError(f"Expected one page link followed by a question for §{step}")
+    return parts
+
+
+def passage(step, view="all", pages=None):
+    if pages is None:
+        pages = manuscript()
     if step not in pages:
         raise ValueError(f"No such step §{step}. Use --list for the available numbers.")
     if view in ("pause", "reveal") and step not in REVEAL:
         raise ValueError("Prediction stops are available in §2. Use --reading for a proof step.")
+    if view == "probe" and step not in GUIDE:
+        return ("Pick one line. What can you infer from it? Give the reason. "
+                "Which part of that argument, if any, is left for you?")
     if step not in GUIDE:
         if view in ("reading", "all"):
             return pages[step]
@@ -61,12 +90,8 @@ def passage(step, view="all"):
     if view == "hint":
         return hint(step)
 
-    questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
-    sections = re.findall(rf"^## §{re.escape(step)}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
-    if len(sections) != 1:
-        raise ValueError(f"Expected one exercise for §{step}")
-    before, number, after = re.split(r"^\[Read page (\d+)\]\([^)]+\)$", sections[0], flags=re.M)
-    if view == "question":
+    before, number, after = exercise(step)
+    if view in ("question", "probe"):
         return after.strip()
     page = pages[step]
     if view in ("pause", "reveal"):
@@ -83,25 +108,142 @@ def passage(step, view="all"):
     return "\n\n".join(part.strip() for part in parts if part.strip())
 
 
-if __name__ == "__main__":
+def chunks(pages, size):
+    if size < 1:
+        raise ValueError("Choose at least one step per chunk.")
+    proof = (key for key in pages if key.startswith("1."))
+    for _, steps in groupby(proof, lambda key: key.rsplit(".", 1)[0]):
+        steps = list(steps)
+        for start in range(0, len(steps), size):
+            batch = steps[start:start + size]
+            words = sum(len(pages[key].split()) for key in batch)
+            exercises = ", ".join(key for key in batch if key in GUIDE)
+            title = pages[batch[0]].splitlines()[0].lstrip("# ")
+            yield (f"{batch[0]} --through {batch[-1]}  {words} words  "
+                   f"exercises: {exercises or '–'}  {title}")
+
+
+def selection(pages, first, last):
+    if first not in pages:
+        raise ValueError(f"No such step §{first}. Use --list for the available numbers.")
+    if last is None:
+        return [first]
+    if last not in pages or not first.startswith("1.") or not last.startswith("1."):
+        raise ValueError("Give two existing proof steps in §1.")
+    keys = list(pages)
+    start, end = keys.index(first), keys.index(last)
+    if start > end:
+        raise ValueError("Give the steps in manuscript order.")
+    return keys[start:end + 1]
+
+
+def record(reader, steps, reading, plain):
+    try:
+        git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True)
+        revision = git.stdout.strip() or "unknown"
+    except FileNotFoundError:
+        revision = "unknown"
+    digest = sha256(reading.encode()).hexdigest()
+    return f"""## {reader} · {', '.join('§' + key for key in steps)}
+
+Revision {revision}
+Reading {'manuscript only' if plain else 'with available exercise introductions'}
+Reading SHA-256 (UTF-8, excluding final newline) {digest}
+
+Reader model and effort:
+Material already seen, including inherited instructions:
+Intended inference and evidence that would show it:
+First claim and reason verbatim (name the step):
+Exact question and first argument:
+Observations, hints and revisions in order:
+Changed case and independent attempt:
+What the reader demonstrated, what required help and what remains untested:
+Open difficulty or claim to pass on:"""
+
+
+def check(pages):
+    # Reuse the paper's pagination and verify it against the printed copy.
+    sys.path.insert(0, str(HERE.parent))
+    import build
+    _, _, layout = build.manuscript()
+    build.check_pages(build.SOURCE.with_suffix(".pdf").read_bytes(), layout)
+    numbers = {key[:-1]: n for n, labels in enumerate(layout, 1) for key in labels}
+    expected = [key for key in numbers if key.startswith("2.") or key.count(".") == 2]
+    if list(pages) != expected:
+        raise ValueError("Check the reading boundaries against the manuscript headings.")
+    if len(GUIDE) != sum(map(len, SEQUENCES.values())):
+        raise ValueError("A step appears in more than one sequence.")
+    if set(REVEAL) != {key for key in pages if key.startswith("2.")}:
+        raise ValueError("Check the pool prediction stops.")
+    for name, steps in [*SEQUENCES.items(), ("answers.md", tuple(GUIDE))]:
+        text = (HERE / name).read_text(encoding="utf-8")
+        if re.findall(r"^## §(.*)$", text, re.M) != list(steps):
+            raise ValueError(f"Check the steps and their order in {name}")
+        if name == "answers.md":
+            continue
+        for first, second in zip(steps, steps[1:]):
+            group, n = first.rsplit(".", 1)
+            if second.startswith(group + ".") and second != f"{group}.{int(n) + 1}":
+                raise ValueError(f"Gap after §{first} in {name}")
+        for step in steps:
+            if step not in pages:
+                raise ValueError(f"No §{step} for {name}")
+            page = numbers[step]
+            if exercise(step)[1] != str(page):
+                raise ValueError(f"Check page {page} for §{step} in {name}")
+            hint(step)
+            if step in REVEAL:
+                passage(step, "pause", pages)
+    print(f"Checked {len(GUIDE)} exercises, links and hints.")
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", nargs="?", help="a step number such as 1.2.4 or 2.1")
+    parser.add_argument("--through", metavar="END", help="end a proof reading or record here, inclusive")
+    parser.add_argument("--plain", action="store_true",
+                        help="omit exercise introductions from a proof reading or record")
     views = parser.add_mutually_exclusive_group()
     for name in ("reading", "question", "hint", "pause", "reveal"):
         views.add_argument(f"--{name}", dest="view", action="store_const", const=name,
                            help=f"show only the {name}")
+    views.add_argument("--probe", dest="view", action="store_const", const="probe",
+                       help="show the prepared question or a general prompt")
     views.add_argument("--list", action="store_true", help="list steps and prepared exercises")
+    views.add_argument("--chunks", type=int, metavar="N", help="plan groups of up to N proof steps")
+    views.add_argument("--check", action="store_true", help="verify the paper and exercises")
+    views.add_argument("--record", metavar="READER", help="print a local note template for the host")
     args = parser.parse_args()
-    if args.list:
-        if args.step:
-            parser.error("--list takes no step number")
-        for key, page in manuscript().items():
-            guide = f"  [{GUIDE[key]}]" if key in GUIDE else ""
-            print(page.splitlines()[0].lstrip("# ") + guide)
-    elif not args.step:
+    pages = manuscript()
+    if args.list or args.check or args.chunks is not None:
+        if args.step or args.through or args.plain:
+            parser.error("give no step numbers for this command")
+        if args.check:
+            check(pages)
+        elif args.list:
+            for key, page in pages.items():
+                guide = f"  [{GUIDE[key]}]" if key in GUIDE else ""
+                print(page.splitlines()[0].lstrip("# ") + guide)
+        else:
+            print("\n".join(chunks(pages, args.chunks)))
+        return
+    if not args.step:
         parser.error("give a step number or use --list")
+    if (args.through or args.plain) and args.view != "reading" and args.record is None:
+        parser.error("--through and --plain need --reading or --record")
+    steps = selection(pages, args.step, args.through)
+    if args.plain and not args.step.startswith("1."):
+        parser.error("--plain is for proof steps. Use --pause at the pool.")
+    if args.record is not None or args.view == "reading":
+        reading = "\n\n".join(pages[key] if args.plain else passage(key, "reading", pages)
+                              for key in steps)
+        print(record(args.record, steps, reading, args.plain) if args.record is not None else reading)
     else:
-        try:
-            print(passage(args.step, args.view or "all"))
-        except ValueError as error:
-            parser.error(str(error))
+        print(passage(args.step, args.view or "all", pages))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError) as error:
+        sys.exit(f"step.py: {error}")

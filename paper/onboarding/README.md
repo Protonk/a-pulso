@@ -13,7 +13,10 @@ proof.
 | [Two windows on a moving thread](windows.md) | 1.9.9–10, after the peak | Decide what two observers can deduce from equally long stretches of the thread. |
 | [Half a movie and one height](history.md) | 1.9.11, then 1.10.1–7 | Change the earlier drive without changing the replay velocity. Choose what to measure to recover the particles. |
 | [Two replies](centre.md) | 1.12.7–8 | Invent tests and change the order in which choices are made. |
+| [A rise before the horizon](rise.md) | 1.13.7–9 | Restart at a date of your choice and count the rows needed for a rapid rise. |
 | [Four still readings](contact.md) | 1.19.15–16 | Test the effect of a row that starts empty. |
+| [What did the missing pair contribute?](removal.md) | 1.20.1–5 | Compare the effects of erasing a pair once and erasing several in succession. |
+| [One date and many rows](interval.md) | 1.20.6–9 | Try to hide an appreciable part of the rise in rows with very little work. |
 | [At the pool](pool.md) | 2.1–7 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current and a moving probe. |
 
 ## Take one step
@@ -34,6 +37,8 @@ command prints the reading and question together. Run
 `python3 paper/onboarding/step.py --list` to find any numbered proof
 step or pool experiment. A filename marks a prepared exercise.
 The other steps are available as readings from the manuscript alone.
+For any proof step, `--reading --plain` gives the manuscript alone.
+On steps without an exercise `--probe` offers a general prompt.
 
 In **Half a movie**, the first three steps move from a symmetry to
 actual drives. The next three ask what happens when the instrument
@@ -60,7 +65,7 @@ releasing the hoop. In §2.4 start a new return stroke. The toys in §§2.5–7 
 
 ## After a first attempt
 
-For a small session with fresh Luna readers, see
+To host a group of fresh Luna readers, see
 [the workshop](workshop.md). The [worked answers](answers.md)
 include hints, control experiments and ways to try a changed case.
 The [further questions](further.md) go beyond the printed steps.

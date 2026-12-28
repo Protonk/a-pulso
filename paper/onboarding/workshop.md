@@ -4,45 +4,92 @@ The question for the host is what a reader can **do** after a page.
 Pick a claim that could be carried into a different problem. Keep
 the reader's first attempt even if a later answer is better.
 
+## Plan a pass through §1
+
+Choose a single revision. From the repository root run
+
+~~~sh
+python3 -B paper/onboarding/step.py --check
+python3 paper/onboarding/step.py --chunks 3
+~~~
+
+The first command uses the paper builder, Pandoc and Poppler to check
+numbering, exercise links and prediction stops against the PDF. The
+second lists the proof in manuscript order. Each step occurs once.
+A group ends at the third step or a section boundary, whichever
+comes first. The word counts include formulas. Split a dense group
+or join two steps when a calculation needs both.
+
+For a first pass, give two readers each of the eight routes below.
+Run as many pairs at once as you can follow individually. Start a
+new session with **no inherited conversation** for each reader.
+Ask them to work with the excerpts alone, without files, search or
+tools. Send only the next passage when the reader is ready. Keep
+the same reader for the whole route. Close a pair's first attempts
+before exchanging claims.
+
+Each row gives the host a changed case to hold back. On the two
+routes without exercises, ask for the line that justifies the first
+conclusion and any premise the reader needs from earlier pages.
+Supply a requested earlier passage separately and record its number.
+
+| Route | Steps, in order | A change to try after the first argument |
+| --- | --- | --- |
+| Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
+| Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
+| Fixed dates | §§1.6.4–5 | The edit moves to the horizon. Which waiting time estimate would you still need? What is known at the cut? |
+| Playback | §§1.11.1, 1.11.3–5 | Reverse the shear alone. Which of the outgoing signal and the first returning contribution changes sign? Trace the two factors. |
+| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints separate. Try §1.12.8 unaided. |
+| Rise | §§1.13.7–9 | Move the test to $H-2/N^2$. Can you still force a lower bound proportional to $N$? Choose the integer in the restart test. |
+| Removal | §§1.20.1–5 | Keep only the two outer readings and sum them. Which evidence for the middle survives if the readings are weighted by squared frequency? |
+| Timing | §§1.20.6–9 | A reader chooses the scales last, but each must lie below a known envelope. Does this change which tolerances work? |
+
+The routes sample the proof. Keep a list of untouched ranges from
+`--chunks` and a separate list of disputed inferences. On the next
+pass include one of each. A reader who has seen the answer to a
+neighbouring question can help test a transfer. Use a fresh reader
+for a first encounter.
+
 ## A sitting
 
-Use a fresh Luna session for each reader. Keep the same session for
-successive steps of a sequence. The host has the repository. Give
-the reader only the [one-step outputs](README.md#take-one-step), one
-at a time, without the prior conversation, the answers or this page.
-If the session inherits project guidance, record any overlap. The
-root guidance already distinguishes arrival from switch-off.
+The host has the repository. If the session inherits project guidance,
+record any overlap. The root guidance already distinguishes arrival
+from switch-off. For example, prepare a private note for the first
+stop, then send the next two outputs separately.
+
+~~~sh
+python3 paper/onboarding/step.py 1.13.7 --record rise-a
+python3 paper/onboarding/step.py 1.13.7 --reading
+python3 paper/onboarding/step.py 1.13.7 --probe
+~~~
+
+To read a connected passage in one sitting, use the same range on
+both `--record` and `--reading`, e.g. `1.11.3 --through 1.11.4`.
+The next heading stays hidden even on a shared PDF page. Keep later
+steps back when they give away a question. To test the contribution
+of the exercise introduction, add `--plain` to both commands for
+one reader. Record which version each received.
 
 1. Send `--reading`. Ask “Pick one line. What does it let you
    infer? Which part of that inference, if any, is left for you?”
    At the pool send `--pause` instead.
    Wait for the prediction and a proposed measurement. Then send
    `--reveal` and ask what the reader would keep or revise.
-2. Send `--question`. Hear the first argument in full. Where the reader
+2. At a prepared stop, send `--probe` for the question. Elsewhere
+   it supplies the opening prompt from step 1, so ask it just once.
+   Hear the first argument in full. Where the reader
    wants a measurement, ask what result would settle the question.
    Run it or give the corresponding observation alone from the
    [worked answers](answers.md). Keep observations separate from
    explanations. Record any experiment you could not run.
 3. Pick one line. Ask “What licenses this step?” If the reader is
-   stuck, offer `--hint` and record when the help began. Let a reader
-   pursue an unexpected construction.
+   stuck, offer `--hint` where available and record when the help
+   began. Let a reader pursue an unexpected construction.
 4. After a change of premise or a new example, ask for a new
    argument without further help. Where did the earlier reasoning
    still work? Save one claim to pass to someone else.
 
-## The next round
-
-Start two independent readers on each of these routes. Finish the
-first attempts before letting either reader hear the other's claim.
-One host can do this a pair at a time.
-
-| Route | Material | A change to try after the first argument |
-| --- | --- | --- |
-| Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
-| Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
-| Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints in the solution separate. Try §1.12.8 unaided. |
-| Four still readings | §§1.19.15–16 | Withhold the second step on the shared page. Ask what changes if we keep an empty row empty. |
-| Pool | §§2.1–7 | Keep the initial surface speed and the depth. Could both contributions shrink while the magnitude of their sum grows? Ask for a profile. For the two taps, ask when the prediction first applies and what happens by the end of the tick. For the current, compare two meanings of arrival. For the probe, ask who chooses the sign and how often. |
+## Exchange the claims
 
 Give one reader in each pair the other reader's exact sentence as
 a proposal to check. Leave its status open. If a proposed proof
@@ -62,6 +109,15 @@ author's own revision distinct from the second reader's reasoning.
 * At the pool, write down the requested time before giving the
   reading. If someone asks for a speed “at release”, take them
   literally. What would it take to observe motion?
+
+### A separate route through the pool
+
+For §§2.1–7 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
+Keep the initial surface speed and the depth. Could both contributions
+shrink while the magnitude of their sum grows? Ask for a profile.
+For the two taps, ask when the prediction first applies and what
+happens by the end of the tick. For the current, compare two meanings
+of arrival. For the probe, ask who chooses the sign and how often.
 
 ### Across the two sections
 
@@ -92,16 +148,13 @@ encounters.
 
 ## What to bring back
 
-Keep a few lines locally for each reader. A short entry can use this
-form.
-
-~~~text
-Revision, reader, step and material already seen
-First claim in the reader's words, with their reason
-Exact challenge, observation or hint supplied, in order
-Changed case and what the reader did with it unaided
-One open difficulty or a claim worth passing on
-~~~
+Keep the `--record` notes locally. The revision and digest identify
+the reading. Save the actual questions and any extra text you sent.
+Group the notes by inference. Quote the strongest evidence on each
+side, including a reader who succeeded where another stalled.
+Distinguish a missing prerequisite, an unsupported inference, a
+successful use after help, and an untested claim. Give a reader
+credit for locating a real gap even when they cannot repair it.
 
 For example, a reader predicted a backward turn from the red surface.
 After seeing the printed result they pointed out that a forward turn

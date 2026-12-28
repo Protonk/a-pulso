@@ -574,6 +574,69 @@ forced record eventually approaches zero, so $F_\lambda=0$ for all
 $\lambda$. These numerical records test the inference. The printed
 argument for actual flows has uniformity over dates.
 
+## §1.13.7
+
+**Hint.** If the restarted coast lasts longer than $N^{-2}$,
+where does it reach?
+
+At $t=H-N^{-2}$ the remaining time to the horizon is exactly
+$N^{-2}$. If $Y(t)\le N/16384$, the estimate gives a coast lasting
+strictly longer than that, contradicting maximality of $H$. Thus
+$Y(H-N^{-2})>N/16384$ for all sufficiently large integers $N$.
+Those readings alone give unboundedness on every terminal interval.
+The restart estimate gives more. Fix $N$ and apply it again at
+**any** attained $r$ with $H-N^{-2}\le r<H$. A coast lasting more
+than $N^{-2}$ would reach $H$ from there too. Thus $Y(r)>N/16384$
+throughout that interval. Given any target, take $N$ large enough
+that $N/16384$ exceeds it. This proves $Y(r)\to\infty$.
+Meanwhile $E$ is nonnegative and nonincreasing, so it has a finite
+limit. A limit of this one number alone does not establish
+convergence of the velocity field.
+
+## §1.13.8
+
+**Hint.** A lower bound on $Y$ throughout $[b,t]$ would spend how
+much energy? For the final step, differentiate a difference of
+$Y$ and a multiple of $2s-E(s)$.
+
+As $N\to\infty$, both endpoints $b,t$ approach $H$, so
+$E(b)-E(t)\to0$. If $Y\ge N/32768$ on all of $[b,t]$, then
+$E(b)-E(t)=2\int_b^tY\ge (t-b)N/16384$. For $N\ge4$,
+$t-b\ge1/(4N)$, giving a fixed positive energy drop, a
+contradiction. Choose $r$ with $Y(r)<N/32768$. At $t$, §1.13.7
+gives $Y(t)>N/16384$, so the rise is strictly larger than
+$N/32768$. Since $r\ge b$,
+$$
+2(t-r)+E(r)-E(t)
+\le 2(t-b)+E(b)-E(t)\longrightarrow0.
+$$
+For large $N$ the rise exceeds $CN$ times this expression.
+Therefore $Y-CN(2s-E(s))$ increases from $r$ to $t$. Its
+right derivative is positive at some $s\in[r,t)$. Otherwise the
+function would be nonincreasing. Since $E'=-2Y$ and
+$Y'=2(P-D)$, this says $2(P-D)-2CN(1+Y)>0$. The point lies in
+$[b,t)$, strictly before $H$.
+
+## §1.13.9
+
+**Hint.** Sum the upper bound only over rows with positive $g_k$.
+What happens to the sum when you include nonpositive terms?
+
+At the date from §1.13.8,
+$$
+CN(1+Y)<P-D=\sum_k|k|^2g_k.
+$$
+Each positive summand is at most $EY$ and each nonpositive
+summand can only lower the total. If there are $m$ positive rows,
+then $P-D\le mEY$, so
+$$
+m>\frac{CN(1+Y)}{EY}.
+$$
+At these dates $E,Y>0$ and $E\le E(0)$, so the lower bound is
+at least $CN/E(0)$. It eventually exceeds one. The count concerns
+one instant only. It says nothing about whether those rows
+were growing earlier or will keep growing later.
+
 ## §1.19.15
 
 **Hint.** Follow the shorter path from row $-2$ to one of the
@@ -596,6 +659,133 @@ Continuity keeps the effect negative for a short time. The
 [combination](../../APulso/ThreeRows.lean) detects motion without
 identifying the first nonzero sign. If the first four readings are
 zero, the fifth alone gives $26(|a|^2+|b|^2)/7$.
+
+## §1.20.1
+
+**Hint.** Add the two outer columns in each launch. Which factor
+of two comes from the definition of $g$ and which from Taylor's
+formula?
+
+The two readings start at $200,100$ and their derivatives are
+$2(-600)=-1200$ and $2(-200)=-400$ in both launches. Either
+neighbour alone distinguishes the signs by its first derivative.
+For the middle the difference of second derivatives of the squared
+amplitude is $2(8000)$. Thus the difference is
+$8000t^2+o(t^2)$, positive for sufficiently small positive times.
+This calculation gives only a local ordering.
+
+## §1.20.2
+
+**Hint.** Which terms of $D$ disappear? Include the conjugate.
+
+The production drop is $8000\sigma$. The loss drop is
+$2\cdot 2^2\cdot100=800$. Thus the first meter reads
+$2(8000\sigma-800)$, giving $14400$ or $-17600$ respectively.
+Halve its reading and add the sum of the deleted
+$\lambda_k^2|u_k|^2$ to recover the second meter.
+
+## §1.20.3
+
+**Hint.** Which sum telescopes? How often does the same pair enter
+the signed sum?
+
+The restored experiments give $3P=24000$ since each pair appears
+twice in $6P$ and its two deletion readings agree. The successive
+drops telescope to $P-0=8000$. Filing the restored readings twice
+gives $48000$. The launch has finite support and empty rows
+contribute zero.
+
+For infinite sums, cancellation can bound a difference even
+when the pieces diverge (subtract two copies of $1$ at each
+index). The observer weight has its own absolute bound using
+$\|u\|_3\sqrt E$ and summability of $x_k$. Subtraction from the
+absolutely summable difference now controls the other weight too.
+
+## §1.20.4
+
+**Hint.** Which two gaps are you comparing? The two unit jumps
+share one shear coefficient.
+
+Here $d=3,e=5$, so $3+8c=0$ gives $c=-3/8$. At the last row
+$w_z=5/8$ and $\mathcal R_z=2(5-3)=4$. Both readings are nonzero
+there, even though $P=2(3+5-3)=10>0$. The second outer condition
+would require $c=-5/8$. Taking $a_1=1$ gives both unit transfers
+and $a_2=3i/8$ gives $\operatorname{Re}(i(-i a_2)i)=-3/8$.
+Include conjugates and set the other shear coefficients to zero.
+
+## §1.20.5
+
+**Hint.** Compare the cubic work with the quadratic loss in each
+row before summing. Which launch changes when $M$ changes?
+
+At $r=163$, $g_7=r^2(r/2-50)>0$, whereas $g_5=-26r^2$ and
+$\mathcal R_5=96r^3$. Every growing key has positive work and
+hence zero redistribution here. The proposed sum is zero.
+Meanwhile $P-D=(48\cdot163-7552)r^2=272r^2>1+214r^2$.
+The evidence concerns launch dates across a family of global
+coasts. It gives no recurrence assertion along one coast.
+
+## §1.20.6
+
+**Hint.** Bound the sum of amplitudes on any list of the
+prescribed size first. What is the threshold on that sum?
+
+Choose $L=2$, $B=2E(a)$. At the selected date every list of
+at most $2N$ keys has $X^2\le 2NE(a)$ and hence $A<6P/4$,
+which bounds even the absolute value of the signed contribution.
+For $N^2$ keys the same reasoning only gives $N^2E(a)$, so it
+cannot furnish the required fixed $B$ from the size alone.
+An independent bound $X^2\le BN$ with $B$ fixed in advance
+suffices even for an infinite list.
+
+## §1.20.7
+
+**Hint.** Draw each individual zero set. Then intersect their
+interiors.
+
+The zero sets are $[s-1/n,s+1/n]$. Their interiors all contain
+$s$ and intersect in just $\{s\}$. For ten readings take the
+smallest of the ten radii and use an open interval of that radius.
+The example tests the inference from continuity and avoidance of
+boundaries. A common interval for infinitely many rows needs
+another argument. These scalar functions are model readings,
+with no assertion that a coast realises them.
+
+## §1.20.8
+
+**Hint.** Count the keys on the list immediately before requesting
+another pair. What does conjugation preserve?
+
+With $0,2,4,6,8$ exclusions we get five different pairs. Each
+witness has nonzero amplitude, hence nonzero key, and its opposite
+has the same amplitude history and deletion reading. This certifies
+ten signed keys. The theorem supplies the same $b,s$ for every
+list. Each pair has a growth date before $s$, possibly different
+from another pair's. Zero work at $s$ is a further hypothesis.
+For a finite collection satisfying it, the intervals about $s$
+can be intersected to give a common interval of shrinking with
+positive redistribution.
+
+## §1.20.9
+
+**Hint.** Start with all remaining keys. How much room is there
+between their contribution at zero tolerance and $6P/(2L)$?
+
+Call the gap $h>0$. Choose a finite list so the remaining tail of
+$\sum |\mathcal R_k|$ is less than $h/2$. On the list choose
+$\delta>0$ smaller than all the positive ratios $|w_k|/c_k$
+with both entries positive. If there are none, any positive
+$\delta$ works on the list. Zero scales admit only exact zeros.
+The list now contributes at most the zero-tolerance sum. Even
+with the tail the bound holds for the entire remaining set,
+hence for every subset by nonnegativity.
+
+If the remaining absolute sum is at least $6P/(2L)$, choose
+$c_k=|w_k|/\delta$ after hearing $\delta>0$ and take the whole
+remaining set. Every key passes. Under the proposed analyticity
+assumption no key would be set aside, so at this positive-production
+date the absolute sum would be at least $6P$. Analyticity would
+still leave this freedom to rescale.
 
 ## §2.1
 
