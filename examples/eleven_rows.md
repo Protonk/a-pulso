@@ -13,9 +13,9 @@ the other has $c_0(0)=1$?
 | 3 | 7 | 22 | 21 | 22 |
 | 4 | 9 | 35 | 29 | 30 |
 | 5 | 11 | 51 | 37 | 38 |
-| 6 | 13 | 70 | 45 | 70 |
-| 7 | 15 | 92 | 53 | 92 |
-| 8 | 17 | 117 | 61 | 117 |
+| 6 | 13 | 70 | 45 | 57 |
+| 7 | 15 | 92 | 53 | 79 |
+| 8 | 17 | 117 | 61 | 104 |
 
 For the first five widths the two columns differ by one. Even
 deciding whether the centre is empty costs as many readings in the
@@ -30,10 +30,10 @@ restrict the run.
 ~~~sh
 python3 -B examples/empty_centre.py
 python3 -B examples/nine_rows.py
-python3 -B examples/vanishing_minors.py
+python3 -B examples/vanishing_minors.py 5 6 7 8
 ~~~
 
-The general implications in §§1.19.18–24 are in Lean. The counts in
+The general implications in §§1.19.18–25 are in Lean. The counts in
 this table use additional finite calculations outside Lean. They concern
 exact derivatives. They give no sampling or noise guarantee for video.
 
@@ -64,7 +64,11 @@ $\ker H_N$ of rank at most four, by [the difference test](../APulso/ProductRecov
 An invertible $H$ always works at the full count. The script checks
 its determinant modulo 101 at each width. [Four selected rows](../APulso/FourProductRows.lean)
 explain the candidate $8m-2$ at widths $m\ge4$ when the corresponding
-principal square is invertible. That count alone gives no rank test.
+principal square is invertible. That count alone gives no rank test. At every positive width,
+[the two outer rows](../APulso/OuterPair.lean) give a lower bound
+of $5m$ readings for table recovery. For $m>1$ that pair has the
+same centre on both sides. The boxes below go further by changing
+the centre itself.
 
 ## Eleven rows, 38 readings
 
@@ -132,7 +136,18 @@ elimination panels use signed 32-bit integers with at most 24 summands.
 The expansion of a minor adds at most 13 reduced entries before
 reducing again. No tolerance is used for a rank decision.
 
-## What defeats one fewer reading?
+## The same test at wider launches
+
+At each wider launch, withhold the last 13 readings from the square
+system. Keep **all** initial rows when forming the remaining derivative
+equations. Only after solving for the kernel, project each candidate
+to six rows (the centre and the first five sums) and eleven columns
+(those same entries and the first five left entries). Projection cannot
+increase rank. Run the same quintic test in the 13 free coordinates
+of the full kernel. If every degree-nine monomial vanishes, every free
+coordinate is zero, even though only a subtable entered the minor test.
+
+## What can remain hidden one reading short?
 
 For widths one to three take the last column of the rational inverse
 of $H$. This kills all but the final reading. For width four use the

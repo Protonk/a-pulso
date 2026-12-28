@@ -1438,6 +1438,15 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.kept_unique
 #check APulso.Interference.Cosine.Profile.Products.kept_count
 
+-- §1.19.25. How many readings must we spend?
+#check APulso.Interference.Cosine.Profile.Products.outer
+#check APulso.Interference.Cosine.Profile.Products.reflected
+#check APulso.Interference.Cosine.Profile.Products.late_pair
+#check APulso.Interference.Cosine.Profile.Products.late_test
+#check APulso.Interference.Cosine.Profile.Products.cross_zero
+#check APulso.Interference.Cosine.Profile.Products.delayed_difference
+#check APulso.Interference.Cosine.Profile.Products.necessary
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

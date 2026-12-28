@@ -7893,8 +7893,8 @@ $$
 Indeed, a positive bound on $\|H_N K\|/\|K\|$ passes
 to these limits by continuity. In the other direction
 compactness gives a positive lower bound, and
-§1.19.21 carries it to every pair. A limit direction
-need not retain the unit value at the centre.
+§1.19.21 carries it to every pair. The unit centre
+is prescribed before dividing by $\|K\|$.
 
 #### 1.19.24. Why count in eights?
 
@@ -7933,14 +7933,55 @@ Widening the launch adds two columns to this list.
 At width five we get 38 numbers. The full table
 has 51 entries after allowing for symmetry.
 
-This count gives us a question. We have assumed
+What would it take to recover these entries? We have assumed
 an invertible square. Even when one exists, the
 observations are prescribed derivatives of a single
 effect. We cannot ask for the four rows.
 
-Do the first $8m-2$ readings suffice for a positive
-uniform bound in §1.19.21 at every $m\ge4$,
-including when no such square exists?
+#### 1.19.25. How many readings must we spend?
+
+At every width $m\ge1$, recovery of the table requires
+**at least $5m$ readings**. We can force a delay in
+the observation while leaving many ways to change
+the products.
+
+Use the lists of §1.19.18. Put $a=m-1$, $b=m$.
+Fix $u$ with $u_a=1$, $u_b=\mathrm i$ in the first block,
+all other entries zero. The rotated launch thus has
+support at the two indices $a,b$ on the nonnegative
+side. Compare $v+u$ with $v-u$ as $v$ varies freely.
+Their table difference is $2C(v)$, where
+$$
+          C(v)_{ij}=[u_i,v_j]+[v_i,u_j] .
+$$
+In particular it is linear over the reals in $v$.
+
+**The delay.** An order $n$ derivative at a row uses
+initial rows at most $n$ places away, by induction
+in the recurrence of §1.19.18. Each step stays in
+place or visits a neighbour. For $n<m-1$ neither
+the centre nor the marked row $-1$ can yet use
+either entry of $u$. The product rule gives equal
+readings through these orders for every $v$.
+
+**The choices remaining.** Impose $\operatorname{Im}v_a=0$.
+Now $C(v)=0$ forces $v=0$. Indeed its $aa$ entry
+gives $2\operatorname{Re}v_a=0$, hence $v_a=0$.
+Row $a$ then gives $\operatorname{Re}v_j=0$ for all $j$.
+The $bb$ entry gives $2\operatorname{Im}v_b=0$, hence
+$v_b=0$. Row $b$ now gives $\operatorname{Im}v_j=0$ for
+all $j$.
+
+There are $4m+2$ real coordinates in $v$. If $N<5m$,
+agreement on $N$ readings imposes at most
+$\max(0,N-(m-1))\le4m$ linear equations. Even with
+the extra condition on $v_a$ there is a nonzero
+solution. The two launches agree on the readings
+and have different tables.
+
+For $m\ge4$, do the first $8m-2$ readings suffice
+for a positive uniform bound in §1.19.21, including
+when the square of §1.19.24 cannot be found?
 
 ## 2. Freeboard
 

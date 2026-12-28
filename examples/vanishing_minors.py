@@ -1,10 +1,11 @@
-"""Why 38 readings suffice on eleven launch rows. See eleven_rows.md.
+"""Withhold thirteen readings and test a subtable. See eleven_rows.md.
 
-Run python3 -B examples/vanishing_minors.py with NumPy. Each row is
-a polynomial or a linear combination of surviving monomials modulo P.
+Run python3 -B examples/vanishing_minors.py [width ...] with NumPy.
+Rows encode polynomials or combinations of surviving monomials modulo P.
 """
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
+import sys
 
 import numpy as np
 
@@ -72,12 +73,16 @@ def eliminate(a):
     return free, lift
 
 
-def pencil():
-    pairs, h = readings(5)
-    record = np.array([[x % P for x in row] for row in h[:38]], dtype=np.int16)
+def pencil(m):
+    pairs, h = readings(m)
+    record = np.array([[x % P for x in row] for row in h[:-N]], dtype=np.int16)
     free, kernel = eliminate(record.copy())
     assert len(free) == N and not multiply(record, kernel).any()
-    return kernel[[[pairs.index((min(i, j), max(i, j))) for j in range(11)] for i in range(6)]]
+    # Keep the centre, first five sums and first five left entries.
+    # Only the minor test is projected. The record uses all launch rows.
+    cols = list(range(6)) + list(range(m+1, m+6))
+    indices = [[pairs.index((min(i, j), max(i, j))) for j in cols] for i in range(6)]
+    return len(record), kernel[indices]
 
 
 @lru_cache(None)
@@ -159,10 +164,13 @@ def advance(d, previous, current, maps, pairs):
     return new, {i: multiply(temp[i], reduction) for i in ACTIVE} if new else {}
 
 
-def certify():
+def certify(m):
     if not __debug__:
         raise RuntimeError('Run with assertions enabled')
-    g = pencil()
+    if not 5 <= m <= 8:
+        raise ValueError('Use widths 5 through 8')
+    count, g = pencil(m)
+    print(f'Width {m}: {count} readings, {N} free coordinates.', flush=True)
     minors = quintics(g)
     check_expansion(g, minors)
     free, reduction = eliminate(minors)
@@ -171,14 +179,15 @@ def certify():
     previous = monomials(4)
     current = [monomials(5)[i] for i in free]
     maps = {i: reduction[targets] for i, targets in enumerate(prepend(5)) if i in ACTIVE}
-    for d, count in enumerate((4837, 4018, 1764, 0), 6):
+    for d, survivors in enumerate((4837, 4018, 1764, 0), 6):
         pairs = [(12, 11), (12, 10)] if d <= 7 else [(12, 11)]
         new, maps = advance(d, previous, current, maps, pairs)
-        assert len(new) == count
+        assert len(new) == survivors
         previous, current = current, new
     assert not current
-    print('38 readings: no nonzero invisible table of rank at most four.')
+    print(f'{count} readings: no nonzero invisible table of rank at most four.', flush=True)
 
 
 if __name__ == '__main__':
-    certify()
+    for width in sys.argv[1:] or ['5']:
+        certify(int(width))
