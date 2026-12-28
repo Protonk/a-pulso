@@ -91,6 +91,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.19 How often can one row change sides?
 
+§1.20 What can a row do at zero net work?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -9249,6 +9251,368 @@ the sign of that one vertical input and the comparison
 falls at rate $15$, with the whole horizontal future fixed.
 Take $B=-2$ instead. The wave weakens at rate $12$ and
 the same two choices give $\Delta'(0)=5,-11$ respectively.
+
+### 1.20. What can a row do at zero net work?
+
+#### 1.20.1. Reverse the middle row
+
+In §1.14.1 the effects of keeping a pair sum to $-2w_k$.
+If the work $w_k$ at the pair vanishes, where did the effects go?
+
+Take the shear of §1.14.2 with $a_1=a_{-1}=10$, so its horizontal
+velocity at launch is $20e_x\cos y$. In the vertical rows
+$(1,j,0)$ put
+$$
+  (c_0,c_1,c_2)=(10i,10\sigma,-10i),\qquad \sigma=\pm1 .
+$$
+Include conjugates and set all other coefficients to zero.
+Both coasts are global. Every row starts with the same squared
+amplitude in the two coasts. The middle receives
+$-10i(c_0+c_2)=0$ in both.
+
+Write $\lambda_j=1+j^2$. The equation along either coast is
+$$
+ c'_j=-\lambda_j c_j-10i e^{-t}(c_{j-1}+c_{j+1}).
+$$
+The launch rates $g_j=(|c_j|^2/2)'$ are therefore
+$$
+\begin{array}{c|rrr}
+ \sigma & g_0 & g_1 & g_2\\ \hline
+ +1 &-1100&-200&500\\
+ -1 & 900&-200&-1500
+\end{array}
+$$
+The two neighbours distinguish the launches at first order.
+For the middle, $c'_1=-2c_1$. Differentiating once more gives
+$c''_1=-196c_1+400$, since $c'_0+c'_2=40i-200i\sigma$.
+Thus
+$$
+ g'_1=|c'_1|^2+\operatorname{Re}(\overline{c_1}c''_1)
+      =-19200+4000\sigma .
+$$
+The distinction in the middle's squared amplitude comes at
+second order. These are orders of right differentiation at the
+same instant.
+
+Now weight the rates by squared frequency as in §1.13.8.
+Including the shear and both signs gives $Y=1800$, $D=6200$
+and $P=8000\sigma$. The squared slope starts by rising at
+$3600$ in the first coast and falling at $28400$ in the second.
+
+#### 1.20.2. Measure the effect of one deletion
+
+In §1.20.1 keeping the middle pair changes the two neighbours'
+rates by $-1000\sigma$ and $1000\sigma$ relative to deleting
+it. The changes cancel. The weights of the neighbours are
+$1$ and $5$. With those weights, counting conjugates, the
+changes sum to $8000\sigma$.
+
+For any attained state $u$ put $\lambda_k=|k|^2$. Let $u^{\setminus k}$
+denote the state with the pair $\{k,-k\}$ removed. Use the
+presence effect $D_{qk}(u)$ from §1.14.1, zero on the removed
+pair. Define the redistribution at $k$ by
+$$
+ \mathcal R_k(u)=\sum_q(\lambda_q-\lambda_k)D_{qk}(u).
+$$
+It has a direct measurement,
+$$
+ \boxed{\mathcal R_k(u)=P(u)-P(u^{\setminus k}).}
+$$
+Indeed $\sum_q w_q=0$ in either state. Thus in
+$P=\sum_q\lambda_q w_q$ we may subtract $\lambda_k$ from
+every weight. At $q=\pm k$ the new weight is zero. At every
+other $q$ the difference of works is exactly $D_{qk}(u)$.
+The sums of work and weighted work converge absolutely by
+§1.13.1 and §1.13.8.
+
+The measurement concerns the nonlinear term in
+$Y'=2(P-D)$. Deleting the pair also changes $D$. That change
+is excluded here. For different choices of $k$ we always
+start again from the whole state $u$.
+
+The reading varies continuously on every attained prefix.
+Indeed $P$ pairs the velocity and its quadratic term with one
+derivative on each. The velocity is continuous in $H^3$ and
+the quadratic map from $H^3$ to $H^2$ is continuous.
+Erasing the same two rows at every date is a bounded linear
+operation on $H^3$. Apply the pairing before and after erasure.
+
+#### 1.20.3. Sum the separate experiments
+
+Count both signed keys of each pair. We claim
+$$
+ \sum_k\mathcal R_k=6P,\qquad
+ \sum_q |(\lambda_q-\lambda_k)D_{qk}(u)|
+       \le 6x_k\sqrt{YD},\qquad x_k=|u_k|.
+$$
+Write $y_q=|q|x_q$ and $z_q=|q|^2x_q$. By §1.14.7,
+$$
+ |D_{qk}(u)|\le x_k y_q(x_{k-q}+x_{-k-q}).
+$$
+For $p=k$ or $-k$ the reverse triangle inequality gives
+$$
+ |\lambda_q-\lambda_k|\le 2|q||p-q|+|p-q|^2 .
+$$
+Multiplying by $y_q x_{p-q}$ gives a bound of
+$2z_q y_{p-q}+y_q z_{p-q}$. Each product has sum at most
+$\sqrt{DY}$ by Cauchy–Schwarz. The two choices of $p$
+give the claimed factor six. Summing also in $k$ is allowed
+since $\sum_k x_k<\infty$.
+
+To separate the weights, check the observer term on its own.
+Multiplying the presence bound by $\lambda_q$ replaces
+$y_q$ by $|q|^3 x_q$. For each $p$ this pairs with $x_{p-q}$
+at cost at most $\|u\|_3\sqrt E$. The double sum with weight
+$\lambda_q$ thus converges absolutely too.
+
+Sum this term first over the changed pairs. By §1.15.7,
+$\sum_k D_{qk}(u)=4w_q$. For the subtracted term sum first
+over observers. By §1.14.1, $\sum_q D_{qk}(u)=-2w_k$.
+Hence
+$$
+ \sum_k\mathcal R_k
+   =\sum_q\lambda_q\,4w_q-\sum_k\lambda_k(-2w_k)=6P .
+$$
+The factor counts repeated use of the same interactions.
+The sum of the separate changes is therefore different in
+general from the change on removing a whole list at once.
+
+#### 1.20.4. When must the squared frequencies be equally spaced?
+
+Can every row have $w_k=0$ or $\mathcal R_k=0$ while $P>0$?
+Return to the shear of §1.14.2 with just three vertical indices
+$a,m,z$, ordered by $a^2<m^2<z^2$. Use
+$$
+ W_{nj}=\operatorname{Re}(\overline{c_n}(-i a_{n-j})c_j).
+$$
+Since $a_{-p}=\overline{a_p}$ we have $W_{jn}=-W_{nj}$.
+Row $n$ receives $w_n=\sum_j W_{nj}$. Removing its pair
+costs row $j$ the term $W_{jn}$. Hence, including both
+observers $j$ and its conjugate,
+$$
+ \mathcal R_n=2\sum_j(n^2-j^2)W_{nj}.
+$$
+
+Put $x=W_{ma}$, $y=W_{zm}$ and $c=W_{za}$. Write
+$d=m^2-a^2$, $e=z^2-m^2$. We get
+$$
+\begin{array}{c|rr}
+ &w&\mathcal R/2\\ \hline
+ a&-x-c&dx+(d+e)c\\
+ m& x-y&dx+ey\\
+ z& y+c&ey+(d+e)c
+\end{array}
+$$
+The shear rows receive zero work. Thus
+$P=2(dx+ey+(d+e)c)$, the sum of the last column.
+
+Suppose the two readings have disjoint supports. Some entry
+of the last column is nonzero, so the work there is zero.
+The two other works are opposite and nonzero since $P>0$.
+Both their entries in the last column must vanish.
+
+Call the row with zero work $m$ temporarily, allowing signed
+gaps $d,e$ in the table. Then $x=y$, and $x\ne0$ since the
+middle entry of the last column is nonzero. Subtracting
+the other two entries gives $(d-e)x=0$. Thus $d=e$. This
+also puts $m$ strictly between the other squared frequencies,
+so it is the original middle row.
+
+#### 1.20.5. All the redistribution on shrinking rows
+
+The squares $1,25,49$ are equally spaced. Take $a=1$, $m=5$,
+$z=7$ in §1.20.4. Their squared frequencies are $2,26,50$.
+The three differences of indices are distinct. We can set
+the three transfers separately.
+
+For $r>0$ take
+$$
+ (c_1,c_5,c_7)=(ir,r,-ir),\qquad
+ (a_4,a_2,a_6)=(r,r,ir/2)
+$$
+and their conjugates. The first two transfers in the table
+are $x=y=r^3$. The direct transfer from the first row to
+the last has the opposite sign, $c=-r^3/2$. It spans twice
+the gap. Thus
+$$
+\begin{array}{c|rr}
+ j & w_j/r^3 & \mathcal R_j/r^3\\ \hline
+ 1& -1/2&0\\
+ 5&0&96\\
+ 7&1/2&0
+\end{array}
+$$
+The shear rows and all empty rows have $w_k=0$.
+Consequently **each** key with nonzero work has zero
+redistribution. No cancellation between those keys is needed.
+
+For any state, $\mathcal R_k\ne0$ implies $x_k>0$ by
+§1.20.3 and hence $k\ne0$ by the zero mean. In this example
+every such row is shrinking, since $g_k=-\lambda_k x_k^2<0$.
+Together these rows account for the entire signed sum $6P$.
+
+At launch the totals of §1.13.8 are
+$$
+ Y=214r^2,\qquad D=7552r^2,\qquad P=48r^3 .
+$$
+Given $M\ge0$, take $r=158+5M$. Then
+$P-D>M(1+Y)$. The coast is global for every $r$.
+The construction varies the launch. What would it take to
+repeat such a separation late in a single coast?
+
+#### 1.20.6. How much can a chosen set contribute?
+
+Suppose the unforced coast from $a$ has a finite endpoint
+$H$. We use only attained dates $s<H$. For any set $S$
+of signed keys, possibly infinite, put
+$$
+ X(S)=\sum_{k\in S}x_k,\qquad
+ A(S)=\sum_{k\in S}|\mathcal R_k|.
+$$
+The bound in §1.20.3 and $2uv\le u^2+v^2$ give, for $L\ge1$,
+$$
+ 2L A(S)\le12L X(S)\sqrt{YD}
+       \le6\big(D+L^2X(S)^2Y\big).
+$$
+
+Fix also $B\ge0$. By §1.15.6, for every sufficiently large
+integer $N$ there is a date $s$ with
+$$
+\begin{gathered}
+ H-1/(2N)\le s<H-1/N^2,\qquad Y(s)<N/16384,\\
+ P-D>(1+L^2 B)N(1+Y).
+\end{gathered}
+$$
+At that date, simultaneously for all $S$,
+$$
+ \boxed{ X(S)^2\le BN\quad\Longrightarrow\quad
+              2L A(S)<6P. }
+$$
+The right side is the signed total. On the left we took
+absolute values before adding. In particular, if the keys
+with zero work supply a fraction $1/(2L)$ of the total,
+their amplitudes must sum to more than $\sqrt{BN}$.
+
+For a list of at most $CN$ keys, Cauchy–Schwarz gives
+$X(S)^2\le CN E(a)$ since $E$ decreases. Take $B=C E(a)$.
+The list can depend on the entire present state. This bounds
+the sum of its individual deletion experiments. For a single
+experiment erasing many rows together see §1.13.10.
+
+#### 1.20.7. Choose the date away from every boundary
+
+There is a further choice in §1.20.6. We can require that
+**every** row with $w_k(s)=0$ has $w_k(t)=0$ on an open
+interval about $s$. The interval may depend on the row.
+
+Fix $N$ and a date supplied by §1.20.6. Work on the attained
+prefix ending at $T=H-1/N^2$. The functions $Y,D$ are
+continuous there by continuity in $H^3$, and $P$ is continuous
+by the pairing in §1.20.2. The two strict inequalities for
+the rise persist on a nonempty open interval to the right
+of our date, still before $T$.
+
+For each key $k$ put
+$$
+ Z_k=\{t\in[0,T]\mid w_k(t)=0\}.
+$$
+The coefficient and its quadratic input are continuous,
+so $Z_k$ is closed in the real line. Its boundary has empty
+interior. By the Baire category theorem the intersection
+$$
+              \bigcap_k(\mathbb R\setminus\partial Z_k)
+$$
+is dense, since there are only countably many keys. Choose
+$s$ from this intersection in the open interval of strict
+rise. If $s\in Z_k$, it belongs to the interior of $Z_k$.
+All the estimates of §1.20.6 apply at this new date.
+
+For a row with zero work there, the squared amplitude obeys
+$$
+       (|u_k|^2)'=-2\lambda_k|u_k|^2
+$$
+throughout its own interval. This is the heat equation for
+the squared amplitude alone. The component of $B_k$ perpendicular
+to $u_k$ in the real inner product can still turn the velocity.
+
+#### 1.20.8. Which rows had to grow earlier?
+
+Fix a date $0<b<H$ and save $v=S_ba$. Choose $L\ge1$.
+For large $N$ our rapid rise is later than $b$. At its date
+$s$, write $u=S_sa$ and choose any list $F$ of at most $N$
+keys. Set
+$$
+ S=F\cup\{k\mid |u_k|\le\sqrt N\,|v_k|\}.
+$$
+Cauchy–Schwarz on the list and direct summation elsewhere give
+$$
+ X(S)\le\sqrt{N E(a)}+\sqrt N\sum_k|v_k|.
+$$
+Thus in §1.20.6 we can fix
+$$
+             B=2\left(E(a)+\Big(\sum_k|v_k|\Big)^2\right)
+$$
+before choosing $N$. Choose $s$ as in §1.20.7. We have
+$2L A(S)<6P$ for every such list.
+
+Some $k$ outside $S$ must have $\mathcal R_k>0$. Otherwise
+the signed total would be at most $A(S)$. This key satisfies
+$$
+ |u_k|>\sqrt N\,|v_k|,\qquad
+ g_k(S_r a)>0\quad\text{for some }b\le r<s .
+$$
+Indeed the squared amplitude has increased since $b$. If
+its right derivative were everywhere nonpositive on $[b,s)$,
+it could only have decreased or stayed constant.
+
+For any such key with $w_k(s)=0$, continuity of $\mathcal R_k$
+and the choice of date give a whole interval about $s$ where
+$$
+             w_k=0,\qquad \mathcal R_k>0,\qquad g_k<0 .
+$$
+The row grew earlier. Now its squared amplitude is decreasing
+at precisely the heat rate and its removal lowers production.
+The earlier dates of growth need not coincide for different
+rows.
+
+#### 1.20.9. How small can the work be?
+
+Keep $b,L,N,s$ from §1.20.8. Set aside the keys satisfying
+both of the following conditions.
+
+* The row had $g_k>0$ at some date in $[b,s)$.
+* On an open interval about $s$ it has $w_k=0$ and
+  $\mathcal R_k\ne0$ throughout.
+
+In the second condition either sign of $\mathcal R_k$ is
+allowed. The row is shrinking there by §1.20.5.
+
+Choose any set $J$ of the remaining keys and any finite
+nonnegative scales $c_k$. For all sufficiently small $\delta>0$,
+$$
+ 2L\sum_{\substack{k\in J\\ |w_k(s)|\le\delta c_k}}
+                  |\mathcal R_k(s)|<6P(s).
+$$
+For example $c_k=\lambda_k|u_k|^2$ compares work with the
+viscous loss on that row.
+
+First take $\delta=0$. Any contributing key with
+$|u_k|>\sqrt N\,|v_k|$ grew earlier. Its zero work persists
+on an interval by §1.20.7, and its nonzero redistribution
+persists by continuity. We would have set it aside. Hence
+§1.20.8 with $F$ empty gives the strict bound. Now let
+$\delta\downarrow0$. Each summand tends to the one for
+$\delta=0$, and §1.20.3 gives an absolutely summable bound.
+The strict inequality persists. The tolerance may depend on
+the date, the set and the scales.
+
+What would exclude the keys set aside? It would suffice for
+each scalar $t\mapsto w_k(S_ta)$ to be real analytic on
+$(0,H)$. Vanishing on the later interval would force it to
+vanish at the earlier growth date, where $w_k\ge g_k>0$.
+We have proved this implication. Establishing the needed
+continuation from an interval for these general coasts and
+finding a tolerance common to late dates are separate questions.
 
 ## 2. Freeboard
 

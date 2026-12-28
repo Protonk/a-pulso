@@ -1693,6 +1693,63 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Balance.first
 #check APulso.Crosswind.Balance.prescribe
 
+-- §1.20.1. Reverse the middle row
+#check APulso.Interference.MiddleSign.global
+#check APulso.Interference.MiddleSign.same_size
+#check APulso.Interference.MiddleSign.gains
+#check APulso.Interference.MiddleSign.middle_rate
+#check APulso.Interference.MiddleSign.totals
+#check APulso.Interference.MiddleSign.slope
+
+-- §1.20.2. Measure the effect of one deletion
+#check APulso.Interference.MiddleSign.middle
+#check APulso.Brocot.redistribution
+#check APulso.Brocot.redistribution_removal
+#check APulso.Brocot.redistribution_continuousOn
+
+-- §1.20.3. Sum the separate experiments
+#check APulso.Brocot.weightedEffect_list
+#check APulso.Brocot.weightedEffect_summable
+#check APulso.Brocot.redistribution_eq
+#check APulso.Brocot.redistribution_sum
+
+-- §1.20.4. When must the squared frequencies be equally spaced?
+#check APulso.Interference.Launch.edge_reverse
+#check APulso.Interference.Launch.edge_moment
+#check APulso.Interference.Launch.three_readings
+#check APulso.Interference.Launch.spacing
+
+-- §1.20.5. All the redistribution on shrinking rows
+#check APulso.Interference.Separate.global
+#check APulso.Interference.Separate.edges
+#check APulso.Interference.Separate.readings
+#check APulso.Interference.Separate.apart
+#check APulso.Interference.Separate.totals
+#check APulso.Interference.Separate.fast
+
+-- §1.20.6. How much can a chosen set contribute?
+#check APulso.Brocot.absoluteRedistribution_bound
+#check APulso.Brocot.redistribution_price
+#check APulso.Brocot.late_redistribution
+#check APulso.Brocot.late_redistribution_list
+
+-- §1.20.7. Choose the date away from every boundary
+#check APulso.Brocot.InteriorZeros
+#check APulso.Brocot.dense_interior_zeros
+#check APulso.Brocot.late_interior_rise
+
+-- §1.20.8. Which rows had to grow earlier?
+#check APulso.Brocot.covered_amplitude
+#check APulso.Brocot.positive_outside
+#check APulso.Brocot.late_redistribution_history
+
+-- §1.20.9. How small can the work be?
+#check APulso.Brocot.QuietAfterGrowth
+#check APulso.Brocot.QuietAfterGrowth.shrinks
+#check APulso.Brocot.quietTotal_limit
+#check APulso.Brocot.late_small_work
+#check APulso.Brocot.QuietAfterGrowth.not_analytic
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

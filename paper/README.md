@@ -166,6 +166,12 @@ In §1.19.50 the wave starts present. What does knowing its whole
 future tell us about the rate at which two readings draw apart?
 Keep the wave and reverse the sign of one vertical input.
 
+In §1.20 remove one Fourier pair and compare the two values of
+production. Why do the neighbours disclose the change first?
+§1.20.5 separates the two readings at every key. For the role of
+the earlier motion read §§1.20.7–9. The date is chosen before the
+tolerance. The interval of zero work may differ for each row.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
