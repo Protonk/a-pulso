@@ -172,28 +172,32 @@ theorem prescribe (a b v : ℝ) :
 def square (u : State) : ℝ :=
   ∫ x in (0:ℝ)..π/2, (velocity u.val 2 ![x,0,0]).re ^ 2
 
-private theorem even_wave (n : ℕ) (hn : 0 < n) (a : ℝ) :
-    (∫ x in (0:ℝ)..π/2, a * cos (2*n*x)) = 0 := by
+theorem integral_even (n : ℕ) (hn : 0 < n) (a r : ℝ) :
+    (∫ x in (0:ℝ)..r, a * cos (2*n*x)) = a / (2*n) * sin (2*n*r) := by
   have diff (x : ℝ) :
       HasDerivAt (fun y : ℝ => a / (2*n) * sin (2*n*y)) (a * cos (2*n*x)) x := by
     convert (((hasDerivAt_id' x).const_mul (2*(n:ℝ))).sin.const_mul (a / (2*n))) using 1
     all_goals first | rfl | field_simp
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => diff x)
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
-  simp [show 2*(n:ℝ)*(π/2) = n*π by ring, sin_nat_mul_pi]
+  simp
 
-/-- Change (a, -17b, 0) to (a, -8b, 15b). The total kinetic energy of
-the profile agrees as well. The cross terms are even, nonconstant cosines. -/
-theorem equal_square (a b : ℝ) :
-    square (adjusted a (-17*b) (3*b)) = square (Column.profile a (-17*b)) := by
+theorem even_wave (n : ℕ) (hn : 0 < n) (a : ℝ) :
+    (∫ x in (0:ℝ)..π/2, a * cos (2*n*x)) = 0 := by
+  rw [integral_even n hn, show 2*(n:ℝ)*(π/2) = n*π by ring, sin_nat_mul_pi, mul_zero]
+
+/-- The change in integrated square when the two half-column averages
+are held fixed. The even nonconstant cosines disappear on integration. -/
+theorem square_change (a b q : ℝ) :
+    square (adjusted a b q) - square (Column.profile a b) = π/2 * (3*b*q + 17*q^2) := by
   have prod (x y : ℝ) : cos x * cos y = (cos (x-y) + cos (x+y))/2 := by
     linarith [two_mul_cos_mul_cos x y]
   have diff (x : ℝ) :
-      (velocity (adjusted a (-17*b) (3*b)).val 2 ![x,0,0]).re ^ 2 -
-      (velocity (Column.profile a (-17*b)).val 2 ![x,0,0]).re ^ 2 =
-      (9*a*b - 120*b^2) * cos (2*1*x) + (24*a*b) * cos (2*2*x) +
-      (15*a*b - 225*b^2/2) * cos (2*3*x) + (-120*b^2) * cos (2*4*x) +
-      (225*b^2/2) * cos (2*5*x) := by
+      (velocity (adjusted a b q).val 2 ![x,0,0]).re ^ 2 -
+      (velocity (Column.profile a b).val 2 ![x,0,0]).re ^ 2 =
+      3*b*q + 17*q^2 + (3*a*q + 5*q*(b+3*q)) * cos (2*1*x) + (8*a*q) * cos (2*2*x) +
+      (5*a*q + 3*b*q + 9*q^2/2) * cos (2*3*x) + (5*q*(b+3*q)) * cos (2*4*x) +
+      (25*q^2/2) * cos (2*5*x) := by
     rw [read, Column.read_profile]
     simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
     have h₁ := prod (3*x) x
@@ -203,18 +207,18 @@ theorem equal_square (a b : ℝ) :
     have h₅ := prod (5*x) (5*x)
     ring_nf at h₁ h₂ h₃ h₄ h₅ ⊢
     simp only [cos_zero] at h₄ h₅
-    linear_combination 18*a*b*h₁ + 30*a*b*h₂ - 240*b^2*h₃ - 225*b^2*h₄ + 225*b^2*h₅
+    linear_combination 6*a*q*h₁ + 10*a*q*h₂ + 10*q*(b+3*q)*h₃ + (6*b*q+9*q^2)*h₄ + 25*q^2*h₅
   have cont (t : ℝ) : Continuous (fun x : ℝ =>
-      (velocity (adjusted a (-17*b) t).val 2 ![x,0,0]).re ^ 2) := by
+      (velocity (adjusted a b t).val 2 ![x,0,0]).re ^ 2) := by
     simp_rw [read, Column.read_profile]
     simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
     fun_prop
   have base : Continuous (fun x : ℝ =>
-      (velocity (Column.profile a (-17*b)).val 2 ![x,0,0]).re ^ 2) := by
+      (velocity (Column.profile a b).val 2 ![x,0,0]).re ^ 2) := by
     simp_rw [Column.read_profile]
     simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
     fun_prop
-  rw [square, square, ← sub_eq_zero, ← intervalIntegral.integral_sub
+  rw [square, square, ← intervalIntegral.integral_sub
     ((cont _).intervalIntegrable _ _) (base.intervalIntegrable _ _)]
   simp_rw [diff]
   repeat rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
@@ -225,8 +229,14 @@ theorem equal_square (a b : ℝ) :
   have z₄ := even_wave 4 (by decide)
   have z₅ := even_wave 5 (by decide)
   simp only [Nat.cast_one, Nat.cast_ofNat] at z₁ z₂ z₃ z₄ z₅
-  rw [z₁, z₂, z₃, z₄, z₅]
-  norm_num
+  simp only [z₁, z₂, z₃, z₄, z₅, intervalIntegral.integral_const, smul_eq_mul]
+  ring
+
+/-- Change (a, -17b, 0) to (a, -8b, 15b) without changing the total square. -/
+theorem equal_square (a b : ℝ) :
+    square (adjusted a (-17*b) (3*b)) = square (Column.profile a (-17*b)) := by
+  rw [← sub_eq_zero, square_change]
+  ring
 
 /-- Same half-column averages (both forward), same integral of squared
 speed, opposite directions of travel at the surface. -/

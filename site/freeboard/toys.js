@@ -9,6 +9,7 @@ export { twoTaps } from './decision.js';
 export { arrival } from './arrival.js';
 export { crossing } from './crossing.js';
 export { fifth } from './fifth.js';
+export { stress } from './stress.js';
 export { decodeTouch, touch } from './touch.js';
 export { decodeSpill, spill, spillSign, watchSpill } from './spill.js';
 export { paired } from './paired.js';

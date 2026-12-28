@@ -12,6 +12,7 @@ import {
   middle,
   normalFlux,
   refill,
+  shearFace,
   shearFlux,
   shearStep,
   slow,
@@ -277,7 +278,7 @@ export class Hand {
 
 // Each sweep uses coordinates along and across a row. The normal and
 // tangential momenta have matching half-differences between the layers.
-function sweep(from, to, alongX, ratio) {
+function sweep(from, to, alongX, ratio, profile) {
   const lineLength = alongX ? NX : NY, lines = alongX ? NY : NX;
   const stride = alongX ? 1 : NX, lineStride = alongX ? NX : 1;
   const normal = alongX ? from.mx : from.my;
@@ -294,12 +295,14 @@ function sweep(from, to, alongX, ratio) {
     let h = from.h[k], m = normal[k], s = shear[k];
     let tangentMean = tangent[k], tangentShear = cross[k];
     let u = m / h, speed = waveSpeed(G, h, u, s / h);
-    let stress = flux(m, s, u, s / h);
+    let stress = profile ? profile.mean[k] : flux(m, s, u, s / h);
 
     // Both walls use the interior pressure calculation, even at rest.
     let prevMass = 0, prevContrast = 0, prevTangent = 0, prevCross = 0, prevExtra = 0;
     let prevNormal = normalFlux(G, speed, h, h, -m, m, stress, stress);
-    let prevShear = shearFlux(speed, -u, u, -s, s);
+    let prevShear = profile
+      ? shearFace(speed, -s, s, profile.contrast[k], profile.contrast[k])
+      : shearFlux(speed, -u, u, -s, s);
 
     for (let i = 0; i < lineLength; i++) {
       const wall = i === lineLength - 1;
@@ -308,13 +311,15 @@ function sweep(from, to, alongX, ratio) {
       const nextTangentMean = tangent[next], nextTangentShear = cross[next];
       const nextU = nextM / nextH, nextV = nextS / nextH;
       const nextSpeed = waveSpeed(G, nextH, nextU, nextV);
-      const nextStress = flux(nextM, nextS, nextU, nextV);
+      const nextStress = profile ? profile.mean[next] : flux(nextM, nextS, nextU, nextV);
       const faceSpeed = max(speed, nextSpeed);
 
       const mass = massFlux(m, nextM, faceSpeed, h, nextH);
       const contrast = middle(s, nextS);
       const normalFlow = normalFlux(G, faceSpeed, h, nextH, m, nextM, stress, nextStress);
-      const shearFlow = shearFlux(faceSpeed, u, nextU, s, nextS);
+      const shearFlow = profile
+        ? shearFace(faceSpeed, s, nextS, profile.contrast[k], profile.contrast[next])
+        : shearFlux(faceSpeed, u, nextU, s, nextS);
 
       // Tangential momentum travels with the donor in each layer.
       const upper = tangentFlux(
@@ -454,7 +459,7 @@ export class Pool {
       // The first sweep can accelerate the second. Its scratch output
       // can safely be discarded before committing either flux or spill.
       for (;;) {
-        sweep(this, this.stage, alongX, dt / DX);
+        sweep(this, this.stage, alongX, dt / DX, this.profileStress?.(this, alongX));
         across = maxSpeed(this.stage, !alongX);
         if (dt * across <= 0.76 * DX) {
           break;
@@ -464,7 +469,7 @@ export class Pool {
       this.dt = dt;
       this.speed = max(speed, across);
       this.cfl = max(this.cfl, dt / DX * this.speed);
-      sweep(this.stage, this, !alongX, dt / DX);
+      sweep(this.stage, this, !alongX, dt / DX, this.profileStress?.(this.stage, !alongX));
       // Only accepted pairs of sweeps reach the recorder. A rejected
       // trial changes the scratch array alone and earns no clock time.
       observer?.afterTransport?.(this, dt);

@@ -16,6 +16,9 @@ Try a stroke in the middle of each. Whether the hint disappears and
 whether a wave reaches the wall are useful observations alongside the
 phone model and browser. Both links use the same water and touch controls.
 
+[A three-column collision](stress.md) compares the stresses in the
+ordinary pool with those obtained by carrying the fitted profile to a face.
+
 The optional [station experiment](station.md) uses the same solver.
 At a single cell we can replay a recording on a different current, or let
 the surrounding water participate again. The two answers can differ.

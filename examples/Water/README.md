@@ -70,6 +70,32 @@ numerical diffusion and the approximation by two layers remain
 part of the model. Run `node examples/freeboard/layers.mjs` to check
 the emitted fluxes against two independently transported layers.
 
+## What averaging loses
+
+The [collision experiment](../freeboard/stress.md) holds the pressure
+and the numerical speed at the two faces fixed. Only the normal
+advective stress changes. In a column with velocity
+$u(x)=a\cos x+b\cos(3x)$ the mean squares in the two halves are $Q+R$
+and $Q-R$, where
+
+$$
+Q=(a^2+b^2)/2,\qquad R=(a^2+2ab-b^2/3)/\pi.
+$$
+
+[Stress.halves](Stress.lean) integrates the squared velocity of
+`Column.profile`. `Stress.cost` gives the excess of $Q$ over
+$(m/h)^2+(s/h)^2$ as the average of the two within-half variances.
+The trial branch passes $hQ$ and $hR$ to the mean and contrast fluxes.
+`Stress.layers` shows this acts separately on the two half-column
+stresses. The same slab momenta enter the numerical damping.
+
+[Collision.opposite](Collision.lean) gives two preparations with opposite
+first transfers at a common face speed. `Collision.indistinguishable`
+keeps the two half averages of each neighbour, the velocity sum at
+every depth and the combined mean square. Each separate column admits
+an unforced periodic evolution by [Fifth.coast](Fifth.lean).
+The transfer itself concerns Freeboard's horizontal sweep.
+
 ## Two opposite columns
 
 In §2.4 give two isolated columns the same fixed depth and opposite

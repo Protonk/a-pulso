@@ -20,6 +20,7 @@ export const massFlux = (b, B, speed, h, H) => (((b + B) - (speed * (H - h))) / 
 export const waveSpeed = (g, h, u, v) => ((Math.abs(u) + Math.abs(v)) + Math.sqrt((g * h)));
 export const normalFlux = (g, speed, h, H, m, M, left, right) => ((((left + right) + ((g / 2) * ((h * h) + (H * H)))) - (speed * (M - m))) / 2);
 export const shearFlux = (speed, u, U, s, S) => (((s * u) + (S * U)) - ((speed / 2) * (S - s)));
+export const shearFace = (speed, s, S, r, R) => (((r + R) - (speed * (S - s))) / 2);
 export const tangentFlux = (q, h, H, left, right) => ((q / 2) * (q > 0 ? (left / h) : (right / H)));
 export const transport = (value, ratio, incoming, outgoing) => (value + (ratio * (incoming - outgoing)));
 export const refill = (depth, mean, shear, lost, away) => (shear + (((lost * (mean - shear)) / depth) - away));

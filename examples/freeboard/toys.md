@@ -114,6 +114,27 @@ snapshot replaces the live pool.
 normal fluxes on each side. Run `node examples/freeboard/decision.mjs`
 to put each assignment into the solver and find the cancellation.
 
+## What crosses the face?
+
+Two neighbours push into a resting column. The ordinary player and
+a private branch read the same layer averages. The branch integrates
+the square of the fitted current in each half.
+
+~~~js
+const hit = freeboard.toys.stress()
+hit.slabs[0]
+hit.profile[0]
+console.table(hit.fitted.runs.map(({ n, fixed }) => ({ n, ...fixed.history[0] })))
+console.table(hit.shifted.runs.map(({ n, fixed }) => ({ n, ...fixed.history[0] })))
+freeboard.toys.stress.returnStroke(1.35)
+~~~
+
+`first` measures the middle cell's momentum after transport and
+`mixed` reads it after the viscous step. Both use m²/s. The
+[collision notes](stress.md) explain the two initial profiles and the
+checks with up to 128 vertical layers. Both calls run privately and
+return readings. The return stroke runs two whole pools synchronously.
+
 ## How long can a cell stay still beside a current?
 
 In row 47 both layers of columns 64 through 127 start at 0.4 m/s
