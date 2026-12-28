@@ -78,6 +78,7 @@ import APulso.NextReading
 import APulso.OneCoordinate
 import APulso.OneOrbit
 import APulso.OneRecord
+import APulso.OpeningSign
 import APulso.OrbitSizes
 import APulso.OrbitTests
 import APulso.OuterPair
@@ -91,7 +92,9 @@ import APulso.RecipientWindow
 import APulso.Reciprocity
 import APulso.Recoil
 import APulso.RecordLines
+import APulso.RelayAcceleration
 import APulso.RelayLaunch
+import APulso.RelayRates
 import APulso.ReleasePrice
 import APulso.Repair
 import APulso.RescaledDecision
