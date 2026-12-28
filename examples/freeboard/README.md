@@ -71,6 +71,37 @@ entry and exit, taps, two concurrent contacts, held flicks and replay of samples
 delivered at frame boundaries. This second check uses the moving mesh,
 including a crest above the resting hit plane, at desktop and phone sizes.
 
+## Four circles and a lift
+
+Trace a circle in the middle of the pool, about three fifths of its
+width across. Make four turns in six seconds and lift. Watch the hollow
+in the middle and the water still travelling around it.
+
+Run [`node examples/freeboard/circles.mjs`](circles.mjs) for a measured
+version. The hand follows a circle of radius 1.5 m, sampled 60 times a
+second. The player uses the mean square of the fitted current for
+normal transport. The control holds each half uniform during that
+calculation. Both fit the same two cosines for mixing and for readings.
+
+At the lift, make a copy of each pool and switch its transport rule.
+All four continue without the hand. At 64 equally spaced points on
+the original circle, take the signed surface velocity along the path
+and average. Here are the readings in mm/s at 120 ticks per second.
+
+| During the stroke | After the lift | 0.5 s later | 1 s later | 2 s later |
+| --- | --- | ---: | ---: | ---: |
+| Player | Player | 801.9 | 706.3 | 583.9 |
+| Player | Control | 804.8 | 707.2 | 577.8 |
+| Control | Player | 785.9 | 690.5 | 574.3 |
+| Control | Control | 789.2 | 691.7 | 567.9 |
+
+Comparing entire runs, the player gives the faster current at all three
+dates. Now hold fixed the water at the lift. From either starting pool,
+using the player's rule after the lift gives a **slower** current at
+the first two dates and a **faster** one at the third. The ordering
+repeats at 240 and 480 ticks per second on this grid. The gesture
+is fixed during preparation. The push it delivers depends on the water.
+
 ## What would a depth average miss?
 
 Run `node examples/freeboard/layers.mjs`. Stop the 1.35 s pair at
