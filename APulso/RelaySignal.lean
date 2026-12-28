@@ -60,5 +60,28 @@ theorem same_privacy (hrs : r ≠ s) :
     (signal_sign α b hb)).exists
   simp [quiet t (le_of_lt ht)] at pos
 
+/-- With a nonzero real seed the new horizontal row is present
+and every label registers the same strictly negative change. -/
+theorem active_hidden (hb : b.im = 0) (ne : b ≠ 0) :
+    ∀ᶠ t in 𝓝[>] (0 : ℝ),
+      (PeriodicIVP.flow.value (launch α b) t).val mode.k 1 ≠ 0 ∧
+      marked (launch 1 b) t < 0 ∧
+      ∀ x : ℝ, marked (launch (1+x*I) b) t - marked (launch (x*I) b) t =
+        marked (launch 1 b) t := by
+  have a := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl (0:ℝ))).mp
+    ((created α b).2.mono Ioi_subset_Ici_self)
+  have d := marked_right (launch 1 b) le_rfl (PeriodicIVP.flow.positive (launch 1 b))
+  rw [initial_rate,norm_one,one_pow] at d
+  have rate := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl (0:ℝ))).mp
+    (d.mono Ioi_subset_Ici_self)
+  have nz : -4 * I * b ≠ 0 := by simp [ne]
+  filter_upwards [a.eventually_ne nz,rate.eventually (gt_mem_nhds neg_one_lt_zero),
+    self_mem_nhdsWithin] with t present neg ht
+  have pos := mem_Ioi.mp ht
+  refine ⟨fun e => ?_,?_,fun x => by rw [split b x hb pos.le,add_sub_cancel_right]⟩
+  · simp [slope_def_module,PeriodicIVP.flow.initial,vacant,e] at present
+  · rw [slope_def_field,initial_value,sub_zero,sub_zero] at neg
+    simpa only [zero_mul] using (div_lt_iff₀ pos).mp neg
+
 end
 end APulso.Crosswind.Relay

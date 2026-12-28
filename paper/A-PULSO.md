@@ -8926,6 +8926,253 @@ whole function $D_1(t)$, common to every label.
 Its initial derivative is $-2$. The comparison loses
 a change that is already occurring in the fluid.
 
+#### 1.19.45. When is a common change private?
+
+Call a kick **private to a comparison** at a date if
+it leaves the difference of the two readings unchanged
+there. The readings themselves may change. What
+arithmetic in the fluid decides this?
+
+Keep the keys $q=(1,0)$ and $p=(1,-1)$ of §1.19.42.
+Allow any admissible planar launch. Label the added
+vertical fields by complex numbers, with addition
+of labels giving addition of vertical fields. The
+coasts are global by §1.11.2 and §1.7.2. Write
+$F_k(x)$ for the vertical coefficient at key $k$ in
+the coast with label $x$, all at the same date.
+The planar motion is common to the labels.
+
+Let $h$ be its horizontal $x$ component at $q-p$.
+Put $Q_x=F_q(x)$ and $P_x=-ihF_p(x)$. The part
+of the ordered contribution that depends on the
+label is $D_x=[Q_x,P_x]$ by §1.19.42. Both factors
+add under addition of labels. Indeed the sum of
+two vertical solutions in this planar motion solves
+the same linear equation with the sum of the initial
+data. Uniqueness gives the assertion.
+
+Give both labels $x,y$ the kick $d$. Expanding the
+two products gives
+$$
+ \begin{aligned}
+    D_{d+x}-D_x&=D_d+[Q_d,P_x]+[Q_x,P_d],\\
+    D_{d+y}-D_y&=D_d+[Q_d,P_y]+[Q_y,P_d].
+ \end{aligned}
+$$
+The contribution of the kick paired with itself
+drops out. Hence the kick is private exactly when
+$$
+                [Q_d,P_{x-y}]+[Q_{x-y},P_d]=0 .
+$$
+One product uses the response to the kick at the
+recipient, the other at the neighbour. Their sum
+can vanish by cancellation. To conclude privacy
+throughout the coast we need the equality at every
+date. In §1.19.44 two reflections made each product
+zero separately.
+
+Can the fluid create a coefficient it needs to make
+this sum nonzero?
+
+#### 1.19.46. Leave the revealing wave out
+
+The wave at $A=(2,0)$ in §1.19.43 could disclose
+the kick at once. Start that row empty. Write
+$H=(0,1)$, $K=(2,1)$ and keep $q,p$ as before.
+Launch just the following coefficients and their
+conjugate partners, with $\alpha,b$ complex,
+$$
+ \begin{aligned}
+     U_H&=(1,0), & U_K&=b(-1,2),\\
+     F_q&=\alpha, & F_{(1,1)}&=i\alpha .
+ \end{aligned}
+$$
+Here $U$ denotes the horizontal motion and $F$ the
+vertical one. Both waves are transverse to their keys.
+Again compare $ir,is$ before and after adding one.
+The kick is exactly the velocity increment of §1.19.42.
+
+Write $a(t)$ for the $y$ component of $U_A(t)$.
+The two ordered inputs to $A$ at launch are from
+$-H,K$ in either order. Before projection they sum to
+$$
+        -ib\big(2(-1,2)-2(1,0)\big)=-ib(-4,4).
+$$
+Projection removes the first component. Thus
+$a(0)=0$ and **$a'(0)=-4ib$**. At $H$ only diffusion
+acts initially, giving $h(0)=1$, $h'(0)=-1$.
+
+For the vertical rows use
+$$
+ F'_k=-|k|^2F_k-i\sum_l ((k-l)\cdot U_l)F_{k-l}.
+$$
+At $p$ only transport of $F_q$ by $U_{-H}$ contributes.
+At $q$ diffusion gives $-\alpha$, transport from
+$(1,1)$ gives $\alpha$, and the new seed at $K$
+transports $-i\bar\alpha$ from $(-1,-1)$. Hence
+$$
+        F_p(0)=0,\qquad F'_p(0)=-i\alpha,\qquad
+        F'_q(0)=b\bar\alpha .
+$$
+So $D_\alpha=[F_q,-ihF_p]$ starts at zero with rate
+$-|\alpha|^2$. The kick changes every rate by $-1$.
+The change $\Delta$ in the comparison starts with
+$\Delta(0)=\Delta'(0)=0$, whatever the seed.
+
+The recipient already depends on $b$ through its
+rate. How much of the next reading comes from $A$?
+
+#### 1.19.47. Account for the moving recipient
+
+Differentiate the vertical equation of §1.19.46
+at $p$. All rates here are right rates at zero.
+The product rule for the full sum holds by §1.11.5.
+Each resulting sum has one undifferentiated factor,
+so only its launch support needs to be visited.
+
+**Differentiate the transporting velocity.** The four
+possible vertical inputs have keys $q,(1,1),-q,(-1,-1)$.
+The corresponding transporting keys are
+$-H,(0,-2),(2,-1),A$. The middle two have zero rate.
+The first contributes $i\alpha$. The last contributes
+$$
+       -i(-a'(0))(-i\bar\alpha)=a'(0)\bar\alpha .
+$$
+
+**Differentiate the transported velocity.** For
+transport by $H,-H,K,-K$ we need the following
+vertical rates, from the same launch equation,
+$$
+ \begin{array}{c|rrrr}
+      k &(1,-2)& q &(-1,-2)&(3,0)\\ \hline
+      F'_k&0&b\bar\alpha&\bar\alpha&0 .
+ \end{array}
+$$
+At $(-1,-2)$ the wind at $-H$ transports the
+conjugate at $(-1,-1)$. The two nonzero rates
+contribute $-ib\bar\alpha+3ib\bar\alpha$ in sum.
+
+Diffusion contributes $-2F'_p=2i\alpha$. Thus
+$$
+ F''_p=3i\alpha+a'(0)\bar\alpha+2ib\bar\alpha .
+$$
+Put $P=-ihF_p$. We have $P(0)=0$, $P'(0)=-\alpha$
+and $P''(0)=5\alpha-i a'(0)\bar\alpha+2b\bar\alpha$.
+Now take the second rate of the actual product,
+$$
+ \begin{aligned}
+ D''_\alpha(0)
+   &=[\alpha,P''(0)]+2[b\bar\alpha,-\alpha]\\
+   &=5|\alpha|^2+[\alpha,-i a'(0)\bar\alpha]\\
+   &=5|\alpha|^2-4\Re(b\bar\alpha^2).
+ \end{aligned}
+$$
+The moving recipient cancels the entire contribution
+from differentiating the transported velocity.
+**All dependence on $b$ at this order comes through
+the newly produced row $A$.**
+
+#### 1.19.48. Read the sign in the new wave
+
+Write $S(t)=\Re a(t)$. For distinct labels $r,s$
+the change in the comparison is
+$$
+    \Delta=(D_{1+ir}-D_{1+is})-(D_{ir}-D_{is}).
+$$
+Insert §1.19.47. The changes from $5|\alpha|^2$
+cancel and we obtain
+$$
+    \Delta''(0)=-8(r-s)\Im b=-2(r-s)S'(0).
+$$
+
+Suppose $\Im b\ne0$. Put $c=\Delta''(0)\ne0$. Both
+$\Delta$ and its right rate start at zero. For all
+sufficiently small $t>0$,
+$$
+       c\Delta'(t)>\tfrac12 c^2 t,\qquad
+       c\Delta(t)\ge\tfrac14 c^2 t^2 .
+$$
+The first inequality follows from the right derivative
+of the rate. For the second, the continuous function
+$c\Delta(t)-c^2t^2/4$ has nonnegative right derivative
+on the short interval, starting at zero. Since
+$S(t)/t$ tends to $4\Im b$, we can read the sign
+from the horizontal motion itself,
+$$
+                  (r-s)S(t)\Delta(t)<0 .
+$$
+
+Now let $b$ be real. The two reflections in §1.19.44
+still fix the respective launches. At $K=(2,1)$
+the exponents are $6$ and $2$, so both maps require
+a real coefficient there. At $A=(2,0)$ the exponents
+are $4$ and $0$, so each requires a purely imaginary
+coefficient. The horizontal motion is common to all
+labels. Thus $S$ stays zero, and the same argument
+as in §1.19.44 gives $\Delta=0$ throughout.
+
+Consequently **privacy at every date is equivalent
+to $S$ vanishing at every date**, and each is
+equivalent to $\Im b=0$. For nonzero real $b$, $a'(0)$
+is purely imaginary and nonzero. At all sufficiently
+small positive times the new wave is present and
+every label registers the same strictly negative
+change $D_1(t)$, since $D'_1(0)=-1$ and $D_1(0)=0$.
+
+This settles the opening sign and the question of
+permanent privacy. What about a zero at just one date?
+
+#### 1.19.49. What can change with the date?
+
+Make the horizontal seed explicit in $D_\alpha(t;b)$
+and $a(t;b)$. At each amplitude $\rho\ge0$, run two
+coasts with **real seed** $\rho$. Keep the difference
+$$
+          J_\rho(t)=D_1(t;\rho)-D_i(t;\rho).
+$$
+Write $b=\rho z^2$ with $z=e^{i\theta}$. Translation
+in $x$ by $\theta$ multiplies a row at $k$ by
+$z^{k_x}$. These multipliers respect addition of keys,
+so the translation commutes with the equation.
+Uniqueness carries it along the whole coast.
+
+It multiplies the seed by $z^2$ and the vertical
+launch amplitude by $z$. In the reading, $F_p$ and
+$F_q$ acquire the same factor and $h$ stays fixed.
+Hence
+$$
+        D_\alpha(t;b)=D_{\bar z\alpha}(t;\rho).
+$$
+For a real seed the two reflections separate the
+vertical axes. Scaling either vertical input by a
+real number scales its solution by that number in
+the common planar motion. Thus, for $\beta=\bar z\alpha$,
+$$
+   D_\beta(t;\rho)=(\Re\beta)^2D_1(t;\rho)
+                     +(\Im\beta)^2D_i(t;\rho).
+$$
+For $\alpha=x+ir$ the components of $\beta$ are
+$x\Re z+r\Im z$ and $r\Re z-x\Im z$. Compare $x=1$
+with $x=0$, then subtract the answer at $s$.
+The mixed terms give
+$$
+           \Delta(t)=(r-s)\Im(z^2)J_\rho(t).
+$$
+For $r\ne s$, **the kick is private at a given date
+exactly when $\Im b=0$ or $J_\rho(t)=0$**. This
+includes $b=0$ by §1.19.48.
+
+What does the new wave retain? Translation gives
+$a(t;b)=z^2a(t;\rho)$. Since $a(t;\rho)$ is purely
+imaginary,
+$$
+              S(t)=-\Im(z^2)\Im a(t;\rho).
+$$
+The two observations share a fixed phase factor.
+The factors that can change with time are different
+readings of the real-seed motion. Whether their
+later zeros must agree remains open.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

@@ -128,3 +128,7 @@ from the same empty centre.
 [One velocity increment for everyone](one_record.md#one-velocity-increment-for-everyone)
 compares keeping each label's record with requiring all six launches
 to share a single record. Run `python3 -B examples/common_kick.py`.
+
+[Does the new wave have to carry the news?](relay.md) follows a comparison
+through three derivatives, then interrupts one horizontal wave in two ways.
+Run `python3 -B examples/relay.py`.

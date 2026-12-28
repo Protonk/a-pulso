@@ -1612,6 +1612,68 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.hidden
 #check APulso.Crosswind.private_iff
 
+-- §1.19.45. When is a common change private?
+#check APulso.Crosswind.Family.global
+#check APulso.Crosswind.Family.increment
+#check APulso.Crosswind.Family.coast_add
+#check APulso.Crosswind.Family.part
+#check APulso.Crosswind.Family.mixed
+#check APulso.Crosswind.Family.change
+#check APulso.Crosswind.Family.work_iff
+#check APulso.Crosswind.Family.split_effect
+
+-- §1.19.46. Leave the revealing wave out
+#check APulso.Crosswind.Relay.launch
+#check APulso.Crosswind.Relay.same_kick
+#check APulso.Crosswind.Relay.vacant
+#check APulso.Crosswind.Relay.created
+#check APulso.Crosswind.Relay.receiver
+#check APulso.Crosswind.Relay.neighbour
+#check APulso.Crosswind.Relay.wind
+#check APulso.Crosswind.Relay.initial_value
+#check APulso.Crosswind.Relay.initial_rate
+#check APulso.Crosswind.Relay.work
+#check APulso.Crosswind.Relay.start
+#check APulso.Crosswind.Relay.flat
+
+-- §1.19.47. Account for the moving recipient
+#check APulso.Trip.acceleration
+#check APulso.Trip.acceleration_right
+#check APulso.Crosswind.Relay.branch_eq
+#check APulso.Crosswind.Relay.transporting_eq
+#check APulso.Crosswind.Relay.transported_eq
+#check APulso.Crosswind.Relay.acceleration_eq
+#check APulso.Crosswind.marked_second
+#check APulso.Crosswind.Relay.initial_second
+#check APulso.Crosswind.Relay.isolate
+
+-- §1.19.48. Read the sign in the new wave
+#check APulso.Crosswind.Relay.second
+#check APulso.Crosswind.Relay.second_from_row
+#check APulso.Crosswind.opening_sign
+#check APulso.Crosswind.Relay.separates
+#check APulso.Crosswind.Relay.symmetries
+#check APulso.Crosswind.Relay.split
+#check APulso.Crosswind.Relay.hidden
+#check APulso.Crosswind.Relay.private_iff
+#check APulso.Crosswind.Relay.signal_rate
+#check APulso.Crosswind.Relay.silent_signal
+#check APulso.Crosswind.Relay.visible_sign
+#check APulso.Crosswind.Relay.same_privacy
+#check APulso.Crosswind.Relay.active_hidden
+
+-- §1.19.49. What can change with the date?
+#check APulso.Crosswind.Relay.axes
+#check APulso.Crosswind.Relay.coast_translate
+#check APulso.Crosswind.Relay.marked_translate
+#check APulso.Crosswind.Relay.translated
+#check APulso.Crosswind.Relay.rotate
+#check APulso.Crosswind.Relay.gap
+#check APulso.Crosswind.Relay.phase_law
+#check APulso.Crosswind.Relay.private_at
+#check APulso.Crosswind.Relay.signal_law
+#check APulso.Crosswind.Relay.joint_law
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
