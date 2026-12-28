@@ -43,13 +43,16 @@ theorem scaled_source {a b : ℂ} (ha : ‖a‖ ≤ B) (hb : ‖b‖ ≤ B) (t :
     Real.norm_of_nonneg (exp_pos _).le,two_mul]
   exact mul_le_mul_of_nonneg_left ((norm_add_le ..).trans (add_le_add ha hb)) (exp_pos _).le
 
-private def envelope (x : ℝ) := exp (4 * (1 - exp (-x)))
+private def envelope (x : ℝ) := exp (2 * (1 - exp (-x)))
 
 private theorem envelope_pos (x) : 0 < envelope x := exp_pos _
 
+private theorem envelope_small (s : ℝ) : envelope s ≤ exp 2 :=
+  exp_le_exp.mpr (by linarith [exp_pos (-s)])
+
 private theorem envelope_rate (x) :
-    HasDerivAt envelope (envelope x * (4 * exp (-x))) x := by
-  apply ((((hasDerivAt_id' x).neg.exp.const_sub 1).const_mul 4).exp).congr_deriv
+    HasDerivAt envelope (envelope x * (2 * exp (-x))) x := by
+  apply ((((hasDerivAt_id' x).neg.exp.const_sub 1).const_mul 2).exp).congr_deriv
   unfold envelope
   simp only [Pi.neg_apply]
   ring
@@ -57,11 +60,10 @@ private theorem envelope_rate (x) :
 private theorem step (h : Chain z 1 1 2 T)
     (bound : ∀ j, ∀ t ∈ Icc 0 T, ‖scaled z j t‖ ≤ envelope t * B)
     (i : ℤ) (ht : t ∈ Icc 0 T) :
-    ‖scaled z i t‖ ≤ ‖z i 0‖ + envelope t * (B/2) := by
+    ‖scaled z i t‖ ≤ ‖z i 0‖ + (envelope t - 1) * B := by
   let r := (i:ℝ)^2
   let p := fun x => exp (r * (x-t))
-  let g := fun x => ‖z i 0‖ + envelope x * (B/2)
-  have nn := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans (bound i t ht)) (envelope_pos t)
+  let g := fun x => ‖z i 0‖ + (envelope x - 1) * B
   have cp : Continuous p := by unfold p; fun_prop
   have pos (x) : 0 < p x := exp_pos _
   have small (x) (hx : x ≤ t) : p x ≤ 1 :=
@@ -81,13 +83,12 @@ private theorem step (h : Chain z 1 1 2 T)
     push_cast
     ring
   have g' (x) : HasDerivAt g (exp (-x) * (2*(envelope x*B))) x := by
-    apply (((envelope_rate x).mul_const (B/2)).const_add ‖z i 0‖).congr_deriv
+    apply ((((envelope_rate x).sub_const 1).mul_const B).const_add ‖z i 0‖).congr_deriv
     ring
   have start : ‖(p 0 : ℂ) * scaled z i 0‖ ≤ g 0 := by
     simp only [norm_mul,Complex.norm_real,Real.norm_of_nonneg (pos _).le,
-      scaled,layer_zero,g]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (small 0 ht.1)).trans
-      (le_add_of_nonneg_right (mul_nonneg (envelope_pos _).le (by positivity)))
+      scaled,layer_zero,g,envelope,neg_zero,exp_zero,sub_self,mul_zero,zero_mul,add_zero]
+    exact mul_le_of_le_one_left (norm_nonneg _) (small 0 ht.1)
   have estimate (x) (hx : x ∈ Ico 0 t) :
       ‖(p x : ℂ) * (-I * (exp (-x) : ℂ) *
         (scaled z (i-1) x + scaled z (i+1) x))‖ ≤ exp (-x) * (2*(envelope x*B)) := by
@@ -99,12 +100,11 @@ private theorem step (h : Chain z 1 1 2 T)
     (right_mem_Icc.mpr ht.1)
   simpa [p,g] using endpt
 
-/-- The constant depends only on the initial uniform bound. No uniform
-choice of the compact-interval bound is needed. -/
-theorem scaled_bound (h : Chain z 1 1 2 T)
+/-- The growth factor counts the accumulated strength of the two couplings. -/
+theorem scaled_envelope (h : Chain z 1 1 2 T)
     (cap : ∃ C, ∀ j, ∀ t ∈ Icc 0 T, ‖z j t‖ ≤ C)
     (initial : ∀ j, ‖z j 0‖ ≤ B) (j : ℤ) (ht : t ∈ Icc 0 T) :
-    ‖scaled z j t‖ ≤ exp 4 * (2 * B) := by
+    ‖scaled z j t‖ ≤ exp (2 * (1 - exp (-t))) * B := by
   let S := {y | ∃ i, ∃ x ∈ Icc (0:ℝ) T, ‖scaled z i x‖ / envelope x = y}
   have ne : S.Nonempty := ⟨_,j,t,ht,rfl⟩
   have one (x) (hx : 0 ≤ x) : 1 ≤ envelope x :=
@@ -119,17 +119,29 @@ theorem scaled_bound (h : Chain z 1 1 2 T)
     apply (div_le_self (norm_nonneg _) (one _ hy.1)).trans
     rw [scaled_eq,norm_mul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
     exact mul_le_mul (exp_le_exp.mpr hy.2) (d _ _ hy) (norm_nonneg _) (exp_pos _).le
-  have all : sSup S ≤ B + sSup S / 2 := by
-    apply csSup_le ne
-    rintro _ ⟨i,x,hx,rfl⟩
-    rw [div_le_iff₀ (envelope_pos _),add_mul,mul_comm (sSup S / 2)]
-    exact (step h b i hx).trans (add_le_add_left
-      ((initial i).trans (le_mul_of_one_le_right ((norm_nonneg _).trans (initial i))
-        (one _ hx.1))) _)
-  have small : envelope t ≤ exp 4 := exp_le_exp.mpr (by linarith [exp_pos (-t)])
-  exact (b _ _ ht).trans (mul_le_mul_of_nonneg_left (show sSup S ≤ 2 * B by linarith)
-    (envelope_pos t).le |>.trans (mul_le_mul_of_nonneg_right small
-      (mul_nonneg (by norm_num) ((norm_nonneg _).trans (initial j)))))
+  -- An excess over B would improve the same supremum by a fixed amount.
+  have all : sSup S ≤ B := by
+    by_contra! more
+    let d := (sSup S - B) / exp 2
+    have pos : 0 < d := div_pos (sub_pos.mpr more) (exp_pos _)
+    have better : sSup S ≤ sSup S - d := by
+      apply csSup_le ne
+      rintro _ ⟨i,x,hx,rfl⟩
+      rw [div_le_iff₀ (envelope_pos _)]
+      have gap : d * envelope x ≤ sSup S - B :=
+        (mul_le_mul_of_nonneg_left (envelope_small x) pos.le).trans_eq (div_mul_cancel₀ _ (exp_pos _).ne')
+      linarith only [gap,initial i,step h b i hx]
+    linarith only [pos,better]
+  exact (b _ _ ht).trans (mul_le_mul_of_nonneg_left all (envelope_pos _).le)
+
+/-- The constant depends only on the initial uniform bound. No uniform
+choice of the compact-interval bound is needed. -/
+theorem scaled_bound (h : Chain z 1 1 2 T)
+    (cap : ∃ C, ∀ j, ∀ t ∈ Icc 0 T, ‖z j t‖ ≤ C)
+    (initial : ∀ j, ‖z j 0‖ ≤ B) (j : ℤ) (ht : t ∈ Icc 0 T) :
+    ‖scaled z j t‖ ≤ exp 2 * B := by
+  exact (scaled_envelope h cap initial j ht).trans
+    (mul_le_mul_of_nonneg_right (envelope_small t) ((norm_nonneg _).trans (initial j)))
 
 end
 end APulso.Interference.Cosine.Contact

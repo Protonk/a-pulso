@@ -166,7 +166,7 @@ theorem late_contact_of_floor (h : Chain z 1 1 2 T)
     (cap : ∃ C, ∀ j, ∀ t ∈ Icc 0 T, ‖z j t‖ ≤ C)
     (initial : ∀ j, ‖z j 0‖ ≤ B)
     (floor : ∀ t ∈ Icc 0 T, 3/4 ≤ ‖scaled z 0 t‖)
-    (late : 128 * (exp 4 * (2*B))^2 / 9 < T) : order z 0 T < 0 := by
+    (late : 128 * (exp 2 * B)^2 / 9 < T) : order z 0 T < 0 := by
   have ht : 0 ≤ T := le_trans (by positivity) late.le
   have low (s) (hs : s ∈ Icc 0 T) : 9/16 ≤ ‖scaled z 0 s‖^2 :=
     (show (9:ℝ)/16 = (3/4:ℝ)^2 by norm_num).trans_le
@@ -178,7 +178,7 @@ theorem late_contact_uniform (h : Chain z 1 1 2 T)
     (cap : ∃ C, ∀ j, ∀ t ∈ Icc 0 T, ‖z j t‖ ≤ C)
     (initial : ∀ j, ‖z j 0‖ ≤ B)
     (film : ∀ t ∈ Icc 0 T, z 0 t = (Profile.core 1).z 0 t)
-    (late : 128 * (exp 4 * (2*B))^2 / 9 < T) : order z 0 T < 0 := by
+    (late : 128 * (exp 2 * B)^2 / 9 < T) : order z 0 T < 0 := by
   apply late_contact_of_floor h cap initial _ late
   intro s hs
   rw [scaled_eq,film _ hs,← scaled_eq]
@@ -189,7 +189,7 @@ theorem late_contact (law : ∀ T, 0 ≤ T → Chain z 1 1 2 T)
     (film : ∀ t, 0 ≤ t → z 0 t = (Profile.core 1).z 0 t) :
     ∀ᶠ t in atTop, order z 0 t < 0 := by
   obtain ⟨B,b⟩ := cap 0 le_rfl
-  filter_upwards [eventually_gt_atTop (128 * (exp 4 * (2*B))^2 / 9),eventually_ge_atTop 0]
+  filter_upwards [eventually_gt_atTop (128 * (exp 2 * B)^2 / 9),eventually_ge_atTop 0]
     with t late ht
   exact late_contact_uniform (law t ht) (cap t ht)
     (fun j => b j 0 ⟨le_rfl,le_rfl⟩) (fun s hs => film s hs.1) late

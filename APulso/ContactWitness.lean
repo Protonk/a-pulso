@@ -13,7 +13,7 @@ namespace Contact
 
 variable {z : ℤ → ℝ → ℂ} {s t T M : ℝ}
 
-private theorem variation (h : Chain z 1 1 2 T)
+theorem variation (h : Chain z 1 1 2 T)
     (bound : ∀ j, ∀ t ∈ Icc 0 T, ‖scaled z j t‖ ≤ M)
     (hs : 0 ≤ s) (ht : t ≤ T) (st : s ≤ t) :
     ‖scaled z 0 t - scaled z 0 s‖ ≤ (exp (-s) - exp (-t)) * (2*M) := by
@@ -55,7 +55,7 @@ end Contact
 namespace ComplexCoast
 open Contact
 
-def ceiling (B : ℝ) := exp 4 * (2 * B)
+def ceiling (B : ℝ) := exp 2 * B
 
 def visible (c : ℤ → ℂ) (B δ : ℝ) :=
   ∀ t : ℝ, 0 ≤ t → δ ≤ ‖scaled (path c) 0 t‖^2 + 4*(ceiling B)^2*exp (-t)

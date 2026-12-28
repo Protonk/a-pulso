@@ -7,11 +7,11 @@ import APulso.Certificates
 import APulso.Coarse
 import APulso.CoastSchedule
 import APulso.Concentration
+import APulso.ContactLimit
 import APulso.CrossingCoast
 import APulso.DateIdentification
 import APulso.DateScale
 import APulso.DecisionDate
-import APulso.DecisionHistory
 import APulso.DonorExample
 import APulso.DrawdownTail
 import APulso.EraseReturn
@@ -55,6 +55,7 @@ import APulso.Reciprocity
 import APulso.Recoil
 import APulso.ReleasePrice
 import APulso.Repair
+import APulso.RescaledDecision
 import APulso.ReturnRate
 import APulso.ReversalExample
 import APulso.ScaleBounds
@@ -65,6 +66,7 @@ import APulso.ShearSigns
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
+import APulso.SmallSigns
 import APulso.TailRise
 import APulso.Terminal
 import APulso.ThreadHistory
