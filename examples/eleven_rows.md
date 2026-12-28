@@ -22,6 +22,15 @@ deciding whether the centre is empty costs as many readings in the
 worst case as recovering the whole table. At the last three widths we
 have bounds. In particular we do not know if 46 suffice at width six.
 
+**Which way do they part?** At width five there are examples with
+either sign on reading 38, always subtracting the empty launch's reading
+from the unit launch's. Within each pair the first 37 readings agree.
+The two pairs need not have the same record as each other. They cannot
+be joined by a continuous change of pairs that preserves the two centre
+values and the 37 agreements. Such a change would pass through a zero
+of the next difference, contrary to recovery at 38. The [general
+argument](../APulso/NextReading.lean) is §1.19.26.
+
 Run from the root with assertions enabled. The last script uses NumPy
 and needs about a gigabyte of working space. The others use the Python
 standard library. Supply one or more widths to `empty_centre.py` to
@@ -33,7 +42,7 @@ python3 -B examples/nine_rows.py
 python3 -B examples/vanishing_minors.py 5 6 7 8
 ~~~
 
-The general implications in §§1.19.18–25 are in Lean. The counts in
+The general implications in §§1.19.18–26 are in Lean. The counts in
 this table use additional finite calculations outside Lean. They concern
 exact derivatives. They give no sampling or noise guarantee for video.
 
@@ -218,3 +227,33 @@ $U^\mathsf{T}P-V^\mathsf{T}Q$. The two lists $(U,P)$ and $(V,Q)$
 now give the required difference of launch tables. Apply §1.19.21
 to put their centres at one and zero. This last step is why the test
 of the original centre entry matters.
+
+## The first difference after agreement
+
+Let $h$ be the next derivative row after $H_N$. Evaluating $h$ on a
+rounded table can hide the difference by cancellation. Instead compute
+the rational numbers $a_i=hK_i$ before using the box. With $x_i$ the
+coefficients at its centre, the next difference before normalizing is
+in the interval with midpoint and radius
+$$
+      a_0+\sum_{i=1}^n x_i a_i,\qquad
+      \rho\sum_{i=1}^n |a_i|.
+$$
+The script checks that this interval excludes zero. Normalizing divides
+the difference by the original $G_{00}$, whose sign has also been
+certified. At width five the two boxes give opposite signs for the
+quotient. At widths six through eight the supplied pairs separate
+on readings 46, 54 and 62 respectively. For those widths we still have
+to exclude other pairs agreeing that far.
+
+There is a second reason to use the boxes. At each root the derivative
+of $F$ is invertible by the same contraction bound. Consider any
+first-order change of the table and its null vectors preserving all
+$N+1$ readings and the null equations, keeping the identity block in
+$Y$ fixed. The table change belongs to $\ker H_N$. Subtract a multiple
+of $G$ to set its $K_0$ coefficient to zero. This leaves the linearized
+null equations intact since $YG=0$. Now invertibility forces the
+adjusted change and the variation in $Y$ to vanish. But $hG\ne0$,
+so the multiple subtracted was zero as well. The next reading therefore
+detects the remaining scale at these particular solutions. This still
+leaves open the behavior at other tables.

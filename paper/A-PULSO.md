@@ -7983,6 +7983,55 @@ For $m\ge4$, do the first $8m-2$ readings suffice
 for a positive uniform bound in §1.19.21, including
 when the square of §1.19.24 cannot be found?
 
+#### 1.19.26. Which way do the readings part?
+
+Keep the unit centre on the first launch and the empty
+centre on the second. Require the first $N$ readings
+to agree. Even the common readings may vary as we
+move the launches. Can the next difference pass from
+negative to positive?
+
+Write $K$ for the difference of tables, in this order.
+As in §1.19.23, $K\in\mathcal K$. Write $\ell_N K$
+for the difference in the derivative of order $N$,
+the next reading since we began at order zero. Then
+$$
+                 H_{N+1}K=(H_NK,\ell_N K).
+$$
+**If $N+1$ readings decide whether the centre is
+empty, the sign cannot change continuously.**
+Indeed, the exact test for this decision is
+$$
+    K\in\mathcal K,\quad H_N K=0
+               \quad\Longrightarrow\quad \ell_N K\ne0 .
+$$
+A failure gives a unit centre and an empty one with
+$N+1$ equal readings. Conversely any failure of the
+decision supplies such a pair by §1.19.21.
+
+Along a continuous path of these tables with the first
+$N$ readings equal, the linear function $\ell_N$ varies
+continuously. Opposite signs at the ends would force
+a zero in between. Thus if we find both signs we have
+a choice. Either the two examples cannot be joined
+under the stated conditions or the extra reading can
+also fail.
+
+**For a uniform bound** the same test must hold on
+$\mathcal D$, the closed set of directions in §1.19.23.
+It suffices there too, since it excludes exactly the
+directions in the kernel of $H_{N+1}$. When the bound
+holds with constant $\eta>0$, on our matching pairs
+it reads
+$$
+                  |\ell_N K|\ge\eta\|K\| .
+$$
+Only the last component of the record can contribute.
+The estimate allows either sign.
+
+For $m\ge4$ and $N=8m-3$, can we rule out a zero
+of $\ell_N$ on the directions still invisible to $H_N$?
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

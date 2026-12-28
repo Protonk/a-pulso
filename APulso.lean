@@ -49,6 +49,7 @@ import APulso.MomentAction
 import APulso.MomentExample
 import APulso.NineRecord
 import APulso.OddCount
+import APulso.NextReading
 import APulso.OuterPair
 import APulso.OverlapLimit
 import APulso.PointSpeed

@@ -126,7 +126,7 @@ obstruction at launch read §§1.19.4–6. For the obstruction at late
 dates follow the term with a fixed sign in §1.19.10. Then compare
 the two things we may hold fixed in §§1.19.12–13. The three-row calculation
 in §§1.19.15–17 tests which readings a single launch can supply.
-§§1.19.18–20 follow the products into the future. In §§1.19.21–25,
+§§1.19.18–20 follow the products into the future. In §§1.19.21–26,
 try to distinguish a unit centre from an empty centre. Why should
 one such test say anything about the other rows? The separate
 [nine-row](../examples/nine_rows.md) and
@@ -296,6 +296,7 @@ claims with their formal statements still requires reading both.
 | §1.19.23 The other three components | [Table test](../APulso/UnitDifference.lean) | `Products.centre_ambiguity_iff` tests the centre. `Products.directions_iff` includes limit directions and tests stability of the entire table. |
 | §1.19.24 Four rows | [Reconstruct the difference](../APulso/FourProductRows.lean) | `Products.kept_unique` requires an invertible principal block. `Products.kept_count` counts the retained entries. |
 | §1.19.25 A lower bound | [The two outer rows](../APulso/OuterPair.lean) | `Products.delayed_difference` constructs a failure below $5m$. `Products.necessary` applies the bound to any positive launch width. |
+| §1.19.26 The next difference | [A continuous change of launches](../APulso/NextReading.lean) | `Products.no_crossing` lets the common readings change. Compare the tests in `Products.decides_next_iff` and `Products.stable_next_iff`. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

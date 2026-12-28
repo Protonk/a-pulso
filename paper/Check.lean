@@ -1447,6 +1447,15 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.delayed_difference
 #check APulso.Interference.Cosine.Profile.Products.necessary
 
+-- §1.19.26. Which way do the readings part?
+#check APulso.Interference.Cosine.Profile.Products.extend_record
+#check APulso.Interference.Cosine.Profile.Products.DecidesCentre
+#check APulso.Interference.Cosine.Profile.Products.decides_next_iff
+#check APulso.Interference.Cosine.Profile.Products.no_crossing
+#check APulso.Interference.Cosine.Profile.Products.next_norm
+#check APulso.Interference.Cosine.Profile.Products.last_gap
+#check APulso.Interference.Cosine.Profile.Products.stable_next_iff
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

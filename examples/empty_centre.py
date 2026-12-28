@@ -48,18 +48,20 @@ def invisible(m):
             break
         pivot(basis, i, j)
     assert all(dot(row, b) == 0 for row in record for b in basis)
-    return names, basis
+    return names, basis, h[len(record)]
 
 
 def pencil(m, fixed, leading):
     # Put the identity part of the left null vectors first.
-    names, basis = invisible(m)
+    names, basis, next_row = invisible(m)
     order = leading + [j for j in range(m+1) if j not in leading]
     assert len(leading) == m-3 and sorted(order) == list(range(m+1))
     cols = order + list(range(m+1, 2*m+1))
     indices = [[names.index((min(i, j), max(i, j))) for j in cols] for i in order]
     basis.insert(0, basis.pop(fixed))
-    return order.index(0), [[[b[k] for k in row] for row in indices] for b in basis]
+    # Restrict the next derivative to the exact kernel before using the box.
+    following = [dot(next_row, b) for b in basis]
+    return order.index(0), [[[b[k] for k in row] for row in indices] for b in basis], following
 
 
 def system(tables, z):
@@ -127,7 +129,7 @@ def upper(m):
 
 
 def certify(m, seed):
-    center, tables = pencil(m, seed['fixed'], seed['leading'])
+    center, tables, following = pencil(m, seed['fixed'], seed['leading'])
     z = list(map(Q, seed['variables']))
     radius = Q(1, 10**25)
     for _ in range(10):
@@ -153,7 +155,15 @@ def certify(m, seed):
         assert abs(det) > factorial(k)*k*error*cap**(k-1)
         signs.append(1 if det > 0 else -1)
     assert sum(s != t for s, t in zip(signs, signs[1:])) == 2
-    print(f'Width {m}, {8*m-3} readings: a unit centre can agree with an empty one.', flush=True)
+    next_value = dot(following, [Q(1)] + z[:len(tables)-1])
+    next_error = radius * sum(map(abs, following[1:]))
+    assert abs(next_value) > next_error
+    # Normalizing divides the table by its original centre entry.
+    # Both intervals exclude zero. Orient each comparison unit minus empty.
+    sign = '+' if next_value * g[center][center] > 0 else '-'
+    print(f'Width {m}: equal first {8*m-3} readings. '
+          f'Unit minus empty on reading {8*m-2}: {sign}', flush=True)
+    return sign
 
 
 if __name__ == '__main__':
@@ -169,4 +179,6 @@ if __name__ == '__main__':
         elif width == 4:
             print('See nine_rows.py for the 29 and 30 reading tests.')
         else:
-            certify(width, seeds[str(width)])
+            signs = {certify(width, seed) for seed in seeds[str(width)]}
+            if width == 5:
+                assert signs == {'+', '-'}
