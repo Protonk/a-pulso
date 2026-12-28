@@ -96,6 +96,13 @@ every depth and the combined mean square. Each separate column admits
 an unforced periodic evolution by [Fifth.coast](Fifth.lean).
 The transfer itself concerns Freeboard's horizontal sweep.
 
+Two controls isolate the role of that sweep. At half the profile
+change, `Collision.speed_gap` gives the precise difference in numerical
+speeds needed to change the sign. With both speeds held fixed,
+`Stress.refit` tracks a change in the middle column's stress alone.
+Both neighbours receive a change while the middle's own total
+momentum is unchanged at that stage.
+
 ## Two opposite columns
 
 In §2.4 give two isolated columns the same fixed depth and opposite

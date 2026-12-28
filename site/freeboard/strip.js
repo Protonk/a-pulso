@@ -4,10 +4,11 @@
 import { clock, massFlux, normalFlux, transport } from '../motion.js';
 import { DX, G, mixing } from './fluid.js';
 import { REST } from './dimensions.js';
+import { amplitudes } from './reading.js';
 
 const { abs, cos, exp, max, min, PI, sin, sqrt } = Math;
 
-function column(n, profile) {
+function averages(n, profile) {
   const u = new Float64Array(n);
   if (profile) {
     const { a, b, c } = profile;
@@ -17,18 +18,22 @@ function column(n, profile) {
       u[i] = (primitive((i + 1) * width) - primitive(i * width)) / width;
     }
   }
-  return { h: REST, u };
+  return u;
 }
 
 function speed({ h, u }) {
-  return sqrt(G * h) + max(...u.map(abs));
+  let peak = 0;
+  for (const v of u) {
+    peak = max(peak, abs(v));
+  }
+  return sqrt(G * h) + peak;
 }
 
 // Quantities per slab are multiplied by n throughout the sweep.
 function face(left, right, common, audit, fit) {
   const local = max(speed(left), speed(right));
   const a = common ?? local;
-  if (a < local || audit.ratio * a > 0.76) {
+  if (!(a >= local && audit.ratio * a <= 0.76)) {
     throw new Error('Insufficient speed bound or step too large for the strip');
   }
   const h = left.h, H = right.h;
@@ -86,7 +91,7 @@ function mixer(n, dt) {
     { length: n },
     (_, j) => Float64Array.from({ length: n }, (_, k) => cos((2 * k + 1) * (j + 0.5) * PI / (2 * n))),
   );
-  const amplitudes = new Float64Array(n);
+  const modes = new Float64Array(n);
   return ({ h, u }) => {
     const t = clock(mixing, dt, h);
     for (let k = 0; k < n; k++) {
@@ -94,30 +99,68 @@ function mixer(n, dt) {
       for (let j = 0; j < n; j++) {
         sum += u[j] * basis[j][k];
       }
-      amplitudes[k] = 2 / n * sum * exp(-((2 * k + 1) ** 2) * t);
+      modes[k] = 2 / n * sum * exp(-((2 * k + 1) ** 2) * t);
     }
     for (let j = 0; j < n; j++) {
       let sum = 0;
       for (let k = 0; k < n; k++) {
-        sum += amplitudes[k] * basis[j][k];
+        sum += modes[k] * basis[j][k];
       }
       u[j] = sum;
     }
   };
 }
 
-function momentum({ h, u }) {
-  return h * u.reduce((sum, v) => sum + v, 0) / u.length;
+function mean(u) {
+  return u.reduce((sum, v) => sum + v, 0) / u.length;
 }
 
-export function strip(n, profiles, dt, ticks, common, fit) {
-  const middle = ticks + 2;
-  const cells = Array.from({ length: 2 * middle + 1 }, () => column(n));
-  cells[middle - 1] = column(n, profiles.left);
-  cells[middle + 1] = column(n, profiles.right);
-  const mix = mixer(n, dt);
-  const audit = { ratio: dt / DX, exchangeError: 0, waterError: 0, momentumError: 0 };
+function momentum({ h, u }) {
+  return h * mean(u);
+}
+
+// Keep both half averages, but erase everything else about the profile.
+// The change in h times the mean square drives the next two faces.
+function project(cell, audit) {
+  const { u, h } = cell, n = u.length;
+  const top = mean(u.subarray(0, n / 2)), bottom = mean(u.subarray(n / 2));
+  const { a, b } = amplitudes((top + bottom) / 2, (top - bottom) / 2);
+  const next = averages(n, { a, b, c: 0 });
+  audit.fitError = max(
+    audit.fitError,
+    abs(mean(next.subarray(0, n / 2)) - top),
+    abs(mean(next.subarray(n / 2)) - bottom),
+  );
+  cell.u = next;
+  return h * (mean(next.map((v) => v * v)) - mean(u.map((v) => v * v)));
+}
+
+// Split each original block across y into width cells. dt and ticks
+// count actual substeps. Leave an extra still cell beyond their reach.
+export function strip(n, profiles, dt, ticks, options = {}) {
+  const { common, fit, width = 1, viscous = true, refit = 'none' } = options;
+  const middle = ticks + width + 1;
+  const cells = Array.from({ length: 2 * middle + width }, (_, i) => {
+    const offset = Math.floor((i - middle) / width);
+    const profile = offset === -1 ? profiles.left : offset === 1 ? profiles.right : null;
+    return { h: REST, u: averages(n, profile) };
+  });
+  const mix = viscous ? mixer(n, dt) : null;
+  const audit = {
+    ratio: dt * width / DX,
+    exchangeError: 0,
+    waterError: 0,
+    momentumError: 0,
+    fitError: 0,
+  };
   const total = () => cells.reduce((sum, cell) => sum + momentum(cell), 0);
+  const block = (i) => {
+    let sum = 0;
+    for (let j = i; j < i + width; j++) {
+      sum += momentum(cells[j]);
+    }
+    return sum / width;
+  };
   const history = [];
   for (let tick = 0; tick < ticks; tick++) {
     const before = total();
@@ -125,14 +168,27 @@ export function strip(n, profiles, dt, ticks, common, fit) {
     for (let i = 1; i < cells.length - 1; i++) {
       cells[i] = advance(cells[i], faces[i - 1], faces[i], audit);
     }
-    audit.waterError = max(audit.waterError, abs(cells.reduce((sum, c) => sum + c.h - REST, 0)));
-    audit.momentumError = max(audit.momentumError, abs(total() - before));
-    const first = momentum(cells[middle]);
-    cells.forEach(mix);
+    audit.waterError = max(audit.waterError, abs(cells.reduce((sum, c) => sum + c.h - REST, 0)) / width);
+    audit.momentumError = max(audit.momentumError, abs(total() - before) / width);
+    const transport = block(middle), left = block(middle - width), right = block(middle + width);
+    if (mix) {
+      cells.forEach(mix);
+    }
+    let change = 0;
+    if (refit === 'all') {
+      for (const cell of cells) {
+        project(cell, audit);
+      }
+    } else if (refit === 'once' && tick === 0) {
+      change = project(cells[middle], audit);
+    }
     history.push({
-      first,
-      mixed: momentum(cells[middle]),
-      speedGap: faces[middle - 1].speed - faces[middle].speed,
+      transport,
+      left,
+      right,
+      mixed: block(middle),
+      change,
+      speedGap: faces[middle - 1].speed - faces[middle + width - 1].speed,
     });
   }
   return { n, history, ...audit };

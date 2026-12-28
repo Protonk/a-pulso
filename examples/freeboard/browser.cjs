@@ -134,9 +134,12 @@ async function check() {
       const [one, two] = [t.crossing(), t.crossing(0.19)];
       const crossing = t.crossing.predict(one.speeds) < 0 && t.crossing.predict(two.speeds) > 0 &&
         t.current === h && state() === parked;
-      const collision = t.stress();
-      const stress = collision.slabs[0].first === 0 && collision.profile[0].first < 0 &&
-        collision.shifted.runs.at(-1).fixed.history[0].first > 0 && t.current === h && state() === parked;
+      const collision = t.stress(), pulse = t.stress.once();
+      const halfway = collision.halfway.runs.at(-1);
+      const stress = collision.slabs[0].transport === 0 && collision.profile[0].transport < 0 &&
+        pulse.left < 0 && pulse.right > 0 && Math.abs(pulse.middle) < 1e-12 && pulse.afterMixing > 0 &&
+        halfway.fixed.history[0].transport < 0 && halfway.local.history[0].transport > 0 &&
+        collision.shifted.runs.at(-1).fixed.history[0].transport > 0 && t.current === h && state() === parked;
       const m = t.show(t.fork());
       const stale = !h.close() && !h.advance(0.1) && t.current === m;
       const inert = document.querySelector('canvas').inert;

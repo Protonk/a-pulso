@@ -103,6 +103,40 @@ theorem differences :
   have three : (√2)^3 = 2 * √2 := by rw [pow_succ, two]
   constructor <;> ring_nf <;> rw [two,three] <;> ring
 
+/-- The halfway preparation still fixes both half-column averages.
+Unlike the endpoints, it reduces the combined mean square. -/
+theorem halfway :
+    difference (q₀/2) = π^2*(259-191*√2)/2176 ∧
+    load (pair (q₀/2)).1 + load (pair (q₀/2)).2 =
+      load (pair 0).1 + load (pair 0).2 - 17*q₀^2/2 := by
+  have linear : difference (q₀/2) = (difference 0 + difference q₀)/2 := by
+    simp only [difference,pair,change]
+    ring
+  constructor
+  · rw [linear,differences.1,differences.2]
+    ring
+  simp only [pair,change,q₀,shift]
+  ring
+
+/-- Exact threshold for numerical damping to turn this negative
+transfer positive. The speed gap itself is measured in the strip. -/
+theorem speed_gap (g u v : ℝ) {h k : ℝ} (hh : 0 < h) (hk : 0 < k) :
+    let q := q₀/2
+    let read := fun a b => received g h k a b (load (pair q).1) (load (pair q).2)
+    read u u < 0 ∧ (0 < read u v ↔ π^2*(191*√2-259)/1088 < u-v) := by
+  have bound : 259 < 191*√2 := by
+    nlinarith [sq_sqrt (show (0:ℝ) ≤ 2 by norm_num), sqrt_nonneg (2:ℝ)]
+  have pos : 0 < k*h/2 := by positivity
+  simp only [received_eq]
+  change k*h/2 * (difference (q₀/2) + (u-u)/2) < 0 ∧
+    (0 < k*h/2 * (difference (q₀/2) + (u-v)/2) ↔ _)
+  rw [halfway.1,sub_self,zero_div,add_zero]
+  constructor
+  · exact mul_neg_of_pos_of_neg pos (div_neg_of_neg_of_pos
+      (mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr bound)) (by norm_num))
+  rw [mul_pos_iff_of_pos_left pos]
+  constructor <;> intro hgap <;> linarith
+
 /-- Even the direction of this first transfer is undecided by observations. -/
 theorem opposite (g speed : ℝ) {h k : ℝ} (hh : 0 < h) (hk : 0 < k) :
     let read := fun q => received g h k speed speed (load (pair q).1) (load (pair q).2)

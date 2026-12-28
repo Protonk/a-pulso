@@ -147,5 +147,21 @@ theorem layers (g speed h H m M s S q Q r R : ℝ) :
   simp only [Sweep.normal,shearFace]
   constructor <;> ring
 
+/-- Refit only the middle column. Keep all depths, momenta, outer
+fluxes and both numerical speeds fixed. Changing its depth-integrated
+mean square changes both face fluxes by the same amount. -/
+theorem refit (g k l h r m n p u v a b x y farLeft farRight : ℝ) :
+    let step := fun q =>
+      let left := Sweep.normal g a l h m n u q
+      let right := Sweep.normal g b h r n p q v
+      (Touch.update m k farLeft left, Touch.update n k left right,
+        Touch.update p k right farRight)
+    let d := k*(y-x)/2
+    (step y).1 = (step x).1 - d ∧
+    (step y).2.1 = (step x).2.1 ∧
+    (step y).2.2 = (step x).2.2 + d := by
+  simp only [Sweep.normal,Touch.update]
+  exact ⟨by ring,by ring,by ring⟩
+
 end
 end Water.Stress

@@ -121,19 +121,32 @@ a private branch read the same layer averages. The branch integrates
 the square of the fitted current in each half.
 
 ~~~js
-const hit = freeboard.toys.stress()
+const stress = freeboard.toys.stress
+const hit = stress()
 hit.slabs[0]
 hit.profile[0]
-console.table(hit.fitted.runs.map(({ n, fixed }) => ({ n, ...fixed.history[0] })))
-console.table(hit.shifted.runs.map(({ n, fixed }) => ({ n, ...fixed.history[0] })))
-freeboard.toys.stress.returnStroke(1.35)
+console.table(hit.halfway.runs.map(({ n, fixed, local }) => ({
+  n, common: fixed.history[0].transport, local: local.history[0].transport
+})))
+stress.once()
+console.table(stress.widths())
+console.table(stress.turns())
+stress.returnStroke(1.35)
 ~~~
 
-`first` measures the middle cell's momentum after transport and
-`mixed` reads it after the viscous step. Both use m²/s. The
-[collision notes](stress.md) explain the two initial profiles and the
-checks with up to 128 vertical layers. Both calls run privately and
-return readings. The return stroke runs two whole pools synchronously.
+`transport` measures the middle cell's momentum after transport and
+`mixed` reads it after the viscous step. Both use m²/s. Compare
+`hit.fitted`, `hit.halfway` and `hit.shifted` in the table. The
+[collision notes](stress.md) explain how changing the numerical speed
+can turn the middle reading around.
+
+`once()` refits only the middle after one step. `widths()` splits
+each horizontal block into smaller cells and measures the original
+middle block. `turns()` records first positive samples. Pass 2 or 4
+to shorten the tick by that factor. `returnStroke(delay, divisor)`
+uses the two gestures in the full pool with the same choices of tick
+divisor. These synchronous experiments use private water and leave
+the displayed pool alone.
 
 ## How long can a cell stay still beside a current?
 

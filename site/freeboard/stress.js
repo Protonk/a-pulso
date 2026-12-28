@@ -20,7 +20,7 @@ class Fitted extends Pool {
   }
 }
 
-const dt = DT / 2, ticks = 8;
+const dt = DT / 2, ticks = 12, common = 6;
 const centre = NX * (NY / 2) + NX / 2;
 
 // Express the fitted stresses in the strip's separate slab coordinates.
@@ -41,16 +41,16 @@ function collision(Model) {
   }
   const history = [];
   for (let i = 0; i < ticks; i++) {
-    let first;
+    let transport;
     pool.step({
       afterTransport(p, elapsed) {
         if (elapsed !== dt) {
           throw new Error('Expected one accepted step per tick');
         }
-        first = p.my[centre];
+        transport = p.my[centre];
       },
     });
-    history.push({ first, mixed: pool.my[centre] });
+    history.push({ transport, mixed: pool.my[centre] });
   }
   return history;
 }
@@ -69,17 +69,25 @@ function prepare(left, right, q) {
   };
 }
 
+function preparations() {
+  const left = amplitudes(0.5, 0.5), right = amplitudes(-0.5, 0.5);
+  const shift = collisionShift(left.b, right.b);
+  return {
+    shift,
+    fitted: prepare(left, right, 0),
+    halfway: prepare(left, right, shift / 2),
+    shifted: prepare(left, right, shift),
+  };
+}
+
 // Equal face speeds isolate the squared velocities on the first sweep.
 // Also let each face set its own damping from all its slab velocities.
 export function stress() {
-  const left = amplitudes(0.5, 0.5), right = amplitudes(-0.5, 0.5);
-  const shift = collisionShift(left.b, right.b);
-  const fitted = prepare(left, right, 0), shifted = prepare(left, right, shift);
-  const common = 6;
+  const { shift, fitted, halfway, shifted } = preparations();
   const refine = (profiles) =>
     [2, 4, 8, 16, 32, 64, 128].map((n) => ({
       n,
-      fixed: strip(n, profiles, dt, ticks, common),
+      fixed: strip(n, profiles, dt, ticks, { common }),
       local: strip(n, profiles, dt, ticks),
     }));
   return {
@@ -90,13 +98,70 @@ export function stress() {
     slabs: collision(Pool),
     profile: collision(Fitted),
     refit: {
-      fixed: strip(2, fitted, dt, ticks, common, twoSlabs),
-      local: strip(2, fitted, dt, ticks, undefined, twoSlabs),
+      fixed: strip(2, fitted, dt, ticks, { common, fit: twoSlabs }),
+      local: strip(2, fitted, dt, ticks, { fit: twoSlabs }),
     },
     fitted: { ...fitted, runs: refine(fitted) },
+    halfway: { ...halfway, runs: refine(halfway) },
     shifted: { ...shifted, runs: refine(shifted) },
   };
 }
+
+// Refit the middle once after the first wait. Read all three columns
+// after the very next transport, before the second wait.
+stress.once = function () {
+  const { fitted } = preparations();
+  const keep = strip(128, fitted, dt, 2, { common });
+  const edit = strip(128, fitted, dt, 2, { common, refit: 'once' });
+  const gap = (key) => edit.history[1][key] - keep.history[1][key];
+  return {
+    fitError: edit.fitError,
+    predicted: edit.ratio * edit.history[0].change / 2,
+    left: gap('left'),
+    middle: gap('transport'),
+    right: gap('right'),
+    afterMixing: gap('mixed'),
+  };
+};
+
+// Keep the original physical blocks and date. Compare transport alone
+// across finer horizontal grids, taking one shorter step per subdivision.
+stress.widths = function () {
+  const profiles = preparations(), rows = [];
+  for (const name of ['fitted', 'halfway', 'shifted']) {
+    for (const width of [1, 4, 16, 64]) {
+      const run = (speed) => {
+        const options = { common: speed, width, viscous: false };
+        return strip(64, profiles[name], dt / width, width, options).history.at(-1).transport;
+      };
+      rows.push({ name, width, fixed: run(common), local: run() });
+    }
+  }
+  return rows;
+};
+
+// First strictly positive post-mixing reading, in units of 1/240 s.
+// Refit all 64 slabs after each wait to separate discarding the
+// profile from transporting only two slabs in the first place.
+stress.turns = function (divisor = 1) {
+  if (![1, 2, 4].includes(divisor)) {
+    throw new RangeError('Choose a tick divisor of 1, 2 or 4');
+  }
+  const { fitted } = preparations();
+  return [common, 9, undefined].map((speed) => {
+    function firstPositive(n, options = {}) {
+      const run = strip(n, fitted, dt / divisor, ticks * divisor, { common: speed, ...options });
+      const i = run.history.findIndex((row) => row.mixed > 0);
+      return i === -1 ? null : (i + 1) / divisor;
+    }
+    return {
+      speed: speed ?? 'local',
+      two: firstPositive(2, { fit: twoSlabs }),
+      refitted: firstPositive(64, { refit: 'all' }),
+      kept: firstPositive(64),
+    };
+  });
+};
 
 // Same two gestures, with the hand interacting with each new current.
 stress.returnStroke = function (delay = 1.35, divisor = 1) {

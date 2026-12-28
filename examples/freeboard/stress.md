@@ -49,10 +49,10 @@ $$
 \left(L-R+\frac{u-v}{2}\right).
 $$
 
-The velocity sum in each column fixes its mean. The numerical term
-uses the unit incoming layer speeds of this example. The two stored
-moments cannot retain the fifth cosine. A two-moment refit of either
-preparation therefore gives the second row.
+Here the signed means are +0.5 and −0.5 m/s. This accounts for the
+factor of one half on the speed gap. The two stored moments cannot
+retain the fifth cosine. A two-moment refit of either preparation
+therefore gives the second row.
 
 ## Keep more of the initial current
 
@@ -64,7 +64,7 @@ On $n$ equal layers use the first $n$ odd cosines for the viscous
 step. Averaging a cosine on each slab multiplies its midpoint samples
 by a common factor for that mode. The factor cancels between the
 two cosine transforms. The strip retains all $n$ averages for the
-next sweep. Its ends stay out of reach during the eight steps.
+next sweep. Its ends stay out of reach during the twelve steps.
 
 With the same speed of 6 m/s on every face, the first momentum is
 
@@ -76,19 +76,87 @@ With the same speed of 6 m/s on every face, the first momentum is
 | 64 | −0.009065 | +0.004564 |
 | 128 | −0.009073 | +0.004560 |
 
-Here refinement asks what follows from the **chosen** initial profile.
-It cannot select a profile from the two averages. With local face
-speeds, the 128-layer answers are −0.007814 and +0.016748. The change
-comes from the speed term above. In both versions the strip checks
-the speed bound, water balance and momentum balance before mixing.
+The grid is finer only in depth. This tests what follows from the
+**chosen** initial profile. It cannot select a profile from the two
+averages. The strip checks the speed bound, water balance and momentum
+balance before mixing. In the two-layer control with local speeds,
+it reproduces the full pool at the probe for all twelve steps, both
+for constant halves and for the refit.
 
-The first answer has a short reach. Keep the fitted preparation and
-the common speed. After seven steps, including mixing, the strip that
-refits two moments has positive middle momentum. The 32-, 64- and
-128-layer strips still have negative middle momentum. This discrepancy
-also occurs with local speeds. In the two-layer control with local speeds
-the strip reproduces the full pool at the probe for all eight steps,
-both for constant halves and for the refit.
+## When the numerical speed decides
+
+Let each face choose its own speed from the fastest slab on either
+side plus that side's gravity wave speed. Also try **half** the change
+above. It still preserves both half averages and the velocity sum at
+every depth. The combined mean square now falls by $17q^2/2$.
+
+| First momentum, 128 slabs (m²/s) | Common speed | Local speeds |
+|---|---:|---:|
+| Fitted | −0.009073 | −0.007814 |
+| Half change | −0.002257 | +0.004821 |
+| Full change | +0.004560 | +0.016748 |
+
+The local speed gap alone reverses the middle row. For the exact
+profile integrals, [Collision.speed_gap](../Water/Collision.lean)
+places the threshold at $\pi^2(191\sqrt2-259)/1088$ m/s. The finite
+strip measures the speed gap and checks the two directions separately.
+
+Split each original block along $y$ into 1, 4, 16 or 64 cells. Use
+64 slabs and shorten the step by the same factor. `stress.widths()`
+disables mixing for this transport comparison. Read the average
+momentum in the original middle block at $1/240$ s.
+
+| Cells per block | Fitted, common / local | Half change, common / local | Full change, common / local |
+|---:|---:|---:|---:|
+| 1 | −0.00907 / −0.00781 | −0.00225 / +0.00482 | +0.00456 / +0.01673 |
+| 4 | −0.00692 / −0.00675 | −0.00122 / +0.00044 | +0.00466 / +0.00758 |
+| 16 | −0.00698 / −0.00708 | −0.00050 / −0.00034 | +0.00639 / +0.00680 |
+| 64 | −0.00738 / −0.00749 | +0.00007 / +0.00004 | +0.00806 / +0.00811 |
+
+The endpoint signs persist here. The half change has no settled
+direction in this test. None of these tables gives a continuum limit.
+
+## When does the middle turn?
+
+Restore mixing and the original horizontal grid. Start from the fitted
+preparation. Compare moving two layers with fitted stresses, moving 64
+slabs and refitting their two moments after every wait, and keeping all
+64 slab velocities. The second and third calculations transport the
+same number of slabs. The middle column starts out moving negatively in
+all three. `stress.turns()` records the first positive sample after
+mixing, in units of $1/240$ s.
+
+| Speed (m/s) | Two layers with fit | 64 refitted | 64 kept |
+|---|---:|---:|---:|
+| 6 | 7 | 7 | 9 |
+| 9 | 6 | 7 | 7 |
+| Local | 7 | 8 | 10 |
+
+These are sampling dates. With half the step, the last row becomes
+7.5, 8 and 10. The date depends on the transport, the profile retained,
+the damping rule and the clock. In particular the two signs at step
+seven can be readings of turns occurring at different times.
+
+## One refit
+
+Keep 128 slabs and the common speed of 6 m/s. After one full step
+replace **only the middle** by the fitted cosines with the same two
+half averages. Retain 128 slabs thereafter. This intervention keeps
+the depth and both layer momenta. It can change the mean square.
+
+In `stress.once()` let $\delta$ be the change in depth times mean
+square. The next transport changes each of the two adjacent momentum
+fluxes by $\delta/2$. The fluxes cancel at the middle and enter its
+neighbours with opposite signs. [Stress.refit](../Water/Stress.lean)
+gives this identity with each face speed held fixed through the edit.
+
+| Edited minus untouched (m²/s) | Left | Middle | Right |
+|---|---:|---:|---:|
+| After transport | −0.00004689 | 0 to rounding | +0.00004689 |
+
+After the following viscous step the middle itself differs by
++0.00001109 m²/s. Its vertical distribution already differed. Mixing
+acts within the column, so this change requires no return from a neighbour.
 
 ## Return to the pool
 
@@ -103,7 +171,8 @@ At 1.35 s delay the litres lost by 3.5 s are
 | 1/480 s | 1.605 | 2.017 |
 
 At 1/120 s both controls at 0.75 and 1.75 s stay dry. Water balances
-in these trials. The existing speed limit controls the layer depths.
+in these trials. The volumes are sensitive to the tick and remain
+unconverged. The existing speed limit controls the layer depths.
 We have no stability or accuracy guarantee for the modified momentum
 equation. Horizontal diffusion, projection onto two layers, the hand
 and the outlet all affect this comparison. The ordinary player keeps
