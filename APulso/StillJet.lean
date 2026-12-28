@@ -20,13 +20,13 @@ variable {z : ℤ → ℝ → ℂ} {K N b H : ℝ}
 
 /-- Weighting a row by exp(μ t) keeps the derivative within the same
 family. A transfer shifts the weight, while a diagonal step preserves it. -/
-private def layer (z : ℤ → ℝ → ℂ) (K N b : ℝ) : ℕ → ℝ → ℤ → ℝ → ℂ
+def layer (z : ℤ → ℝ → ℂ) (K N b : ℝ) : ℕ → ℝ → ℤ → ℝ → ℂ
   | 0, μ, j => fun t => (Real.exp (μ*t) : ℂ) * z j t
   | n+1, μ, j => fun t =>
     ((μ - (K^2+((j:ℝ)*N)^2) : ℝ) : ℂ) * layer z K N b n μ j t +
     factor K N b 0 * (layer z K N b n (μ-N^2) (j-1) t + layer z K N b n (μ-N^2) (j+1) t)
 
-private theorem layer_cont (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ) :
+theorem layer_cont (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ) :
     ContinuousOn (layer z K N b n μ j) (Icc 0 H) := by
   induction n generalizing μ j with
   | zero =>
@@ -36,7 +36,7 @@ private theorem layer_cont (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ)
     rw [layer]
     exact ((ih _ _).const_mul _).add (((ih _ _).add (ih _ _)).const_mul _)
 
-private theorem layer_rate (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ)
+theorem layer_rate (hz : Chain z K N b H) (n : ℕ) (μ : ℝ) (j : ℤ)
     (t : ℝ) (ht : t ∈ Ico 0 H) :
     HasDerivWithinAt (layer z K N b n μ j) (layer z K N b (n+1) μ j t) (Ici t) t := by
   induction n generalizing μ j with
