@@ -7,24 +7,27 @@ namespace APulso.Brocot
 open Toromi Toromi.Sobolev Toromi.SuccessorProcedure Toromi.Lifetime Set Filter Topology
 noncomputable section
 
+theorem absoluteRedistribution_union (u : State) (S Q : Set Lattice) :
+    absoluteRedistribution u (S ∪ Q) ≤
+      absoluteRedistribution u S + absoluteRedistribution u Q := by
+  classical
+  let d := fun k => |redistribution u k|
+  have sum : Summable d := (redistribution_sum u).summable.abs
+  change (∑' k : (S ∪ Q : Set Lattice), d k) ≤ (∑' k : S, d k) + ∑' k : Q, d k
+  rw [tsum_subtype (S ∪ Q) d,tsum_subtype S d,tsum_subtype Q d,
+    ←(sum.indicator S).tsum_add (sum.indicator Q)]
+  apply (sum.indicator _).tsum_le_tsum _ ((sum.indicator _).add (sum.indicator _))
+  intro k
+  by_cases h : k ∈ S <;> by_cases e : k ∈ Q <;> simp [h,e,d]
+
 private theorem joint_cost (u : State) (S : Set Lattice) (c : Lattice → ℝ) (δ : ℝ) :
     absoluteRedistribution u (S ∪ {k | |rowWork u k| ≤ δ * c k}) ≤
       absoluteRedistribution u S + quietTotal u univ c δ := by
-  classical
-  let d := fun k => |redistribution u k|
-  let Q := {k | |rowWork u k| ≤ δ * c k}
-  have sum : Summable d := (redistribution_sum u).summable.abs
-  have eq : quietTotal u univ c δ = ∑' k, Q.indicator d k := by
-    apply tsum_congr
-    intro k
-    simp [indicator,Q,d]
-  rw [eq]
-  change (∑' k : (S ∪ Q : Set Lattice), d k) ≤ (∑' k : S, d k) + _
-  rw [tsum_subtype (S ∪ Q) d,tsum_subtype S d,
-    ←(sum.indicator S).tsum_add (sum.indicator Q)]
-  apply (sum.indicator _).tsum_le_tsum _ ((sum.indicator S).add (sum.indicator Q))
+  refine (absoluteRedistribution_union u S _).trans_eq (congrArg (_ + ·) ?_)
+  rw [absoluteRedistribution,tsum_subtype _ (fun k => |redistribution u k|),quietTotal]
+  apply tsum_congr
   intro k
-  by_cases h : k ∈ S <;> by_cases e : k ∈ Q <;> simp [h,e,d]
+  simp [indicator]
 
 /-- The joint bound controls even the absolute sum over everything
 discarded. One positive contributor outside has grown and now does
