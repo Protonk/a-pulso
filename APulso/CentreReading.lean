@@ -37,22 +37,30 @@ theorem recover_with_centre (h : WithCentre m N) {u v : LaunchData m}
   apply h _ (invisible_diff same)
   simp only [Pi.sub_apply,gram_centre,size,sub_self]
 
-theorem stable_with_centre (h : WithCentre m N) :
+theorem stable_extra (L : Table m →ₗ[ℝ] ℝ)
+    (h : ∀ g, Invisible N g → L g = 0 → g = 0) :
     ∃ d : ℝ, 0 < d ∧ ∀ u v : LaunchData m,
-      d * ‖gram u - gram v‖ ≤ max ‖readings N u - readings N v‖ |‖u 0‖^2 - ‖v 0‖^2| := by
-  let L : Table m →ₗ[ℝ] (Fin N → ℝ) × ℝ :=
-    (measure m N).prod ⟨⟨fun g => g 0 0,fun _ _ => rfl⟩,fun _ _ => rfl⟩
-  have sep : ∀ g, Symmetric g → Small g → L g = 0 → g = 0 := by
+      d * ‖gram u - gram v‖ ≤ max ‖readings N u - readings N v‖ |L (gram u) - L (gram v)| := by
+  let pair := (measure m N).prod L
+  have sep : ∀ g, Symmetric g → Small g → pair g = 0 → g = 0 := by
     intro g sym small zero
     exact h g ⟨sym,small,congrArg Prod.fst zero⟩ (congrArg Prod.snd zero)
-  obtain ⟨d,hd,bound⟩ := lower_for L sep
+  obtain ⟨d,hd,bound⟩ := lower_for pair sep
   refine ⟨d,hd,?_⟩
   intro u v
   obtain ⟨sym,small⟩ := gram_difference u v
   have e := bound _ sym small
   rw [map_sub,Prod.norm_def] at e
-  change _ ≤ max ‖readings N u - readings N v‖ ‖gram u 0 0 - gram v 0 0‖ at e
-  rwa [gram_centre,gram_centre,Real.norm_eq_abs] at e
+  rwa [← Real.norm_eq_abs]
+
+theorem stable_with_centre (h : WithCentre m N) :
+    ∃ d : ℝ, 0 < d ∧ ∀ u v : LaunchData m,
+      d * ‖gram u - gram v‖ ≤ max ‖readings N u - readings N v‖ |‖u 0‖^2 - ‖v 0‖^2| := by
+  let L : Table m →ₗ[ℝ] ℝ := ⟨⟨fun g => g 0 0,fun _ _ => rfl⟩,fun _ _ => rfl⟩
+  obtain ⟨d,hd,bound⟩ := stable_extra (N := N) L h
+  refine ⟨d,hd,fun u v => ?_⟩
+  rw [← gram_centre,← gram_centre]
+  exact bound u v
 
 end
 end APulso.Interference.Cosine.Profile.Products

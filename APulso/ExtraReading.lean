@@ -1,0 +1,57 @@
+import APulso.OneRecord
+
+/-! A scalar observation that misses none of the remaining directions
+completes the record. A ratio of two observations can identify a direction
+without knowing the scale of the difference. -/
+
+namespace APulso.Interference.Cosine.Profile.Products
+noncomputable section
+variable {m N : ℕ} {L M : Table m →ₗ[ℝ] ℝ}
+
+theorem extra_ne_zero (centre : WithCentre m N) (nonzero : ∀ x ∈ Slice m N, L x ≠ 0)
+    {g : Table m} (hg : Invisible N g) (ng : g ≠ 0) : L g ≠ 0 := by
+  have h := nonzero _ (in_slice hg (fun e => ng (centre _ hg e)))
+  intro zero
+  exact h (by rw [map_smul,zero,smul_zero])
+
+theorem stable_of_slice (centre : WithCentre m N) (nonzero : ∀ x ∈ Slice m N, L x ≠ 0) :
+    ∃ d : ℝ, 0 < d ∧ ∀ u v : LaunchData m,
+      d * ‖gram u - gram v‖ ≤ max ‖readings N u - readings N v‖ |L (gram u) - L (gram v)| := by
+  apply stable_extra L
+  intro g hg zero
+  by_contra ng
+  exact extra_ne_zero centre nonzero hg ng zero
+
+/-- Only the denominator needs to avoid zero. -/
+theorem same_direction_of_ratio (centre : WithCentre m N)
+    (nonzero : ∀ x ∈ Slice m N, M x ≠ 0)
+    (separate : Set.InjOn (fun x => L x / M x) (Slice m N))
+    {g k : Table m} (hg : Invisible N g) (hk : Invisible N k) (ng : g ≠ 0) (nk : k ≠ 0)
+    (same : L g / M g = L k / M k) :
+    (g 0 0)⁻¹ • g = (k 0 0)⁻¹ • k := by
+  have a := in_slice hg (fun e => ng (centre _ hg e))
+  have b := in_slice hk (fun e => nk (centre _ hk e))
+  apply separate a b
+  rw [div_eq_div_iff (nonzero _ a) (nonzero _ b)]
+  rw [div_eq_div_iff (extra_ne_zero centre nonzero hg ng)
+    (extra_ne_zero centre nonzero hk nk)] at same
+  simp only [map_smul,smul_eq_mul]
+  linear_combination ((g 0 0)⁻¹ * (k 0 0)⁻¹) * same
+
+/-- Keep the comparison fixed and vary the extra reading. Arbitrarily
+close rational coefficients give opposite signs and arbitrarily weak
+bounds on this same pair. -/
+theorem bracket_reading (L : Table m →ₗ[ℝ] ℝ) {g : Table m} (unit : UnitDifference g)
+    {d : ℝ} (pos : 0 < d) :
+    ∃ a b : ℚ, a < b ∧
+      0 < L g - (a : ℝ) * g 0 0 ∧ L g - (a : ℝ) * g 0 0 < d * ‖g‖ ∧
+      -(d * ‖g‖) < L g - (b : ℝ) * g 0 0 ∧ L g - (b : ℝ) * g 0 0 < 0 := by
+  have h := mul_pos pos (norm_pos_iff.mpr unit.ne)
+  obtain ⟨a,lo,lt⟩ := exists_rat_btwn (sub_lt_self (L g) h)
+  obtain ⟨b,gt,hi⟩ := exists_rat_btwn (lt_add_of_pos_right (L g) h)
+  refine ⟨a,b,Rat.cast_lt.mp (lt.trans gt),?_⟩
+  rw [unit.1,mul_one,mul_one]
+  exact ⟨sub_pos.mpr lt,by linarith only [lo],by linarith only [hi],sub_neg.mpr gt⟩
+
+end
+end APulso.Interference.Cosine.Profile.Products
