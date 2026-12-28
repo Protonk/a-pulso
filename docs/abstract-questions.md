@@ -7,7 +7,9 @@ when it is zero.
 
 These are hand calculations from a discussion of Opus 5.6's reading
 of the [paper at 7fef894](https://github.com/Protonk/a-pulso/blob/7fef8941bd0071105a0418226961ad9efff65d9a/paper/A-PULSO.md).
-They have yet to be checked in Lean. Use the paper's $H^5$ states,
+The fourth-root estimate below has since been checked in Lean
+and strengthened in [§1.21](../paper/A-PULSO.md#121-what-if-we-let-go-just-before-the-stop).
+The other calculations here remain proposals. Use the paper's $H^5$ states,
 $X=W_{-1}$ and action $\int W_0^2$. A **coast** is unforced motion.
 Every estimate along a run starts on an attained interval.
 
@@ -30,6 +32,10 @@ $$
 Thus a run that survives every early release would need unbounded
 action **after release** as the switch approaches $T$. Does the
 forced history allow that much action in all these separate futures?
+
+[The new result](early-release.md) requires that much action by
+$T$ itself, even if the coast survives only through $T$. It also
+compares the cost of successive switches on the same forced motion.
 
 ### A check on the weight
 

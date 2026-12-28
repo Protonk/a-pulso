@@ -1813,6 +1813,54 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.absoluteRedistribution_union
 #check APulso.Brocot.late_recent_work
 
+-- §1.21.1. Keep the date and move the switch
+#check APulso.Release.impulse
+#check APulso.Release.reading
+#check APulso.Release.fresh_le
+
+-- §1.21.2. Follow the separation alone
+-- The force enters the first path. The mass in the mixed term is the second path's.
+#check APulso.Release.increment
+#check APulso.Release.stopped
+#check APulso.Release.at_contact
+
+-- §1.21.3. What must happen while both runs exist?
+#check APulso.Release.action
+#check APulso.Release.forced_of_gap
+#check APulso.Release.suffix_missed
+#check APulso.Release.crossing
+
+-- §1.21.4. How much action must fit before the date?
+#check APulso.Release.forced_of_price
+#check APulso.Release.missed_price
+#check APulso.Release.quartic
+#check APulso.Release.action_by_horizon
+#check APulso.Release.action_of_rate
+
+-- §1.21.5. One release can settle arrival
+#check APulso.Release.reached
+#check APulso.Release.missed_zero
+#check APulso.Release.reached_iff
+
+-- §1.21.6. Move the switch along one motion
+#check APulso.Release.remaining
+#check APulso.Release.rise
+#check APulso.Release.reading_pos
+#check APulso.Release.reading_le_remaining
+#check APulso.Release.sum_rise
+#check APulso.Release.unbounded_rise
+
+-- §1.21.7. Make two cuts before the date
+#check APulso.Release.product_error
+#check APulso.Release.cut
+#check APulso.Release.cut_mul
+#check APulso.Release.impulse_zero
+#check APulso.Release.profile_mul
+
+-- §1.21.8. Which shapes can persist?
+#check APulso.Release.profile_shape
+#check APulso.Release.reached_profile
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

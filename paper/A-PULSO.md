@@ -93,6 +93,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.20 What can a row do at zero net work?
 
+§1.21 What if we let go just before the stop?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -10014,6 +10016,314 @@ eventually since $s\to H>0$.
 Can we locate the work within $C/N$ of the visit without
 the extra slope hypothesis? Even this would leave open
 the sign and a uniform tolerance for the work at $s$.
+
+### 1.21. What if we let go just before the stop?
+
+#### 1.21.1. Keep the date and move the switch
+
+A forced motion reaches every date before $H>0$. At each of
+those dates we could turn the force off. Could **every** one
+of the resulting coasts last forever and the forced motion still
+miss $H$?
+
+Keep the original force $g$ prescribed and continuous in $H^5$
+through $H$. At an attained date $s<H$ release from $u(s)$
+and give the coast just $h=H-s$ units of time. Put
+$$
+ R_s=\int_s^H X(g(t))\,dt,\qquad
+ D_s=K_h1(u(s)),\qquad X=W_{-1}.
+$$
+Thus $D_s$ is the discount of the coast **up to the original
+date** $H$. It is zero by convention if the coast misses that
+date (§1.2.5). A positive $D_s$ still allows a stop later.
+Indeed $G(u(s))\le D_s$ by §1.1.2.
+
+We shall prove a distinction visible on the shrinking interval
+alone.
+
+* If the forced motion reaches $H$, then $D_s\to1$ as $s\uparrow H$.
+* If it misses $H$, then at every earlier release
+  $D_s\le(eR_s/2)^4$. In particular $D_s\to0$.
+
+In the second case a coast that gets to $H$ must spend at least
+$4\log(2/(eR_s))$ in action during those $h$ units of time,
+however much more action it might spend later.
+
+The second bound will use just one attained $s$ at a time.
+We do not need the assumption of arrival at every earlier date
+to test for arrival from a single release. The proof starts by
+asking how far the two velocities can separate while both exist.
+
+#### 1.21.2. Follow the separation alone
+
+Reset the clock at $s$. Use $V$ for the coast and $U(t)=u(s+t)$
+for the forced motion. Work on a common attained interval
+$[0,b]$. Set
+$$
+\begin{aligned}
+ a(t)&=W_0(V(t)), &r(t)&=X(g(s+t)),\\
+ I(t)&=\int_0^t a^2, &w(t)&=\exp[-I(t)/4].
+\end{aligned}
+$$
+Write $x,y,z$ for $W_{-1},W_0,W_1$ of $U-V$. They start at zero.
+Section 1.1.5 gives, with $D^+$ the upper right derivative,
+$$
+ D^+x\le ay+y^2/2+r-z,\qquad y^2\le xz .
+$$
+Here the force enters the difference with a plus sign. Expand
+the nonlinear term about $V$, so that $a$ belongs to the coast.
+
+Section 1.1.6 paid for the change in the discount as well. For
+the separation alone try $F(x)=xe^{-x/2}$. While $x\le2$ put
+$c=1-x/2$. Then
+$$
+ c(ay+y^2/2+r-z)\le c(ay-cz)+cr\le a^2x/4+cr .
+$$
+For $x>0$ multiply the second inequality by $x$ and use
+$(cy-ax/2)^2\ge0$ and $y^2\le xz$. At $x=0$ we have $y=0$.
+
+Since $F'(x)=ce^{-x/2}$ and $w'=-a^2w/4$, this gives
+$D^+(wF(x))\le wr$. To justify the chain estimate use the
+tangent to $F$ at $x(t)$. It bounds $F$ above on $[0,2]$ since
+$F''(x)=(x/4-1)e^{-x/2}\le0$ there, and its slope is nonnegative.
+Integrating as in §1.1.5 gives, provided $x\le2$ throughout,
+$$
+ w(b)F(x(b))\le P(b),\qquad P(b)=\int_0^b w(t)r(t)\,dt .
+$$
+
+#### 1.21.3. What must happen while both runs exist?
+
+Suppose $V$ reaches $h$. We first show that a single bound
+$x\le\theta$ with $0<\theta<2$ on every attained forced prefix
+through time $h$ suffices for the forced run to reach $h$ too.
+
+Put $c_0=1-\theta/2$. In §1.21.2 use
+$$
+ y^2\le\theta z,\qquad
+ ay\le c_0z/2+\theta a^2/(2c_0).
+$$
+Integrate the difference inequality to any attained $b\le h$.
+Since $x(0)=0$ and $x(b)\ge0$,
+$$
+ \int_0^b z\le\frac{\theta}{c_0^2}I(h)+\frac{2}{c_0}R_s .
+$$
+Using $W_0(U)^2\le2a^2+2y^2$ we get
+$$
+ \int_0^b W_0(U)^2
+ \le\left(2+\frac{2\theta^2}{c_0^2}\right)I(h)
+       +\frac{4\theta}{c_0}R_s .
+$$
+One positive lower bound on the forced discount now works for
+every prefix. Section 1.3.16 gives arrival. The shifted force is
+continuous through $h$, and the resulting arc joins the original
+motion at $s$.
+
+Consequently, if the forced run misses $H$, **every** level
+$0<\theta<2$ must be reached by $x$ at some common attained
+time strictly before $h$. Indeed some attained prefix exceeds
+$\theta$. It ends before $h$ and continuity gives a first contact
+$b$ on it. At that time
+$$
+ x(b)=\theta,\qquad w(b)\theta e^{-\theta/2}\le P(b)
+$$
+by §1.21.2. Uniqueness (§1.3.5) identifies the forced motion
+up to that contact. Only the coast is used at $h$.
+
+#### 1.21.4. How much action must fit before the date?
+
+Continue to suppose that the coast reaches $h$. The weight
+$w$ decreases or stays constant and $P$ increases or stays
+constant. Thus if the forced motion misses $H$, §1.21.3 gives
+$$
+ w(h)\theta e^{-\theta/2}\le P(h)\qquad(0<\theta<2).
+$$
+Let $\theta$ increase to two. We obtain
+$$
+ \frac{2}{e}\exp[-I(h)/4]
+ \ \le\ \int_0^h e^{-I(t)/4}X(g(s+t))\,dt
+ \ \le\ R_s .
+$$
+In particular $P(h)<2w(h)/e$ suffices for forced arrival.
+
+The middle quantity distinguishes two orders of events.
+Divide by $w(h)$. A unit of force size at $s+t$ now carries
+a factor
+$$
+ \exp\!\left[\frac14\int_t^h W_0(V(r))^2\,dr\right].
+$$
+Only the coast action **after** that instant and up to $h$
+enters this factor. The comparison with $R_s$ loses this
+information.
+
+The left side is positive. Thus $R_s=0$ already rules out a
+miss when the coast reaches $h$. For $R_s>0$ take logarithms
+under the same hypothesis of a forced miss to obtain
+$$
+ I(h)\ge4\log\frac{2}{eR_s}.
+$$
+Equivalently $D_s=e^{-I(h)}\le(eR_s/2)^4$. If the coast itself
+misses $h$, the same bound on $D_s$ holds by the zero convention.
+We make no estimate of a velocity there.
+
+If the forced motion misses $H$ and $X(g)\le K$ with $K>0$,
+any coast that reaches $h$ must spend at least $4\log(2/(eKh))$
+on its first $h$ units of time.
+A constant force size bound is available by continuity on $[0,H]$
+and §1.1.4.
+
+#### 1.21.5. One release can settle arrival
+
+Now suppose the forced run reaches $H$. Take its last piece,
+from $s$ to $H$, as the reference for the coast from $u(s)$.
+The starting states agree. Its residual is $g$ on that piece
+and the reference discounts are at most one. Use (3) of
+§1.2.5 with the constant test one to get
+$$
+ |D_s-q_u(s,H)|\le3R_s .
+$$
+This inequality allows the possibility that the coast misses
+$H$. But $R_s\to0$ and $q_u(s,H)\to1$ by continuity of the
+integrands on the attained interval. Hence $D_s\to1$. All
+sufficiently late releases reach $H$.
+
+Combining this with §1.21.4 gives a test for any initial
+state and any prescribed force as in §1.21.1.
+$$
+\begin{aligned}
+ &\text{The forced motion reaches }H\\
+ &\quad\Longleftrightarrow\quad
+ \text{at some attained }0\le s<H,\quad D_s>(eR_s/2)^4 .
+\end{aligned}
+$$
+Indeed at arrival the strict inequality holds for all
+sufficiently late $s$. In the reverse direction any single
+such $s$ excludes a miss. A failed test at one date is
+inconclusive.
+
+If the forced motion reaches every earlier date but misses
+$H$, §1.21.4 gives $D_s\to0$. Even if $G(u(s))>0$ at every
+release, each of these global coasts must spend a growing
+amount of action in a shrinking time. Can the coasts from
+successive points of **one and the same forced motion** all
+do this? We have not excluded it. Nor does the arrival test
+decide whether $G(u(H))>0$ when $H$ is attained.
+
+#### 1.21.6. Move the switch along one motion
+
+Take a forced motion reaching every $s<H$. Suppose each
+release reaches $H$. Compare switching at $s$ with switching
+at $r$, where $0\le s\le r<H$. What changes **from $r$ on**?
+
+At $r$ the earlier coast has reached $S_{r-s}u(s)$, while the
+force has taken the other run to $u(r)$. Give both states the
+same time $H-r$ to coast. The two readings are
+$$
+ Z_{s,r}=K_{H-r}1(S_{r-s}u(s)),\qquad D_r=K_{H-r}1(u(r)).
+$$
+By splitting the earlier coast at $r$ (§1.1.2 and §1.2.5),
+$$
+ 0<D_s=\exp[-I_s(r-s)]Z_{s,r}\le Z_{s,r}\le1 ,
+$$
+where $I_s$ counts coast action from the switch at $s$.
+
+Measure cost on any nonincreasing scale $C$ on $(0,1]$ with
+$C(d)\to\infty$ as $d\downarrow0$. For instance $C(d)=-\log d$
+counts action. Charge only the increase from delaying the switch,
+$$
+ L(s,r)=\max\{0,C(D_r)-C(Z_{s,r})\}.
+$$
+Since $C(Z_{s,r})\le C(D_s)$, every finite list
+$0\le s_0\le\cdots\le s_n<H$ satisfies
+$$
+ \sum_{i=0}^{n-1} L(s_i,s_{i+1})
+ \ \ge\ C(D_{s_n})-C(D_{s_0}) .
+$$
+
+Fix $s_0$. If the forced motion misses $H$, then $D_{s_n}\to0$
+as $s_n\uparrow H$. Given any budget, **every** list ending
+sufficiently late exceeds it, however finely we divide the
+interval. This says nothing about the size of any one increase.
+
+Could we bound the sum on even one sequence of lists from
+that fixed start ending arbitrarily late? It would suffice to
+compare the particular pairs of states above. They all come
+from a single prescribed force.
+
+#### 1.21.7. Make two cuts before the date
+
+What if we read a release before $H$? For $0\le s\le r\le t\le H$
+write
+$$
+ D(s,t)=K_{t-s}1(u(s)).
+$$
+Assume the forced motion reaches $r$. We claim
+$$
+ |D(s,t)-D(s,r)D(r,t)|\le3\int_s^r X(g(v))\,dv .
+$$
+Neither coast needs to succeed. Even the forced motion after
+$r$ is absent from the proof.
+
+Use $\phi=K_{t-r}1$ and the test
+$\psi(a)=|\phi(a)-\phi(u(r))|$. By §1.2.6, $\phi$ is stable.
+So is $\psi$ by the reverse triangle inequality and the range
+$[0,1]$. Compare the coast from $u(s)$ with the forced motion
+on $[s,r]$ by (3) of §1.2.5. The reference term vanishes since
+$\psi(u(r))=0$. This bounds $K_{r-s}\psi(u(s))$ by the right
+side of the claim.
+
+If the coast reaches $r$, splitting it there gives
+$$
+ K_{r-s}\psi(u(s))=D(s,r)|\phi(S_{r-s}u(s))-D(r,t)|,
+$$
+exactly the left side. Otherwise $D(s,r)=D(s,t)=0$.
+
+Suppose again that the forced motion reaches every date before
+$H$. Cut when the fraction $b$ of the time from $s$ to $H$
+remains, at $r_b(s)=H-b(H-s)$. Suppose the limits
+$$
+ f(b)=\lim_{s\uparrow H}D(s,r_b(s))\qquad(0<b\le1)
+$$
+exist. Make a second cut at $r_c(r_b(s))=r_{bc}(s)$.
+Since $r_b(s)\uparrow H$ and the impulse between the first two
+switch dates tends to zero, our estimate gives
+$$
+ f(bc)=f(b)f(c)\qquad(0<b,c\le1).
+$$
+Here we used the full limit at the second switch date. A limit
+along one chosen sequence of first switches need not supply it.
+
+#### 1.21.8. Which shapes can persist?
+
+The fraction $b$ in §1.21.7 measures time **left**. At $b=1$
+the coast has run for zero time, so $f(1)=1$. Everywhere on
+$(0,1]$ we have $0\le f\le1$. There are just two possibilities.
+
+* $f(b)=0$ whenever $0<b<1$.
+* $f(b)=b^\alpha$ for $0<b\le1$, with one $\alpha\ge0$.
+
+If $f(a)=0$, take any $0<b<1$. Choose $n$ with $b^n<a$.
+Then $f(b)^n=f(a)f(b^n/a)=0$.
+
+Otherwise put $A(x)=-\log f(e^{-x})$ for $x\ge0$.
+By §1.21.7 this function is nonnegative and additive, hence
+nondecreasing. For $m=\lfloor nx\rfloor$ we have
+$$
+ mA(1)\le nA(x)\le(m+1)A(1).
+$$
+Divide by $n$ and let it tend to infinity. This gives
+$A(x)=xA(1)$ and the power with $\alpha=A(1)$.
+
+We have made no assumption of a limit at $b=0$ in this
+calculation. That cut would be at $H$ itself. If the forced
+motion reaches $H$, then $D_s\to1$ by §1.21.5. Since
+$D_s\le D(s,r_b(s))\le1$, the profile exists and is constant
+one. Hence an immediate drop or a strictly positive exponent
+would imply a miss.
+
+At a miss $D_s\to0$. The product rule alone still allows
+$f(b)=1$ at every **positive** fraction, with all the loss
+concentrated near the very end. Does the equation allow it?
+And must a profile exist at all?
 
 ## 2. Freeboard
 

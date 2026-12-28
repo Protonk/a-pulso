@@ -185,6 +185,16 @@ the earlier squared slope. It gives a window of order $1/N$ under
 the stated extra hypothesis. Whether that window is always available
 at a hypothetical finite stop remains open.
 
+In §1.21 keep the horizon fixed and move the date when we switch
+off the force. In §1.21.4 see how much action a surviving coast
+must spend **by the horizon** if the forced run misses it. In
+§1.21.5 one early switch can certify forced arrival. In §1.21.6
+compare two switches over the same remaining time. In §§1.21.7–8
+read each coast with half the time left, then a quarter. Which
+limits agree with both readings? Could every earlier coast be
+global and the forced run still stop? The
+[three follow-up questions](../docs/early-release.md) start here.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -381,6 +391,10 @@ claims with their formal statements still requires reading both.
 | §1.20.11–15 A disc at any interior date | [Real bounds](../APulso/TimeCoast.lean) · [Ray](../APulso/TimeContinuationHeat.lean) · [Majorant](../APulso/TimeMajorant.lean) · [Iteration](../APulso/TimeContinuation.lean) · [Restart](../APulso/TimeEquation.lean) | The real trajectory is compared directly to the iterates on a diameter. The next disc may be smaller. |
 | §1.20.16–17 Which zeros persist? | [Analyticity](../APulso/TimeInterior.lean) · [Exceptions](../APulso/WorkZeros.lean) · [Joint bound](../APulso/VisibleWork.lean) | `work_analytic` only requires attainment up to each interior date. `late_visible_work` assumes a finite stop. |
 | §1.20.18–20 Earlier work on the same row | [Final interval](../APulso/WorkTail.lean) · [Two bounds](../APulso/WindowBudget.lean) · [Selection](../APulso/RecentWork.lean) | In `late_recent_work` the tolerance precedes the list and the window. The row may depend on both. |
+| §1.21.1–3 From release to first contact | [Weights](../APulso/ReleaseCost.lean) · [Difference](../APulso/ReleaseGap.lean) · [Scalar inequality](../APulso/ReleaseBarrier.lean) · [Continuation](../APulso/ReleaseContinuation.lean) | The action in `stopped` belongs to the coast. In `crossing` the forced motion reaches the contact strictly before the horizon. |
+| §1.21.4–5 One early release | [At arrival](../APulso/ReleaseTest.lean) · [At a miss](../APulso/EarlyRelease.lean) | `quartic` allows a missing coast. `action_by_horizon` needs a coast through the date. The test in `reached_iff` is strict. |
+| §1.21.6 Several switches | [Common interval](../APulso/SwitchCost.lean) | In `unbounded_rise` fix the first switch before choosing a budget. The late cutoff then works for every subdivision. |
+| §1.21.7–8 Read before the horizon | [Two cuts](../APulso/ReleaseProfile.lean) · [Shapes](../APulso/ProfileShape.lean) | `product_error` only needs the forced arc to the second switch. `profile_shape` assumes full limits at positive fractions. `reached_profile` even permits varying the fraction. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
