@@ -70,6 +70,19 @@ theorem vary_norm (hw : p.width ≤ n) {r s : ℝ} (hr : |r| ≤ 1) (hs : |s| �
     ‖(p.vary n r).state.val k‖ = ‖(p.vary n s).state.val k‖ :=
   p.edit_norm (Nat.lt_succ_of_le hw) ((p.arc_norm n hr).trans (p.arc_norm n hs).symm) k
 
+theorem decision {u : Profile} {r : ℝ} (ha : 0 < a) (five : u.Agrees a)
+    (start : ∀ l < n, u.order l 0 = 0) (hit : u.order n 0 = r) :
+    ∀ᶠ t in 𝓝[>] (0:ℝ), 0 < gain (u.coast t) (V 0) ∧
+      rowWork (u.coast t) (V (-1)) < 0 ∧
+      (0 < r → u.HasDonor t) ∧ (r < 0 → ¬u.HasDonor t) := by
+  rcases lt_trichotomy r 0 with neg|zero|pos
+  · filter_upwards [five.opening ha,u.negative start (hit.trans_lt neg)] with t o d
+    exact ⟨o.1,o.2.1,fun h => (neg.not_gt h).elim,fun _ h => d.not_gt (o.2.2.2.mp h)⟩
+  · filter_upwards [five.opening ha] with t o
+    exact ⟨o.1,o.2.1,fun h => (zero.not_gt h).elim,fun h => (zero.not_lt h).elim⟩
+  · filter_upwards [five.opening ha,u.positive start (pos.trans_eq hit.symm)] with t o d
+    exact ⟨o.1,o.2.1,fun _ => o.2.2.2.mpr d,fun h => (pos.not_gt h).elim⟩
+
 /-- Zero is included. At that parameter we assert one further vanishing
 derivative and draw no conclusion about a later sign. -/
 theorem fixed_centre (ha : 0 < a) (hn : 2 ≤ n) :
@@ -97,13 +110,7 @@ theorem fixed_centre (ha : 0 < a) (hn : 2 ≤ n) :
   have hit : u.order n 0 = r :=
     b.vary_order n (by rw [h.occupied]; exact_mod_cast ha.ne') r
   refine ⟨five,fun t ht => (b.edit_film _ _ _ ht).trans (movie t ht),start,hit,?_⟩
-  rcases lt_trichotomy r 0 with neg|zero|pos
-  · filter_upwards [five.opening ha,u.negative start (hit.trans_lt neg)] with t o d
-    exact ⟨o.1,o.2.1,fun h => (neg.not_gt h).elim,fun _ h => d.not_gt (o.2.2.2.mp h)⟩
-  · filter_upwards [five.opening ha] with t o
-    exact ⟨o.1,o.2.1,fun h => (zero.not_gt h).elim,fun h => (zero.not_lt h).elim⟩
-  · filter_upwards [five.opening ha,u.positive start (pos.trans_eq hit.symm)] with t o d
-    exact ⟨o.1,o.2.1,fun _ => o.2.2.2.mpr d,fun h => (pos.not_gt h).elim⟩
+  exact decision n ha five start hit
 
 end
 end APulso.Interference.Cosine.Profile
