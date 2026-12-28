@@ -88,6 +88,13 @@ The latter lets the observer know the recipient before choosing
 which rates to watch. In §1.14.8 the observer is left out of one
 calculation and restored for the measurement.
 
+§1.15 asks what must shrink when the squared slope rises. At the
+launch in §1.15.2 the only growing pair gets all its help from
+shrinking pairs. Now choose an earlier date in a coast with a
+hypothetical finite endpoint. In §1.15.5 follow the rows giving
+up work. In §§1.15.6–9 follow the pairs helping a given growing
+row. What would it take to identify a member of both groups?
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -95,6 +102,9 @@ the blend of the two layers at the red bead. In §2.3, compare it with
 `toys.coast(red, 0).a`. [`Water.slow_from_contact`](../examples/Water.lean)
 gives their exact relation for the [fitted column](../examples/Water/README.md).
 The spill and the motion of the hoop are measurements in Freeboard.
+In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
+Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)
+explains what their two sums reveal.
 
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
@@ -211,6 +221,10 @@ claims with their formal statements still requires reading both.
 | §1.14.2–4 Which neighbour benefits? | [Fields](../APulso/ShearInput.lean), [rows](../APulso/ShearRows.lean), [recovery](../APulso/ShearEffect.lean), [matching](../APulso/ShearMatch.lean), [signs](../APulso/ShearSigns.lean) | `Interference.same_masked_gain` allows every common deletion. `same_input` concerns the intact launches. `Launch.recover` measures the input once more after an erasure. |
 | §1.14.5–7 Choose the recipient first | [Many keys](../APulso/LateSpread.lean), [two lists](../APulso/EffectList.lean) | `Brocot.late_spread` escapes any proposed set of at most $N$ keys. Once a key passes the test, `Spread.receives` and `Spread.sends` apply to all lists of that size. |
 | §1.14.8–9 Suppress the observer temporarily | [Cost](../APulso/DirectReturn.lean), [consequence](../APulso/ThroughOthers.lean) | Compare `Spread.through_input` and `Spread.through_motion`. Only the input calculation uses the edited state. The two witnesses may differ. |
+| §1.15.1–2 A shrinking helper | [Signs](../APulso/RowHistory.lean), [launch](../APulso/DonorExample.lean) | Compare `Interference.Donor.shrinking_supply` and `no_overlap`. The donor's motion helps every row that its presence helps. |
+| §1.15.3–4 Bound the rise | [Cube](../APulso/DrawdownLattice.lean), [input](../APulso/DrawdownInput.lean), [bound](../APulso/Drawdown.lean), [integration](../APulso/DrawdownClock.lean) | `Brocot.drawdown_bound` uses only negative work and squared slope. `drawdown_log` follows the rise along a coast. |
+| §1.15.5–6 An earlier date | [Omitted work](../APulso/WorkMask.lean), [remainder](../APulso/DrawdownTail.lean), [first visit](../APulso/BrocotRise.lean), [common date](../APulso/LateSupply.lean) | `excess_unbounded` uses a single lower bound for all lists. `late_supply` chooses a time for both tests. |
+| §1.15.7–9 Help received | [Sum](../APulso/PresenceSum.lean), [lists](../APulso/PresenceList.lean), [earlier velocity](../APulso/PresenceEnvelope.lean), [helpers](../APulso/RecentSupply.lean), [history](../APulso/LateSupply.lean) | `Supplied.small` bounds the part of the help covered by either exclusion. `Supplied.helper_history` finds earlier growth outside both. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

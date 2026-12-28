@@ -330,4 +330,18 @@ calculation of what reaches $k$. This operation leaves earlier
 history in the velocity. The sign of the effect and the growth
 of the observer are separate questions.
 
+[§1.15](../paper/A-PULSO.md#115-what-must-shrink-for-the-slope-to-rise)
+separates the work a row gives up from the effect of its presence
+on a particular neighbour. In a [global launch](../APulso/DonorExample.lean)
+the squared slope rises while every helper of a growing row shrinks.
+Can this continue? Write $F$ for the total rate of negative nonlinear
+work taken in absolute value. Discard all rows that have only shrunk
+since a fixed earlier date and any bounded number of exceptions.
+At a finite unforced stop the remaining rate would still admit a
+[continuous lower bound](../APulso/DrawdownTail.lean) with unbounded
+square integral.
+At [common late times](../APulso/LateSupply.lean) many growing rows
+also require many helpers that have grown since that date.
+Does one of these helpers give up work at the same time?
+
 Run `lake build APulso` to check the linked Lean modules.

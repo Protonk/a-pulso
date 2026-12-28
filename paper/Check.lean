@@ -973,6 +973,67 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.Spread.through_input
 #check APulso.Brocot.Spread.through_motion
 
+-- §1.15.1. Two ways to supply a row
+#check APulso.Brocot.drawdown
+#check APulso.Brocot.drawdown_sum
+#check APulso.Brocot.positive_work_sum
+#check APulso.Brocot.donor_signs
+
+-- §1.15.2. A donor whose motion helps the growing row
+#check APulso.Interference.Donor.exampleData
+#check APulso.Interference.Donor.global
+#check APulso.Interference.Donor.gains
+#check APulso.Interference.Donor.work
+#check APulso.Interference.Donor.rising
+#check APulso.Interference.Donor.shrinking_supply
+#check APulso.Interference.Donor.readings
+#check APulso.Interference.Donor.no_overlap
+
+-- §1.15.3. What a unit of work at high frequency can do
+#check APulso.Brocot.wiener_interpolation
+#check APulso.Brocot.nonlinear_slope
+
+-- §1.15.4. A bound by negative work alone
+#check APulso.Brocot.drawdown_bound
+#check APulso.Brocot.drawdown_cont
+#check APulso.Brocot.drawdown_log
+#check APulso.Brocot.drawdown_unbounded
+
+-- §1.15.5. Could the donors have been shrinking all along?
+#check APulso.Brocot.coveredWork
+#check APulso.Brocot.coveredWork_bound
+#check APulso.Brocot.excess
+#check APulso.Brocot.excess_le
+#check APulso.Brocot.excess_unbounded
+#check APulso.Brocot.grew_before
+#check APulso.Brocot.donor_history
+
+-- §1.15.6. Choose one date for both tests
+#check APulso.Brocot.late_rise_below
+#check APulso.Brocot.large_drawdown
+#check APulso.Brocot.late_supply
+
+-- §1.15.7. Sum over the helpers of one recipient
+#check APulso.Brocot.presence_inputs
+#check APulso.Brocot.presence_sum
+#check APulso.Brocot.presence_list
+
+-- §1.15.8. The cost of the earlier velocity
+#check APulso.Brocot.presenceCost
+#check APulso.Brocot.presenceCost_sum
+#check APulso.Brocot.presenceCost_bound
+#check APulso.Brocot.presence_envelope
+#check APulso.Brocot.coveredPresence
+#check APulso.Brocot.coveredPresence_bound
+
+-- §1.15.9. Who has already grown?
+#check APulso.Brocot.Supplied
+#check APulso.Brocot.supplied_outside
+#check APulso.Brocot.Supplied.spread
+#check APulso.Brocot.Supplied.small
+#check APulso.Brocot.Supplied.helper
+#check APulso.Brocot.Supplied.helper_history
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
@@ -989,3 +1050,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Column.coast
 #check Water.column
 #check Water.local_coast
+
+-- §2.4. One worn tile
+-- The pool comparison and isolated reconstruction are in examples/freeboard/scuff.mjs.
+#check Water.Surface.opposed
+#check Water.Surface.opposed_eq
+#check Water.Surface.opposed_equal
+#check Water.Surface.opposed_identifies

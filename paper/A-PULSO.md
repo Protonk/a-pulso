@@ -81,6 +81,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.14 What passes through a growing row?
 
+§1.15 What must shrink for the slope to rise?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -5664,6 +5666,328 @@ Can motion through a growing pair be forced to **raise**
 the rate at another growing pair? By §1.14.4, even deciding
 this sign at one instant can require another calculation.
 
+### 1.15. What must shrink for the slope to rise?
+
+#### 1.15.1. Two ways to supply a row
+
+Can the squared slope rise while **every pair helping a growing
+row is itself shrinking**? At an instant the answer is yes.
+If we ask how long this can go on, we will need to know what
+the shrinking rows were doing earlier.
+
+Use §1.14.1 and write $x_k=|u_k|$. Remember that
+$$
+ w_k=\operatorname{Re}\langle u_k,B_k\rangle,\qquad
+ g_k=w_k-\lambda_k x_k^2=\tfrac12(x_k^2)' .
+$$
+A row can shrink even while receiving positive work. Call it
+a **donor** if $w_k<0$. Then $g_k<0$ too. Write $z_+=\max(z,0)$.
+Measure the total rate given up through interaction by
+$$
+ F=\sum_k(-w_k)_+=\sum_k(w_k)_+ .
+$$
+The equality follows from $\sum_k w_k=0$. Diffusion contributes
+nothing to $F$. We will bound the rise of $Y=\sum_k\lambda_k x_k^2$
+in terms of $F$.
+
+To name a destination we use a different test. Call the pair
+of $k$ a **helper at $q$** if keeping it raises $g_q$, that is,
+$D_{qk}(u)>0$. A donor helps somewhere. Indeed for $w_k<0$,
+$$
+ \sum_q D_{qk}(u)=-2w_k>0,\qquad
+ \sum_q J_{qk}=-2(|B_k|^2-\lambda_k w_k)<0.
+$$
+Keeping the pair helps in sum. The way it is moving lowers the
+rates in sum. Must the loss fall on someone it helps?
+
+#### 1.15.2. A donor whose motion helps the growing row
+
+In the shear of §1.14.2 take $a_1=a_{-1}=32$ and
+$$
+            (c_0,c_1,c_2)=(24i,-8i,-8-8i).
+$$
+All other coefficients vanish apart from conjugates. Use
+$b_j=i^jc_j$, so the input in these coordinates is
+$32(b_{j-1}-b_{j+1})$. At launch the readings are
+$$
+\begin{array}{c|rrr}
+ j &0&1&2\\ \hline
+ b_j&24i&8&8+8i\\
+ w_j&0&-2048&2048\\
+ g_j&-576&-2176&1408
+\end{array}
+$$
+Only the pair of $2$ is growing. Each shear key has gain
+$-1024$. Counting both signs as in §1.14.4 gives
+$$
+ Y'=4(-1024-576-2\cdot2176+5\cdot1408)=4352.
+$$
+Every helper of a growing row is shrinking. Indeed an empty
+pair has no effect by presence, and we exclude the pair under
+observation.
+
+Look at the donor $1$. Its motion in the new coordinates is
+$32(24i-8-8i)-2\cdot8=-272+512i$. In the equations at $0,2$
+the contribution of a step $z$ there is respectively $-32z,32z$.
+Pair with $b_0,b_2$ and take real parts, first with $z=8$,
+then with $z=-272+512i$. This gives
+$$
+\begin{array}{c|rr}
+ q &0&2\\ \hline
+ D_{q1}(u)&0&2048\\
+ J_{q1}&-393216&61440
+\end{array}
+$$
+Conjugates give the same answers. No shear rate depends on
+the vertical velocity. Thus **every** row helped by this
+donor's presence is helped by its motion too. The negative
+total falls elsewhere. This launch lasts forever.
+
+#### 1.15.3. What a unit of work at high frequency can do
+
+In $P=\sum_k\lambda_k w_k$ a small amount of work can count
+a great deal. To compare $P-D$ with $F$ we first estimate
+the input with one derivative. Put $W=W_0(u)=\sum_k x_k$
+and recall $D=\sum_k\lambda_k^2 x_k^2$.
+
+**Choose a cube.** For an integer $n\ge1$ split $W$ into the
+sum on $|k|_\infty\le n$ and the sum outside. By the shell
+bounds of §1.13.7 and Cauchy–Schwarz,
+$$
+ W\le\sqrt{26nY}+\sqrt{26D/n}.
+$$
+On the inside pair $|k|^{-1}$ with $|k|x_k$. On the outside
+pair $|k|^{-2}$ with $\lambda_k x_k$. Omit the zero mode.
+If $Y=0$ the state is zero. Otherwise take
+$n=\lceil\sqrt{D/Y}\rceil$. Since $D\ge Y$, this lies between
+$\sqrt{D/Y}$ and twice that number. Hence
+$$
+ W^2\le52(nY+D/n)\le156\sqrt Y\sqrt D .
+$$
+
+**Put the derivative on the input.** By §1.1.4,
+$$
+ |k||B_k|\le |k|^2\sum_p x_p x_{k-p}
+        \le4\sum_p\lambda_p x_p x_{k-p}.
+$$
+Here $|k|^2\le2(\lambda_p+\lambda_{k-p})$ and exchanging
+$p$ with $k-p$ gives equal sums. Square by Cauchy–Schwarz
+with weights $x_{k-p}$, then sum first in $k$,
+$$
+ \sum_k\lambda_k |B_k|^2
+ \le16W\sum_{k,p}\lambda_p^2 x_p^2 x_{k-p}
+ =16DW^2 .
+$$
+
+#### 1.15.4. A bound by negative work alone
+
+At one key abbreviate $\lambda=\lambda_k$, $w=w_k$,
+$x=x_k$, $z=|B_k|$. For every $\eta>0$ we claim
+$$
+ \lambda w\le
+ \tfrac12\lambda^2 x^2+\eta w_++\frac{\lambda z^2}{2\eta}.
+$$
+If $w\le\lambda x^2/2$ the first term suffices. Otherwise
+$0<w\le xz$ gives $\lambda x\le2z$, so $\lambda w\le2z^2$.
+Use $(\lambda-2\eta)^2\ge0$ to obtain
+$$
+ \lambda w\le\eta w+\frac{\lambda^2 w}{4\eta}
+             \le\eta w+\frac{\lambda z^2}{2\eta}.
+$$
+Sum over all keys. The two estimates in §1.15.3 enter in
+reverse order. First,
+$$
+ P\le D/2+\eta F+8DW^2/\eta .
+$$
+Let $\eta$ decrease to $32W^2$ from above. The last term
+is at most $D/4$ throughout. Thus
+$$
+ \begin{aligned}
+ P-D &\le 32W^2 F-D/4\\
+     &\le 4992\sqrt Y F\sqrt D-D/4\\
+     &\le 4992^2 Y F^2 .
+ \end{aligned}
+$$
+The last line drops the square $(\sqrt D/2-4992\sqrt Y F)^2$.
+
+On each attained closed interval $F$ is continuous. Indeed
+$u$ and $B$ are continuous there in $H^3$ and $H^2$ respectively.
+Their norm bounds give a common multiple of $|k|^{-5}$ for
+$|w_k|$ at every nonzero key. Since $Y'=2(P-D)$, for attained
+$b\le t$,
+$$
+ \log\frac{1+Y(t)}{1+Y(b)}
+ \le 2\cdot4992^2\int_b^t F(s)^2\,ds .
+$$
+If the maximal unforced time $H$ is finite, §1.13.7 makes
+the left side unbounded as we vary $t$ in $[b,H)$.
+
+#### 1.15.5. Could the donors have been shrinking all along?
+
+Suppose the unforced coast from $a$ has a finite endpoint $H$.
+Choose **any** earlier date $0\le b<H$, however late, and
+write $v=u(b)$. Fix $M\ge1$ and a list size $K$. At each
+$s\in[b,H)$ set aside
+$$
+ \{k:x_k(s)\le M|v_k|\}\ \cup\ A,\qquad \#A\le K .
+$$
+The list $A$ can change with the state. The first set includes
+every row that has been shrinking throughout $[b,s]$.
+
+Put $E_0=E(a)$. Since $|B_k|\le2\sqrt{E_0Y}$ by §1.13.9,
+the **absolute work** on the union is at most
+$$
+ B_*\sqrt Y,\qquad
+ B_*=2\sqrt{E_0}\left(MW_0(v)+\sqrt{KE_0}\right).
+$$
+Indeed $|w_k|\le x_k|B_k|$. On the first set sum the bounds
+$M|v_k|$, and on the list use Cauchy–Schwarz.
+
+The remaining donors therefore give up at least
+$R=(F-B_*\sqrt Y)_+$ in total. This one continuous lower bound
+works for every choice of lists. Now
+$$
+ \int_b^t F^2\le2\int_b^t R^2+2B_*^2\int_b^t Y
+ \le 2\int_b^t R^2+B_*^2 E(b).
+$$
+The last step uses $E'=-2Y$. By §1.15.4 even $\int_b^t R^2$
+is unbounded for $t<H$.
+
+Every remaining donor has $x_k(s)>M|v_k|$. Somewhere in
+$[b,s)$ it had $g_k>0$, since $(x_k^2)'=2g_k$. At $s$ it has
+$g_k<0$. The earlier dates of growth can differ. No fixed
+number of exceptions can account for all these reversals.
+
+#### 1.15.6. Choose one date for both tests
+
+Keep $b,M,K$ from §1.15.5 and fix $L\ge1$. For every sufficiently
+large integer $N$ we will find a single attained $s\ge b$ in
+$$
+             [H-1/(2N),\,H-1/N^2)
+$$
+with the following properties. Count signed keys throughout.
+
+* $F(s)>M\sqrt N$. The absolute work on the entire set put
+  aside in §1.15.5 is less than $F(s)/L$, for every list of
+  size at most $K$.
+* More than $N$ growing keys $q$ each have more than $N$
+  helpers $k$ with $x_k(s)>M\sqrt N\,|v_k|$. These helpers
+  have grown since $b$. We do not yet know the sign of
+  $g_k(s)$.
+
+To choose $s$, sharpen §1.13.8. After the low visit $r$ there,
+stop at the **first** time $Y$ reaches $N/16384$. It exists by
+continuity. The rise from $r$ still exceeds $N/32768$ and the
+elapsed time and drop in $E$ can only be smaller. The same
+argument gives, for any fixed $C>0$ and all sufficiently large $N$,
+$$
+           Y(s)<N/16384,\qquad P-D>CN(1+Y(s)).
+$$
+In particular $Y(s)>0$ by §1.15.4. Choose $C$ large enough that
+$\sqrt C/4992>M+LB_*$. Then §1.15.4 gives
+$$
+ F(s)>\sqrt{CN}/4992>(M+LB_*)\sqrt N .
+$$
+As $Y(s)<N$, this proves the first assertion. We will impose
+one further lower bound on $C$ before choosing the date.
+
+#### 1.15.7. Sum over the helpers of one recipient
+
+Fix a row $q$. Up to now we have kept the changed pair fixed
+and summed its effects over observers. This time keep the
+**observer** fixed and vary the pair. We claim
+$$
+                 \sum_k D_{qk}(u)=4w_q .
+$$
+Use the ordered terms $T_{qp}$ of §1.14.5. When the pair of
+$k$ enters the transporting slot the transported indices
+are $q-k,q+k$. When it enters the transported slot they
+are $k,-k$. Thus
+$$
+ D_{qk}(u)=\operatorname{Re}\langle u_q,
+    T_{q,q-k}+T_{q,q+k}+T_{qk}+T_{q,-k}\rangle .
+$$
+For $k=0$ the terms vanish by the zero mean. At $k=\pm q$
+they vanish by the observation in §1.14.1. Each of the four
+index maps permutes the lattice and $\sum_p T_{qp}=B_q$
+absolutely. This proves the claim. Both signs of a helper
+pair are counted.
+
+Recall $C_q=\sum_p y_p^2 x_{q-p}^2$ with $y_p=|p|x_p$.
+For any list $A$ of at most $N$ keys, each of the four
+permutations gives a list of the same size. By §1.14.7,
+$$
+              \sum_{k\in A}|D_{qk}(u)|
+                    \le 4 x_q\sqrt{NC_q}.
+$$
+This list may already depend on $q$. To use the older velocity
+$v$ we need a bound on a set that could be infinite.
+
+#### 1.15.8. The cost of the earlier velocity
+
+Write $z_k=|k||v_k|$, $Z=\sum_k z_k=W_1(v)$. For the current
+velocity $u$ put
+$$
+ U_q=Z\sum_k z_k y_{q-k}^2,\qquad
+                    \sum_q U_q=Z^2Y .
+$$
+The equality follows by summing first in $q$. Whenever both
+input keys are nonzero we have
+$|q|\le |k|+|q-k|\le2|k||q-k|$.
+The zero modes vanish, so weighted Cauchy–Schwarz gives
+$$
+ |q|\sum_k |v_k|x_{q-k}\le 2\sum_k z_k y_{q-k}
+                                  \le 2\sqrt{U_q}.
+$$
+On $x_k\le R|v_k|$ with $R\ge0$, §1.14.7 bounds the absolute
+effect of keeping the pair by
+$$
+       |q|x_q R |v_k|(x_{q-k}+x_{q+k}).
+$$
+Sum and use $|v_{-k}|=|v_k|$ for the second term. Together
+with §1.15.7 this proves, for every $\#A\le N$,
+$$
+ \sum_{k\in A\ \mathrm{or}\ x_k\le R|v_k|}|D_{qk}(u)|
+ \le 4 x_q\big(\sqrt{NC_q}+R\sqrt{U_q}\big).
+$$
+We can now afford a larger comparison than for the donors.
+Take $R=M\sqrt N$.
+
+#### 1.15.9. Who has already grown?
+
+Choose $C$ in §1.15.6 also greater than
+$E_0+4L^2(E_0+M^2 Z^2)$. At the resulting date test each $q$ for
+$$
+         4L^2 N(C_q+M^2 U_q)<\lambda_q g_q .
+$$
+More than $N$ keys pass. Otherwise their total contribution
+to $P-D$ is at most $NE_0Y$ by §1.13.9. On the rest sum
+the left side, using $\sum_q C_q=EY$ and §1.15.8. This gives
+$P-D\le CNY$, a contradiction.
+
+Every passing $q$ also passes §1.14.6. In particular it is growing.
+Fix it and put $V=\sqrt{NC_q}+M\sqrt{NU_q}$. Then
+$$
+ (LV)^2\le 2L^2N(C_q+M^2U_q)<\lambda_q g_q .
+$$
+If $w_q\le x_q LV$, completing the square would give
+$\lambda_q g_q\le (LV)^2/4$. Thus $x_q LV<w_q$.
+
+By §1.15.8 the listed pairs and all pairs with
+$x_k\le M\sqrt N\,|v_k|$ together contribute less than
+$4w_q/L$ in absolute value. Since the signed total is $4w_q$,
+some helper lies outside both sets. This holds for **every**
+list of size $N$, proving the second assertion of §1.15.6.
+
+If every helper of a growing row is shrinking now, these
+helpers too have changed from growth to decline since $b$.
+The argument allows that possibility. It also leaves a
+distinction between the two tests. In §1.14.4 the pair of
+$-2$ helps the pair of $-1$ while itself receiving positive work.
+
+Must any of these growing rows be helped directly by a pair
+that is giving up work in total?
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
@@ -5823,6 +6147,65 @@ two averages again. In the pool, waves and the beads also
 change the current. The two seconds above belong to the saved
 column alone.
 
+### 2.4. One worn tile
+
+The return stroke follows the middle of the pool. At two points
+equally far to either side, should the water be moving equally
+fast in opposite directions along the far wall?
+
+There is a hairline in the glaze on the far wall and a scuff on
+the floor beside it. The wall stays sealed and the floor stays
+level. We model the scuff by letting the two contributions from
+§2.3 decay 10% faster over one square about 5 cm across. The
+change acts at every mixing step.
+
+**Repeat the stroke.** In the console of
+[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+stop the replay at 2.5 seconds. The numbers 17 and 174 pick
+mirror positions on a grid of 192 columns counted from zero.
+Count rows `j` from zero at the far wall.
+
+~~~
+var lab = freeboard.toys
+var run = lab.returnStroke(1.35, 2.5)
+function pair(j) {
+  return [17, 174].map(i => lab.station(i, j, 'x').read(run.pool))
+}
+function sum(j) {
+  var [left, right] = pair(j)
+  return 1000 * (left.surface + right.surface)
+}
+[sum(1), sum(2)]
+~~~
+
+In the row crossing the scuff the two signed readings add to
+$+0.212$ mm/s. One row farther in, **both tiles are ordinary**.
+The sum there is still $+0.008$ mm/s. Water arriving at those
+tiles has changed. With ordinary glaze throughout, both sums
+vanish to rounding precision. Both pools spill 7.591 litres by
+3.5 seconds.
+
+**Keep only the difference in mixing.** Give the second column
+the first one's depth and the opposite velocity at every height.
+Keep its own mixing rate. Let the two saved columns coast alone.
+
+~~~
+var [worn, plain] = pair(1)
+var twin = { h: worn.h, m: -worn.m, s: -worn.s, mixing: plain.mixing }
+function together(t) {
+  return 1000 * (lab.coast(worn, t).surface + lab.coast(twin, t).surface)
+}
+[0, 1, 2].map(together)
+~~~
+
+The three sums in mm/s are $0$, $+0.422$ and $-0.508$. With equal
+rates the sum would always be zero, whatever the starting profile.
+With these two rates each cosine contributes to the mismatch.
+Doubling the wait multiplies each contribution by the sum of
+its two decay factors. That multiplier is smaller for the fast
+cosine. So the exact sums at one and two seconds determine both
+starting amplitudes. Use `run.close()` to return to the pool.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -5865,13 +6248,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
 WebGL 2. The first command below checks the browser formulas
-against the library. With Node 24, the next two repeat the
-stroke and hoop measurements.
+against the library. With Node 24, the others repeat the
+stroke, hoop and worn tile measurements.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
 node examples/freeboard/check.mjs
 node examples/freeboard/hoop.mjs
+node examples/freeboard/scuff.mjs
 ~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
@@ -5907,6 +6291,6 @@ connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.1–3.
+supply the numerical examples in §§2.1–4.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

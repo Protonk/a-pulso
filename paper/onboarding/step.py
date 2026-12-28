@@ -16,7 +16,7 @@ SEQUENCES = {
         "1.10.4", "1.10.5", "1.10.6", "1.10.7",
     ),
     "centre.md": ("1.12.7", "1.12.8"),
-    "pool.md": ("2.1", "2.2", "2.3"),
+    "pool.md": ("2.1", "2.2", "2.3", "2.4"),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
@@ -25,6 +25,7 @@ REVEAL = {
     "2.1": "The first replay gives",
     "2.2": "~~~\nh.free()",
     "2.3": "~~~\n[0, 1, 2].map",
+    "2.4": "In the row crossing the scuff",
 }
 
 

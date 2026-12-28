@@ -703,3 +703,19 @@ this isolated model. Other profiles can have the same averages.
 The numerical replays of the original pool trials are also in
 [check.mjs](../../examples/freeboard/check.mjs) and
 [hoop.mjs](../../examples/freeboard/hoop.mjs).
+
+## §2.4
+
+**Hint.** Label each sum with a pair of locations and a time.
+Which of these change between the first two measurements?
+
+One row in, both tiles are ordinary. Their sum is $+0.008$ mm/s.
+The columns have exchanged water with their neighbours during the
+stroke. Repeat with ordinary glaze everywhere, keeping the stroke
+and the observation time fixed. Both sums vanish to roundoff in
+the [control](../../examples/freeboard/scuff.mjs).
+
+The live sums are from two pairs at one time. The [reconstruction](../../examples/Water/README.md#two-opposite-columns)
+uses one isolated pair at two times. We arranged opposite initial
+profiles, identical fixed depths and two known, different rates.
+An equal initial sum of zero alone would not establish those conditions.

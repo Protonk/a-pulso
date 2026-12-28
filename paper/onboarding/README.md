@@ -13,7 +13,7 @@ proof.
 | [Two windows on a moving thread](windows.md) | 1.9.9–10, after the peak | Decide what two observers can deduce from equally long stretches of the thread. |
 | [Half a movie and one height](history.md) | 1.9.11, then 1.10.1–7 | Change the earlier drive without changing the replay velocity. Choose what to measure to recover the particles. |
 | [Two replies](centre.md) | 1.12.7–8 | Invent tests and change the order in which choices are made. |
-| [At the pool](pool.md) | 2.1–3 | Change the timing of a stroke, release the hoop and try to turn the surface around. |
+| [At the pool](pool.md) | 2.1–4 | Change the timing of a stroke, release the hoop, try to turn the surface around and look for a worn tile. |
 
 ## Take one step
 
@@ -55,7 +55,7 @@ python3 paper/onboarding/step.py 2.1 --question
 At the pause, say what you expect and which observation would change
 your mind. Then make the measurement or read the rest. Continue with
 §2.2 and §2.3 in the same session. Save the red bead sample before
-releasing the hoop.
+releasing the hoop. In §2.4 start a new return stroke.
 
 ## After a first attempt
 

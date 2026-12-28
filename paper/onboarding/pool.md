@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 137](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=137)
+[Read page 145](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=145)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 138](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=138)
+[Read page 146](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=146)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 139](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=139)
+[Read page 147](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=147)
 
 ### A second column
 
@@ -56,3 +56,17 @@ down a second pair of contributions, different from the printed
 pair, with the same initial sum. Will its surface reverse? Does
 your example settle the claim? What would it let you say about
 the live pool at the same date?
+
+## §2.4
+
+Before running the stroke, predict which of the two sums will be
+zero. What would you change in a control run?
+
+[Read page 148](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=148)
+
+### Two ordinary tiles
+
+“The sum is different from zero, so one of these two tiles must
+be worn.” Which measurement tests that inference? Could you use
+the two sums from the moving pool to recover a starting profile
+by the calculation at the end of the page?
