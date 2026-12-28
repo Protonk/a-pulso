@@ -109,16 +109,22 @@ theorem keep_margins (hT : T ≤ 1) (h : p.Margins T) :
   filter_upwards [hold] with w hw t ht
   exact hw ⟨t,ht⟩
 
-theorem keep_seen {t : ℝ} {b : Bool} (ht : 0 ≤ t) (h : p.Sees t b) :
-    ∀ᶠ w in 𝓝 (0:ℂ), (p.edit r w).Sees t b := by
+theorem edit_contact {t : ℝ} (ht : 0 ≤ t) :
+    Continuous (fun w => contact ((p.edit r w).coast t) t (-1)) ∧
+    contact ((p.edit r 0).coast t) t (-1) = contact (p.coast t) t (-1) := by
   let f := fun w => contact ((p.edit r w).coast t) t (-1)
   have eq (w : ℂ) : f w = (star ((p.coast t).val (V 0) 2) * (factor 1 1 2 t *
       (p.z (-1) t + w * (unitEdit r).z (-1) t))).re := by
     rw [← p.edit_path r w _ t ht]
     simp only [f,contact,p.edit_film r w t ht,z,trace_eq,coast]
-  have c : Continuous f := by simp_rw [funext eq]; fun_prop
-  have zero : f 0 = contact (p.coast t) t (-1) := by
-    simp [eq,z,trace_eq,contact,coast]
+  change Continuous f ∧ f 0 = _
+  constructor
+  · simp_rw [funext eq]; fun_prop
+  simp [eq,z,trace_eq,contact,coast]
+
+theorem keep_seen {t : ℝ} {b : Bool} (ht : 0 ≤ t) (h : p.Sees t b) :
+    ∀ᶠ w in 𝓝 (0:ℂ), (p.edit r w).Sees t b := by
+  obtain ⟨c,zero⟩ := p.edit_contact r ht
   unfold Sees at h ⊢
   rw [← zero] at h
   cases b
