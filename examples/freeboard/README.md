@@ -313,10 +313,13 @@ supplies no energy balance for the extended system.
 - **Vertical mixing.** With depth fixed, the two layer averages select a
   first and third cosine. Each [unforced step](../Water/Column.lean)
   damps both modes, with zero velocity at the bed and zero shear at the
-  surface. The effective viscosity sets the slow mode’s rate to 0.09 per
-  second at the resting depth of 1.12 m, retaining the former pool’s decay
-  scale. This is a model parameter. Horizontal smoothing comes from
-  the numerical fluxes.
+  surface. At the resting depth of 1.12 m the slow mode decays at 0.09 per
+  second. In one cell above a scuff in the glaze near the wall, we let
+  both modes decay 10% faster. A hairline on the wall above it is
+  visible in the glaze only. The wall stays sealed and the bed stays
+  level. [Repeat the return stroke](scuff.mjs) with and without the
+  local change in mixing. These rates are model parameters.
+  Horizontal smoothing comes from the numerical fluxes.
 - **Hand.** Intersect the last drawn triangles with a viewing ray, accounting
   for the near walls. Track each contact on a horizontal plane through the
   hit until it leaves the water or pauses. This keeps a passing crest from

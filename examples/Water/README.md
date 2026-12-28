@@ -42,6 +42,28 @@ any two different contrasts (`Water.mean_detects`). This is an exact
 statement for the column. Small differences may disappear in floating
 point.
 
+## Two opposite columns
+
+In §2.4 give two isolated columns the same fixed depth and opposite
+profiles. Over one wait let the slow cosine retain fractions $p,q$
+in the two columns. The fast one retains $p^9,q^9$. With identical
+mixing the surface velocities cancel at every date.
+
+With the worn glaze, $0<p<q<1$. For starting amplitudes $a,b$ in
+the first column put $A=a(p-q)$ and $B=b(p^9-q^9)$. The sums of
+the two surface velocities after one wait and after twice that wait are
+
+$$
+S_1=A+B,\qquad S_2=(p+q)A+(p^9+q^9)B.
+$$
+
+Subtract $(p^9+q^9)S_1$ from $S_2$. The coefficient left on $A$ is
+positive, so this determines $A$, then $B$, then $a,b$.
+[`Water.Surface.opposed_identifies`](Surface.lean) proves uniqueness.
+The [experiment](../freeboard/scuff.mjs) uses the unrounded sums.
+As the rates approach equality the divisions amplify measurement error.
+In the live pool, depth and horizontal transport can change during the wait.
+
 ## What a bead samples
 
 The hand and the hoop use the same blend of the two layers.

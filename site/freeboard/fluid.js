@@ -353,9 +353,26 @@ function sweep(from, to, alongX, ratio) {
   }
 }
 
-// The clock is ν(π/2)² dt / h². Choose the effective viscosity so the
-// slow mode decays at 0.09 / s at rest, as in the original pool.
+// The clock is ν(π/2)² dt / h². On ordinary tiles the slow mode
+// decays at 0.09 / s at the resting depth.
 export const mixing = 0.09 * REST * REST;
+
+// One cell on the standard grid. Keep its footprint in metres when
+// refining. The worn glaze changes the mixing rate without moving the bed.
+const width = L / 192;
+export const scuff = Object.freeze({ x: 17.5 * width, y: 1.5 * width, width });
+const rates = array().fill(mixing);
+for (let j = 0; j < NY; j++) {
+  if (abs((j + 0.5) * DX - scuff.y) >= width / 2) {
+    continue;
+  }
+  for (let i = 0; i < NX; i++) {
+    if (abs((i + 0.5) * DX - scuff.x) < width / 2) {
+      rates[i + NX * j] = 1.1 * mixing;
+    }
+  }
+}
+export const mixingAt = (k) => rates[k];
 
 function maxSpeed(grid, alongX) {
   const h = grid.h, m = alongX ? grid.mx : grid.my, s = alongX ? grid.sx : grid.sy;
@@ -446,7 +463,7 @@ export class Pool {
   mix(dt) {
     const { h, mx, my, sx, sy } = this;
     for (let i = 0; i < size; i++) {
-      const t = clock(mixing, dt, h[i]);
+      const t = clock(mixingAt(i), dt, h[i]);
       const a = slow(t), b = fast(t), c = middle(a, b), d = crossWeight(a, b);
       const x = mx[i], y = my[i];
       mx[i] = meanStep(c, d, x, sx[i]);

@@ -2,7 +2,7 @@
 // take stroke A. Two pairs of fresh contacts differ in ticks 127 and 128.
 // Each entry gives the x,y offsets of a chord midpoint from the station
 // in metres, speed in m/s and heading in radians.
-import { DT, DX, G, mixing, NX, Pool } from './fluid.js';
+import { DT, DX, G, mixingAt, NX, Pool } from './fluid.js';
 import { clock, fast, tilt } from '../motion.js';
 import { fork } from './station.js';
 
@@ -53,7 +53,7 @@ export function matched(quantum = 1e-13) {
       const before = history[tick], now = read(pool);
       history.push(now);
       const gradient = (before[2] - before[1] + now[2] - now[1]) / (4 * DX);
-      r = fast(clock(mixing, DT, now[0])) * (r + tilt * G * DT * gradient);
+      r = fast(clock(mixingAt(n), DT, now[0])) * (r + tilt * G * DT * gradient);
     }
     const meanY = history.at(-1)[6];
     const proposed = r + tilt * meanY;

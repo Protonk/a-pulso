@@ -6,7 +6,7 @@ import {
   G,
   IMPULSE_LIMIT,
   IMPULSE_TAPER,
-  mixing,
+  mixingAt,
   NX,
   NY,
   Pool,
@@ -59,7 +59,7 @@ export function paired({ x = 4.75, endY = 2.625 } = {}) {
     ) {
       throw new RangeError('Paired preparation subdivided, clipped or tapered');
     }
-    r = fast(clock(mixing, DT, meter(pool.h[n]))) * (r + tilt * G * DT * (before + slope()) / 2);
+    r = fast(clock(mixingAt(n), DT, meter(pool.h[n]))) * (r + tilt * G * DT * (before + slope()) / 2);
   }
   const proposed = r + tilt * meter(pool.my[n] / pool.h[n]);
   const test = prepareTouch(pool, proposed, { i, j });

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { fifth } from '../../site/freeboard/toys.js';
 import { Extended } from '../../site/freeboard/fifth.js';
-import { DX, mixing, NX, NY } from '../../site/freeboard/fluid.js';
+import { DX, mixingAt, NX, NY } from '../../site/freeboard/fluid.js';
 import { amplitudes } from '../../site/freeboard/reading.js';
 import { clock } from '../../site/motion.js';
 
@@ -44,7 +44,7 @@ const observer = {
     near(inventory(), before);
     columns.length = 0;
     for (let k = 0; k < p.h.length; k++) {
-      const h = p.h[k], t = clock(mixing, dt, h), q = p.extra[k];
+      const h = p.h[k], t = clock(mixingAt(k), dt, h), q = p.extra[k];
       const { a, b } = amplitudes(p.my[k] / h, p.sy[k] / h);
       columns.push([a * Math.exp(-t), (b + 3 * q) * Math.exp(-9 * t), 5 * q * Math.exp(-25 * t)]);
     }

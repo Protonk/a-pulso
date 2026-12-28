@@ -23,10 +23,19 @@ const hook = registerHooks({
   },
 });
 const { trial, compare, DT, station } = await import('../../site/freeboard/toys.js');
-const { NX, NY, DX } = await import(solver);
+const { NX, NY, DX, mixing, mixingAt, scuff } = await import(solver);
 hook.deregister();
 assert.equal(NX, nx);
 assert.equal(NY, ny);
+let wornCells = 0;
+for (let k = 0; k < NX * NY; k++) {
+  if (mixingAt(k) !== mixing) {
+    wornCells++;
+    assert.ok(Math.abs((k % NX + 0.5) * DX - scuff.x) < scuff.width / 2);
+    assert.ok(Math.abs((Math.floor(k / NX) + 0.5) * DX - scuff.y) < scuff.width / 2);
+  }
+}
+assert.equal(wornCells, scale ** 2);
 
 // Odd factors preserve the original cell centre exactly.
 const probe = station(163.5 * scale - 0.5, 48.5 * scale - 0.5);

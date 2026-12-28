@@ -163,8 +163,10 @@ for n in 1 3 5; do node examples/freeboard/refine.mjs "$n"; done
 ~~~
 
 Each process substitutes two grid constants in memory before loading
-the solver. Odd factors preserve the station's exact location. At the
-same 1/600 s tick, with the original stroke rerun on each grid, the
+the solver. Odd factors preserve the station's exact location. The
+[worn patch](scuff.mjs) keeps its position and area in metres, covering
+1, 9 and 25 cells respectively. At the same 1/600 s tick, with the
+original stroke rerun on each grid, the
 10 cm edit gives these contributions to the mean in mm/s.
 
 | Grid | Mean increments | Contrast increments | Live minus playback |

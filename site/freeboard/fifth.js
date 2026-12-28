@@ -1,7 +1,7 @@
 // A third vertical mode on a private branch. The ordinary pool stores
 // two moments. Here one extra signed coefficient rides the mass flux.
 import { clock, fast, surfaceVelocity } from '../motion.js';
-import { DT, DX, mixing, NX, NY, Pool } from './fluid.js';
+import { DT, DX, mixingAt, NX, NY, Pool } from './fluid.js';
 import { amplitudes, fifthContrast, fifthCurrent, fifthDecay, fifthReflect, fifthShift } from './reading.js';
 
 export class Extended extends Pool {
@@ -19,7 +19,7 @@ export class Extended extends Pool {
       if (!q) {
         continue;
       }
-      const h = this.h[k], t = clock(mixing, dt, h), e5 = fifthDecay(t);
+      const h = this.h[k], t = clock(mixingAt(k), dt, h), e5 = fifthDecay(t);
       const dm = fifthShift(h * q, fast(t), e5);
       this.my[k] += dm;
       this.sy[k] = fifthContrast(this.sy[k], dm);
@@ -92,7 +92,7 @@ export function fifth({ radius = 0.45, push = true, ticks = 60 } = {}) {
     base.step();
     edited.step();
   }
-  const t = clock(mixing, ticks * DT, initial.original.h);
+  const t = clock(mixingAt(k), ticks * DT, initial.original.h);
   const isolated = fifthShift(initial.alternative.q, fast(t), fifthDecay(t));
   return { initial, energyError, isolated, finish: compare(base, edited, k) };
 }

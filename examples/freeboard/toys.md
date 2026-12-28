@@ -167,6 +167,10 @@ fixed and letting just that profile mix gives surface velocities of
 this calculation. The next `wheel.advance` continues from the stopped
 hoop with all eight beads in that same water.
 
+For the [worn tile](scuff.mjs), `toys.station(17, 1, 'x').read(pool)`
+saves the local `mixing` rate as well. `toys.coast` uses the saved rate
+when present and ordinary glaze otherwise.
+
 The two tables ask what happens at the beads and halfway between
 them. `sample(offset)` measures the current along the positive
 direction of rotation at each of these locations. Offset is in bead

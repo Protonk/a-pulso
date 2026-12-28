@@ -1,4 +1,4 @@
-import { DX, G, mixing, NX, NY, Pool } from './fluid.js';
+import { DX, G, mixing, mixingAt, NX, NY, Pool } from './fluid.js';
 import {
   clock,
   crossWeight,
@@ -37,11 +37,11 @@ function finite(x) {
   return x;
 }
 
-function tau(dt, h) {
-  if (finite(h) <= 0 || finite(dt) < 0) {
-    throw new RangeError('Expected positive depth and nonnegative time');
+function tau(dt, h, rate = mixing) {
+  if (finite(h) <= 0 || finite(dt) < 0 || finite(rate) < 0) {
+    throw new RangeError('Expected positive depth and nonnegative time and mixing rate');
   }
-  return finite(clock(mixing, dt, h));
+  return finite(clock(rate, dt, h));
 }
 
 function column(m, s) {
@@ -60,7 +60,7 @@ export function step({ m, s }, t) {
 }
 
 export function coast(sample, seconds) {
-  return step(sample, tau(seconds, sample.h));
+  return step(sample, tau(seconds, sample.h, sample.mixing));
 }
 
 // Events contain signed changes in velocities, never target values. The
@@ -98,6 +98,7 @@ export function station(i = 163, j = 48, axis = 'y') {
     throw new RangeError('Choose the x or y component');
   }
   const k = i + j * NX;
+  const rate = mixingAt(k);
   const mean = 'm' + axis, shear = 's' + axis;
   const stride = axis === 'y' ? NX : 1;
   const coordinate = axis === 'y' ? j : i;
@@ -111,7 +112,7 @@ export function station(i = 163, j = 48, axis = 'y') {
     if (h <= 0) {
       throw new RangeError('No wet column at the station');
     }
-    return { h, ...column(p[mean][k] / h, p[shear][k] / h) };
+    return { h, mixing: rate, ...column(p[mean][k] / h, p[shear][k] / h) };
   }
 
   // Advance this branch. Give each hand and transport increment a zero
@@ -135,7 +136,7 @@ export function station(i = 163, j = 48, axis = 'y') {
         change('transport', p);
       },
       afterSpill(p, seconds) {
-        change('spill', p, tau(seconds, p.h[k]));
+        change('spill', p, tau(seconds, p.h[k], rate));
       },
       afterMix(p) {
         current = read(p);
@@ -147,7 +148,7 @@ export function station(i = 163, j = 48, axis = 'y') {
       // Competing prediction. After initialization this uses heights alone,
       // once per tick, even if the solver needed several substeps.
       const gradient = 0.5 * (before + heightSlope(pool));
-      const dm = -G * dt * gradient, t = tau(dt, current.h);
+      const dm = -G * dt * gradient, t = tau(dt, current.h, rate);
       pressure.push({ kind: 'slope', dm, ds: 0, t });
       predicted = fast(t) * (predicted - tilt * dm);
       error += (predicted - current.r) ** 2;

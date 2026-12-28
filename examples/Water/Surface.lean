@@ -59,6 +59,58 @@ theorem return_iff (m s : ℝ) :
   · rintro ⟨h, v⟩
     exact ⟨h, by nlinarith [mul_lt_mul_of_pos_right root h], by linarith⟩
 
+/-- Start two isolated columns with opposite profiles. Read the sum
+of their signed surface velocities after two different local times. -/
+def opposed (a b t s : ℝ) :=
+  let read (p : ℝ × ℝ) := surfaceVelocity π (√2) p.1 p.2
+  read (step t (Column.moments a b)) + read (step s (Column.moments (-a) (-b)))
+
+theorem opposed_eq (a b : ℝ) {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    opposed a b t s =
+      a * (slow exp t - slow exp s) + b * (fast exp t - fast exp s) := by
+  unfold opposed
+  rw [(column a b t ht).2.2, (column (-a) (-b) s hs).2.2]
+  dsimp only
+  rw [surface_eq, surface_eq, Column.read_profile, Column.read_profile]
+  simp [angle, Fin.sum_univ_three]
+  ring
+
+theorem opposed_equal (a b : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    opposed a b t t = 0 := by simp [opposed_eq a b ht ht]
+
+private theorem twice (a b : ℝ) {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    opposed a b (2*t) (2*s) =
+      a * (slow exp t - slow exp s) * (slow exp t + slow exp s) +
+      b * (fast exp t - fast exp s) * (fast exp t + fast exp s) := by
+  have dbl (r : ℝ) : exp (2*r) = exp r ^ 2 := by rw [two_mul,exp_add,sq]
+  rw [opposed_eq a b (by positivity) (by positivity)]
+  unfold slow fast
+  rw [show -(2*t) = 2*(-t) by ring,show -(2*s) = 2*(-s) by ring,
+    show -9*(2*t) = 2*(-9*t) by ring,show -9*(2*s) = 2*(-9*s) by ring,
+    dbl,dbl,dbl,dbl]
+  ring
+
+/-- The same positive wait and its double identify the two initial
+amplitudes whenever one mixing clock runs faster. Both observations
+start with the same pair of columns and hold the depths fixed. -/
+theorem opposed_identifies {a b c d t s : ℝ} (ht : 0 < t) (hs : 0 < s) (hne : t ≠ s)
+    (first : opposed a b t s = opposed c d t s)
+    (second : opposed a b (2*t) (2*s) = opposed c d (2*t) (2*s)) :
+    a = c ∧ b = d := by
+  rw [opposed_eq a b ht.le hs.le,opposed_eq c d ht.le hs.le] at first
+  rw [twice a b ht.le hs.le,twice c d ht.le hs.le] at second
+  have slow_diff : slow exp t - slow exp s ≠ 0 :=
+    sub_ne_zero.mpr (exp_injective.ne (fun h => hne (by linarith)))
+  have fast_diff : fast exp t - fast exp s ≠ 0 :=
+    sub_ne_zero.mpr (exp_injective.ne (fun h => hne (by linarith)))
+  have gap : 0 < (slow exp t + slow exp s) - (fast exp t + fast exp s) :=
+    sub_pos.mpr (add_lt_add (exp_lt_exp.mpr (by linarith)) (exp_lt_exp.mpr (by linarith)))
+  have ac : a = c := by
+    apply mul_right_cancel₀ (mul_ne_zero slow_diff gap.ne')
+    linear_combination second - (fast exp t + fast exp s) * first
+  rw [ac] at first
+  exact ⟨ac, mul_right_cancel₀ fast_diff (add_left_cancel first)⟩
+
 def fifth : Wave.Mode where
   k := (5,0,0)
   nz := by decide

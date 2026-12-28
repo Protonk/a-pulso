@@ -1,3 +1,5 @@
+import { scuff } from './fluid.js';
+
 export const vertex = `#version 300 es
 layout(location=0) in vec3 position;
 layout(location=1) in vec3 colour;
@@ -88,14 +90,25 @@ vec3 basin(vec3 N){
   bool floorTile=abs(N.z)>.5;
   vec2 uv=floorTile?p.xy:vec2(abs(N.x)>.5?p.y:p.x,level-p.z+.175);
   vec2 st=uv*4.;
+  float hairWidth=max(.005,fwidth(p.x));
   float r=hash(floor(st));
   vec3 tile=vec3(.59,.901,.967)+.045*(r-.5);
   if(!floorTile && st.y>=1. && st.y<2.) tile=vec3(.055,.455,.707)+.07*(r-.5);
   if(floorTile) {
+    // A shallow scuff in the glaze, confined to its mixing cell.
+    vec2 d=(p.xy-vec2(${scuff.x},${scuff.y}))/${scuff.width};
+    float wear=length(vec2(d.x+.36*d.y,1.65*d.y));
+    tile=mix(tile,vec3(.86,.96,.93),.73*(1.-smoothstep(.19,.46,wear)));
     float y=abs(p.y-2.5);
     if((abs(y-1.25)<.094 && abs(p.x-5.)<4.) ||
        (abs(y-1.25)<.5 && abs(abs(p.x-5.)-4.)<.095))
       tile=vec3(.15,.59,.758);
+  } else if(p.y<.001) {
+    // Hairline in the wall glaze above the scuff. The wall stays sealed.
+    float z=p.z-.07;
+    float crack=p.x-${scuff.x}+.32*z-.7*max(z-.038,0.)+.5*max(z-.062,0.);
+    float line=(1.-smoothstep(0.,hairWidth,abs(crack)))*(1.-smoothstep(.065,.09,z));
+    tile*=1.-.32*line*(.005/hairWidth);
   }
   tile=mix(tile,vec3(.37,.706,.811),joint(st,.017)*.77);
   float edge=min(min(p.x,10.-p.x),min(p.y,5.-p.y));
