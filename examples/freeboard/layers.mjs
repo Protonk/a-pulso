@@ -4,10 +4,59 @@ import assert from 'node:assert/strict';
 import { DT, DX, G, NX, NY, Pool } from '../../site/freeboard/fluid.js';
 import { DROP, REST } from '../../site/freeboard/dimensions.js';
 import { Runoff } from '../../site/freeboard/runoff.js';
-import { exchange, flux, surfaceVelocity } from '../../site/motion.js';
+import {
+  exchange,
+  flux,
+  massFlux,
+  middle,
+  normalFlux,
+  shearFlux,
+  surfaceVelocity,
+  tangentFlux,
+  waveSpeed,
+} from '../../site/motion.js';
 
 function near(a, b, tolerance = 1e-12) {
   assert.ok(Math.abs(a - b) < tolerance, `${a} vs ${b}`);
+}
+
+// A pressure shortcut at one wall used to produce motion of order 10⁻¹⁶
+// at some depths. The first nonzero reading is itself an observation.
+for (const depth of [0.11, 1.14, 1.25, 1.3, 1.42]) {
+  const still = new Pool();
+  still.h.fill(depth);
+  for (let i = 0; i < 2; i++) {
+    still.step();
+    for (const grid of [still.stage, still]) {
+      assert.ok(grid.h.every((h) => h === depth));
+      for (const field of [grid.mx, grid.my, grid.sx, grid.sy]) {
+        assert.ok(field.every((v) => v === 0));
+      }
+    }
+  }
+}
+
+// Independently transport two half-depth slabs. The layers can have
+// opposite donors even at zero mean flow.
+for (
+  const [h, H, m, M, s, S] of [
+    [1, 1, 0, 0, 0.7, 0.3],
+    [1.2, 0.8, -0.7, 0.4, -0.4, 0.1],
+    [0.9, 0.9, 0.8, -0.8, -0.5, 0.5],
+  ]
+) {
+  const speed = Math.max(waveSpeed(G, h, m / h, s / h), waveSpeed(G, H, M / H, S / H));
+  const normal = normalFlux(G, speed, h, H, m, M, flux(m, s, m / h, s / h), flux(M, S, M / H, S / H));
+  const shear = shearFlux(speed, m / h, M / H, s, S);
+  for (const sign of [-1, 1]) {
+    const u = (m + sign * s) / h, v = (M + sign * S) / H;
+    const q = (h * u + H * v - speed * (H - h)) / 4;
+    const pressure = G * (h * h + H * H) / 8;
+    const force = pressure + (h * u * u + H * v * v - speed * (H * v - h * u)) / 4;
+    near(2 * q, massFlux(m, M, speed, h, H) + sign * middle(s, S));
+    near(2 * force, normal + sign * shear);
+    near(tangentFlux(2 * q, h, H, 2 * h, -3 * H), q * (q > 0 ? 2 : -3));
+  }
 }
 
 // Reconstruct the layer averages independently, by integrating cos z and

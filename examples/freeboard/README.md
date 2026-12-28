@@ -314,8 +314,9 @@ supplies no energy balance for the extended system.
   zero mean velocity. After a sweep, the thicker layer transfers its
   surplus with its own velocity, restoring equal thickness. This follows
   the layer exchange idea of [Audusse, Bristeau, Perthame and Sainte-Marie](https://numdam.org/item/10.1051/m2an/2010036.pdf).
-  Here the normal flux uses Rusanov dissipation and each mass flux carries
-  the upwind tangential velocity. Sweep order alternates. Ticks last
+  The [face calculations](../Water/README.md#cross-a-face) use Rusanov
+  dissipation in the normal flux and carry the upwind tangential
+  velocity of each layer. Sweep order alternates. Ticks last
   1/120 s with shorter substeps for the directional Courant limit of 0.76.
 - **Vertical mixing.** With depth fixed, the two layer averages select a
   first and third cosine. Each [unforced step](../Water/Column.lean)

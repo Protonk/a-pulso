@@ -9,12 +9,16 @@ import {
   massFlux,
   meanStep,
   middle,
+  normalFlux,
   refill,
+  shearFlux,
   shearStep,
   slow,
   strokeChange,
+  tangentFlux,
   tilt as strokeTilt,
-  transportDepth,
+  transport,
+  waveSpeed,
   work as handWork,
 } from '../motion.js';
 
@@ -277,12 +281,13 @@ function sweep(from, to, alongX, ratio) {
     let k = row * lineStride;
     let h = from.h[k], m = normal[k], s = shear[k];
     let tangentMean = tangent[k], tangentShear = cross[k];
-    let u = m / h, v = s / h, speed = abs(u) + abs(v) + sqrt(G * h);
+    let u = m / h, speed = waveSpeed(G, h, u, s / h);
+    let stress = flux(m, s, u, s / h);
 
-    // Fluxes on the first face. The wall reverses each layer's normal velocity.
+    // Both walls use the interior pressure calculation, even at rest.
     let prevMass = 0, prevContrast = 0, prevTangent = 0, prevCross = 0, prevExtra = 0;
-    let prevNormal = 0.5 * G * h * h + flux(m, s, u, v) - speed * m;
-    let prevShear = 2 * s * u - speed * s;
+    let prevNormal = normalFlux(G, speed, h, h, -m, m, stress, stress);
+    let prevShear = shearFlux(speed, -u, u, -s, s);
 
     for (let i = 0; i < lineLength; i++) {
       const wall = i === lineLength - 1;
@@ -290,36 +295,40 @@ function sweep(from, to, alongX, ratio) {
       const nextH = from.h[next], nextM = wall ? -m : normal[next], nextS = wall ? -s : shear[next];
       const nextTangentMean = tangent[next], nextTangentShear = cross[next];
       const nextU = nextM / nextH, nextV = nextS / nextH;
-      const nextSpeed = abs(nextU) + abs(nextV) + sqrt(G * nextH);
+      const nextSpeed = waveSpeed(G, nextH, nextU, nextV);
+      const nextStress = flux(nextM, nextS, nextU, nextV);
       const faceSpeed = max(speed, nextSpeed);
 
       const mass = massFlux(m, nextM, faceSpeed, h, nextH);
-      const contrast = 0.5 * (s + nextS);
-      const normalFlux = 0.5 * (
-        flux(m, s, u, v) + flux(nextM, nextS, nextU, nextV) +
-        0.5 * G * (h * h + nextH * nextH) - faceSpeed * (nextM - m)
-      );
-      const shearFlux = s * u + nextS * nextU - 0.5 * faceSpeed * (nextS - s);
+      const contrast = middle(s, nextS);
+      const normalFlow = normalFlux(G, faceSpeed, h, nextH, m, nextM, stress, nextStress);
+      const shearFlow = shearFlux(faceSpeed, u, nextU, s, nextS);
 
       // Tangential momentum travels with the donor in each layer.
-      const upperMass = mass + contrast, lowerMass = mass - contrast;
-      const upperDonor = upperMass > 0
-        ? (tangentMean + tangentShear) / h
-        : (nextTangentMean + nextTangentShear) / nextH;
-      const lowerDonor = lowerMass > 0
-        ? (tangentMean - tangentShear) / h
-        : (nextTangentMean - nextTangentShear) / nextH;
-      const upper = 0.5 * upperMass * upperDonor, lower = 0.5 * lowerMass * lowerDonor;
-      const tangentFlux = upper + lower, crossFlux = upper - lower;
+      const upper = tangentFlux(
+        mass + contrast,
+        h,
+        nextH,
+        tangentMean + tangentShear,
+        nextTangentMean + nextTangentShear,
+      );
+      const lower = tangentFlux(
+        mass - contrast,
+        h,
+        nextH,
+        tangentMean - tangentShear,
+        nextTangentMean - nextTangentShear,
+      );
+      const tangentFlow = upper + lower, crossFlow = upper - lower;
 
-      const depth = transportDepth(h, ratio, prevMass, mass);
-      const movedNormal = m + ratio * (prevNormal - normalFlux);
-      const movedTangent = tangentMean + ratio * (prevTangent - tangentFlux);
-      const movedShear = s + ratio * (prevShear - shearFlux);
-      const movedCross = tangentShear + ratio * (prevCross - crossFlux);
+      const depth = transport(h, ratio, prevMass, mass);
+      const movedNormal = transport(m, ratio, prevNormal, normalFlow);
+      const movedTangent = transport(tangentMean, ratio, prevTangent, tangentFlow);
+      const movedShear = transport(s, ratio, prevShear, shearFlow);
+      const movedCross = transport(tangentShear, ratio, prevCross, crossFlow);
 
       // The layer depths are (depth ± excess)/2 before vertical exchange.
-      const excess = ratio * (prevContrast - contrast);
+      const excess = transport(0, ratio, prevContrast, contrast);
       if (!(depth > abs(excess))) {
         throw new Error('Invalid layer depth');
       }
@@ -336,17 +345,17 @@ function sweep(from, to, alongX, ratio) {
 
       prevMass = mass;
       prevContrast = contrast;
-      prevNormal = normalFlux;
-      prevShear = shearFlux;
-      prevTangent = tangentFlux;
-      prevCross = crossFlux;
+      prevNormal = normalFlow;
+      prevShear = shearFlow;
+      prevTangent = tangentFlow;
+      prevCross = crossFlow;
       h = nextH;
       m = nextM;
       s = nextS;
       tangentMean = nextTangentMean;
       tangentShear = nextTangentShear;
       u = nextU;
-      v = nextV;
+      stress = nextStress;
       speed = nextSpeed;
       k += stride;
     }
@@ -379,7 +388,7 @@ function maxSpeed(grid, alongX) {
   let speed = 0;
   // max(|u+v|,|u-v|) = |u| + |v| for the two layer velocities.
   for (let i = 0; i < size; i++) {
-    speed = max(speed, (abs(m[i]) + abs(s[i])) / h[i] + sqrt(G * h[i]));
+    speed = max(speed, waveSpeed(G, h[i], m[i] / h[i], s[i] / h[i]));
   }
   return speed;
 }

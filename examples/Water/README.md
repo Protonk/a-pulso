@@ -42,6 +42,34 @@ any two different contrasts (`Water.mean_detects`). This is an exact
 statement for the column. Small differences may disappear in floating
 point.
 
+## Cross a face
+
+The horizontal step has its own assumptions. Freeboard replaces the
+vertical profile by two half-depth averages and uses a hydrostatic
+pressure. At a face, the two normal velocities are $(m+s)/h$ and
+$(m-s)/h$. [Sweep.lean](Sweep.lean) supplies the wave speed, normal
+momentum flux, shear flux and choice of donor for tangential momentum.
+The two sweeps use the same [conservative update](Touch.lean) for
+depth and all four momentum components.
+
+* `layers` and `momenta` recover the two separate layer fluxes from
+  their sum and difference. `tangent_eq` identifies each donor with
+  the incoming water used by the [arrival test](Arrival.lean).
+* `layers_positive` checks one cell with positive neighbouring depths.
+  When both face speeds times $\Delta t/\Delta x$ are below one,
+  both provisional layers retain positive depth. Each keeps a positive
+  part of its old depth and receives nonnegative contributions from
+  the neighbours. The browser uses a limit of 0.76 and checks the
+  second sweep on the first sweep's output.
+* `mirror` gives zero discharge in each reflected layer. Both walls
+  use the interior pressure expression so a level surface at rest
+  sees identical floating-point pressures on both sides.
+
+These are properties of the discrete equations. The choice of
+numerical diffusion and the approximation by two layers remain
+part of the model. Run `node examples/freeboard/layers.mjs` to check
+the emitted fluxes against two independently transported layers.
+
 ## Two opposite columns
 
 In §2.4 give two isolated columns the same fixed depth and opposite
