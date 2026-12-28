@@ -71,7 +71,11 @@ check the speed report on the whole window, including both endpoints.
 
 ## Can the threshold depend on the test?
 
-After [§1.12.7](centre.md), consider this proposal.
+This is an extension of the [two replies exercise](centre.md).
+On the printed page (10) already gives one threshold for every
+stable test. Here we start with the changed promise. Each test
+gets its own threshold for each error, valid for **all** starting
+states and dates. Consider this proposal.
 
 > Another coast has its own centre and its own threshold.
 > We need an extra assumption to get one threshold for every coast.
@@ -79,8 +83,68 @@ After [§1.12.7](centre.md), consider this proposal.
 Which claim about the proof can you support? Which claim about the
 conclusion can you support? Try to settle the second sentence.
 
-Keep the promise that for each fixed stable test and each positive
-error, its threshold works for **all** starting states and dates.
 Can you recover (10) itself, even for tests chosen after seeing the
 endpoint? You may only use the form of the replies and the distance
 on the state space.
+
+### Two examples to try after your first attempt
+
+Work on a countable set where distinct points are at distance one.
+Both discounts are one. A test takes values in $[0,1]$ and is
+$1$-Lipschitz. At stage $n$ we compare its readings on $x_n,y_n$.
+
+1. All the points are distinct. A test that is one only at $y_7$
+   sees a difference only at stage seven. Find **one** test that
+   sees a difference at every stage. Does the sequence meet the
+   changed promise?
+2. Take distinct $a_1,a_2,\ldots$ and put $x_n=a_n$, $y_n=a_{n+1}$.
+   How far is $y_n$ from $x_n$? From the set of **all** the $x$'s?
+   Keep infinitely many pairs so that distance to the retained
+   $x$'s gives zero on one side and one on the other.
+
+In the second example, which two distances between **different**
+pairs should you check before keeping another pair?
+
+### What does one bad reply force?
+
+Suppose there is no common threshold at error $\varepsilon>0$.
+At stage $n$ choose a failure at acceleration at least $n$, possibly
+with a new state, date and test. Put $\delta=\varepsilon/2$. Discard
+enough stages that the two replies to the constant test one differ
+by less than $\delta$. If one endpoint were missing, how large
+could the error on **any** test be? Compare it with $\varepsilon$.
+
+At one remaining stage write the offending replies as $q\phi(x)$
+and $p\phi(y)$, with $x$ the forced endpoint. Use the distance
+$d(x,y)=\min(1,3X(x-y))$. In this distance the tests are exactly
+the $[0,1]$-valued $1$-Lipschitz functions.
+
+1. If the larger discount is at least $0.4$ and the discounts
+   differ by less than $0.2$, how small can the smaller one be?
+2. Now prove **both** $\min(p,q)>\delta$ and $d(x,y)>\delta$.
+   Check any proposed bound on the reply difference with $x=y$
+   and unequal discounts.
+
+### How can one test keep detecting failures?
+
+Start afresh with pairs $(x_n,y_n)$ satisfying $d(x_n,y_n)>\delta$
+and discounts $p_n,q_n>\delta$. The pairs need not come from the
+same starting state or date.
+
+Keep infinitely many indices so that $d(x_i,y_j)\ge\delta/4$ for
+**all** retained $i,j$. Try an open ball of radius $\delta/4$
+containing infinitely many points from either side. Also handle
+the case where there is no such ball.
+
+Check your ball estimate on $[0,1]$ with ordinary distance.
+Take $\delta=0.5$ and the pairs $(0.4,0.91)$ and $(0.6,0.09)$.
+Both first points lie in the ball about $0.5$. Find the distances
+from $0.91$ to $0.4$, $0.5$ and $0.6$ separately. Which one gives
+the distance to the set of first points?
+
+Let $A$ consist of the retained $x_i$. Try $\psi(z)=\inf_{a\in A}d(z,a)$.
+Check its range and Lipschitz bound as written.
+Give a positive lower bound on
+$|q_j\psi(x_j)-p_j\psi(y_j)|$ independent of $j$.
+Why does this contradict the promise for a single test even if
+you used the whole sequence to define $A$?

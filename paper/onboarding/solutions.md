@@ -179,76 +179,103 @@ $L(\pi-r)=\overline{L(r)}$ would have forced zero there.
 
 ## Can the threshold depend on the test?
 
-**First hint.** If a common threshold failed, could one fixed test
-detect a discrepancy on infinitely many of the offending pairs?
+**First hint.** Bound the error by $\max(p,q)$. Subtract
+$|q-p|$ from that maximum. Which discount have you found?
+For the distance estimate, add and subtract $p\phi(x)$.
 
-**Second hint.** Given pairs at distance at least $\delta$, does
-some open ball of radius $\delta/4$ contain infinitely many endpoints
-from one side? Try both cases.
+**Second hint.** In the ball case draw a path from $x_j$ to $y_j$
+via the centre and **another** retained $x_i$. Which two lengths
+are each below $\delta/4$? Try this with either side in the ball.
 
-**Third hint.** Suppose each such ball meets only finitely many
-pairs. After retaining $j$ pairs, draw balls around both endpoints
-of every retained pair. How many indices has this ruled out? Which
-two cross-distances must you protect when adding the next pair?
+**Third hint.** Suppose no such ball works on either side. After
+keeping $j$ pairs, exclude the open balls around both endpoints
+of each. How many indices can these $2j$ balls rule out?
+Which two cross-distances does this protect?
+
+**Fourth hint.** One reply vanishes. In the other, use the
+discount bound from the first problem and the cross-distance
+bound from the second. What error will this one test detect?
+
+### The two examples
+
+On the discrete space every function into $[0,1]$ is stable.
+In the first example put one on all the $y$'s and zero elsewhere.
+The discrepancy is always one. Checking each single-point test
+missed a fixed test that breaks the promise.
+
+In the second example $d(x_n,y_n)=1$ but $y_n=x_{n+1}$.
+Distance to the whole set of first points gives zero on both
+sides. Keep just the odd indices. The retained first points have
+odd subscripts and their partners have even ones. Now the same
+distance construction separates every retained pair.
+
+### What a large error costs
+
+If (10) fails, choose accelerations tending to infinity with errors
+at least $\varepsilon>0$. The state, date and offending test may
+all vary. Discard a finite prefix so that the error on the constant
+test one is below $\delta=\varepsilon/2$. Both endpoints must exist.
+If either were missing, the constant test would already give the
+largest possible error at that date.
+
+Write the two replies as $q\phi(x)$ and $p\phi(y)$, with $x$ always
+the forced endpoint. Use $d(x,y)=\min(1,3X(x-y))$. Truncation
+preserves the triangle inequality. A stable test is exactly a
+$[0,1]$-valued function that is $1$-Lipschitz for $d$.
+
+In the numerical example the smaller discount exceeds $0.4-0.2=0.2$.
+It can be arbitrarily close to $0.2$. In general both replies lie
+between zero and $\max(p,q)$. The larger discount
+is therefore at least $\varepsilon$. Since $|q-p|<\delta$, even
+the smaller discount exceeds $\delta$. For the offending test,
+$$
+ \varepsilon\le |q\phi(x)-p\phi(y)|
+ \le |q-p|\phi(x)+p|\phi(x)-\phi(y)|
+ \le |q-p|+d(x,y).
+$$
+Thus $d(x,y)>\delta$ as well. Dropping the discount difference
+would fail even at $x=y$ with the constant test one.
 
 ### One test for infinitely many pairs
 
-Use the distance $d(x,y)=\min(1,3X(x-y))$. Truncation preserves
-the triangle inequality. A stable test is exactly a $[0,1]$-valued
-function that is $1$-Lipschitz for $d$.
-
-Take a sequence of pairs $(x_n,y_n)$ with $d(x_n,y_n)\ge\delta>0$.
 Keep infinitely many pairs so that **every** retained $x_i$ is at
 least $\delta/4$ from **every** retained $y_j$.
 
-* If a ball of radius $\delta/4$ contains infinitely many $x_n$,
-  keep those pairs. Their $y_n$ are at least $3\delta/4$ from the
-  centre, so the two sets are at least $\delta/2$ apart. The
-  same reasoning works with the sides exchanged.
-* Otherwise each such ball contains endpoints from only finitely
-  many pairs. Having chosen finitely many pairs, exclude the balls
-  around **both** endpoints of each. Choose a later pair with both
-  endpoints outside the excluded balls. This keeps a later $x_i$
-  away from an earlier $y_j$ as well as the other way around.
+* If an open ball about $z$ of radius $\delta/4$ contains infinitely
+  many $x_i$, keep those pairs. Each partner $y_j$ lies more than
+  $3\delta/4$ from $z$. Every retained $x_i$ is within $\delta/4$
+  of $z$, so $d(x_i,y_j)>\delta/2$. The same argument works if
+  infinitely many $y_j$ lie in one ball.
+* Otherwise each such ball meets only finitely many pairs. Exclude
+  the balls around both endpoints of every pair kept so far.
+  Only finitely many indices are ruled out. Pick a later pair with
+  both endpoints outside the balls. This protects $d(x_i,y_j)$
+  and $d(y_i,x_j)$ for each old $i$ and new $j$, including equality
+  at the boundary.
 
-Set $\psi(z)=\inf_i d(z,x_i)$ over the retained left endpoints.
-The triangle inequality makes this a stable test. It reads zero
-on every retained $x_i$ and at least $\delta/4$ on every retained
-$y_j$. No compactness of the state space was used.
+In the numerical check the partner $0.91$ is $0.51$ from its own
+first point, $0.41$ from the centre and only $0.31$ from $0.6$.
+The bound $3\delta/4=0.375$
+works for the centre. Getting to a different point in the ball
+can cost another radius, leaving $\delta/2=0.25$ guaranteed.
 
-### Why bad replies supply the pairs
-
-If (10) fails, there is an $\varepsilon>0$ and a sequence of
-accelerations tending to infinity with errors at least $\varepsilon$.
-The starting state, date and offending test $\phi$ can all vary.
-Discard a finite prefix so the error for one is below $\varepsilon/2$.
-Now both endpoints must exist. If one were missing, the error on
-any stable test could be at most the error on one.
-
-Write the forced and unforced replies as $q\phi(x)$ and $p\phi(y)$.
-For any stable test $f$, the two quantities
+Set $\psi(z)=\inf_i d(z,x_i)$ over the retained forced endpoints.
+It already takes values in $[0,1]$. Taking the infimum in
+$d(z,x_i)\le d(z,z')+d(z',x_i)$ and swapping $z,z'$ gives the
+Lipschitz bound without any rescaling. On every retained
+pair its replies satisfy
 $$
- |q f(x)-p f(y)|,\qquad p|f(x)-f(y)|
+ q_j\psi(x_j)=0,\qquad p_j\psi(y_j)\ge\delta^2/4 .
 $$
-differ by at most $|q-p|$. Indeed the signed expressions before
-taking absolute values differ by $(q-p)f(x)$. Use this first with
-the offending test. We get $p|\phi(x)-\phi(y)|\ge\varepsilon/2$,
-so both $p$ and $d(x,y)$ are at least $\delta=\varepsilon/2$.
-The bad replies supplied their own discount floor.
+The zero is exact. We already used the discount comparison to get
+the lower bound on $p_j$. Now the threshold for this **one** test
+at error $\delta^2/4$ contradicts the arbitrarily late discrepancies.
+We chose the set from the whole sequence, but use the same set at
+every retained index.
 
-Use the single test $\psi$ just constructed. On infinitely many pairs
-$$
-  \delta^2/4\ \le\ p|\psi(x)-\psi(y)|
-    \ \le\ |q\psi(x)-p\psi(y)|+|q-p|.
-$$
-The right side tends to zero by the two fixed tests $\psi$ and one.
-This contradiction recovers (10). In particular the printed argument
-of §1.12.7 can now choose its test after observing the forced endpoint.
-
-Taking a maximum of finitely many thresholds could never finish
-this proof on its own. The new argument proves existence of a
-common threshold without giving a rate. Uniformity in states and
-dates was part of the promise throughout.
+The finite maximum argument alone could not finish the proof.
+This construction recovers (10) without giving a rate.
+Uniformity in states and dates was part of the promise throughout.
 
 Lean checks [the selection of one test](../../APulso/SeparatedPairs.lean)
 and [the upgrade for forced and unforced replies](../../APulso/UniformTests.lean).

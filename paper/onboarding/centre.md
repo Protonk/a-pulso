@@ -20,8 +20,10 @@ every starting state, date and stable test.
 
 ### What would you ask?
 
-Suppose each stable test has its own threshold for each error.
-Above that threshold the estimate holds for every state and date.
+Change the order of choice in (10) for this exercise. Which choice
+could you make **after** fixing the acceleration on the printed page?
+Now give each stable test its own threshold for each error. Above
+that threshold the estimate still holds for every state and date.
 
 Fix one unforced coast with discount $p\ge\eta>0$ at its date.
 Before choosing the acceleration, which endpoint can you name?
