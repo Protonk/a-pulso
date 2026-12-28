@@ -20,7 +20,7 @@ A group ends at the third step or a section boundary, whichever
 comes first. The word counts include formulas. Split a dense group
 or join two steps when a calculation needs both.
 
-For a first pass, give two readers each of the eight routes below.
+For a first pass, give two readers each of the ten routes below.
 Run as many pairs at once as you can follow individually. Start a
 new session with **no inherited conversation** for each reader.
 Ask them to work with the excerpts alone, without files, search or
@@ -37,14 +37,16 @@ Supply a requested earlier passage separately and record its number.
 | --- | --- | --- |
 | Opening | §§1.1.1–2 | We can measure velocity at just one point. Can two fields agree there and give different fresh readings? Exhibit them. |
 | Coast | §§1.2.4–6 | Allow a second kick to differ. After the [two-kick question](further.md#which-run-reached-the-kick), keep the third kick for an independent attempt. |
-| Fixed dates | §§1.6.4–5 | The edit moves to the horizon. Which waiting time estimate would you still need? What is known at the cut? |
+| Fixed dates | §§1.6.4–5 | Let the prescribed edit date approach $H$ from below as the width grows. Does the construction still defeat a fixed positive accuracy? What changes at equality? |
 | Playback | §§1.11.1, 1.11.3–5 | Reverse the shear alone. Which of the outgoing signal and the first returning contribution changes sign? Trace the two factors. |
 | Threshold | §§1.12.7–8 | After §1.12.7 pass on the [proposal about all coasts](further.md#can-the-threshold-depend-on-the-test). Keep the two hints separate. Try §1.12.8 unaided. |
 | Rise | §§1.13.7–9 | Move the test to $H-2/N^2$. Can you still force a lower bound proportional to $N$? Choose the integer in the restart test. |
 | Removal | §§1.20.1–5 | Keep only the two outer readings and sum them. Which evidence for the middle survives if the readings are weighted by squared frequency? |
-| Timing | §§1.20.6–9 | A reader chooses the scales last, but each must lie below a known envelope. Does this change which tolerances work? |
+| Timing | §§1.20.6–10 | Which observer can identify the launch, one who sees the initial rate of an outer vertical row or one who sees the entire horizontal shear? Give the launch data from §1.20.1. |
+| Disc | §§1.20.11–15 | Restart at $t-R/2$ instead of $t-R$. How must you change the restrictions on $R$? Which parts of the proof still work? |
+| Zeros | §§1.20.16–17 | A reader chooses the scales last, but each must lie below a known envelope chosen first. Does this change which tolerances work? |
 
-The routes sample the proof. Keep a list of untouched ranges from
+These routes sample the proof. Keep a list of untouched ranges from
 `--chunks` and a separate list of disputed inferences. On the next
 pass include one of each. A reader who has seen the answer to a
 neighbouring question can help test a transfer. Use a fresh reader
@@ -55,7 +57,10 @@ for a first encounter.
 The host has the repository. If the session inherits project guidance,
 record any overlap. The root guidance already distinguishes arrival
 from switch-off. For example, prepare a private note for the first
-stop, then send the next two outputs separately.
+stop, then send the next two outputs separately. Ask the reader
+to name any assumption or earlier result they need before going
+further. If you have just supplied that result, mark where it
+entered the argument.
 
 ~~~sh
 python3 paper/onboarding/step.py 1.13.7 --record rise-a
@@ -96,6 +101,33 @@ a proposal to check. Leave its status open. If a proposed proof
 fails, ask separately whether the conclusion fails. Ask the second
 reader for a different example or an independent repair. Keep the
 author's own revision distinct from the second reader's reasoning.
+
+### What to listen for in the changed cases
+
+Keep these notes with the host. An alternative argument can be as
+informative as the one below.
+
+* **Opening.** Translate a nonzero shear so that it vanishes at
+  the sampling point. Compare it with rest using §1.1.2.
+* **Fixed dates.** For each width the construction applies to
+  the new interior date. The displayed accuracy is bounded below
+  by $R^2 e^{-4H}/100000$. At the horizon the edited state is
+  known exactly. There is no final interval left in which to
+  complete the construction.
+* **Playback.** The outgoing coefficient rate contains one factor
+  of $A$. Returning to $K$ uses the shear again, giving $A^2$.
+* **Rise.** For large $N$ try the restart test with
+  $\lfloor N/2\rfloor$. The guaranteed duration must cover $2/N^2$.
+* **Removal and timing.** The two outer gains add to $-600$
+  in either launch. With weights $1,5$ the sums are $1400$ and
+  $-6600$. Either outer gain alone distinguishes the launches.
+  Even all the horizontal coefficients in §1.20.10 fail.
+* **Disc.** The target is now $R/2$ units after the restart.
+  Require $R/2<t$, $3R/2<T-t$ and $2R\le\eta^2$. The target only
+  needs to lie inside the diameter.
+* **Zeros.** Use the upper envelope itself for the scales.
+  Decreasing any scale can only remove keys from $Z_\delta$.
+  The date is still fixed.
 
 ### Where to pause again
 
@@ -150,6 +182,16 @@ encounters.
 
 Keep the `--record` notes locally. The revision and digest identify
 the reading. Save the actual questions and any extra text you sent.
+When comparing a pair, separate three moments.
+
+* Before help, which inference could each reader justify?
+* After a challenge, which step did they repair themselves?
+* In the changed case, what could they now do without prompting?
+
+If a reader never needed a particular idea, leave its status open.
+A request for an omitted definition is evidence about the excerpt.
+Once supplied, ask for the inference again and record the difference.
+
 Group the notes by inference. Quote the strongest evidence on each
 side, including a reader who succeeded where another stalled.
 Distinguish a missing prerequisite, an unsupported inference, a

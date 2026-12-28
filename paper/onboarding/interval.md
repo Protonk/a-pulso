@@ -70,3 +70,22 @@ What if the observer may also choose arbitrary finite scales
 after hearing the tolerance? State a condition under which that
 freedom defeats your bound. Would real analyticity alone remove
 that difficulty?
+
+## §1.20.10
+
+The launches from §1.20.1 have the same horizontal shear
+$20e_x\cos y$. The vertical field has coefficients $c_j e_z$
+at $(1,j,0)$, with $(c_0,c_1,c_2)=(10i,10\sigma,-10i)$ and
+$\sigma=\pm1$. Include the conjugates. At launch
+$P=8000\sigma$. For any output $k$, each advection term contains
+$k\cdot u_p$ since $p\cdot u_p=0$.
+
+[Read page 223](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=223)
+
+### Widen the recording
+
+You may now record every coefficient at $(0,m,0)$ for all time,
+and its entire nonlinear input. Can you tell which launch makes
+the deletion of the horizontal pair lower production at time
+zero? Which feature of the launches makes the enlarged experiment
+behave this way? How long does the sign comparison last?

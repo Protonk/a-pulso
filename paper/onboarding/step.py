@@ -23,7 +23,9 @@ SEQUENCES = {
     "rise.md": ("1.13.7", "1.13.8", "1.13.9"),
     "contact.md": ("1.19.15", "1.19.16"),
     "removal.md": ("1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5"),
-    "interval.md": ("1.20.6", "1.20.7", "1.20.8", "1.20.9"),
+    "interval.md": ("1.20.6", "1.20.7", "1.20.8", "1.20.9", "1.20.10"),
+    "disc.md": ("1.20.11", "1.20.12", "1.20.13", "1.20.14", "1.20.15"),
+    "zeros.md": ("1.20.16", "1.20.17"),
     "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
@@ -175,7 +177,10 @@ def check(pages):
         raise ValueError("A step appears in more than one sequence.")
     if set(REVEAL) != {key for key in pages if key.startswith("2.")}:
         raise ValueError("Check the pool prediction stops.")
+    index = (HERE / "README.md").read_text(encoding="utf-8")
     for name, steps in [*SEQUENCES.items(), ("answers.md", tuple(GUIDE))]:
+        if f"]({name})" not in index:
+            raise ValueError(f"Missing link to {name} in README.md")
         text = (HERE / name).read_text(encoding="utf-8")
         if re.findall(r"^## §(.*)$", text, re.M) != list(steps):
             raise ValueError(f"Check the steps and their order in {name}")
@@ -194,7 +199,8 @@ def check(pages):
             hint(step)
             if step in REVEAL:
                 passage(step, "pause", pages)
-    print(f"Checked {len(GUIDE)} exercises, links and hints.")
+    print(f"Checked {len(GUIDE) - len(REVEAL)} proof exercises and "
+          f"{len(REVEAL)} pool experiments, including links and hints.")
 
 
 def main():

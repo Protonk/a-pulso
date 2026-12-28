@@ -749,7 +749,9 @@ smallest of the ten radii and use an open interval of that radius.
 The example tests the inference from continuity and avoidance of
 boundaries. A common interval for infinitely many rows needs
 another argument. These scalar functions are model readings,
-with no assertion that a coast realises them.
+with no assertion that a coast realises them. Revisit this
+after §1.20.16. For the coast, analyticity gives the entire
+interval $(0,H)$ for every zero at the selected date.
 
 ## §1.20.8
 
@@ -761,10 +763,13 @@ witness has nonzero amplitude, hence nonzero key, and its opposite
 has the same amplitude history and deletion reading. This certifies
 ten signed keys. The theorem supplies the same $b,s$ for every
 list. Each pair has a growth date before $s$, possibly different
-from another pair's. Zero work at $s$ is a further hypothesis.
-For a finite collection satisfying it, the intervals about $s$
-can be intersected to give a common interval of shrinking with
-positive redistribution.
+from another pair's. As far as §1.20.8 goes, zero work at $s$
+is an additional hypothesis. Were it to hold for a finite
+collection, intersecting their intervals would give a common
+interval of shrinking with positive redistribution.
+
+After §1.20.16, ask again. None of these witnesses can have
+zero work at this particular $s$. Each grew earlier.
 
 ## §1.20.9
 
@@ -782,10 +787,124 @@ hence for every subset by nonnegativity.
 
 If the remaining absolute sum is at least $6P/(2L)$, choose
 $c_k=|w_k|/\delta$ after hearing $\delta>0$ and take the whole
-remaining set. Every key passes. Under the proposed analyticity
-assumption no key would be set aside, so at this positive-production
-date the absolute sum would be at least $6P$. Analyticity would
-still leave this freedom to rescale.
+remaining set. Every key passes. The analyticity proposed here
+and proved in §1.20.16 leaves no key to set aside, so at this
+positive-production date the absolute sum is at least $6P$.
+Analyticity still leaves this freedom to rescale.
+
+## §1.20.10
+
+**Hint.** Evaluate $(0,m,0)\cdot u_p$ before summing anything.
+
+The flow has zero $y$ component, so the factor vanishes for
+every input and every $m$. All these rows evolve by heat from
+the same initial coefficients. They give identical records.
+Deleting the horizontal shear leaves zero production in both
+coasts. The signed drop in the positive launch is $8000$ and
+in the negative launch it is $-8000$. Continuity preserves
+both signs for some common positive time. Neither the duration
+nor an ordering forever follows from that argument. See the
+[two shear histories](../../APulso/WindWork.lean).
+
+## §1.20.11
+
+**Hint.** Compare the supremum of the sum with the sum of the
+individual suprema. When does each pulse peak?
+
+The largest simultaneous sum is $1$, attained at the peak of
+the first pulse. Only one pulse is nonzero at a time. A common
+bound must have entry at least $1/n$ for every $n$, so its
+sum diverges. These are scalar test signals. For the coast the
+$H^2$ bound on the nonlinear input provides $|k|^{-2}$ and
+integrating the heat factor provides another $|k|^{-2}$.
+This gives [a summable bound](../../APulso/TimeCoast.lean)
+even after taking a supremum in time separately for each key.
+
+## §1.20.12
+
+**Hint.** How can you make the integrand constant along the ray?
+
+Take a unit vector $e$ and
+$f_k(s)=|k|e^{i(1-s)\tau |k|^2}e$. The exponentials cancel,
+so the integral including its prefactor has length $\tau|k|$.
+At $z=i\tau$ the inequality $|z|^2<2R\Re z$ is impossible.
+This defeats the estimate for arbitrary inputs on that ray.
+For a fluid example one would have to obtain the chosen inputs
+from the coupled convolution along a solution. No such
+realisation has been shown.
+
+## §1.20.13
+
+**Hint.** Evaluate $m+\eta p^2$ at $p=2m$.
+
+The value is at most $m+4\eta m^2\le2m$. The nonnegative
+bounds therefore still increase to a summable sequence by
+the [majorant argument](../../APulso/TimeMajorant.lean).
+This iteration takes place on scalar sequences. It imposes
+no monotonicity on the complex velocities, and a bounded
+sequence need not converge. We still need to control differences
+between the velocity iterates.
+
+## §1.20.14
+
+**Hint.** Keep $z$ fixed inside the disc. What is $z f(sz)$?
+
+It is $1/s$. The truncated expression is $\log(1/\theta)$ and
+has no finite limit. Existence of a primitive only supplies
+the difference at two interior points. For the function
+on the page, boundedness controls the missing piece uniformly
+by $2RC_k\theta$. The [ray calculation](../../APulso/TimeContinuationStep.lean)
+uses this bound before taking the limit.
+
+## §1.20.15
+
+**Hint.** Track the factor $2\eta\sum M_p$. In $z$ coordinates,
+what date is the centre of the disc?
+
+At $1/4$ the bound gives at most $1$, which does not ensure
+contraction. At $1/5$ it gives at most $4/5$, which suffices
+for both geometric limits. This comparison does not show
+divergence at $1/4$.
+
+With $b=t$ the date corresponds to $z=0$, a boundary point.
+Use $b=t-R$ with $R$ chosen after the prefix bound and small
+enough to keep $[t-R,t+R]$ inside the prefix. The date then
+corresponds to $z=R$. The given coast satisfies the same real
+integral equation, so the contraction drives the discrepancy
+from this particular coast to zero. Compare the [two uses of
+the estimate](../../APulso/TimeContinuation.lean).
+
+## §1.20.16
+
+**Hint.** Give each rational date its own linear function.
+For the launch reading, compare the work with the gain at zero.
+
+Let $f_q(t)=t-q$ for rational $q\in(0,H)$. Each zero is
+isolated for its own function. The union is countable and
+dense. Every subinterval has both exceptional and ordinary
+dates. This tests the inference from countability alone.
+
+The launch reading gives $w_k(0)\ge g_k(0)>0$. If work
+vanished on an interior interval it would vanish throughout
+$(0,H)$ by analyticity. Continuity of work at zero rules
+this out. No analytic extension through launch is needed.
+See [zeros of the work](../../APulso/WorkZeros.lean).
+
+## §1.20.17
+
+**Hint.** Suppose there were only $N$ successful keys and
+put exactly those keys on the list. In a separate trial take
+$c_k=|w_k(s)|/\delta$.
+
+The bound holds for every list at the chosen tolerance, so
+the proposed list still leaves a witness outside. There must
+be at least $N+1$ signed keys meeting the three conditions.
+Different keys may have grown at different dates. The scales
+in the hint admit every key into $Z_\delta$ for the announced
+$\delta>0$, defeating this test if that choice is allowed.
+The [joint estimate](../../APulso/VisibleWork.lean) gives
+a tolerance after choosing one date and the scales. It gives
+no common positive lower bound on tolerances at later dates.
 
 ## §2.1
 

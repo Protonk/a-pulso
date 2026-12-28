@@ -16,7 +16,9 @@ proof.
 | [A rise before the horizon](rise.md) | 1.13.7–9 | Restart at a date of your choice and count the rows needed for a rapid rise. |
 | [Four still readings](contact.md) | 1.19.15–16 | Test the effect of a row that starts empty. |
 | [What did the missing pair contribute?](removal.md) | 1.20.1–5 | Compare the effects of erasing a pair once and erasing several in succession. |
-| [One date and many rows](interval.md) | 1.20.6–9 | Try to hide an appreciable part of the rise in rows with very little work. |
+| [One date and many rows](interval.md) | 1.20.6–10 | Try to hide an appreciable part of the rise in rows with very little work. |
+| [A disc at one date](disc.md) | 1.20.11–15 | Try a ray on the imaginary axis and change the size of the time step. |
+| [A date with no accidental zeros](zeros.md) | 1.20.16–17 | Test what isolated zeros say about an interval. Let an observer see the tolerance before excluding rows. |
 | [At the pool](pool.md) | 2.1–7 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current and a moving probe. |
 
 ## Take one step
