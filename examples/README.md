@@ -124,3 +124,7 @@ Run `python3 -B examples/three_at_31.py --empty` and repeat without
 `--empty`. [One record](one_record.md) explains why the two occupied
 alternatives in the first experiment part in opposite directions
 from the same empty centre.
+
+[One velocity increment for everyone](one_record.md#one-velocity-increment-for-everyone)
+compares keeping each label's record with requiring all six launches
+to share a single record. Run `python3 -B examples/common_kick.py`.

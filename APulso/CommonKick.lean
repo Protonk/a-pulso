@@ -25,7 +25,7 @@ theorem commonKick_iff (w u v : LaunchData m) :
 
 def kickTurn (w : LaunchData m) (t : ℝ) : LaunchData m := fun j => t * Complex.I * w j
 
-private theorem perp {x y : ℂ} (hx : x ≠ 0) (h : bracket x y = 0) :
+theorem perp_multiple {x y : ℂ} (hx : x ≠ 0) (h : bracket x y = 0) :
     ∃ t : ℝ, y = t * Complex.I * x := by
   simp [bracket,Complex.mul_re] at h
   by_cases a : x.re = 0
@@ -49,7 +49,7 @@ theorem cross_iff_residual (hw : w (front 0) ≠ 0) :
   · intro h
     have z := congrFun (congrFun h 0) (front 0)
     simp [cross,bracket,Complex.mul_re] at z
-    obtain ⟨t,ht⟩ := perp (y := d (front 0)) hw (by simp [bracket,Complex.mul_re]; linarith)
+    obtain ⟨t,ht⟩ := perp_multiple (y := d (front 0)) hw (by simp [bracket,Complex.mul_re]; linarith)
     let e := d - kickTurn w t
     have he : cross w e = 0 := by simp [e,rot,h]
     have zero : e (front 0) = 0 := by simp [e,kickTurn,ht]
@@ -57,8 +57,8 @@ theorem cross_iff_residual (hw : w (front 0) ≠ 0) :
       simpa [cross,zero,bracket] using congrFun (congrFun he 0) j
     refine ⟨t,e,(sub_add_cancel _ _).symm,zero,orth,?_⟩
     intro i j
-    obtain ⟨a,ha⟩ := perp hw (orth (front i))
-    obtain ⟨b,hb⟩ := perp hw (orth j)
+    obtain ⟨a,ha⟩ := perp_multiple hw (orth (front i))
+    obtain ⟨b,hb⟩ := perp_multiple hw (orth j)
     have diag := congrFun (congrFun he i) (front i)
     have pair := congrFun (congrFun he i) j
     change bracket _ _ + bracket _ _ = 0 at diag pair
@@ -86,7 +86,7 @@ theorem cross_iff_turn (hw : w (front 0) ≠ 0) (i : Fin (m+1))
   · rintro ⟨t,e,rfl,_,orth,h⟩
     have zero : e = 0 := by
       funext j
-      obtain ⟨a,ha⟩ := perp hw (orth j)
+      obtain ⟨a,ha⟩ := perp_multiple hw (orth j)
       have p := (h i j).1
       rw [ha] at p
       have z : a * bracket (w (front i)) (Complex.I * w (front 0)) = 0 := by

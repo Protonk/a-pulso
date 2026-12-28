@@ -481,3 +481,58 @@ linearly independent. This explains why a lower bound on ranks
 in that span alone cannot force independence of all six rows.
 The example makes no claim that the differences belong to
 $\ker H_{31}$.
+
+## One velocity increment for everyone
+
+Run `python3 -B examples/common_kick.py` with the standard library.
+The exchange above gives the same change of table at each label.
+Here we also require the same change of velocity. Keep the wind
+fixed. In the coordinates of §1.19.18, every addition of a list $w$
+is a physical increment. Undo the rotations and restore the conjugate
+coefficients to recover it.
+
+**Keep each label's record.** Take one of the empty and unit pairs
+$u,v$ certified by [the two boxes](empty_centre.py) at width five.
+The script reruns the certificates. Set $w=v-u$ and compare
+$$
+             u+t\,i w \quad\longrightarrow\quad u+t\,i w+w .
+$$
+For every real $t$ the table changes by $P(v)-P(u)$. The mixed
+product of $w$ with $i w$ vanishes entry by entry after symmetrizing.
+Thus the 37 readings at each label survive. Reading 38 changes by
+the same nonzero amount at every label. Either sign is possible,
+using different certified pairs. Centre squares change from $t^2$
+to $1+t^2$.
+
+The script uses existence of the pairs, without rounding their
+coefficients. The [family construction](../APulso/KickFamily.lean)
+and the [passage to all future comparisons](../APulso/KickWitness.lean)
+are in Lean. Even observing every pairwise difference forever cannot
+lower the [38-reading threshold](eleven_rows.md) for deciding whether
+the centre at label zero was empty. Other labels can have different
+records.
+
+**Keep one record for all six launches.** Use the four real rows
+from [the preceding construction](placements.py), in order. Each
+row alone gives ten zeros and a positive eleventh reading. Rescale
+each by the positive square root of the ratio of the first row's
+eleventh reading to its own. Call the resulting real rows $P,Q,R,S$.
+Only rational factors enter their product tables.
+
+For $Z=Q,R,S$ add the real increment $P-Q$ to $Q+iZ$, obtaining
+$P+iZ$. Real and imaginary parts contribute separately to every
+table. Each table therefore gives the same eleven readings. All
+three centres change from empty to unit. Reading twelve takes six
+distinct values, and the table shift is independent of $Z$. The
+script checks these statements over the rationals.
+
+How long can such agreement last? Three distinct starting tables
+on one record, with a single kick preserving their table differences
+and that record, [force a nonzero invisible table of rank at most
+two](../APulso/SharedKick.lean) if the kick changes a centre square.
+The [28-reading test](#two-earlier-rank-tests) rules this out.
+Thus the longest shared record has length **at least 11 and at most
+27** at width five under these conditions. The length bounds use
+finite computations outside Lean. The upper bound assumes preservation
+of table differences, a sufficient condition for preserving the
+comparisons.

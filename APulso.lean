@@ -47,6 +47,8 @@ import APulso.Immediate
 import APulso.IndependentOrders
 import APulso.InfiniteMoment
 import APulso.KickFamily
+import APulso.KickRank
+import APulso.KickWitness
 import APulso.LateClock
 import APulso.LateDomain
 import APulso.LateDonors
@@ -94,6 +96,7 @@ import APulso.ReversalExample
 import APulso.ScaleBounds
 import APulso.ScheduleBudget
 import APulso.SharedCorner
+import APulso.SharedKick
 import APulso.ShearAccuracy
 import APulso.ShearRelay
 import APulso.ShearSigns
