@@ -104,8 +104,10 @@ cost to avoid direct help on the way to a finite stop.
 §1.17 leaves a little motion in that row. Try turning the two
 outer coefficients in §1.17.4. The recipient grows in either case.
 In §1.17.5 follow its entire velocity, then ask whether any donor
-is helping it. The last step distinguishes paying for a change
-of a given size from paying for its sign.
+is helping it. In §1.17.9 choose three answers, yes, no, yes.
+How many launches do you need to see those answers in order?
+Follow §1.17.10 from the last date to the first. In §1.17.11
+the necessary condition for losing help applies to any coast.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -244,6 +246,8 @@ claims with their formal statements still requires reading both.
 | §1.17.1–2 At balance | [Two derivatives](../APulso/RecipientRate.lean), [input lengths](../APulso/BalancedRecipient.lean), [interval](../APulso/RecipientWindow.lean) | Compare `direct_at_balance` with `direct_in_window`. The latter allows both initial readings to be negative. |
 | §1.17.3–5 A moving recipient | [Donors](../APulso/ShearCentre.lean), [launch](../APulso/HelpBalance.lean), [reflection](../APulso/CentreTrace.lean), [edits](../APulso/CentreProfile.lean) | `InWind.only_left` tests all donors at the centre. `Profile.outer_pair` in [HelpCost](../APulso/HelpCost.lean) gives the second derivative. `same_centre` gives equality of velocities at every date. |
 | §1.17.6–8 A sign at any finite order | [Derivatives](../APulso/HelpOrders.lean), [next pair](../APulso/HelpEdge.lean), [phase](../APulso/HelpChoice.lean), [cost](../APulso/HelpCost.lean) | Use `Profile.fixed_centre` with `vary_norm` for the same initial magnitudes. In `small` the order and weights precede the scale, which precedes the sign. |
+| §1.17.9–10 One coast for each list | [Dependence](../APulso/HelpPath.lean), [gap](../APulso/HelpGap.lean), [interval](../APulso/HelpSigns.lean), [preparation](../APulso/HelpPhase.lean), [one earlier date](../APulso/HelpTurn.lean), [all the dates](../APulso/HelpDates.lean) | In `Profile.common_dates` choose the number of dates, then read the quantifiers. `Record` keeps the signs of work and the erasure gap throughout the interval. |
+| §1.17.11 Losing help | [Last visit](../APulso/LastLevel.lean), [necessary condition](../APulso/HelpLoss.lean), [crossing](../APulso/HelpDates.lean) | `loss_of_help` works on any attained unforced interval. `Record.between` uses it in the shear. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

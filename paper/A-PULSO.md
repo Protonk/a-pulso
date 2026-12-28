@@ -6437,7 +6437,7 @@ $$
  D(t)=\operatorname{Re}\big(\overline{c_0(t)}
                    (-i e^{-t}c_{-1}(t))\big)>0 .
 $$
-The two factors already give $D'(0)=8\alpha^2-8\alpha^2=0$.
+At launch the two factors give $D'(0)=8\alpha^2-8\alpha^2=0$.
 The left neighbour is giving something up all the while.
 
 Set $c_{-3}=\alpha z$, $c_3=-\alpha z$ at launch and leave
@@ -6593,9 +6593,125 @@ either answer. In this experiment the gap $\Delta=12s^2$
 shrinks too. This is why taking $s$ small does not recover
 the conclusion for an empty recipient in §1.16.4.
 
-We chose the order before the scale. If the recipient's
-history and a bound on the weighted sum are both fixed
-first, how many orders can still be kept at zero?
+#### 1.17.9. Can one donor keep changing sides?
+
+So far we have compared the openings of different coasts.
+Ask a question repeatedly **during one coast**. Is any
+donor helping row 0 now?
+
+**Common dates.** Choose the number $N\ge1$ of observations.
+We can choose a reference launch supported on $|j|\le N+2$ and a
+time $T>0$. Now specify how little each initial coefficient
+may move, $\eta>0$, and how early to look, $\delta>0$.
+There are dates
+$$
+             0<t_1<\cdots<t_N<\min(\delta,T)
+$$
+at which **every list of $N$ yes or no answers** occurs.
+For each list we choose one launch. There are no further
+interventions. All these launches satisfy the following.
+
+- Each vertical coefficient starts within $\eta$ of its
+  reference value, with exactly the same length.
+- At every date $t\ge0$, row 0 has precisely the velocity it
+  has in the five-row launch of §1.17.3 with $\alpha=1$.
+  It grows on $(0,T]$.
+- Throughout $[0,T]$ we have
+  $w_{-1}<-2$, $w_1>11$ and $\Delta>6$.
+- At a yes the left neighbour helps. At a no it hinders.
+  By §1.17.4 no other donor can help this row.
+
+**Prepare the reference.** Start with those five rows.
+In order $m=2,\ldots,N+1$ use §1.17.7 with $n=m$ and
+$r=0$ at each new pair of reflected indices $-(m+1),m+1$.
+The effect vanishes through order $N+1$. Each such pair
+has opposite coefficients, and
+$$
+                 z_m=(-i)^{m+1}c_{-(m+1)}(0)
+$$
+has positive imaginary part since $R>|b|$ at that step.
+By §1.17.3 and continuity choose $0<T<1$ giving the stated
+growth and the three strict inequalities for this reference.
+
+#### 1.17.10. Choose the last date first
+
+Use the prepared pairs in reverse order, starting at
+$m=N+1$. At each step the effect still vanishes through
+order $m$. Write $z_m=x+iy$. Move it along its circle to
+$$
+           x+s+i\sqrt{y^2-2xs-s^2}.
+$$
+Keep the reflected coefficient opposite. Since $y>0$,
+either sign of $s$ is available arbitrarily close to the
+current launch. By §1.17.6 the effect now has derivative
+$s$ at order $m$, with all lower orders zero. It has the
+sign of $s$ at all sufficiently small positive times.
+
+**What survives a small turn?** The central velocity and
+hence its gain stay fixed. For a change $w,-w$ at a single
+pair the new vertical coefficients have the form
+$c_j(t)+w e_j(t)$. Here $e$ starts with $1,-1$ there and
+zero elsewhere in the vertical field, with the same shear. Indeed the difference
+from this formula solves the row equation with zero initial
+data. Apply the estimate of §1.17.5 directly to that
+difference, taking $M$ large enough to bound the three
+motions with their multipliers on $[0,T]$.
+
+Thus the neighbouring work rates and $\Delta$ are jointly
+continuous in time and the turn. For the gap use
+$B=-ie^{-t}(c_{-1}+c_1)$ and $B^-=-ie^{-t}c_1$ at every
+date. By compactness the three strict inequalities persist
+on $[0,T]$ for sufficiently small turns. We can also keep
+the coefficient tolerance and all strict signs at dates
+already chosen.
+
+**Add one earlier date.** For each list already obtained
+make both choices of sign, preserving its later readings.
+There are only finitely many resulting launches. Choose
+one positive date early enough for all their new signs,
+earlier than $\min(\delta,T)$ and every previous date.
+This doubles the lists on the same dates. Finishing with
+$m=2$ proves §1.17.9.
+
+#### 1.17.11. What must change when help is lost?
+
+Take alternating answers in §1.17.9. Between each two
+successive readings there is a date with $D=0$, by
+continuity. The recipient is occupied since $g>0$.
+Its left neighbour is giving up work. Erasing its pair
+still shortens the nonlinear input to row 0. Yet at that
+date no donor helps this growing row.
+
+**A necessary condition on any coast.** Return to the
+notation of §1.17.1. If $D(t_1)>0$ and $D(t_2)<0$ at
+attained dates $t_1<t_2$, then somewhere strictly between
+them
+$$
+        D=0,\qquad
+        2[v,C']\le -\Delta-|C|^2 .
+$$
+Indeed take the last zero on $[t_1,t_2]$. It exists by
+continuity. All sufficiently short right differences
+there are negative, so $D'\le0$. At this zero
+§1.17.1 and §1.17.2 give
+$$
+       2D'=2V=\Delta+|C|^2+2[v,C'] .
+$$
+This proves the inequality. In §1.17.9 each passage from
+yes to no therefore contains a zero with $[v,C']<-3$.
+The turn can be arbitrarily small. The change of the
+input along the resulting coast must still have this
+much projection against the velocity already there.
+
+The number of observations was finite and chosen first.
+The reference magnitudes and $T$ may depend on that
+number. Keep the central history in §1.17.9 and impose
+a common upper bound on
+$$
+                      \sum_j (1+j^2)^{5/2}|c_j(0)|.
+$$
+Can the number of passages from help to hindrance in one
+coast still be arbitrarily large?
 
 ## 2. Freeboard
 

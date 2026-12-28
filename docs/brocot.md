@@ -384,7 +384,20 @@ whether *any* donor helps it. Fix a finite order. At that order
 with all launch magnitudes fixed. The lower derivatives of help
 vanish. The [cost](../APulso/HelpCost.lean) of either sign in the
 vertical field can be arbitrarily small if the central velocity
-can shrink too. What if we fix that velocity history and a bound
-on the weighted sum before choosing the order?
+can shrink too.
+
+[Common dates](../APulso/HelpDates.lean) carry this comparison
+inside a single coast. Fix a finite number of dates. One reference
+launch and one interval suffice. Specify how close to that launch
+to stay and how early to look. Choose the dates. Every list of
+answers to “does any donor help row 0?” is now possible, each in
+a single coast with the same central velocity and initial row
+magnitudes. Even the [erasure gap](../APulso/HelpGap.lean) stays
+above six throughout the interval. [Losing help](../APulso/HelpLoss.lean)
+requires a sufficiently negative pairing of the recipient with
+the rate of change of the removed input.
+
+What if we fix the central history and a common bound on the
+weighted initial sum before choosing the number of turns?
 
 Run `lake build APulso` to check the linked Lean modules.

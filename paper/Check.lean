@@ -1143,6 +1143,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.17.5. What the recipient cannot see
 #check APulso.Slice.Chain.paired
+#check APulso.Slice.Chain.control
 #check APulso.Slice.Chain.warning
 #check APulso.Slice.Chain.zero_centre
 #check APulso.Interference.Cosine.same_centre
@@ -1171,6 +1172,34 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.scale_order
 #check APulso.Interference.Cosine.Profile.vary_size
 #check APulso.Interference.Cosine.Profile.small
+
+-- §1.17.9. Can one donor keep changing sides?
+#check APulso.Interference.Cosine.Profile.Ready
+#check APulso.Interference.Cosine.Profile.prepare
+#check APulso.Interference.Cosine.Profile.Margins
+#check APulso.Interference.Cosine.Profile.initial_window
+#check APulso.Interference.Cosine.Profile.Close
+#check APulso.Interference.Cosine.Profile.Record
+#check APulso.Interference.Cosine.Profile.common_dates
+
+-- §1.17.10. Choose the last date first
+#check APulso.Interference.Cosine.Profile.Ready.adjust_order
+#check APulso.Interference.Cosine.Profile.Ready.adjust_norm
+#check APulso.Slice.Chain.zero_rows
+#check APulso.Interference.Cosine.Profile.edit_path
+#check APulso.Interference.Cosine.Profile.edit_gain
+#check APulso.Interference.Cosine.InWind.work_at
+#check APulso.Interference.Cosine.InWind.gap
+#check APulso.Interference.Cosine.Profile.keep_margins
+#check APulso.Interference.Cosine.Profile.keep_seen
+#check APulso.Interference.Cosine.Profile.Ready.turn_one
+#check APulso.Interference.Cosine.Profile.Ready.dates
+#check APulso.Interference.Cosine.Profile.Record.answer
+
+-- §1.17.11. What must change when help is lost?
+#check APulso.Brocot.last_level
+#check APulso.Brocot.loss_of_help
+#check APulso.Interference.Cosine.Profile.Record.between
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
