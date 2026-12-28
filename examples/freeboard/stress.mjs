@@ -116,6 +116,15 @@ near(pulse.right, pulse.predicted);
 assert.ok(pulse.afterMixing > 0);
 console.log('One refit after the collision', pulse);
 
+const reflected = stress.once('reflected');
+near(reflected.fitError, 0);
+for (const key of ['predicted', 'left', 'middle', 'right']) {
+  near(reflected[key], pulse[key]);
+}
+near(reflected.afterMixing, -pulse.afterMixing);
+assert.throws(() => stress.once('backward'), RangeError);
+console.log('One refit in the reflected collision', reflected);
+
 for (const [delay, divisor] of [[0.75, 1], [1.35, 1], [1.75, 1], [1.35, 2], [1.35, 4]]) {
   const run = stress.returnStroke(delay, divisor);
   for (const r of [run.slabs, run.profile]) {

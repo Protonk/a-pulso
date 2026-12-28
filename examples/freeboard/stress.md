@@ -150,13 +150,23 @@ fluxes by $\delta/2$. The fluxes cancel at the middle and enter its
 neighbours with opposite signs. [Stress.refit](../Water/Stress.lean)
 gives this identity with each face speed held fixed through the edit.
 
-| Edited minus untouched (m²/s) | Left | Middle | Right |
-|---|---:|---:|---:|
-| After transport | −0.00004689 | 0 to rounding | +0.00004689 |
+For `stress.once('reflected')` exchange the starting columns and
+reverse every velocity. Run the untouched and edited strips again.
+Each entry below is edited minus untouched in m²/s, rounded to eight
+decimal places. The last column is a later reading of the middle.
 
-After the following viscous step the middle itself differs by
-+0.00001109 m²/s. Its vertical distribution already differed. Mixing
-acts within the column, so this change requires no return from a neighbour.
+| Preparation | Left | Middle | Right | Middle after mixing |
+|---|---:|---:|---:|---:|
+| Original | −0.00004689 | 0 | +0.00004689 | +0.00001109 |
+| Reflected | −0.00004689 | 0 | +0.00004689 | −0.00001109 |
+
+The changes after transport are $(-d,0,d)$ with
+$d=\Delta t\,\delta/(2\Delta y)$. Reflection exchanges the outside
+entries and reverses their signs, leaving the triple unchanged.
+Weighting by position and summing over cell widths gives
+$2(\Delta y)^2 d$ in either case. The middle's vertical distribution
+already differs from the untouched one. Mixing acts within the
+column, so the later difference requires no return from a neighbour.
 
 ## Return to the pool
 

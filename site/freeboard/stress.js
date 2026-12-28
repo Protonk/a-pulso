@@ -109,10 +109,15 @@ export function stress() {
 
 // Refit the middle once after the first wait. Read all three columns
 // after the very next transport, before the second wait.
-stress.once = function () {
+stress.once = function (view = 'original') {
+  if (view !== 'original' && view !== 'reflected') {
+    throw new RangeError('Use original or reflected for the collision');
+  }
   const { fitted } = preparations();
-  const keep = strip(128, fitted, dt, 2, { common });
-  const edit = strip(128, fitted, dt, 2, { common, refit: 'once' });
+  const reverse = ({ a, b, c }) => ({ a: -a, b: -b, c: -c });
+  const start = view === 'reflected' ? { left: reverse(fitted.right), right: reverse(fitted.left) } : fitted;
+  const keep = strip(128, start, dt, 2, { common });
+  const edit = strip(128, start, dt, 2, { common, refit: 'once' });
   const gap = (key) => edit.history[1][key] - keep.history[1][key];
   return {
     fitError: edit.fitError,

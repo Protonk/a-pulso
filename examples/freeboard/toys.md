@@ -129,6 +129,7 @@ console.table(hit.halfway.runs.map(({ n, fixed, local }) => ({
   n, common: fixed.history[0].transport, local: local.history[0].transport
 })))
 stress.once()
+stress.once('reflected')
 console.table(stress.widths())
 console.table(stress.turns())
 stress.returnStroke(1.35)
@@ -140,7 +141,11 @@ stress.returnStroke(1.35)
 [collision notes](stress.md) explain how changing the numerical speed
 can turn the middle reading around.
 
-`once()` refits only the middle after one step. `widths()` splits
+`once()` refits only the middle after one step. In the reflected
+collision, the two incoming columns trade places and every velocity
+reverses. Which of the changes survives the reflection?
+
+`widths()` splits
 each horizontal block into smaller cells and measures the original
 middle block. `turns()` records first positive samples. Pass 2 or 4
 to shorten the tick by that factor. `returnStroke(delay, divisor)`
