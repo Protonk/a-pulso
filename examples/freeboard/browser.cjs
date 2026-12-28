@@ -124,6 +124,9 @@ async function check() {
       const outside = home.runoff.count > 0 && h.pool.runoff.count === home.runoff.count &&
         h.pool.runoff.volume.buffer !== home.runoff.volume.buffer;
       h.advance(0.3);
+      const parked = state(), trial = t.arrival(11), row = trial.history[11];
+      const arrival = t.current === h && trial.pool !== h.pool && state() === parked &&
+        row.leftX < 0 && row.left === 0 && row.right > 0 && trial.history[12].left < 0;
       const m = t.show(t.fork());
       const stale = !h.close() && !h.advance(0.1) && t.current === m;
       const inert = document.querySelector('canvas').inert;
@@ -170,6 +173,7 @@ async function check() {
       again.close();
       return {
         outside,
+        arrival,
         inert,
         stale,
         restored,

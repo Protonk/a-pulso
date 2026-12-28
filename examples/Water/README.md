@@ -193,6 +193,13 @@ use the same solver as the player. [Mirror.lean](Mirror.lean) gives an
 exact criterion for a control and a bound for a mismatch. The hypothesis
 in `SharedTicks` concerns the local update on each accepted tick.
 
+[A current beside three stations](../freeboard/toys.md#how-long-can-a-cell-stay-still-beside-a-current)
+can move a cell along one axis while the other component stays zero.
+In [Arrival.lean](Arrival.lean), `one_face_iff` treats a resting cell
+with one active face in the final sweep and no spill. If both layers
+of its neighbour move transversely, both transverse momenta stay zero
+after exchange and mixing exactly when neither layer flows in.
+
 Ordinary play uses `refill` and `landing` from [Spill.lean](Spill.lean).
 `after_spill` relates the surviving layer contrast to the departing
 water. `recover` carries that relation through the mixing step.
@@ -223,6 +230,7 @@ node examples/freeboard/touch.mjs
 node examples/freeboard/paired.mjs
 node examples/freeboard/spill.mjs
 node examples/freeboard/fifth.mjs
+node examples/freeboard/arrival.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the

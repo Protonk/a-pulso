@@ -114,6 +114,47 @@ snapshot replaces the live pool.
 normal fluxes on each side. Run `node examples/freeboard/decision.mjs`
 to put each assignment into the solver and find the cancellation.
 
+## How long can a cell stay still beside a current?
+
+In row 47 both layers of columns 64 through 127 start at 0.4 m/s
+along x. All other water is still and level. There is no hand input.
+Watch three cells one row over. Each call runs a fresh pool off screen
+and leaves the displayed pool and any open toy alone.
+
+~~~js
+const run = freeboard.toys.arrival()
+console.table(run.history.slice(-3))
+console.table(freeboard.toys.arrival(11).history.slice(-3))
+~~~
+
+The distance `d` counts columns to the first still cell beyond either
+end of the current. It ranges from 1 to 31 and defaults to 12.
+In row 48, `left`, `right` and `middle` give the depth-mean y velocities
+at columns `63 + d`, `128 - d` and 95. The x velocities at the left
+station and its moving neighbour in row 47 are `leftX` and `neighbour`.
+All velocities are in m/s. The history runs from launch to tick
+`d + 1` at 120 ticks per second. `run.pool` holds the last state.
+
+Each cell carries depth and the mean and contrast momenta along
+both axes. Before either end reaches a column, the two layers carry
+no water across rows there and the pressure terms balance. The
+current mixes locally. Each x sweep can bring a change one column
+closer from each end. At distance 12 both stations stay exactly at
+rest through tick 11, then move in opposite y directions.
+
+At distance 11 the left station changes depth and moves along x on
+tick 11. Both layers still have zero y velocity. This tick sweeps y
+first. In the x sweep, water crosses the outer face of each station
+to the left in both layers. The left station sends its own water.
+The right station receives its neighbour's transverse motion.
+
+Run `node examples/freeboard/arrival.mjs` to check the shrinking
+band of uniform columns through both sweeps, spill and mixing.
+It also checks that each tick takes one accepted pair of sweeps.
+[The one-face test](../Water/Arrival.lean) gives the condition for
+both transverse momenta to stay zero through exchange and mixing.
+The tick counts belong to this grid.
+
 ## Move a detector past two bends
 
 This optical experiment borrows the display and parks the pool. An

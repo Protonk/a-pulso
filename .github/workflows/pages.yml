@@ -44,6 +44,7 @@ jobs:
           node examples/freeboard/scuff.mjs
           node examples/freeboard/bends.mjs
           node examples/freeboard/decision.mjs
+          node examples/freeboard/arrival.mjs
       - name: Include the paper from the same revision
         run: |
           mkdir site/paper
