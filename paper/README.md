@@ -6,7 +6,13 @@ The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the proofs about switching off a force, §2 for the
 [Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool,
 or §3 for practical verification and replication. The sources
-are in §4. The abstract and methodology remain TBD.
+are in §4.
+
+The abstract sets the target for the paper. The current proofs give
+conditions for continuation and necessary conditions for a finite
+stop. General global existence and regularity for forced and unforced
+data remain to be proved here. The methodology and the discussion of
+recent announcements also remain to be written.
 
 The first page of §1 is a map. Each subsequent page contains one
 proof step or two consecutive steps best read together. The PDF bookmarks
@@ -120,9 +126,12 @@ obstruction at launch read §§1.19.4–6. For the obstruction at late
 dates follow the term with a fixed sign in §1.19.10. Then compare
 the two things we may hold fixed in §§1.19.12–13. The three-row calculation
 in §§1.19.15–17 tests which readings a single launch can supply.
-§§1.19.18–20 follow the products into the future. The separate
-[nine-row experiment](../examples/nine_rows.md) tests a particular
-observation count with rational arithmetic outside the kernel.
+§§1.19.18–20 follow the products into the future. In §§1.19.21–23,
+try to distinguish a unit centre from an empty centre. Why should
+one such test say anything about the other rows? The separate
+[nine-row](../examples/nine_rows.md) and
+[eleven-row](../examples/eleven_rows.md) calculations test particular
+observation counts outside the kernel.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -283,6 +292,8 @@ claims with their formal statements still requires reading both.
 | §1.19.17 Four readings | [Line and unrestricted launches](../APulso/FourReadings.lean) | Compare `ThreeRows.minimum` with `ThreeRows.larger`. The condition on the two central inputs leaves the marked neighbour free. |
 | §§1.19.18–19 One table from one launch | [Coordinates](../APulso/LaunchProducts.lean), [difference test](../APulso/ProductRecovery.lean) | `Products.ambiguous_iff` is exact. `Products.Separates` is sufficient for recovery and a uniform bound on product errors. |
 | §1.19.20 Two dates | [Products on the coast](../APulso/ProductHistory.lean) | `Products.history` uses the table twice. `Products.three_history` starts with the five readings alone. |
+| §§1.19.21–22 Empty and occupied | [Mix two launches](../APulso/AbsentProduct.lean) | `Products.centre_bound_iff` keeps the same constant for the whole table. For equal readings only, compare `Products.zero_iff_square` and `Products.test_profiles`. |
+| §1.19.23 Four rows | [Reconstruct the difference](../APulso/FourProductRows.lean) | `Products.kept_unique` requires an invertible principal block. `Products.kept_count` counts the retained entries. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

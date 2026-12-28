@@ -2,7 +2,7 @@
 
 Adam (adam@adampunk.com)
 
-**Abstract.** TBD
+**Abstract.** We prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Section 1 contains the statement of the problem and its proof. Section 2 describes our mathematical library and experimental apparatus. Section 3 describes our methods and gives instructions for replicating the work. Recently announced results for the forced equations and other related work are discussed in Section 4.
 
 > “Back and forth. Back and forth. Tidal wave!”\
 > \- Calvin, experimenting on boundary conditions.\
@@ -7761,9 +7761,139 @@ The wind stays the same. Every vertical row reverses
 at every date by the scaling argument of §1.19.13.
 All the products stay fixed.
 
-Can we pass the test of §1.19.19 with
-fewer readings than formal table entries at
-every sufficiently large width?
+#### 1.19.21. Compare an empty centre with a unit centre
+
+Can the readings tell whether the initial centre is
+zero? Ask this over **all** launches of width at most
+$m$ in the fixed wind. If they can, they also determine
+the exact size of that centre.
+
+Write $u=(S,W)$ for the list in §1.19.18 and $d(u)=H_N P(u)$.
+Choose a complex linear function $L$ of the list.
+For the centre take $L(u)=S_0$. Given two launches
+$u,v$, put $a=L(u)$, $b=L(v)$, $\delta=|a|^2-|b|^2$ and
+$$
+       U=\overline a u-\overline b v,\qquad V=a v-b u .
+$$
+These too are launches. We have $L(U)=\delta$ and
+$L(V)=0$. Expand the real products in the two tables.
+For example the coefficient of $\overline{u_i}v_j$
+inside the real part is $-a\overline b$ in both.
+The mixed terms cancel, leaving
+$$
+            P(U)-P(V)=\delta\bigl(P(u)-P(v)\bigr).
+$$
+The same identity holds for the readings by linearity.
+When $\delta\ne0$, divide both new lists by $\delta$.
+Now $L$ gives one and zero, and both differences are
+the old differences divided by $\delta$. Thus a failure
+to recover $|L|^2$ gives equal readings with one side
+empty. The common list of readings may have changed.
+
+**A bound for the whole table.** Fix $L(u)=S_0$.
+Suppose some $\eta>0$ satisfies, for all pairs with
+$L(u)=1$ and $L(v)=0$,
+$$
+        \eta\|P(u)-P(v)\|\le\|d(u)-d(v)\|.
+$$
+Then this holds for **every pair with the same constant**.
+For unequal centre sizes the preceding division
+rescales both norms by the same positive factor.
+For equal nonzero sizes multiply $u$ by $1+t$.
+If both centres are zero give the first centre the
+value $t$ instead. In either case use the estimate
+for $t>0$ and let $t$ decrease to zero. Both sides
+are continuous in the lists.
+
+The other entries must be free in the unit comparison.
+Division by a small $\delta$ can make them large.
+
+#### 1.19.22. What can a zero tell us without a bound?
+
+The limit in §1.19.21 used an estimate on unequal
+readings. If we can only test pairs with **equal**
+readings, which zeros suffice to recover the table?
+
+Let $X_j$ run over the entries of $(S,W)$. For every
+$i,j$ take in turn
+$$
+                   L=X_j,\qquad L=X_j+S_i.
+$$
+Apply the following test to all pairs with $d(u)=d(v)$.
+$$
+          L(v)=0 \quad\Longrightarrow\quad [S_i(u),L(u)]=0 .
+$$
+We only ask for the real product to vanish. For example,
+when all the $S_i$ vanish, the table contains no information
+about the sizes of the $W_j$.
+
+**These tests are equivalent to recovery of the table.**
+One direction follows because the product in the test
+is an entry or a sum of entries. For the other, suppose
+a test passes. On any pair with equal readings,
+either the two values of $|L|^2$ agree or the two
+values of $[S_i,L]$ agree. Indeed, if the squares
+differ, use $U,V$ of §1.19.21. The product vanishes on
+$V$ by construction and on $U$ by the test. Its
+original difference must vanish since $\delta\ne0$.
+
+First take $X_j=S_i$ and $L=X_j$. The alternatives
+coincide, so $|S_i|^2$ agrees. Now suppose some entry
+$[S_i,X_j]$ differs. Adding $|S_i|^2$ preserves the
+difference. The alternatives for the two tests therefore
+give agreement of both $|X_j|^2$ and $|X_j+S_i|^2$.
+This is impossible since
+$$
+   |X_j+S_i|^2-|X_j|^2-|S_i|^2=2[S_i,X_j].
+$$
+Hence all the products agree, including the comparisons
+at two dates in §1.19.20.
+
+#### 1.19.23. Why count in eights?
+
+Two more launch rows, one on either side of the centre,
+add one sum and one left entry. How many more numbers
+does it take to describe a **difference** of two tables?
+
+Let $K$ be such a difference at width $m\ge4$.
+Choose four distinct indices $I$ in the first block.
+Suppose the square $A=K_{I,I}$ is invertible.
+Keep just the four rows in $I$. Write $b_j$ for
+the column of four numbers retained at index $j$.
+
+**The four rows give every entry.** Take any row $i$
+and any column $j$. Adjoin them to $A$. By symmetry
+in the first block the row we adjoin begins with
+$b_i^{\mathsf T}$. By §1.19.19,
+$$
+  0=\det\begin{pmatrix}
+       A & b_j\\ b_i^{\mathsf T}&K_{ij}
+     \end{pmatrix}
+    =\det A\,\bigl(K_{ij}-b_i^{\mathsf T}A^{-1}b_j\bigr).
+$$
+For the last equality subtract the combination
+$b_i^{\mathsf T}A^{-1}$ of the first four rows from
+the last row. Thus the missing entry is
+$b_i^{\mathsf T}A^{-1}b_j$.
+
+The upper triangle of $A$ gives ten numbers.
+Each of the other $2m+1-4$ columns contributes four.
+For these chosen indices the list has length
+$$
+                  10+4(2m+1-4)=8m-2.
+$$
+Widening the launch adds two columns to this list.
+At width five we get 38 numbers. The full table
+has 51 entries after allowing for symmetry.
+
+This count gives us a question. We have assumed
+an invertible square. Even when one exists, the
+observations are prescribed derivatives of a single
+effect. We cannot ask for the four rows.
+
+Do the first $8m-2$ readings suffice for a positive
+uniform bound in §1.19.21 at every $m\ge4$,
+including when no such square exists?
 
 ## 2. Freeboard
 

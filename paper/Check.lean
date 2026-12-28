@@ -1401,6 +1401,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.future
 #check APulso.Interference.Cosine.Profile.Products.three_history
 
+-- §1.19.21. Compare an empty centre with a unit centre
+#check APulso.Interference.Cosine.Profile.Products.actual
+#check APulso.Interference.Cosine.Profile.Products.mix
+#check APulso.Interference.Cosine.Profile.Products.mix_distance
+#check APulso.Interference.Cosine.Profile.Products.extinguish
+#check APulso.Interference.Cosine.Profile.Products.gap
+#check APulso.Interference.Cosine.Profile.Products.zero_iff_square
+#check APulso.Interference.Cosine.Profile.Products.zero_bound_iff
+#check APulso.Interference.Cosine.Profile.Products.normalize
+#check APulso.Interference.Cosine.Profile.Products.unit_witness
+#check APulso.Interference.Cosine.Profile.Products.unit_bound_iff
+#check APulso.Interference.Cosine.Profile.Products.centre_bound_iff
+
+-- §1.19.22. What can a zero tell us without a bound?
+#check APulso.Interference.Cosine.Profile.Products.Detects
+#check APulso.Interference.Cosine.Profile.Products.Detects.alternative
+#check APulso.Interference.Cosine.Profile.Products.AbsenceTest
+#check APulso.Interference.Cosine.Profile.Products.absence_iff
+#check APulso.Interference.Cosine.Profile.Products.test_profiles
+
+-- §1.19.23. Why count in eights?
+#check APulso.Interference.Cosine.Profile.Products.rebuild
+#check APulso.Interference.Cosine.Profile.Products.four_unique
+#check APulso.Interference.Cosine.Profile.Products.kept_unique
+#check APulso.Interference.Cosine.Profile.Products.kept_count
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

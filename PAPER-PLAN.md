@@ -4,7 +4,8 @@ The [reading draft](paper/A-PULSO.pdf) has three independent starting
 points. Keep §0 to the organization and the page rule. §1 contains
 the Navier–Stokes problem and proof, §2 a walk through Freeboard,
 §3 methodology and practical replication, and §4 the sources. The
-abstract and methodology remain TBD. This plan and the
+abstract states the goal. The general regularity proof, methodology
+and discussion of recent announcements remain to be written. This plan and the
 [proof guide](paper/README.md) stay outside the article.
 
 ## Where to turn the page
