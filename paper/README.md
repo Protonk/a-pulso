@@ -138,8 +138,15 @@ tables could have produced it? The [width-five calculation](../examples/one_reco
 finds at most two for 37 readings. It explains where the four
 lists in §1.19.30 come from. The modular calculations and the lifting
 argument that supplies the permutations are outside Lean. The kernel
-checks what follows from the specified inputs. For a shorter record
-[three tables](../examples/three_tables.py) can agree.
+checks what follows from the specified inputs. At 31 readings
+[three tables](../examples/three_at_31.py) can still agree.
+
+In §§1.19.33–38 keep the disagreements between launches. What can
+be recovered with the common record in hand? What if we lose it?
+Try [two triples](../examples/placements.py) which keep the same
+comparisons even while one loses its empty centre. The width-five
+rank tests and numerical instances are in [one record](../examples/one_record.md).
+The general implications and the comparison at all dates are in Lean.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -310,6 +317,12 @@ claims with their formal statements still requires reading both.
 | §1.19.30 The orbit | [Cycle lengths](../APulso/OrbitSizes.lean) · [Counting with eigenvectors](../APulso/OneOrbit.lean) | `Incidence.orbit_mask` checks the integer calculation on the four lists. `Incidence.orbit_spans` requires the orbit sizes to pass those tests. |
 | §1.19.31 Extra measurements | [Exact failure and a stability test](../APulso/ExtraReading.lean) | `Products.bad_extra_iff` needs an actual pair. `Products.stable_of_slice` tests the full real slice. |
 | §1.19.32 Ratios | [One coordinate](../APulso/OneCoordinate.lean) · [Orbit tests](../APulso/OrbitTests.lean) | `Incidence.ratio_injective` uses the permitted sizes of a class containing the cycle. `Products.same_direction_of_ratio` compares two pairs of launches. |
+| §1.19.33 A pair on a fixed record | [Pair placement](../APulso/PairPlacement.lean) · [Complex test](../APulso/ComplexFour.lean) | Apply `Products.pair_placement` with `h.real` and `h.unique` from the complex four-minor test `h`. |
+| §1.19.34 Recognize a launch | [Table test](../APulso/LineRecord.lean) | `Products.launchTable_iff` includes the implications of a zero for the remaining columns. |
+| §1.19.35 Straight segments | [Rank](../APulso/LineRank.lean) · [Build a family](../APulso/LineFamily.lean) · [Keep a record](../APulso/LineRecord.lean) | `Products.straight_iff` permits any record. `Products.segment_on_record` keeps the given one. |
+| §1.19.36 A common launch | [Formula](../APulso/SharedCorner.lean) · [Test](../APulso/CornerTest.lean) | `Products.common_iff` tests the three candidates. `Products.no_reverse` rules out reversing all three comparisons. |
+| §1.19.37 Change the three tables | [Plane](../APulso/TriangleShift.lean) | `Products.Triangle.exists_rival_iff` gives the strict side test. `Products.Triangle.Rival.lift` retains arbitrary imaginary lists. |
+| §1.19.38 Compare at every date | [Exchange](../APulso/TriangleShift.lean) · [Two dates](../APulso/ProductHistory.lean) | `Products.Triangle.exchange_gram` adds a common table. `Products.history_difference` and `Products.contact_difference` propagate equality of differences. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

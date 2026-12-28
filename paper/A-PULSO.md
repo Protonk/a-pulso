@@ -8311,6 +8311,297 @@ The ratio identifies $G/G_{00}$ even across different
 records. It requires the two differences. Observing
 one launch alone need not supply either.
 
+#### 1.19.33. Does a direction locate the pair?
+
+Suppose we know the common record and the direction
+of the difference $G=A-B$ of two distinct tables.
+Thus we know all nonzero multiples of $G$ as a set.
+**Can a second pair on that record have the same
+direction?** Allow other pairs on the record.
+
+We give a test that rules out a second pair in
+that direction. Extend $H_N$ to
+complex tables by acting separately on real and
+imaginary parts. Require that
+$$
+ H_N K=0,\quad K\text{ has symmetric first block},
+ \quad \operatorname{rank}K\le3
+       \quad\Longrightarrow\quad K=0 .
+$$
+The symmetry here uses transpose without conjugation.
+
+Factor $G=XY$ through four coordinates as in
+§1.19.28. The test forces rank four. Thus the columns
+of $X$ span exactly the column space of $G$, and the
+rows of $Y$ its row space. Both $A$ and $B$ use only
+these spaces, since we obtain either by keeping two
+of the four coordinates and choosing the sign.
+
+Take another pair on the same record with
+$A'-B'=tG$, $t\ne0$. Its factorization
+has the same two spaces. Changing bases puts $A'$
+in the form $XFY$ with a four by four matrix $F$.
+Indeed the new left factor is $X$ times a change
+of basis, and the new right factor is a change
+of basis times $Y$. Insert the two-coordinate
+selection between these two changes to get $F$.
+Consequently $A'-A=XCY$ for some real $C$.
+
+Choose a complex eigenvalue $z$ of $C$. Then
+$$
+                  zG-(A'-A)=X(zI-C)Y
+$$
+has rank at most three. It has symmetric first block.
+The common record makes both terms vanish under
+$H_N$. The test forces $A'-A=zG$. Taking real parts
+puts $A'$ on the line through $A,B$.
+
+By §1.19.28 a third launch table on this line would
+contradict rank four. The same applies to $B'$, so
+the two pairs agree up to exchange. Whenever the
+ratio of §1.19.32 recovers the direction, the ratio
+and record together now identify the pair.
+
+#### 1.19.34. Could this table come from a launch?
+
+For the next questions we will have to recognize a
+proposed table $P$ without knowing its launch. Write
+$p$ for the first square. The following tests characterize launch
+tables.
+
+* $p$ is symmetric and every three by three minor
+  of the **whole** table vanishes.
+* For each $i,k$ and real $t$,
+  $$
+          p_{ii}-2t p_{ik}+t^2 p_{kk}\ge0 .
+  $$
+  Equality requires $P_{ij}=tP_{kj}$ for every $j$.
+
+Indeed a launch gives rank at most two. The expression
+is $|S_i-tS_k|^2$, so a zero gives the stated equality
+even on the columns from $W$. This last requirement
+matters. A zero front and a single nonzero entry
+beyond it would pass the minor and sign tests alone.
+
+Conversely the diagonal is nonnegative. If all of it
+vanishes, take $t=0$ to obtain the zero table. Otherwise
+choose $a=p_{kk}>0$ and set
+$$
+             R_{ij}=P_{ij}-\frac{p_{ik}}a P_{kj}.
+$$
+At $t=p_{ik}/a$ the test gives $R_{ii}\ge0$, with
+equality forcing the whole row of $R$ to vanish.
+
+If $R$ survives, choose $b=R_{ll}>0$. In the minor
+of $P$ on rows $k,l,i$ and columns $k,l,j$, subtract
+multiples of the first row to clear the first column
+below $a$. Its vanishing gives
+$$
+                  bR_{ij}=R_{il}R_{lj}.
+$$
+The first square of $R$ is symmetric. Use the complex
+launch entries
+$$
+             P_{kj}/\sqrt a + \mathrm i R_{lj}/\sqrt b
+$$
+with the imaginary part omitted if $R=0$. Their real
+products give precisely $P$.
+
+#### 1.19.35. Three in a line give a whole interval
+
+Suppose three distinct launch tables on one record
+lie on a line. Name the outer two $A,B$. Choose
+any three front entries of the middle launch. These
+three vectors in the real plane admit a nonzero
+linear relation with coefficients $z_i$. Hence
+$$
+             \left|\sum_i z_i S_i\right|^2=0 .
+$$
+This square is linear in the table. At the middle
+it is a convex combination of two nonnegative
+squares with both weights positive. Both vanish. Thus **the same relation holds
+between rows of both outer tables**, including every
+column from $W$.
+
+It follows that every linear combination of $A,B$
+has rank at most two. For a convex combination the
+other tests in §1.19.34 hold as well. A zero requires
+a zero at each end carrying positive weight.
+Linearity of $H_N$ keeps the record fixed. Every
+point of the segment is therefore a launch table
+on the original record.
+
+**Which directions can occur on some record?** We
+have proved that $G=A-B$ has rank at most two.
+Conversely take any nonzero such $G$ with symmetric
+first block and $H_N G=0$. Write $G=UV$ using two
+generating rows of $G$ as $V$, repeating one if
+necessary. Let $D$ be their symmetric two by two
+square. Write $u_i$ for row $i$ of $U$. Column $i$ of the
+front of $V$ lists two entries in row $i$ of $G$,
+by symmetry. Those entries form $u_iD$ transposed.
+Hence the front of $V$ is $DU^{\mathsf T}$.
+
+For $0\le s\le1$ form
+$$
+          P_s=U\bigl(L[U^{\mathsf T}\mid 0]+sV\bigr).
+$$
+Choose $L$ greater than the sum of the absolute
+entries of $D$. Then $LI+sD$ is positive definite.
+The first square of $P_s$ is $U(LI+sD)U^{\mathsf T}$.
+A zero in the test of §1.19.34 forces the corresponding
+combination of rows of $U$ to vanish. All the tests
+hold, and $P_s=P_0+sG$ has constant readings.
+
+#### 1.19.36. Do two comparisons share a launch?
+
+At width five take two proposed differences $G,J$
+killed by $H_N$. Write $g,j$ for their first squares
+and suppose $g+j$ is invertible. We ask for three
+launch tables $A,B,C$ with
+$$
+                 G=A-C,\qquad J=B-C .
+$$
+If they exist, **both differences together determine
+the common table**, including the columns from $W$.
+Its only possible value is
+$$
+                     C=-2g(g+j)^{-1}J .
+$$
+
+Indeed stack the two real rows of each launch in
+the order $A,B,C$ to form a matrix $T$. Write $S$
+for its first six columns. With each diagonal entry
+below repeated twice, put
+$$
+          X=\operatorname{diag}(1,0,-1),\qquad
+          Y=\operatorname{diag}(0,1,-1).
+$$
+Then $G=S^{\mathsf T}XT$ and $J=S^{\mathsf T}YT$.
+In particular $g+j=S^{\mathsf T}(X+Y)S$, so $S$ is
+invertible. Cancel $S$ and its transpose in the
+formula for $C$. The middle matrix is
+$$
+          -2X(X+Y)^{-1}Y=\operatorname{diag}(0,0,1),
+$$
+which retains just the rows of the common launch.
+
+Apply §1.19.34 to $C,G+C,J+C$. If all pass, we have
+the three launches. Their readings agree by linearity.
+For a prescribed record $r$ also require $H_N C=r$.
+
+**Suppose the three launches exist.** Reverse all
+three comparisons $G,J,G-J$. Each reversed difference
+still occurs between two launches on this record. But
+replacing $G,J$ by $-G,-J$ forces the three tables
+to become $-A,-B,-C$. A table and its negative can
+both pass §1.19.34 only if all diagonal entries and
+hence all rows vanish. This contradicts invertibility.
+The reversed comparisons cannot occur together.
+
+#### 1.19.37. Moving all three tables together
+
+What if the six rows in §1.19.36 are dependent?
+Choose real lists $p,q$ independent on the front.
+Allow three arbitrary imaginary lists. For the real
+parts use $p,q,ap+bq$ with $ab\ne0$.
+
+Keeping the imaginary parts fixed, can we move all
+three real parts in this plane so that their tables
+change by the same nonzero amount?
+
+In the basis $p,q$ the real contributions are the
+outer products of $(1,0),(0,1),(a,b)$. Restrict
+to two independent front columns to read off the
+coefficients of any change. Thus one symmetric
+matrix with rows $(x,z),(z,y)$ must be added to all
+three outer products. Conversely one such change
+gives the same addition on every column, including
+those beyond the front.
+
+The first two new determinants vanish only if
+$$
+                (1+x)y=z^2=x(1+y).
+$$
+Thus $x=y$, and $x>0$ by nonnegativity and the
+exclusion of the zero change. The third gives
+$2abz=(a^2+b^2-1)x$. Put
+$$
+           \Delta=(a^2+b^2-1)^2-4a^2b^2 .
+$$
+Substitution forces
+$$
+       \Delta>0,\qquad x=\frac{4a^2b^2}{\Delta},
+       \qquad z=\frac{2ab(a^2+b^2-1)}{\Delta}.
+$$
+These conditions suffice. Each new matrix has zero
+determinant and positive first entry, hence is an
+outer product. Write $u=|a|$, $v=|b|$. Then
+$$
+           \Delta=((u+v)^2-1)((u-v)^2-1).
+$$
+The move is possible exactly when **one of $1,|a|,|b|$
+exceeds the sum of the other two**. Equality gives
+no move.
+
+This test concerns a specified plane. It keeps all
+differences, leaving open whether the readings of
+any one launch will change.
+
+#### 1.19.38. What if we compare them forever?
+
+Take real lists $p,q$ with $p_0=1,q_0=0$. Form
+launches with real part $xp+yq$ and zero imaginary
+part at the centre. Take any number of points with
+$y^2-x^2=1$, including $(0,1)$. Exchange $x,y$ in
+each launch, keeping its imaginary list fixed.
+For instance take the three points
+$$
+           (0,1),\qquad (3/4,5/4),\qquad (4/3,5/3).
+$$
+
+The product in row $i$, column $j$ changes by
+$$
+              (y^2-x^2)(p_i p_j-q_i q_j)
+                       =p_i p_j-q_i q_j .
+$$
+Every centre square increases by one. For these three launches the
+centre squares change from $0,9/16,16/9$ to
+$1,25/16,25/9$. Every table difference
+between two members of the family stays fixed.
+
+**All differences of the signed effects stay fixed
+at every date.** More generally, for a launch $P$
+write $F_P(s,t,j)=[c_0(s),r_j(t)]$ as in §1.19.20.
+For four launches in the same wind,
+$$
+ \begin{aligned}
+      P-Q&=P'-Q'\\
+   \Longrightarrow\quad F_P-F_Q&=F_{P'}-F_{Q'}
+ \end{aligned}
+$$
+for every $s,t\ge0$ and every row $j$.
+
+Indeed, repeat the projections of §1.19.20, taking
+the first projected family minus the second on
+each side. These differences satisfy the same row
+equations and are bounded on compact intervals.
+First project each family against its own initial
+row $r_k$. The table identity gives equal reflected
+sums for the differences, hence equal centres at
+$s$. Project next against each family's own centre
+at $s$. We now have equal initial differences at
+every $k$, hence equality at $t$. Set $s=t,j=-1$
+and multiply by $e^{-t}$ for the signed effects.
+
+Thus even continuous comparison can miss whether
+the centre was empty at launch. An individual
+reading can register the common change. For
+example take $m\ge1$ and set the entry of $p$
+at $W_1$ to one. The initial reading is the product
+in row zero at $W_1$. It increases by one for every
+member of the family.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

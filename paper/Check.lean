@@ -1516,6 +1516,54 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Incidence.coordinate_injective
 #check APulso.Incidence.ratio_injective
 
+-- §1.19.33. Does a direction locate the pair?
+#check APulso.Interference.Cosine.Profile.Products.InFourSpace
+#check APulso.Interference.Cosine.Profile.Products.pair_factors
+#check APulso.Interference.Cosine.Profile.Products.transport_four
+#check APulso.Interference.Cosine.Profile.Products.endpoint_in_four
+#check APulso.Interference.Cosine.Profile.Products.common_four
+#check APulso.Interference.Cosine.Profile.Products.ComplexFullFour
+#check APulso.Interference.Cosine.Profile.Products.ComplexFullFour.real
+#check APulso.Interference.Cosine.Profile.Products.ComplexFullFour.unique
+#check APulso.Interference.Cosine.Profile.Products.placed_endpoint
+#check APulso.Interference.Cosine.Profile.Products.pair_placement
+
+-- §1.19.34. Could this table come from a launch?
+#check APulso.Interference.Cosine.Profile.Products.Compatible
+#check APulso.Interference.Cosine.Profile.Products.compatible_gram
+#check APulso.Interference.Cosine.Profile.Products.gram_of_compatible
+#check APulso.Interference.Cosine.Profile.Products.LaunchTable
+#check APulso.Interference.Cosine.Profile.Products.launchTable_iff
+
+-- §1.19.35. Three in a line give a whole interval
+#check APulso.Interference.Cosine.Profile.Products.BelowThree
+#check APulso.Interference.Cosine.Profile.Products.belowThree_of_line
+#check APulso.Interference.Cosine.Profile.Products.belowThree_affine
+#check APulso.Interference.Cosine.Profile.Products.segment_on_record
+#check APulso.Interference.Cosine.Profile.Products.two_rows
+#check APulso.Interference.Cosine.Profile.Products.gram_segment
+#check APulso.Interference.Cosine.Profile.Products.straight_iff
+
+-- §1.19.36. Do two comparisons share a launch?
+#check APulso.Interference.Cosine.Profile.Products.cornerTable_gram
+#check APulso.Interference.Cosine.Profile.Products.shared_corner
+#check APulso.Interference.Cosine.Profile.Products.commonTable
+#check APulso.Interference.Cosine.Profile.Products.recover_common
+#check APulso.Interference.Cosine.Profile.Products.common_iff
+#check APulso.Interference.Cosine.Profile.Products.no_reverse
+
+-- §1.19.37. Moving all three tables together
+#check APulso.Interference.Cosine.Profile.Products.Triangle.rival_iff
+#check APulso.Interference.Cosine.Profile.Products.Triangle.exists_rival_iff
+#check APulso.Interference.Cosine.Profile.Products.Triangle.Rival.lift
+
+-- §1.19.38. What if we compare them forever?
+#check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_gram
+#check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_centre
+#check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_readings
+#check APulso.Interference.Cosine.Profile.Products.history_difference
+#check APulso.Interference.Cosine.Profile.Products.contact_difference
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
