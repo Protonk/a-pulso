@@ -81,6 +81,48 @@ history of a particular receiving row.
 
 The resulting trees have many possible branches. After an allowance
 for forbidden keys we can select different names at all the
-branchings. Two relay paths can still pass through the same row.
-We do not know how much they can share, or how long they must be.
-The estimates apply to each finite depth separately.
+branchings. In §1.32 two relay paths can still pass through the
+same row. The estimates apply to each finite depth separately.
+
+## What to subtract before stopping
+
+In [*A gambler at the end of the universe?* and the next step, *Which dollar?*](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31c1-a-gambler-at-the-end-of-the-universe)
+the proprietor counts who is still seated at a payment and who
+is seated just afterwards. If the last payment is the $m$th, at
+payment $i$ both counts exceed their final values by $m-i$. The
+difference already gives the right answer. Nobody has to recognize
+the last payment.
+
+In [§1.33](../paper/A-PULSO.md#133-can-every-relay-use-fresh-inputs)
+we needed to stop a recursion at different stages for different
+rows. The omitted array $h_j$ has a contribution from the starting
+array $x$ passed through $j$ stages. Carry $x$ through the same
+positive comparison without stopping it, giving $z_j$. At the next
+step the same $\mathcal K z_j$ appears on both sides of the
+subtraction. It cancels exactly even when the comparison itself
+has slack. Where a row has already stopped we pay its remaining
+$z_{m(k),k}$ separately. These two calculations are estimates of
+one motion. The stage counts steps through a proof of supply.
+
+## A long list can cost little
+
+The teams exchanged the two problems at this point. To test the
+stopping rule, take a relay from a large key to a short one. The
+remaining rank must drop to the smaller of its inherited allowance
+and the new row's own cap. To test the selection, arrive at that
+short key with a long list of earlier names. A bound on the number
+of names can now be useless. But the earlier large keys are cheap
+to exclude at the short output. Equation (58) charges their
+reciprocal lengths. A whole label modulo the output could also
+contain a short key, so this step must specify what gets deleted.
+
+The distinction between finite and infinite lists matters even
+when every individual history is finite. Give name $j\ge1$ weight
+$2^{-j}$ and allow any singleton as a history. Every finite list
+misses some history. Yet the list of all names has weight one
+and meets every history. The estimate for infinite lists is what
+allows the finite family in §1.33.12.
+
+The bound on the aggregate after deletion leaves a quantitative
+question open. Can we insist on a substantial part of that
+aggregate **and** disjoint names across the histories carrying it?

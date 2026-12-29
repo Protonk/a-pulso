@@ -103,6 +103,8 @@ positive exactly for an infinite coast.
 
 §1.32 Who supplies both inputs?
 
+§1.33 Can every relay use fresh inputs?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -15290,6 +15292,548 @@ The number of relays is finite in each selected tree.
 Our bounds depend on depth. We have neither a single
 infinite tree nor a bound on how long the intervening
 paths can be. How much can those paths share?
+
+### 1.33. Can every relay use fresh inputs?
+
+#### 1.33.1. A list with infinitely many names
+
+One choice at each branching in §1.32 gave us distinct
+input names. What if every route to a branching has
+to use the same few rows along the way?
+
+Give a name $\{p,-p\}$ weight $1/|p|$. A list of weight
+one can contain all the keys $(2^j,0,0)$, $j\ge1$, up to
+sign. Its first thousand names already cost almost as
+much as the whole list. We will allow **any** list of
+bounded weight.
+
+Suppose the forced run misses $H$. Start at any attained
+$s$. Fix a depth $d\ge1$, a number $N\ge1$ of trees and
+a finite allowance $A\ge0$ for forbidden names. On some
+open interval there is a **finite family of forests**
+in this one motion. Throughout the interval, for every
+list of weight at most $A$, one of the forests avoids
+the entire list. The same family works for all the lists,
+even infinite ones.
+
+Each forest has $N$ roots with histories of depth $d$.
+At each root we can also take a split at the current
+date and give both its inputs histories of depth $d$.
+Count the roots and both inputs of every split, including
+the input we leave behind at a relay. All those names
+are different within the forest. Following an input
+uses its history without counting its name a second time.
+
+Starting at row $k$, we reach the next branching in at most
+$$
+             m(k)=1+\lfloor\log_8 |k|\rfloor                 \tag{53}
+$$
+steps, counting the branching itself. The bound applies
+again at every intervening row. A move to a small key can
+shorten the allowance. A move to a large one cannot extend it.
+For example a row of length $64$ allows three steps.
+If the first is a relay to a row of length seven, the
+next step must already branch.
+
+We shall keep the two tests of §1.32.1 with any prescribed
+$\theta,\eta,M$. We will also give a requirement on the
+current contributions at the roots. It matters how much is
+left when we avoid the list.
+
+#### 1.33.2. Stop each row separately
+
+Use the same forced motion and $x_k=|u_k|$ as in §1.25.1.
+First fix any parameters in (41) and (43). At depth zero
+take all occupied keys as $Q_0$. At depth $d\ge1$ begin
+with $Q_{d,0}=\varnothing$. For $j<m(k)$ use (45)
+with $Q_{d-1},Q_{d,j}$ as the two sets. Thus an eligible
+split at $v$ has
+$$
+ p,q\in Q_{d-1}(v)
+ \quad\text{or}\quad
+ p\in Q_{d,j}(v)\ \text{or}\ q\in Q_{d,j}(v).
+$$
+Put $k$ in $Q_{d,j+1}(t)$ when occupied and passing (43).
+Once $j=m(k)$, keep that answer for $k$ at every further
+stage. Thus $k\in Q_d(t)$ exactly when $k\in Q_{d,m(k)}(t)$.
+
+The sets increase with stage. Starting with the empty set,
+each inclusion enlarges the next set of allowed splits,
+and the rows stopped earlier keep their answers. All
+memberships are open in date as in §1.32.6.
+A row used at stage $j$ can always be taken at rank
+$\min(j,m(k))$. Following a relay from rank $j+1$ therefore
+leaves rank at most $j$. At a branching each input starts
+its own count at the preceding depth.
+
+Fix the depth for the moment. Write
+$$
+ a_k=x_k{\bf1}_{k\notin Q_{d-1}},\qquad
+ h_{j,k}=x_k{\bf1}_{k\notin Q_{d,j}},\qquad
+ h_{*,k}=h_{m(k),k}.
+$$
+All arrays are zero at zero. With $\mathcal H$ of (46) put
+$$
+ \begin{aligned}
+ f&=(1-\theta)^{-1}\mathcal H(x(s),|g|+c),\\
+ \mathcal K y&=\frac{2}{\eta(1-\theta)}
+             \mathcal H\big(0,(|k|(a*y)_k)_k\big).
+ \end{aligned}
+$$
+Equation (44) and the two orientations in §1.32.6 give
+$$
+ h_0=x,\qquad h_{j+1,k}\le f_k+(\mathcal K h_j)_k
+                           \quad(j<m(k)).                      \tag{54}
+$$
+After the stop, a fresh application of (54) could ask for
+a step we have refused to take.
+
+#### 1.33.3. Subtract at the same stage
+
+Start a second calculation at exactly the same values.
+Use just the part of (54) that passes a previous array on,
+and keep going at every key,
+$$
+ z_0=x,\qquad z_{j+1}=\mathcal K z_j.
+$$
+Put
+$$
+ r_k=z_{m(k),k},\qquad
+ P_k=\max_{0\le j\le m(k)}(h_{j,k}-z_{j,k})_+ .
+$$
+In particular $0\le P\le x$. We claim
+$$
+           h_*\le P+r,\qquad P\le f+\mathcal K(P+r).           \tag{55}
+$$
+
+The first inequality uses the last term in the maximum.
+For the second we need an estimate at **every input** of a
+convolution at stage $j$. At a key still in the comparison
+we have $h_{j,k}\le P_k+z_{j,k}$. At one already stopped
+we have $h_{j,k}=h_{*,k}\le P_k+r_k$. Thus
+$$
+                    h_j\le P+r+z_j
+$$
+on the whole lattice. Whenever $j<m(k)$, positivity gives
+$$
+ \begin{aligned}
+ h_{j+1,k}-z_{j+1,k}
+ &\le f_k+(\mathcal K(P+r))_k
+              +(\mathcal K z_j)_k-z_{j+1,k}\\
+ &= f_k+(\mathcal K(P+r))_k .
+ \end{aligned}
+$$
+At stage zero the difference is zero. Taking the positive
+part and maximum proves (55).
+
+The two terms that cancel here use all the same earlier
+rows at all the same dates. Stopping the second calculation
+at its inputs as well could change the difference. The one
+term still to pay for is $r$. Each row asks for it at a
+different stage.
+
+Can we omit $r$ in the estimate for $P$? Test (54) alone
+on three entries, with $x=(1,1,1)$, $f=0$, caps $(1,1,3)$
+and $\mathcal K(a,b,c)=(0,a,b)$. Use equality until each
+stop. Then $h_j=(0,1,1)$ for every $j\ge1$, whereas
+$z_1=(0,1,1)$, $z_2=(0,0,1)$ and $z_3=0$. Thus
+$P=(0,0,1)$ and $\mathcal K P=0$. The missing unit comes
+from $r=(0,1,0)$ through $\mathcal K r$.
+
+#### 1.33.4. Run the product estimate the other way
+
+We will prove (48) for $h_*$ by induction over depth.
+At depth zero nothing is left out. Thus for $a$, the
+array left out at the preceding depth, we may use in
+particular a common bound on $\int_s^b\|a\|_1^4$.
+
+The first iterate starts from $x$, for which we do not
+have that bound. Use (47) to obtain instead
+$$
+              \|a*y\|_{-1}^2\le312\|a\|_1^2\|y\|_{-1/2}^2 .  \tag{56}
+$$
+As usual omit the zero output and take both inputs zero
+at zero. For finitely supported real arrays and any test
+$c$ vanishing at zero, put $\check a_p=a_{-p}$. Then
+$$
+ \begin{aligned}
+ \left|\sum_k c_k(a*y)_k\right|
+ &=\left|\sum_q y_q(c*\check a)_q\right|\\
+ &\le \|y\|_{-1/2}\|c*\check a\|_{1/2}\\
+ &\le \sqrt{312}\,\|y\|_{-1/2}\|c\|_1\|a\|_1 .
+ \end{aligned}
+$$
+Use $c_k=(a*y)_k/|k|^2$ away from zero. The sum on the
+left and $\|c\|_1^2$ both give $\|a*y\|_{-1}^2$.
+Cancel its square root if positive.
+
+For general inputs apply the finite result to increasing
+truncations of the absolute values. Monotone convergence
+gives (56) for the absolute majorant, hence absolute
+convergence at every nonzero output and the same bound
+for the signed convolution.
+
+Multiplication of that convolution by $|k|$ gives a source
+in $H^{-2}$. Heat will then control one fewer derivative
+than it would for a source in $H^{-1}$. How can this help
+with the three halves of a derivative in (48)?
+
+#### 1.33.5. A common estimate for two heat calculations
+
+For $w=\mathcal H(w(s),l)$ and any real $\sigma$, put
+$U=\|w\|_\sigma^2$, $G=\|w\|_{\sigma+1}^2$. We have
+$$
+ U(t)+\int_s^t G\le U(s)+\int_s^t\|l\|_{\sigma-1}^2 .
+$$
+Indeed multiply each row equation by $2|k|^{2\sigma}w_k$
+and use $2ab\le a^2+b^2$. Take finite sums first. If
+the right side is finite through $b$, applying this
+estimate on tails gives continuity in $H^\sigma$ and
+exhaustion gives the inequality on $[s,b]$.
+
+Suppose the source cost at a date is at most
+$$
+             L+C(J+V),\qquad V^2\le UG ,
+$$
+where $L,C,J,V$ are nonnegative functions of date and
+$U(s)+\int_s^b (L+C^2+J^2)$ has a common bound. Then
+$$
+ CJ\le (C^2+J^2)/2,\qquad
+ CV\le G/2+C^2U/2 .
+$$
+Absorb $G/2$ and apply Grönwall to $U$ with coefficient
+$C^2/2$. This bounds $\sup U$ and then $\int G$ uniformly.
+We will use also
+$$
+                \|w\|_{\sigma+1/2}^4\le UG
+$$
+by Cauchy–Schwarz. The same interpolation works for
+any array bounded entrywise in absolute value by $|w|$.
+
+In both applications we check finiteness on each attained
+prefix first. A bound which uses the entire output
+norm to control the source need not hold with just the
+output rows of a finite sum.
+
+#### 1.33.6. Pay at a different stage in each row
+
+Use only finite sums
+$$
+ V_m=\sum_{j=1}^m32^j z_j,\qquad V_0=0,\qquad
+ V_{m+1}=32\mathcal K(x+V_m).
+$$
+The sums increase entrywise since $a,x\ge0$. Apply
+§1.33.5 to $w=V_{m+1}$ with $\sigma=-1$ and zero initial
+data. By (56) its squared source norm in $H^{-2}$ is at most
+$$
+ C_0\|a\|_1^2\big(\|x\|_{-1/2}^2+\|V_m\|_{-1/2}^2\big).
+$$
+Here $C_0$ includes the factor $32^2$. The first term in
+parentheses is at most $E$. The second is at most
+$\|V_{m+1}\|_{-1}\|V_{m+1}\|_0$ by monotonicity and
+interpolation. To justify finiteness first use induction
+from $V_0=0$. At each step the preceding sum has integrable
+fourth power of its $H^{-1/2}$ norm by §1.33.5. This pays
+for the displayed product by Cauchy–Schwarz.
+
+Now use the uniform estimate of §1.33.5 with
+$C=C_0\|a\|_1^2$, $J=E$ and $L=0$. By induction on depth
+and §1.25.1 we have the two square integrals. Thus
+$$
+       \sup_{s\le t\le b}\|V_m\|_{-1}^2+\int_s^b\|V_m\|_0^2
+$$
+has one bound independent of **both** $m$ and $b$.
+
+On any finite set of outputs take $m$ at least the largest
+$m(k)$ there. At each such key
+$$
+ |k|^3 r_k^2\le 32^{2m(k)}z_{m(k),k}^2\le V_{m,k}^2 ,
+$$
+since $|k|<8^{m(k)}$ and $8^3\le32^2$. Sum and integrate,
+or first divide by $|k|^2$ and take the supremum after
+summing. Exhaustion gives (48) for $r$, including the
+fourth power by interpolation. No last stage common to
+the whole lattice has been used.
+
+#### 1.33.7. Close the estimate after stopping
+
+Use (55) with
+$$
+                 w=f+\mathcal K(P+r),\qquad 0\le P\le w.
+$$
+By (47) the squared source norm in $H^{-1/2}$ is bounded
+by
+$$
+ C_1\big(\|g\|_{-1/2}^2+M^2EY\big)
+          +C_1\|a\|_1^2\big(\|r\|_1^2+\|P\|_1^2\big).
+$$
+Indeed (40) pays for $c$ in $f$. The arrays involved
+are measurable row by row, using §1.32.6 and the finite
+maximum in §1.33.3. On a compact prefix $P\le x$, and
+§1.33.6 bounds $\int\|r\|_1^4$, so the displayed bound
+is integrable there.
+
+Apply §1.33.5 with $\sigma=1/2$. The initial value
+$x(s)/(1-\theta)$ is fixed. The first term has bounded
+integral by §1.25.1. For the second use
+$$
+ C=C_1\|a\|_1^2,\qquad J=\|r\|_1^2,\qquad
+ V=\|P\|_1^2\le\|w\|_{1/2}\|w\|_{3/2}.
+$$
+This proves (48) for $w$ and hence for $h_*\le w+r$.
+The induction on depth is complete.
+
+We can now use §§1.32.9–13 with $Q_d$ in place of $P_d$.
+Indeed only the bound on the omitted array and openness
+of membership were needed there. In particular (50) still
+uses the current direction at the root and requires **both**
+inputs to be in $Q_d$ at the current date.
+
+We have bounded the number of relays starting at any
+particular key. The bound can be large compared with
+the number of choices at a later step in the construction.
+
+#### 1.33.8. Which outputs can we afford to lose?
+
+At a date let $R_d$ be the rows passing the current
+test in §1.32.10 with $Q_d$. Use $X,Z,F$ there, and write
+$F_R$ for the contribution from a subset $R$ of those rows.
+For any $0<\gamma<1$ and $D>0$, on a miss we can take a
+**fixed finite** $R\subset R_d$ on an open interval with
+$$
+ F_R>\gamma Z+L,\qquad L=2\sqrt{ZEYD(1+X)} .                 \tag{57}
+$$
+Consequently throughout that interval
+$$
+     F_{R\setminus S}>\gamma Z
+     \quad\text{whenever}\quad
+     S\subseteq R,\quad \sum_{k\in S}|k|^{-1}\le D(1+X).
+$$
+This follows immediately from (51). Opposite keys count
+separately in this sum. The subset can change at every date.
+
+To prove (57) choose $\gamma<\lambda<1$. In §1.32.11
+spend $(1-\lambda)Z/2$ in Young's inequalities. This
+changes the constants on the integrable terms. Subtract
+$\lambda Z$, leaving $(1-\lambda)Z/2$ on the left.
+The same proof gives unbounded integrals in (50) with
+$\lambda Z$ in place of $Z/2$. But
+$$
+ \begin{aligned}
+ L&\le(\lambda-\gamma)Z+
+                \frac{DEY(1+X)}{\lambda-\gamma},\\
+ \frac{(F-\lambda Z)_+}{1+X}
+ &\le\frac{(F-\gamma Z-L)_+}{1+X}+\frac{DEY}{\lambda-\gamma}.
+ \end{aligned}
+$$
+The last term has bounded integral. At some date, therefore,
+$F>\gamma Z+L$. Take a finite sum preserving strictness,
+then a common interval by continuity of the finite sum,
+$X,Z,E,Y$ and openness of the tests.
+
+The weight of the **outputs** in (57) is now useful in
+a second way. We will charge that same weight for each
+**input** we wish to exclude, even at other outputs.
+
+#### 1.33.9. Pay for the keys we have already used
+
+Fix a nonzero output $k$, put $K=|k|$ and charge a signed
+input key $a\ne0$ at this output by
+$$
+                   w_k(a)=\min(1,K/|a|).
+$$
+An ordered term with $p+q=k$ has length at most
+$\min(K,|q|)x_p x_q$ by incompressibility. For **either**
+endpoint $a=p,q$ its square is at most
+$$
+               w_k(a)(|p|^2+|q|^2)x_p^2 x_q^2 .
+$$
+Indeed when $|a|\le K$ use $|q|^2$. Otherwise
+$K^2\le (K/|a|)|a|^2$. Zero inputs vanish.
+
+Let $S$ be a set of signed keys. Discard every split
+touching $S$. Assign each discarded order to one of its
+endpoints in $S$. Each endpoint can be charged at most
+twice, once in each position. The second factors in the
+display sum to at most $2I_k$ by exchanging the two
+inputs. Thus by Cauchy–Schwarz the square of the sum
+of discarded lengths is at most
+$$
+                        4 I_k\sum_{a\in S}w_k(a).
+$$
+This holds first for any finite part of the discard,
+then for all of it by exhaustion.
+
+Use a list of names of weight at most $B$, taking both
+signs. Their charge is at most $2KB$. At rank $n+1\le m(k)$
+also exclude the cube $|a|_\infty\le2^n$. Even at unit
+charge this adds at most
+$$
+                 (2\cdot 2^n+1)^3\le27\cdot8^n\le27K .
+$$
+Consequently the total discarded length $T$ satisfies
+$$
+                        T^2\le (8B+108)K I_k.                 \tag{58}
+$$
+
+We discarded individual keys with their partners. We
+have made no claim that an entire label modulo $\mathbb Z k$
+can be discarded at this price.
+
+#### 1.33.10. Keep the contribution as well as the choice
+
+Choose any $0<\alpha<1$. In addition to the histories of
+§1.33.1 we want the current contributions left at the
+available roots to exceed $\alpha Z$. Fix for now any
+finite $B\ge A$. Use stricter parameters
+$\theta',\eta',M'$ in (41), (43) and §1.33.2. Choose
+$\delta>0$ and $1/2<\gamma<1$ so that
+$$
+ \begin{gathered}
+ c_*=1-\eta'-\delta,\qquad
+ \eta'+\delta<\eta,\qquad c_*\theta'>\theta,\qquad
+ c_*\gamma>\alpha,\\
+              M'\ge M,\qquad (\delta M')^2\ge8B+108 .
+ \end{gathered}
+$$
+First take $\eta',\delta$ small, then $\theta',\gamma$
+close to one and finally $M'$ large. All earlier estimates
+apply with these fixed choices.
+
+At **each** passing date for a row of rank $n+1$, (58)
+gives $T<\delta\beta$. Even counting these discards as
+ineligible, the excluded length is less than $\eta\beta$.
+The remaining eligible splits together have component
+greater than $c_*\beta$. The two orders of a split were
+kept or discarded together. Some remaining pair therefore
+has positive combined component. Both its names are new
+relative to the list and each costs at most $2^{-n}$.
+
+Keep the list fixed while looking back from $t$.
+Integrating on just the original passing dates in (43)
+gives more than $c_*\theta' x_k(t)>\theta x_k(t)$ from
+the remaining eligible splits in the direction at $t$.
+All sums used here are measurable, by absolute convergence
+and the open tests. The comparison always uses the same
+original row $u_k(t)$.
+
+At a root in (57) the current test requires both inputs
+in $Q_d$. Use (58) with $n=0$ there. After removing from
+$R$ the rows whose names are forbidden by the original
+list of weight at most $A$, the weight removed is at most
+$2A$. Take $D\ge2A$ in (57). The remaining eligible
+contributions, tested with $|k|u_k$ and summed over the
+remaining roots, exceed $c_*\gamma Z>\alpha Z$.
+Here we use all remaining roots in $R$. We have yet to
+choose the $N$ roots of any forest.
+
+#### 1.33.11. Put both new names on the list
+
+How large must $B$ have been? Between starting a row
+and the next branching, include the split at that
+branching. At rank $n+1$ the two new names together
+cost at most $2\cdot 2^{-n}$. At a relay the next rank
+is strictly smaller. Thus the total charge up to and
+including the branching is less than
+$$
+                        \sum_{n\ge0}2\cdot2^{-n}=4 .
+$$
+On the two sides start again. A history of depth $d$
+therefore adds weight at most
+$$
+                 b_d=4(2^d-1),\qquad b_0=0,\quad
+                 b_{d+1}=4+2b_d .
+$$
+This estimate counts both inputs even when only one
+is followed. The two names of a positive combined pair
+are different by §1.32.5.
+
+Take
+$$
+                 D=2(A+N),\qquad B=A+N(3+3b_d).
+$$
+Fix a date in the interval of (57). We can choose $N$
+different root names outside the original list. Indeed,
+even after removing the list and fewer than $N$ further
+names, the remaining sum exceeds $\gamma Z$.
+
+Put all the chosen roots on the list. Give each its
+history of depth $d$. Also choose for each root one
+**current** positive combined pair from §1.33.10 and
+give both those inputs histories of depth $d$.
+For each root we have allowed one root name, two
+current input names and three histories.
+
+At every split apply §1.33.10 with the list so far.
+For an earlier split choose a passing date strictly
+between $s$ and the receiving date, possible by (43).
+Add both input names immediately and keep them through
+all subsequent choices, across the whole forest.
+At a branching reserve $b_{d-1}$ for each side if $d$
+levels remain. At a relay only the smaller ranks can
+still be charged before the next branching. These
+reservations keep every partial list within $B$.
+
+Thus the same construction works for any one prescribed
+list. How can we choose a finite collection of forests
+before we know which names to avoid?
+
+#### 1.33.12. One finite family for every list
+
+Keep the order, ranks and dates of one successful
+construction. Replace the original list by **any** list
+of weight at most $A$ disjoint from the forest's names.
+The same choices still work. At each split the enlarged
+list still weighs at most $B$. The chosen pair still
+avoids it and the small cube. The original tests use
+the full motion, so §1.33.10 still pays for the remaining
+contributions on the same passing dates.
+
+Still at the fixed date, suppose no finite family works.
+Enumerate the different finite name sets of successful
+forests. There are at most countably many, even though
+the dates in their histories can vary. If there are only
+finitely many, take one forest for each set and apply
+§1.33.11. Otherwise, for each $j$ there is a list of
+weight at most $A$ meeting each of the first $j$ sets.
+
+Pass to a subsequence along which the first name is
+always present or always absent. Repeat for each name
+and take the diagonal subsequence. Membership of each
+name is eventually constant. The limiting list still
+has weight at most $A$, since every finite part does.
+It meets every enumerated set, since each such set is
+finite. This contradicts §1.33.11. This is where we
+needed to allow infinite lists.
+
+Take a finite family that works. Move the root date
+slightly, moving the current splits with it. Keep all
+strictly earlier dates fixed. The inequalities at the
+first earlier splits remain strict by the continuity
+of the receiving directions, the open tests of §1.32.6
+and positivity of the chosen combined components.
+Memberships at the moving date are open as well. There
+are finitely many requirements, so one open interval
+works for the whole family. Its name sets have stayed
+the same. This proves §1.33.1.
+
+In particular every list meeting all these forests has
+weight greater than $A$. The large contributions of
+§1.33.10 belong to sums of available choices. We have
+no lower bound on the fraction carried by the pairs
+selected in the finite family.
+
+Take a closed subinterval of positive length. The full
+current tests hold throughout it, so §1.32.13 supplies
+fixed cycles with allowance (42) for the selected outputs
+at every release there.
+The histories are on the forced side. Their existence
+requires no assertion about how long the coast lasts.
+
+We have made the names distinct throughout a history.
+How much of the contribution can be carried by histories
+that stay distinct **from one another**?
+
 
 ## 2. Freeboard
 

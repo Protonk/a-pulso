@@ -80,6 +80,8 @@ def numbered_pages(blocks):
                 if len(parts) != 3 or parts[-1] == 1:
                     raise ValueError(f"No preceding proof step for §{key}")
             elif len(parts) == 1 or group or parts[-1] > 1:
+                if key == "1.1":
+                    laid_out.append({"t": "RawBlock", "c": ["latex", r"\par\endgroup"]})
                 if pages:
                     laid_out.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
                 pages.append([])
@@ -88,6 +90,10 @@ def numbered_pages(blocks):
             block["c"][0] = level - 1
             attrs[0] = "s-" + key.replace(".", "-")
         laid_out.append(block)
+        # Give the proof map closer paragraph spacing on its own page.
+        if block["t"] == "Header" and key == "1":
+            laid_out.append({"t": "RawBlock", "c": [
+                "latex", r"\begingroup\setlength{\parskip}{0.32em}"]})
         previous = block["t"]
     if next_number[()] != 5 or next_number.get((1,), 0) <= 1 or group:
         raise ValueError("Expected §§0–4 with numbered proof steps in §1")

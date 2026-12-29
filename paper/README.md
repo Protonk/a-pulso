@@ -324,6 +324,14 @@ and 1.32.11. Equation (52) gives a simultaneous requirement
 on a missed horizon. The [discussion](../docs/who-supplies-both.md)
 describes the attempted stronger rule and how the teams tested it.
 
+In §1.33 each receiving row has its own last stage. Compare the
+two arrays in (55) at the same stage, including just after the
+input row has stopped. Then try to use a long list of old names
+at a short output. Equation (58) explains why the list can still
+be affordable. The [gambler's two counts](../docs/who-supplies-both.md#what-to-subtract-before-stopping)
+suggested the subtraction. The finite family in §1.33.12 works
+on one interval for every forbidden list of the prescribed weight.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -567,6 +575,10 @@ claims with their formal statements still requires reading both.
 | §1.32.1–6 Branches and relays | [Allowances](../APulso/SupplyBound.lean) · [Labels](../APulso/SupplyLabels.lean) · [Selection](../APulso/SupplyTree.lean) | Lean checks the cost at rejected rows, positive combined inputs outside any allowed list and a finite tree selection given the local choices. The date recursion and heat comparison are by hand. |
 | §1.32.7–9 Unselected rows | [Convolution](../APulso/SupplyConvolution.lean) · [Integral inequality](../APulso/SupplyEnergy.lean) | Lean checks (47), including its lattice estimate, and the scalar Grönwall step. The heat inequality, induction and use of the logarithm are by hand. |
 | §1.32.10–13 Simultaneous outputs | [Production](../APulso/SupplyRoots.lean) · [Coasts](../APulso/MaskRecord.lean) | Lean checks (51) on finite sets and the scalar excess bound. The critical balance, simultaneous conclusion (52) and switch-off application are hand proofs. |
+| §1.33.1–3 Stop separately | [Ranks](../APulso/RelayRank.lean) · [Common term](../APulso/RelayStop.lean) | Lean checks the cap and (55) given the stopped comparison and the positive operator inequality. The construction from the actual dates is by hand. |
+| §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. The passages to the full array, weighted iteration and induction over depth are by hand. |
+| §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) | Lean checks finite output selection given a strict surplus, (58) even for infinite lists, the remaining component and a positive combined pair. The interval, integration and parameter choices are by hand. |
+| §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean checks the construction of a finite family of forests given starting rows and local choices for every allowed list. Supplying the starting triples and choices on the actual motion, the common interval and the switch-off consequence are by hand. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

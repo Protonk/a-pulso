@@ -2703,6 +2703,101 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.MaskRecord.price_gt_generically
 -- The finite cycle and the application at switch-off are by hand.
 
+-- §1.33.1. A list with infinitely many names
+#check APulso.RelayRank.cap
+#check APulso.RelayRank.lower
+#check APulso.RelayRank.upper
+-- The conclusion for a missed horizon is assembled in the text.
+
+-- §1.33.2. Stop each row separately
+#check APulso.SupplyBound.uncovered
+#check APulso.RelayStop.endValue
+-- The recursion on actual dates and (54) are by hand.
+
+-- §1.33.3. Subtract at the same stage
+#check APulso.RelayStop.excess
+#check APulso.RelayStop.excess_bounds
+#check APulso.RelayStop.within
+#check APulso.RelayStop.last
+#check APulso.RelayStop.all_stages
+#check APulso.RelayStop.cancel
+-- The last step takes comparison for the positive operator as input.
+-- The three-entry test of (54) is by hand.
+
+-- §1.33.4. Run the product estimate the other way
+#check APulso.RelayDual.test
+#check APulso.RelayDual.projection
+#check APulso.RelayDual.converges
+#check APulso.RelayDual.bound
+
+-- §1.33.5. A common estimate for two heat calculations
+#check APulso.RelayHeat.row
+#check APulso.RelayHeat.finite
+#check APulso.RelayHeat.absorb
+#check APulso.RelayHeat.bound
+-- Exhaustion and continuity from the tail estimates are by hand.
+
+-- §1.33.6. Pay at a different stage in each row
+#check APulso.RelayRank.shift
+#check APulso.RelayRank.diagonal
+-- The uniform bounds for the weighted iterates and exhaustion are by hand.
+
+-- §1.33.7. Close the estimate after stopping
+#check APulso.SupplyConvolution.norm_bound
+-- The second heat comparison and depth induction are by hand.
+
+-- §1.33.8. Which outputs can we afford to lose?
+#check APulso.RelayRoots.threshold_le
+#check APulso.RelayRoots.excess
+#check APulso.RelayRoots.excess_div
+#check APulso.RelayRoots.X_sum
+#check APulso.RelayRoots.Z_sum
+#check APulso.RelayRoots.production_sum
+#check APulso.RelayRoots.removed
+#check APulso.RelayRoots.retain
+#check APulso.RelayRoots.witness
+-- The modified absorption in (50) and the open interval are by hand.
+
+-- §1.33.9. Pay for the keys we have already used
+#check APulso.RelayLoss.weight
+#check APulso.RelayLoss.charge
+#check APulso.RelayLoss.single
+#check APulso.RelayLoss.cost
+#check APulso.RelayRank.cube_size
+#check APulso.RelayLoss.list_bound
+#check APulso.RelayLoss.deleted
+#check APulso.RelayLoss.Budget
+#check APulso.RelayLoss.loss
+
+-- §1.33.10. Keep the contribution as well as the choice
+#check APulso.RelayRank.outside
+#check APulso.RelayLoss.retained
+#check APulso.RelayLoss.fresh
+-- The integration on passing dates and the sum over roots are by hand.
+
+-- §1.33.11. Put both new names on the list
+#check APulso.RelayChoice.Choice
+#check APulso.RelayChoice.History
+#check APulso.RelayChoice.allowance_le
+#check APulso.RelayChoice.select
+#check APulso.RelayChoice.distinct
+#check APulso.RelayForest.Histories
+#check APulso.RelayForest.Forest
+#check APulso.RelayForest.histories
+#check APulso.RelayForest.reserve
+#check APulso.RelayForest.build
+-- Choosing the starting triples and supplying the local choices on actual
+-- dates are by hand. The forest reserves a history for each starting row.
+
+-- §1.33.12. One finite family for every list
+#check APulso.RelayForest.combined_bound
+#check APulso.RelayMenu.finite_family
+#check APulso.RelayMenu.budget
+#check APulso.RelayForest.finite_family
+-- The starting rows and local choices must exist for every allowed list,
+-- even infinite ones.
+-- Passing to a common interval and applying the coast result are by hand.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
