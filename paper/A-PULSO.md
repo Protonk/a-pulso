@@ -29,7 +29,8 @@ steps share a page when they are best read together. For example,
 §1.3.3 uses on the same page.
 
 The numbers in the text lead to the corresponding pages. Numbers in
-parentheses refer to equations.
+parentheses refer to equations. Links marked with an A and six digits
+lead to the On-Line Encyclopedia of Integer Sequences (OEIS).
 
 ## 1. Switching off the force in Navier–Stokes flow
 
@@ -1159,6 +1160,15 @@ $2M$, with $M$ any positive integer. The resulting vectors
 $p_i=(x_i,0,z_i)$ have common length $N=MD$, where $D$ is twice the
 common denominator. Each $x_i\ge M$, and distinct vectors differ by
 at least $2M$ in some coordinate.
+
+How small can we keep the circle? At positive integer radius $r$
+take the [lattice point count, A046109](https://oeis.org/A046109),
+drop the two points with $x=0$ and halve the rest to keep $x>0$.
+Counting the integer roots of $z^2=r^2-x^2$ for $1\le x\le r$
+gives $1,5,9,17,29$ directions at the first five
+[record radii, A088959](https://oeis.org/A088959),
+$1,5,25,65,325$. At radius five take $(x,z)=(5,0)$,
+$(4,\pm3)$ and $(3,\pm4)$. Scale by $2M$ for $D=10$.
 
 In history $i$ use multiples of $U_i=N e_y\cos(p_i\cdot\xi)$.
 A multiple $\alpha U_i$ has $W_{-1}=|\alpha|$, $W_0=N|\alpha|$
@@ -2429,6 +2439,20 @@ $$
 \Theta_a(H,\varepsilon)
 =\varepsilon\sum_{k\ge0}(-1)^k\varepsilon^{2k} K^a_{2k,1}(H).
 $$
+
+How many terms enter $K^a_{2k,1}$? A walk from $1$ or $-1$ to
+$1$ needs $k$ or $k+1$ upward steps among $2k$. This gives
+$\binom{2k}{k}+\binom{2k}{k+1}=\binom{2k+1}{k}$
+[walks, A001700](https://oeis.org/A001700).
+Take absolute row numbers and put a zero at each end. This gives
+a Dyck path of $2k+2$ steps, staying at or above zero. If it
+returns to zero $r$ times, the last excursion must be positive
+and each earlier one can take either sign. The $2^{r-1}$ walks
+for this path give the same integral since the heat rate at
+row $m$ depends only on $m^2$.
+At $k=2$ there are $2,2,1$ paths with one, two and three
+[returns, A033184](https://oeis.org/A033184), respectively.
+They account for $2+4+4=10$ walks.
 
 Two profiles agree in this test along nonzero amplitudes accumulating
 at zero exactly when every $K^{a-b}_{2k,1}(H)$ vanishes. Indeed, if
@@ -5115,7 +5139,8 @@ $$
  3W_{-1}(u-v)+h\big(3W_1(v)+\tfrac52 W_0(v)^2\big)<1.
 $$
 
-The shell $|k|_\infty=m\ge1$ has $24m^2+2\le26m^2$ keys,
+The [cube shell, A010014](https://oeis.org/A010014)
+$|k|_\infty=m\ge1$ has $24m^2+2\le26m^2$ keys,
 each of length at least $m$. Hence
 $$
  \sum_{0<|k|_\infty\le N}|k|^{-2}\le26N,\qquad
@@ -7943,8 +7968,11 @@ $$
                   10+4(2m+1-4)=8m-2.
 $$
 Widening the launch adds two columns to this list.
-At width five we get 38 numbers. The full table
-has 51 entries after allowing for symmetry.
+The full table before the rank constraint has a symmetric
+block and $m$ further columns. This gives
+$(m+1)(m+2)/2+m(m+1)=(m+1)(3m+2)/2$ entries,
+the [pentagonal number, A000326](https://oeis.org/A000326) at $m+1$.
+At width five we keep 38 of the 51 entries.
 
 What would it take to recover these entries? We have assumed
 an invertible square. Even when one exists, the
@@ -10844,6 +10872,9 @@ Indeed $F_0=1$, $F_1=4\rho$. By §1.23.2 all coefficients
 are nonnegative. On going from degree $k$ to degree $k+1$,
 the leading coefficient picks up the factor
 $k+(k+2)^2=\lambda_k$. This gives $L_k$ and the lower bound.
+These [leading coefficients, A010792](https://oeis.org/A010792)
+start $1,4,40,720,20160$ at $k=0$. At $\rho=4$ the term
+$40\rho^2$ supplies $640$ of the $641$ in §1.23.2.
 
 For the upper bound, $\rho\partial_\rho F_k\le kF_k$ term by
 term. Divide by the leading monomial, writing $U_k=F_k/(L_k\rho^k)$.
@@ -12542,8 +12573,25 @@ $$
  |p-q|^2=2\rho-|k|^2,\qquad p+q=k .
 $$
 Thus the pairs are diameters of one sphere about $k/2$.
-There are finitely many lattice points on it. For a
-different diameter $\{r,s\}$,
+There are finitely many lattice points on it.
+
+How many ordered pairs are there before we require both keys
+to be occupied?
+Let $r_3(D)$ count integer triples of squared length $D$,
+including all signs and orders. The first cube shell of §1.13.7,
+for example, splits across three spheres. The
+[sphere counts, A005875](https://oeis.org/A005875) give
+$r_3(1)+r_3(2)+r_3(3)=6+12+8=26$.
+
+Here $D=2\rho-|k|^2$ and $p-q$ must match $k$ modulo two
+so that halving $k\pm(p-q)$ gives integers. If $k$ has $h$
+odd coordinates we need $D\equiv h\bmod 4$ since each odd
+square contributes one. Then exactly $h$ coordinates are odd
+and permutations give each choice equally often. This leaves
+$r_3(D)/\binom{3}{h}$ ordered pairs.
+
+Now suppose our shortest active pair $\{p,q\}$ shares the
+sphere with a different diameter $\{r,s\}$. Then
 $$
  |p-r|^2+|p-s|^2=|p-q|^2,
 $$
@@ -13576,6 +13624,21 @@ modulo $d$ takes exactly the multiples of $g$, again by
 Bézout. Its kernel is the allowed period lattice. Keeping
 any further period would lose both reflected inputs.
 
+How large can $e$ be at one $k$ off the axes and diagonals?
+Write the reflection of §1.29.2 in lowest terms as
+$$
+ R=\frac1c\begin{pmatrix}r&s\\s&-r\end{pmatrix},\qquad
+ \left(\frac rc,\frac sc\right)=
+ \frac1d(k_1^2-k_2^2,2k_1k_2),\qquad c>0 .
+$$
+Then $r^2+s^2=c^2$, $rs\ne0$ and $\gcd(r,s,c)=1$.
+Every $e$ divides $c$, and $p=(1,0)$ attains $c$ since
+$Rp=(r,s)/c$.
+Conversely any primitive triple with positive legs gives this
+reflection at $k=(c+r,s)$, as $Rk=k$. Thus the possible
+maxima are the [primitive hypotenuses, A008846](https://oeis.org/A008846),
+starting $5,13,17,25,29,37$.
+
 For the pair of §1.29.2, $d=5$, $w=(8,4)$ and $e=5$.
 The period condition is $2v_1+v_2\equiv0\bmod 5$. Its
 solutions are precisely
@@ -13754,12 +13817,11 @@ through $k$ and $S$ reflection in the horizontal axis.
 Then $S$ permutes $\mathcal A$. A split has its reflected
 inputs precisely when $Rd\in\mathcal A$.
 
-Consider $M=RS$, a rotation. Its trace
-$2(k_1^2-k_2^2)/|k|^2=A/B$ in lowest terms has $B>1$.
-Indeed its sine and cosine are rational. Integer trace
-would leave only $0,\pm1,\pm2$. The values $\pm1$
-require irrational sine, and the others require an axis
-or a diagonal.
+Consider $M=RS$, a rotation. Its trace in lowest terms is
+$2(k_1^2-k_2^2)/|k|^2=A/B$. In the notation of §1.29.3
+this is $2r/c$. The primitive triple has $c$ odd by reduction
+modulo four, and any prime dividing $r,c$ would divide $s$.
+Thus $B=c>1$, the largest sheet count at this output.
 
 For $j\ge1$, the trace $t_j$ of $M^j$ has reduced
 denominator $B^j$. Use $t_0=2$, $t_1=A/B$ and
@@ -13774,8 +13836,13 @@ steps by $M$ within the set form disjoint chains of at most
 $v+1$ points. At each last point $d$, $Sd$ lacks its
 reflection. Hence at least $1/(v+1)$ of the splits lack it.
 
+On the [square lattice, A004018](https://oeis.org/A004018),
+let $r_2(D)$ count all points of squared length $D$.
+As in §1.26.2, we still have to impose parity.
 For $k=(2,1)$, $D=25$, we have $B=5$ and $v=2$.
-The six differences are $(\pm4,\pm3)$ and $(0,\pm5)$.
+Of the $r_2(25)=12$ points exactly half have the required
+even first coordinate, by exchanging coordinates. This leaves
+$(\pm4,\pm3)$ and $(0,\pm5)$.
 Exactly $(4,3)$ and $(-4,-3)$ lose their reflections.
 Here the bound is attained.
 
@@ -14639,7 +14706,15 @@ take the highest powers from $P_{d-a}(n\pm j)$ and sum
 the binomial coefficients. Our width covers all evaluations.
 
 These polynomials form a basis through degree $m-1$.
-Their evaluation matrix at $1^2,\ldots,m^2$ is invertible.
+In the evaluation matrix at $1^2,\ldots,m^2$, divide each
+derivative column by its leading coefficient. Subtracting
+combinations of earlier columns lets us use
+$\prod_{i=1}^d(x-i^2)$ in column $d$. The matrix is now
+triangular with determinant $\prod_{1\le i<j\le m}(j^2-i^2)$.
+This [Vandermonde determinant on squares, A202768](https://oeis.org/A202768)
+starts $1,3,120,151200$ at $m=1$. In particular the original
+matrix is invertible.
+
 A complex linear relation on any open interval would
 extend throughout positive time and hence to every right
 derivative at release. This proves **independence on every

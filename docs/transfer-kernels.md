@@ -77,7 +77,9 @@ $$
 $$
 
 For $n=1,2,3$ the script checks $g\ne0$ by collecting like exponential
-monomials. Distinct real exponents with polynomial coefficients are
+monomials. A [single walk](oeis.md#can-the-next-kernel-disappear-with-all-the-earlier-ones)
+gives $g\ne0$ for every $n\ge1$.
+Distinct real exponents with polynomial coefficients are
 independent, as is seen by taking the largest exponential at positive
 infinity. Analyticity then gives strict positivity of the integral.
 The script also checks the integrated identities symbolically and
