@@ -40,6 +40,7 @@ import APulso.CircleWeights
 import APulso.ClockGap
 import APulso.Certificates
 import APulso.Coarse
+import APulso.CoastLifetime
 import APulso.CoastSchedule
 import APulso.CommonKick
 import APulso.ComplexFour
@@ -66,6 +67,7 @@ import APulso.DrawdownTail
 import APulso.EarlyRelease
 import APulso.EqualClasses
 import APulso.EqualDecay
+import APulso.EraseFourierPair
 import APulso.EraseReturn
 import APulso.ExactDates
 import APulso.ExactScale

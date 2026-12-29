@@ -16,6 +16,10 @@ failure is the convention of §1.2.5. -/
 def reading (u : ℝ → State) (H s : ℝ) : ℝ :=
   coastValue (H-s) (fun _ => 1) (u s)
 
+/-- D_s in §1.21. The coast discount between s and H tests the
+constant one. The fresh G is observable (u s), with no horizon H. -/
+abbrev discount (u : ℝ → State) (H s : ℝ) := reading u H s
+
 /-- At a miss this bounds the release reading from above. -/
 def threshold (g : ℝ → State) (H s : ℝ) : ℝ :=
   (exp 1 / 2 * impulse g s H) ^ 4

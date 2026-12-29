@@ -142,8 +142,8 @@ theorem reached_iff {a : State} (hH : 0 < H)
     exact ⟨s,hs,u,init,hu.restrict le_rfl hs.2.le,high⟩
   rintro ⟨s,hs,u,rfl,hu,high⟩
   by_contra miss
-  have none : forcedEndpoint g 0 H (u 0) = none := by
-    rw [forcedEndpoint,dif_neg (fun h => miss ⟨_,h.choose_spec.2⟩)]
+  have none : forcedEndpoint g 0 H (u 0) = none :=
+    (forcedEndpoint_eq_none_iff hH.le).mpr miss
   exact high.not_ge (quartic hu ⟨hs.1,hs.2.le⟩ cg none)
 
 /-- On one motion reaching every earlier date the release discounts

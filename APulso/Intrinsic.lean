@@ -42,6 +42,25 @@ theorem Arc.replay (hu : Arc u (fun x => (g x).val) 0 H)
   apply (hu.restrict hτ.1 le_rfl).nearby cg hτ
   simpa only [addKick,add_sub_cancel_left] using small
 
+/-- One kick on the same force. Keep the edited run and the comparison
+at every date, both on the original suffix clock. -/
+theorem Arc.replay_compare (hu : Arc u (fun x => (g x).val) 0 H)
+    (cg : ContinuousOn (fun x => hilbert5 (g x)) (Icc 0 H)) (hτ : τ ∈ Icc 0 H)
+    (d : State) (small : 3 * minusOne d.val < arcWeight u τ H) :
+    ∃ v : ℝ → State, v τ = addKick (u τ) d ∧ Arc v (fun x => (g x).val) τ H ∧
+      ∀ t ∈ Icc τ H,
+        |arcWeight v τ t - arcWeight u τ t| +
+          3 * arcWeight u τ t * minusOne ((v t).val - (u t).val) ≤ 3 * minusOne d.val := by
+  obtain ⟨v,init,hv⟩ := hu.replay cg hτ d small
+  have orig := hu.restrict hτ.1 le_rfl
+  have e : (v τ).val - (u τ).val = d.val := by rw [init]; exact add_sub_cancel_left _ _
+  refine ⟨v,init,hv,?_⟩
+  intro t ht
+  have cmp := (orig.restrict le_rfl ht.2).compare (hv.restrict le_rfl ht.2) ht.1
+    (by rw [e]; exact small.trans_le (orig.weight_prefix ht))
+  rw [e] at cmp
+  exact cmp
+
 /-- The disturbance exists on the entire suffix, with a bound at
 each intermediate time. Its equation refers only to the original path. -/
 theorem Arc.response (hu : Arc u (fun x => (g x).val) 0 H)
@@ -51,7 +70,7 @@ theorem Arc.response (hu : Arc u (fun x => (g x).val) 0 H)
       ∀ t ∈ Icc τ H,
         |arcWeight (fun x => addKick (u x) (w x)) τ t - arcWeight u τ t| +
           3 * arcWeight u τ t * minusOne (w t).val ≤ 3 * minusOne d.val := by
-  obtain ⟨v,init,hv⟩ := hu.replay cg hτ d small
+  obtain ⟨v,init,hv,cmp⟩ := hu.replay_compare cg hτ d small
   have orig := hu.restrict hτ.1 le_rfl
   have e : (v τ).val - (u τ).val = d.val := by rw [init]; exact add_sub_cancel_left _ _
   refine ⟨fun x => stateDifference (v x) (u x), Subtype.ext e, orig.disturbance hv, ?_⟩
@@ -59,10 +78,7 @@ theorem Arc.response (hu : Arc u (fun x => (g x).val) 0 H)
   have eq : (fun x => addKick (u x) (stateDifference (v x) (u x))) = v :=
     funext fun _ => Subtype.ext (add_sub_cancel _ _)
   rw [eq]
-  have cmp := (orig.restrict le_rfl ht.2).compare (hv.restrict le_rfl ht.2) ht.1
-    (by rw [e]; exact small.trans_le (orig.weight_prefix ht))
-  rw [e] at cmp
-  exact cmp
+  exact cmp t ht
 
 theorem Disturbance.unique (hu : Arc u f s t) (hv : Disturbance u v s t)
     (hw : Disturbance u w s t) (init : v s = w s) : EqOn v w (Icc s t) := by

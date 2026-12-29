@@ -129,8 +129,8 @@ theorem Prefix.advance (p : Prefix a g b H s u) (hb : 0 ≤ b)
   have no : ¬ ∃ v, v s = u s ∧ Arc v (fun r => (g r).val) s H := by
     rintro ⟨v,i,hv⟩
     obtain ⟨w,ini,hw⟩ := p.arc.glue hv p.date.1 p.date.2 i.symm
-    rw [hw.endpoint (p.date.1.trans p.date.2) (ini.trans p.init)] at miss
-    contradiction
+    exact (forcedEndpoint_eq_none_iff (p.date.1.trans p.date.2)).mp miss
+      ⟨w,ini.trans p.init,hw⟩
   obtain ⟨t,ht,v,i,hv,large⟩ := HeatCredit.large_action
     ⟨hb.trans p.date.1,p.date.2⟩ cg no 0
   obtain ⟨w,ii,hw⟩ := p.arc.glue hv p.date.1 ht.1 i.symm

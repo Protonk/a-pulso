@@ -35,6 +35,19 @@ theorem Arc.endpoint (hu : Arc u (fun x => (g x).val) s t) (st : s ≤ t) (init 
     exact fun _ hx => congrArg (fun y : State => wiener y.val ^ 2) (eq hx)
   rw [forcedEndpoint, dif_pos h, same, eq (right_mem_Icc.mpr st)]
 
+/-- On an ordered interval the missing endpoint is precisely the
+absence of a forced arc with the given initial state. No terminal
+test or unforced continuation is involved. -/
+theorem forcedEndpoint_eq_none_iff (st : s ≤ t) :
+    forcedEndpoint g s t a = none ↔
+      ¬ ∃ u : ℝ → State, u s = a ∧ Arc u (fun x => (g x).val) s t := by
+  constructor
+  · rintro miss ⟨u,init,hu⟩
+    rw [hu.endpoint st init] at miss
+    contradiction
+  · intro dead
+    rw [forcedEndpoint, dif_neg (fun h => dead ⟨_,h.choose_spec.2⟩)]
+
 theorem Arc.value (hu : Arc u (fun x => (g x).val) s t) (st : s ≤ t) (init : u s = a)
     (φ : State → ℝ) : forcedValue g s t φ a = arcWeight u s t * φ (u t) := by
   rw [forcedValue, hu.endpoint st init]
@@ -65,6 +78,14 @@ theorem forcedValue_pos_iff (st : s ≤ t) :
     0 < forcedValue g s t (fun _ => 1) a ↔
       ∃ u : ℝ → State, u s = a ∧ Arc u (fun x => (g x).val) s t := by
   simp only [forcedValue_test_pos_iff st, zero_lt_one, and_true]
+
+/-- Testing with the constant one detects the option tag, even when
+the attained velocity is zero or its unforced future is unknown. -/
+theorem forcedEndpoint_isSome_iff (st : s ≤ t) :
+    (forcedEndpoint g s t a).isSome ↔ 0 < forcedValue g s t (fun _ => 1) a := by
+  rw [forcedValue_pos_iff st, ← not_not (a := ∃ u : ℝ → State,
+    u s = a ∧ Arc u (fun x => (g x).val) s t), ← forcedEndpoint_eq_none_iff st]
+  cases forcedEndpoint g s t a <;> simp
 
 /-- Testing with G asks more. After reaching the forced endpoint, can
 we run the unforced solution from that state for all future time? -/
