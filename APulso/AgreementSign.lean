@@ -28,11 +28,11 @@ theorem prescription_pos {t : ℝ} (ht : 0 ≤ t) :
   simp only [prescription, neg_mul, neg_div, neg_neg]
   constructor <;> positivity
 
-private theorem finite_cont (j : ℕ) : Continuous (finiteRows j) := by
+theorem finite_cont (j : ℕ) : Continuous (finiteRows j) := by
   match j with
   | 0 | 1 | _+2 => simp only [finiteRows]; fun_prop
 
-private theorem finite_bound (H : ℝ) :
+theorem finite_bound (H : ℝ) :
     ∃ C : ℝ, ∀ j, ∀ t ∈ Icc 0 H, |finiteRows j t| ≤ C := by
   refine ⟨1 + |H|, ?_⟩
   intro j t ht

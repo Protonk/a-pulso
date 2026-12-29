@@ -1,13 +1,14 @@
+import APulso.AgreementFuture
 import APulso.AgreementInterior
 import APulso.StillStart
-import APulso.StripSilence
 import APulso.SumState
 import APulso.VerticalReplay
 import APulso.Warning
 
-/-! Polynomial preparations of the rotated rows. The planar shear gives
-the unforced motion on every finite interval. Reflection and rotation
-of its Fourier coefficients give bounded real solutions. -/
+/-! Polynomial preparations of the rotated rows. Reflection and rotation
+of an unforced Fourier line supply bounded real basis solutions. With
+vertical input, undoing the rotation identifies the full signed line
+of a single forced motion. -/
 
 namespace APulso.Agreement
 open Toromi Toromi.Lifetime Toromi.Sobolev Toromi.GlobalControl
@@ -16,13 +17,15 @@ open Toromi.PeriodicStability APulso.Slice Set Complex
 open OddPair (rate step)
 noncomputable section
 
-variable {α H : ℝ} {u : ℝ → State} {z : ℤ → ℝ → ℂ}
+variable {α H : ℝ} {z : ℤ → ℝ → ℂ}
 
 def shear (α t : ℝ) := α * Real.exp (-t)
 
-private theorem from_vertical (α : ℝ) (v : State) (hv : Vertical v.val) (hH : 0 ≤ H) :
+private theorem from_vertical (α : ℝ) (v : State) (hv : Vertical v.val) (hH : 0 ≤ H)
+    (g : ℝ → State) (cg : ContinuousOn (fun x => hilbert5 (g x)) (Icc 0 H))
+    (vg : ∀ x ∈ Ico 0 H, Vertical (g x).val) :
     ∃ u : ℝ → State, u 0 = addKick (wind one_pos (2*α)) v ∧
-      Arc u (fun _ => 0) 0 H ∧ Chain (rows 1 1 u) 1 1 (2*α) H := by
+      Arc u (fun x => (g x).val) 0 H ∧ (∀ t ∈ Icc 0 H, overShear (u t) (shear α t)) := by
   let b := wind (N := 1) one_pos (2*α)
   let x := addKick b v
   have plane : Planar b.val := ⟨wind_plane _ _,wind_flat _ _⟩
@@ -32,12 +35,9 @@ private theorem from_vertical (α : ℝ) (v : State) (hv : Vertical v.val) (hH :
     exact Real.exp_pos _
   have gap : Vertical (x.val - b.val) := by
     simpa only [x,addKick,add_sub_cancel_left] using hv
-  have pos := observable_pos_of_planar plane good gap
-  have hu := Arc.of_coast ((exactWeight x).global_of_pos pos H hH)
-  have init := PeriodicIVP.flow.initial x
-  refine ⟨PeriodicIVP.flow.value x,init,hu,?_⟩
-  have gap' : Vertical ((PeriodicIVP.flow.value x 0).val - b.val) := by rwa [init]
-  simpa only [Nat.cast_one] using Slice.chain 1 (N := 1) one_pos hu (b := 2*α) gap'
+  obtain ⟨u,hi,hu,_⟩ := forced_of_vertical plane good gap g hH cg vg
+  have init : overShear (u 0) α := by rwa [hi]
+  exact ⟨u,hi,hu,init.along hu vg⟩
 
 private def realRows (z : ℤ → ℝ → ℂ) (j : ℕ) (t : ℝ) := (I^j * pair z j t).re / 2
 
@@ -78,26 +78,17 @@ private theorem real_law (h : Chain z 1 1 (2*α) H) :
     simp
     ring
 
-private theorem rows_bound (hu : Arc u (fun _ => 0) 0 H) :
-    ∃ M : ℝ, ∀ j, ∀ t ∈ Icc 0 H, ‖rows 1 1 u j t‖ ≤ M := by
-  obtain ⟨M,_,cap⟩ := hu.mass_bound
-  refine ⟨M,fun j t ht => ?_⟩
-  have sm := (summable_masses (u t).property.1.1
-    (lower_order (u t).property.1.1 (by decide : 3 ≤ 5) (u t).property.2)).2.1
-  exact (PiLp.norm_apply_le ((u t).val (key 1 1 j)) 2).trans
-    ((sm.le_tsum _ (fun _ _ => norm_nonneg _)).trans (cap t ht))
-
 /-- The two oblique harmonics coincide at the centre. Give each
 half the coefficient there. -/
-private def column (i : ℕ) (v : ℝ) : State :=
+def column (i : ℕ) (v : ℝ) : State :=
   let w : ℂ := if i = 0 then (v:ℂ)/2 else (-I)^i * v
   addKick (Wave.harmonic (oblique one_pos 1 i) w)
     (Wave.harmonic (oblique one_pos 1 (-i)) w)
 
-private theorem column_vertical (i : ℕ) (v : ℝ) : Vertical (column i v).val :=
+theorem column_vertical (i : ℕ) (v : ℝ) : Vertical (column i v).val :=
   (oblique_vertical _ _ _ _).add (oblique_vertical _ _ _ _)
 
-private theorem column_row (i : ℕ) (v : ℝ) (j : ℤ) :
+theorem column_row (i : ℕ) (v : ℝ) (j : ℤ) :
     (column i v).val (key 1 1 j) 2 = if j.natAbs = i then (-I)^i * v else 0 := by
   simp only [column,addKick,Pi.add_apply,PiLp.add_apply,oblique_row one_pos one_pos]
   by_cases zero : i = 0
@@ -111,12 +102,18 @@ private theorem column_row (i : ℕ) (v : ℝ) (j : ℤ) :
 initial shear. The bound on shear is needed later for interpolation. -/
 theorem basisRows (J : ℕ) (α : ℝ) (hH : 0 ≤ H) : BasisRows J (shear α) 0 H := by
   intro i
-  obtain ⟨u,hi,hu,h⟩ := from_vertical α (column i 1) (column_vertical _ _) hH
+  obtain ⟨u,hi,hu,vert⟩ := from_vertical α (column i 1) (column_vertical _ _) hH
+    (fun _ => Modes.still) continuousOn_const (fun _ _ => Modes.still_val.symm ▸ Vertical.zero)
+  simp only [Modes.still_val] at hu
+  have gap : Vertical ((u 0).val - (wind one_pos (2*α)).val) := by
+    simpa [overShear,shear] using vert 0 (left_mem_Icc.mpr hH)
+  have h : Chain (rows 1 1 u) 1 1 (2*α) H := by
+    simpa only [Nat.cast_one] using Slice.chain 1 one_pos hu gap
   refine ⟨realRows (rows 1 1 u),real_law h,?_,?_,?_⟩
   · intro j
     exact (continuous_re.comp_continuousOn
       (continuousOn_const.mul (h.paired.cont _))).div_const 2
-  · obtain ⟨M,cap⟩ := rows_bound hu
+  · obtain ⟨M,cap⟩ := row_bound hu 1
     refine ⟨M,fun j t ht => ?_⟩
     rw [realRows,abs_div, abs_of_pos (by norm_num : (0:ℝ)<2), div_le_iff₀ (by norm_num)]
     apply (abs_re_le_norm _).trans
@@ -131,7 +128,7 @@ theorem basisRows (J : ℕ) (α : ℝ) (hH : 0 ≤ H) : BasisRows J (shear α) 0
       simp
     simp [hit]
 
-private theorem step_eq_shear : step = shear (1/4) := by
+theorem step_eq_shear : step = shear (1/4) := by
   funext x
   unfold step shear
   ring
@@ -146,10 +143,12 @@ variable {a : ℕ → ℝ → ℝ}
 def signedRows (a : ℕ → ℝ → ℝ) (j : ℤ) (t : ℝ) : ℂ :=
   (-I)^j.natAbs * a j.natAbs t
 
-private theorem signed_law (ha : Rows a (shear α) 0 0 H)
-    (c : ∀ j, ContinuousOn (a j) (Icc 0 H)) : Chain (signedRows a) 1 1 (2*α) H := by
-  refine ⟨fun j => continuousOn_const.mul (continuous_ofReal.comp_continuousOn (c _)),?_⟩
-  intro j t ht
+private theorem signed_law {b : ℕ → ℝ → ℝ} (ha : Rows a (shear α) b 0 H)
+    (j : ℤ) (t : ℝ) (ht : t ∈ Ico 0 H) :
+    HasDerivWithinAt (signedRows a j)
+      ((-(1^2+((j:ℝ)*1)^2)) • signedRows a j t +
+        factor 1 1 (2*α) t * (signedRows a (j-1) t + signedRows a (j+1) t) + signedRows b j t)
+      (Ici t) t := by
   by_cases hj : j = 0
   · subst j
     have h := ofRealCLM.hasFDerivAt.comp_hasDerivWithinAt t (ha.head t ht)
@@ -185,6 +184,46 @@ private theorem signed_law (ha : Rows a (shear α) 0 0 H)
 def polynomialStart (α : ℝ) (J : ℕ) (v : ℕ → ℝ) : State :=
   addKick (wind one_pos (2*α)) (sumState (fun i => column i (v i)) (Finset.range (J+1)))
 
+/-- A continuous bounded solution with finite initial data is the full signed
+line of a single motion under any vertical input with these coefficients. -/
+theorem Rows.realize_forced {J : ℕ} {b : ℕ → ℝ → ℝ}
+    (ha : Rows a (shear α) b 0 H) (hH : 0 ≤ H)
+    (c : ∀ j, ContinuousOn (a j) (Icc 0 H))
+    (bd : ∃ M : ℝ, ∀ j, ∀ t ∈ Icc 0 H, |a j t| ≤ M)
+    (high : ∀ j, J < j → a j 0 = 0) (g : ℝ → State)
+    (cg : ContinuousOn (fun x => hilbert5 (g x)) (Icc 0 H))
+    (vg : ∀ x ∈ Ico 0 H, Vertical (g x).val)
+    (input : ∀ j, ∀ x ∈ Ico 0 H, (g x).val (key 1 1 j) 2 = signedRows b j x) :
+    ∃ u : ℝ → State, u 0 = polynomialStart α J (fun j => a j 0) ∧
+      Arc u (fun x => (g x).val) 0 H ∧
+      (∀ t ∈ Icc 0 H, Vertical ((u t).val - (wind one_pos (2 * shear α t)).val)) ∧
+      (∀ j, ∀ t ∈ Icc 0 H, rows 1 1 u j t = signedRows a j t) := by
+  let v := sumState (fun i => column i (a i 0)) (Finset.range (J+1))
+  have hv : Vertical v.val := sumState_vertical _ _ (fun i => column_vertical _ _)
+  obtain ⟨u,hi,hu,vert⟩ := from_vertical α v hv hH g cg vg
+  have init (j : ℤ) : rows 1 1 u j 0 = signedRows a j 0 := by
+    simp only [rows,hi,addKick,Pi.add_apply,PiLp.add_apply,wind_flat,zero_add,v,
+      sumState_apply,column_row,Finset.sum_ite_eq,Finset.mem_range,signedRows]
+    split
+    · rfl
+    · simp [high _ (by omega : J < j.natAbs)]
+  have hz (j) : ContinuousOn (signedRows a j) (Icc 0 H) :=
+    continuousOn_const.mul (continuous_ofReal.comp_continuousOn (c _))
+  have strip : Strip (fun j t => rows 1 1 u j t - signedRows a j t)
+      (fun _ : Unit => 1) 1 α H := by
+    refine ⟨fun j => (row_continuous hu 1 j).sub (hz j),?_,?_⟩
+    · obtain ⟨M,cap⟩ := row_bound hu 1
+      obtain ⟨N,b⟩ := bd
+      refine ⟨M+N,fun j t ht => (norm_sub_le _ _).trans (add_le_add (cap j t ht) ?_)⟩
+      simpa [signedRows] using b j.natAbs t ht
+    intro j t ht
+    have law := row_law hu ht (vert t (Ico_subset_Icc_self ht)) 1 j
+    apply (law.sub (signed_law ha j t ht)).congr_deriv
+    simp [key_sq,factor_eq,shear,Complex.real_smul,input j t ht]
+    ring
+  exact ⟨u,hi,hu,vert,fun j t ht =>
+    sub_eq_zero.mp (strip.silent (fun i => sub_eq_zero.mpr (init i)) j t ht)⟩
+
 /-- Every continuous bounded solution with finite initial data is the full signed
 line of a single unforced motion over the stated shear. -/
 theorem Rows.realize {J : ℕ} (ha : Rows a (shear α) 0 0 H) (hH : 0 ≤ H)
@@ -195,35 +234,9 @@ theorem Rows.realize {J : ℕ} (ha : Rows a (shear α) 0 0 H) (hH : 0 ≤ H)
       Arc u (fun _ => 0) 0 H ∧
       (∀ t ∈ Icc 0 H, Vertical ((u t).val - (wind one_pos (2 * shear α t)).val)) ∧
       (∀ j, ∀ t ∈ Icc 0 H, rows 1 1 u j t = signedRows a j t) := by
-  let v := sumState (fun i => column i (a i 0)) (Finset.range (J+1))
-  have hv : Vertical v.val := sumState_vertical _ _ (fun i => column_vertical _ _)
-  obtain ⟨u,hi,hu,h⟩ := from_vertical α v hv hH
-  have gap : Vertical ((u 0).val - (wind one_pos (2*α)).val) := by
-    rw [hi,addKick,add_sub_cancel_left]
-    exact hv
-  have init (j : ℤ) : rows 1 1 u j 0 = signedRows a j 0 := by
-    simp only [rows,hi,addKick,Pi.add_apply,PiLp.add_apply,wind_flat,zero_add,v,
-      sumState_apply,column_row,Finset.sum_ite_eq,Finset.mem_range,signedRows]
-    split
-    · rfl
-    · simp [high _ (by omega : J < j.natAbs)]
-  have hz := signed_law ha c
-  have strip : Strip (fun j t => rows 1 1 u j t - signedRows a j t)
-      (fun _ : Unit => 1) 1 α H := by
-    refine ⟨fun j => (h.cont j).sub (hz.cont j),?_,?_⟩
-    · obtain ⟨M,cap⟩ := rows_bound hu
-      obtain ⟨N,b⟩ := bd
-      refine ⟨M+N,fun j t ht => (norm_sub_le _ _).trans (add_le_add (cap j t ht) ?_)⟩
-      simpa [signedRows] using b j.natAbs t ht
-    intro j t ht
-    apply ((h.law j t ht).sub (hz.law j t ht)).congr_deriv
-    simp [factor_eq,shear,Complex.real_smul]
-    ring
-  refine ⟨u,hi,hu,?_,fun j t ht =>
-    sub_eq_zero.mp (strip.silent (fun i => sub_eq_zero.mpr (init i)) j t ht)⟩
-  intro t ht
-  have vert := Slice.vertical one_pos hu gap t ht
-  simpa [breeze,shear,mul_assoc] using vert
+  simpa only [Modes.still_val] using ha.realize_forced hH c bd high
+    (fun _ => Modes.still) continuousOn_const (fun _ _ => Modes.still_val.symm ▸ Vertical.zero)
+    (by simp [Modes.still_val,signedRows])
 
 /-- On a single unforced arc the first N odd rates can vanish together
 at any prescribed date before H. Their next rates, the first rate at the
