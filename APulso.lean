@@ -20,13 +20,16 @@ import APulso.Cancellation
 import APulso.CancellationBound
 import APulso.CancellationBudget
 import APulso.CancellationCoast
+import APulso.CancellationCondition
 import APulso.CancellationCost
+import APulso.CancellationDiagonal
 import APulso.CancellationFinite
 import APulso.CancellationInside
 import APulso.CancellationOrder
 import APulso.CancellationRate
 import APulso.CancellationRows
 import APulso.CancellationSign
+import APulso.CancellationTaylor
 import APulso.Catalogue
 import APulso.CentreReading
 import APulso.ClockGap
