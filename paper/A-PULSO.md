@@ -99,6 +99,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.23 How far can a cancellation continue?
 
+§1.24 What does a return cost?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -11306,6 +11308,202 @@ throughout the argument of §1.23.12. If a term remains after
 subtraction, it can change the conclusion. In §1.22.9 one
 forced solution has nonzero vertical rows only at levels zero
 and one throughout a whole interval.
+
+### 1.24. What does a return cost?
+
+#### 1.24.1. Keep the two ends
+
+A row can leave zero and come back to zero. What has to
+change elsewhere for it to do that? Take any attained
+interval $[s,b]$. Write $[X]=X(b)-X(s)$ and integrate over
+this interval unless otherwise indicated.
+
+If $z'+\mu z=F$ with constant $\mu$ and continuous $F$, then
+$$
+ \int F^2=\int (z')^2+\mu^2\int z^2+\mu[z^2].
+$$
+The cross term is the derivative of $\mu z^2$. Right derivatives
+in the interior and continuity up to the ends suffice. Use the
+continuous expression $F-\mu z$ in the integral.
+
+In §1.22.4 keep both incoming products $L=d a_{n-1}$,
+$U=d a_{n+1}$ at an odd row $n\ge1$. Write $m=a_n$,
+$T=L-U$, $Q=1+n^2$, $A=n^2+3$ and $B=A^2+4n^2$.
+There are two successive equations,
+$$
+ \begin{aligned}
+ m'+Qm&=T+b_n,\\
+ T'+AT&=2n(L+U)+C,\\
+ C&=d^2(a_{n-2}-2m+a_{n+2})+d(b_{n-1}-b_{n+1}).
+ \end{aligned}
+$$
+Here $a_{-1}=-a_1$. The two product decay rates are $A-2n$
+and $A+2n$. Add $C/(4n)$ to each product, giving $L_*,U_*$.
+Their difference is still $T$. Taking their sum and difference
+gives
+$$
+ 8n^2(L_*^2+U_*^2)=(T'+AT)^2+4n^2T^2.
+$$
+Consequently
+$$
+ 8n^2\int(L_*^2+U_*^2)
+ =\int (T')^2+B\int T^2+A[T^2].
+$$
+To keep the original products, replace $(T')^2$ on the right
+by $(T'-C)^2-2ACT$. Indeed both original products can be
+equal and nonzero throughout, with $C=-4nL$ and both corrected
+products zero. For example, hold the two even neighbours at
+one and all other vertical rows at zero by prescribing the
+residual in §1.22.2. Then $C=d(q_{n-1}-q_{n+1})$.
+
+When $b_n=0$, substitute
+$\int T^2=\int(m')^2+Q^2\int m^2+Q[m^2]$.
+Even if $m$ returns to zero, the two values of $T$ can still
+enter the price.
+
+#### 1.24.2. Many returns on one interval
+
+Keep $b_n=0$. This includes a difference under the same shear
+and input after subtracting the equations. Take any finite
+family of intervals $[u_i,v_i]$ inside $[s,b]$, of positive
+lengths $\Delta_i$ and **disjoint interiors**. Suppose $m$
+vanishes at both ends of each. Choose any $p_i\in[u_i,v_i]$
+and put $M_i=|m(p_i)|$. Then
+$$
+ \sum_i\frac{(|T(u_i)|+|T(v_i)|)^2+4B M_i^2}{\Delta_i}
+ \ \le\ 8n^2\int(L_*^2+U_*^2)-A[T^2].
+$$
+
+Indeed $2M_i\le\int_{u_i}^{v_i}|m'|$ by integrating on both
+sides of $p_i$. Square and use Cauchy–Schwarz. The endpoint
+term for $m$ vanishes on this interval, so
+$$
+ 4M_i^2/\Delta_i\le\int_{u_i}^{v_i}(m')^2
+             \le\int_{u_i}^{v_i} T^2 .
+$$
+Now $e^{Qt}m(t)$ has equal values at the two ends. At some
+interior point $c_i$ its derivative vanishes, giving $T(c_i)=0$.
+Integrate on both sides of $c_i$ to obtain
+$$
+ (|T(u_i)|+|T(v_i)|)^2/\Delta_i\le\int_{u_i}^{v_i}(T')^2 .
+$$
+Sum and apply §1.24.1 once. The zeros may be multiple and
+we may skip zeros. Charging an interval as well as its two
+halves would use the same integrals twice.
+
+**What did the row keep of the trip?** On a single gap
+follow $(m,T)$, joining the two ends along $m=0$. The closing
+segment contributes nothing to
+$$
+ \oint T\,dm=\int_{u_i}^{v_i}(m')^2
+             +\tfrac Q2[m^2]_{u_i}^{v_i}
+             =\int_{u_i}^{v_i}(m')^2\ge 4M_i^2/\Delta_i .
+$$
+The middle equation gives the first equality. Even if the curve
+crosses itself, its signed area in this convention is strictly
+positive on every nonconstant trip. In particular the transfer
+cannot be a continuous single-valued function of $m$ along
+such a trip. Its integral would be the change of a primitive.
+
+There is a further price for a very short return. On this gap
+$|T(t)|^2\le |t-c_i|\int_{u_i}^{v_i}(T')^2$. Hence
+$$
+ \int_{u_i}^{v_i}T^2\le\frac{\Delta_i^2}{2}
+       \int_{u_i}^{v_i}(T')^2 .
+$$
+So in the sum we may replace the first charge on any gap by
+$8 M_i^2/\Delta_i^3$ if that is larger. This argument needs no
+count of the zeros. For a continuous middle input we still
+have the height estimate with $T+b_n$ in place of $T$. The
+step giving $T(c_i)=0$ can fail.
+
+#### 1.24.3. When does a count follow?
+
+Fix an interval $[s,b]$ of positive length, the shear
+$d(t)=d(s)e^{s-t}$ with $d(s)>0$, and a positive row $n$.
+Allow the whole line of §1.23.1 to vary. Write
+$V=2|z_0|+4\sum_{j\ge1}|z_j|$. Fix a row $j_*$ and constants
+$K,\eta>0$. Suppose
+$$
+ \int_s^b V^2\le K,\qquad
+ \max_{[s,b]} |z_{j_*}|\ge\eta .
+$$
+Then the number of zeros of $z_n$ on $[s,b]$, counted with
+multiplicity, is bounded **uniformly over these lines**.
+
+Suppose the counts grow without bound. Each row has a common
+$L^2$ bound. The equation gives an $L^2$ bound $O(1+j^2)$
+on its derivative. On the fixed interval, integrating from a
+point with magnitude at most the root mean square gives the
+same polynomial bound in supremum norm. Integrating between
+any two points gives equicontinuity by Cauchy–Schwarz.
+By compactness and diagonal selection take a subsequence
+converging uniformly in each fixed row. Pass to the integral
+equations. Every finite derivative of each fixed row now
+converges uniformly too, by repeated use of the equations on
+finitely many neighbours.
+
+The limiting line retains the lower bound at $j_*$. For
+$t>s$, integration with the diagonal exponential gives
+$$
+ |z_j(t)|\le C(1+j^2)e^{-q_j(t-s)}+C/\sqrt{q_j}.
+$$
+Indeed the source has bounded $L^2$ norm and the exponential
+has $L^2$ norm at most $1/\sqrt{2q_j}$. The line is jointly
+bounded on every $[s+\epsilon,b]$ of positive length.
+Thus it cannot vanish as a whole at any $t>s$ by §1.23.12
+and continuity at $s$. If it vanished at $s$ the first term
+would drop out everywhere and forward uniqueness would apply.
+
+The factorial bound in §1.23.11 beats even the polynomial
+bound at $s$. So at every point some finite derivative of
+$z_n$, possibly of order zero, is nonzero. Cover $[s,b]$ by
+finitely many relative intervals on each of which one such
+derivative stays bounded away from zero. The same holds on
+the subsequence eventually. Repeated Rolle bounds the count
+on each interval by the chosen order, a contradiction.
+
+#### 1.24.4. Keep the low row and move the returns
+
+Which of the choices in §1.24.3 matter? Use the actual
+unforced lines of §1.23.13 with $s=0$, $d(t)=e^{-t}/4$
+and fixed $b>0$. The action of the whole velocity is
+$\int_0^b(2d+V)^2$.
+
+First drop the lower bound. Multiplying the vertical field by
+any positive constant preserves all of its simple reversals.
+After prescribing as many as we wish, we can make $\int V^2$
+arbitrarily small.
+
+Next keep **$z_0(0)=1$**. For any $m\ge1$ choose $n>m$.
+Give all other rows zero initial values except row $n+m$.
+At row $n$ the first $m$ orders vanish. Its derivative of
+order $m$ is $d(0)^m z_{n+m}(0)$. Indeed fewer than $n$
+steps cannot bring in row zero, and only the path taking a
+step upwards at every differentiation reaches row $n+m$.
+
+Choose that last nonzero value as small as desired. As in
+§1.23.13, add small initial values at $n+m-1,\ldots,n$ in
+that order. At each step choose the new sign opposite to
+the earliest sign already secured. The first nonzero order
+drops by one. Preserve the old signs and the strict sign of
+the derivative of order $m$ on the short interval already
+chosen. Thus we obtain $m$ simple reversals inside $(0,b)$,
+with $\sum_{j>0}|z_j(0)|\le\epsilon$ for any $\epsilon>0$.
+
+The action stays bounded independently of $m$. In fact, the
+absolute row integrals with their diagonal exponentials give
+$$
+ V(t)\le e^{-t} V(0)+\int_0^t e^{-(t-r)}2d(r)V(r)\,dr .
+$$
+Each column of the neighbour terms costs at most twice its
+own weight, including the doubled entry in the equation at
+zero. Sum by nonnegativity. Since $2d\le1/2$, Grönwall gives
+$V(t)\le e^{-t/2}(2+4\epsilon)$.
+
+One low row stays fixed at the start and the full interval
+is unchanged. The row making the returns has moved. A bound
+for each fixed row leaves precisely that possibility.
 
 ## 2. Freeboard
 

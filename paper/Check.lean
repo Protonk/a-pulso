@@ -2047,6 +2047,33 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Agreement.OnCoast.add_scaled_jet
 #check APulso.Agreement.coast_turns
 
+-- §1.24.1. Keep the two ends
+#check APulso.Agreement.damped_square
+#check APulso.Agreement.Window.symmetric_rate
+#check APulso.Agreement.transfer_square
+#check APulso.Agreement.middle_square
+#check APulso.Agreement.products_square
+#check APulso.Agreement.raw_products_square
+#check APulso.Agreement.successive_squares
+
+-- §1.24.2. Many returns on one interval
+-- The height sum is formal. Rolle for the transfer zero and the cubic bound are in the text.
+#check APulso.Agreement.two_leg_square
+#check APulso.Agreement.return_area
+#check APulso.Agreement.excursion_square
+#check APulso.Agreement.sum_square_on_disjoint
+#check APulso.Agreement.excursion_sum
+
+-- §1.24.3. When does a count follow?
+-- The compactness argument and the use of §1.23.11 at the left end are hand proofs.
+#check APulso.Agreement.Rows.backward_unique
+
+-- §1.24.4. Keep the low row and move the returns
+-- For the local dependence and superposition. The small-data construction
+-- and its mass estimate are given in the text.
+#check APulso.Agreement.Rows.predict_rate
+#check APulso.Agreement.OnCoast.add_scaled_jet
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

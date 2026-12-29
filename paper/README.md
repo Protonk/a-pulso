@@ -228,6 +228,11 @@ the result applies to a difference of lines with common shear
 and common vertical input. An input left in the equation can
 change the answer.
 
+In §1.24 charge a row for leaving zero and returning. Keep
+the incoming transfer at both ends, even when the row itself
+vanishes there. Compare §§1.24.3–4 with the same action bound
+and a fixed nonzero low row. Can the row that turns move?
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -439,6 +444,8 @@ claims with their formal statements still requires reading both.
 | §1.23.6 Any positive row | [Predictions](../APulso/CancellationRows.lean) · [Realization](../APulso/CancellationCoast.lean) · [Inside a motion](../APulso/CancellationInside.lean) | `Rows.predict_iff` and `Rows.predict_rate` use target $n+1$ in Lean. `coast_departure` fixes the lower rows at the point and uses initial shear $1/4$. The cutoff applies at the start. |
 | §1.23.7–11 Consecutive predictions | [Constant term](../APulso/CancellationDiagonal.lean) · [Taylor coefficients](../APulso/CancellationTaylor.lean) | `Diagonal.det_lower` and `taylor_floor_of_radius` check two inputs. The polynomial recurrence, uniform estimates, differentiated determinants and resulting lower bound for arbitrary positive rows are hand proofs. |
 | §1.23.12–13 Reversals | [Gap](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) · [Alternating values](../APulso/CancellationTurns.lean) | `Rows.backward_unique` allows any bounded common shear. `coast_turns` prescribes the order, sign and $m+1$ alternating samples for the decaying shear. The compact zero count and the exact number of simple reversals by Rolle are hand arguments. |
+| §1.24.1–2 Prices on intervals | [Two square identities](../APulso/ReturnSquares.lean) · [Excursions](../APulso/ReturnExcursion.lean) | `successive_squares` retains both endpoint terms. `excursion_sum` permits shared endpoints and skipped zeros. The transfer-zero argument and cubic bound are hand proofs. |
+| §1.24.3–4 Uniformity of the count | [Backward uniqueness](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) | Compactness at a fixed row, the moving-row construction and the uniform action estimate are proved in the text. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
