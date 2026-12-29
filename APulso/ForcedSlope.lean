@@ -76,7 +76,7 @@ private theorem transport_work (v : State) : (inner ℂ (velocity v) (transport 
   simp_rw [velocity_mode,transport_mode]
   exact (rowWork_sum_zero v).2
 
-private theorem velocity_deriv (hu : Arc u (fun x => (g x).val) s t)
+theorem velocity_deriv (hu : Arc u (fun x => (g x).val) s t)
     (hg : ContinuousOn (fun x => hilbert3 (g x)) (Icc s t)) {r : ℝ} (hr : r ∈ Ioo s t) :
     HasDerivAt (fun x => velocity (u x))
       (transport (u r) - lowerOperator 1 (hilbert3 (u r)) + velocity (g r)) r := by

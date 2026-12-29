@@ -2642,7 +2642,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SupplyLabels.many
 
 -- §1.32.3. What a row receives from an earlier date
--- Projecting the heat equation, the receiving test and monotone convergence are by hand.
+#check APulso.RelayOmitted.failed
+#check APulso.RelayOmitted.failed_convolution
+-- (44) for the actual receiving direction and earlier masks.
 
 -- §1.32.4. A finite number of steps to a branching
 #check APulso.SupplyBound.eligible
@@ -2684,13 +2686,32 @@ Each check prints the statement including its hypotheses. -/
 -- Testing the heat majorant and the induction over depth are by hand.
 
 -- §1.32.9. The cost of the rows that remain
--- The weighted integral, intersection and open interval are by hand.
+#check APulso.RelayArrival.cutoff
+#check APulso.RelayArrival.action_bound
+#check APulso.RelayArrival.large_Z
+#check APulso.RelayArrival.attained_of_Z
+-- The full field suffices here. General masks in (49) are by hand.
 
 -- §1.32.10. Require both inputs at the first step
--- The half-derivative balance on the actual prefix is in the text.
+#check APulso.Arc.velocity_deriv
+#check APulso.RelayBalanceX.velocity_rate
+#check APulso.RelayBalanceX.work_bound
+#check APulso.RelayBalanceX.rate
+#check APulso.RelayBalanceX.balance
+#check APulso.RelayBalanceX.log_balance
 
 -- §1.32.11. Two different uses of a mixed product
--- The absorption and continuation argument are by hand.
+#check APulso.RelayRejected.interpolate
+#check APulso.RelayRejected.bound
+#check APulso.RelayCost.critical_integrable
+#check APulso.RelayAbsorb.absorb
+#check APulso.RelayAbsorb.integrated
+#check APulso.RelayAbsorb.large
+#check APulso.RelayCritical.Omitted
+#check APulso.RelayCritical.point
+#check APulso.RelayCritical.cost_bound
+#check APulso.RelayCritical.unbounded
+-- Unboundedness uses the two integral estimates in (48) for capped rows.
 
 -- §1.32.12. How many at once?
 #check APulso.SupplyRoots.production
@@ -2722,7 +2743,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayMarks.integrable
 #check APulso.RelayMarks.marked_open
 #check APulso.RelayMarks.stage_mono
--- The heat comparison (54) is by hand.
+#check APulso.RelayOmitted.start
+#check APulso.RelayOmitted.step
+#check APulso.RelayOmitted.stop
 
 -- §1.33.3. Subtract at the same stage
 #check APulso.RelayStop.excess
@@ -2754,7 +2777,13 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.33.7. Close the estimate after stopping
 #check APulso.SupplyConvolution.norm_bound
--- The second heat comparison and depth induction are by hand.
+#check APulso.RelayFirst.Zout
+#check APulso.RelayFirst.below_free
+#check APulso.RelayFirst.heat_row
+#check APulso.RelayFirst.heat_finite
+#check APulso.RelayFirst.uniform
+#check APulso.RelayCritical.depth_one
+-- At depth one the preceding depth omits no occupied input.
 
 -- §1.33.8. Which outputs can we afford to lose?
 #check APulso.RelayRoots.threshold_le
@@ -2890,6 +2919,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayActual.switching
 #check APulso.RelayInterval.Window
 #check APulso.RelayInterval.application
+#check APulso.RelayCritical.first_window
 -- With (50), the same family works throughout an open interval,
 -- before the lists and the earlier selections have been specified.
 
