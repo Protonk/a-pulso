@@ -70,18 +70,18 @@ private theorem integrate_support {a b : ℝ} (ab : a ≤ b) {f g : ℝ → ℝ}
   change f b ≤ f a + ∫ s in a..b, G s at fence
   rwa [intervalIntegral.integral_congr (g := g) (by rw [uIcc_of_le ab]; exact agree)] at fence
 
-/-- Up to first contact with two, the quarter power of the reference
-discount pays for the transformed gap. -/
-theorem stopped {T : ℝ} (hT : 0 ≤ T) (A x y z r : ℝ → ℝ)
+/-- The transformed initial separation and the weighted residual
+pay for the transformed gap up to first contact with two. -/
+theorem stopped_from {T : ℝ} (hT : 0 ≤ T) (A x y z r : ℝ → ℝ)
     (cA : ContinuousOn A (Icc 0 T)) (cx : ContinuousOn x (Icc 0 T))
     (cy : ContinuousOn y (Icc 0 T)) (cz : ContinuousOn z (Icc 0 T))
     (cr : ContinuousOn r (Icc 0 T))
     (nn : ∀ s ∈ Icc 0 T, 0 ≤ A s ∧ 0 ≤ x s ∧ 0 ≤ y s ∧ 0 ≤ z s ∧ 0 ≤ r s)
     (interp : ∀ s ∈ Icc 0 T, y s ^ 2 ≤ x s * z s ∧ x s ≤ 2)
     (increment : ∀ s t, 0 ≤ s → s ≤ t → t ≤ T →
-      x t + (∫ w in s..t, z w) ≤ x s + ∫ w in s..t, A w*y w+y w^2/2+r w)
-    (init : x 0 = 0) :
+      x t + (∫ w in s..t, z w) ≤ x s + ∫ w in s..t, A w*y w+y w^2/2+r w) :
     Real.exp (-(∫ w in (0:ℝ)..T, A w ^ 2) / 4) * (x T * Real.exp (-(x T)/2)) ≤
+      x 0 * Real.exp (-(x 0)/2) +
       ∫ t in (0:ℝ)..T, Real.exp (-(∫ w in (0:ℝ)..t, A w ^ 2) / 4) * r t := by
   let a := IccExtend hT (fun r : Icc 0 T => A r.val)
   have ca : Continuous a := (continuousOn_iff_continuous_domRestrict.mp cA).Icc_extend'
@@ -149,12 +149,29 @@ theorem stopped {T : ℝ} (hT : 0 ≤ T) (A x y z r : ℝ → ℝ)
       rw [agreeA w ⟨hw.1,hw.2.trans ht.2⟩]
     unfold p
     rw [eq]
-  simp only [f,init,zero_mul,mul_zero,zero_add,eqp T ⟨hT,le_rfl⟩] at fence
-  apply fence.trans
+  simp only [f,eqp 0 ⟨le_rfl,hT⟩,intervalIntegral.integral_same,neg_zero,zero_div,
+    Real.exp_zero,one_mul,eqp T ⟨hT,le_rfl⟩] at fence
+  refine fence.trans (add_le_add le_rfl ?_)
   apply le_of_eq
   apply intervalIntegral.integral_congr
   rw [uIcc_of_le hT]
   exact fun t ht => congrArg (fun u => u * r t) (eqp t ht)
+
+/-- Up to first contact with two, the quarter power of the reference
+discount pays for the transformed gap. -/
+theorem stopped {T : ℝ} (hT : 0 ≤ T) (A x y z r : ℝ → ℝ)
+    (cA : ContinuousOn A (Icc 0 T)) (cx : ContinuousOn x (Icc 0 T))
+    (cy : ContinuousOn y (Icc 0 T)) (cz : ContinuousOn z (Icc 0 T))
+    (cr : ContinuousOn r (Icc 0 T))
+    (nn : ∀ s ∈ Icc 0 T, 0 ≤ A s ∧ 0 ≤ x s ∧ 0 ≤ y s ∧ 0 ≤ z s ∧ 0 ≤ r s)
+    (interp : ∀ s ∈ Icc 0 T, y s ^ 2 ≤ x s * z s ∧ x s ≤ 2)
+    (increment : ∀ s t, 0 ≤ s → s ≤ t → t ≤ T →
+      x t + (∫ w in s..t, z w) ≤ x s + ∫ w in s..t, A w*y w+y w^2/2+r w)
+    (init : x 0 = 0) :
+    Real.exp (-(∫ w in (0:ℝ)..T, A w ^ 2) / 4) * (x T * Real.exp (-(x T)/2)) ≤
+      ∫ t in (0:ℝ)..T, Real.exp (-(∫ w in (0:ℝ)..t, A w ^ 2) / 4) * r t := by
+  simpa only [init,zero_mul,zero_add] using
+    stopped_from hT A x y z r cA cx cy cz cr nn interp increment
 
 end
 end APulso.Release

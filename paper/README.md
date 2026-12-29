@@ -463,6 +463,12 @@ the common value at the vertices. This result alone places no bound
 on the launch cost. The manuscript scales two launches on each line
 to respect one common bound.
 
+For §1.36 use [`QuarterStability`](../APulso/QuarterStability.lean).
+`attainment` compares fourth roots for the constant test, `switching`
+for the observable and `fresh` for a coast alone. The [uniform
+radius](../APulso/SquareSafety.lean) applies at every date with the same
+third moment bound. It assumes a global coast from the given start.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -732,6 +738,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. See [diameter](../APulso/SquareCompletion.lean) and [distance](../APulso/SquareDistance.lean) for (71) and (72). |
 | §1.35.3–4 Reach a band at a positive date | [Bounds](../APulso/ShearBand.lean) · [Prescription](../APulso/ShearPrescription.lean) · [Coast](../APulso/ShearPrescriptionCoast.lean) | `prescribe_low` solves the finite problem. `approximate` controls the whole terminal line. |
 | §1.35.5–7 The next sign | [Weights](../APulso/ShearPrescriptionSquare.lean) · [Contributions](../APulso/ShearPrescriptionEdges.lean) · [Rates](../APulso/ShearPrescriptionRate.lean) | `every_rate` and `detect_square` concern a single line on actual coasts. The countable family, simultaneous choice of radii and estimate (75) are by hand. |
+| §1.36 Fourth roots and continuation | [Arcs](../APulso/QuarterComparison.lean) · [Segments](../APulso/QuarterSegment.lean) · [Joining](../APulso/QuarterFlow.lean) · [Tests](../APulso/QuarterStability.lean) · [Radius](../APulso/SquareSafety.lean) | `attainment` and `switching` give (76). `SquareSafety.uniform` gives one radius on a global coast. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

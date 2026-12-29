@@ -109,6 +109,8 @@ positive exactly for an infinite coast.
 
 §1.35 What can the remainder still change?
 
+§1.36 What can a finite part settle?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -16752,6 +16754,117 @@ splits with $l_e>N$ gives at most
 $2\sqrt2\,W_0 Z/N$. At this date their share tends to
 zero. The next sign can escape every proposed radius.
 Can the question of continuation do that too?
+
+
+### 1.36. What can a finite part settle?
+
+#### 1.36.1. Keep the damping in the comparison
+
+For the same force and dates as in §1.3.18 we claim
+$$
+ |J(a)^{1/4}-J(b)^{1/4}|\le 2W_{-1}(a-b),\qquad
+ J=T^f_{s,H}1,\ T^f_{s,H}G\ \text{or}\ G .                  \tag{76}
+$$
+Near a zero this gives a fourth power of the distance
+as a bound on the other reading.
+
+First take two attained arcs $V,U$ with the same force.
+Reset the clock. Use $x,y,z,a$ as in §1.1.5, so
+$a=W_0(V)$. Write $p,q$ for the fourth roots of the
+discounts of $V,U$ from zero. Suppose throughout that
+$x\le\eta<1$ with $\eta>0$. By §1.21.2 with initial
+separation retained and $r=0$,
+$$
+ pxe^{-x/2}\le x(0)e^{-x(0)/2},\qquad px\le K:=e^{\eta/2}x(0).
+$$
+Set $P=p-q+px/2$. When $P\ge 2K/(1-\eta)$ we have
+$p\ge q$. Put $b=W_0(U)$. As $b\le a+y$,
+$$
+ (p-q)'=-a^2(p-q)/4+(b^2-a^2)q/4
+       \le -a^2(p-q)/4+(2ay+y^2)p/4.
+$$
+Retain the first term. Using §1.1.5 for $x$ gives
+$$
+ D^+P\le -a^2P/4+p(ay+y^2/2-z/2)
+       \le -a^2P/4+a^2px/(2(1-\eta))\le0.
+$$
+For the middle step use $y^2\le xz\le\eta z$ and
+$2(1-\eta)ay\le a^2 x+(1-\eta)^2z$.
+
+#### 1.36.2. Where must the larger reading be positive?
+
+We start below or at $2K/(1-\eta)$. On any interval
+above it $P$ cannot increase by §1.1.5. Thus $p-q$
+stays below or at this bound. Exchange the arcs to get
+$$
+              |p-q|\le\frac{2 e^{\eta/2}}{1-\eta}\,x(0).
+$$
+
+Take $J$ to be the attainment test or the discount for
+attainment followed by a prescribed finite unforced
+duration. Both are continuous by §§1.2.5 and 1.3.19.
+Wherever positive they are discounts of actual arcs
+with a common prescription. For the second test join
+the unforced arc at $H$. Its equation gives the right
+derivative there. The common force cancels even at the join.
+
+On the segment from $b$ to $a$ write $j(t)$ for the
+fourth root of the test, $0\le t\le1$, and put
+$D=W_{-1}(a-b)$. Suppose $j(1)-j(0)>2D$. Choose a slope
+$m$ strictly between $2D$ and this increase. Take $\eta$
+so small that $2e^{\eta/2}D/(1-\eta)<m$.
+
+Maximize $j(t)-mt$. At a maximum $t>0$ and $j(t)>0$.
+Choose $r<t$ sufficiently close. Both arcs exist by
+continuity of the test. The initial separation is
+$(t-r)D$. Take three times this smaller than $j(t)^4$
+and the separation at most $\eta j(t)^4$. Use the arc at $t$
+as reference. Its discount on every prefix is at least
+$j(t)^4$. A first contact at $x=1/3$ would give
+$j(t)^4\le 3(t-r)D$ by (1). Hence (1) applies throughout and
+$x\le (t-r)D/j(t)^4\le\eta$. Consequently
+$$
+             m(t-r)\le j(t)-j(r)<m(t-r),
+$$
+a contradiction. Reverse the segment. We needed a pair
+of attained arcs only next to the maximum.
+
+#### 1.36.3. One radius for the whole coast
+
+Take the infimum over the finite unforced durations in
+§1.36.2. For the appended piece this gives $T^f_{s,H}G$
+by §1.1.2, including zero if the forced endpoint is absent.
+For an unforced run alone it gives $G$. Taking fourth
+roots commutes with these infima. The common Lipschitz
+bound passes to the infimum by applying each one-sided
+inequality before taking it. This proves (76).
+
+Now suppose the unforced coast from $a$ lasts forever.
+Throughout it $G(S_t a)\ge G(a)>0$ and
+$$
+ Z(S_t a)\le\|S_t a\|_3^2\le
+                  \|a\|_3^2/G(a)^{64}
+$$
+by §1.1.2. Take any common bound $D$ for $Z$ along it.
+Choose $R\ge1$ so that
+$$
+                         R>36\sqrt D/G(a)^{1/4}.
+$$
+At **every** date, every state $v$ agreeing through
+$R$ with $Z(v)\le D$ has
+$$
+             G(v)^{1/4}\ge G(a)^{1/4}-36\sqrt D/R>0
+$$
+by (72) and (76). No past was required of $v$. One radius settles the question for
+all these states. Finding that radius from just the
+rows inside it is a different matter.
+
+What if the forced run from a state misses $H$? Let $v$
+agree through $R$, with both third moments at most $D$.
+If the run from $v$ reaches $H$ under the same force,
+its discount is at most $(36\sqrt D/R)^4$. Only the
+attainment test was used. We can ask how much action
+this costs **before** asking what happens at switch-off.
 
 
 ## 2. Freeboard

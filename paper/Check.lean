@@ -3132,6 +3132,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ShearBand.detect_square
 #check APulso.SquareWeights.longest_le_other
 
+-- §1.36.1. Keep the damping in the comparison
+#check APulso.Release.stopped_from
+#check APulso.QuarterComparison.one_sided
+#check APulso.QuarterComparison.compare
+
+-- §1.36.2. Where must the larger reading be positive?
+#check APulso.QuarterSegment.bound
+#check APulso.QuarterFlow.Reads
+#check APulso.QuarterFlow.release
+#check APulso.QuarterStability.finite
+#check APulso.QuarterStability.attainment
+#check APulso.QuarterStability.release
+
+-- §1.36.3. One radius for the whole coast
+#check APulso.QuarterFlow.Envelope.bound
+#check APulso.QuarterStability.fresh
+#check APulso.QuarterStability.switching
+#check APulso.QuarterStability.of_zero
+#check APulso.QuarterStability.attainment_price
+#check APulso.QuarterStability.switching_price
+#check APulso.SquareSafety.coast_cap
+#check APulso.SquareSafety.fresh_lower
+#check APulso.SquareSafety.safe
+#check APulso.SquareSafety.uniform
+#check APulso.SquareSafety.attainment_price
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
