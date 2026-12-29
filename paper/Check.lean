@@ -2766,7 +2766,13 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayRoots.removed
 #check APulso.RelayRoots.retain
 #check APulso.RelayRoots.witness
--- The modified absorption in (50) and the open interval are by hand.
+#check APulso.RelaySurplus.rows
+#check APulso.RelaySurplus.critical
+#check APulso.RelaySurplus.Unbounded
+#check APulso.RelaySurplus.of_strict
+#check APulso.RelaySurplus.date
+#check APulso.RelaySurplus.Unbounded.obtain_date
+-- The adjustable integral in (50) is the input here.
 
 -- §1.33.9. Pay for the keys we have already used
 #check APulso.RelayLoss.weight
@@ -2827,7 +2833,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayOrders.Fits
 #check APulso.RelayOrders.tested
 #check APulso.RelayInputs.production_sq
--- The strict gap uses (57).
+#check APulso.RelaySurplus.selected_bound
+#check APulso.RelaySurplus.small_at_date
+#check APulso.RelaySurplus.sparse
 
 -- §1.33.16. What one edge can account for
 #check APulso.RelayPeel.total
@@ -2839,8 +2847,18 @@ Each check prints the statement including its hypotheses. -/
 -- §1.33.17. One set of pairs before any deletions
 #check APulso.RelayReuse.lost_share
 #check APulso.RelayReuse.survives
--- Counting collisions, summing across places, taking the interval
--- and choosing the parameters are by hand.
+#check APulso.RelayPositive.select
+#check APulso.RelayPositive.expand
+#check APulso.RelayPositive.pruned
+#check APulso.RelayPositive.surplus
+#check APulso.RelayOpen.X_cont
+#check APulso.RelayOpen.Z_cont
+#check APulso.RelayOpen.interval
+#check APulso.RelayDeletion.robust
+#check APulso.RelayDeletion.current
+#check APulso.RelayInterval.parameters
+#check APulso.RelayInterval.Works
+#check APulso.RelayInterval.interval
 
 -- §1.33.18. Change the assignments at every date
 #check APulso.RelayReuse.dual
@@ -2870,8 +2888,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayActual.Small
 #check APulso.RelayActual.late
 #check APulso.RelayActual.switching
--- These estimates quantify over all qualifying current selections.
--- Their existence on a miss is a separate part of the argument.
+#check APulso.RelayInterval.Window
+#check APulso.RelayInterval.application
+-- With (50), the same family works throughout an open interval,
+-- before the lists and the earlier selections have been specified.
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

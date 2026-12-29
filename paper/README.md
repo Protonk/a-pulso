@@ -347,9 +347,19 @@ prefix. At every subsequent receiving date the estimate covers all
 qualifying current input sets and all measurable selections that use
 each transported input at only one output at a time. The general
 version `late` uses a common bound on the integrals of $UEY$ over
-attained prefixes. Both estimates need a large current sum on inputs
-passing the actual receipt tests. Establishing that such sums must
-occur is a separate argument.
+attained prefixes. To obtain the sets themselves, read
+[`RelayInterval.application`](../APulso/RelayInterval.lean). Given
+the adjustable form of (50), it chooses one finite family for a
+whole open interval. At each date remove any allowed list and take
+the surviving inputs, counting each just once. Their total receipt
+is strictly positive and the fraction supplied by any allowed
+earlier selection is smaller than the requested tolerance.
+
+In §1.33.17 Lean gets a slightly stronger bound on the total loss.
+Count each pair lost to a forbidden output at **both** of its inputs.
+The same factor of two occurs in the sum before deletion, so the
+fraction lost here is at most $2A/K$. Forbidden inputs cost at most
+another $2A/K$, giving $4A/K$ in all. The paper uses $6A/K$.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -596,11 +606,11 @@ claims with their formal statements still requires reading both.
 | §1.32.10–13 Simultaneous outputs | [Production](../APulso/SupplyRoots.lean) · [Coasts](../APulso/MaskRecord.lean) | Lean checks (51) on finite sets and the scalar excess bound. The critical balance, simultaneous conclusion (52) and switch-off application are hand proofs. |
 | §1.33.1–3 Stop separately | [Ranks](../APulso/RelayRank.lean) · [Dates](../APulso/RelayMarks.lean) · [Common term](../APulso/RelayStop.lean) | Lean defines the recursion using the actual heat receipts and proves integrability, openness, monotonicity and existence of an earlier eligible pair. It checks (55) given the stopped comparison and the positive operator inequality. Deriving (54) is by hand. |
 | §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. The passages to the full array, weighted iteration and induction over depth are by hand. |
-| §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) | Lean checks finite output selection given a strict surplus, (58) even for infinite lists, the remaining component and a positive combined pair. The interval, integration and parameter choices are by hand. |
+| §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) · [Surplus](../APulso/RelaySurplus.lean) | From adjustable (50), Lean finds a strictly interior date and finite rows in (57). It checks (58) even for infinite lists, the remaining component and a positive combined pair. |
 | §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean checks the construction of a finite family of forests given starting rows and local choices for every allowed list. Supplying the starting triples and choices on the actual motion, the common interval and the switch-off consequence are by hand. |
-| §1.33.13–17 Repeated inputs | [Orders](../APulso/RelayOrders.lean) · [Three places](../APulso/RelayVertices.lean) · [Erasures](../APulso/RelayPeel.lean) | Lean checks (60)–(62) for the actual projected terms. The common interval and removal of a list from the surviving set are by hand. |
+| §1.33.13–17 Repeated inputs | [Orders](../APulso/RelayOrders.lean) · [Three places](../APulso/RelayVertices.lean) · [Erasures](../APulso/RelayPeel.lean) · [Positive pairs](../APulso/RelayPositive.lean) · [Open interval](../APulso/RelayOpen.lean) · [Deletion](../APulso/RelayDeletion.lean) | Lean checks (60)–(62) for the actual projected terms. From (57) it chooses the pairs in (59) on a common interval, with the sparse bound and removal of any allowed list. |
 | §1.33.18 Changing assignments | [Selections](../APulso/RelaySource.lean) · [Heat kernel](../APulso/RelayKernel.lean) · [Arc](../APulso/RelayMotion.lean) | Lean proves (63) for measurable selections of actual incoming orders. It checks the bound on every finite part, summability over all outputs and the integral with the receiving heat factor. |
-| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The large current contribution and membership of its inputs in the marked set are hypotheses. |
+| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
