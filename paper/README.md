@@ -378,6 +378,24 @@ The same factor of two occurs in the sum before deletion, so the
 fraction lost here is at most $2A/K$. Forbidden inputs cost at most
 another $2A/K$, giving $4A/K$ in all. The paper uses $6A/K$.
 
+For §1.34 start with [`Squares.application`](../APulso/Squares.lean).
+Give it a missed horizon and an attained prefix. Choose the mark
+threshold $D$ and error $\varepsilon$ before the interval. Set $L$
+to `(Squares.scale D α ε)^4` or larger. After a permitted deletion
+the same label choice `SquarePacking.pack J D` works at every date
+where the list is allowed. The fields of `Squares.Return` give (59),
+(65), the shorter inputs' mass and (68). If you already have (59),
+use `Squares.share` for **any** maximal packing. To compare with an
+earlier state choose the list with `SquareChange.changed` first.
+
+The proof of §1.34.6 in [`SquareLargest.squared`](../APulso/SquareLargest.lean)
+uses a finite induction. For the partial sum $f$ on partners and
+the next size $T$, it keeps $\sum f^2+2(\sum f)^2/T$ below six times
+the sum of squared row norms used so far. This gives the same
+uniform estimate as summing the geometric kernel in the paper.
+The [three coasts](../APulso/SquareExample.lean) are independent
+of the miss hypothesis. Start at `SquareExample.table`.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -628,6 +646,10 @@ claims with their formal statements still requires reading both.
 | §1.33.13–17 Repeated inputs | [Orders](../APulso/RelayOrders.lean) · [Three places](../APulso/RelayVertices.lean) · [Erasures](../APulso/RelayPeel.lean) · [Positive pairs](../APulso/RelayPositive.lean) · [Open interval](../APulso/RelayOpen.lean) · [Deletion](../APulso/RelayDeletion.lean) | Lean checks (60)–(62) for the actual projected terms. From (57) it chooses the pairs in (59) on a common interval, with the sparse bound and removal of any allowed list. |
 | §1.33.18 Changing assignments | [Selections](../APulso/RelaySource.lean) · [Heat kernel](../APulso/RelayKernel.lean) · [Arc](../APulso/RelayMotion.lean) | Lean proves (63) for measurable selections of actual incoming orders. It checks the bound on every finite part, summability over all outputs and the integral with the receiving heat factor. |
 | §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). At every fixed positive depth [the full implication](../APulso/RelayApplication.lean) starts with a missed horizon. The [joint result](../APulso/RelayTogether.lean) includes the forests. |
+| §1.34.1–2 Marked squares | [Packing](../APulso/SquarePacking.lean) · [Application](../APulso/Squares.lean) | `Squares.application` gives (65) on the attained interval. The fraction is of the retained positive sum. |
+| §1.34.3–4 Common columns | [Lattice planes](../APulso/SquarePlane.lean) · [Row sums](../APulso/SquareMatrix.lean) · [Overlap](../APulso/SquareOverlap.lean) · [Incident sums](../APulso/SquareCharge.lean) | `SquarePacking.Low.test` gives the bilinear form of (66). `SquareTail.below_cut` supplies (67) at dyadic cuts. |
+| §1.34.5–6 Largest partners | [Weights](../APulso/SquareWeights.lean) · [Blocks](../APulso/SquareBlock.lean) · [Sets](../APulso/SquareLargest.lean) · [Partition](../APulso/SquarePartition.lean) · [Shell](../APulso/SquareShell.lean) · [Tail](../APulso/SquareTail.lean) | `SquareShell.bound` uses the two orders separately and allows a larger absolute constant. `SquareChange.paired_block` checks the printed factor four. |
+| §1.34.7–9 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

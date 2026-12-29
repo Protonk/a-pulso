@@ -105,6 +105,8 @@ positive exactly for an infinite coast.
 
 §1.33 Can every relay use fresh inputs?
 
+§1.34 How far to mark a return?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -16131,6 +16133,326 @@ We needed repeated use even to supply the inputs to the
 current splits. Can we keep a large share of their receipts
 while requiring each earlier split, at its own date, to
 pass the local comparison in (59) at all three places?
+
+### 1.34. How far to mark a return?
+
+#### 1.34.1. Two inputs and two outputs
+
+Draw a line for each split in (59). Join its shorter
+signed input $p$ to its signed output $k$. On a tie
+use the first input in a fixed representative. Keep the
+two roles separate even when the names agree. The ends
+determine the other input $q=k-p$. No two lines have
+the same ends.
+
+How far must we go to come back by a different route?
+Four edges suffice for the shortest possible circuit
+in such a graph. Whether we have even one is another
+question.
+
+Take two distinct rows $p_1,p_2$ and two distinct columns
+$k_1,k_2$. If all four edges occur, call them a **square**.
+The partners $q_{ij}=k_j-p_i$ satisfy
+$$
+                 q_{11}+q_{22}=q_{12}+q_{21}.
+$$
+For any four entries put $[b]=b_{11}+b_{22}-b_{12}-b_{21}$.
+Thus $[q]=0$. Now compare the rates of the products in
+§1.24.5. The square has the even integer **mark**
+$$
+ d_\square=[|p|^2+|q|^2]=[|q|^2]=-2(p_1-p_2)\cdot(k_1-k_2).
+$$
+Indeed any term depending on just the row or just the
+column cancels. Expand the square of the difference.
+
+For example take
+$$
+ p_1=(0,1,0),\quad p_2=(0,2,0),\quad
+ k_1=(5,0,0),\quad k_2=(5,1,0).
+$$
+The partners have squared lengths $26,25,29,26$ in row
+order. The mark is $-2$. Here $q_{11}=q_{22}$ although
+all four edges are distinct. We will realize these four
+positive splits on three different unforced motions.
+
+#### 1.34.2. Almost the whole sum in fours
+
+Suppose the forced run misses the horizon. Fix the depth
+and earlier start of §1.33.13. Prescribe $0<\alpha<1$,
+$A\ge0$, an integer $D\ge0$ and $0<\varepsilon<1$.
+
+Take $L$ sufficiently large in (59). Throughout its open
+interval, after any allowed deletion, there are squares
+sharing no edges, each with $|d_\square|>D$, whose union $C$
+satisfies
+$$
+   \sum_{e\in C}c_e>(1-\varepsilon)S,\qquad
+   S=\sum_{e\in G}c_e>\alpha Z.                              \tag{65}
+$$
+The fraction refers to the selected positive sum. For a
+fixed list, wherever allowed on this interval, one choice
+of squares works. If the list varies with the date, apply
+the assertion at each date. We may start arbitrarily late
+before the first miss. Increasing $D$ can change both the
+interval and the graph.
+
+To prove this remove four edges at a time, any square with
+$|d_\square|>D$, until none remains. The rule uses only the labels.
+Let $F=G\setminus C$. It suffices to prove
+$$
+  \sum_{e\in F}c_e
+       \le C_D\big(L^{-1/2}+\alpha^{-1}L^{-1/4}\big)S
+       \qquad (L\ge1).
+$$
+Here and below $C_D$ may change from line to line and
+depends only on $D$. In estimating $F$ we keep the sums
+$P_v(G)$ of (59) intact.
+
+The four edges describe simultaneous uses of the rows.
+There is no elapsed time around a square.
+
+#### 1.34.3. How many outputs can two inputs share?
+
+Use powers of two $1\le P\le r$. Restrict $F$ to any
+subset with $|p|<2P$ and $|k|<2r$. Write $M$ for its
+zero-one matrix, rows $p$ and columns $k$. We claim
+$$
+                  \|M\|_{2\to2}\le C_D(r^{3/2}+Pr).           \tag{66}
+$$
+Take two different rows $p,p'$ with a common column $k_0$.
+Every common column $k$ satisfies
+$$
+                 |2(p-p')\cdot(k-k_0)|\le D.
+$$
+This is the mark bound for $k\ne k_0$ and holds also at
+$k_0$. Write $p-p'=t n$ with $t$ a positive integer and
+$n$ primitive. Thus $n\cdot k$ takes at most $2D+1$ integer
+values. Put $m=\max_i|n_i|\le4P$. Permute coordinates so
+$|n_3|=m$.
+
+In a plane $n\cdot k=b$ the first two coordinates satisfy
+one congruence modulo $m$. Since $\gcd(n_1,n_2,m)=1$,
+the map $(a,c)\mapsto n_1a+n_2c$ is onto modulo $m$.
+Each residue has $m$ preimages among the $m^2$ pairs.
+The last coordinate is determined. Covering the first
+two coordinates by squares of side $m$ gives at most
+$$
+                 C m(1+r/m)^2\le C' r^2/m
+$$
+columns in the plane, since $m\le4r$.
+
+The divisor here belongs to the primitive direction.
+Multiplying $n$ by a hundred would leave the plane through
+zero unchanged.
+
+#### 1.34.4. Add the common columns
+
+For a fixed $p$ and primitive $n$ there are at most
+$4P/m$ choices of $t$. Thus the off-diagonal entries
+in a row of $MM^{\mathsf T}$ sum to at most
+$$
+ C_D r^2 P\sum_{0<|n|_\infty\le4P}|n|_\infty^{-2}
+              \le C'_D r^2 P^2.
+$$
+Indeed the cube shell at $m$ has $(2m+1)^3-(2m-1)^3$
+points, counting even the nonprimitive directions.
+The diagonal costs at most $(4r+1)^3$. A symmetric
+nonnegative matrix has quadratic form bounded above
+by its maximum row sum times the squared norm. Use
+$2a_i a_j\le a_i^2+a_j^2$ in the form. This proves (66).
+
+Take the edges of $F$ with $r\le l_e<2r$. Here we can
+use $P=r$ in (66). At each input and output place use
+the square root of its sum $P_v(G)$ as a test vector.
+The two squared norms are at most $2S$ and $S$ since each
+split in $G$ has two inputs and one output. By (59)
+$$
+ L(1+X)r c_e\le \sqrt{P_{p}(G)}\sqrt{P_{k}(G)}
+$$
+with the respective roles understood. Sum by (66) to
+get at most $C_D r^2 S$ on the right. Dividing and
+summing the powers of two $r\le R$ now gives
+$$
+      \sum_{e\in F,\ l_e<2r_*}c_e
+      \le C_D \frac{R S}{L(1+X)},                            \tag{67}
+$$
+where $r_*$ is the last power of two at most $R\ge1$.
+
+#### 1.34.5. Keep the largest partners
+
+For $r>R$ still use $r\le l_e<2r$. Put $x_j=|u_j|$,
+$y_j=\sqrt{|j|}x_j$, $w_j=|j|^{3/2}x_j$. Their last
+two squared norms are $X,Z$. Group the shorter inputs
+by $P\le|p|<2P$ for powers of two $P\le r$. Write $a_P$
+for the norm of $y$ on these rows. By §1.1.4
+$$
+ c_e\le |k|^2 x_k x_p x_q
+     \le \frac{4}{r\sqrt P}\, y_p w_k w_q ,
+$$
+since $|p|\le|q|$, $|k|<2r$ and $|q|\ge r/2$.
+
+If $P<\sqrt r$, sum $w_k w_q$ at fixed $p$. Each key
+occurs at most once in either role, giving at most $Z$
+by Cauchy–Schwarz. There are at most $(4P+1)^3$ rows.
+Thus the contribution costs at most $C Z a_P P/r$.
+Summing geometrically gives at most $C Z\sqrt{X/r}$.
+
+For $P\ge\sqrt r$ put $T_P=Pr$. Among the finitely many
+partners in this shell choose a set $H_P$ of at most
+$T_P$ with largest sum $V_P=\sum_{q\in H_P}w_q$.
+Every omitted partner has $w_q\le V_P/T_P$, by insertion
+or replacement.
+
+For each kept partner sum $y_p w_k$ at fixed $q$ to get
+at most $a_P\sqrt Z$. For the omitted partners use
+(66), now at most $C_D T_P$, on $y,w$. Either way the
+sum of $y_p w_k w_q$ costs at most $C_D a_P\sqrt Z V_P$.
+
+#### 1.34.6. Why there is no logarithm
+
+Dividing the last estimate by $r\sqrt P=\sqrt r\sqrt{T_P}$
+leaves us to bound
+$$
+  \sum_P a_P\frac{V_P}{\sqrt{T_P}}
+    =\sum_q w_q\sum_{P:\,q\in H_P}\frac{a_P}{\sqrt{T_P}}.
+$$
+Taking Cauchy–Schwarz in $q$ costs $\sqrt Z$ times the
+norm of the inner sum. In the square of that norm the
+coefficient of the ordered product $a_P a_{P'}$ is
+$$
+  \frac{\#(H_P\cap H_{P'})}{\sqrt{T_P T_{P'}}}
+  \le\sqrt{\frac{\min(P,P')}{\max(P,P')}}.
+$$
+For $P=2^i$, $P'=2^j$ this is $2^{-|i-j|/2}$. The row
+sums are bounded by an absolute constant. As in §1.34.4
+the squared norm is at most $C\sum_P a_P^2\le C X$.
+There was no need to choose the sets nested.
+
+Thus all shorter inputs at this $r$ cost at most
+$C_D Z\sqrt{X/r}$. Summing over powers of two $r>R$
+gives at most $C_D Z\sqrt{X/R}$. Choose
+$$
+                    R=\sqrt L(1+X).
+$$
+Together with (67) and $\alpha Z<S$ this gives
+$C_D(L^{-1/2}+\alpha^{-1}L^{-1/4})S$ as required.
+Choose $L$ to make the multiplier less than
+$\varepsilon$. This proves (65) for every such packing.
+
+We chose the cutoff at the date of the estimate. No
+cutoff entered the choice of squares.
+
+#### 1.34.7. Which rows have changed?
+
+Take the shorter inputs to the squares of (65). Write $I$
+for these signed keys, counted once each. This is a
+subset of the inputs of §1.33.19. These keys
+already carry a definite amount in the comparison of
+§1.1.5. Indeed
+$$
+ c_e\le |k|^2 x_k x_p x_q
+       \le \sqrt 2\,\frac{x_p}{|p|}w_k w_q
+$$
+since $|p|\le|q|$ and $|k|\le2|q|$. Sum again at fixed $p$.
+By (65)
+$$
+       \sum_{p\in I}\frac{x_p}{|p|}
+             > \frac{\alpha(1-\varepsilon)}{\sqrt 2}.
+$$
+Here $Z>0$ since there is a positive contribution.
+
+Fix any earlier attained $s$ and $\delta>0$. Choose
+a finite list of names leaving less than $\delta$ of
+$W_{-1}(u(s))$ outside it. Choose $A$ large enough to
+allow that list and start (59) later than $s$. Delete
+the list. At every date $t$ on the resulting interval,
+on the same shorter inputs,
+$$
+ \sum_{p\in I}\frac{|u_p(t)-u_p(s)|}{|p|}
+       >\frac{\alpha(1-\varepsilon)}{\sqrt 2}-\delta .
+$$
+This follows by the reverse triangle inequality. We
+can require the large marks and locate this much of
+the change on their rows at the same time.
+
+The rows can change when we ask for a later interval.
+Nothing here requires one fixed row to keep changing by
+a definite amount.
+
+#### 1.34.8. What does the motion do with the mark?
+
+Choose a date strictly before the end of an attained
+arc. For four positive contributions as in §1.34.1,
+form the ratio
+$$
+                   R_c=\frac{c_{11}c_{22}}{c_{12}c_{21}} .
+$$
+Each $c$ is real trilinear in the three coefficients
+$u_p,u_q,u_k$. In each of the three places in turn
+replace $u_j$ by $D_j=B_j(u,u)+g_j$ and add the three
+results. Call the sum $J$. The row equations give
+$$
+        c'=-(|p|^2+|q|^2+|k|^2)c+J .
+$$
+Divide each equation by its own $c$. Subtract the
+two diagonals. All terms indexed by the output alone
+cancel and so do those indexed by the shorter input
+alone. We obtain
+$$
+               (\log R_c)'=-d_\square+[J/c].                         \tag{68}
+$$
+Take right derivatives throughout. Positivity at the
+date suffices by continuity. Each $J$ uses the full
+motion, even when the four splits came from a deletion.
+Interchanging the rows reverses the mark and inverts
+the ratio. The test for stationarity stays the same.
+
+If the ratio is stationary then the remaining terms must
+supply exactly the integer $d_\square$. Does the fact that the
+partners return to the same sum require this?
+
+Keep the four labels of §1.34.1. We will keep even the
+four initial contributions fixed and make the ratio
+rise, have zero derivative or fall at the start.
+
+#### 1.34.9. Three coasts through the same four readings
+
+Prepare
+$$
+ u_{(0,1,0)}=u_{(0,2,0)}=i a\,e_x,\qquad
+ u_{(5,j,0)}=b\,e_z\quad(-2\le j\le1)
+$$
+with $a,b>0$. Include the conjugate partners and no
+other keys. The planar shear follows heat. By §1.7.2
+each preparation has a global unforced coast.
+
+At preparation each of the four splits has
+$c_{ij}/|k_j|=5ab^2$. Only the shear transports.
+For the vertical row $(5,n,0)$ put $v_n=b$ on the four
+indices and zero elsewhere. Its nonlinear term is vertical
+with coefficient
+$$
+    s_n=5a(v_{n-1}+v_{n-2}-v_{n+1}-v_{n+2}).
+$$
+The shear receives zero. For input $(0,m,0)$ and
+output $(5,n,0)$ we therefore get $J/c=(s_n+s_{n-m})/b$.
+The output terms cancel. In order $-2,-1,0,1$ the values
+$s_n/b$ are $-10a,-5a,5a,10a$. Thus $[J/c]=-5a$ and
+(68) gives $2-5a$.
+
+$$
+\begin{array}{cc|ccc}
+ a & b & c_{ij}/|k_j|\ \text{(each)} & d_\square & (\log R_c)'(0+) \\ \hline
+ 1/10 & 2 & 2 & -2 & 3/2 \\
+ 2/5 & 1 & 2 & -2 & 0 \\
+ 8/5 & 1/2 & 2 & -2 & -6
+\end{array}
+$$
+
+These are different full states. The middle reading
+asserts stationarity only at preparation. On a miss,
+how many of the marks in (65) can the same row
+equations offset at once?
 
 
 ## 2. Freeboard

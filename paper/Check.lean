@@ -2961,6 +2961,85 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayTogether.switching
 -- The last result includes the finite family of forests on that interval.
 
+-- §1.34.1. Two inputs and two outputs
+#check APulso.SquarePacking.short
+#check APulso.SquarePacking.ends_inj
+#check APulso.SquarePacking.Square
+#check APulso.SquarePacking.Square.card
+#check APulso.SquareRate.partners
+#check APulso.SquareRate.mark
+#check APulso.SquareRate.mark_eq
+#check APulso.SquarePacking.Square.integer_mark
+
+-- §1.34.2. Almost the whole sum in fours
+#check APulso.SquarePacking.Packing
+#check APulso.SquarePacking.pack
+#check APulso.SquarePacking.Packing.sum
+#check APulso.Squares.scale
+#check APulso.Squares.share
+#check APulso.Squares.Return
+#check APulso.Squares.application
+
+-- §1.34.3. How many outputs can two inputs share?
+#check APulso.SquarePacking.Low.common
+#check APulso.SquarePlane.plane_count
+#check APulso.SquarePlane.parallel_count
+
+-- §1.34.4. Add the common columns
+#check APulso.SquarePlane.common_bound
+#check APulso.SquareMatrix.bound
+#check APulso.SquarePacking.Low.test
+#check APulso.SquarePacking.Low.shell
+#check APulso.SquareCharge.shell
+#check APulso.SquareCharge.below
+#check APulso.SquareTail.below_cut
+
+-- §1.34.5. Keep the largest partners
+#check APulso.SquareWeights.y_sum
+#check APulso.SquareWeights.w_sum
+#check APulso.SquareChange.paired_block
+#check APulso.SquareBlock.small
+#check APulso.SquareLargest.largest
+#check APulso.SquareBlock.selected
+#check APulso.SquareBlock.large
+
+-- §1.34.6. Why there is no logarithm
+#check APulso.SquareLargest.squared
+#check APulso.SquareLargest.bound
+#check APulso.SquarePartition.partition
+#check APulso.SquareShell.bound
+#check APulso.SquareTail.above
+#check APulso.SquareTail.remainder
+
+-- §1.34.7. Which rows have changed?
+#check APulso.SquareChange.edge
+#check APulso.SquareChange.contribution
+#check APulso.SquareChange.mass
+#check APulso.SquareChange.discrepancy
+#check APulso.SquareChange.changed
+
+-- §1.34.8. What does the motion do with the mark?
+#check APulso.SquareRate.ratio
+#check APulso.SquareRate.decay_difference
+#check APulso.SquareRate.adjustment
+#check APulso.SquareRate.contribution_rate
+#check APulso.SquareRate.balance
+#check APulso.SquareRate.log_ratio_rate
+#check APulso.SquareRate.stationary_iff
+#check APulso.Squares.rate
+#check APulso.Squares.on_arc
+
+-- §1.34.9. Three coasts through the same four readings
+#check APulso.SquareExample.launch
+#check APulso.SquareExample.global
+#check APulso.SquareExample.drive_row
+#check APulso.SquareExample.opening
+#check APulso.SquareExample.mark_value
+#check APulso.SquareExample.balance_eq
+#check APulso.SquareExample.rate
+#check APulso.SquareExample.Reading
+#check APulso.SquareExample.table
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
