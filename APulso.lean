@@ -226,6 +226,12 @@ import APulso.ReleaseBarrier
 import APulso.ReleasePrice
 import APulso.Repair
 import APulso.RescaledDecision
+import APulso.ResidueBases
+import APulso.ResidueCount
+import APulso.ResidueDigits
+import APulso.ResidueNow
+import APulso.ResidueShare
+import APulso.ResidueTree
 import APulso.ReturnExcursion
 import APulso.ReturnLine
 import APulso.ReturnMass

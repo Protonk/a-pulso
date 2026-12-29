@@ -3223,6 +3223,31 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareFlip.Diameter.variation
 #check APulso.SquareFlip.Diameter.polynomial
 
+-- §1.38.1. Move one place
+#check APulso.ResidueTree.residue
+#check APulso.ResidueTree.refines
+#check APulso.ResidueTree.children
+#check APulso.ResidueTree.children_bound
+
+-- §1.38.2. Count the paths that have few choices
+#check APulso.ResidueTree.separate
+#check APulso.ResidueTree.Sparse
+#check APulso.ResidueTree.leaves
+#check APulso.ResidueTree.count
+#check APulso.ResidueBases.count
+
+-- §1.38.3. Turn the count into a share
+#check APulso.ResidueCount.low
+#check APulso.ResidueCount.high
+#check APulso.ResidueShare.low
+#check APulso.ResidueShare.high
+#check APulso.ResidueShare.share
+
+-- §1.38.4. Which splits have company?
+#check APulso.ResidueNow.Branches
+#check APulso.ResidueNow.sparse
+#check APulso.ResidueNow.threshold
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

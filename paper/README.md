@@ -486,6 +486,12 @@ conclusions are included in `SquareWindow.application`. To test whether
 opposite signs are possible, `Diameter.polynomial` gives a necessary
 condition using the finite preparation alone.
 
+For §1.38 start with [`ResidueNow.threshold`](../APulso/ResidueNow.lean).
+The test `Branches` counts children within the chosen part `J` of the
+graph. The local comparisons and the sum on the right still use all
+of `G`. In `ResidueTree.Sparse` the bound must hold through every
+finite depth, including when the ambient set of keys is infinite.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -760,6 +766,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.37.4–5 Controlling the divisions | [Errors](../APulso/SquareErrors.lean) · [Repair](../APulso/SquareRepair.lean) · [Interval](../APulso/SquareScreen.lean) | `SquareErrors.bound` gives (78). `SquareScreen.interval` preserves the four tests and both local comparisons. |
 | §1.37.6 Rates and action | [Rates](../APulso/SquareSensitivity.lean) · [Price](../APulso/SquarePrice.lean) · [Polynomial](../APulso/SquarePolynomial.lean) | `Applies.polynomial_price` requires attainment by the finite preparation. Whether it arrives is open. |
 | §1.37.7–8 Separated reversals | [One cut](../APulso/SquareFlip.lean) · [Many cuts](../APulso/SquareFlipSum.lean) · [Diameter](../APulso/SquareFlipPrice.lean) · [Absolute sum](../APulso/SquareVariation.lean) | `SquareFlip.band` locates the change. `Diameter.variation` bounds all the absolute changes on any one square. |
+| §1.38.1–2 Moving one place | [Digits](../APulso/ResidueDigits.lean) · [Paths](../APulso/ResidueTree.lean) · [Bases](../APulso/ResidueBases.lean) | `ResidueBases.count` allows a different failing base at each key. |
+| §1.38.3–4 Shares | [Counts](../APulso/ResidueCount.lean) · [Cutoff](../APulso/ResidueShare.lean) · [Application](../APulso/ResidueNow.lean) | `ResidueShare.share` proves (81). The threshold works for every subfamily. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

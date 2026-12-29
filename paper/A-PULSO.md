@@ -113,6 +113,8 @@ positive exactly for an infinite coast.
 
 §1.37 How far away can the answer be?
 
+§1.38 Which choices have to recur?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -17188,6 +17190,158 @@ share. Now take $l$ large enough for the whole graph.
 Can **two** completions of the rows through $T l^2$
 satisfy (77) and give opposite signs to the log rates
 on squares carrying almost the whole sum in (65)?
+
+### 1.38. Which choices have to recur?
+
+#### 1.38.1. Move one place
+
+In (70) one remainder has to serve all the rows.
+Leave the question about opposite signs open. Which
+differences must the field already have made room for
+among the splits that carry the sum?
+
+Take one output $k$. Write $p+q=k$, with $p$ the shorter
+input, settling ties as in §1.34.1. Give me the last
+binary digit of each coordinate of $p$. You have also
+given me the last digit of each coordinate of $q$.
+What about the next three?
+
+For example if the first coordinate of $k$ is $6$ and
+both inputs are odd in that coordinate, the two
+quotients on division by $2$ must add to $2$. If both
+are even they must add to $3$. In any base $b\ge2$,
+write $p=bP+p_0$ and likewise for $q,k$, using remainders
+from $0$ through $b-1$ even for negative coordinates. Then
+$$
+                 P+Q=K-\frac{p_0+q_0-k_0}{b}.
+$$
+We can move one place again. The carry goes with us.
+We have made no assertion that the rows at $P,Q,K$
+are occupied.
+
+Group the shorter inputs at this output by their
+remainders modulo $b^m$, starting at $m=0$. Each class
+can have up to $b^3$ occupied children modulo $b^{m+1}$.
+In binary, how often must there be **five**?
+
+Why five? Four triples can all have the same parity
+of their coordinate sum. Among five, every nonempty
+choice of coordinates gives both parities on adding
+the chosen digits. Each parity occurs just four times
+among the eight triples.
+
+#### 1.38.2. Count the paths that have few choices
+
+Take any set $U$ of signed keys. It may be infinite.
+Follow $p\in U$ through its successive classes. Count a
+level if the class of $p$ has more than $b^s$ occupied
+children, where $s=1$ or $2$. All keys in the class
+get the count, whichever child they take.
+
+Keep just the paths with at most $D$ counted levels.
+Through depth $m$ they reach at most
+$$
+                      b^{sm+(3-s)D}
+$$
+different classes. To see this start at the root.
+With at most $b^s$ children use the bound for depth
+$m-1$ in each. With more children every path spends
+one count. If $D=0$ none survive. Otherwise use the
+bound for $m-1,D-1$ up to $b^3$ times. Either way we
+have the claimed bound, starting with one class at
+depth zero.
+
+Take $r\ge1$. The first power $b^m>2r$ separates all
+keys of length at most $r$. Each coordinate difference
+has absolute value at most $2r$. Since $b^m\le2br$ the
+number of kept keys in this ball is at most
+$$
+                  2^s b^{(3-s)D+s} r^s .
+$$
+The strict inequality matters. The keys $(1,0,0)$
+and $(-1,0,0)$ have the same digits modulo two.
+
+Prescribe a finite set $\mathcal B$ of bases. Even taking
+the union of the kept paths over all the bases, the
+number is at most $C_s r^s$, where
+$$
+             C_s=1+\sum_{b\in\mathcal B}2^s b^{(3-s)D+s}.
+$$
+We may use different failing bases at different keys.
+
+#### 1.38.3. Turn the count into a share
+
+Use (59). Take $F\subseteq G$ with at most $Cr^2$ shorter
+inputs of length at most $r$ at each output, for all
+$r>0$. The keys are nonzero and at a fixed output $p$
+determines the edge. Split $S_F=\sum_{e\in F}c_e$ at
+$|p|=R>0$ into $A$ below or at $R$ and $B$ above it.
+
+At each output we have
+$$
+        \sum_{|p|\le R}\frac1{|p|}\le2CR,\qquad
+        \sum_{|p|>R}\frac1{|p|^3}\le\frac{3C}R .
+$$
+Indeed write $1/a=1/R+\int_a^R r^{-2}\,dr$ in the first
+sum and $1/a^3=\int_a^\infty 3r^{-4}\,dr$ in the second.
+Insert the count under each integral.
+
+Apply (59) at the output, keeping its **whole** sum
+on the right. Since $l_e\ge|p|$,
+$$
+                         L(1+X)A\le2CR S .
+$$
+For the rest square the estimate of §1.34.7 and
+use Cauchy. The input pair occurs only once, so
+$$
+ B^2\le 2\left(\sum_{|p|>R}\frac{w_k^2}{|p|^3}\right)
+           \left(\sum_{|p|>R}|p|x_p^2 w_q^2\right)
+      \le 2\,\frac{3C}R Z\cdot X Z .
+$$
+For $C,z>0$ take $R=(1+X)Cz^2$. We obtain
+$$
+             z S_F\le 2 S+\sqrt6\, Z
+             \qquad(L\ge C^2 z^3).                          \tag{81}
+$$
+The cutoff moved with $X$. The requirement on $L$
+stayed put.
+
+#### 1.38.4. Which splits have company?
+
+Choose any $J\subseteq G$. At each output take for $U$
+the shorter inputs **in $J$ at that output**. An
+edge of $J$ passes if, in every prescribed base $b$, its
+path has more than $D$ levels with more than $b^2$
+occupied children. Here $D$ is independent of the
+threshold on $|d_\square|$ in (65).
+
+How much can the other edges carry? They meet
+the count in §1.38.3 with $C=C_2$. Given $\varepsilon>0$
+take
+$$
+          z=(2+\sqrt6/\alpha)/\varepsilon,\qquad
+          L\ge C_2^2 z^3 .
+$$
+By (81) and $S>\alpha Z$ they carry less than
+$\varepsilon S$. **We can choose $J$ last.**
+
+Suppose the forced run misses $H$. Keep the conclusions
+of §1.37.1, increasing $L$ before taking the interval.
+After any allowed deletion take the union of the
+squares in (65) for $J$, with loss $\rho$ there. Edges
+carrying more than $(1-\rho-\varepsilon)S$ now have
+the required company within that union.
+
+In binary we have five occupied children as often
+as prescribed along the path of each such edge.
+The levels may differ from edge to edge. The five
+children need not carry comparable sums. Moving
+one place in a key has used no time at all.
+
+There is another move we can make. Use the shorter
+input $p$ as an **output**. Look back at the pairs
+that supplied it on this very motion. How much
+of the branching survives that move?
 
 
 ## 2. Freeboard
