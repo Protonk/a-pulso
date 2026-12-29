@@ -183,7 +183,7 @@ private theorem excluded_measurable (arc : Arc u f s b)
     continuousOn_iff_continuous_domRestrict.mp (incoming_cont arc k a).norm
   exact obs.measurable.indicator eset.measurableSet.compl
 
-private theorem pass_measurable (arc : Arc u f s b)
+theorem pass_measurable (arc : Arc u f s b)
     (p : OpenDates s b P) (q : OpenDates s b Q) (η M : ℝ) (k : Lattice) (t : ℝ) :
     MeasurableSet {r : Icc s b | Passing u η M P Q k t r} := by
   have ci : Measurable (fun r : Icc s b => inputSquares (u r) k) := by

@@ -3228,6 +3228,11 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ResidueTree.refines
 #check APulso.ResidueTree.children
 #check APulso.ResidueTree.children_bound
+#check APulso.ResidueCarry.carry
+#check APulso.ResidueCarry.carry_value
+#check APulso.ResidueCarry.digits_residue
+#check APulso.ResidueCarry.four
+#check APulso.ResidueCarry.five
 
 -- §1.38.2. Count the paths that have few choices
 #check APulso.ResidueTree.separate
@@ -3247,6 +3252,36 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ResidueNow.Branches
 #check APulso.ResidueNow.sparse
 #check APulso.ResidueNow.threshold
+
+-- §1.38.5. Use the shorter input only once
+#check APulso.SquareShort.inverse
+#check APulso.ResidueInput.mass
+
+-- §1.38.6. Count at the earlier output
+#check APulso.ResidueSource.Linear
+#check APulso.ResidueSource.Weighted.orders
+#check APulso.ResidueSource.Linear.cost
+#check APulso.ResidueSource.Selection
+#check APulso.ResidueSource.heat
+
+-- §1.38.7. Let each row choose for itself
+#check APulso.ResidueReceipt.paste
+#check APulso.ResidueReceipt.Small
+#check APulso.ResidueReceipt.linear_bound
+#check APulso.ResidueReceipt.Bound.inputs
+#check APulso.ResidueBridge.charge
+#check APulso.ResidueBridge.share
+
+-- §1.38.8. Put back the signs
+#check APulso.ResidueEligible.mask
+#check APulso.ResidueEligible.measurable
+#check APulso.ResidueEligible.retained
+#check APulso.ResidueMask.thin
+#check APulso.ResidueMask.selection
+#check APulso.ResidueRemainder.remaining
+#check APulso.ResidueRemainder.bound
+#check APulso.ResidueEarlier.witness
+#check APulso.ResidueEarlier.linear
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

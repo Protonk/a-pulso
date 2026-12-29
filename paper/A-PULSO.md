@@ -17343,6 +17343,164 @@ input $p$ as an **output**. Look back at the pairs
 that supplied it on this very motion. How much
 of the branching survives that move?
 
+#### 1.38.5. Use the shorter input only once
+
+In §1.33.19 we needed the set of **all** inputs to
+$G$. Now take any $F\subseteq G$. Write $I$ for just
+its shorter inputs, counting each signed key once.
+Then
+$$
+                 S_F^2\le52 X_I Z^2,\qquad
+                 X_I=\sum_{p\in I}|p|x_p^2 .                 \tag{82}
+$$
+Why doesn't it matter how many outputs $p$ serves?
+Put $y_j=\sqrt{|j|}x_j$. Go back one inequality in
+§1.34.7 and use $|k|\le2|q|$ on just one of the four
+powers of $|k|$ in the square. This gives
+$$
+       c_e^2\le |k|^4 x_k^2 x_p^2 x_q^2
+           \le \frac{y_q^2}{|p|}\, 2 y_p^2 w_k^2 .
+$$
+Apply Cauchy to these two factors.
+
+In the first sum hold $q$ fixed. Then $p$ determines
+$k$, so the shorter keys are distinct. By the shell
+count of (47)
+$$
+ \sum_{0<|p|\le |q|}\frac1{|p|}
+   \le |q|\sum_{0<|p|\le |q|}\frac1{|p|^2}
+   \le 26 |q|^2 .
+$$
+Multiplying by $y_q^2$ and summing gives at most $26 Z$.
+In the second sum hold $p$ fixed. The outputs are
+distinct, so the sum is at most $2 X_I Z$. This
+proves (82).
+
+Thus if we can limit the first moment on a set of
+shorter inputs, we limit the sum carried by **all**
+their uses. We shall do this by asking what those
+rows received.
+
+#### 1.38.6. Count at the earlier output
+
+At an earlier date write $a+h=k$, $|a|\le|h|$. Select
+any orders at each output. On a tie take the transported
+input for $a$ in that order. Suppose the number of
+distinct $a$ of length at most $R$ is at most $C R$
+at each $k$, for all $R\ge1$. Put $d_k$ equal to the
+sum of the lengths of the selected terms there.
+
+At $k\ne0$ let $l=\max(1,|k|/2)$. Then $|h|\ge l$.
+The number of selected orders with $|h|\le R$ is at
+most $2 C R$, since $a$ determines its partner. Hence
+$$
+        \sum_{\mathrm{selected}}\frac1{|h|^2}
+                 \le\int_l^\infty \frac{4 C R}{R^3}\,dR
+                 \le\frac{8C}{|k|}.
+$$
+Each term has length at most $|k|x_a x_h$ by §1.33.9.
+Use Cauchy with $1/|h|$ and $|h|x_a x_h$. In the
+second sum each pair $(a,h)$ occurs at most twice
+across **all** outputs, since it fixes $k$. Thus
+$$
+        \sum_{k\ne0}\frac{d_k^2}{|k|}
+               \le 8 C\cdot 2 E Y .
+$$
+Take finite parts first, then exhaust the orders.
+As in (63) allow the selections and $C$ to vary
+measurably with the earlier date $v$. Write $W_k$
+for the heat integral of $d_k$ from $s$ to $t$. Then
+$$
+             \sum_k |k| W_k^2\le16\int_s^t C E Y.           \tag{83}
+$$
+There is no restriction on how many outputs one
+earlier input may serve. The count starts over at
+each output.
+
+#### 1.38.7. Let each row choose for itself
+
+Fix $0<\theta<1$, a positive depth in §1.33.2 and
+$\delta>0$. Back at $t$, take $F$ to be the edges
+of $G$ whose shorter input $p$ can get
+$$
+                         W_p\ge\delta J_p(t)
+$$
+by **some** selection of §1.38.6 with the given $C$.
+Use the receipt in the last test for $p$ in (43).
+
+Perhaps no two inputs would choose the same
+selection. For each distinct $p$ take one that works
+for it. Keep just its orders at output $p$. Put
+these choices together and take nothing at any other
+output. The count holds at each output and the dates
+of selection of each order remain measurable. We
+have kept each $W_p$ exactly.
+
+Since $J_p(t)>\theta x_p(t)$, applying (82) and (83)
+to this one selection gives
+$$
+ \begin{aligned}
+       (\delta\theta)^2 X_I
+           &\le \sum_{p\in I}|p|W_p^2,\\
+       (\delta\theta S_F)^2
+           &\le 52\cdot16\,Z^2\int_s^t C E Y.
+ \end{aligned}                                                \tag{84}
+$$
+In particular $S_F<\varepsilon S$ if
+$$
+          52\cdot16\int_s^t C E Y
+                     \le(\delta\theta\varepsilon\alpha)^2 .
+$$
+Indeed $S>\alpha Z$. With constant $C$ we can arrange
+this on a miss by starting sufficiently late as in
+§1.33.19.
+
+Outside $F$ **every** selection with this count
+contributes less in absolute lengths than $\delta J_p(t)$.
+We can choose what to test there after seeing the
+motion right up to $t$.
+
+#### 1.38.8. Put back the signs
+
+Take $C=C_1$ from §1.38.2. At an input $p$ outside
+the exception in §1.38.7 go back to the dates $v$
+accepted by (43). Among the eligible pairs at output
+$p$ keep those with positive **combined** component
+along $u_p(t)/x_p(t)$. Include both orders. Use the
+shorter inputs of just these orders at $v$ for $U$
+in §1.38.2.
+
+Test each order in this set. Does the path of its
+shorter key have more than $D$ levels with more than
+$b$ occupied children in every prescribed base $b$?
+Select the orders that fail. They meet the linear
+count with $C_1$. They also meet the measurability
+requirement. For each key the tests of §1.32.6 and
+of strict positivity are measurable. Occupancy of a
+specified child is a countable union of these tests.
+Counting children at a given level is finite and
+there are only countably many levels.
+
+Discard a pair only if **both** orders fail. On a
+tie one may pass and the other fail. In that case
+keep the pair whole. Let $V_p$ be the heat integral
+of the signed components of the pairs still in hand,
+in the same direction and at the same dates. Then
+$$
+                    V_p>(1-\eta-\delta)J_p(t).               \tag{85}
+$$
+Indeed by (41) the eligible component on an accepted
+date is at least $(1-\eta)\beta$. Omitting nonpositive
+pairs can only raise it. The discarded positive pairs
+cost at most the integral of the absolute lengths of
+the failing orders, less than $\delta J_p(t)$ by §1.38.7.
+
+Thus we can keep almost the full receipt in its
+original direction. In binary the earlier count
+requires **three** occupied children. We have yet
+to put this together with the five at the current
+output.
+
 
 ## 2. Freeboard
 

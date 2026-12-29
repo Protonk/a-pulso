@@ -119,7 +119,7 @@ theorem low (ha : 0 ≤ a) (hs : 0 ≤ S) (hm : energy x ≤ M)
     (by norm_num : (0:ℝ) ≤ 3/2)) (by positivity)).trans_eq ?_
   ring
 
-private theorem inverse (hr : 0 ≤ r) {V : Finset Lattice}
+theorem inverse (hr : 0 ≤ r) {V : Finset Lattice}
     (cut : ∀ p ∈ V, length p ≤ r) : (∑ p ∈ V, (length p)⁻¹) ≤ 26 * r^2 := by
   have step (p) (hp : p ∈ V) : (length p)⁻¹ ≤ r * (length p)⁻¹ ^ 2 := by
     by_cases z : length p = 0
