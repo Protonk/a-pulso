@@ -2,10 +2,13 @@ import APulso.AbsentProduct
 import APulso.ActionModulus
 import APulso.Agreement
 import APulso.AgreementCoast
+import APulso.AgreementComparison
 import APulso.AgreementCone
+import APulso.AgreementInterior
 import APulso.AgreementJet
 import APulso.AgreementLog
 import APulso.AgreementPrice
+import APulso.AgreementSign
 import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
