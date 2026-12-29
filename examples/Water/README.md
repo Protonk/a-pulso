@@ -5,6 +5,47 @@ calculation. Lean runs when we prepare [motion.js](../../site/motion.js)
 and [reading.js](../../site/freeboard/reading.js). The browser evaluates
 ordinary JavaScript.
 
+## Start from the red bead
+
+Use [`import Freeboard`](../Freeboard.lean) for the pool proofs.
+For the column alone `import Water` is enough. The browser
+[station](../../site/freeboard/station.js) describes an isolated
+column with depth $h$ metres. The two entries in a
+[`Water.Station.Reading`](Station.lean) are velocities in m/s.
+Their sum and difference are the upper and lower layer velocities.
+
+| In the pool | In Lean |
+| --- | --- |
+| `red.m`, `red.s` | `p : Freeboard.Reading`, the ordered pair of mean and half-difference |
+| `red.contact`, `toys.coast(red, 0).a` | `Freeboard.saved p h rate` gives their exact relation. |
+| `toys.coast(red, seconds).surface` | `Freeboard.coast` gives attainment, the evolved state, both measured velocities and the signed surface velocity. |
+| `toys.step(red, t)` | `Freeboard.step t p` gives the two velocities. `Freeboard.evolve` and `Freeboard.surface` use local time $t$. |
+| `toys.play(red, events)` | `Freeboard.play events p` gives the two final velocities. `Freeboard.discounted` gives the discounted payoff. |
+
+The clock is $t=\mathrm{rate}\,\mathrm{seconds}/h^2$. Use the saved
+`mixing` rate when present. Otherwise the browser uses $0.09(1.12)^2$,
+as in this client for the red bead. The formulas are for exact real
+arithmetic in the fitted column.
+
+```lean
+import Freeboard
+
+open Toromi Toromi.Lifetime Toromi.TorusSeries
+open Real
+
+-- In toys.coast(red, seconds) use h = red.h and p = (red.m, red.s).
+example (p : Freeboard.Reading) (h seconds : ℝ)
+    (hh : 0 < h) (hs : 0 ≤ seconds) :
+    let t := Freeboard.clock (0.09 * 1.12 * 1.12) seconds h
+    let q := Freeboard.step t p
+    let v := PeriodicIVP.flow.value (Freeboard.state p) t
+    t ∈ (flowPrefix (Freeboard.state p)).attained ∧
+      (velocity v.val 2 ![0,0,0]).re = Water.surfaceVelocity π (√2) q.1 q.2 := by
+  obtain ⟨live, _, _, read⟩ :=
+    Freeboard.coast p h (0.09 * 1.12 * 1.12) seconds hh (by norm_num) hs
+  exact ⟨live, read⟩
+```
+
 ## Advance part of a simulation
 
 [Freeboard](https://protonk.github.io/a-pulso/freeboard/) needs a new
@@ -23,6 +64,8 @@ to the direction in which it varies. Its self-advection vanishes.
 Navier–Stokes evolution. The amplitudes are multiplied by
 $e^{-\tau}$ and $e^{-9\tau}$ with $\tau=\nu(\pi/2)^2\,\Delta t/h^2$.
 
+Here the solver stores **momenta per unit density** in m²/s.
+Multiply the station's two velocities by $h$ before using this interface.
 Let $m$ be depth times mean velocity, $s$ depth times half the difference
 between upper and lower velocities. [Water.local_coast](../Water.lean)
 realizes the update on **every** pair $(m,s)$ by measuring that solution

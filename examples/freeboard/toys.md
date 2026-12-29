@@ -361,7 +361,10 @@ At the red bead, `red.contact` gives the velocity the drag rule
 would use at the centre of its patch. With the brake still on,
 it reads +0.150 m/s. The surface there runs the other way.
 Compare `toys.coast(red, 0).a` with `red.contact`. In this fit
-they always have the same sign.
+they always have the same sign. In Lean, [`Freeboard.saved` and
+`Freeboard.coast`](../Water/README.md#start-from-the-red-bead)
+use this same velocity pair in m/s. The latter takes seconds and
+performs the clock conversion at the saved depth.
 
 The three calls start from the same red bead sample. Holding the depth
 fixed and letting just that profile mix gives surface velocities of

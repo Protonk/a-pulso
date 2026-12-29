@@ -7,6 +7,7 @@ increments (mean, contrast) and nonnegative local times. The statements
 are over the reals. No hypothesis about the pool's trajectories is made. -/
 namespace Water.Station
 open APulso Real Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
+open Toromi.TorusSeries
 open scoped NNReal
 noncomputable section
 
@@ -112,6 +113,26 @@ theorem mean_gap (es : List Event) (m s r : ℝ) :
 def state (p : Reading) :=
   Column.profile (amplitudes p.1 p.2).1 (amplitudes p.1 p.2).2
 
+/-- The station records velocities, with depth already divided out. -/
+theorem measure_state (p : Reading) : Column.measure (state p) = p :=
+  read_amplitudes p.1 p.2
+
+/-- At the red bead, the layer velocities are `m+s` and `m-s` in m/s.
+The weighted contact reading determines the slow amplitude returned by
+`toys.coast(red, 0).a`. -/
+theorem saved (p : Reading) (h rate : ℝ) :
+    let contact := contactBlend (tilt (√2)) p.1 p.2
+    let q := step (Water.clock rate 0 h) p
+    contact = (√2/2) * (p.1 + p.2) + (1 - √2/2) * (p.1 - p.2) ∧
+      (amplitudes q.1 q.2).1 = π * (2 + √2) / 8 * contact := by
+  have zero : step (Water.clock rate 0 h) p = p := by
+    simp [Water.clock, step, slow, fast, middle, crossWeight, meanStep, shearStep]
+  intro contact q
+  refine ⟨contact_layers p.1 p.2, ?_⟩
+  unfold q
+  rw [zero]
+  exact slow_from_contact p.1 p.2
+
 /-- A zero clock keeps adjacent kicks separate in a single program. -/
 def program : List Event → List Instruction
   | [] => []
@@ -143,6 +164,30 @@ theorem evolve (p : Reading) (t : ℝ≥0) :
   rw [← h, update]
   simp only [state, decode]
   exact ⟨live, value⟩
+
+/-- The signed surface velocity of the isolated column at local time `t`. -/
+theorem surface (p : Reading) (t : ℝ≥0) :
+    (velocity (PeriodicIVP.flow.value (state p) t).val 2 ![0,0,0]).re =
+      surfaceVelocity π (√2) (step t p).1 (step t p).2 := by
+  rw [(evolve p t).2]
+  generalize step (t:ℝ) p = q
+  have h := surface_eq (amplitudes q.1 q.2).1 (amplitudes q.1 q.2).2
+  rw [read_amplitudes] at h
+  exact h.symm
+
+/-- For `toys.coast(sample, dt)`, use `p = (sample.m, sample.s)` in m/s,
+fixed depth `h` in metres, mixing rate in m²/s and `dt` in seconds.
+`Water.clock` gives the dimensionless time of this single coast. -/
+theorem coast (p : Reading) (h rate dt : ℝ) (hh : 0 < h) (hr : 0 ≤ rate) (hd : 0 ≤ dt) :
+    let t := Water.clock rate dt h
+    let q := step t p
+    let v := PeriodicIVP.flow.value (state p) t
+    t ∈ (flowPrefix (state p)).attained ∧ v = state q ∧ Column.measure v = q ∧
+      (velocity v.val 2 ![0,0,0]).re = surfaceVelocity π (√2) q.1 q.2 := by
+  intro t q v
+  have ht : 0 ≤ t := div_nonneg (mul_nonneg hr hd) (mul_pos hh hh).le
+  obtain ⟨live, value⟩ := evolve p ⟨t, ht⟩
+  exact ⟨live, value, (congrArg Column.measure value).trans (measure_state q), surface p ⟨t, ht⟩⟩
 
 /-- Realize every prefix, so evaluating a tape never uses the convention
 for a missing endpoint. -/

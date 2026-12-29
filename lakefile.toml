@@ -1,6 +1,6 @@
 name = "a_pulso"
 version = "0.1.0"
-defaultTargets = ["APulso", "RestoreShear", "ActionLoop", "Water"]
+defaultTargets = ["APulso", "RestoreShear", "ActionLoop", "Water", "Freeboard"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -24,3 +24,7 @@ srcDir = "examples"
 name = "Water"
 srcDir = "examples"
 roots = ["Water", "Water.Face", "Water.Arrival", "Water.Crossing", "Water.Station", "Water.Touch", "Water.Mirror", "Water.Spill", "Water.Transit", "Water.Surface", "Water.Fifth", "Water.Sweep", "Water.Travel", "Water.Stress", "Water.Collision"]
+
+[[lean_lib]]
+name = "Freeboard"
+srcDir = "examples"

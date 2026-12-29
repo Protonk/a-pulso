@@ -1,0 +1,33 @@
+import Water
+import Water.Arrival
+import Water.Collision
+import Water.Column
+import Water.Crossing
+import Water.Face
+import Water.Fifth
+import Water.Mirror
+import Water.Reading
+import Water.Spill
+import Water.Station
+import Water.Stress
+import Water.Surface
+import Water.Sweep
+import Water.Touch
+import Water.Transit
+import Water.Travel
+
+/-! The Freeboard column, station, faces and experiments in §2.
+
+Start with an isolated station reading p = (red.m, red.s) in m/s.
+`Freeboard.coast p h rate dt` uses seconds and a positive depth.
+`Freeboard.evolve` and `Freeboard.surface` use the local column clock.
+For a list of interventions `Freeboard.play` returns the two velocities.
+`Water.Station.discounted` gives the corresponding discounted reading.
+
+These are exact real identities for parts of the update. Spill volumes,
+hoop motion and the paths of the two stroke tips are pool measurements. -/
+
+namespace Freeboard
+export Water (clock step)
+export Water.Station (Reading Event state saved evolve surface coast play program discounted)
+end Freeboard
