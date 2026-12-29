@@ -123,6 +123,53 @@ misses some history. Yet the list of all names has weight one
 and meets every history. The estimate for infinite lists is what
 allows the finite family in §1.33.12.
 
-The bound on the aggregate after deletion leaves a quantitative
-question open. Can we insist on a substantial part of that
+The bound on the aggregate after deletion raises a quantitative
+question. Can we insist on a substantial part of that
 aggregate **and** disjoint names across the histories carrying it?
+
+## How often must an input be used?
+
+An Astra reader took this question to OpenAI's *Paths, trees and
+grids separate Valiant's hierarchy* (24 November 2026). Look at
+the common terminal sites on pages 6–8 and the change in order of
+summation just below (6.1) on page 15. The choices may differ for
+every summand. What can we still pay for once across all of them?
+
+Here an unordered split may charge its output or either input.
+Each choice leads to the same bound because the other two signed
+keys determine the whole order. We cannot count a split a second
+time just because it has two different histories. The tensor
+result itself is never used. In the Fourier problem the two
+inputs and the output come from a single velocity.
+
+The first test was one pair per output. Try to defeat it by
+using as many pairs as desired at every output, while still
+requiring fresh inputs. Equation (61) bounds even this larger
+selection. Its contribution can be forced below any prescribed
+fraction of $Z$ on the interval where (59) holds.
+
+High counts alone could be explained by tiny pairs. In §1.33.16
+erase a pair as soon as it accounts for too much at one of its
+three places. This might make further pairs too large elsewhere.
+Count backwards at the place charged. All later charges there were
+still present at the erasure. The difference of squares pays for
+all the rounds and gives (62).
+
+The current pairs in (59) survive a list of weight $A(1+X)$
+chosen afresh at each date. Avoidance along a forest in §1.33.1
+uses a single list of weight at most $A$. In either case the
+motion itself stays fixed.
+
+There is a further test in §1.33.18. Let each input change which
+output it serves as often as it likes. Even let the entire choice
+depend on the receiving date. In (60) the output array can be
+varied independently *in the estimate*. Testing with the selected
+lengths divided by squared frequency gives the source norm needed
+for the heat integral. The resulting bound (64) concerns what
+the current inputs themselves received. It is uniform once the
+allowance $U$ is fixed with finite integral against $EY$.
+
+The next test is to ask for all three local comparisons of (59)
+on the earlier splits that actually supply those receipts. Their
+receiving directions can differ from the current directions at
+the date of supply.

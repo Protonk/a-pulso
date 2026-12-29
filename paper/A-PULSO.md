@@ -15834,6 +15834,304 @@ We have made the names distinct throughout a history.
 How much of the contribution can be carried by histories
 that stay distinct **from one another**?
 
+#### 1.33.13. Can the distinct choices carry the sum?
+
+Allow as many positive pairs as we like at each current
+output. If an input may be used only once in the whole
+sum, we can require that **every** such choice carry less
+than $\varepsilon Z$, for any $\varepsilon>0$. This is on
+the very interval where the available pairs together
+contribute more than $\alpha Z$, for any $0<\alpha<1$.
+
+An edge $e$ is one current unordered split $p+q=k$ with
+positive combined component. Its contribution $c_e$
+includes the test against $|k|u_k$ in §1.32.10. Use
+$$
+                l_e=\max(|k|,|p|,|q|).
+$$
+Give each signed key two places, one as output and one as
+input. The edge meets three places, the output $k$ and the
+two different inputs $p,q$. Count the edge once however
+many histories use it.
+
+We will prove more. Prescribe $L>0$ and $A\ge0$. On a miss
+there is a **fixed finite** set of edges on an open interval
+such that the following holds throughout. Delete all edges
+touching any list of names of weight at most $A(1+X)$.
+For the remaining set $G$ we have
+$$
+ \begin{aligned}
+                 \sum_{e\in G} c_e&>\alpha Z,\\
+         L(1+X)l_e c_e&<P_v(G)
+          :=\sum_{\substack{f\in G\\f\text{ meets }v}}c_f
+       \quad(e\in G,\ v\text{ on }e).
+ \end{aligned}                                                \tag{59}
+$$
+Thus each place still used meets more than $L(1+X)|v|$
+edges. At an input each use is at a different output.
+For example take $L=100$, $\alpha=0.99$ and $\varepsilon=0.01$.
+More than $0.99Z$ remains, yet every edge carries less than
+one hundredth of the remaining sum at **each** of its three
+places. Using each input once gives less than $0.01Z$ in all.
+
+We may keep the interval inside the one in §1.33.1. Each
+edge in (59) has its output and both its inputs in $Q_d$.
+The list of weight $A(1+X)$ may change with the date. Its
+avoidance concerns just the three current keys. For earlier
+histories §1.33.1 still uses the fixed allowance $A$.
+
+#### 1.33.14. The two other keys determine the third
+
+For a finite set $S$ of edges put
+$$
+       J_v^2=\sum_{\substack{e\in S\\e\text{ meets }v}}
+                  l_e c_e^2,\qquad J_v\ge0 .
+$$
+At every attained date we have
+$$
+                    \sum_v J_v\le 6\sqrt{ZEY}.                \tag{60}
+$$
+We prove this even with $c_e$ replaced by $|k|y_k d_e$,
+where $d_e$ is the sum of the lengths of the two ordered
+terms and $y$ is any nonnegative array. Use
+$Z(y)=\sum |k|^3 y_k^2$ in place of $Z$. No positivity
+test on the split is then needed. Omit zero terms.
+
+Put $z_k=|k|^3 y_k^2$, $a_p=x_p^2$ and $b_q=|q|^2x_q^2$.
+By §1.33.9 one order has length at most
+$\min(|k|,|q|)x_p x_q$. Since $l_e\le |k|+|q|$,
+$$
+                 l_e\min(|k|,|q|)^2\le 2|k||q|^2.
+$$
+Square the sum of the two bounds using
+$(a+b)^2\le2(a^2+b^2)$. Thus
+$$
+             l_e (|k|y_k d_e)^2
+                  \le 4 z_k(a_p b_q+b_p a_q).
+$$
+Sum over the two orders of each edge, once each.
+This gives
+$$
+ \begin{aligned}
+ A_k&=\sum_{p+q=k} a_p b_q,&
+ J_{\rm out,k}&\le 2\sqrt{z_k A_k},\\
+ B_p&=\sum_{k-q=p} z_k b_q,&
+ J_{\rm in,p}&\le 2\sqrt{a_p B_p}+2\sqrt{b_p C_p},\\
+ C_q&=\sum_{k-p=q} z_k a_p .
+ \end{aligned}
+$$
+In each sum the two varying keys specify the order
+uniquely. Extending to all pairs of those keys gives
+$$
+        \sum A_k\le EY,\qquad
+        \sum B_p\le Z(y)Y,\qquad
+        \sum C_q\le Z(y)E.
+$$
+Cauchy–Schwarz bounds the three resulting sums by
+$2\sqrt{Z(y)EY}$ each. Take $y=x$ for (60).
+Listing an order again with another history would
+destroy the step where two keys determined the third.
+
+#### 1.33.15. Paying at just one of the three places
+
+Assign each edge of a selection to any one of its three
+places. Suppose the edges assigned to each $v$ satisfy
+$\sum 1/l_e\le U$. By Cauchy–Schwarz their contributions
+sum to at most $\sqrt U J_v$. Thus by (60) the entire
+selection contributes at most
+$$
+                         6\sqrt{UZEY}.                        \tag{61}
+$$
+This holds also for infinite selections by taking finite
+parts. We can take $U=1$ if each input is used at most
+once, even with no restriction on outputs.
+
+How small is that on the interval of (57)? By (47) and
+§1.32.10,
+$$
+      2\sqrt{ZEYD(1+X)}< F_R\le \sqrt{312}\sqrt Z\,Y .
+$$
+All of $E,Y,Z$ are positive there. Thus
+$$
+        ED(1+X)<78Y,\qquad
+        \frac{EY}{Z}\le\frac{EX}{Y}<\frac{78}{D}.
+$$
+Given any fixed $U$ we can choose $D$ large enough to make
+(61) less than $\varepsilon Z$. The estimate covers even
+selections using outputs outside $R$.
+
+Now consider an edge that accounts for too much of the
+sum at **any** of its places. Erase it and charge it there.
+As the sum left at a place decreases, another edge may
+account for too much of what remains. A charge limit
+imposed just at the start could be useless after many
+erasures. We need a bound for all the erasures together.
+
+#### 1.33.16. What one edge can account for
+
+Fix a date and a finite set $S$ of edges. Put $T>0$.
+While the current set $G$ has an edge $e$ meeting a place
+$v$ with
+$$
+                         P_v(G)\le T l_e c_e ,
+$$
+erase $e$ and charge it to one such $v$. Start with $G=S$.
+
+Let $b_v$ be the total contribution charged to $v$. Count
+the charges there **backwards**. When we include $c_e$,
+write $b$ for the amount already counted. All those later
+charges were still present when we erased $e$. Thus
+$$
+ \begin{aligned}
+       (b+c_e)^2-b^2&\le 2(b+c_e)c_e\\
+                     &\le 2P_v(G)c_e\le 2T l_e c_e^2 ,
+ \end{aligned}
+$$
+where $G$ is the set just before that erasure. It follows
+that $b_v^2\le2T J_v^2$. By (60) **all** erasures together
+cost at most
+$$
+                     \sum_v b_v\le6\sqrt{2TZEY}.              \tag{62}
+$$
+Every remaining edge satisfies the strict reverse inequality
+at all three places. The order of erasure was arbitrary.
+
+This also explains why a count of edges would miss part
+of the conclusion. If one edge were carrying half the
+sum at an input, we could erase it there with $T=2$,
+however many other edges used that input.
+
+#### 1.33.17. One set of pairs before any deletions
+
+Choose $\alpha<\alpha_1<1$. Take $K$ so large that
+$$
+                K-4A>L,\qquad (1-6A/K)\alpha_1>\alpha.
+$$
+In §1.33.10 take $(1-\eta')\gamma>\alpha_1$. Increase $D$
+in (57) to meet §1.33.15 and to have
+$2(1-\eta')\sqrt D>6\sqrt{2K}$. We may do so before taking
+the interval and the family of §1.33.12.
+
+At a date there, positive eligible pairs at the outputs
+of $R$ together contribute more than $(1-\eta')F_R$.
+With $T=K(1+X)$, (57) therefore gives a finite set
+contributing more than
+$$
+                     \alpha_1 Z+6\sqrt{2TZEY}.
+$$
+Use (62). The remaining set contributes more than
+$\alpha_1 Z$ and each of its edges satisfies $T l_e c_e<P_v$
+at each place it meets. These are finitely many strict
+inequalities. Keep this same set on a smaller open interval
+using continuity and openness of membership in $Q_d$.
+
+Now take any allowed list. At a surviving place $v$ each
+deleted incident edge has a forbidden key at another place.
+For each forbidden name there are at most two signs and two
+other places. Specifying these determines the edge. Since
+$1/l_e$ is at most the reciprocal length of that key, the
+sum of $1/l_e$ lost here is at most $4A(1+X)$. Thus we lose
+at most $4A/K$ of $P_v$ and the second inequality of (59)
+follows.
+
+For the total, charge edges with a forbidden input to
+their output, even if forbidden too. At each output they
+cost at most $2A/K$ of its sum, since the partner is fixed
+by one input. Charge the rest to an input. At each input
+the forbidden outputs likewise cost at most $2A/K$ of its
+sum. The input sums count every edge twice. The total loss
+is at most $6A/K$ of the starting contribution, proving (59).
+
+What if we follow (43) back from many rows at once?
+How much of their heat-weighted receipts can we keep if
+each input may serve just one output at a time, even
+allowing that output to change with the date?
+
+#### 1.33.18. Change the assignments at every date
+
+Fix a receiving date $t$. At each $s<r<t$ select any
+unordered splits and assign each to one of its three
+places. At each place require
+$$
+                     \sum_{\text{assigned }e}1/l_e\le U(r).
+$$
+Make the selections measurable in date. The assignment
+may change with the date. For example allow each input
+to serve only one output at a time. Then we can take
+$U=1$, since that input and its output fix its partner.
+
+Let $d_k(r)$ sum the lengths $d_e$ of §1.33.14 for all
+selected splits at $k$. Include both orders, even those
+pointing the wrong way. At this date (61) with the
+arbitrary array $y$ gives
+$$
+              \sum_k |k| y_k d_k
+                       \le 6\sqrt{U Z(y) E Y}.
+$$
+First take finite selections. Use $y_k=d_k/|k|^2$ away
+from zero, so that the left side equals $Z(y)$. Cancel
+its square root if positive and exhaust the selection.
+Thus
+$$
+                     \|d\|_{-1/2}^2\le 36 U E Y .
+$$
+Put $w=\mathcal H(0,d)$, beginning at $s$. This uses
+exactly the heat factor in (43). Section 1.33.5 with
+$\sigma=1/2$ gives
+$$
+                     \|w(t)\|_{1/2}^2
+                           \le 36\int_s^t U E Y.              \tag{63}
+$$
+We assume the right side finite, with $U$ nonnegative
+and measurable. This estimate permits a new choice of
+the whole selection for each receiving date.
+
+Can all the rows we need have such small receipts that
+even the allowance in (63) would suffice?
+
+#### 1.33.19. What the inputs themselves had to receive
+
+Take the set $G$ remaining in (59) at $t$. Let $I$ be
+its signed input keys, counted once each. Write
+$x_I=x{\bf1}_I$, $X_I=\sum_{k\in I}|k|x_k^2$. Then
+$$
+     \alpha Z<\sum_{e\in G}c_e
+        \le \sqrt Z\|x_I*x_I\|_{1/2}
+        \le \sqrt{312}\sqrt Z\,\|x_I\|_1^2
+        \le \sqrt{312 X_I}\,Z.
+$$
+Indeed at each output the selected lengths sum to at
+most $|k|(x_I*x_I)_k$. Use Cauchy–Schwarz, (47), then
+interpolation. Hence $X_I>\alpha^2/312$.
+
+Every $k\in I$ passed (43) at $t$ in its test for $Q_d$.
+Write $J_k(t)$ for that receipt. How much can the
+selections of §1.33.18 supply to these rows together?
+Even their absolute lengths at **all** dates give only
+$$
+ \frac{\sum_{k\in I}|k|x_k(t)w_k(t)}
+      {\sum_{k\in I}|k|x_k(t)J_k(t)}
+ \le \frac{\sqrt{X_I}\,\|w(t)\|_{1/2}}{\theta X_I}
+ \le \frac{6\sqrt{312}}{\theta\alpha}
+               \left(\int_s^t U E Y\right)^{1/2}.              \tag{64}
+$$
+Here $J_k(t)>\theta x_k(t)$. In particular we have allowed
+a choice of different splits for the same input at every
+earlier date, with no information carried between choices.
+
+On a miss fix any $U$ with finite integral against $EY$
+on the whole attained interval. This includes every
+constant by §1.25.1. Start sufficiently late at an attained
+$s$ to make the right side arbitrarily small for all
+subsequent $t$. Now obtain (59) starting at this $s$.
+Throughout its interval the same bound works after **any**
+allowed deletion there.
+
+We needed repeated use even to supply the inputs to the
+current splits. Can we keep a large share of their receipts
+while requiring each earlier split, at its own date, to
+pass the local comparison in (59) at all three places?
+
 
 ## 2. Freeboard
 

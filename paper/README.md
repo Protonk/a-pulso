@@ -332,6 +332,13 @@ be affordable. The [gambler's two counts](../docs/who-supplies-both.md#what-to-s
 suggested the subtraction. The finite family in §1.33.12 works
 on one interval for every forbidden list of the prescribed weight.
 
+Compare this with §1.33.13. Using fresh inputs everywhere can
+leave almost none of the required sum. At an input, try changing
+the output it serves from one date to the next. Equation (64)
+still bounds what can reach all the receiving rows together.
+The [discussion of repeated inputs](../docs/who-supplies-both.md#how-often-must-an-input-be-used)
+explains the two different allowances in this experiment.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -579,6 +586,8 @@ claims with their formal statements still requires reading both.
 | §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. The passages to the full array, weighted iteration and induction over depth are by hand. |
 | §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) | Lean checks finite output selection given a strict surplus, (58) even for infinite lists, the remaining component and a positive combined pair. The interval, integration and parameter choices are by hand. |
 | §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean checks the construction of a finite family of forests given starting rows and local choices for every allowed list. Supplying the starting triples and choices on the actual motion, the common interval and the switch-off consequence are by hand. |
+| §1.33.13–17 Repeated inputs | [Three places](../APulso/RelayReuse.lean) · [Erasures](../APulso/RelayPeel.lean) | Lean checks the smaller length bound, extension by an injective projection, the finite estimates given the grouped sums, erasure with a bound on all charges and the loss at one place. The identification of the sums for actual splits, the counts after deletion and the common interval are by hand. |
+| §1.33.18–19 Changing assignments | [Receipts](../APulso/RelayReuse.lean) · [Heat](../APulso/RelayHeat.lean) | Lean checks the scalar cancellation, finite heat estimate and final comparisons given their input bounds. The heat calculation with a different selection at each date, the application of (47) and the choice of a late start are by hand. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -2798,6 +2798,48 @@ Each check prints the statement including its hypotheses. -/
 -- even infinite ones.
 -- Passing to a common interval and applying the coast result are by hand.
 
+-- §1.33.13. Can the distinct choices carry the sum?
+-- The statement (59) combines the following steps.
+
+-- §1.33.14. The two other keys determine the third
+#check APulso.RelayReuse.smaller
+#check APulso.RelayReuse.projection
+#check APulso.RelayReuse.place
+#check APulso.RelayReuse.bound
+-- Grouping the two orders and identifying the three injective
+-- projections in (60) are by hand.
+
+-- §1.33.15. Paying at just one of the three places
+#check APulso.RelayReuse.one
+#check APulso.RelayReuse.assigned
+#check APulso.RelayReuse.ratio
+-- The strict gap in ratio comes from (47) and (57) in the text.
+
+-- §1.33.16. What one edge can account for
+#check APulso.RelayPeel.total
+#check APulso.RelayPeel.Result
+#check APulso.RelayPeel.peel
+#check APulso.RelayPeel.deleted_bound
+-- The budget for deleted_bound is the sum in (60).
+
+-- §1.33.17. One set of pairs before any deletions
+#check APulso.RelayReuse.lost_share
+#check APulso.RelayReuse.survives
+-- Counting collisions, summing across places, taking the interval
+-- and choosing the parameters are by hand.
+
+-- §1.33.18. Change the assignments at every date
+#check APulso.RelayReuse.dual
+#check APulso.RelayHeat.finite
+-- The output test, exhaustion and application to the heat integral
+-- with changing assignments are by hand.
+
+-- §1.33.19. What the inputs themselves had to receive
+#check APulso.RelayReuse.input_mass
+#check APulso.RelayReuse.receipts
+-- The hypotheses from the convolution and the receipt estimates
+-- and the late choice of starting date are supplied in the text.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
