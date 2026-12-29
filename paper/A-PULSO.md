@@ -13740,6 +13740,345 @@ in positive time for this restricted sum. We have used the
 radial symmetry at release. We made no assumption that the
 motion retains it.
 
+#### 1.29.8. Every represented rate loses a reflection
+
+Take any output off the axes and diagonals. At one rate
+$\rho$ let $D=2\rho-|k|^2>0$ and consider **all** ordered
+splits. They correspond exactly to
+$$
+ \mathcal A=\{d\in\mathbb Z^2: |d|^2=D,\ d\equiv k\bmod 2\},
+ \qquad p=(k+d)/2,\quad q=(k-d)/2 .
+$$
+Include zero inputs in this count. Let $R$ be reflection
+through $k$ and $S$ reflection in the horizontal axis.
+Then $S$ permutes $\mathcal A$. A split has its reflected
+inputs precisely when $Rd\in\mathcal A$.
+
+Consider $M=RS$, a rotation. Its trace
+$2(k_1^2-k_2^2)/|k|^2=A/B$ in lowest terms has $B>1$.
+Indeed its sine and cosine are rational. Integer trace
+would leave only $0,\pm1,\pm2$. The values $\pm1$
+require irrational sine, and the others require an axis
+or a diagonal.
+
+For $j\ge1$, the trace $t_j$ of $M^j$ has reduced
+denominator $B^j$. Use $t_0=2$, $t_1=A/B$ and
+$t_{j+2}=t_1t_{j+1}-t_j$. The numerators $B^jt_j$
+are congruent to $A^j$ modulo $B$ for $j\ge1$.
+If $d$ and $M^j d$ are in $\mathcal A$, then
+$$
+                   D t_j=2d\cdot M^j d\in\mathbb Z .
+$$
+Thus $B^j\mid D$. Put $v=\max\{j:B^j\mid D\}$. Successive
+steps by $M$ within the set form disjoint chains of at most
+$v+1$ points. At each last point $d$, $Sd$ lacks its
+reflection. Hence at least $1/(v+1)$ of the splits lack it.
+
+For $k=(2,1)$, $D=25$, we have $B=5$ and $v=2$.
+The six differences are $(\pm4,\pm3)$ and $(0,\pm5)$.
+Exactly $(4,3)$ and $(-4,-3)$ lose their reflections.
+Here the bound is attained.
+
+By (28) a single dilation gives a nonzero group at
+**every** such nonempty $\mathcal A$ simultaneously.
+
+#### 1.29.9. Can a circular profile evade one test?
+
+Yes. Even smooth nonnegative circular profiles can give
+the extra cancellation in §1.29.4. Normalize $F(0)=1$ and
+write $m_j$ for the mean of $|X|^j$ under this mass. At
+small real dilations $s$ the normalized sample is
+$$
+ F_a=F(s\sqrt a)=
+ 1-\frac{m_2 a}{4}s^2+\frac{m_4 a^2}{64}s^4+O_a(s^6).
+$$
+Expand the cosine inside the integral. The angular means
+of $\cos^2$ and $\cos^4$ are $1/2$ and $3/8$. Subtracting
+the two products at $(4,2)$ and rate twelve gives
+$$
+       F_{10}F_2-F_8F_4
+       =\tfrac38(m_4-2m_2^2)s^4+O(s^6).
+$$
+For a thin smooth ring near a fixed radius inside the
+unit disc the coefficient is negative. Indeed in the
+limit $m_4=m_2^2>0$. Give that ring one quarter of the
+mass and place the other three quarters in a small smooth
+disc about zero. In the thin ring and small disc limit,
+at ring radius $r$ we get
+$$
+             m_4-2m_2^2=r^4/4-2(r^2/4)^2>0 .
+$$
+
+Choose smooth profiles on these two sides and one small
+positive $s$ preserving both signs and keeping all four
+samples positive. Interpolate the profiles linearly at
+this fixed dilation. The four samples stay positive. At
+some intermediate profile the difference vanishes.
+
+This distinguishes the two assertions. The lattice
+requires a missing reflection. It still allows the two
+different length splits to cancel exactly.
+
+
+#### 1.29.10. Can the signs keep using the same inputs?
+
+Still at one output $k$ off the axes and diagonals, put
+$d=|k|^2$. Give an unordered split the integer
+$$
+ D_\perp=\det(k,p)^2=da-\tfrac14(d+a-b)^2 .
+$$
+This expression is symmetric in $a,b$. It is unchanged
+by exchanging the inputs or by moving $p$ by a multiple
+of $k$ and $q$ by the opposite multiple.
+
+We can insist that the two signs in §1.29.6 come from
+individual pairs avoiding **any finite list** $S$ of values
+of $D_\perp$, at rates above any specified cutoff. Use the
+nonnegative weight
+$$
+              Q(a,b)=\prod_{j\in S}(D_\perp-j)^2 .
+$$
+The ordered cancellations $B(\Delta^i v,\Delta^j v)=0$
+of §1.28.1 allow every polynomial in the two lengths
+squared. In particular the sums weighted by
+$Q(a,b)(a+b)^m$ vanish for every $m$. Symmetry lets us
+combine the two orders and cancel integral reflections.
+
+Some missing reflection survives this weight. In the
+coordinates $k=(A,B)$ of §1.29.2 take
+$p=(1+nd,0)$ for large integers $n$. Its reflection has
+the same fractional parts as that of $(1,0)$, and $D_\perp$
+grows without bound. The proof of §1.29.5 applies unchanged
+with the nonzero weights included. Choose the dilation
+there to avoid the additional countable exceptions over
+all finite $S$ as well.
+
+Now apply §1.29.6 to the weighted sums. Each strict sign
+requires at least one pair of that sign with $D_\perp\notin S$.
+This assertion concerns the individual contributors. It
+does not assign the sign of a weighted sum to the original
+sum at the same rate.
+
+#### 1.29.11. Put one disc on five sheets
+
+Use the period lattice $2\pi(\mathbb Z k+\mathbb Z Jk)$
+of §1.29.3 for $k=(2,1)$. Leave the unused third coordinate
+unchanged. On this torus put a single copy of the stream
+function of §1.28.1 at the origin. Write $v$ for its
+velocity. Write $P$ for the average over the five translates
+by $2\pi j(1,0)$, $0\le j<5$. These give one representative
+of each sheet by the period test. Then
+$$
+                       v,\qquad Pv
+$$
+are two fields on the **same** torus. The latter consists
+of five disjoint copies of the original velocity at one
+fifth amplitude. It is the lift of a field on the original
+torus. Their averages agree since $P^2=P$.
+
+At the original integer keys the coefficients of both
+fields agree. The average keeps precisely those keys.
+Indeed the possible wave vectors are
+$$
+             \xi_m=(m_1 k+m_2 Jk)/5,\qquad m\in\mathbb Z^2 .
+$$
+Averaging the fifth roots of unity removes all with
+nonintegral first coordinate. Here integrality of the
+first coordinate implies integrality of the second.
+
+For $v$ both pairs of §1.29.2 now occur. They are the
+only ones at this output and rate. Indeed for an input
+$\xi_m$ the rate equation is
+$(2m_1-5)^2+4m_2^2=5$. For $Pv$ just the integer pair
+remains. Thus averaging either before or after forming
+the products can give different results even with the
+output and rate both fixed.
+
+#### 1.29.12. The term the average must supply
+
+For any subgroup $H$ of Fourier keys let $P$ keep its
+rows. Put $V=PU$, $Z=U-PU$. At any $k\in H$ the
+two inputs of one split either both belong to $H$ or
+both lie outside. Their classes modulo $H$ are opposites.
+There are no mixed terms at this output. Consequently
+$$
+ G_{k,\rho}(U)-G_{k,\rho}(V)=G_{k,\rho}(Z).
+$$
+Sum and use the row equation of the actual motion with
+prescribed input $f$. We get
+$$
+      V'=\Delta V+B(V,V)+Pf+P B(Z,Z).             \tag{29}
+$$
+This is an identity on the retained rows. It places no
+order on the operations of the motion.
+
+At the single disc of §1.29.11 the last term at $k=(2,1)$
+and rate three is exactly the negative of the retained
+pair. The same holds at **every** rate for this output,
+since reflection through $k$ preserves the cover lattice
+and the radial samples. Thus it also holds after heat
+diffusion for any duration.
+
+Does it persist on a coast? There is a reason to check
+even when all the derivatives at release agree. Both
+$v$ and $Pv$ are made of disjoint circular fields. Every
+ordered cancellation of §1.28.1 still holds for each
+field separately. From $\epsilon v$ and $\epsilon Pv$
+the two coasts have identical averages to every order at
+release by (24). An argument from those derivatives
+cannot tell us what the last term of (29) will do.
+
+#### 1.29.13. Keep the next product in the actual equation
+
+Let $Q$ be the rotation with columns $k/\sqrt5,Jk/\sqrt5$.
+Set $X=\sqrt5 Qy$, $t=5\tau$. For a planar velocity $U$
+the field
+$$
+             w(\tau,y)=\sqrt5\, Q^\top U(5\tau,\sqrt5 Qy)
+$$
+satisfies the same unforced equation on the ordinary
+square torus, by substitution. Thus §1.1.7 gives global
+coasts for both sufficiently small launches. Planarity
+persists by invariance under vertical translations and
+reflection in the horizontal plane, with uniqueness.
+
+The stream function is simply composed with the change
+of coordinates. Physical output $k$ becomes $K=(5,0)$.
+Use the velocity basis $iJm$ at $m\ne0$ and call the
+stream coefficients of the rescaled single disc $X_{|m|^2}$.
+Here they use physical frequency of length $|m|/\sqrt5$
+and the area of the cover for normalization.
+
+Write $w(0)=\epsilon w_0$ for this launch and
+$h=e^{\tau\Delta}w_0$. The fixed-interval iteration in
+§1.29.7 gives, with $z=D(h,h)$,
+$$
+          w=\epsilon h+\epsilon^2 z+O_T(\epsilon^3).
+$$
+Indeed substitute twice in the mild equation using the
+bound on $D$. At $K$, $B_K(h)=0$ throughout by reflection.
+Since the bilinear map at a fixed output costs at most
+$|K|$ in the two $W_0$ norms, the next term is
+$$
+ B_K(w)=\epsilon^3[B(h,z)+B(z,h)]_K+O_T(\epsilon^4).
+$$
+The remainder here is for $\epsilon\to0$ at fixed $T$.
+We will first find a finite date at which the cubic
+coefficient is nonzero.
+
+#### 1.29.14. Six ways to contribute below thirteen
+
+Use an unordered inner pair $a,b$ of rescaled keys, written
+in lexicographic order $a<b$. The third key is
+$c=K-a-b$. Abbreviate
+$$
+         d=|a|^2+|b|^2+|c|^2,\qquad e=|a+b|^2+|c|^2 .
+$$
+Apply (27) first at $a+b$, integrate that row against
+heat and use (27) again with $c$. In units of $iJK$ the
+contribution to the cubic coefficient is
+$$
+ C(a,b)C(a+b,c)\,X_{|a|^2}X_{|b|^2}X_{|c|^2}
+              \frac{e^{-d\tau}-e^{-e\tau}}{e-d}.
+$$
+At $d=e$ the fraction means $\tau e^{-e\tau}$. A zero
+input or zero intermediate row gives zero. The outer coefficient
+includes both orders of the heat input and the integrated
+one. The inner diagonal contributes zero.
+
+Since $2e\ge25$, $e\ge13$. If $d<13$ each key $a$ obeys
+$(3a_1-5)^2+6a_2^2\le22$, by $2|a|^2+|K-a|^2\le24$.
+Thus $1\le a_1\le3$ and $|a_2|\le1$, likewise for $b$.
+Checking this box leaves six nonzero weights, all at
+$d=11$. The table lists one of each reflected pair.
+$$
+ \begin{array}{c|c|c|c|c}
+ a&b&c&e&C(a,b)C(a+b,c)/(e-d)\\ \hline
+ (1,0)&(2,1)&(2,-1)&15&1/10\\
+ (1,1)&(2,0)&(2,-1)&15&-1/10\\
+ (2,0)&(2,1)&(1,-1)&19&3/68
+ \end{array}
+$$
+Here reflection changes the sign of **both** determinants.
+The two copies of each weight add.
+
+#### 1.29.15. A nonzero cubic coefficient
+
+The coefficient from §1.29.13 in units of $iJK$ is
+$$
+ L e^{-11\tau}+O((1+\tau)e^{-13\tau}),\qquad
+ L=\frac{X_5(34X_1X_5-19X_2X_4)}{170}.                       \tag{30}
+$$
+Indeed double the three entries of §1.29.14 with their
+respective stream factors. Their faster exponentials
+cost $O(e^{-13\tau})$. For $d,e\ge13$ the integral factor
+is at most $\tau e^{-13\tau}$. The two interaction factors
+grow at most polynomially since nonzero integer outputs
+have length at least one. Rapid decay gives an absolutely
+summable majorant for the remaining coefficients.
+
+For $j=1,2,4,5$ we have
+$$
+            (1-j/20)X_0\le X_j\le X_0,\qquad X_0>0.
+$$
+Use $\cos r\ge1-r^2/2$ in the disc. Against the radial
+profile, the average square of a coordinate is at most
+$1/2$. The physical squared frequency is $j/5$. Hence
+$34X_1X_5\ge34(19/20)(3/4)X_0^2>19X_2X_4$ and $L>0$.
+
+For the five copies, the quadratic coefficient is
+nonzero at all sufficiently late dates. Indeed the integer
+pair in §1.29.2 now has rescaled rate $15$. It is the
+unique slowest contributing pair at $K$, since all inputs
+come from the original integer lattice and the squared
+separation there is at least one. Its stream coefficients
+are $X_5,X_{10}>0$ by §1.28.2. The other terms have a
+strict rate gap and summable coefficients.
+
+Thus at a **fixed** sufficiently late date the single
+disc gives a nonzero cubic leading term, the five copies
+a nonzero quadratic one. No joint limit of time and
+amplitude was taken.
+
+#### 1.29.16. The same average throughout a smooth past
+
+Write $U,\widetilde U$ for the coasts on the cover from
+$\epsilon v,\epsilon Pv$ respectively. Choose the common
+date in §1.29.15, then any sufficiently small $\epsilon>0$.
+Translation invariance and uniqueness give
+$P\widetilde U=\widetilde U$ throughout. At this date the
+two nonlinear coefficients differ at the retained key
+$k$. Hence $(PU)_k$ and $\widetilde U_k$ cannot agree
+identically, by their row equations.
+
+Moreover $PU$ has the same linear term in $\epsilon$ as
+$\widetilde U$, since heat commutes with $P$. Thus in
+(29) the quadratic term of $B(PU,PU)_k$ is the nonzero
+one for the five copies. The quadratic term of $B(U,U)_k$
+is zero. The omitted rows must supply the entire negative
+through $P B(Z,Z)_k$ to this order.
+
+Both the difference of retained velocities at $k$ and
+this last nonlinear row are analytic in positive time.
+For the latter restrict the absolutely convergent sum of
+§1.20.14 to omitted inputs. Both are therefore nonzero
+simultaneously except at isolated positive dates.
+
+Now attach the past of §1.28.5 to the single disc. Attach
+its translate average to the five copies. These pasts
+consist of disjoint circular fields, so each has zero
+nonlinear term. Differentiation and the Laplacian commute
+with averaging. The two prescribed forces therefore have
+identical averages, including after release when both are
+zero. All derivatives match at the joins as in §1.28.5.
+
+The averaged velocities agree throughout the past and to
+every order at the join. They differ arbitrarily soon
+afterwards. Both full motions are uniquely determined and
+global to the right. They have different full states at
+release. Equation (29) identifies exactly what is lost on
+passing to the common average.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

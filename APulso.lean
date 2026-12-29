@@ -44,6 +44,7 @@ import APulso.CommonKick
 import APulso.ComplexFour
 import APulso.Concentration
 import APulso.CornerTest
+import APulso.CoverCubic
 import APulso.CrossingCoast
 import APulso.CrosswindAxes
 import APulso.CrosswindComparison
@@ -111,6 +112,7 @@ import APulso.MeshValue
 import APulso.MiddleSign
 import APulso.MinorLine
 import APulso.MirrorAddress
+import APulso.MirrorTrace
 import APulso.MomentAction
 import APulso.MomentExample
 import APulso.MovingExcess
@@ -173,6 +175,7 @@ import APulso.SharedKick
 import APulso.ShearAccuracy
 import APulso.ShearRelay
 import APulso.ShearSigns
+import APulso.SheetReturn
 import APulso.ShellOverlap
 import APulso.SignMoments
 import APulso.SignalHistory

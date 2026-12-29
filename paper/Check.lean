@@ -2362,7 +2362,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.MirrorAddress.area_mirror
 #check APulso.MirrorAddress.sq_mirror
 #check APulso.MirrorAddress.mirror_sub
--- The projected velocity calculation (27) is in the text.
+-- The identification with the projected velocity in (27) is in the text.
+-- The scalar coefficient is checked in §1.29.14.
 
 -- §1.29.2. The only other split
 #check APulso.MirrorAddress.ordered_split
@@ -2404,6 +2405,59 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.29.7. One motion for all those outputs
 -- The mild iteration in amplitude and the countable exclusions are by hand.
+
+-- §1.29.8. Every represented rate loses a reflection
+#check APulso.MirrorTrace.reduced
+#check APulso.MirrorTrace.trace_integral_iff
+#check APulso.MirrorTrace.recurrence
+#check APulso.MirrorTrace.step_injective
+#check APulso.MirrorTrace.trace_dot
+#check APulso.MirrorTrace.card_le_exits
+#check APulso.MirrorTrace.dvd_of_return
+#check APulso.MirrorTrace.card_le_missing
+-- The parity test and the restriction to outputs off the axes and diagonals are by hand.
+
+-- §1.29.9. Can a circular profile evade one test?
+-- The two smooth densities and the argument by interpolation are in the text.
+
+-- §1.29.10. Can the signs keep using the same inputs?
+#check APulso.SignMoments.Mixed.reweight
+#check APulso.SignMoments.Mixed.grouped
+-- Choosing the transverse weights and the common dilation is by hand.
+
+-- §1.29.11. Put one disc on five sheets
+#check APulso.MirrorAddress.five_rate
+-- The period average is identified directly on the five sheets.
+
+-- §1.29.12. The term the average must supply
+#check APulso.SheetReturn.kept_row
+#check APulso.SheetReturn.omitted_row
+#check APulso.SheetReturn.opposite
+#check APulso.SheetReturn.split
+#check APulso.SheetReturn.at_rate
+#check APulso.SheetReturn.residual
+#check APulso.SheetReturn.equation
+
+-- §1.29.13. Keep the next product in the actual equation
+-- Rescaling, the expansion in amplitude and its remainder are by hand.
+
+-- §1.29.14. Six ways to contribute below thirteen
+#check APulso.CoverCubic.pair_eq
+#check APulso.CoverCubic.pair_swap
+#check APulso.CoverCubic.e_ge
+#check APulso.CoverCubic.mem_low
+#check APulso.CoverCubic.nonzero_mem
+#check APulso.CoverCubic.low_pairs
+#check APulso.CoverCubic.low_rate
+#check APulso.CoverCubic.weights
+
+-- §1.29.15. A nonzero cubic coefficient
+#check APulso.CoverCubic.coefficient
+#check APulso.CoverCubic.positive
+-- The integral remainder and the bounds on the stream samples are in the text.
+
+-- §1.29.16. The same average throughout a smooth past
+-- The comparison of coasts, identical averaged pasts and their forcing is by hand.
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

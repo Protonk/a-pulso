@@ -294,6 +294,12 @@ their sum. In §1.29.5 a single dilation distinguishes all
 the length splits needed in (28). Follow the signs in
 §1.29.6 and then the actual coast in §1.29.7.
 
+Section 1.29.8 counts the missing reflections at any represented
+rate. Try the exception in §1.29.9. On the five sheets in
+§1.29.11 compare a single disc with five copies at one fifth
+amplitude. Their averages agree throughout the smooth past
+of §1.29.16. Equation (29) gives the missing term exactly.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -525,6 +531,9 @@ claims with their formal statements still requires reading both.
 | §1.28.6–10 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula, explicit order bound, spatial weight and dimension count are in the text. |
 | §1.29.1–3 Reflected inputs | [Addresses and periods](../APulso/MirrorAddress.lean) | Lean checks both choices at fixed lengths, the period arithmetic, the index of the cover and the five-sheet example. |
 | §1.29.4–7 Missing reflections | [Signs](../APulso/SignMoments.lean) | Lean checks the two signs in every tail under the moment hypotheses. The dilation and simultaneous conclusions for the motion are in the text. |
+| §1.29.8–10 Rates and signs | [Traces](../APulso/MirrorTrace.lean) · [Mixed moments](../APulso/SignMoments.lean) | Lean checks the trace recurrence, its denominator, the count by exits and polynomial reweighting. The smooth exceptional profile is constructed by hand. |
+| §1.29.11–12 Averaging | [Five sheets](../APulso/MirrorAddress.lean) · [Retained rows](../APulso/SheetReturn.lean) | Lean checks the rate-three enumeration and the exact equation on retained rows. |
+| §1.29.13–16 Actual coasts | [Six contributions](../APulso/CoverCubic.lean) | Lean checks the finite classification at low rates, their coefficients and positivity under the sample bounds. The expansions, estimates, smooth pasts and conclusion on the actual coasts are hand proofs. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
