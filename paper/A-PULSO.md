@@ -107,6 +107,8 @@ positive exactly for an infinite coast.
 
 §1.34 How far to mark a return?
 
+§1.35 What can the remainder still change?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -16493,6 +16495,77 @@ undetermined even with all its own coefficients supplied.
 The freedom here was in a different row of the same
 equation. How many marks in (65) can the same rows
 offset at once?
+
+
+### 1.35. What can the remainder still change?
+
+#### 1.35.1. Supply the rows in two instalments
+
+In (69) we left the row at $(5,-3,0)$ out of the
+question and found it in the answer. Include it. How far
+could we have to go before we know even the sign?
+
+At a date keep the part $h$ of the field through radius
+$R$, including every key of a finite collection of positive
+squares. Write $w$ for the remainder. Keep the force fixed.
+For an array $d$ replace each of the three rows of $c_e$
+in turn by its row of $d$, as in §1.34.8. Add the three
+results, divide by $c_e$ and subtract diagonals. Do this
+for every square. Call the resulting real linear map $L$.
+All its coefficients are known from $h$.
+
+How much do the right log rates change from their values
+with $w$ set to zero? By (68) the answer is
+$$
+ \Psi_h(w)=L\big(B(h,w)+B(w,h)+B(w,w)\big).                 \tag{70}
+$$
+Heat acts on the rows already supplied. The same $w$
+enters every component of (70).
+
+Now give the next band $a$ and use $w$ for what is
+still to come. The map $L$ stays the same. Expand to get
+$$
+             \Psi_h(a+w)=\Psi_h(a)+\Psi_{h+a}(w).
+$$
+The terms $B(a,w)$ and $B(w,a)$ have moved into the
+second operation. Even if giving $a$ changes none of
+the rates calculated so far, it may change what the
+remaining rows can do.
+
+#### 1.35.2. How much room is left?
+
+Take any two states $u,v$ agreeing through $R\ge1$ with
+$Z(u),Z(v)\le D$, where $Z(u)=\sum |j|^3|u_j|^2$.
+A completion throughout this argument is a state. We
+have yet to ask which completions have a given past.
+
+For $|j|<R$,
+$$
+ |B_j(u,u)-B_j(v,v)|\le
+        \frac{2|j|D}{(R-|j|)^3}.                             \tag{71}
+$$
+In every term that can differ, one input exceeds $R$ in
+length. Both therefore exceed $R-|j|$. For either state
+the ordered term has length at most $|j|\,|u_p||u_{j-p}|$
+by §1.33.9. Insert the weight $|p|^{3/2}$ on each factor
+at its own key and apply Cauchy–Schwarz. Add the two
+bounds. Hence for any fixed positive square the diameter
+of the possible right log rates is $O(R^{-3})$. Apply $L$
+to the difference on just its finitely many rows. The
+constant here can depend on the very contributions we
+divided by.
+
+We shall also need
+$$
+                 W_{-1}(u-v)\le 26\sqrt D/R .                \tag{72}
+$$
+Indeed the sum of $|j|^{-5}$ beyond $R$ is at most
+$125\sum_{i\ge0}(2^iR)^{-2}<169/R^2$. The shell from
+$r$ to $2r$ fits in a box of at most $(5r)^3$ keys.
+Use Cauchy–Schwarz once for each state.
+
+As the interval of possible answers shrinks, can the
+question of the sign keep falling inside it?
 
 
 ## 2. Freeboard

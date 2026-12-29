@@ -3075,6 +3075,18 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareExample.same_elsewhere
 #check APulso.SquareExample.opposite_norm
 
+-- §1.35.1. Supply the rows in two instalments
+#check APulso.SquareRemainder.supply
+#check APulso.SquareRemainder.read
+#check APulso.SquareRemainder.contribution_add
+#check APulso.SquareRemainder.response_append
+#check APulso.SquareRemainder.log_rate
+
+-- §1.35.2. How much room is left?
+#check APulso.Brocot.incoming_sum
+#check APulso.ReturnQuota.at_output
+#check APulso.RelayRoots.Z_sum
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -447,6 +447,10 @@ Its `.opening` and `.rate` fields keep the four contributions with
 the derivative on the same global solution. `SquareExample.opposite_norm`
 compares opposite derivatives with identical lengths at every key.
 
+For §1.35 start with [`SquareRemainder.log_rate`](../APulso/SquareRemainder.lean).
+`Away` says the added field vanishes at every participating key.
+`response_append` shows how the second operation depends on the first band.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -713,6 +717,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.34.3–4 Common columns | [Lattice planes](../APulso/SquarePlane.lean) · [Row sums](../APulso/SquareMatrix.lean) · [Overlap](../APulso/SquareOverlap.lean) · [Incident sums](../APulso/SquareCharge.lean) | `SquarePacking.Low.test` gives the bilinear form of (66). `SquareTail.below_cut` supplies (67) at dyadic cuts. |
 | §1.34.5–6 Largest partners | [Weights](../APulso/SquareWeights.lean) · [Blocks](../APulso/SquareBlock.lean) · [Sets](../APulso/SquareLargest.lean) · [Partition](../APulso/SquarePartition.lean) · [Shell](../APulso/SquareShell.lean) · [Tail](../APulso/SquareTail.lean) | `SquareShell.bound` uses the two orders separately and allows a larger absolute constant. `SquareChange.paired_block` checks the printed factor four. |
 | §1.34.7–10 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. `SquareExample.every_rate` checks (69) with the participating coefficients fixed. |
+| §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. The bounds (71) and (72) are by hand. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

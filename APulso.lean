@@ -254,6 +254,7 @@ import APulso.SquarePacking
 import APulso.SquarePartition
 import APulso.SquarePlane
 import APulso.SquareRate
+import APulso.SquareRemainder
 import APulso.SquareShell
 import APulso.SquareTail
 import APulso.SquareWeights
