@@ -300,6 +300,14 @@ rate. Try the exception in §1.29.9. On the five sheets in
 amplitude. Their averages agree throughout the smooth past
 of §1.29.16. Equation (29) gives the missing term exactly.
 
+In §1.30.1 fix an output. Which inputs can a translation
+distinguish while leaving that output alone? Section 1.30.2
+uses finite averages to detect an active pair on an actual
+three-dimensional coast. Then return to the forced run.
+Compare the logarithm in the sum after (32) with the one
+supplied by the motion in (33). If the run misses its horizon,
+try deleting the lists in (35) on the interval of §1.30.8.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -534,6 +542,9 @@ claims with their formal statements still requires reading both.
 | §1.29.8–10 Rates and signs | [Traces](../APulso/MirrorTrace.lean) · [Mixed moments](../APulso/SignMoments.lean) | Lean checks the trace recurrence, its denominator, the count by exits and polynomial reweighting. The smooth exceptional profile is constructed by hand. |
 | §1.29.11–12 Averaging | [Five sheets](../APulso/MirrorAddress.lean) · [Retained rows](../APulso/SheetReturn.lean) | Lean checks the rate-three enumeration and the exact equation on retained rows. |
 | §1.29.13–16 Actual coasts | [Six contributions](../APulso/CoverCubic.lean) | Lean checks the finite classification at low rates, their coefficients and positivity under the sample bounds. The expansions, estimates, smooth pasts and conclusion on the actual coasts are hand proofs. |
+| §1.30.1–2 Cyclic averages | [Translations](../APulso/CyclicSheets.lean) · [Parallel rows](../APulso/ParallelRows.lean) · [Comparison](../APulso/CyclicCoast.lean) · [Projected coasts](../APulso/ProjectedCoast.lean) | Lean proves separation of actual coasts starting with a nonzero rate group. The general descent in §1.26.8, the converse and the translation using a Bézout vector are by hand. |
+| §1.30.3–4 Counting labels | [One line](../APulso/ReturnLine.lean) · [Several lines](../APulso/ReturnQuota.lean) · [Joint estimate](../APulso/ReturnMass.lean) | Lean checks (31) on finite sets and the joint bound on the full ordered charges, counting the two signs separately. |
+| §1.30.5–9 Discounting the cost | [Output mass](../APulso/OutputMass.lean) · [Integral comparison](../APulso/OutputGauge.lean) | Lean checks the scalar comparison given (33) and the integral estimate after deletion. The derivation of (33), the cutoff and the simultaneous conclusions for the forced motion are hand proofs. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

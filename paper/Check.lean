@@ -2459,6 +2459,82 @@ Each check prints the statement including its hypotheses. -/
 -- §1.29.16. The same average throughout a smooth past
 -- The comparison of coasts, identical averaged pasts and their forcing is by hand.
 
+-- §1.30.1. Translations that fix one output
+#check APulso.CyclicSheets.mem_H
+#check APulso.CyclicSheets.order_dvd
+#check APulso.CyclicSheets.index_dvd
+#check APulso.CyclicSheets.mem_parallel
+#check APulso.CyclicSheets.phase_formula
+#check APulso.CyclicSheets.parallel_le
+#check APulso.CyclicSheets.k_mem
+#check APulso.CyclicSheets.exact_below
+#check APulso.CyclicSheets.eventually_off
+#check APulso.CyclicSheets.off_size
+-- The translation by a Bézout vector and separation of a finite list are by hand.
+
+-- §1.30.2. When does every average follow the same equation?
+#check APulso.CyclicSheets.minusOne_bound
+#check APulso.CyclicSheets.minusOne_tendsto
+#check APulso.ParallelRows.proportional
+#check APulso.ParallelRows.transverse
+#check APulso.ParallelRows.mixed
+#check APulso.ParallelRows.silent
+#check APulso.CyclicCoast.positive
+#check APulso.CyclicCoast.distance
+#check APulso.CyclicCoast.row_bound
+#check APulso.CyclicCoast.eventually_positive
+#check APulso.CyclicCoast.eventually_global
+#check APulso.CyclicCoast.uniform
+#check APulso.CyclicCoast.isolated
+#check APulso.CyclicCoast.heat_sum
+#check APulso.CyclicCoast.departs
+#check APulso.CyclicCoast.separates
+#check APulso.ProjectedCoast.shear
+#check APulso.ProjectedCoast.positive
+#check APulso.ProjectedCoast.retained
+#check APulso.ProjectedCoast.error
+#check APulso.ProjectedCoast.separates
+-- The separation in Lean starts from a nonzero rate group. See §1.26.8
+-- for the hand descent from an active pair. Quietness under deletion and
+-- the general equivalence are argued in the paper.
+
+-- §1.30.3. How much fits under one label?
+#check APulso.ReturnLine.split
+#check APulso.ReturnLine.compare
+#check APulso.ReturnLine.bound
+#check APulso.ReturnQuota.reciprocal_sum
+#check APulso.ReturnQuota.weighted_sum
+#check APulso.ReturnQuota.local_bound
+
+-- §1.30.4. Several outputs at the same date
+#check APulso.ReturnQuota.at_output
+#check APulso.ReturnQuota.series
+#check APulso.ReturnQuota.cost_sq
+#check APulso.ReturnQuota.joint
+-- Count at most two representatives per opposite pair. The passage
+-- to growing allowances and the shell sum are by hand.
+
+-- §1.30.5. The logarithm supplied by the forced motion
+#check APulso.OutputMass.finite_bound
+#check APulso.OutputMass.reached_iff
+-- The exhaustion, H³ bound, Grönwall estimate and (33) are by hand.
+
+-- §1.30.6. How much of the cost can we divide away?
+#check APulso.OutputGauge.Gauge.primitive_mono
+#check APulso.OutputGauge.Gauge.estimate
+#check APulso.OutputGauge.Gauge.bounded
+-- Lean assumes an upper bound of the form (33) and an unbounded primitive.
+
+-- §1.30.7. Allow whole lists of returns to be discarded
+#check APulso.OutputGauge.Gauge.after_removal
+-- The cutoff argument, (35)–(36) and the application are by hand.
+
+-- §1.30.8. What must act together on a missed horizon?
+-- The choice of simultaneous outputs and interval is in the paper.
+
+-- §1.30.9. One finite cycle per output
+-- The uniform finite truncation and choice of translations are by hand.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

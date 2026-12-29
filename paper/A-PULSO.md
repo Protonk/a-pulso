@@ -40,9 +40,7 @@ and continue with the same force up to a requested time $H$.
 **The two questions.** Does the edited motion reach $H$? If so,
 would the unforced motion from the velocity there last forever?
 
-Our reading $G$ is positive exactly when that unforced motion
-lasts forever. Two such motions can give different readings
-because of the action still to come.
+Our reading $G$ is positive exactly for an infinite coast.
 
 §1.1 The question at a clock
 
@@ -101,6 +99,8 @@ because of the action still to come.
 §1.28 How many derivatives can vanish together?
 
 §1.29 Can a product return without its inputs?
+
+§1.30 How many ways of returning are needed?
 
 ### 1.1. The question at a clock
 
@@ -14078,6 +14078,352 @@ afterwards. Both full motions are uniquely determined and
 global to the right. They have different full states at
 release. Equation (29) identifies exactly what is lost on
 passing to the common average.
+
+### 1.30. How many ways of returning are needed?
+
+#### 1.30.1. Translations that fix one output
+
+Return to arbitrary states on the three-dimensional torus.
+Translation by $2\pi v$ multiplies row $q$ by $e^{2\pi i v\cdot q}$.
+For rational $v$, averaging over one cycle keeps precisely
+the subgroup $H_v$ on which $v\cdot q$ is integral. Write
+$P_v$ for this average. Fix $k\ne0$ and require $k\in H_v$.
+At $p+q=k$ the two multipliers are inverse to one another.
+
+Which inputs have the same multiplier for **every** such
+$v$? Their difference must lie in $\mathbb Z k$. We give
+an explicit separation, including when $k$ is not primitive.
+
+First take integer $n\ge1$ and put
+$$
+        v_n=\frac{k\times(1,n,n^2)}{n^3}.
+$$
+All keys parallel to $k$ are retained. Writing $r=k\times q$,
+the test is $n^3\mid r_1+nr_2+n^2r_3$. If every $|r_i|<n$,
+successive reductions modulo $n$ give $r=0$. Thus every
+other retained key has $|k||q|\ge n$.
+
+Now write $k=d h$ with $d>0$ and $h$ primitive. Choose
+an integer vector $b$ with $b\cdot h=1$. Use instead
+$$
+                          w_n=b/d+v_n .
+$$
+This still fixes $k$. At $q=jh$ the multiplier is one
+precisely when $d\mid j$. At any other fixed $q$ the
+quantity $v_n\cdot q$ tends to zero and is eventually
+nonzero. Adding it to $b\cdot q/d$ eventually gives a
+noninteger. Apply this to differences of keys. On any
+finite list the multipliers for one sufficiently large
+$n$ distinguish all different classes modulo $\mathbb Z k$.
+
+We use the class of $q$ as its label at $k$. The other
+input carries its negative. The zero label can only give
+zero transfer, by transversality.
+
+#### 1.30.2. When does every average follow the same equation?
+
+Let $S_t a$ be the unforced motion. The following are
+equivalent for any state $a$.
+
+* Every pair of $a$ is quiet.
+* The coast from $a$ is heat alone.
+* For each rational $v$ there is an initial interval of
+  positive length on which $P_v S_t a=S_t(P_v a)$.
+
+If every pair is quiet, heat preserves that property by
+multiplying both orders by the same factor. The same is
+true after deleting any collection of opposite rows.
+Uniqueness gives the other two assertions. Conversely if
+the coast follows heat even on an initial interval, (23)
+and uniqueness of its power series give $G_{k,\rho}=0$
+everywhere. Section 1.26.8 gives quietness.
+
+Suppose now some pair is active. There must be an attained
+$t_*>0$ and $k\ne0$ with
+$$
+              (S_{t_*}a)_k\ne e^{-t_*|k|^2}a_k .
+$$
+Keep only keys parallel to $k$ in $a$, obtaining $c$.
+Those rows cannot transport one another. Thus $S_t c$
+is heat and $G(c)>0$. By §1.30.1,
+$$
+ x_0=W_{-1}(P_{v_n}a-c)\le |k|W_0(a)/n.
+$$
+For $3x_0<G(c)$ the coasts from $P_{v_n}a$ are global
+by §1.2.1. In (1) the reference discount is at least
+$G(c)$ so first contact is impossible. The distance in
+row $k$ from this reference is at most $|k|x_0/G(c)$
+throughout.
+
+Thus $(S_{t_*}P_{v_n}a)_k$ tends to $e^{-t_*|k|^2}a_k$,
+whereas $(P_{v_n}S_{t_*}a)_k$ equals $(S_{t_*}a)_k$.
+For every sufficiently large $n$
+this one row differs except at isolated positive dates of
+the original coast by §1.20.15. This proves the equivalence
+without a smallness assumption on $a$.
+
+#### 1.30.3. How much fits under one label?
+
+Return to the forced question of §1.27. At any state
+write $x_q=|u_q|$, $p=k-q$, $\rho_q=|p|^2+|q|^2$.
+At one $k\ne0$ take a nonempty finite set of inputs $q$
+with one label. Choose $a$ of least $\rho_a$ among them.
+For $q=a+jk$,
+$$
+  2\rho_q\ge\rho_q+\rho_a
+    = |q-a|^2+|q+a-k|^2+|k|^2\ge (1+j^2)|k|^2 .
+$$
+The integers $j$ are distinct. The contribution of $j=0$
+to $\sum |k|^2/\rho_q$ is at most two. For $j\ge1$ use
+$$
+       \frac{4}{1+j^2}\le\frac6j-\frac6{j+1}
+$$
+for both signs together. Thus **one label costs at most
+eight** in this sum, even for an infinite set by exhaustion.
+
+Let $S$ be any parts of at most $L$ labels, counting
+opposites separately. Cauchy–Schwarz now gives
+$$
+ \begin{aligned}
+  \left(\sum_{q\in S}x_q x_{k-q}\right)^2
+  &\le\sum_{q\in S}\frac{1}{\rho_q}
+                    \sum_{q\in S}\rho_q x_q^2 x_{k-q}^2 \\
+  &\le \frac{16L}{|k|^2}I_k,\qquad
+       I_k=\sum_q |q|^2 x_q^2 x_{k-q}^2 .
+ \end{aligned}                                                \tag{31}
+$$
+Exchange $q$ and $k-q$ in the full second sum. We have
+$\sum_k I_k=EY$ by counting each ordered pair once.
+Here $E=\|u\|_0^2$ and $Y=\|u\|_1^2$.
+
+#### 1.30.4. Several outputs at the same date
+
+An unordered pair has the two labels $\{\ell,-\ell\}$,
+possibly equal. Count this as one choice from now on.
+At each $k$ allow $L_k$ choices. Charge each discarded
+ordered term by its length divided by $|k|^2$. Write
+$c_k$ for their total charge. Transversality bounds one
+term by $x_q x_{k-q}/|k|$. By (31),
+$$
+  c_k\le b_k=\frac{\sqrt{32L_k I_k}}{|k|^2},\qquad
+  \sum_{k\in F} b_k
+   \le\left(32 EY\sum_{k\in F}\frac{L_k}{|k|^4}\right)^{1/2}. \tag{32}
+$$
+The last step is Cauchy–Schwarz. Choices can differ at
+each output and can include as little or as much of each
+label as we wish. The bounds are continuous along an
+attained arc for fixed $L_k$ since $I_k$ is a convolution
+of two continuously varying $\ell^1$ sequences.
+
+We may also discard $R_k$ whole rates or parts of them.
+Even if the two selections overlap, counting each ordered
+term removed once gives a charge at most
+$$
+                        b_k+R_k h_k
+$$
+with $h_k$ from §1.27.4. There the estimate (21) bounds
+$\sum h_k$ by $C\sqrt{EY}$.
+
+Uniformly bounded $L_k,R_k$ would therefore give a common
+bound on the time size of the charges on all prefixes.
+But (32) allows considerably more. Up to length $K\ge1$,
+taking $L_k$ proportional to $|k|$ only introduces
+$\sum_{0<|k|\le K}|k|^{-3}\le C(1+\log K)$ inside the
+square root, by dyadic shells. Can the motion afford
+even this logarithm?
+
+#### 1.30.5. The logarithm supplied by the forced motion
+
+On each attained prefix $[s,b]$ write
+$$
+ \Gamma=\sum_{k\ne0}|B_k|/|k|^2,\qquad
+ A(t)=\int_s^t\Gamma^2,\qquad I(t)=\int_s^t W^2 .
+$$
+The sum is continuous by the absolutely summable products
+and continuity in $W=W_0$. In §1.27.3 take increasing
+finite sets. At every $t$ on the prefix,
+$$
+                \sqrt{I(t)}\le C_0+2\sqrt{A(t)} .
+$$
+The constant depends on the given data up to $H$.
+In particular a miss requires unbounded $A(b)$.
+
+Put $K(t)=\max(1,W(t)^2)$ and $z(t)=1+\log K(t)$.
+We claim a bound with a constant $C\ge1$ independent
+of the prefix,
+$$
+                     z(t)\le C(1+A(t)).                       \tag{33}
+$$
+Use the finite row estimate of §1.25.18 at $j=3$,
+retaining the terminal term as in §1.28.3. With prescribed
+input $g$, $U(t)=\|u(t)\|_3^2$ satisfies
+$$
+ U(t)\le U(s)+2\int_s^H\|g\|_2^2
+                 +128\int_s^t W^2 U .
+$$
+Thus $U(t)\le C_1 e^{128 I(t)}$ by Grönwall. By §1.1.4,
+$W^2\le25 U$. This proves (33).
+
+The cutoff $K$ has a second use at this same date. Since
+$|B_k|\le |k|\sum_{p+q=k}x_p x_q$, the part of $\Gamma$
+above $K$ is at most $W^2/K\le1$. In particular we know
+how far to sum in (32) to leave a bounded remainder.
+
+#### 1.30.6. How much of the cost can we divide away?
+
+Let $\Phi$ be continuous and nondecreasing on $[1,\infty)$,
+with $\Phi\ge1$. Require
+$$
+                  \int_1^\infty\frac{dr}{\Phi(r)}=\infty .
+$$
+**The motion reaches $H$ exactly when**
+$$
+                   \int_s^b\frac{\Gamma(t)^2}{\Phi(z(t))}\,dt \tag{34}
+$$
+**has a common finite bound on the attained prefixes.**
+
+Arrival gives the bound by §1.27.1. For the converse use
+(33) and $A'=\Gamma^2$ to get
+$$
+ \int_C^{C(1+A(b))}\frac{dr}{\Phi(r)}
+ =C\int_s^b\frac{\Gamma^2}{\Phi(C(1+A))}\,dt
+ \le C\int_s^b\frac{\Gamma^2}{\Phi(z)}\,dt .
+$$
+By the divergence hypothesis a bound on the right bounds
+$A(b)$, which suffices.
+
+For instance take $\Phi(r)=r(1+\log r)$. Its reciprocal
+has primitive $\log(1+\log r)$. Thus (34) can discount
+the square of the output sum by a logarithm of $K$ and a
+further logarithm of that logarithm, using ones to keep
+both factors positive. The divergence condition is the
+step used in this proof. We draw no converse about faster
+growing functions.
+
+The two uses of $K$ in §1.30.5 now meet. A charge of size
+$C\sqrt{EY\Phi(z)}$ has bounded cost in (34), since $E$
+is bounded and $\int_s^b Y$ has one bound on all prefixes.
+
+#### 1.30.7. Allow whole lists of returns to be discarded
+
+Assume in addition that $\Phi(r)/r$ is nondecreasing.
+Write $r_k=1+\log |k|$ for $k\ne0$. Fix $D>0$. At
+each output allow up to
+$$
+ R_k=\left\lfloor D\sqrt{\Phi(r_k)}\right\rfloor
+ \quad\text{rates and}\quad
+ L_k=\left\lfloor D|k|\frac{\Phi(r_k)}{r_k}\right\rfloor
+ \quad\text{pairs of opposite labels}.                       \tag{35}
+$$
+For $\Phi(r)=r$ these numbers grow as the square root
+of the logarithm and the length itself. For the example
+of §1.30.6 the second also gains a factor $1+\log r_k$.
+
+Up to the cutoff $K$ we have
+$$
+ \sum_{0<|k|\le K} L_k |k|^{-4}
+ \le D\,\frac{\Phi(z)}{z}\sum_{0<|k|\le K}|k|^{-3}
+ \le C D\Phi(z) .
+$$
+Therefore (32) and (21) give, with $d_k=b_k+R_k h_k$,
+$$
+                  \sum_{0<|k|\le K}d_k
+                     \le C_D\sqrt{EY\Phi(z)} .              \tag{36}
+$$
+
+Let $\widetilde B_k$ be the vector left after any such
+deletions from $B_k$. All choices may change measurably
+with time. Write
+$$
+    Z=\sum_{k\ne0}\frac{|\widetilde B_k|}
+                           {|k|^2\sqrt{\Phi(r_k)}} .
+$$
+Sum first up to $K$ and bound the original tail by one.
+This gives
+$$
+          \Gamma\le1+\sqrt{\Phi(z)}(Z+C_D\sqrt{EY}) .
+$$
+Hence a common bound on $\int_s^b Z^2$ for **some**
+choices on each prefix gives arrival by (34). At arrival
+every choice has a common bound since even the sum of
+the absolute ordered contributions with these weights
+is at most $W^2$.
+
+#### 1.30.8. What must act together on a missed horizon?
+
+Fix (35), an integer $N\ge1$ and $0<\eta<1$. A miss
+would require an interval of positive length with $N$
+distinct outputs, fixed on that interval, at each of which
+$$
+                 d_k<\eta\,|B_k|/|k|^2 .                     \tag{37}
+$$
+Indeed if at most $N$ outputs ever met this strict test
+at once, use $|B_k|/|k|^2\le E/|k|\le M$ on those.
+Use (36) on the others up to $K$. Then
+$$
+           \Gamma\le1+NM+\eta^{-1}C_D\sqrt{EY\Phi(z)} .
+$$
+This gives a common bound in (34), a contradiction.
+The strict tests persist on an interval by continuity.
+As in §1.27.6 we can start after any earlier attained
+date and avoid any prescribed finite list of outputs.
+
+On each selected row, deleting **any** of the allowed
+lists changes the vector by less than $\eta|B_k|$.
+In particular its remaining component along $B_k$ exceeds
+$(1-\eta)|B_k|$. This uses the direction at the date in
+question, which may vary across the interval.
+
+Choose one unordered pair with positive component along
+$B_k$. Remove its entire rate and both its labels. Repeat
+while these choices are allowed. This gives more than
+$\min(R_k,L_k)$ pairs with positive components, all at
+different rates and all with different labels up to sign.
+Using just the label deletions gives more than $L_k$
+distinct label pairs with positive net components. No
+individual input of a contributing pair has the zero label.
+
+All these tests concern the actual forced motion. A date
+on which all the nonlinear outputs vanish, as in §1.29,
+could not supply them.
+
+#### 1.30.9. One finite cycle per output
+
+There is a finite version of the last conclusion. Again
+suppose a miss. For each of the $N$ outputs we can fix
+one rational translation throughout a common interval.
+It leaves the output unchanged. Yet all but an arbitrarily
+small fraction of the output, in the following sense,
+must be supplied by pairs whose individual inputs change
+under this translation.
+
+Start with (37) for $\eta/2$. Pass to a closed subinterval
+of positive length with a positive lower bound on all
+$N$ lengths $|B_k|$. At each selected output restrict to
+a finite list of unordered splits leaving total absolute
+error less than $\eta|B_k|/2$ throughout. This is possible
+by uniform smallness of the $\ell^2$ tails of the velocities
+and the convolution estimate of §1.27.4.
+
+Use $w_n$ of §1.30.1 separately for each output. Include
+zero and both inputs of every retained split in the test
+of separation. A single sufficiently large $n$ works on
+all the lists, though the translations depend on $k$.
+
+Delete every split with multiplier one on its inputs.
+Allow also any $L_k$ further pairs of inverse multipliers
+and any $R_k$ rates. On the finite list, multiplier one
+costs nothing since its inputs have the zero label. The
+other deletions cost less than $\eta|B_k|/2$ by (37).
+Even losing the entire tail keeps the change below
+$\eta|B_k|$. Thus the same conclusion holds with actual
+finite cycles in place of the abstract labels.
+
+With $P$ the corresponding average and $Z=u-Pu$ as in
+(29), the $k$ row of $P B(Z,Z)$ alone must approximate
+$B_k$ to this relative error. How much of this simultaneous
+requirement can be met using the same input rows at
+different outputs?
 
 ## 2. Freeboard
 
