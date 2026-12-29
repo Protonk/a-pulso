@@ -2131,6 +2131,51 @@ Each check prints the statement including its hypotheses. -/
 -- §1.25.5. Choose the rows before the omissions
 #check APulso.HeatCredit.costly_of_miss
 
+-- §1.25.6. One rate at each output can take almost everything
+-- The separated blocks and the reduction modulo d_j are a hand construction.
+
+-- §1.25.7. What has to be bounded along the motion?
+#check APulso.PairDuhamel.tensor_norm
+#check APulso.PairDuhamel.rate
+#check APulso.PairDuhamel.duhamel
+
+-- §1.25.8. A circle for each pair of heights
+#check APulso.CircleWeights.shared_height
+
+-- §1.25.9. How often can a circle use the same rows?
+-- The text supplies the counts and the sixth powers from distinct triples.
+-- circle_bound takes the resulting estimates as inputs.
+#check APulso.CircleWeights.six_factors
+#check APulso.CircleWeights.circle_bound
+
+-- §1.25.10. Two different frequency scales
+-- The cube partition and the plane incidence estimates are in the text.
+
+-- §1.25.11. Use the selection at the later date
+-- Lean checks the finite shell summation. The time integration and
+-- construction of the majorant in (11) are a hand argument.
+#check APulso.ShellOverlap.row_bound
+#check APulso.ShellOverlap.column_bound
+#check APulso.ShellOverlap.overlap
+
+-- §1.25.12. Put the two orders back together
+#check APulso.FourierProducts.combined_eq
+#check APulso.FourierProducts.both_dot
+#check APulso.FourierProducts.recover_both
+#check APulso.FourierProducts.combined_ne_zero
+
+-- §1.25.13. One finite set against all the lists
+-- The implication uses an integrable majorant as in (11).
+#check APulso.HeatCredit.account
+#check APulso.HeatCredit.moving_bound
+#check APulso.HeatCredit.one_set
+#check APulso.HeatCredit.large_action
+#check APulso.HeatCredit.moving_cost
+
+-- §1.25.14. How much came directly from the force?
+-- The single pair estimate is formal. The summed error is in the text.
+#check APulso.PairDuhamel.force_error
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

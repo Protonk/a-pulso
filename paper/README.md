@@ -245,6 +245,19 @@ How many whole decay rates can be dropped from each row's
 calculation? In §1.25.5 choose a single finite set of keys before
 any of the omissions.
 
+Now choose one rate independently at every **output**. The blocks
+of §1.25.6 let this choice take almost the whole square at one
+instant. What changes when we follow the motion? In §§1.25.7–11
+keep the choice made at the later date while integrating over
+earlier dates. The circles in two dimensions control how often
+the same rows can contribute.
+
+In §1.25.12 recover the sum of the two orders of a pair before
+pressure projection. Try equal lengths. In §§1.25.13–14 ask how
+much excess a missed horizon would require even after dropping
+the pairs that cancel this way and removing the direct contribution
+of the force. The velocity in the test stays on the forced motion.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -462,6 +475,10 @@ claims with their formal statements still requires reading both.
 | §1.24.6–7 A persistent cancellation | [Odd data](../APulso/EqualDecay.lean) | `cancellation` uses the two nonzero terms at the central output on an actual attained arc. The added sine is a separate hand calculation. |
 | §1.25.1–2 The earlier products | [Forced slope](../APulso/ForcedSlope.lean) · [One delay](../APulso/HeatCredit.lean) · [All ordered pairs](../APulso/PairCarry.lean) | The initial allowance uses the inverse-frequency mass. Each delay stays fixed for one pair. |
 | §1.25.3–5 Omit whole rates | [Sparse partners](../APulso/SparsePartners.lean) · [Arrival](../APulso/HeatExcess.lean) | The lists may depend on the finite set and on the whole attained prefix. A single bound must work for all sets and prefixes. The constant test one keeps a subsequent global coast separate. |
+| §1.25.6–9 Choose rates by output | [Pair equation](../APulso/PairDuhamel.lean) · [Weights on circles](../APulso/CircleWeights.lean) | Lean checks the product equation, the shared height and the weighted sum given the counts. The block construction and the geometric counts are in the text. |
+| §1.25.10–11 Sum over scales | [Shell overlap](../APulso/ShellOverlap.lean) | Lean checks the finite sum with decaying weights. The cube and plane bounds and time integration in (11) are hand proofs. |
+| §1.25.12 Both orders | [Recover the sum](../APulso/ReverseOrders.lean) | For unequal lengths the projected sum determines the unprojected sum. This leaves open cancellation across pairs. |
+| §1.25.13–14 What a miss requires | [One finite set](../APulso/MovingExcess.lean) · [Force error](../APulso/PairDuhamel.lean) | Lean proves the implication given the bound (11) and checks the error for one pair. The text sums the error over all pairs. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -35,6 +35,7 @@ import APulso.CancellationTaylor
 import APulso.CancellationTurns
 import APulso.Catalogue
 import APulso.CentreReading
+import APulso.CircleWeights
 import APulso.ClockGap
 import APulso.Certificates
 import APulso.Coarse
@@ -108,6 +109,7 @@ import APulso.MiddleSign
 import APulso.MinorLine
 import APulso.MomentAction
 import APulso.MomentExample
+import APulso.MovingExcess
 import APulso.NineRecord
 import APulso.OddCount
 import APulso.OddPair
@@ -120,6 +122,7 @@ import APulso.OrbitSizes
 import APulso.OrbitTests
 import APulso.OuterPair
 import APulso.OverlapLimit
+import APulso.PairDuhamel
 import APulso.PairPlacement
 import APulso.PlanarFamily
 import APulso.PointSpeed
@@ -149,6 +152,7 @@ import APulso.Repair
 import APulso.RescaledDecision
 import APulso.ReturnExcursion
 import APulso.ReturnRate
+import APulso.ReverseOrders
 import APulso.ReversalExample
 import APulso.ScaleBounds
 import APulso.ScheduleBudget
@@ -158,6 +162,7 @@ import APulso.SharedKick
 import APulso.ShearAccuracy
 import APulso.ShearRelay
 import APulso.ShearSigns
+import APulso.ShellOverlap
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs

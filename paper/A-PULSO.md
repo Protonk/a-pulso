@@ -11842,6 +11842,381 @@ omitted partners on one sphere. Choosing one rate for each
 **output** $p+q$ gives no such sphere as $q$ varies. Can
 the latter choice remove enough to affect the test?
 
+#### 1.25.6. One rate at each output can take almost everything
+
+At one instant it is possible to have $W=1$, $Y$ arbitrarily
+small, and to capture arbitrarily close to the whole of
+$W^2$ by selecting **one** rate $\lambda$ at each output
+$k=p+q$.
+
+Use $J$ blocks of keys
+$$
+ F_j=\{d_j z:\ z\in\mathbb Z^3,\ N_j/2\le |z|_\infty\le N_j\},
+ \qquad 1\le j\le J .
+$$
+Take positive integers, starting with $d_1=1$. After choosing
+$d_j$ take $N_j\ge8$ as large as desired, then take
+$d_{j+1}>2d_j N_j$. Assign every key in $F_j$ magnitude
+$1/(J\,\#F_j)$, with zero elsewhere. Use real transverse unit
+directions, the same at opposite keys. These are admissible
+finite initial data. Since $\#F_j\gtrsim N_j^3$,
+$$
+ W=1,\qquad Y\le \sum_j\frac{3d_j^2N_j^2}{J^2\,\#F_j}
+                  \lesssim \sum_j\frac{d_j^2}{J^2N_j}.
+$$
+Here and below $\lesssim$ allows a fixed numerical factor.
+
+For $p\in F_i$, $q\in F_j$ with $i<j$, the output $k$
+determines the unordered pair among all pairs from different
+blocks. Indeed $|k|_\infty>2d_{j-1}N_{j-1}$, greater than every
+sum from earlier blocks. Thus two representations must have
+the same larger block. Reducing $k$ modulo $d_j$ in each
+coordinate determines $p$, since $|p|_\infty<d_j/2$.
+Then $q=k-p$.
+
+At each such output select the rate of that pair. Both orders
+have that rate. All pairs from different blocks are selected,
+of total mass $1-1/J$. There may also be pairs from the same
+block. First take $J$ large and then make $Y$ small in the
+construction above.
+
+So the bound in §1.25.3 by $\epsilon W^2+C_\epsilon Y$
+fails for this selection whenever $\epsilon<1$. We used only
+the current products. How much did they gain over heat?
+
+#### 1.25.7. What has to be bounded along the motion?
+
+Keep any attained prefix and finite $F$. Put
+$I=\int_s^b W^2$ and $I_F=\int_s^b W_F^2$. At each $t$
+allow all the following omissions together, for fixed $R,L$.
+
+* A list as in §1.25.3 for each first key $p$. For instance,
+  $R=18L$ allows $L$ rates per first key.
+* Up to $L$ rates for each output $k=p+q$.
+* All pairs with $p\cdot q=0$, $p\cdot k=0$ or $q\cdot k=0$.
+* All pairs with $q\cdot u_p(t)=0$ or $p\cdot u_q(t)=0$.
+
+The choices can change at every date. Write $\mathcal D(t)$
+for any subset of this union inside $F\times F$. We will
+prove that
+$$
+ \sum_{(p,q)\in\mathcal D(t)} (A_{pq}(t)-O_{pq}(t))_+
+ \le D(t),\qquad
+ \int_s^b D\le C(1+\sqrt I).                                      \tag{11}
+$$
+Here $z_+=\max(z,0)$. The constant can depend on $R,L$, the
+initial data, the force and the horizon. It is independent
+of the prefix, $F$ and the choices. We will give integrable
+upper bounds before taking any integral of a selected sum.
+
+For the first list §1.25.3 already gives
+$W\sqrt{R Y}$. Its integral is at most $\sqrt{R M I}$.
+For the others we need the motion. For a pair use the tensor
+$Z=u_p\otimes u_q$ of the two complex coefficients, with
+entries $(u_p)_i(u_q)_j$. Its Euclidean norm is $A_{pq}$.
+Write $V=B(u,u)+g$ and $d_p=|V_p|$. By the product rule
+$$
+ Z'+\lambda Z=V_p\otimes u_q+u_p\otimes V_q .
+$$
+Integrating from the earlier date $r$ of §1.25.2 gives
+$$
+ (A(t)-O(t))_+
+ \le\int_r^t e^{-\lambda(t-v)}
+       (d_p x_q+x_p d_q)(v)\,dv .                                \tag{12}
+$$
+This retains both terms even if the projected interaction
+at $p+q$ vanishes. There is no division at a zero of either
+row.
+
+#### 1.25.8. A circle for each pair of heights
+
+We first prove a finite estimate. At each output $k$ select
+one rate $\rho(k)$. Give nonnegative weights $x_p,y_q$ on
+two independently translated lattice cubes of side $N\ge1$.
+We claim
+$$
+ \sum_{|p|^2+|q|^2=\rho(p+q)} x_p y_q
+       \lesssim N^2\|x\|_{\ell^2}\|y\|_{\ell^2}.                  \tag{13}
+$$
+No decay or regularity of the weights is assumed. The power
+two will cancel a time integral.
+
+Write $p=(a,i)$, $q=(b,j)$ with $a,b\in\mathbb Z^2$.
+Fix the two heights $i,j$ and the horizontal output $h=a+b$.
+Both horizontal points lie on the same circle $\Gamma$,
+$$
+ 2|a-h/2|^2=\rho(h,i+j)-i^2-j^2-|h|^2/2 .
+$$
+Skip negative right sides and allow a circle of radius zero.
+Use one triple $(i,j,\Gamma)$ for each such $i,j,h$.
+The centre determines $h$. There are $O(N^2)$ possible $h$
+per height pair and $O(N^4)$ triples altogether.
+
+The same circle might be used many times. Let $d_{i\Gamma}$
+count its partners $j$ at $i$, and $e_{j\Gamma}$ its partners
+$i$ at $j$. Then
+$$
+ \sum_{i,\Gamma}d_{i\Gamma}^2+\sum_{j,\Gamma}e_{j\Gamma}^2
+       \lesssim N^4 .
+$$
+For the first sum the diagonal just counts triples. Off the
+diagonal fix $h$ and two distinct output heights $m=i+j$
+and $m'=i+j'$. Coincidence of the two circles requires
+$$
+ \rho(h,m)-(m-i)^2=\rho(h,m')-(m'-i)^2.
+$$
+The coefficient of $i$ in the difference is $2(m-m')\ne0$.
+Thus the two outputs determine **at most one** shared input
+height. There are $O(N^2)$ choices each of $h$ and of the
+ordered height pair $(m,m')$. Interchange the two inputs for
+the other sum.
+
+#### 1.25.9. How often can a circle use the same rows?
+
+In slice $i$ on each circle $\Gamma$, set aside the two
+largest weights $x_{(a,i)}$ there, or all if fewer. Use the
+same choice for every partner $j$. Do likewise for $y$.
+Since $b=h-a$, at most four pairs per triple are set aside.
+Every selected pair belongs to a unique triple. Cauchy–Schwarz
+bounds the cost of these $O(N^4)$ pairs by
+$O(N^2)\|x\|_{\ell^2}\|y\|_{\ell^2}$.
+
+Let $A_i,B_j$ be the full slice norms and
+$X_{i\Gamma},Y_{j\Gamma}$ the remaining $\ell^2$ norms on
+each circle. The key estimates are
+$$
+ \sum_\Gamma X_{i\Gamma}^6\le A_i^6,\qquad
+ \sum_\Gamma Y_{j\Gamma}^6\le B_j^6 .
+$$
+Indeed on a given circle sum the products of squared original
+weights over ordered triples of **distinct** points. At each
+choice, even with two points excluded, the available squares
+sum to at least $X_{i\Gamma}^2$. And three distinct points on
+a circle determine that circle. Summing over distinct circles
+therefore uses each ordered triple at most once.
+
+By Cauchy–Schwarz within each triple, it remains to bound
+$\sum X_{i\Gamma}Y_{j\Gamma}$ over the list of §1.25.8.
+Drop zero slices and compute multiplicities on the remaining
+list. Suppress indices and write
+$$
+ (XY)^6=
+ \frac{X^6}{A^4d}\ \frac{Y^6}{B^4e}\ d\ e\
+             (A^2B^2)(A^2B^2).
+$$
+Apply Hölder with six factors. The sum of the first factor
+is at most $\sum_i A_i^2$ since $d$ cancels the repetitions.
+The second costs at most $\sum_j B_j^2$. Summing $d$ and $e$
+over triples gives the two sums of squares in §1.25.8, each
+$O(N^4)$. Each last factor sums to at most
+$O(N^2)\|x\|_{\ell^2}^2\|y\|_{\ell^2}^2$. The sixth root
+gives (13). For $L$ rates at each output, sum $L$ such
+estimates.
+
+#### 1.25.10. Two different frequency scales
+
+Take $P,Q$ powers of two starting at one. Restrict $p$ to
+$P\le |p|<2P$ and $q$ to $Q\le |q|<2Q$. Put
+$M_0=\max(P,Q)$ and $m_0=\min(P,Q)$. On this block the
+selection of (13) satisfies
+$$
+ \sum_{\rm selected} x_p y_q
+ \lesssim M_0^2\sqrt{m_0/M_0}\,\|x\|_{\ell^2}\|y\|_{\ell^2}.       \tag{14}
+$$
+Indeed for $P\le Q$ cover the first shell by a cube of side
+$4P$ and partition the second among $O((Q/P)^3)$ disjoint
+cubes of that size. Use (13) in each and Cauchy–Schwarz on
+their $y$ norms. The factor is $P^2(Q/P)^{3/2}$. Exchange
+the inputs if $P>Q$.
+
+**Planes.** The same bound holds if each $p$ selects partners
+on an affine plane and at most $O(P^2)$ first keys share any
+one plane. Let $T_{pq}$ be the zero or one recording this
+selection. Every row sum of $TT^\top$ is at most
+$$
+ C(P^2 Q^2+P^3 Q).
+$$
+For fixed $p$ the repeated planes contribute $O(Q^2)$ points
+each. Any other plane meets this one in at most a line, with
+$O(Q)$ points. These counts follow by projection onto two
+suitable coordinates or one, respectively. There are $O(P^3)$
+possible first keys. Since $TT^\top$ is symmetric, use
+$2x_p x_{p'}\le x_p^2+x_{p'}^2$ to bound
+$\|T^\top x\|_{\ell^2}^2$ by this row bound times
+$\|x\|_{\ell^2}^2$. Taking the square root gives (14) in
+either order.
+
+For $p\cdot q=0$ or $p\cdot k=0$ the planes have normal $p$,
+so repeated normals up to scale cost only $O(P)$ keys.
+For $q\cdot u_p=0$ with $u_p\ne0$, take a nonzero real or
+imaginary part of $u_p$ as normal. Incompressibility puts
+$p$ itself in the plane through zero. Thus at most $O(P^2)$
+keys can share it. Use the same argument in reverse for the
+other two conditions. If either velocity is zero at $t$,
+$(A(t)-O(t))_+=0$ and the pair needs no estimate.
+
+#### 1.25.11. Use the selection at the later date
+
+Fix $t$. In (12) extend the nonnegative integral back to $s$.
+The pairs being omitted are those chosen at $t$, even when
+the integrand uses an earlier $v$. Bound the exponential by
+$e^{-M_0^2(t-v)}$ on the block of §1.25.10. Apply (14) at
+each $v$ to the two products on the right of (12).
+
+Write $x_P(v),d_P(v)$ here for the $\ell^2$ norms of the
+sequences of §1.25.7 on the full $P$ shell. An upper bound
+for the omitted positive differences on this block, for the
+output and plane choices together, is
+$$
+ C_L M_0^2\sqrt{m_0/M_0}\int_s^t e^{-M_0^2(t-v)}
+            (d_P x_Q+x_P d_Q)(v)\,dv .
+$$
+This expression is continuous in $t$ and independent of the
+choices. Add the estimates for the different omissions even
+if they overlap. Use just the finitely many blocks meeting
+$F\times F$.
+
+Integrate in $t$ on $[s,b]$. At fixed $v$, the integral of
+the exponential from $v$ to $b$ costs at most $M_0^{-2}$.
+Writing $P=2^i,Q=2^j$ leaves the factor $2^{-|i-j|/2}$.
+Its row and column sums are bounded by
+$(1+2^{-1/2})/(1-2^{-1/2})$. Thus by weighted Cauchy–Schwarz
+the integral of the sum over blocks is at most
+$$
+ C'_L\int_s^b \sqrt E\,\|V\|_0
+ \le C'_L\sqrt M\left(\sqrt{M I}+\int_s^H\|g\|_0\right).
+$$
+Indeed $\|V\|_0\le W\sqrt Y+\|g\|_0$ by §1.25.1. We summed
+the shell norms before using $\int Y\le M$.
+
+Together with the first list in §1.25.7 this proves (11).
+The moving omissions used no time derivative of any list.
+The intervals in (12) were allowed to overlap throughout.
+
+#### 1.25.12. Put the two orders back together
+
+There is a further reason to keep the two orders of a pair
+together. They always have the same product decay. Can the
+pressure projection erase their sum even when both orders
+are nonzero?
+
+Write $k=p+q$, $\alpha=q\cdot u_p$, $\beta=p\cdot u_q$ and
+$$
+ Z=-i(\alpha u_q+\beta u_p),\qquad T=\Pi_k Z .
+$$
+Here $Z$ is the vector before projection. Incompressibility
+gives two equal contractions,
+$$
+ p\cdot Z=q\cdot Z=-i\alpha\beta .
+$$
+Thus $Z$ lies in the plane perpendicular to $p-q$. The
+projection removes a multiple of $k$. When $|p|\ne|q|$ the
+plane fixes exactly which multiple it removed,
+$$
+ Z=T-\frac{(p-q)\cdot T}{|p|^2-|q|^2}\,k .
+$$
+In particular the projected sum cannot vanish if both
+transporting factors are nonzero. This calculation determines
+the unprojected sum. It requires no reconstruction of either
+input velocity.
+
+The unequal-length premise matters. At $p=(1,0,0)$ and
+$q=(0,1,0)$ take $u_p=(0,1,0)$ and $u_q=(1,0,0)$, the same
+at opposite keys and zero elsewhere. Both transporting factors
+are one and $Z=-ik$. The projection kills the whole sum.
+
+Use one extra rate per first key in §1.25.7 to omit all
+$|p|=|q|$. Also omit the plane cases there. Each remaining
+pair has a nonzero projected sum of its two orders. Each
+individual ordered product is nonzero as well. For instance,
+if $\Pi_k u_q=0$, the nonzero $u_q$ is parallel to $k$ and
+$q\cdot k=0$, already omitted.
+
+This gives no lower bound on the size of the projected sum
+relative to $|k|x_p x_q$. Different unordered pairs can also
+cancel at the same output, as in §1.24.6.
+
+#### 1.25.13. One finite set against all the lists
+
+Use $J_F$ from §1.25.4 with the enlarged omissions of
+§1.25.7. Increasing $R$ by $18$ covers the extra rate in
+§1.25.12. The exclusions there are measurable since the
+velocities are continuous.
+Take any $1\le c<2$. For every attained prefix,
+$$
+ (1-c/2) I_F\le \int_s^b J_F
+           +\frac{c X(a)^2}{4}+C(1+\sqrt I).
+$$
+Indeed split the sum of $A-cO$ into retained and omitted
+pairs. The retained sum is at most $J_F$. Each omitted
+term is at most $(A-O)_+$ since $c\ge1$. Use (11) and
+then add $c$ times the earlier products **once**, using
+§1.25.2 on the full set.
+
+On this prefix $I$ is finite. Given $\eta>0$, choose $F$
+large enough that $(1-c/2)(I-I_F)<\eta$. This **one set**
+works for every allowed integrable choice of the lists.
+For all of them,
+$$
+ \int_s^b J_F>(1-c/2)I-C(1+\sqrt I)-cX(a)^2/4-\eta .
+$$
+If $H$ is missed, prefixes with arbitrarily large $I$ exist
+by §1.3.16. Otherwise the discounts would have a common
+positive lower bound. So the price exceeds any given budget
+on some prefix and finite set, even after all the omissions.
+If $H$ is reached the upper bound $\int_s^H W^2$ still works.
+This proves the equivalence of §1.25.4 with the enlarged lists.
+
+For example take $c=3/2$. As $I$ grows the guaranteed fraction
+approaches a quarter. Even if we omit an independently chosen
+rate at **every** output, the remaining price must still
+supply this much up to the displayed error. The example in
+§1.25.6 explains why the comparison with an earlier value is
+essential to our proof.
+
+#### 1.25.14. How much came directly from the force?
+
+In (12) the factor $d_p$ includes the force. We can remove
+its direct contribution from the test while the velocity
+throughout the calculation still follows the forced equation.
+
+For any field $h$ put
+$$
+ \mathcal R_{pq}(h)=\int_r^t e^{-\lambda(t-v)}
+    (h_p\otimes u_q+u_p\otimes h_q)(v)\,dv .
+$$
+Keep the same $r$ and $\lambda$ for each product as before.
+By §1.25.7,
+$$
+ u_p(t)\otimes u_q(t)
+ = e^{-\lambda(t-r)}(u_p\otimes u_q)(r)
+       +\mathcal R_{pq}(B(u,u))+\mathcal R_{pq}(g).
+$$
+Replace $A_{pq}(t)$ in $J_F$ by the norm of the sum of the
+first two terms. The absolute change in the price is at most
+$\sum_{p,q\in F}|\mathcal R_{pq}(g)|$, by the two triangle
+inequalities and the Lipschitz bound for the positive part.
+
+At fixed $v$ a pair enters at dates from $v$ up to at most
+$v+(\log 2)/\lambda$. Thus integrating its exponential costs
+at most $1/(2\lambda)\le 1/(4|p||q|)$. Summing both terms
+gives an integrated error bounded by
+$$
+ \frac12\int_s^b W_{-1}(g) W_{-1}(u)
+ \le\frac12\left(\sum_{q\ne0}|q|^{-4}\right)^{1/2}
+       \left(M\int_s^H W_{-1}(g)^2\right)^{1/2}.
+$$
+Use Cauchy–Schwarz against the squared slope. The lattice
+sum converges by the shell count of §1.13.7. This bound is
+uniform in the prefix and lists. The same arrival test
+therefore works with the replacement. Use empty lists at
+arrival and the error bound directly in §1.25.13 for a miss.
+
+Can the nonlinear response left in this sum sustain the
+required excess on one motion? We have no general bound for
+it. A bound on the number of reversals at each fixed row
+would still leave the moving rows of §1.24.4.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return
