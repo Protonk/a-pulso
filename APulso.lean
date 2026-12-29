@@ -1,6 +1,9 @@
 import APulso.AbsentProduct
 import APulso.ActionModulus
 import APulso.Agreement
+import APulso.AgreementJet
+import APulso.AgreementLog
+import APulso.AgreementPrice
 import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
