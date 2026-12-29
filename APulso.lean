@@ -24,6 +24,7 @@ import APulso.CancellationCondition
 import APulso.CancellationCost
 import APulso.CancellationDiagonal
 import APulso.CancellationFinite
+import APulso.CancellationFraction
 import APulso.CancellationInside
 import APulso.CancellationOrder
 import APulso.CancellationRate

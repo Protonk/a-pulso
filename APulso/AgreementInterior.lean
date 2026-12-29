@@ -13,41 +13,41 @@ noncomputable section
 
 variable {s H t M q : ℝ} {f r : ℝ → ℝ}
 
-/-- For a damped scalar equation use the value at the initial date.
-With the opposite sign of the diagonal use the final value. -/
-private theorem upper (hM : 0 ≤ M) (c : ContinuousOn f (Icc s H))
+/-- Choose the endpoint according to the sign of the diagonal. -/
+private theorem upper {g : ℝ} (hM : 0 ≤ M) (c : ContinuousOn f (Icc s H))
     (h : ∀ x ∈ Ico s H, HasDerivWithinAt f (r x) (Ici x) x)
-    (u : ∀ x ∈ Ico s H, |r x + q * f x| ≤ M/2)
-    (edge : (3/2 ≤ q ∧ f s = 0) ∨ (q ≤ -(3/2) ∧ f H = 0))
-    (ht : t ∈ Icc s H) : f t ≤ M/3 := by
-  rcases edge with ⟨pos,zero⟩ | ⟨neg,zero⟩
-  · have mono := weighted (r := -r) q (-(M/3)) c.neg (fun x hx => (h x hx).neg) (by
+    (u : ∀ x ∈ Ico s H, |r x + q * f x| ≤ g*M)
+    (edge : (g ≤ q ∧ |f s| ≤ M) ∨ (q ≤ -g ∧ |f H| ≤ M))
+    (ht : t ∈ Icc s H) : f t ≤ M := by
+  rcases edge with ⟨pos,init⟩ | ⟨neg,last⟩
+  · have mono := weighted (r := -r) q (-M) c.neg (fun x hx => (h x hx).neg) (by
       intro x hx
       simp only [Pi.neg_apply]
       linarith only [(abs_le.mp (u x hx)).2, mul_le_mul_of_nonneg_right pos hM])
     have le := mono (left_mem_Icc.mpr (ht.1.trans ht.2)) ht ht.1
-    simp only [Pi.neg_apply, zero, neg_zero, zero_sub, neg_neg] at le
-    have v := (mul_nonneg_iff_of_pos_left (exp_pos _)).mp
-      ((mul_nonneg (exp_pos _).le (div_nonneg hM (by norm_num))).trans le)
+    simp only [Pi.neg_apply] at le
+    have left : 0 ≤ exp (q*s) * (-f s - -M) :=
+      mul_nonneg (exp_pos _).le (by linarith only [(abs_le.mp init).2])
+    have v := (mul_nonneg_iff_of_pos_left (exp_pos _)).mp (left.trans le)
     linarith only [v]
-  · have mono := weighted q (M/3) c h (by
+  · have mono := weighted q M c h (by
       intro x hx
       linarith only [(abs_le.mp (u x hx)).1, mul_le_mul_of_nonneg_right neg hM])
     have le := mono ht (right_mem_Icc.mpr (ht.1.trans ht.2)) ht.2
-    have right : exp (q*H) * (f H - M/3) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (exp_pos _).le (by linarith)
+    have right : exp (q*H) * (f H - M) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (exp_pos _).le (sub_nonpos.mpr (abs_le.mp last).2)
     exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (le.trans right) (exp_pos _))
 
-private theorem shrink (hM : 0 ≤ M) (c : ContinuousOn f (Icc s H))
+private theorem shrink {g : ℝ} (hM : 0 ≤ M) (c : ContinuousOn f (Icc s H))
     (h : ∀ x ∈ Ico s H, HasDerivWithinAt f (r x) (Ici x) x)
-    (u : ∀ x ∈ Ico s H, |r x + q * f x| ≤ M/2)
-    (edge : (3/2 ≤ q ∧ f s = 0) ∨ (q ≤ -(3/2) ∧ f H = 0))
-    (ht : t ∈ Icc s H) : |f t| ≤ M/3 := by
+    (u : ∀ x ∈ Ico s H, |r x + q * f x| ≤ g*M)
+    (edge : (g ≤ q ∧ |f s| ≤ M) ∨ (q ≤ -g ∧ |f H| ≤ M))
+    (ht : t ∈ Icc s H) : |f t| ≤ M := by
   refine abs_le.mpr ⟨neg_le.mp ?_, upper hM c h u edge ht⟩
-  apply upper (f := -f) (r := -r) (q := q) hM c.neg (fun x hx => (h x hx).neg) _ _ ht
+  apply upper (f := -f) (r := -r) (q := q) (g := g) hM c.neg (fun x hx => (h x hx).neg) _ _ ht
   · intro x hx
     simpa only [Pi.neg_apply, mul_neg, ← neg_add, abs_neg] using u x hx
-  · simpa only [Pi.neg_apply, neg_eq_zero] using edge
+  · simpa only [Pi.neg_apply, abs_neg] using edge
 
 variable {a b f₀ : ℕ → ℝ → ℝ} {d : ℝ → ℝ} {J : ℕ}
 
@@ -72,29 +72,30 @@ private theorem scaled_law (ha : Rows a d 0 s H) (μ : ℝ) (j : ℕ) (t : ℝ) 
     simp [scaled, incoming]
     ring
 
-private theorem incoming_bound (hd : |d t| ≤ 1/4) (cap : ∀ j, |a j t| ≤ M) (j : ℕ) :
-    |incoming a d j t| ≤ M/2 := by
+private theorem incoming_bound (cap : ∀ j, |a j t| ≤ M) (j : ℕ) :
+    |incoming a d j t| ≤ 2 * |d t| * M := by
   cases j with
   | zero =>
     rw [incoming, abs_mul, abs_mul, abs_neg, abs_of_pos (by norm_num : (0:ℝ)<2)]
-    linarith only [cap 1, mul_le_mul_of_nonneg_right hd (abs_nonneg (a 1 t))]
+    exact mul_le_mul_of_nonneg_left (cap 1) (by positivity)
   | succ j =>
-    rw [incoming, abs_mul]
-    linarith only [cap j, cap (j+2), abs_sub (a j t) (a (j+2) t),
-      mul_le_mul_of_nonneg_right hd (abs_nonneg (a j t - a (j+2) t))]
+    rw [incoming, abs_mul, show 2 * |d t| * M = |d t| * (M+M) by ring]
+    exact mul_le_mul_of_nonneg_left ((abs_sub _ _).trans (add_le_add (cap j) (cap (j+2))))
+      (abs_nonneg _)
 
-private theorem low_zero (hJ : 1 ≤ J)
-    (hd : ∀ x ∈ Ico s H, |d x| ≤ 1/4)
-    (ha : Rows a d 0 s H) (cont : ∀ j, ContinuousOn (a j) (Icc s H))
-    (bd : ∃ C : ℝ, ∀ j, ∀ x ∈ Icc s H, |a j x| ≤ C)
-    (high : ∀ j, J < j → a j s = 0) (low : ∀ j, j ≤ J → a j H = 0) :
-    ∀ j, ∀ x ∈ Icc s H, a j x = 0 := by
+/-- Zero low rows at H allow exponential decay at the midpoint of the
+gap. Only the initial high rows contribute to the bound. -/
+theorem Rows.gap_bound {C : ℝ} (ha : Rows a d 0 s H)
+    (hd : ∀ x ∈ Ico s H, 4 * |d x| ≤ (J:ℝ) + 1/2)
+    (cont : ∀ j, ContinuousOn (a j) (Icc s H))
+    (bd : ∃ B : ℝ, ∀ j, ∀ x ∈ Icc s H, |a j x| ≤ B)
+    (high : ∀ j, J < j → |a j s| ≤ C) (low : ∀ j, j ≤ J → a j H = 0) :
+    ∀ j, ∀ x ∈ Icc s H, exp (((rate J + rate (J+1))/2)*(x-s)) * |a j x| ≤ C := by
   let μ := (rate J + rate (J+1))/2
   have μpos : 0 ≤ μ := by unfold μ rate; positivity
-  have gap : 3 ≤ rate (J+1) - rate J := by
-    have j1 : (1:ℝ) ≤ J := by exact_mod_cast hJ
+  have gap : 2 * ((J:ℝ) + 1/2) = rate (J+1) - rate J := by
     simp only [rate, Nat.cast_add, Nat.cast_one]
-    linarith only [j1]
+    ring
   have increasing : Monotone rate := by
     intro i j ij
     unfold rate
@@ -111,26 +112,95 @@ private theorem low_zero (hJ : 1 ≤ J)
     le_csSup above ⟨j,x,hx,rfl⟩
   intro j t ht
   have pos := (abs_nonneg _).trans (cap j t ht)
-  have smaller : sSup S ≤ sSup S / 3 := by
+  let K := max (exp (μ*s) * C) (sSup S / 2)
+  have hK : 0 ≤ K := (div_nonneg pos (by norm_num : (0:ℝ) ≤ 2)).trans (le_max_right _ _)
+  have smaller : sSup S ≤ K := by
     refine csSup_le ⟨_,j,t,ht,rfl⟩ ?_
     rintro _ ⟨i,x,hx,rfl⟩
     have c : ContinuousOn (scaled μ a i) (Icc s H) :=
       (show Continuous (fun z => exp (μ*z)) by fun_prop).continuousOn.mul (cont i)
-    refine shrink (q := rate i - μ) pos c (scaled_law ha μ i) ?_ ?_ hx
+    refine shrink (q := rate i - μ) (g := (J:ℝ)+1/2) hK c (scaled_law ha μ i) ?_ ?_ hx
     · intro y hy
       rw [neg_mul, add_right_comm, neg_add_cancel, zero_add]
-      exact incoming_bound (hd y hy) (fun l => cap l y (Ico_subset_Icc_self hy)) i
+      refine (incoming_bound (d := d) (fun l => cap l y (Ico_subset_Icc_self hy)) i).trans ?_
+      have half : sSup S / 2 ≤ K := le_max_right _ _
+      linarith only [mul_le_mul_of_nonneg_right (hd y hy) pos,
+        mul_le_mul_of_nonneg_left half (by positivity : (0:ℝ) ≤ (J:ℝ)+1/2)]
     · rcases le_or_gt i J with le|gt
       · right
-        refine ⟨?_,by simp [scaled,low i le]⟩
+        refine ⟨?_,by simpa [scaled,low i le] using hK⟩
         unfold μ
         linarith only [increasing le, gap]
       · left
-        refine ⟨?_,by simp [scaled,high i gt]⟩
-        unfold μ
-        linarith only [increasing (Nat.succ_le_of_lt gt), gap]
-  have zero : scaled μ a j t = 0 := abs_nonpos_iff.mp ((cap j t ht).trans (by linarith))
-  exact (mul_eq_zero.mp zero).resolve_left (exp_pos _).ne'
+        refine ⟨?_,?_⟩
+        · unfold μ
+          linarith only [increasing (Nat.succ_le_of_lt gt), gap]
+        rw [scaled, abs_mul, abs_of_pos (exp_pos _)]
+        exact (mul_le_mul_of_nonneg_left (high i gt) (exp_pos _).le).trans (le_max_left _ _)
+  have bound : sSup S ≤ exp (μ*s)*C := by
+    rcases le_max_iff.mp smaller with le|le
+    · exact le
+    have hC := (abs_nonneg _).trans (high (J+1) (Nat.lt_succ_self J))
+    exact le_trans (by linarith only [le] : sSup S ≤ 0) (by positivity)
+  have v := (cap j t ht).trans bound
+  rw [scaled, abs_mul, abs_of_pos (exp_pos _), mul_comm (exp (μ*s))] at v
+  rw [mul_sub, exp_sub, div_mul_eq_mul_div]
+  exact (div_le_iff₀ (exp_pos _)).mpr v
+
+/-- For terminal zero, take the split as high as necessary. The
+initial bound stays fixed while the exponential grows at each x > s. -/
+theorem Rows.backward_zero {D : ℝ} (ha : Rows a d 0 s H)
+    (hd : ∀ x ∈ Ico s H, |d x| ≤ D) (cont : ∀ j, ContinuousOn (a j) (Icc s H))
+    (bd : ∃ C : ℝ, ∀ j, ∀ x ∈ Icc s H, |a j x| ≤ C)
+    (last : ∀ j, a j H = 0) : ∀ j, ∀ x ∈ Icc s H, a j x = 0 := by
+  intro j t ht
+  have sh : s ≤ H := ht.1.trans ht.2
+  rcases sh.eq_or_lt with eq|lt
+  · rw [ht.2.antisymm (eq.ge.trans ht.1), last]
+  obtain ⟨C,cap⟩ := bd
+  have zero : EqOn (a j) (fun _ => 0) (Ioc s H) := by
+    intro x hx
+    change a j x = 0
+    by_contra ne
+    have pos : 0 < (x-s) * |a j x| := mul_pos (sub_pos.mpr hx.1) (abs_pos.mpr ne)
+    obtain ⟨J,hJ⟩ := exists_nat_gt (max (4*D) (C / ((x-s) * |a j x|)))
+    obtain ⟨big,large⟩ := max_lt_iff.mp hJ
+    have gap (y) (hy : y ∈ Ico s H) : 4 * |d y| ≤ (J:ℝ)+1/2 := by
+      linarith only [big, hd y hy]
+    have v := ha.gap_bound gap cont ⟨C,cap⟩
+      (fun i _ => cap i s (left_mem_Icc.mpr sh)) (fun i _ => last i) j x (Ioc_subset_Icc_self hx)
+    have rate_le : (J:ℝ) ≤ (rate J + rate (J+1))/2 := by
+      simp only [rate, Nat.cast_add, Nat.cast_one]
+      nlinarith [sq_nonneg (J:ℝ)]
+    have le : (J:ℝ) * (x-s) ≤ exp (((rate J + rate (J+1))/2)*(x-s)) :=
+      (mul_le_mul_of_nonneg_right rate_le (sub_nonneg.mpr hx.1.le)).trans
+        ((le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp _))
+    exact ((div_lt_iff₀ pos).mp large).not_ge (by
+      rw [← mul_assoc]
+      exact (mul_le_mul_of_nonneg_right le (abs_nonneg _)).trans v)
+  exact zero.of_subset_closure (cont j) continuousOn_const Ioc_subset_Icc_self
+    (by rw [closure_Ioc lt.ne]) ht
+
+/-- With common shear and input, agreement of every row at the terminal
+date forces agreement on the full interval. -/
+theorem Rows.backward_unique {D : ℝ} (ha : Rows a d f₀ s H) (hb : Rows b d f₀ s H)
+    (hd : ∀ x ∈ Ico s H, |d x| ≤ D) (cont : ∀ j, ContinuousOn (a j - b j) (Icc s H))
+    (bd : ∃ C : ℝ, ∀ j, ∀ x ∈ Icc s H, |a j x - b j x| ≤ C)
+    (last : ∀ j, a j H = b j H) : ∀ j, ∀ x ∈ Icc s H, a j x = b j x := by
+  have zero := (ha.sub hb).backward_zero hd cont bd (fun j => sub_eq_zero.mpr (last j))
+  exact fun j x hx => sub_eq_zero.mp (zero j x hx)
+
+private theorem low_zero (hJ : 1 ≤ J)
+    (hd : ∀ x ∈ Ico s H, |d x| ≤ 1/4)
+    (ha : Rows a d 0 s H) (cont : ∀ j, ContinuousOn (a j) (Icc s H))
+    (bd : ∃ C : ℝ, ∀ j, ∀ x ∈ Icc s H, |a j x| ≤ C)
+    (high : ∀ j, J < j → a j s = 0) (low : ∀ j, j ≤ J → a j H = 0) :
+    ∀ j, ∀ x ∈ Icc s H, a j x = 0 := by
+  have j1 : (1:ℝ) ≤ J := by exact_mod_cast hJ
+  intro j t ht
+  have v := ha.gap_bound (fun x hx => by linarith only [j1,hd x hx]) cont bd
+    (fun i hi => by simp [high i hi]) low j t ht (C := 0)
+  exact abs_nonpos_iff.mp (nonpos_of_mul_nonpos_right v (exp_pos _))
 
 /-- Equal high initial rows and equal low final rows force full
 agreement throughout the interval under the same prescription. -/
