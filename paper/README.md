@@ -195,6 +195,23 @@ limits agree with both readings? Could every earlier coast be
 global and the forced run still stop? The
 [three follow-up questions](../docs/early-release.md) start here.
 
+In §1.22 subtract the half-turn translate from a motion.
+Every even vertical row disappears in the subtraction. Which of
+them do we need to compute the next difference? Try §1.22.5 at
+the first odd level with shear coefficient $1/4$. Set the two
+adjacent even values to one and all odd values to zero. The first
+rate vanishes and the second is one. Change just the third level
+to $-16$ and check the second rate again.
+
+The same finite stretch of equal even rows gives the sharp
+logarithmic cost in §1.22.3. Section 1.22.6 puts it inside an
+unforced motion. Section 1.22.7 pays for a second derivative
+and removes the dependence on the cutoff. These are prices for
+recovering rows at one point. The sum along a forced history
+in §1.21.6 is still open. In §§1.22.8–9 compare a shared cosine
+with a shared sign. The [earlier pulse experiments](../docs/endings.md)
+use the opposite rotation on odd rows.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -395,6 +412,12 @@ claims with their formal statements still requires reading both.
 | §1.21.4–5 One early release | [At arrival](../APulso/ReleaseTest.lean) · [At a miss](../APulso/EarlyRelease.lean) | `quartic` allows a missing coast. `action_by_horizon` needs a coast through the date. The test in `reached_iff` is strict. |
 | §1.21.6 Several switches | [Common interval](../APulso/SwitchCost.lean) | In `unbounded_rise` fix the first switch before choosing a budget. The late cutoff then works for every subdivision. |
 | §1.21.7–8 Read before the horizon | [Two cuts](../APulso/ReleaseProfile.lean) · [Shapes](../APulso/ProfileShape.lean) | `product_error` only needs the forced arc to the second switch. `profile_shape` assumes full limits at positive fractions. `reached_profile` even permits varying the fraction. |
+| §1.22.1–2 Common rows | [Shear](../APulso/AgreementKernel.lean) · [Future](../APulso/AgreementFuture.lean) · [Inversion](../APulso/Agreement.lean) · [Row comparisons](../APulso/AgreementComparison.lean) | `odd_rates_iff` uses actual arcs on any nonnegative longitudinal frequency. `odd_future_iff` starts a positive interval at the comparison point. `Rows.compare` uses the real rotated line, with summation fixed by decay. |
+| §1.22.3–5 A first rate and two divisions | [Sharp bound](../APulso/AgreementPrice.lean) · [Logarithm](../APulso/AgreementLog.lean) · [Neighboring equations](../APulso/AgreementJet.lean) | `price_iff` requires the next even value to vanish. `Window.products` works at zero shear. `Window.values` needs nonzero shear. In `Window.tie` keep the outer odd values. |
+| §1.22.6 An interior point | [Finite projection](../APulso/AgreementInterior.lean) · [Supply](../APulso/AgreementBasis.lean) | `basisRows` and `prescribe_low` supply the row solutions. `Rows.realize` puts them on an unforced arc from polynomial data. `coast_plateau` uses initial shear coefficient $1/4$ and leaves the higher rows at the prescribed date unspecified. |
+| §1.22.7 Two rates | [Subtraction](../APulso/AgreementComparison.lean) · [Bounds](../APulso/AgreementPrice.lean) | Apply `Rows.prices` after `Rows.sub`. The second bound works without an end condition. Only the difference needs two derivatives. |
+| §1.22.8 Every later date | [Positivity](../APulso/AgreementCone.lean) · [Coasts](../APulso/AgreementCoast.lean) | `all_odd` compares two unforced arcs. The interval of strict positivity excludes the starting point and includes the far endpoint. |
+| §1.22.9 A common sign | [Sign](../APulso/AgreementSign.lean) · [Forced arcs](../APulso/AgreementForced.lean) · [Full support](../APulso/AgreementSupport.lean) | `forced_pair` realizes both motions with one input. `same_magnitudes` checks every initial key. `six_and_infinite` takes the difference of each motion from its own translate. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

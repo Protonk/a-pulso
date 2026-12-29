@@ -95,6 +95,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.21 What if we let go just before the stop?
 
+§1.22 What does a difference need from the agreement?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -10324,6 +10326,400 @@ At a miss $D_s\to0$. The product rule alone still allows
 $f(b)=1$ at every **positive** fraction, with all the loss
 concentrated near the very end. Does the equation allow it?
 And must a profile exist at all?
+
+### 1.22. What does a difference need from the agreement?
+
+#### 1.22.1. Subtract half a turn
+
+In §1.21.2 we estimated how far two velocities could separate.
+Suppose we keep their difference down to the sign of every
+coefficient. How much of what we cancelled will we have to put
+back to calculate the rate of change of the difference? When two
+contributions cancel, can their common value determine how the
+cancellation ends?
+
+We can ask this of **one motion**. Take
+$$
+ u=2d\cos y\,e_x+V(x,y)e_z,\qquad d'=-d,
+$$
+where $d$ and $V$ vary along the motion. Give it a vertical
+force $f(t,x,y)e_z$ continuous in $t$ with values in $H^5$,
+possibly zero. Use mean-zero data as in §1.1.1. The horizontal
+shear alone coasts forever by heat decay. By §§1.7.1–2 the run
+reaches every finite
+date on which the prescription is given, with a global coast
+available there. The vertical equation is
+$$
+ V'=\Delta V-2d\cos y\,\partial_x V+f.
+$$
+
+Translate through $\pi$ in $y$. Call this operation $R$. The
+translated motion has input $Rf$. Two applications of $R$ give
+the identity. Put
+$$
+ E=(V+RV)/2,\qquad O=(V-RV)/2.
+$$
+The full difference $u-Ru$ contains the horizontal shear twice
+and $2O$ vertically. It contains none of $E$. Yet
+$$
+ O'=\Delta O-2d\cos y\,\partial_x E+(f-Rf)/2 .
+$$
+Indeed multiplication by $\cos y$ interchanges the two parities.
+
+Keep $d\ne0$, $O$ and the prescription $f$ fixed. Two choices
+of $E$ give the same $O'$ exactly when they differ by a function
+of $y$ alone. Divide by $-2d\cos y$ off its zeros and use
+continuity of the $x$ derivative at the zeros. Such an addition
+evolves by heat in $y$ alone and stays common. Thus on any common
+interval of positive length the odd parts agree throughout if
+and only if their rates agree at the start.
+At $d=0$ the horizontal shear stays zero and every common part
+drops out of this calculation.
+
+Here is the row test for the same conclusion. At longitudinal
+frequency $K$ let $w_j$ be the change of the vertical coefficient
+at $(K,j,0)$. At odd $j$ we have $w_j=0$ and
+$w'_j=-iKd(w_{j-1}+w_{j+1})$. If $Kd\ne0$ and all these
+rates vanish, successive even entries are negatives of one
+another. Square summability forces them all to vanish. The
+exception $K=0$ is precisely the freedom to add a function of $y$.
+
+#### 1.22.2. Go out along the even rows
+
+Where does the motion itself use what the subtraction lost?
+Keep just the longitudinal frequencies $\pm1$ in $V$ and $f$.
+On the positive line put
+$$
+ c_j=\widehat V(1,j,0),\quad
+ a_j=i^j c_j,\quad b_j=i^j\widehat f(1,j,0),\quad q_j=1+j^2.
+$$
+Use data and input even in $y$ with $a_j,b_j$ real. Thus
+$c_{-j}=c_j$ and $a_{-j}=(-1)^j a_j$. The shear contributes
+$-id(c_{j-1}+c_{j+1})$ to $c'_j$. Consequently
+$$
+ a'_j=-q_j a_j+d(a_{j-1}-a_{j+1})+b_j,\qquad j\ge0 .
+$$
+At zero the term in parentheses is $-2a_1$. These restrictions
+persist. Each longitudinal frequency evolves separately, reflection
+in $y$ preserves the complex equations, and conjugation preserves
+the rotated equations. The bounded-row uniqueness argument of
+§1.7.6 applies on each compact interval since $d$ is bounded there.
+All rates at a starting point are taken from the right.
+
+At a fixed point of the motion write $e_k=a_{2k}$ and take
+$n=2k+1$. Form the transfer
+$$
+ T_k=a'_n+q_n a_n-b_n=d(e_k-e_{k+1}).
+$$
+On adding consecutive transfers almost everything cancels,
+$$
+ \sum_{i=0}^{L-1}T_{k+i}=d(e_k-e_{k+L}).
+$$
+Let $L$ increase. The rows tend to zero by square summability.
+At $d\ne0$ division of the limit by $d$ recovers $e_k$.
+
+All of this works also for the difference between two choices
+of the common part. Give them the same shear, odd part and
+prescription. Then $e_k$ denotes the change of the common row
+and $T_k$ the change of the odd rate. At $d\ne0$ no common row
+on this line can be discarded without changing some rate.
+
+#### 1.22.3. What does one rate cost?
+
+Take $d>0$. How large a change of the common part could we have
+made for a given size of the change in the odd rates? Use $W_{-1}$
+on the former, $W_0$ on the latter, counting the keys as in §1.1.1.
+Up through $k=N$ the two sizes are
+$$
+ X_N(e)=4\sum_{k=0}^N h_k|e_k|,\qquad
+ Y_N(T)=4\sum_{k=0}^N |T_k|,\qquad
+ h_0=\tfrac12,\quad h_k=\frac1{\sqrt{1+4k^2}}\quad(k\ge1).
+$$
+There are four keys for each positive transverse frequency
+and just two at zero. Write $P_N=\sum_{k=0}^N h_k$.
+
+If $e_{N+1}=0$ the best constant in
+$$
+ d X_N(e)\le P_N Y_N(T)
+$$
+is exactly $P_N$. Indeed $d|e_k|\le\sum_{j=k}^N|T_j|$ by
+§1.22.2. Interchanging the two finite sums gives the upper
+bound $4\sum_{j=0}^N P_j|T_j|$.
+
+For equality put the **same** nonzero number $A$ at every
+$e_k$ from $0$ through $N$ and zero thereafter. All the
+transfers in the sum vanish except $T_N=dA$. These are
+admissible polynomial data even with zero input and all odd
+values zero. Remove the requirement at $N+1$ and extend the
+constant part just one place. Now $Y_N=0$.
+
+With $H_m=\sum_{j=1}^m 1/j$, $H_0=0$, we have
+$$
+ H_{N+1}\le 2P_N\le 1+H_N,\qquad
+ \tfrac12\log(N+1)\le P_N\le \tfrac12\log(N+1)+1.
+$$
+For $k\ge1$ use $1/(k+1)\le2h_k\le1/k$, then compare the
+harmonic sums with the integral of $1/x$ on successive unit
+intervals. The price grows without bound even at fixed shear.
+
+#### 1.22.4. Two divisions at one row
+
+Can we do the calculation at the row itself? We shall use
+$T_k$ and its rate of change. Keep $n=2k+1$ and abbreviate
+$T_k$ to $T$. Write
+$$
+ L=d a_{n-1},\qquad U=d a_{n+1},\qquad T=L-U.
+$$
+These products enter the motion even when they cancel. Nor
+does cancellation depend on a choice of origin. Before the
+rotation by $i^n$, with horizontal coefficient $D$ at $(0,1,0)$,
+the two incoming terms are $-iD c_{n-1}$ and $-i\overline D c_{n+1}$.
+Translation by $(x_0,y_0)$ multiplies both by $e^{i(x_0+ny_0)}$.
+
+Differentiate $L-U$ by the two neighboring equations. No derivative
+of the input is needed. The factor $d$ contributes $-T$ and
+the two rows give
+$$
+\begin{aligned}
+ C&=d^2(a_{n-2}-2a_n+a_{n+2})+d(b_{n-1}-b_{n+1}),\\
+ T'+T-C&=-q_{n-1}L+q_{n+1}U.
+\end{aligned}
+$$
+At $n=1$ use $a_{-1}=-a_1$.
+
+The multipliers in the second sum differ in magnitude by
+$q_{n+1}-q_{n-1}=4n$. Hence
+$$
+ L=\frac{T'+(1+q_{n+1})T-C}{4n},\qquad
+ U=\frac{T'+(1+q_{n-1})T-C}{4n}.
+$$
+The first division recovers both products, even at $T=0$.
+A second division, by the horizontal coefficient $d$, recovers
+the common rows when $d\ne0$. At zero shear both products are
+determined and neither common row is.
+
+The horizontal part of the difference already supplies $d$.
+The two neighbors enter $T$ with opposite signs and $T'$ with
+unequal weights. Thus one more rate replaces the sum to infinity
+by a calculation involving three odd rows and the input.
+Neither division requires the middle row to be moving.
+
+#### 1.22.5. An agreement that undoes itself
+
+Let the motion go without forcing. Take $d>0$. At any odd
+$n\ge1$ suppose that
+$$
+ a_{n-2}=a_n=a_{n+2}=0,\qquad a_{n-1}=a_{n+1}=A\ne0 .
+$$
+At $n=1$ the first equality follows from $a_1=0$.
+
+The two incoming products agree. The middle row is zero and
+its first derivative is zero. What starts it?
+
+Look at the two copies of $A$. The three odd zeros leave
+each copy to decay at its own rate at this point. Therefore
+$$
+ \begin{aligned}
+ (a_{n-1}-a_{n+1})'&=(q_{n+1}-q_{n-1})A=4nA,\\
+ a''_n&=T'_k=4ndA .
+ \end{aligned}
+$$
+The same number that cancels out of the first derivative
+determines the sign of the second. The unforced row equations
+give continuous second derivatives by differentiation of the
+first derivatives. Integrate twice. Throughout some interval
+immediately to the right the sign of $a_n$ is that of $A$.
+
+**How many rows can start this way together?** Give the motion
+the polynomial of §1.22.3, equal to $A$ on the even levels
+$0,2,\ldots,2N$ and zero elsewhere. At the preparation we get
+
+$$
+\begin{array}{c|ccc}
+ n & a_n & a'_n & a''_n\\ \hline
+ 1,3,\ldots,2N-1 &0&0&4ndA\\
+ 2N+1 &0&dA&-(1+q_{2N}+q_{2N+1})dA
+\end{array}
+$$
+
+In the last line $U=C=0$ in §1.22.4, so $T'=-(1+q_{2N})T$.
+Change $A$ to $-A$. The whole difference from the half turn
+stays the same at the preparation. We can keep its first rates
+the same on as many consecutive odd levels as we please.
+Every one of those levels starts the other way.
+
+Keep the tie and $a_n=0$, but free the two outer odd values.
+Now add $d^2(a_{n-2}+a_{n+2})$ to $4ndA$ by §1.22.4.
+With $a_{n-2}=0$ we can set $a_{n+2}=-4nA/d$ and cancel
+the second derivative too.
+
+#### 1.22.6. Can the agreement occur inside the motion?
+
+Fix any $s<t$ and let the shear coast from $0<d(s)\le1/4$.
+Choose $J\ge1$. At $t$ prescribe **any** real values for
+$a_0,\ldots,a_J$, leaving the higher rows free. Can an unforced
+motion starting at $s$ have these values and go on past $t$?
+
+At $s$ use only the same $J+1$ levels, filling in reflections
+and conjugates as in §1.22.2. Each choice gives a global motion
+by §1.22.1. The map to the first $J+1$ values at $t$ is linear
+by the row equations and uniqueness. It suffices to show that
+if those values vanish then all the starting values vanish.
+
+Put
+$$
+ \lambda=\tfrac12(q_J+q_{J+1}),\qquad
+ y_j(r)=e^{\lambda(r-s)}a_j(r),\qquad
+ M=\sup_{j\ge0,\ s\le r\le t}|y_j(r)|.
+$$
+This is finite by continuity of the velocity in $H^3$ on the
+compact interval. Now
+$$
+ y'_j=(\lambda-q_j)y_j+d(y_{j-1}-y_{j+1}).
+$$
+The last term has magnitude at most $M/2$, including at zero.
+The distance from $\lambda$ to every $q_j$ is at least
+$(2J+1)/2$.
+
+For $j>J$ integrate forward from the zero at $s$. For $j\le J$
+integrate backward from the zero at $t$. In each direction the
+exponential factor decays. In either case
+$$
+ |y_j(r)|\le\frac M2\int_0^\infty e^{-(2J+1)v/2}\,dv
+           =\frac{M}{2J+1}.
+$$
+Thus $M=0$. The linear map is injective and hence onto.
+
+Take $J=2N+2$ and prescribe the values in §1.22.5 through
+that level, including the zero at $2N+2$. This gives every
+indicated first rate and every inner second rate at $t$.
+The first $N+1$ odd values vanish, so their rates equal their
+transfers. These finite sums give equality in §1.22.3 whatever
+the higher rows do. We have prescribed only a finite part of
+the difference at this interior point.
+
+#### 1.22.7. How much does the second rate save?
+
+Take two motions with the same $d>0$ and the same prescription.
+At the point of comparison let all their odd values agree.
+Write $e_k$ for the difference of their even values and
+$v_k,w_k$ for the first and second derivatives of the difference
+at $n=2k+1$. Subtract the equations **before** differentiating.
+The source cancels on the common interval. Thus $w_k$ exists
+even for a merely continuous prescription.
+
+Now $C$ of §1.22.4 vanishes for the difference. At the point
+of comparison the difference of transfers is $v_k$, and its
+derivative is $w_k+q_n v_k$. The first division there gives
+$$
+ 4nd e_k=w_k+(1+q_n+q_{n+1})v_k.
+$$
+With $X_N,Y_N$ as in §1.22.3 put
+$$
+ Z_N(w)=4\sum_{k=0}^N\frac{|w_k|}{q_{2k+1}} .
+$$
+This is the corresponding part of $W_{-2}$. At **every** cutoff,
+$$
+ dX_N(e)\le \tfrac54 Y_N(v)+\tfrac12 Z_N(w).
+$$
+In particular we no longer need $e_{N+1}=0$.
+
+Indeed $h_k(1+q_n+q_{n+1})\le5n$ and $h_k q_n\le2n$.
+At $n=1$ use $h_0=1/2$. For $n\ge3$ use $h_k\le1/(n-1)$.
+The two remaining inequalities reduce to
+$3n^2-7n-4\ge0$ and $n^2-2n-1\ge0$.
+Multiply the identity by $h_k/n$, take absolute values
+and sum.
+
+The extra rate removes the logarithm. Recovering the common
+rows themselves still costs a division by $d$. The products
+$d e_k$ are what the motion uses. This estimate compares sums
+over frequencies at one point. The sum in §1.21.6 runs along
+a motion and remains to be bounded.
+
+#### 1.22.8. Every odd row at every later date
+
+What happens if we add just one common cosine? Let
+$d=e^{-t}/4$, $t\ge0$, and take no force. Give $V$ the
+initial value $b\cos x$, $b>0$. For $b=0$ the difference from
+the half turn consists of the horizontal shear twice, forever.
+For $b>0$ the initial difference is exactly the same.
+
+We claim $a_j(t)>0$ for **every** $j\ge0$ and **every** $t>0$.
+In particular all odd vertical levels differ from their translates.
+
+Put $g_j=a_j-a_{j+1}$. Initially $a_0=g_0=b/2$ and all other
+entries vanish. By subtraction, for $j\ge1$,
+$$
+\begin{aligned}
+ a'_j+q_j a_j&=d(g_{j-1}+g_j),\\
+ g'_j+q_j g_j&=(2j+1-d)a_{j+1}+d g_{j-1}+d a_{j+2},\\
+ g'_0+\tfrac32 g_0&=(\tfrac12-d)g_0+(1-3d)a_1+d a_2 .
+\end{aligned}
+$$
+All coefficients on the right are nonnegative since $0<d\le1/4$.
+
+On any $[0,H]$ let $c$ be the infimum of all the gaps $g_j$
+there, finite by the uniform row bound. Suppose $c<0$.
+The first line gives $a'_j+q_j a_j\ge 2dc\ge q_j c/4$.
+Multiplication by $e^{q_jt}$ and integration give $a_j\ge c/4$
+for $j\ge1$. In the second line the right side is now at least
+$$
+ \big((2j+1)/4+d\big)c\ge q_j c/2
+$$
+since $j^2\ge j$. In the last line it is at least
+$(3/4-3d/2)c\ge3c/4$. The same integration gives $g_j\ge c/2$
+for **all** $j$, contradicting the infimum.
+
+Hence the gaps and then the $a_j$ are nonnegative, using
+$a_0=g_0+a_1$. The last line gives $g_0>0$. Successively
+the term $d g_{j-1}$ in each of the first two lines gives
+$a_j,g_j>0$ throughout $(0,H]$.
+
+#### 1.22.9. Reverse just one common sign
+
+Can we leave even the magnitudes of **all** the initial
+coefficients alone? Keep $d=e^{-t}/4$. For $m=1$ or $-1$ start at
+$$
+ u_m(0)=\tfrac12\cos y\,e_x+
+       (m\cos x+\tfrac12\sin x\cos y)e_z .
+$$
+Give both motions and their half turns the same prescription
+$$
+ f e_z=F(t)\cos x\cos^2 y\,e_z,\qquad F(t)=(1+t)e^{-3t}/4 .
+$$
+The input is unchanged by the half turn. Its nonzero coefficients
+are $F/4$ at level zero and $F/8$ at level two, all strictly
+positive. The rotation of §1.22.2 gives $b_0=F/4$ and $b_2=-F/8$.
+In both cases the full initial difference from
+the half turn is
+$$
+ \cos y\,e_x+\sin x\cos y\,e_z .
+$$
+
+For $m=1$ put $B=(1+t)e^{-2t}$. The vertical solution is
+$$
+ V=e^{-t}\cos x+\tfrac12 B\sin x\cos y .
+$$
+Indeed $B'+2B=e^{-2t}$. In $2d\cos y\,\partial_x V$ the first
+term cancels $(\partial_t-\Delta)V$ and the second is exactly
+$f$. The difference from the half turn occupies six keys forever,
+two horizontal and four vertical.
+
+For $m=-1$ subtract its vertical solution from the preceding
+one. The shear is the same and the prescription cancels. The
+result solves the vertical equation of §1.22.8 with $b=2$.
+Every rotated row of this subtraction is strictly positive
+at every positive date. Since the preceding solution has no
+rows above level one, the new one has a strictly negative
+rotated coefficient at every level $j\ge2$. Its difference
+from the half turn therefore occupies **infinitely many** keys
+at every positive date.
+
+At level zero the two translates agree throughout either run.
+It is just there that we changed the sign. In the first
+multiplication $-2d\cos y\,\partial_x(m\cos x)$ the sign
+already enters the calculation of a row on which they differ.
 
 ## 2. Freeboard
 

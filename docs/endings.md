@@ -15,6 +15,13 @@ Lean for the scalar row equations below. The application to the
 two flows, the controls and the
 [comparison of discounts](discount-scale.md) are hand proofs.
 
+For a related experiment keep the prescription fixed and reverse
+one common initial sign. [Section 1.22](../paper/A-PULSO.md#122-what-does-a-difference-need-from-the-agreement)
+derives the two divisions at a single row.
+[The last step](../APulso/AgreementSupport.lean) checks six keys
+against infinitely many at every positive date. Its rotation is
+$a_j=(-1)^j z_j$ in the notation below.
+
 ## A product used twice
 
 Work on the paper's three-dimensional torus with unit viscosity.

@@ -1861,6 +1861,94 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Release.profile_shape
 #check APulso.Release.reached_profile
 
+-- §1.22.1. Subtract half a turn
+-- The hypotheses on the two arcs hold at the comparison point.
+-- Reality gives the conjugate line at negative K.
+#check APulso.vertical_on
+#check APulso.Agreement.overShear
+#check APulso.Agreement.row_law
+#check APulso.Agreement.odd_rates_iff
+#check APulso.Agreement.odd_future_iff
+
+-- §1.22.2. Go out along the even rows
+#check APulso.Slice.wind_transport
+#check APulso.Agreement.Rows
+#check APulso.Agreement.Rows.rate_formula
+#check APulso.Agreement.partial_sum
+#check APulso.Agreement.recover
+#check APulso.Agreement.Rows.compare
+
+-- §1.22.3. What does one rate cost?
+#check APulso.Agreement.commonSize
+#check APulso.Agreement.firstSize
+#check APulso.Agreement.plateau_transfer
+#check APulso.Agreement.plateau_sizes
+#check APulso.Agreement.price_iff
+#check APulso.Agreement.price_harmonic
+#check APulso.Agreement.price_log
+#check APulso.Agreement.no_uniform_price
+
+-- §1.22.4. Two divisions at one row
+#check APulso.Agreement.translate_products
+#check APulso.Agreement.Rows.window
+#check APulso.Agreement.Window.transfer_rate
+#check APulso.Agreement.Window.products
+#check APulso.Agreement.Window.values
+
+-- §1.22.5. An agreement that undoes itself
+#check APulso.Agreement.MiddleLaw.zero_iff
+#check APulso.Agreement.Window.second
+#check APulso.Agreement.Window.tie
+#check APulso.Agreement.Window.curvature
+#check APulso.Agreement.Window.departure
+#check APulso.Agreement.Rows.plateau_rates
+
+-- §1.22.6. Can the agreement occur inside the motion?
+-- The target fixes a finite projection and leaves higher rows unspecified.
+#check APulso.Agreement.low_injective
+#check APulso.Agreement.BasisRows
+#check APulso.Agreement.basisRows
+#check APulso.Agreement.step_basis
+#check APulso.Agreement.prescribe_low
+#check APulso.Agreement.interior_plateau
+#check APulso.Agreement.Rows.realize
+#check APulso.Agreement.coast_plateau
+
+-- §1.22.7. How much does the second rate save?
+-- Apply Rows.prices to the solution furnished by Rows.sub.
+#check APulso.Agreement.Rows.sub
+#check APulso.Agreement.Window.two_rates
+#check APulso.Agreement.secondSize
+#check APulso.Agreement.row_price
+#check APulso.Agreement.two_rates
+#check APulso.Agreement.Rows.prices
+
+-- §1.22.8. Every odd row at every later date
+#check APulso.OddPair.all_positive
+#check APulso.Agreement.start_difference
+#check APulso.Agreement.bare
+#check APulso.Agreement.coast_positive
+#check APulso.Agreement.all_odd
+
+-- §1.22.9. Reverse just one common sign
+-- The unforced arc supplies the difference of the rotated scalar rows.
+-- The same vertical prescription realizes both on forced arcs.
+#check APulso.Agreement.prescription_pos
+#check APulso.Agreement.finite_law
+#check APulso.Agreement.sign_change_exists
+#check APulso.Agreement.SignChange.lt
+#check APulso.Agreement.SignChange.negative
+#check APulso.Agreement.Rows.realize_forced
+#check APulso.Agreement.sharedForce_coefficients
+#check APulso.Agreement.signedStart_row
+#check APulso.Agreement.forced_pair
+#check APulso.Agreement.halfDifference_apply
+#check APulso.Agreement.force_invariant
+#check APulso.Agreement.same_difference
+#check APulso.Agreement.same_magnitudes
+#check APulso.Agreement.six_card
+#check APulso.Agreement.six_and_infinite
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
