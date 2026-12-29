@@ -90,7 +90,7 @@ theorem key_sq (K N : ℕ) (j : ℤ) :
     length (key K N j)^2 = (K:ℝ)^2 + ((j:ℝ)*N)^2 := by
   simp [key,length,vector,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_three]
 
-theorem row_cont (K N : ℕ) (hu : Arc u (fun _ => 0) 0 H) (j : ℤ) :
+theorem row_cont (K N : ℕ) {f : ℝ → Coeffs} (hu : Arc u f 0 H) (j : ℤ) :
     ContinuousOn (rows K N u j) (Icc 0 H) := by
   let read := (lp.evalCLM ℝ (fun _ : Lattice => CVec) 2 (key K N j)).comp PeriodicL2.unweight
   have h : ContinuousOn (fun t => (u t).val (key K N j)) (Icc 0 H) := by

@@ -6,7 +6,7 @@ Here the vertical profiles can be complex on the whole signed transverse
 line. No reflection or phase restriction is imposed. -/
 
 namespace APulso.Agreement
-open Toromi Toromi.Sobolev Toromi.SuccessorProcedure Toromi.PeriodicStability
+open Toromi Toromi.Sobolev Toromi.SuccessorProcedure Toromi.PeriodicStability Toromi.GlobalControl
 open Slice Set Filter
 open scoped Topology
 noncomputable section
@@ -33,17 +33,29 @@ theorem translate_products (D l r z ω : ℂ) (unit : ‖ω‖ = 1) :
   · linear_combination (D*z*l) * one
   · linear_combination (star D*z*r) * one
 
-private theorem rate_eq (hu : Arc u f s H) (ht : t ∈ Ico s H)
+theorem row_continuous (hu : Arc u f 0 H) (K : ℕ) (j : ℤ) :
+    ContinuousOn (rows K 1 u j) (Icc 0 H) := Slice.row_cont K 1 hu j
+
+theorem row_bound (hu : Arc u f s H) (K : ℕ) :
+    ∃ M : ℝ, ∀ j, ∀ t ∈ Icc s H, ‖rows K 1 u j t‖ ≤ M := by
+  obtain ⟨M,_,cap⟩ := hu.mass_bound
+  refine ⟨M,fun j t ht => ?_⟩
+  have sm := (summable_masses (u t).property.1.1
+    (lower_order (u t).property.1.1 (by decide : 3 ≤ 5) (u t).property.2)).2.1
+  exact (PiLp.norm_apply_le ((u t).val (key K 1 j)) 2).trans
+    ((sm.le_tsum _ (fun _ _ => norm_nonneg _)).trans (cap t ht))
+
+theorem row_law (hu : Arc u f s H) (ht : t ∈ Ico s H)
     (vu : overShear (u t) d) (K : ℕ) (j : ℤ) :
-    rowRate K u t j =
-      (-(length (key K 1 j))^2) • rows K 1 u j t +
+    HasDerivWithinAt (rows K 1 u j)
+      ((-(length (key K 1 j))^2) • rows K 1 u j t +
       (-Complex.I * (K:ℂ) * (d:ℂ)) * (rows K 1 u (j-1) t + rows K 1 u (j+1) t) +
-      f t (key K 1 j) 2 := by
+      f t (key K 1 j) 2) (Ici t) t := by
   have adv := Vertical.nonlinear_eq vu (wind_plane one_pos _)
   rw [wind, Wave.cosine_bilinear, sub_zero] at adv
   let read := PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℂ) 2
   have law := read.hasFDerivAt.comp_hasDerivWithinAt t (hu.equation t ht (key K 1 j))
-  refine (law.derivWithin (uniqueDiffWithinAt_Ici t)).trans ?_
+  apply law.congr_deriv
   change (vectorField 1 (u t).val (key K 1 j) + f t (key K 1 j)) 2 = _
   have tr := wind_transport K (N := 1) one_pos (2*d)
     ((u t).val - (wind one_pos (2*d)).val) j
@@ -75,7 +87,9 @@ theorem odd_rates_iff (hu : Arc u f s H) (hv : Arc v f s H) (ht : t ∈ Ico s H)
       rowRate K u t (2*j+1) = rowRate K v t (2*j+1) ↔
       -Complex.I * (K:ℂ) * (d:ℂ) * (rows K 1 u (2*j) t + rows K 1 u (2*(j+1)) t) =
       -Complex.I * (K:ℂ) * (d:ℂ) * (rows K 1 v (2*j) t + rows K 1 v (2*(j+1)) t) := by
-    rw [rate_eq hu ht vu, rate_eq hv ht vv, odd, add_sub_cancel_right,
+    unfold rowRate
+    rw [(row_law hu ht vu _ _).derivWithin (uniqueDiffWithinAt_Ici t),
+      (row_law hv ht vv _ _).derivWithin (uniqueDiffWithinAt_Ici t), odd, add_sub_cancel_right,
       show 2*j+1+1 = 2*(j+1) by ring, add_left_inj, add_right_inj]
   simp only [atRow]
   constructor
