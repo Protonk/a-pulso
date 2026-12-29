@@ -159,6 +159,8 @@ import APulso.RecordLines
 import APulso.RelayAbsorb
 import APulso.RelayAcceleration
 import APulso.RelayActual
+import APulso.RelayApplication
+import APulso.RelayArray
 import APulso.RelayArrival
 import APulso.RelayAxes
 import APulso.RelayBalance
@@ -166,11 +168,15 @@ import APulso.RelayBalanceLaw
 import APulso.RelayBalanceRates
 import APulso.RelayBalanceX
 import APulso.RelayChoice
+import APulso.RelayClip
 import APulso.RelayComparison
 import APulso.RelayCost
 import APulso.RelayCritical
 import APulso.RelayDeletion
+import APulso.RelayDepth
+import APulso.RelayDiagonal
 import APulso.RelayDual
+import APulso.RelayEstimate
 import APulso.RelayFamily
 import APulso.RelayFirst
 import APulso.RelayForest
@@ -198,6 +204,7 @@ import APulso.RelayReuse
 import APulso.RelayRoots
 import APulso.RelaySignal
 import APulso.RelaySource
+import APulso.RelaySourceCost
 import APulso.RelayStop
 import APulso.RelaySurplus
 import APulso.RelayTranslation

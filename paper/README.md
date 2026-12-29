@@ -340,20 +340,27 @@ The [discussion of repeated inputs](../docs/who-supplies-both.md#how-often-must-
 explains the two different allowances in this experiment.
 
 To check the order of choices, read
-[`RelayActual.switching`](../APulso/RelayActual.lean) from the outside
-in. Start at any attained prefix of a run missing its horizon. Lean
-chooses a later or equal attained date and exhibits a strictly later
-prefix. At every subsequent receiving date the estimate covers all
-qualifying current input sets and all measurable selections that use
-each transported input at only one output at a time. The general
-version `late` uses a common bound on the integrals of $UEY$ over
-attained prefixes. To obtain the sets themselves, read
-[`RelayInterval.application`](../APulso/RelayInterval.lean). Given
-the adjustable form of (50), it chooses one finite family for a
-whole open interval. At each date remove any allowed list and take
-the surviving inputs, counting each just once. Their total receipt
-is strictly positive and the fraction supplied by any allowed
-earlier selection is smaller than the requested tolerance.
+[`RelayApplication.switching`](../APulso/RelayApplication.lean)
+from the outside in. Start at any attained prefix of a run missing
+its horizon. Choose a positive depth and a tolerance. Lean supplies
+a late start, a nonempty open interval and one finite family for
+that interval. At each date remove any allowed list and count each
+surviving input just once. Their total receipt is strictly positive.
+Even if each input changes the output it serves at every earlier
+date, the fraction supplied stays below the tolerance. The more
+general `window` uses a bound on the integrals of $UEY$ over attained
+prefixes.
+
+There is a shorter route through §§1.33.3–7 in Lean. At each step
+take $z_{j+1}=\min(x,\mathcal K z_j)$, keeping the same $z_0=x$.
+Where the minimum takes $x$, the positive part of $h_{j+1}-z_{j+1}$
+is zero. Elsewhere the two terms in (55) cancel as before. Take
+$V_m$ to be the maximum of zero and the first $m$ weighted iterates
+$32^j z_j$, starting at $j=1$. Then $V_m\le32\mathcal K(x+V_m)$.
+For fixed $m$ these rows are bounded by $32^m x$ on the attained
+prefix. This justifies exhaustion before deriving bounds independent
+of $m$. See [the comparison](../APulso/RelayClip.lean) and
+[the induction](../APulso/RelayDepth.lean).
 
 In §1.33.17 Lean gets a slightly stronger bound on the total loss.
 Count each pair lost to a forbidden output at **both** of its inputs.
@@ -604,13 +611,13 @@ claims with their formal statements still requires reading both.
 | §1.32.1–6 Branches and relays | [Allowances](../APulso/SupplyBound.lean) · [Labels](../APulso/SupplyLabels.lean) · [Selection](../APulso/SupplyTree.lean) | Lean checks the cost at rejected rows, positive combined inputs outside any allowed list and a finite tree selection given the local choices. For open masks [the projected equation](../APulso/RelayOmitted.lean) gives (44). The union over all stages here is by hand. |
 | §1.32.7–9 Unselected rows | [Convolution](../APulso/SupplyConvolution.lean) · [Integral inequality](../APulso/SupplyEnergy.lean) | Lean checks (47), including its lattice estimate, and the scalar Grönwall step. The [full field](../APulso/RelayArrival.lean) case of (49) supplies the continuation criterion. The general masked estimate and the uncapped depth induction here are by hand. |
 | §1.32.10–13 Simultaneous outputs | [Production](../APulso/SupplyRoots.lean) · [Coasts](../APulso/MaskRecord.lean) | Lean checks (51) on finite sets and the scalar excess bound. The [actual balance](../APulso/RelayBalanceX.lean), [rejected rows](../APulso/RelayRejected.lean), [integrability](../APulso/RelayCost.lean) and [absorption](../APulso/RelayAbsorb.lean) give [adjustable (50)](../APulso/RelayCritical.lean) from (48) for the capped rows. The switch-off application here is by hand. |
-| §1.33.1–3 Stop separately | [Ranks](../APulso/RelayRank.lean) · [Dates](../APulso/RelayMarks.lean) · [Common term](../APulso/RelayStop.lean) | Lean defines the recursion using the actual heat receipts and proves integrability, openness, monotonicity and existence of an earlier eligible pair. It proves [(54)](../APulso/RelayOmitted.lean) on each active rank and checks (55) given the stopped comparison and the positive operator inequality. |
-| §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. At [depth one](../APulso/RelayFirst.lean) Lean obtains (48) on the full array. The iteration at higher depths is separate. |
+| §1.33.1–3 Stop separately | [Ranks](../APulso/RelayRank.lean) · [Dates](../APulso/RelayMarks.lean) · [Common term](../APulso/RelayStop.lean) | Lean defines the recursion using the actual heat receipts and proves integrability, openness, monotonicity and existence of an earlier eligible pair. It proves [(54)](../APulso/RelayOmitted.lean) on each active rank and [(55)](../APulso/RelayClip.lean) with clipped iterates. |
+| §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. The [array bounds](../APulso/RelayArray.lean), [heat comparison](../APulso/RelayEstimate.lean), [source cost](../APulso/RelaySourceCost.lean) and [row limits](../APulso/RelayDiagonal.lean) give (48) at [every fixed depth](../APulso/RelayDepth.lean). There is a direct [depth one proof](../APulso/RelayFirst.lean). |
 | §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) · [Surplus](../APulso/RelaySurplus.lean) | From adjustable (50), Lean finds a strictly interior date and finite rows in (57). It checks (58) even for infinite lists, the remaining component and a positive combined pair. |
 | §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean checks the construction of a finite family of forests given starting rows and local choices for every allowed list. Supplying the starting triples and choices on the actual motion, the common interval and the switch-off consequence are by hand. |
 | §1.33.13–17 Repeated inputs | [Orders](../APulso/RelayOrders.lean) · [Three places](../APulso/RelayVertices.lean) · [Erasures](../APulso/RelayPeel.lean) · [Positive pairs](../APulso/RelayPositive.lean) · [Open interval](../APulso/RelayOpen.lean) · [Deletion](../APulso/RelayDeletion.lean) | Lean checks (60)–(62) for the actual projected terms. From (57) it chooses the pairs in (59) on a common interval, with the sparse bound and removal of any allowed list. |
 | §1.33.18 Changing assignments | [Selections](../APulso/RelaySource.lean) · [Heat kernel](../APulso/RelayKernel.lean) · [Arc](../APulso/RelayMotion.lean) | Lean proves (63) for measurable selections of actual incoming orders. It checks the bound on every finite part, summability over all outputs and the integral with the receiving heat factor. |
-| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). At depth one [the full implication](../APulso/RelayCritical.lean) starts with a missed horizon. |
+| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). At every fixed positive depth [the full implication](../APulso/RelayApplication.lean) starts with a missed horizon. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

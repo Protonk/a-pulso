@@ -2754,7 +2754,12 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayStop.last
 #check APulso.RelayStop.all_stages
 #check APulso.RelayStop.cancel
--- The last step takes comparison for the positive operator as input.
+-- The actual comparison clips each iterate at the row length.
+#check APulso.RelayClip.z
+#check APulso.RelayClip.K_mono
+#check APulso.RelayClip.K_add
+#check APulso.RelayClip.omitted_le
+#check APulso.RelayClip.P_le
 -- The three-entry test of (54) is by hand.
 
 -- §1.33.4. Run the product estimate the other way
@@ -2768,12 +2773,22 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayHeat.finite
 #check APulso.RelayHeat.absorb
 #check APulso.RelayHeat.bound
--- Exhaustion and continuity from the tail estimates are by hand.
+#check APulso.RelayArray.Controlled
+#check APulso.RelayArray.Controlled.limit
+#check APulso.RelayArray.Controlled.interpolate
+#check APulso.RelayEstimate.bound
+#check APulso.RelaySourceCost.convolution
+#check APulso.RelaySourceCost.uniform
+-- Finite heat estimates suffice for the dominated arrays.
 
 -- §1.33.6. Pay at a different stage in each row
 #check APulso.RelayRank.shift
 #check APulso.RelayRank.diagonal
--- The uniform bounds for the weighted iterates and exhaustion are by hand.
+#check APulso.RelayClip.V_le
+#check APulso.RelayClip.r_le
+#check APulso.RelayDiagonal.bound
+#check APulso.RelayDepth.field_cost
+#check APulso.RelayDepth.diagonal
 
 -- §1.33.7. Close the estimate after stopping
 #check APulso.SupplyConvolution.norm_bound
@@ -2784,6 +2799,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayFirst.uniform
 #check APulso.RelayCritical.depth_one
 -- At depth one the preceding depth omits no occupied input.
+#check APulso.RelayDepth.recombine
+#check APulso.RelayDepth.step
+#check APulso.RelayDepth.uniform
+#check APulso.RelayDepth.Bounded.omitted
 
 -- §1.33.8. Which outputs can we afford to lose?
 #check APulso.RelayRoots.threshold_le
@@ -2801,7 +2820,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelaySurplus.of_strict
 #check APulso.RelaySurplus.date
 #check APulso.RelaySurplus.Unbounded.obtain_date
--- The adjustable integral in (50) is the input here.
+#check APulso.RelayApplication.excess
 
 -- §1.33.9. Pay for the keys we have already used
 #check APulso.RelayLoss.weight
@@ -2888,6 +2907,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayInterval.parameters
 #check APulso.RelayInterval.Works
 #check APulso.RelayInterval.interval
+#check APulso.RelayApplication.uses
+#check APulso.RelayApplication.outputs
 
 -- §1.33.18. Change the assignments at every date
 #check APulso.RelayReuse.dual
@@ -2920,8 +2941,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayInterval.Window
 #check APulso.RelayInterval.application
 #check APulso.RelayCritical.first_window
--- With (50), the same family works throughout an open interval,
--- before the lists and the earlier selections have been specified.
+#check APulso.RelayApplication.window
+#check APulso.RelayApplication.switching
+-- At every fixed positive depth a miss supplies the common interval,
+-- the current family and the bound on earlier receipts.
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
