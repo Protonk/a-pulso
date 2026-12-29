@@ -17332,8 +17332,9 @@ squares in (65) for $J$, with loss $\rho$ there. Edges
 carrying more than $(1-\rho-\varepsilon)S$ now have
 the required company within that union.
 
-In binary we have five occupied children as often
-as prescribed along the path of each such edge.
+Include base two and take $\rho+\varepsilon<1$. Then there
+is such an edge, with five occupied children as
+often as prescribed along its path.
 The levels may differ from edge to edge. The five
 children need not carry comparable sums. Moving
 one place in a key has used no time at all.
@@ -17534,10 +17535,10 @@ carry more than
 $$
                          (1-\rho-2\varepsilon)S.              \tag{86}
 $$
-In binary all five choices at a counted level
-have earlier receipts satisfying (85). Even the
-alternatives to the path we followed have that
-property. The five receipts may use different dates.
+Include base two and take $\rho+2\varepsilon<1$. At a
+counted level of a passing edge all five choices have
+earlier receipts satisfying (85). The five receipts
+may use different dates.
 
 #### 1.38.10. What would it cost to keep five?
 
@@ -17578,6 +17579,172 @@ in §1.38.9 gives us no such uniform estimate here.
 
 Go back to the three choices. How much of the
 argument needed the integration in the first place?
+
+#### 1.38.11. Stop before adding the outputs
+
+In §1.38.9 we could take $M=0$. What if we can
+choose $M$ after choosing the bases and the number
+of levels?
+
+Go back to §1.38.6. Stop at output $k\ne0$.
+We have a much better description of the second
+sum of squares at **this** output. Recall $I_k$
+from (31). At either order of the split $a+h=k$
+use the bound
+$$
+       |h|^2 x_a^2 x_h^2\le (|a|^2+|h|^2)x_a^2 x_h^2 .
+$$
+Over the full ordered sum the right hand side gives
+$2 I_k$. The first sum of squares cost at most
+$8C/|k|$. Thus
+$$
+                     d_k^2\le16 C |k| I_k .                   \tag{88}
+$$
+We have seen exactly this product before. It is in
+the test (41) at the very date and row in question.
+
+Take $C=C_1$. Choose $0<\delta<1-\eta$ and take
+$$
+                      M\ge4\sqrt{C_1}/\delta .
+$$
+At **every** passing date we have $d_k<\delta\beta$
+for any selection meeting the linear count. Use
+the failing orders of §1.38.8. At this one date the
+remaining positive pairs together contribute more
+than
+$$
+                        (1-\eta-\delta)\beta .                \tag{89}
+$$
+This works at any stage, with whatever two sets of
+keys that stage uses for eligibility.
+
+In particular on integrating at the last stage we
+have $V_k\ge(1-\eta-\delta)J_k(t)$ at every marked
+row. For this estimate $s$ can be any attained start.
+
+#### 1.38.12. Is the next choice available?
+
+Return to §1.33.2. Start with a key in $Q_{d+1,j+1}(t)$,
+where $j+1\le m(k)$. Its test (43) gave a strictly
+positive receipt since $\theta>0$ and $x_k(t)>0$.
+Take **any** passing date $s<v<t$. By (89) there is
+a positive pair with a shorter key passing the
+residue test in every prescribed base.
+
+What about its company? We counted the children
+among all the eligible positive pairs at $v$. We
+need to be able to go on from the other pairs too.
+
+Take any one of them. We have at least one of the
+following ways to proceed.
+
+* Both inputs belong to $Q_d(v)$. Go on from both,
+  starting each at its own last stage.
+* An input $a$ belongs to $Q_{d+1,j}(v)$. Go on from
+  it at stage $\min(j,m(a))$. This can be the longer
+  input even when it was the shorter one whose digits
+  we counted.
+
+In the first case depth decreases. In the second
+case depth stays put and stage decreases. At stage
+one a relay is impossible since stage zero is empty.
+At depth zero the key is occupied.
+
+Induction first on depth and then on stage proves
+that **every** one of these alternatives can go on,
+with (89) available afresh at every positive depth.
+All use the original motion. No estimate here
+requires the names along the way to be new.
+
+We have used two senses of choice. A split can
+require us to go on from both inputs. Can we also
+choose between two genuinely different splits at
+each move?
+
+#### 1.38.13. Two different splits at the same date
+
+Choose one of the bases. Take a pair given by (89)
+and an order of it passing the test. Let $p$ be its
+shorter key. At **any** of its counted levels $m$
+there are at least three occupied children.
+
+Be careful. If two inputs have equal length, each
+can serve as the shorter key. The two orders of a
+single pair can account for two different children.
+For instance $(1,0,0)$ and $(0,1,0)$ add to $(1,1,0)$
+and give different triples at the first binary place.
+
+Set aside both residues of the chosen pair modulo
+$b^{m+1}$. There is still a child available. It gives
+another eligible positive split whose shorter key
+$a$ satisfies
+$$
+  a\equiv p\pmod{b^m},\qquad
+  a\bmod b^{m+1}\notin
+    \{p\bmod b^{m+1},(k-p)\bmod b^{m+1}\}.
+$$
+In fact **either** input of one pair differs at
+this resolution from **either** input of the other.
+Subtract from $k$ to check it. So even a relay that
+takes the longer input cannot lose the distinction
+on that move.
+
+Make either choice. The second pair need not itself
+have passed the residue test. Section 1.38.12 gives
+the next move from it just the same.
+
+Starting at depth $d$, repeat for $d$ moves. Indeed
+either choice leaves at least $d-1$ depth, on both
+sides when both are required. Induct on the number
+of moves still requested. We may take either answer
+to each successive binary question. Both answers at
+a given question use the same earlier date. The
+next questions can use different dates and different
+digit positions.
+
+#### 1.38.14. Set the thresholds before the depth
+
+Suppose the forced run misses $H$. Use $\alpha,\tau,T$
+and $\eta_0$ as in §1.38.9. Prescribe the bases, the
+number of levels $D$ and losses $0<\varepsilon,\delta<1$.
+Fix the lower bounds on $L$ in §1.38.4 and on $M$
+in §1.38.11. **Now** choose the positive depth $d$,
+an attained start $s$ and $0<\eta<\eta_0$ with
+$\eta+\delta<1$. Keep the other choices of §1.37.1,
+including the lower bound on $L$ for (65).
+
+Start the marks at exactly $s$. On the resulting
+open interval retain all the conclusions of §1.37.1.
+Throughout it, after any allowed deletion, take any
+maximal packing in (65) with loss $\rho$. Use its
+whole union for $J$ in §1.38.4. The edges passing
+the current test carry more than
+$$
+                          (1-\rho-\varepsilon)S .             \tag{90}
+$$
+Indeed every key of every edge already belongs to
+$Q_d$ by (59). We paid nothing from the current sum
+for (89) or for the renewal of the choice.
+
+Include base two and choose $\rho+\varepsilon<1$. Since
+$S>0$, take a passing edge in (90) and any of its
+counted binary levels. Each of the five occupied
+children supplies a shorter key from which we can
+choose between different splits for the next $d$
+moves. The edges supplying those keys need not
+themselves pass the current test.
+
+The same $M$ works all the way back. Increasing $d$
+may change the interval, graph and starting key.
+
+What carries a share in (89) is the **sum** over
+pairs whose shorter keys have company. Group the
+eligible positive pairs at a passing date by their
+two residues, unordered. At a counted level we can
+separate two groups by moving one place. Can we
+renew the choice with each group carrying at least
+a fixed fraction of $\beta$, independent of the
+requested depth?
 
 
 ## 2. Freeboard

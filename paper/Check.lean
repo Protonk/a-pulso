@@ -3303,6 +3303,42 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ResidueMotion.extra
 #check APulso.ResidueMotion.on_arc
 
+-- §1.38.11. Stop before adding the outputs
+#check APulso.ResidueLocal.row
+#check APulso.ResidueLocal.small
+#check APulso.ResiduePoint.positive
+#check APulso.ResiduePoint.surviving
+#check APulso.ResiduePoint.retained
+#check APulso.ResiduePoint.pair
+#check APulso.ResidueDirect.discarded
+#check APulso.ResidueDirect.all_rows
+
+-- §1.38.12. Is the next choice available?
+#check APulso.ResidueHistory.Pass
+#check APulso.ResidueHistory.fiber
+#check APulso.ResidueHistory.Choice
+#check APulso.ResidueHistory.Trail
+#check APulso.ResidueHistory.Follow
+#check APulso.ResidueHistory.step
+#check APulso.ResidueHistory.atStage
+#check APulso.ResidueHistory.history
+
+-- §1.38.13. Two different splits at the same date
+#check APulso.ResidueItinerary.Different
+#check APulso.ResidueItinerary.Different.unordered
+#check APulso.ResidueItinerary.Different.separated
+#check APulso.ResidueItinerary.alternative
+#check APulso.ResidueItinerary.exists_level
+#check APulso.ResidueItinerary.Next
+#check APulso.ResidueItinerary.Choices
+#check APulso.ResidueItinerary.renew
+
+-- §1.38.14. Set the thresholds before the depth
+#check APulso.ResidueReturns.threshold
+#check APulso.ResidueReturns.Window
+#check APulso.ResidueReturns.application
+#check APulso.ResidueReturns.binary
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

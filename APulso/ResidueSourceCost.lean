@@ -13,7 +13,8 @@ noncomputable section
 
 variable {Q : Lattice → Set Lattice} {w : Lattice → ℝ} {k q : Lattice} {C B : ℝ}
 
-private def pair (u : State) (w : Lattice → ℝ) (p q : Lattice) : ℝ :=
+/-- The weighted product of the two squared input coefficients. -/
+def pair (u : State) (w : Lattice → ℝ) (p q : Lattice) : ℝ :=
   w p * ‖u.val p‖^2 * profile 1 u.val q ^ 2
 
 private theorem nn (u : State) (hw : ∀ p, 0 < w p) (p q : Lattice) : 0 ≤ pair u w p q :=
@@ -45,7 +46,8 @@ private theorem single (u : State) (hw : ∀ p, 0 < w p) (hk : k ≠ 0) (q : Lat
   field_simp
   exact le_rfl
 
-private theorem row (u : State) (h : Weighted Q w C) (hc : 0 ≤ C) (hw : ∀ p, 0 < w p)
+/-- Bound the selected orders at one output before summing over outputs. -/
+theorem row (u : State) (h : Weighted Q w C) (hc : 0 ≤ C) (hw : ∀ p, 0 < w p)
     (k : Lattice) (F : Finset Lattice) :
     (∑ q ∈ F, (Q k).indicator (fun q => ‖incoming u k q‖) q)^2 / length k ≤
       8*C * ∑ q ∈ F, (pair u w q (k-q) + pair u w (k-q) q) := by

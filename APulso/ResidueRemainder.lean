@@ -65,7 +65,7 @@ theorem integrable (arc : Arc u f s t) (st : s ≤ t)
   exact (norm_tsum_le_tsum_norm sm.norm).trans_eq
     (tsum_congr fun q => by simp only [indicator_apply]; split <;> simp)
 
-private theorem split (x : State) (k : Lattice) {A G : Set Lattice} (sub : A ⊆ G) :
+theorem split (x : State) (k : Lattice) {A G : Set Lattice} (sub : A ⊆ G) :
     SupplyLabels.total x k G =
       SupplyLabels.total x k A + SupplyLabels.total x k (G \ A) := by
   have sm := (incoming_sum x k).summable

@@ -507,6 +507,14 @@ is `n` in `ResidueWindow`, distinct from the packing threshold `D`.
 of `J` and (86) on the part branching within `J`. Its exponent `a`
 is 1 unconditionally and 2 under (87).
 
+For the stronger result start with [`ResidueReturns.application`](../APulso/ResidueReturns.lean).
+Here `M` can be chosen after the bases and the required number of
+levels, before the depth. [`ResidueHistory.step`](../APulso/ResidueHistory.lean)
+gives continuations at every passing date. In [`ResidueItinerary.Choices`](../APulso/ResidueItinerary.lean)
+the three natural numbers after `M` count the requested moves, the
+remaining depth and the current stage. A relay lowers the stage and
+can keep the depth. Only the first number drops at every move.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -787,6 +795,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.38.7–8 Actual receipts | [Choices](../APulso/ResidueReceipt.lean) · [Share](../APulso/ResidueBridge.lean) · [Eligibility](../APulso/ResidueEligible.lean) · [Signs](../APulso/ResidueRemainder.lean) | At equal lengths, one qualifying order keeps the whole pair in (85). |
 | §1.38.9 One interval | [Parameters](../APulso/RelayInterval.lean) · [Exact start](../APulso/SquareWindow.lean) · [Application](../APulso/ResidueWindow.lean) | The original rate and price bounds hold on the same graph. |
 | §1.38.10 More earlier choices | [Quadratic count](../APulso/ResidueQuadratic.lean) · [Signed sum](../APulso/ResidueEarlier.lean) · [Both tests](../APulso/ResidueMotion.lean) | The second conclusion in `on_arc` has the extra integral hypothesis (87). |
+| §1.38.11 At one output | [Local bound](../APulso/ResidueLocal.lean) · [Signed pairs](../APulso/ResiduePoint.lean) · [Receipt](../APulso/ResidueDirect.lean) | (88) uses the same input squares as (41). No late start is needed when `M` is large enough. |
+| §1.38.12–14 Renewing the choice | [Histories](../APulso/ResidueHistory.lean) · [Alternatives](../APulso/ResidueItinerary.lean) · [Application](../APulso/ResidueReturns.lean) | On every move either input of one pair differs in residue from either input of the alternative. The next move can use another modulus. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
