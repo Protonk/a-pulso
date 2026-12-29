@@ -177,6 +177,22 @@ private theorem alternate {a b c d a' b' c' d' : ℝ}
   simp only [abs_lt] at *
   constructor <;> linarith
 
+/-- Compare the four corrections at a pair of states, before requiring
+any motion. Positivity transfers to both shorter-input representations. -/
+theorem four_states (s : Square) (g : Coeffs)
+    (ht : 2 ≤ T) (hu : Z u ≤ D) (hv : Z v ≤ D)
+    (hl : ∀ e ∈ s.edges, 1 ≤ longest e)
+    (same : ∀ e ∈ s.edges, ∀ j, length j ≤ T * longest e^2 → u.val j = v.val j)
+    (pos : ∀ e ∈ s.edges, 0 < c u e)
+    (score : ∀ e ∈ s.edges, 32 * D / T^3 * SquareErrors.weight u e < η * c u e) :
+    (∀ {e p k}, short e = p ∧ e.1 = k → e ∈ s.edges → 0 < c u (k,p) ∧ 0 < c v (k,p)) ∧
+      |balance u g s.p₁ s.p₂ s.k₁ s.k₂ - balance v g s.p₁ s.p₂ s.k₁ s.k₂| < 4 * η := by
+  have step {e p k} (ends : short e = p ∧ e.1 = k) (he : e ∈ s.edges) :=
+    shorten g ends ht (hl e he) hu hv (same e he) (pos e he) (score e he)
+  refine ⟨fun ends he => ⟨(step ends he).1,(step ends he).2.1⟩, ?_⟩
+  exact alternate (step s.h₁₁ (by simp [Square.edges])).2.2 (step s.h₂₂ (by simp [Square.edges])).2.2
+    (step s.h₁₂ (by simp [Square.edges])).2.2 (step s.h₂₁ (by simp [Square.edges])).2.2
+
 /-- The two motions need only have the same force *at* the comparison date.
 The heat term in (68) is the same integer, and the four contributions stay
 positive on both sides. -/
@@ -190,17 +206,16 @@ theorem four {U V : ℝ → State} {f g : ℝ → Coeffs} {a b a' b' t : ℝ}
     (score : ∀ e ∈ s.edges, 32 * D / T^3 * SquareErrors.weight (U t) e < η * c (U t) e) :
     |derivWithin (fun r => Real.log (ratio (U r) s.p₁ s.p₂ s.k₁ s.k₂)) (Ici t) t -
       derivWithin (fun r => Real.log (ratio (V r) s.p₁ s.p₂ s.k₁ s.k₂)) (Ici t) t| < 4 * η := by
-  have step {e p k} (ends : short e = p ∧ e.1 = k) (he : e ∈ s.edges) :=
-    shorten (f t) ends ht (hl e he) hu hv (same e he) (pos e he) (score e he)
+  obtain ⟨step, bound⟩ := four_states s (f t) ht hu hv hl same pos score
   have h11 := step s.h₁₁ (by simp [Square.edges])
   have h22 := step s.h₂₂ (by simp [Square.edges])
   have h12 := step s.h₁₂ (by simp [Square.edges])
   have h21 := step s.h₂₁ (by simp [Square.edges])
   have du := log_ratio_rate arc date h11.1 h22.1 h12.1 h21.1
-  have dv := log_ratio_rate arc' date' h11.2.1 h22.2.1 h12.2.1 h21.2.1
+  have dv := log_ratio_rate arc' date' h11.2 h22.2 h12.2 h21.2
   rw [du.derivWithin (uniqueDiffWithinAt_Ici t), dv.derivWithin (uniqueDiffWithinAt_Ici t),
-    ← force, add_sub_add_left_eq_sub, balance, balance]
-  exact alternate h11.2.2 h22.2.2 h12.2.2 h21.2.2
+    ← force, add_sub_add_left_eq_sub]
+  exact bound
 
 end
 end APulso.SquareSensitivity

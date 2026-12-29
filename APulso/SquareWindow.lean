@@ -1,6 +1,7 @@
 import APulso.SquareParameters
 import APulso.SquarePriceInterval
 import APulso.SquareScreen
+import APulso.SquareVariation
 import APulso.Squares
 
 /-! On a missed horizon one radius multiplier works after every
@@ -28,6 +29,8 @@ def Window (x : State) (g : ℝ → State) (s H t θ M A L α ρ N T ε : ℝ) (
       ∀ F, Allowed (u y) A F →
         let G := without R (signed F)
         SquarePrice.Applies g u y H R G N T α ε ∧
+        SquareFlip.Diameter (u y) R T α (∑ f ∈ G, c (u y) f) ε ∧
+        SquareFlip.Variation (u y) R T ε ∧
         ∀ p : Packing G D, Squares.Return u g y (marked u r θ η M d y) G L α ρ D p
 
 private theorem empty (a : State) {A : ℝ} (ha : 0 ≤ A) : Allowed a A ∅ := by
@@ -77,8 +80,10 @@ theorem application (hs : 0 ≤ s)
   intro y hy F allow J
   obtain ⟨before,tests,small,after⟩ := works y hy
   have dy : y ∈ Ioo s e := ⟨pr.date.1.trans_lt (inner hy).1,(inner hy).2⟩
+  have diam := SquareFlip.diameter before U.ht hp.1 (small J RelayDeletion.subset).le tests
   exact ⟨SquarePrice.at_date pe hs cg miss dy U.ha.le hp.1 U.ht U.cover U.large
     before tests small RelayDeletion.subset (after F allow),
+    diam,diam.variation before U.ht (after F allow).big.le,
     fun p => Squares.on_arc pe.arc ⟨dy.1.le,dy.2⟩ (after F allow) hp.1 hr hl p⟩
 
 end

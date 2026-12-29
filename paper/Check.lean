@@ -3204,6 +3204,25 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquarePrice.Applies.cheaper
 #check APulso.SquarePrice.Applies.polynomial_price
 
+-- §1.37.7. A change of sign at a distance
+#check APulso.SquareFlip.flip
+#check APulso.SquareFlip.row
+#check APulso.SquareFlip.size
+#check APulso.SquareFlip.band
+#check APulso.SquareFlip.drive_sum
+#check APulso.SquareFlip.balance_sum
+#check APulso.SquareFlip.additive
+
+-- §1.37.8. Can the same allowance be spent at every gap?
+#check APulso.SquareFlip.jump
+#check APulso.SquareSensitivity.four_states
+#check APulso.SquareFlip.Diameter
+#check APulso.SquareFlip.diameter
+#check APulso.SquareFlip.extremes
+#check APulso.SquareFlip.Variation
+#check APulso.SquareFlip.Diameter.variation
+#check APulso.SquareFlip.Diameter.polynomial
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -16729,7 +16729,8 @@ By (74) the rate is exactly $\sigma_n h_n/b_n$.
 
 Keep $R_n$ fixed. On each earlier line its band at $T$
 determines the launch by §1.35.4. This recovers the
-earlier parameter since that line's $Q$ was nonzero. The present $Q$ gives zero
+earlier parameter since that line's $Q$ was nonzero.
+The present $Q$ gives zero
 through $R_n$. All later lines lie entirely outside.
 So two members of the family agree through $R_n$ at
 $T$ **if and only if** they agree on the first $n-1$
@@ -16902,7 +16903,8 @@ $$
 $$
 With the same force at this date the square's right log
 rate differs from the actual one by less than $4\tau$.
-Thus the diameter is at most $8\tau$.
+Comparing any two such completions directly gives
+diameter at most $4\tau$.
 
 There is also a price for replacing the rest of the
 motion. If the run from $v$ reaches $H$ under the
@@ -17063,9 +17065,11 @@ $$
                          Z\le S/\alpha<2S_0/\alpha.
 $$
 Thus the fourth cut guarantees $|\Delta J_e|<\tau c_e$
-at each edge under consideration. The three heat
-rates in §1.34.8 are unchanged. Divide by $c_e$ and
-for a square use (68). This proves the rate assertions.
+at each edge under consideration. Both states in this
+comparison may be completions,
+since they use exactly the same $B_e$ and $c_e$ here.
+The three heat rates in §1.34.8 are unchanged. Divide by
+$c_e$ and for a square use (68).
 
 The forced motion from $u(t)$ still misses $H$. An
 arrival would join to the given prefix. For any
@@ -17090,6 +17094,100 @@ preparation must either miss $H$ or spend at least
 $\log l$ in reaching it. We may require $l$ as large
 as we please. The preparation and the date can change
 when we do.
+
+
+#### 1.37.7. A change of sign at a distance
+
+Try another completion. Change the sign of **every**
+coefficient beyond $r$. Which pairs can tell?
+
+For any positive square, let $l$ bound all its key
+lengths and take $r\ge l$. Denote the change of its
+right log rate under this reversal by $d(r)$. All
+coefficient lengths stay fixed. The contribution of an
+ordered pair to $B_j$ at $|j|\le l$ changes sign exactly
+when just one of its two inputs lies beyond $r$, unless
+the term is zero. If the lengths are $m\le n$, then
+$$
+                 n-m\le |j|\le l.
+$$
+The two keys may point nearly opposite ways. Their
+lengths have to be close. Only pairs with
+$$
+                    r-l<m\le r<n\le r+l
+$$
+enter $d(r)$. It is determined by the participating
+rows and this finite band. In particular a gap of
+width $l$ just beyond $r$ with no occupied row
+makes $d(r)$ zero.
+
+For example in (69) take $l=\sqrt{29}$, the length of
+$(5,-2,0)$. For $l\le r<\sqrt{34}$ the only occupied pair
+of opposite keys beyond $r$ is the one added at
+$(5,-3,0)$ and its negative. We replace $\lambda$ by
+$-\lambda$, so $d(r)=-4\lambda$. At $r=\sqrt{34}$ the
+change vanishes.
+
+Choose any finite set $C$ of radii at least $l$, spaced
+at least $l$ apart. At every chosen radius reverse
+everything beyond it. Two reversals restore the
+original sign on rows beyond both.
+Each pair sees **at most one** chosen radius in
+$[m,n)$. Thus the total change is exactly
+$$
+                             \sum_{r\in C} d(r).               \tag{79}
+$$
+Indeed the changes add in each participating nonlinear
+row. Apply the same linear map $L$ as in (70).
+
+One set of reversals works simultaneously for every
+square within the length bound. The outside rows
+are part of a single state.
+
+#### 1.37.8. Can the same allowance be spent at every gap?
+
+Go back to a date and a graph in §1.37.1. Choose a
+square and $l$ as there. Make the first reversal no
+closer than $T l^2$. Every subset of the reversals in
+(79) gives a completion passing (77). In fact each keeps
+**every** coefficient length, hence the same $Z$.
+
+Do one experiment with the radii where $d(r)\ge0$.
+Do another with the rest. Take the first log rate
+minus the second. By (79) the answer is
+$$
+                    \sum_{r\in C}|d(r)|<4\tau .              \tag{80}
+$$
+Why the strict bound? Compare the two completed fields
+directly in §1.37.4. Both satisfy the bound on $Z$,
+they agree through $T l^2$, and on every edge of the
+square they have the same $B_e$ and $c_e$ as the
+actual field. So the four divisions together cost less
+than $4\tau$.
+
+The allowance in (80) is for all those radii together.
+The two subsets attaining the absolute sum may depend
+on the square. An experiment for the whole graph must
+use the same choices on shared rows.
+
+There is a finite test for ruling out a change of
+sign. Set the remainder to zero as in §1.37.6. Keep the
+force fixed and calculate $[J/c]$ from this polynomial. If any two
+completions satisfying (77) give opposite signs, then
+$$
+              |[J/c]_{\mathrm{polynomial}}-d_\square|<4\tau .
+$$
+Indeed compare the polynomial with the completion on
+the other side of zero. Even with all those rows set
+to zero the integer must already be offset this closely.
+
+In §1.35.6 we could still ask the next question by
+making the difference between the two answers small
+enough. There the new questions carried a vanishing
+share. Now take $l$ large enough for the whole graph.
+Can **two** completions of the rows through $T l^2$
+satisfy (77) and give opposite signs to the log rates
+on squares carrying almost the whole sum in (65)?
 
 
 ## 2. Freeboard

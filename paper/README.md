@@ -478,6 +478,14 @@ square to compare the right log rates. The formal parameter `ε` here
 is the paper's per-edge tolerance $\tau$ and `ρ` is the allowed loss
 in (65). The theorem gives no lower bound on the length of the interval.
 
+For the last two steps use [`SquareFlip.additive`](../APulso/SquareFlipSum.lean)
+for the common change on all participating rows. [`SquareFlip.extremes`](../APulso/SquareVariation.lean)
+makes two choices of signs for one square. The absolute sum (80) is
+bounded by the same diameter that controls a single change. Both
+conclusions are included in `SquareWindow.application`. To test whether
+opposite signs are possible, `Diameter.polynomial` gives a necessary
+condition using the finite preparation alone.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -751,6 +759,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.37.1–3 Lengths on a miss | [Application](../APulso/SquareWindow.lean) · [Short](../APulso/SquareShort.lean) · [Long](../APulso/SquareLong.lean) | `SquareParameters.choose` fixes the multiplier before the minimum length and mark threshold. |
 | §1.37.4–5 Controlling the divisions | [Errors](../APulso/SquareErrors.lean) · [Repair](../APulso/SquareRepair.lean) · [Interval](../APulso/SquareScreen.lean) | `SquareErrors.bound` gives (78). `SquareScreen.interval` preserves the four tests and both local comparisons. |
 | §1.37.6 Rates and action | [Rates](../APulso/SquareSensitivity.lean) · [Price](../APulso/SquarePrice.lean) · [Polynomial](../APulso/SquarePolynomial.lean) | `Applies.polynomial_price` requires attainment by the finite preparation. Whether it arrives is open. |
+| §1.37.7–8 Separated reversals | [One cut](../APulso/SquareFlip.lean) · [Many cuts](../APulso/SquareFlipSum.lean) · [Diameter](../APulso/SquareFlipPrice.lean) · [Absolute sum](../APulso/SquareVariation.lean) | `SquareFlip.band` locates the change. `Diameter.variation` bounds all the absolute changes on any one square. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

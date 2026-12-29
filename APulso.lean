@@ -263,6 +263,9 @@ import APulso.SquareCompletion
 import APulso.SquareDistance
 import APulso.SquareErrors
 import APulso.SquareExample
+import APulso.SquareFlip
+import APulso.SquareFlipPrice
+import APulso.SquareFlipSum
 import APulso.SquareLargest
 import APulso.SquareLong
 import APulso.SquareMatrix
@@ -284,6 +287,7 @@ import APulso.SquareSensitivity
 import APulso.SquareShell
 import APulso.SquareShort
 import APulso.SquareTail
+import APulso.SquareVariation
 import APulso.SquareWeights
 import APulso.SquareWindow
 import APulso.Squares
