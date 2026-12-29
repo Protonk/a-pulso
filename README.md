@@ -20,7 +20,7 @@ The [JavaScript toys](examples/freeboard/toys.md) let you repeat a stroke at a d
 
 The Lean package builds on Toromi’s unforced flow. Use `import APulso` to work with prescribed forces, changes to earlier kicks and the unforced motion after release. To inspect a result, find its section number in [the formal statements](paper/Check.lean) and follow the theorem name to its proof.
 
-For the pool, use `import Freeboard`. The [red bead example](examples/Water/README.md#start-from-the-red-bead) starts from two saved velocities and a time in seconds. For the proof, the [library guide](paper/README.md#use-the-library) connects the endpoint test, global continuation and replay. [`Squares.application`](APulso/Squares.lean) gives necessary conditions for a missed horizon. General global regularity remains open in this draft.
+For the pool, use `import Freeboard`. The [red bead example](examples/Water/README.md#start-from-the-red-bead) starts from two saved velocities and a time in seconds. For the proof, the [library guide](paper/README.md#use-the-library) connects the endpoint test, global continuation and replay. [`SquareSafety.uniform`](APulso/SquareSafety.lean) gives one Fourier radius throughout a global coast under a common third moment bound. On a missed horizon [`SquareWindow.application`](APulso/SquareWindow.lean) bounds the rates and prices a successful restart from matching rows. General global regularity remains open in this draft.
 
 With Git and Elan installed, run these commands from the repository root to build the library and print the statements in paper order.
 

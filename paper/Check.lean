@@ -3131,6 +3131,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ShearBand.Rows.detect
 #check APulso.ShearBand.detect_square
 #check APulso.SquareWeights.longest_le_other
+#check APulso.SquareChange.longest_weight
+#check APulso.SquareChange.weighted
+#check APulso.SquareLong.tail
 
 -- §1.36.1. Keep the damping in the comparison
 #check APulso.Release.stopped_from
@@ -3157,6 +3160,49 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareSafety.safe
 #check APulso.SquareSafety.uniform
 #check APulso.SquareSafety.attainment_price
+
+-- §1.37.1. Keep almost the whole sum
+#check APulso.SquarePrice.Applies
+#check APulso.SquareWindow.Window
+#check APulso.SquareWindow.application
+
+-- §1.37.2. Which lengths carry the sum?
+#check APulso.RelayLate.Prefix.energy_le
+#check APulso.SquareShort.small_share
+#check APulso.SquareShort.concentration
+#check APulso.SquareShort.low
+
+-- §1.37.3. Leave an eighth on the shorter input
+#check APulso.SquareLong.shells
+#check APulso.SquareLong.cost
+#check APulso.SquareLong.high
+
+-- §1.37.4. Pay for all the divisions together
+#check APulso.SquareSensitivity.edge
+#check APulso.SquareErrors.weight
+#check APulso.SquareErrors.bound
+#check APulso.SquareErrors.discard
+
+-- §1.37.5. Put the comparison back in order
+#check APulso.SquareRepair.repair
+#check APulso.SquareRepair.kept
+#check APulso.SquareRepair.interval
+#check APulso.SquareScreen.tests
+#check APulso.SquareScreen.cost
+#check APulso.SquareScreen.discard
+#check APulso.SquareScreen.interval
+#check APulso.SquareParameters.choose
+#check APulso.SquareParameters.Uniform.later
+
+-- §1.37.6. What has to be paid on the way out?
+#check APulso.SquareSensitivity.single
+#check APulso.SquareSensitivity.four
+#check APulso.SquarePrice.records
+#check APulso.SquarePrice.price
+#check APulso.SquarePrice.at_date
+#check APulso.SquarePrice.polynomial_row
+#check APulso.SquarePrice.Applies.cheaper
+#check APulso.SquarePrice.Applies.polynomial_price
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

@@ -52,6 +52,21 @@ private theorem scalar {k p q : ℝ} (hk : 0 ≤ k) (hp : 0 ≤ p) (hq : 0 ≤ q
 variable {x : State} {Q : Set Lattice} {F G : Finset Order} {e : Order}
   {L α ε D δ : ℝ}
 
+/-- Test a split at its longest length, using both orders together. -/
+theorem longest_weight (x : State) (e : Order) :
+    longest e * c x e ≤ 2 * Real.sqrt 2 * ‖x.val (short e)‖ * w x e.1 * w x (other e) := by
+  have hk : 0 ≤ length e.1 := norm_nonneg _
+  have hq : 0 ≤ length (other e) := norm_nonneg _
+  have pos : 0 ≤ longest e := hk.trans (le_max_left _ _)
+  have l := longest_le_other e
+  have bound := scalar hk hq hq le_rfl ((le_max_left _ _).trans l)
+  refine (mul_le_mul_of_nonneg_left ((le_abs_self _).trans (paired x e)) pos).trans ?_
+  rw [← mul_assoc]
+  have size : longest e * length e.1 ^ 2 ≤
+      2 * Real.sqrt 2 * Real.sqrt (length e.1^3) * Real.sqrt (length (other e)^3) := by
+    linarith only [mul_le_mul_of_nonneg_right l (sq_nonneg (length e.1)),bound]
+  exact (mul_le_mul_of_nonneg_right size (by positivity)).trans_eq (by unfold w; ring)
+
 /-- The paired estimate also gives the factor four in §1.34.5.
 The two upper shell cutoffs are unnecessary for this inequality. -/
 theorem paired_block (x : State) (e : Order) {r P : ℝ} (hr : 0 ≤ r)
@@ -94,32 +109,41 @@ private theorem inputs_inj (ho : Oriented F) :
   rw [other, other, a] at b
   exact ends_inj ho he hf (Prod.ext a (sub_left_inj.mp b))
 
-private theorem squares (x : State) (f : Order → Lattice)
+private theorem squares (x : State) (v : Lattice → ℝ) (nn : ∀ p, 0 ≤ v p)
+    (f : Order → Lattice)
     (inj : Set.InjOn (fun e => (short e,f e)) ↑F) :
-    (∑ e ∈ F, negativeRow x.val (short e) * w x (f e)^2) ≤
-      (∑ p ∈ F.image short, negativeRow x.val p) * Z x := by
+    (∑ e ∈ F, v (short e) * w x (f e)^2) ≤
+      (∑ p ∈ F.image short, v p) * Z x := by
   have le := RelayReuse.projection F (F.image short) (F.image f) short f
-    (negativeRow x.val) (fun k => w x k^2) (fun _ he => ⟨mem_image_of_mem _ he,
-      mem_image_of_mem _ he⟩) inj (negativeRow_nonneg _) (fun _ => sq_nonneg _)
+    v (fun k => w x k^2) (fun _ he => ⟨mem_image_of_mem _ he,
+      mem_image_of_mem _ he⟩) inj nn (fun _ => sq_nonneg _)
   exact le.trans (mul_le_mul_of_nonneg_left (w_sum x _)
-    (sum_nonneg fun _ _ => negativeRow_nonneg _ _))
+    (sum_nonneg fun _ _ => nn _))
+
+/-- Sum a common bound with an arbitrary nonnegative weight on the
+shorter input. Both other rows draw on the same third moment. -/
+theorem weighted (x : State) (ho : Oriented F) (v : Lattice → ℝ) (nn : ∀ p, 0 ≤ v p) :
+    (∑ e ∈ F, v (short e) * w x e.1 * w x (other e)) ≤
+      (∑ p ∈ F.image short, v p) * Z x := by
+  have out := squares x v nn Prod.fst (ends_inj ho)
+  have partner := squares x v nn other (inputs_inj ho)
+  have price (e : Order) (_ : e ∈ F) :
+      v (short e) * w x e.1 * w x (other e) ≤
+        (v (short e) * w x e.1^2 + v (short e) * w x (other e)^2) / 2 := by
+    linarith only [mul_nonneg (nn (short e)) (sq_nonneg (w x e.1 - w x (other e)))]
+  refine (sum_le_sum price).trans ?_
+  rw [← sum_div, sum_add_distrib]
+  linarith only [out,partner]
 
 /-- At a fixed shorter input neither the output nor the partner can
 repeat. The two sums of squares therefore cost the same full Z. -/
 theorem contribution (h : Kept x Q G L α) (sub : F ⊆ G) :
     (∑ e ∈ F, c x e) ≤ Real.sqrt 2 * (∑ p ∈ F.image short, negativeRow x.val p) * Z x := by
-  have ho := h.oriented.subset sub
-  have out := squares x Prod.fst (ends_inj ho)
-  have partner := squares x other (inputs_inj ho)
-  have price (e : Order) (he : e ∈ F) : c x e ≤ Real.sqrt 2 / 2 *
-      (negativeRow x.val (short e) * w x e.1^2 + negativeRow x.val (short e) * w x (other e)^2) := by
-    apply (edge h (sub he)).trans
-    linarith only [mul_le_mul_of_nonneg_left (sq_nonneg (w x e.1 - w x (other e)))
-      (mul_nonneg (Real.sqrt_nonneg 2) (negativeRow_nonneg x.val (short e)))]
-  refine (sum_le_sum price).trans ?_
-  rw [← mul_sum, sum_add_distrib]
-  exact (mul_le_mul_of_nonneg_left (add_le_add out partner) (by positivity :
-    0 ≤ Real.sqrt 2 / 2)).trans_eq (by ring)
+  refine (sum_le_sum fun e he => edge h (sub he)).trans ?_
+  simp only [mul_assoc, ← mul_sum]
+  exact mul_le_mul_of_nonneg_left (by
+    simpa only [mul_assoc] using weighted x (h.oriented.subset sub) (negativeRow x.val)
+      (negativeRow_nonneg _)) (Real.sqrt_nonneg _)
 
 /-- The price is borne by the signed shorter inputs of the squares
 themselves, each counted only once. -/

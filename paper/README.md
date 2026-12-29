@@ -419,11 +419,11 @@ list of weight at most $A$. Its earlier dates and ranks are fixed
 as the receiving date moves. The proof says nothing about the
 share of the sum carried by that particular forest.
 
-In §1.33.17 Lean gets a slightly stronger bound on the total loss.
+For the total loss in §1.33.17 see `RelayDeletion.current`.
 Count each pair lost to a forbidden output at **both** of its inputs.
 The same factor of two occurs in the sum before deletion, so the
 fraction lost here is at most $2A/K$. Forbidden inputs cost at most
-another $2A/K$, giving $4A/K$ in all. The paper uses $6A/K$.
+another $2A/K$, giving $4A/K$ in all.
 
 For §1.34 start with [`Squares.application`](../APulso/Squares.lean).
 Give it a missed horizon and an attained prefix. Choose the mark
@@ -468,6 +468,15 @@ For §1.36 use [`QuarterStability`](../APulso/QuarterStability.lean).
 for the observable and `fresh` for a coast alone. The [uniform
 radius](../APulso/SquareSafety.lean) applies at every date with the same
 third moment bound. It assumes a global coast from the given start.
+
+For §1.37 start with [`SquareWindow.application`](../APulso/SquareWindow.lean).
+The hypothesis `forcedEndpoint … = none` concerns attainment alone. Expand
+`Window` and [`SquarePrice.Applies`](../APulso/SquarePriceInterval.lean).
+The original graph is fixed before deletion. The rival's cap is tested
+on the surviving contributions. Use an edge of maximum length in a
+square to compare the right log rates. The formal parameter `ε` here
+is the paper's per-edge tolerance $\tau$ and `ρ` is the allowed loss
+in (65). The theorem gives no lower bound on the length of the interval.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -737,8 +746,11 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.34.7–10 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. `SquareExample.every_rate` checks (69) with the participating coefficients fixed. |
 | §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. See [diameter](../APulso/SquareCompletion.lean) and [distance](../APulso/SquareDistance.lean) for (71) and (72). |
 | §1.35.3–4 Reach a band at a positive date | [Bounds](../APulso/ShearBand.lean) · [Prescription](../APulso/ShearPrescription.lean) · [Coast](../APulso/ShearPrescriptionCoast.lean) | `prescribe_low` solves the finite problem. `approximate` controls the whole terminal line. |
-| §1.35.5–7 The next sign | [Weights](../APulso/ShearPrescriptionSquare.lean) · [Contributions](../APulso/ShearPrescriptionEdges.lean) · [Rates](../APulso/ShearPrescriptionRate.lean) | `every_rate` and `detect_square` concern a single line on actual coasts. The countable family, simultaneous choice of radii and estimate (75) are by hand. |
+| §1.35.5–7 The next sign | [Weights](../APulso/ShearPrescriptionSquare.lean) · [Contributions](../APulso/ShearPrescriptionEdges.lean) · [Rates](../APulso/ShearPrescriptionRate.lean) | `every_rate` and `detect_square` concern a single line on actual coasts. The countable family and simultaneous choice of radii are by hand. [SquareLong.tail](../APulso/SquareLong.lean) sums (75). |
 | §1.36 Fourth roots and continuation | [Arcs](../APulso/QuarterComparison.lean) · [Segments](../APulso/QuarterSegment.lean) · [Joining](../APulso/QuarterFlow.lean) · [Tests](../APulso/QuarterStability.lean) · [Radius](../APulso/SquareSafety.lean) | `attainment` and `switching` give (76). `SquareSafety.uniform` gives one radius on a global coast. |
+| §1.37.1–3 Lengths on a miss | [Application](../APulso/SquareWindow.lean) · [Short](../APulso/SquareShort.lean) · [Long](../APulso/SquareLong.lean) | `SquareParameters.choose` fixes the multiplier before the minimum length and mark threshold. |
+| §1.37.4–5 Controlling the divisions | [Errors](../APulso/SquareErrors.lean) · [Repair](../APulso/SquareRepair.lean) · [Interval](../APulso/SquareScreen.lean) | `SquareErrors.bound` gives (78). `SquareScreen.interval` preserves the four tests and both local comparisons. |
+| §1.37.6 Rates and action | [Rates](../APulso/SquareSensitivity.lean) · [Price](../APulso/SquarePrice.lean) · [Polynomial](../APulso/SquarePolynomial.lean) | `Applies.polynomial_price` requires attainment by the finite preparation. Whether it arrives is open. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

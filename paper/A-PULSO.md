@@ -111,6 +111,8 @@ positive exactly for an infinite coast.
 
 §1.36 What can a finite part settle?
 
+§1.37 How far away can the answer be?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -16011,7 +16013,7 @@ however many other edges used that input.
 
 Choose $\alpha<\alpha_1<1$. Take $K$ so large that
 $$
-                K-4A>L,\qquad (1-6A/K)\alpha_1>\alpha.
+                K-4A>L,\qquad (1-4A/K)\alpha_1>\alpha.
 $$
 In §1.33.10 take $(1-\eta')\gamma>\alpha_1$. Increase $D$
 in (57) to meet §1.33.15 and to have
@@ -16043,10 +16045,11 @@ follows.
 For the total, charge edges with a forbidden input to
 their output, even if forbidden too. At each output they
 cost at most $2A/K$ of its sum, since the partner is fixed
-by one input. Charge the rest to an input. At each input
+by one input. Count the rest at both inputs. At each input
 the forbidden outputs likewise cost at most $2A/K$ of its
-sum. The input sums count every edge twice. The total loss
-is at most $6A/K$ of the starting contribution, proving (59).
+sum. Both the loss here and the sum before deletion count
+each such edge twice. Thus the total loss is at most
+$4A/K$ of the starting contribution, proving (59).
 
 What if we follow (43) back from many rows at once?
 How much of their heat-weighted receipts can we keep if
@@ -16705,7 +16708,9 @@ By §1.35.5 take a vertical launch $P$ giving ones on the
 participating vertical rows and $F=-2g_n$. Scale by
 $b_n>0$ to fit its allowance. The square now has rate zero.
 
-Choose $R_n$ containing its keys. Increase it until
+Choose $R_n$ containing its keys and, on each earlier
+line, a band as in §1.35.4 wide enough to contain both
+of that line's launch polynomials. Increase it until
 (71) and (70) give diameter less than $\varepsilon_n$
 for the rate among **all** states agreeing through $R_n$
 with $Z\le D$, under zero force. We can do this before
@@ -16722,11 +16727,9 @@ By (74) the rate is exactly $\sigma_n h_n/b_n$.
 
 #### 1.35.7. Which choices have we made?
 
-For every earlier line include in $R_n$ a band as in
-§1.35.4 wide enough to contain both of its launch
-polynomials. Thus the earlier parameters can be read
-at $T$. Indeed the band determines the launch on its
-line and $Q$ was nonzero. The present $Q$ gives zero
+Keep $R_n$ fixed. On each earlier line its band at $T$
+determines the launch by §1.35.4. This recovers the
+earlier parameter since that line's $Q$ was nonzero. The present $Q$ gives zero
 through $R_n$. All later lines lie entirely outside.
 So two members of the family agree through $R_n$ at
 $T$ **if and only if** they agree on the first $n-1$
@@ -16739,7 +16742,10 @@ whole sequence of answers on a single motion, without
 any new choice at $T$. We may arrange $g_n\to\infty$.
 An arbitrarily large heat term can then be offset on
 either side of exact equality in an arbitrarily small
-interval. Each new question uses a new square.
+interval. Indeed taking $\sigma_n=\pm1$ gives
+$2h_n/b_n<\varepsilon_n$. Each new question uses a new
+square. For any fixed square with a nonzero rate, (71)
+eventually settles its sign.
 
 What share of the sum in (59) have we accounted for?
 Put $x_j=|u_j|$ and $w_j=|j|^{3/2}x_j$. For any positive
@@ -16817,8 +16823,8 @@ so small that $2e^{\eta/2}D/(1-\eta)<m$.
 Maximize $j(t)-mt$. At a maximum $t>0$ and $j(t)>0$.
 Choose $r<t$ sufficiently close. Both arcs exist by
 continuity of the test. The initial separation is
-$(t-r)D$. Take three times this smaller than $j(t)^4$
-and the separation at most $\eta j(t)^4$. Use the arc at $t$
+$(t-r)D$. Require $3(t-r)D<j(t)^4$ and
+$(t-r)D\le\eta j(t)^4$. Use the arc at $t$
 as reference. Its discount on every prefix is at least
 $j(t)^4$. A first contact at $x=1/3$ would give
 $j(t)^4\le 3(t-r)D$ by (1). Hence (1) applies throughout and
@@ -16865,6 +16871,225 @@ If the run from $v$ reaches $H$ under the same force,
 its discount is at most $(36\sqrt D/R)^4$. Only the
 attainment test was used. We can ask how much action
 this costs **before** asking what happens at switch-off.
+
+
+### 1.37. How far away can the answer be?
+
+#### 1.37.1. Keep almost the whole sum
+
+Suppose the forced run misses $H$. Use the notation
+of (59) and (65). We can keep both conclusions with
+the following additions.
+
+Fix $0<\alpha<1$ and a tolerance $\tau>0$. There is a
+constant $T\ge2$ depending only on these and the data
+of the run. **After** fixing $T$ we can prescribe any
+minimum length $N\ge0$, starting prefix, depth, deletion
+allowance and mark threshold as in §1.34.2. As there,
+take $L$ sufficiently large for the desired share in (65).
+
+Throughout the resulting open interval use any allowed
+deletion. Write $G$ for the surviving graph and $S$ for
+its current sum. For each of its squares put
+$$
+                 l=\max_{e\text{ in the square}}l_e,\qquad R=T l^2 .
+$$
+Every retained edge has $l_e>N$. The rows through $R$
+contain **every key of the whole graph**, even before
+the deletion. Complete them by any state $v$ satisfying
+$$
+                 \alpha Z(v)\le\sum_{e\in G}c_e(v)=S .        \tag{77}
+$$
+With the same force at this date the square's right log
+rate differs from the actual one by less than $4\tau$.
+Thus the diameter is at most $8\tau$.
+
+There is also a price for replacing the rest of the
+motion. If the run from $v$ reaches $H$ under the
+prescribed force then its action from here to $H$ is
+at least $\log l$. The same assertions hold for a single
+edge with $l=l_e$ and tolerance $\tau$ for its own log
+rate. We require no previous history of $v$.
+
+#### 1.37.2. Which lengths carry the sum?
+
+Take $\alpha<\beta<\alpha_0<1$ and $0<\delta<7/10$ so small
+that $\beta\le(1-10\delta/7)\alpha_0$. Start with (59)
+for $\alpha_0$, empty deletion and local constant $10K$,
+where $K$ can be as large as we need. At one interior
+date call the graph $G_0$ and its sum $S_0>\alpha_0 Z$.
+Bound $E=\sum x_j^2$ by $M$ uniformly from the data
+as in §1.25.1. Recall $x_j,w_j$ from §1.35.7.
+
+Allow four cuts, each costing at most $\delta S_0/4$.
+
+First remove $l_e\le N$. At output $k$, (59) bounds
+each $c_e$ by the original incident sum divided by
+$10K l_e$. Sum $1/|p|$ over $0<|p|\le N$. This costs at
+most $26N^2$ by §1.13.7. Sum over outputs. Take $K$ large.
+
+Next remove $l_e\le a S_0^{2/7}$. For $l_e\le r$, sum
+$r^2 x_p x_q x_k$ at fixed $p$ by Cauchy–Schwarz. This
+costs at most $r^2 x_p E$. Also
+$$
+ \sum_{0<|p|\le r}x_p\le\sqrt{26r}\,r\sqrt E .
+$$
+Use §1.13.7 with $\lfloor r\rfloor$, or the empty sum
+if $r<1$. Thus the second cut costs at most
+$\sqrt{26}\,a^{7/2} M^{3/2}S_0$. Choose $a>0$ small.
+
+For the third remove $l_e\ge b S_0^{4/7}$. Why twice
+the exponent? The square of **any** surviving length
+will then suffice, up to a fixed factor, to include
+**all** the surviving keys.
+
+#### 1.37.3. Leave an eighth on the shorter input
+
+Write $r=b S_0^{4/7}$. For every edge of the third cut
+we have $l_e\ge r$ and $l_e\ge |p|$ with $p$ the shorter
+input. Use both in (75),
+$$
+ r^{7/8} c_e\le 2\sqrt2\,\frac{x_p}{|p|^{1/8}} w_q w_k .
+$$
+Sum first for fixed $p$. Neither $q$ nor $k$ can repeat
+so the sum of $w_q w_k$ is at most $Z$. The remaining
+sum is at most
+$$
+ \sum_p\frac{x_p}{|p|^{1/8}}
+ \le \sqrt Z\left(\sum_{p\ne0}|p|^{-13/4}\right)^{1/2}
+ \le \sqrt{Z C},\qquad C=26\sum_{m\ge1}m^{-5/4}.
+$$
+Count the cube shells as in §1.13.7. With no eighth to
+spare this argument would ask us to sum $1/m$.
+
+Since $r^{7/8}=b^{7/8}\sqrt{S_0}$ and $\alpha_0 Z<S_0$,
+the third cut costs at most
+$$
+                    \frac{2\sqrt{2C}}{b^{7/8}\alpha_0^{3/2}}S_0 .
+$$
+Choose $b$ large. Thus far neither $a$ nor $b$ has
+depended on the requested minimum length $N$.
+
+Every remaining length is now between $a S_0^{2/7}$
+and $b S_0^{4/7}$. Take $T\ge2$ with $T a^2\ge b$.
+Any one edge's radius $T l_e^2$ reaches all remaining
+keys. Can a tiny positive $c_e$ defeat the rate estimate
+by the division in (68)?
+
+#### 1.37.4. Pay for all the divisions together
+
+Set
+$$
+ B_e=\frac{x_p x_q+x_p x_k+x_q x_k}{l_e^3}.
+$$
+For two states agreeing through $T l_e^2$ with
+$Z\le 2S_0/\alpha$, (71) bounds the change in each of the
+three nonlinear rows by $32 S_0/(\alpha T^3 l_e^5)$.
+Indeed $T l_e^2-|j|\ge T l_e^2/2$ on these rows. In
+each replacement in $J$ the output weight and the
+derivative together cost at most $l_e^2$. Count both
+orders. Thus
+$$
+                |\Delta J_e|\le \frac{64 S_0}{\alpha T^3} B_e .
+$$
+Remove every edge on which this upper bound is at least
+$\tau c_e$. This is our fourth cut.
+
+For **any** set of distinct splits,
+$$
+                         \sum_e B_e\le234 E.                 \tag{78}
+$$
+To see this fix two roles. Their keys $i,j$ determine
+the edge. For $\lambda=|i|,\mu=|j|$ nonzero put
+$$
+ C_{ij}=\frac{\lambda}{\mu\max(\lambda,\mu)^3},\qquad
+ \frac{2 x_i x_j}{l_e^3}\le x_i^2 C_{ij}+x_j^2 C_{ji}.
+$$
+At fixed $i$ sum over $j$ inside the cube of radius
+$n=\lfloor\lambda\rfloor$ using $1/(\lambda\mu^2)$,
+and outside using $\lambda/\mu^4$. By §1.13.7 the cost is
+at most $26n/\lambda+26\lambda/n\le78$. Each pair of
+roles costs $78 E$ in all. There are three.
+
+The fourth cut therefore costs at most
+$64\cdot234\, M S_0/(\alpha T^3\tau)$. Increase $T$
+to bring this below its allowance.
+
+#### 1.37.5. Put the comparison back in order
+
+We lost at most $\delta S_0$. But the cuts may have
+removed nearly every edge at some place $v$, leaving
+one edge to collect almost all of what remains there.
+
+Whenever a place still in use has at most a tenth of
+its original sum $P_v(G_0)$, remove all the edges
+still there. Stop when there is no such place. Each
+place used for this purpose is used once. Write $U$
+for the sum just after the four cuts and $V$ for the
+sum when we stop. Every original edge incident at a
+place used for removal is now missing. It can have
+been counted in at most three original sums. Hence
+$$
+ 10(U-V)\le3(S_0-V),\qquad S_0-V\le\tfrac{10}{7}\delta S_0 .
+$$
+We retain more than $\beta Z$. At every remaining
+place more than a tenth of the original sum survives.
+So the local comparison with $10K$ now gives the one
+with $K$.
+
+Choose $K$ large enough for the first cut and also for
+$K-4A>L$ and $(1-4A/K)\beta>\alpha$. All choices can be
+made before selecting the original interval. Keep the
+repaired graph fixed. On a smaller open interval its
+membership, positivity, local comparisons and total
+bound persist as in §1.33.17. Keep its sum below
+$2S_0$ and the strict tests of §1.37.4 in force, with
+$S_0$ frozen and $B_e,c_e$ varying. These too are
+finitely many strict conditions on continuous functions.
+
+Only now allow the list to vary. Apply §1.33.17 and
+then §1.34.2. This proves (59) and (65) with the
+additional cuts, for every allowed list throughout
+the interval.
+
+#### 1.37.6. What has to be paid on the way out?
+
+Take a date $t$ on this interval. At a surviving
+edge use $l=l_e$. At a square use the largest of
+its four lengths. Keep the coefficients through $T l^2$.
+This fixes all the retained contributions. For the
+actual motion and every completion satisfying (77),
+$$
+                         Z\le S/\alpha<2S_0/\alpha.
+$$
+Thus the fourth cut guarantees $|\Delta J_e|<\tau c_e$
+at each edge under consideration. The three heat
+rates in §1.34.8 are unchanged. Divide by $c_e$ and
+for a square use (68). This proves the rate assertions.
+
+The forced motion from $u(t)$ still misses $H$. An
+arrival would join to the given prefix. For any
+completion $v$ as above the fourth root of its
+attainment test is therefore at most
+$$
+ 2W_{-1}(u(t)-v)
+ \le\frac{36\sqrt{2S_0/\alpha}}{T l^2}
+ \le\frac{36\sqrt{2/\alpha}}{T a^{7/4}}\,l^{-1/4}.
+$$
+Use (76), (72) and $l\ge a S_0^{2/7}$. Enlarge $T$ in
+advance so that the coefficient is at most one. If
+$v$ reaches $H$ its discount is at most $1/l$.
+Taking the negative logarithm gives the promised
+price. No value of the missing velocity has entered.
+
+In particular, **set every unsupplied row to zero**.
+The resulting trigonometric polynomial passes (77),
+since $Z$ can only decrease. So does any completion
+in which no coefficient has grown in length. Even this finite
+preparation must either miss $H$ or spend at least
+$\log l$ in reaching it. We may require $l$ as large
+as we please. The preparation and the date can change
+when we do.
 
 
 ## 2. Freeboard
