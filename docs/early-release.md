@@ -31,6 +31,11 @@ A coast missing $t$ gives zero. Write $D_s=D(s,H)$.
 These are checked in Lean. Below are questions and hand
 calculations for testing them.
 
+A [new hand proof](discount-scale.md) bounds the positive
+variation for a bounded logarithmic scale even when the replacement
+prescription is nonzero. That scale stays finite at failure.
+The question about a scale diverging at zero remains open.
+
 ## 1. Can the rise stay bounded along the actual force?
 
 Try $C(d)=\log(1+\sqrt{-2\log d})$ for $0<d\le1$. Compare

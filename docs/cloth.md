@@ -82,7 +82,8 @@ than its own size. Reversal treats either end. Thus the windows
 give the riddle's rules on the part of the grid with interval
 length at least two. Extending the rules to the whole plane and
 dropping the prescribed direction of increase are experiments.
-Whether the given array of windows itself extends is a separate question.
+[The boundary test](#which-differences-can-end-in-the-actual-windows)
+below rules out such an extension with positive integer entries.
 
 ## What a shared integer requires
 
@@ -257,3 +258,77 @@ family of denominators. What further arithmetic, shared by those
 calculations, would compel one continuation? The riddle leaves
 that question open. We have yet to identify such a relation in
 the motion studied in [A pulso](../paper/A-PULSO.md).
+
+## Which differences can end in the actual windows?
+
+The window array cannot be extended to this whole integer cloth.
+Across its first missing corner the two adjacent entries are both
+$2$ and the opposite entry is $3$. A positive integer satisfying
+$|3x-4|=1$ would have to be $1$. Its neighbor $2$ doubles it.
+Even if we discard every length shorter than some fixed $L\ge2$,
+the obstruction returns. Reconstruct one length at a time.
+At length $m$ the opposite known denominator at length $m+2$ is
+at least three. The two candidates differ by $2/D$ for that
+denominator $D$, so the actual integer is forced. Descend to
+length one.
+
+Here integrality is decisive. Over positive rationals keep all
+the windows of length at least two. Fill the missing diagonals
+by constants $d_m$ starting with $d_3=3,d_2=2$ and
+$d_{m-1}=(7/3)d_m-d_{m+1}$. The adjacent determinant
+$d_{m+1}d_{m-1}-d_m^2$ stays one. The successive ratios
+$d_m/d_{m+1}$ start $2/3,5/6,17/15$. The update
+$r\mapsto7/3-1/r$ keeps $(1,2)$ inside itself. This extends the
+cloth equations without assigning a continued fraction to a
+negative length.
+
+### A single cancellation on a common extension
+
+Start a window at a fixed square. Write $p,q$ for its denominator
+with the last square removed and its whole denominator. From
+length three, start at $(2,3)$. Each added square exposes the old
+last gap. The new pair is
+
+$$
+ (q,2q-p)\quad\text{if uncut},\qquad(q,q+p)\quad\text{if cut}.
+$$
+
+Indeed the penultimate convergent has denominator $q-p$ or $p$
+respectively. As $p<q<2p$, the new ratio lies strictly below or
+above $3/2$ respectively. Inverting recovers **all** gaps between
+the two end gaps. Thus a single changed interior gap precludes
+agreement on any two successive denominators enclosing it.
+The signs cannot differ on just a finite patch either. Fix the
+right end so the next extension exposes a changed gap. For every
+sufficiently far left end, one of the two signs must differ by
+the parity formula.
+
+For two windows let $a,b$ be the differences in $p,q$ and put
+$(u,v)=(a,b-a)$. Once an interior gap has differed, this pair
+is nonzero. A common continuation updates it by
+
+$$
+ (u,v)\longmapsto(u+v,v)\quad\text{or}\quad(u+v,u).
+$$
+
+Whole denominators agree exactly at $u+v=0$. With opposite signs
+and unequal magnitudes, the only way to retain opposite signs is
+to keep the smaller magnitude as the second entry. That is
+subtractive Euclid on the two magnitudes. They tie after finitely
+many such steps. Any deviation locks the signs together, and so
+does either step after a tie. If the starting pair already has
+the same weak sign, agreement is impossible.
+
+Consequently after a finite nonempty edit, among windows containing
+all edits strictly between their end gaps, each left end has
+**at most one** matching right end. Reversal gives the converse.
+Moving the only divider from after square $a$ to after square
+$a+k$, $a\ge2$, gives difference $k(n-2a-k)$ on lengths
+$n\ge a+k+2$. The single coincidence can be arbitrarily late.
+With an even number of edits the winning diagonals agree throughout
+this region.
+
+The [Fourier calculation](endings.md#two-missing-rows) uses another
+continued fraction recurrence. There it is decay of the rows that
+excludes a nonzero middle term. No integer descent is available
+for a general pair of real coefficients.
