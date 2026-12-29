@@ -18,18 +18,20 @@ theorem jet_succ (n : ℕ) (f : ℝ → ℝ) : jet (n+1) f = rightRate (jet n f)
   Function.iterate_succ_apply' _ _ _
 
 /-- The centre vanishes. In each other row a term from row one is
-allowed in addition to the two neighbours and the diagonal. -/
-structure Triangular (e : ℕ → ℝ → ℝ) (d : ℝ → ℝ) (c : ℕ → ℝ → ℝ) (s H : ℝ) : Prop where
+allowed in addition to the two neighbours and the diagonal.
+The offset is the original index of row zero in this system. -/
+structure Triangular (e : ℕ → ℝ → ℝ) (d : ℝ → ℝ) (c : ℕ → ℝ → ℝ) (s H : ℝ)
+    (offset : ℕ := 0) : Prop where
   smooth_d : ContDiff ℝ ∞ d
   smooth_c : ∀ j, ContDiff ℝ ∞ (c j)
   center : e 0 = 0
   law : ∀ j, ∀ t ∈ Ico s H, HasDerivWithinAt (e (j+1))
-    (-rate (j+1) * e (j+1) t + d t * (e (j+2) t - e j t) + c (j+1) t * e 1 t)
+    (-rate (j+1+offset) * e (j+1) t + d t * (e (j+2) t - e j t) + c (j+1) t * e 1 t)
     (Ici t) t
 
 namespace Triangular
 
-variable {e c : ℕ → ℝ → ℝ} {d f g : ℝ → ℝ} {s H t : ℝ} {m n : ℕ}
+variable {e c : ℕ → ℝ → ℝ} {d f g : ℝ → ℝ} {s H t : ℝ} {m n offset : ℕ}
 
 /-- Finite linear expressions in rows zero through m, with smooth coefficients. -/
 private inductive Low (e : ℕ → ℝ → ℝ) (m : ℕ) : (ℝ → ℝ) → Prop
@@ -45,7 +47,7 @@ private theorem Low.mono (hf : Low e m f) (hm : m ≤ n) : Low e n f := by
   | add _ _ u v => exact .add u v
   | mul a _ v => exact .mul a v
 
-private theorem Low.vanish (hf : Low e m f) (h : Triangular e d c s H)
+private theorem Low.vanish (hf : Low e m f) (h : Triangular e d c s H offset)
     (zero : ∀ i, 1 ≤ i → i ≤ m → e i t = 0) : f t = 0 := by
   induction hf with
   | zero => rfl
@@ -57,21 +59,21 @@ private theorem Low.vanish (hf : Low e m f) (h : Triangular e d c s H)
   | mul _ _ v => simp [v]
 
 /-- Everything except the incoming term from the next higher row. -/
-private def lower (e c : ℕ → ℝ → ℝ) (d : ℝ → ℝ) (j : ℕ) (t : ℝ) :=
-  -rate (j+1) * e (j+1) t + (-d t) * e j t + c (j+1) t * e 1 t
+private def lower (e c : ℕ → ℝ → ℝ) (d : ℝ → ℝ) (offset j : ℕ) (t : ℝ) :=
+  -rate (j+1+offset) * e (j+1) t + (-d t) * e j t + c (j+1) t * e 1 t
 
-private theorem lower_low (h : Triangular e d c s H) (j : ℕ) :
-    Low e (j+1) (lower e c d j) :=
+private theorem lower_low (h : Triangular e d c s H offset) (j : ℕ) :
+    Low e (j+1) (lower e c d offset j) :=
   .add (.add (.mul contDiff_const (.row le_rfl)) (.mul h.smooth_d.neg (.row (by omega))))
     (.mul (h.smooth_c _) (.row (by omega)))
 
-private theorem split_law (h : Triangular e d c s H) (j : ℕ) (ht : t ∈ Ico s H) :
-    HasDerivWithinAt (e (j+1)) (d t * e (j+2) t + lower e c d j t) (Ici t) t := by
+private theorem split_law (h : Triangular e d c s H offset) (j : ℕ) (ht : t ∈ Ico s H) :
+    HasDerivWithinAt (e (j+1)) (d t * e (j+2) t + lower e c d offset j t) (Ici t) t := by
   apply (h.law j t ht).congr_deriv
   unfold lower
   ring
 
-private theorem Low.next (hf : Low e m f) (h : Triangular e d c s H) :
+private theorem Low.next (hf : Low e m f) (h : Triangular e d c s H offset) :
     ∃ g, Low e (m+1) g ∧ ∀ t ∈ Ico s H, HasDerivWithinAt f (g t) (Ici t) t := by
   induction hf with
   | zero => exact ⟨0,.zero,fun t _ => hasDerivWithinAt_const t _ 0⟩
@@ -99,7 +101,7 @@ private theorem local_eq (hf : EqOn f g (Ico s H)) (ht : t ∈ Ico s H) :
     with x hx hxH using hf ⟨ht.1.trans hx,hxH⟩
 
 /-- At each order there is only one term at the new outer index. -/
-private theorem advance (h : Triangular e d c s H) {j : ℕ}
+private theorem advance (h : Triangular e d c s H offset) {j : ℕ}
     (hf : Low e (j+n) f)
     (eq : EqOn (jet n (e (j+1))) (fun t => d t^n * e (j+n+1) t + f t) (Ico s H)) :
     ∃ g, Low e (j+n+1) g ∧ ∀ t ∈ Ico s H,
@@ -115,7 +117,7 @@ private theorem advance (h : Triangular e d c s H) {j : ℕ}
   rw [pow_succ]
   ring
 
-private theorem expansion (h : Triangular e d c s H) (n j : ℕ) :
+private theorem expansion (h : Triangular e d c s H offset) (n j : ℕ) :
     ∃ f, Low e (j+n) f ∧
       EqOn (jet n (e (j+1))) (fun t => d t^n * e (j+n+1) t + f t) (Ico s H) := by
   induction n with
@@ -127,7 +129,7 @@ private theorem expansion (h : Triangular e d c s H) (n j : ℕ) :
     rw [jet_succ]
     exact (dg t ht).derivWithin (uniqueDiffWithinAt_Ici _)
 
-private theorem empty_jet (h : Triangular e d c s H) (k : ℕ) : jet k (e 0) = 0 := by
+private theorem empty_jet (h : Triangular e d c s H offset) (k : ℕ) : jet k (e 0) = 0 := by
   induction k with
   | zero => exact h.center
   | succ k ih =>
@@ -135,7 +137,7 @@ private theorem empty_jet (h : Triangular e d c s H) (k : ℕ) : jet k (e 0) = 0
     funext x
     exact (hasDerivWithinAt_const x (Ici x) (0:ℝ)).derivWithin (uniqueDiffWithinAt_Ici _)
 
-theorem jet_rate (h : Triangular e d c s H) (n j : ℕ) (t : ℝ) (ht : t ∈ Ico s H) :
+theorem jet_rate (h : Triangular e d c s H offset) (n j : ℕ) (t : ℝ) (ht : t ∈ Ico s H) :
     HasDerivWithinAt (jet n (e j)) (jet (n+1) (e j) t) (Ici t) t := by
   cases j with
   | zero =>
@@ -155,7 +157,7 @@ private theorem Low.cont (hf : Low e m f) (ce : ∀ j, ContinuousOn (e j) (Ico s
   | add _ _ u v => exact u.add v
   | mul a _ v => exact a.continuous.continuousOn.mul v
 
-theorem jet_cont (h : Triangular e d c s H) (ce : ∀ j, ContinuousOn (e j) (Ico s H))
+theorem jet_cont (h : Triangular e d c s H offset) (ce : ∀ j, ContinuousOn (e j) (Ico s H))
     (n j : ℕ) : ContinuousOn (jet n (e j)) (Ico s H) := by
   cases j with
   | zero => rw [h.empty_jet]; exact continuousOn_const
@@ -163,7 +165,7 @@ theorem jet_cont (h : Triangular e d c s H) (ce : ∀ j, ContinuousOn (e j) (Ico
     obtain ⟨f,hf,eq⟩ := h.expansion n j
     exact (((h.smooth_d.continuous.continuousOn.pow n).mul (ce _)).add (hf.cont ce)).congr eq
 
-theorem leading (h : Triangular e d c s H) {n : ℕ} (ht : t ∈ Ico s H)
+theorem leading (h : Triangular e d c s H offset) {n : ℕ} (ht : t ∈ Ico s H)
     (zero : ∀ i, 1 ≤ i → i ≤ n → e i t = 0) :
     jet n (e 1) t = d t^n * e (n+1) t := by
   obtain ⟨f,hf,eq⟩ := h.expansion n 0

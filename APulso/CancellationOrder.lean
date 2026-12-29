@@ -22,7 +22,7 @@ noncomputable section
 /-- At a point with nonzero upward coefficient, every additional
 cancellation is equivalent to one more zero in the rows. -/
 theorem Triangular.iff_zero {e c : ℕ → ℝ → ℝ} {d : ℝ → ℝ} {s H t : ℝ}
-    (h : Triangular e d c s H) (m : ℕ) (ht : t ∈ Ico s H) (hd : d t ≠ 0) :
+    {offset : ℕ} (h : Triangular e d c s H offset) (m : ℕ) (ht : t ∈ Ico s H) (hd : d t ≠ 0) :
     (∀ k < m, jet k (e 1) t = 0) ↔ ∀ j ≤ m, e j t = 0 := by
   induction m with
   | zero => simp [h.center]
