@@ -2357,6 +2357,54 @@ Each check prints the statement including its hypotheses. -/
 -- §1.28.10. What survives truncation?
 -- The dimension count and the uniform bound on compact intervals are by hand.
 
+-- §1.29.1. Hold the output fixed
+#check APulso.MirrorAddress.dot_mirror
+#check APulso.MirrorAddress.area_mirror
+#check APulso.MirrorAddress.sq_mirror
+#check APulso.MirrorAddress.mirror_sub
+-- The projected velocity calculation (27) is in the text.
+
+-- §1.29.2. The only other split
+#check APulso.MirrorAddress.ordered_split
+#check APulso.MirrorAddress.integer_split
+#check APulso.MirrorAddress.integral_iff
+#check APulso.MirrorAddress.base_iff
+#check APulso.MirrorAddress.all_integral
+#check APulso.MirrorAddress.five_address
+
+-- §1.29.3. How many sheets?
+#check APulso.MirrorAddress.returns_iff
+#check APulso.MirrorAddress.primitive_iff
+#check APulso.MirrorAddress.order_pos
+#check APulso.MirrorAddress.order_dvd
+#check APulso.MirrorAddress.returns_order
+#check APulso.MirrorAddress.address_pair
+#check APulso.MirrorAddress.returns_partner
+#check APulso.MirrorAddress.order_partner
+#check APulso.MirrorAddress.period_iff
+#check APulso.MirrorAddress.axial_periods
+#check APulso.MirrorAddress.period_partner
+#check APulso.MirrorAddress.period_representatives
+#check APulso.MirrorAddress.five_order
+#check APulso.MirrorAddress.five_period
+#check APulso.MirrorAddress.five_cover
+
+-- §1.29.4. Holding just the rate
+-- The two distinct length splits and the dilation are in the text.
+
+-- §1.29.5. Separate the products by their growth
+-- The growth estimate and the simultaneous assertion in (28) are by hand.
+
+-- §1.29.6. What the missing reflections require
+#check APulso.SignMoments.of_powers
+#check APulso.SignMoments.grouped
+#check APulso.SignMoments.Vanishes.reweight
+#check APulso.SignMoments.Vanishes.opposite
+#check APulso.SignMoments.Vanishes.both_above
+
+-- §1.29.7. One motion for all those outputs
+-- The mild iteration in amplitude and the countable exclusions are by hand.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

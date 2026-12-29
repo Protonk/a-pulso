@@ -287,6 +287,13 @@ its future from those derivatives. Sections 1.28.6–9 give
 a finite bound on the common order when the state has an
 exponential bound in the lengths of its wave vectors.
 
+In §1.29.2 reflect one pair through its output. Each reflected
+input can fail to be periodic while their product returns.
+Holding the two lengths gives a sharper test than holding
+their sum. In §1.29.5 a single dilation distinguishes all
+the length splits needed in (28). Follow the signs in
+§1.29.6 and then the actual coast in §1.29.7.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -516,6 +523,8 @@ claims with their formal statements still requires reading both.
 | §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
 | §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. |
 | §1.28.6–10 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula, explicit order bound, spatial weight and dimension count are in the text. |
+| §1.29.1–3 Reflected inputs | [Addresses and periods](../APulso/MirrorAddress.lean) | Lean checks both choices at fixed lengths, the period arithmetic, the index of the cover and the five-sheet example. |
+| §1.29.4–7 Missing reflections | [Signs](../APulso/SignMoments.lean) | Lean checks the two signs in every tail under the moment hypotheses. The dilation and simultaneous conclusions for the motion are in the text. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

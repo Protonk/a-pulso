@@ -44,8 +44,6 @@ Our reading $G$ is positive exactly when that unforced motion
 lasts forever. Two such motions can give different readings
 because of the action still to come.
 
-Sections 1.25–1.28 test arrival and simultaneous cancellation between rows.
-
 §1.1 The question at a clock
 
 §1.2 A coast and a kick
@@ -101,6 +99,8 @@ Sections 1.25–1.28 test arrival and simultaneous cancellation between rows.
 §1.27 How many rates must act together?
 
 §1.28 How many derivatives can vanish together?
+
+§1.29 Can a product return without its inputs?
 
 ### 1.1. The question at a clock
 
@@ -13477,6 +13477,268 @@ We have bounded how many orders can vanish together.
 Can even order zero vanish at all outputs at one of these
 dates? The smooth forced past of §1.28.5 leaves this open.
 
+
+### 1.29. Can a product return without its inputs?
+
+#### 1.29.1. Hold the output fixed
+
+Follow a Fourier factor $e^{ip\cdot X}$ round the first
+period of the torus. It acquires the multiplier $e^{2\pi i p_1}$.
+If $p+q=k$ is an integer key, the two multipliers multiply
+to one. Each can differ from one. Such a pair is absent
+from the ordinary Fourier series on this torus. Can we say
+which cancellations its absence costs us?
+
+Take the circular field of §1.28.1. Suppress the unused
+third coordinate. Write $X_a$ for the Fourier coefficient
+of the stream function at squared length $a$. Its integral
+over the disc defines the same radial function of frequency
+even between lattice points. At $k=p+q\ne0$ put
+$$
+ a=|p|^2,\quad b=|q|^2,\qquad
+ C(p,q)=\frac{\det(p,q)(b-a)}{|k|^2}.
+$$
+The two transport orders together give
+$$
+                  T_{pq}=iJk\,C(p,q)X_a X_b .                  \tag{27}
+$$
+Indeed the first gives $i\det(p,q)Jq\,X_a X_b$ before
+projection. Exchange $p,q$ for the other. The component
+of $J(q-p)$ along $Jk$ gives the factor $(b-a)/|k|^2$.
+
+Reflect in the line through $k$. The two lengths stay fixed
+and the determinant changes sign. So if the reflected
+inputs are allowed, the same radial data give exactly
+the negative of (27). Both terms have the same rate $a+b$.
+
+Is there any other way to supply that negative while
+keeping **both** lengths?
+
+#### 1.29.2. The only other split
+
+Knowing $k,a,b$ gives
+$$
+  2k\cdot p=|k|^2+a-b,\qquad
+  \det(k,p)^2=|k|^2a-(k\cdot p)^2 .
+$$
+Thus there are at most two choices. The other is
+$$
+             p'=\frac{2k\cdot p}{|k|^2}k-p,\qquad q'=k-p'.
+$$
+If the determinant vanishes or the lengths agree, (27)
+already vanishes. Otherwise the reflection gives a distinct
+unordered pair. We call the reflection missing when $p'$
+is not integral. Then $q'$ is not integral either.
+
+For §1.28.2 we get
+$$
+ \begin{array}{c|c|c|c}
+ p&q&(a,b)&C(p,q)\\ \hline
+ (1,0)&(1,1)&(1,2)&1/5\\
+ (3/5,4/5)&(7/5,1/5)&(1,2)&-1/5 .
+ \end{array}
+$$
+A first-coordinate turn gives the two lower inputs
+multipliers $e^{2\pi i\,3/5}$ and $e^{2\pi i\,7/5}$. The
+product returns. Neither input does. On the square torus
+only the first row contributes.
+
+The same obstruction occurs at every output away from
+the axes and diagonals. By signed permutations take
+$k=(A,B)$ with $A>B>0$. Choose $p=(1,0)$ and $q=k-p$.
+The two lengths differ and $\det(p,q)=B$. The first
+coordinate of $p'$ is $(A^2-B^2)/(A^2+B^2)$, strictly
+between zero and one. On an axis or diagonal, reflection
+itself is a signed permutation and all splits are paired
+or contribute zero.
+
+#### 1.29.3. How many sheets?
+
+Let $d=|k|^2$ and $w=2(k\cdot p)k$. Both reflected
+inputs return on the period $2\pi v$, $v\in\mathbb Z^2$,
+exactly when
+$$
+                         d\mid w\cdot v .
+$$
+Indeed $p'=w/d-p$ and $q'=k-p'$. In particular the
+periods through $k$ and $Jk$ work. Set
+$$
+        g=\gcd(d,w_1,w_2),\qquad e=d/g .
+$$
+The smallest positive integer making $ep'$ integral is
+$e$, the same as for $q'$. To see this ask when both
+coordinates of $nw$ are divisible by $d$. Bézout's
+identity makes this equivalent to $d\mid ng$.
+
+Joining only the periods that work gives a torus covering
+the original one $e$ times. Indeed $v\mapsto w\cdot v$
+modulo $d$ takes exactly the multiples of $g$, again by
+Bézout. Its kernel is the allowed period lattice. Keeping
+any further period would lose both reflected inputs.
+
+For the pair of §1.29.2, $d=5$, $w=(8,4)$ and $e=5$.
+The period condition is $2v_1+v_2\equiv0\bmod 5$. Its
+solutions are precisely
+$$
+     v=(2m-n,m+2n)=m k+nJk,\qquad m,n\in\mathbb Z .
+$$
+On this cover reflection through $k$ preserves the
+entire lattice. We will put the circular profile there in
+two different ways. First we need to find out what the
+unpaired inputs must do on the original torus.
+
+#### 1.29.4. Holding just the rate
+
+At $k=(4,2)$ and rate $12$ the squared separation is
+$2\cdot12-20=4$. There are two unordered pairs,
+$$
+ \begin{array}{c|c|c|r}
+ p&q&(a,b)&\det(p,q)(b-a)\\ \hline
+ (3,1)&(1,1)&(10,2)&-16\\
+ (2,2)&(2,0)&(8,4)&16 .
+ \end{array}
+$$
+Both reflections are missing. Equal nonzero stream
+coefficients on these four circles would still give a
+zero sum. This choice can be made on a finite Fourier
+series. A count of missing reflections alone cannot give
+the value of a rate.
+
+Go back to **any** nonnegative circular profile $\psi$ of
+§1.28.1. For $0<s\le1$ use the dilated stream function
+$s^{-2}\psi(X/s)$ in its disc and extend periodically.
+With the Fourier normalization of the square torus put
+$$
+ F(z)=(2\pi)^{-2}\int_{\mathbb R^2}
+                 \psi(X)e^{-izX_1}\,dX ,
+$$
+using just the original disc in the integral. Rotation in
+the integral gives $X_a=F(s\sqrt a)$.
+
+**Claim.** Outside a countable set of dilations, at every
+nonzero planar output and every rate simultaneously,
+$$
+ G_{k,\rho}\ne0
+ \quad\Longleftrightarrow\quad
+ \text{some split at }(k,\rho)\text{ has a missing reflection}.
+                                                               \tag{28}
+$$
+One implication follows from (27). For the other we have
+to separate the products with the same $a+b$.
+
+#### 1.29.5. Separate the products by their growth
+
+The function $F$ is entire by compact support. Let $R>0$
+be the outer radius of the support. For $y>0$ we have
+$$
+       c_\delta e^{(R-\delta)y}\le F(iy)\le F(0)e^{Ry}
+              \quad(0<\delta<R).
+$$
+Indeed the cap $X_1>R-\delta$ has positive mass $c_\delta$
+in the normalized integral by radial symmetry and
+nonnegativity. Hence $\log F(iy)/y\to R$.
+
+At fixed $k,\rho$ keep the unordered splits with missing
+reflections. Each unordered pair of squared lengths occurs
+only once on this list by §1.29.2, and its coefficient
+$C(p,q)$ is nonzero. The contribution in units of $iJk$
+has the entire continuation
+$$
+           C(p,q) F(s\sqrt a) F(s\sqrt b) .
+$$
+On $s=iy$ its absolute value has logarithm divided by $y$
+tending to $R(\sqrt a+\sqrt b)$. These limits are all
+different. Knowing $\sqrt a+\sqrt b$ and $a+b$ determines
+$ab$ and hence the unordered pair.
+
+If the list is nonempty, divide its sum by the term with
+the greatest limit. The ratio tends to one. This finite
+sum cannot vanish identically. Its real zeros are isolated.
+There are only countably many keys and rates, proving (28).
+We can also avoid all zeros of the individual samples.
+
+The complex arguments served to distinguish entire
+functions. A single real dilation works for all the
+cancellations on the square torus.
+
+#### 1.29.6. What the missing reflections require
+
+Fix an output off the axes and diagonals and write
+$G_{k,n}=iJk\,c_n$, with $c_n$ real. Choose a dilation
+as in §1.29.5. By (28) and §1.29.2 some $c_r$ is nonzero.
+Yet (22) says
+$$
+                   \sum_{n\ge0}P(n)c_n=0
+$$
+for every polynomial $P$. All the cancellations supplied
+by integral reflections have already taken place within
+each $c_n$.
+
+For any integer $N\ge r$ take
+$$
+               P(x)=\prod_{\substack{0\le j\le N\\j\ne r}}
+                         (x-j)^2 .
+$$
+Multiply the sum by $c_r$. Its term at $r$ is positive.
+The remaining terms through $N$ vanish. At some $n>N$
+we must therefore have $c_r c_n<0$. Repeat from that $n$.
+
+Thus **both signs occur arbitrarily far out in the rates**,
+at every one of these outputs in the same state. Every
+nonzero sum here is supplied entirely by splits with missing
+reflections. No finite supply of other rates could even
+account for one sign.
+
+For any profile of §1.28.1, without choosing a dilation,
+this argument still works at $(2,1)$ by the positive
+coefficient at rate three. More generally the sign argument
+uses only one surviving coefficient and the moment
+identities. The identification of its suppliers used the
+radial profile.
+
+#### 1.29.7. One motion for all those outputs
+
+Keep the single dilation from §1.29.5 and call its velocity
+$v$. We can choose arbitrarily small $\epsilon>0$ so that
+on the actual coast from $\epsilon v$, **every** nonlinear
+planar row off the axes and diagonals is nonzero at once
+outside a countable set of positive dates. At release
+every row still vanishes to every order by (22) and (24).
+
+First choose one $t_*\in(0,1)$. For each of these $k$,
+(23) is a nontrivial analytic function of positive time by
+§§1.29.2 and 1.29.5. Avoid the union of their countable
+zero sets when choosing $t_*$.
+
+Next use a common disc of complex amplitudes. On $[0,1]$
+let $D(w,z)$ denote the integral of $B(w,z)$ against the
+output heat kernel from zero. In the supremum of $W_0$
+we have, more generally on $[0,T]$,
+$$
+      \|D(w,z)\|\le2\sqrt T\,\|w\|\|z\| .
+$$
+Indeed use transversality, convolution and
+$\sup_k |k|e^{-h|k|^2}\le h^{-1/2}$. The integral preserves
+continuity by this integrable bound. Use transverse arrays,
+allowing the two opposite rows to vary independently.
+
+For small $r>0$ the map $w\mapsto\epsilon e^{t\Delta}v+D(w,w)$
+contracts the ball of radius $2rW_0(v)$ into itself for
+$|\epsilon|\le r$. Iterates from zero are polynomials in
+$\epsilon$ and converge uniformly. For small real amplitudes
+the global coast of §1.1.7 agrees by the mild equation and
+the same strict bound up to any first exit.
+
+At $t_*$ each fixed $B_k$ is therefore analytic in
+$\epsilon$. Its quadratic coefficient is exactly (23) for
+$v$. Exclude the countably many zeros across the chosen
+rows and then apply §1.20.15 in time to each actual row.
+The same choice can include the sum over the splits with
+missing reflections alone. Its quadratic coefficient agrees
+by (27), and the majorant in §1.20.14 still proves analyticity
+in positive time for this restricted sum. We have used the
+radial symmetry at release. We made no assumption that the
+motion retains it.
 
 ## 2. Freeboard
 
