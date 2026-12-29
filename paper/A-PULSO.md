@@ -33,13 +33,9 @@ parentheses refer to equations.
 
 ## 1. Switching off the force in Navier–Stokes flow
 
-At an instant of a forced motion, what would happen if we turned
-the force off?
-
-Take a regular velocity on the periodic three-dimensional domain.
-Prescribe a force as a function of the clock. At a specified time
-add a velocity increment and continue with that same force. Fix a
-time $H$ at which we want to make the observation.
+Take a regular velocity on the three-dimensional torus and
+a prescribed force. At a specified time add a velocity increment
+and continue with the same force up to a requested time $H$.
 
 **The two questions.** Does the edited motion reach $H$? If so,
 would the unforced motion from the velocity there last forever?
@@ -50,8 +46,9 @@ readings. The difference tells us about the action still to come.
 
 We construct forced runs from kicks and estimate how a change
 of history affects the reading. We follow particles and waves,
-recover the unforced reading from forced runs and ask how soon
-a wave receiving a transfer affects the other waves.
+recover the unforced reading and study how the rows of one
+motion affect each other. Section 1.25 tests arrival with the
+force left on.
 
 §1.1 The question at a clock
 
@@ -100,6 +97,8 @@ a wave receiving a transfer affects the other waves.
 §1.23 How far can a cancellation continue?
 
 §1.24 What does a return cost?
+
+§1.25 Which products must replace what heat removes?
 
 ### 1.1. The question at a clock
 
@@ -11641,6 +11640,207 @@ rows no longer start empty.
 
 These are global coasts. For continuation, how much of the
 arithmetic at equal rates can we omit altogether?
+
+### 1.25. Which products must replace what heat removes?
+
+#### 1.25.1. An allowance on every attained interval
+
+The two products in §1.24.7 can exceed their heat predictions
+while their sum stays zero. Now take **all** ordered pairs of
+keys in the three-dimensional problem. Compare the products
+of the two lengths. These are the summands of $W_0^2$ in the
+continuation test. A pair enters even if its projected vector
+in §1.24.5 vanishes.
+
+Fix $0\le s\le H$, the initial state $u(s)=a$ and the
+prescribed projected force $g$ continuous in $H^5$ on $[0,H]$.
+Use any attained prefix $[s,b]$, $b\le H$. Write
+$$
+ x_p=|u_p|,\quad W=\sum_p x_p,\quad
+ E=\sum_p x_p^2,\quad Y=\sum_p|p|^2 x_p^2,\quad
+ X(a)=W_{-1}(a).
+$$
+Throughout, keys of length zero may be omitted. First take
+a bound independent of $b$,
+$$
+ E(b)+\int_s^b Y\le M,\qquad
+ M=\|a\|_0^2+\int_s^H\|g\|_{-1}^2 .
+$$
+Here the norm on $g$ uses the sum of **squares** in §1.1.1.
+
+Indeed the equation and the cancellation of total nonlinear
+work in §1.13.1 give
+$$
+ E'+2Y=2\operatorname{Re}\sum_p \overline{u_p}\cdot g_p
+          \le Y+\|g\|_{-1}^2 .
+$$
+One may first integrate the row equations on finite sets.
+On this attained prefix the velocity is continuous in $H^3$,
+so the Laplacian and the projected quadratic term are continuous
+in $L^2$. For the latter use the convolution bound
+$\|B(u,v)\|_0\le W_0(u)\|v\|_1$ and $W_0(v)\le(\sum_{k\ne0}|k|^{-6})^{1/2}\|v\|_3$. Thus the row
+integrals give the $L^2$ increment by equality of all
+coefficients. Differentiate its squared norm and integrate
+the inequality above.
+
+This pays for the time integral of $Y$. We still need a bound
+for the time integral of $W^2$. The cross terms in that square
+are the difficulty.
+
+#### 1.25.2. Look back one half-life of the product
+
+For a pair $p,q$ put
+$$
+ A_{pq}=x_p x_q,\qquad \lambda_{pq}=|p|^2+|q|^2 .
+$$
+This is the same decay rate as in §1.24.5. Suppress the
+indices. At $s\le t\le b$ put
+$$
+ h=\frac{\log 2}{\lambda},\qquad
+ r=\max\{s,t-h\},\qquad O(t)=e^{-\lambda(t-r)}A(r).
+$$
+Thus $O$ is what heat alone would leave of the actual earlier
+product. The run follows its given equation throughout.
+
+We claim
+$$
+ \int_s^b O(t)\,dt\le\frac{A(s)}{2\lambda}
+                           +\frac12\int_s^b A(t)\,dt .
+$$
+Until $s+h$, integrate $e^{-\lambda(t-s)}A(s)$. Even the full
+half-life costs just $A(s)/(2\lambda)$. If $b>s+h$, the rest
+is exactly $\tfrac12\int_s^{b-h}A(t)\,dt$. The intervals
+$[r,t]$ overlap. The translation by a fixed $h$ for this pair
+is what gives the factor $1/2$.
+
+Take any finite set $F$ of keys and put $W_F=\sum_{p\in F}x_p$.
+Summing the estimate gives
+$$
+ \int_s^b \sum_{p,q\in F} O_{pq}
+    \le\frac{X(a)^2}{4}+\frac12\int_s^b W_F^2 .
+$$
+Indeed $\lambda_{pq}\ge 2|p||q|$. The initial allowance
+therefore uses only the inverse-frequency sum at the start.
+
+So if we were to subtract **all** these earlier products from
+the current ones, they could account for at most half the
+integral, apart from the fixed allowance. We will even allow
+a multiplier $1\le c<2$ on the earlier products.
+
+#### 1.25.3. Omit different partners for each key
+
+Choose a fixed $R\ge0$. At every $t$, for each $p\in F$,
+omit any list $U_p(t)$ of partners satisfying
+$$
+ \sum_{q\in U_p(t)} |q|^{-2}\le R.
+$$
+The lists are finite. They can depend on the entire motion
+on this prefix. No symmetry of the choices is required.
+For $\epsilon>0$ the omitted current products cost at most
+$$
+ \sum_{p\in F} x_p\sum_{q\in U_p(t)}x_q
+   \le W_F\sqrt{RY}
+   \le \epsilon W_F^2+\frac{R}{4\epsilon}Y .
+$$
+Apply Cauchy–Schwarz to $|q|^{-1}$ and $|q|x_q$ separately
+on each list. A single $q$ may occur in every list.
+
+For example, **for each $p$** choose at most $L$ values of
+$\lambda_{pq}$ and omit every partner in $F$ with one of these
+rates. Take $R=18L$. Indeed at fixed $p$ and fixed rate the
+partners lie on a sphere of some radius $r\ge1$, if any are
+present. Choose two integer coordinates, each of magnitude
+at most $r$, and the sign of the third. There are at most
+$2(2\lfloor r\rfloor+1)^2\le18r^2$ possibilities. The weight of
+each is $1/r^2$.
+
+This allows the removal of every pair of equal lengths at once.
+It also allows the removal of all the pairs at any one proposed
+output $k$, by choosing $q=k-p$. Neither the radii nor the
+output need stay fixed as the motion proceeds.
+
+The estimate concerns the products of the lengths. Dividing
+the summed equation at an output to recover the individual
+incoming vectors would be a different operation. The example
+in §1.24.7 shows what can go wrong with that division.
+
+#### 1.25.4. One comparison for arrival
+
+Use the current list on **both** terms of each comparison. Put
+$$
+ J_F(t)=\max\left\{0,\,
+   \sum_{p\in F}\sum_{q\in F\setminus U_p(t)}
+          \big(A_{pq}(t)-cO_{pq}(t)\big)\right\}.
+$$
+Take the positive part only once, after all cancellations.
+Require the resulting function to be integrable. For any fixed
+$1\le c<2$ and $R\ge0$ the following are equivalent.
+
+* The forced motion reaches $H$.
+* There is a finite $K$ such that **on every attained prefix**
+  $[s,b]$ and **for every finite $F$**, some lists allowed
+  by §1.25.3 give $\int_s^b J_F\le K$.
+
+At arrival take empty lists. In fact $J_F\le W_F^2\le W^2$
+for every choice. By uniqueness all prefixes agree with the
+full motion there, and the integral of $W^2$ up to $H$ is finite.
+
+Conversely the retained current products are bounded in sum by
+$J_F+c\sum_{p,q\in F}O_{pq}$. We have enlarged the sum over
+earlier products to **all pairs**, even those omitted now.
+Add the bound for the omitted current products. Using
+§§1.25.1–3 gives
+$$
+ \left(1-\epsilon-\frac c2\right)\int_s^b W_F^2
+ \le K+\frac{cX(a)^2}{4}+\frac{R M}{4\epsilon}.
+$$
+Choose $\epsilon=(2-c)/4$. On this prefix let $F$ increase to
+all keys. The right side stays fixed, even though the lists
+could change with $F$. Monotone convergence gives the same
+bound for $W$. The discount $\exp(-\int_s^b W^2)$ therefore
+has one positive lower bound on every attained prefix.
+Section 1.3.16 gives arrival.
+
+The starting point and the finite horizon were arbitrary.
+There was no need to switch off the force. Whether the state
+at $H$ admits a global coast remains the other question.
+
+#### 1.25.5. Choose the rows before the omissions
+
+Suppose the forced motion misses $H$. Fix any $c$ as in
+§1.25.4. Give any budget $K>0$ and integer $L\ge0$.
+
+There is an attained prefix ending **strictly before** $H$
+and one finite $F$ on which
+$$
+ \int_s^b J_F(t)\,dt>K
+$$
+for **every** integrable choice omitting up to $L$ decay rates
+per first key and date. Even part of a class may be omitted.
+Indeed take $R=18L$ and negate the second assertion of
+§1.25.4. The prefix on which it fails cannot end at $H$.
+
+For example take $c=3/2$. After a full half-life a pair
+contributes positively only when its present magnitude
+exceeds three quarters of its earlier magnitude. Until then
+it must beat $3/2$ times the heat prediction from the start.
+The other retained pairs can still reduce the sum. In
+particular a large number of pairs, each just following heat,
+cannot produce the required integral.
+
+The factor two in the proof has a specific source. For a
+constant positive product the comparison with $c=2$ is zero
+after a full half-life and nonpositive before it. Holding a
+single wave steady by the force realizes this calculation.
+Such a motion reaches $H$. This tests the loss of the positive
+coefficient in the estimate, without settling what criterion
+might hold at equality.
+
+There is an important order of choice left to examine.
+Omitting one rate for each **first key** $p$ puts all its
+omitted partners on one sphere. Choosing one rate for each
+**output** $p+q$ gives no such sphere as $q$ varies. Can
+the latter choice remove enough to affect the test?
 
 ## 2. Freeboard
 

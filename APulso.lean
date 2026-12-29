@@ -76,6 +76,7 @@ import APulso.FourierProducts
 import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking
+import APulso.HeatExcess
 import APulso.HelpDates
 import APulso.Immediate
 import APulso.IndependentOrders

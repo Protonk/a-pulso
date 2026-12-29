@@ -2100,6 +2100,37 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.EqualDecay.cancellation
 -- The added sine and the resulting strict comparison near launch are a hand calculation.
 
+-- §1.25.1. An allowance on every attained interval
+#check APulso.Arc.energy_rate
+#check APulso.Arc.energy_balance
+#check APulso.Arc.slope_bound
+#check APulso.Arc.slope_budget
+
+-- §1.25.2. Look back one half-life of the product
+#check APulso.HeatCredit.half
+#check APulso.HeatCredit.carried
+#check APulso.HeatCredit.carried_bound
+#check APulso.HeatCredit.earlier_bound
+
+-- §1.25.3. Omit different partners for each key
+#check APulso.SparsePartners.partner_mass
+#check APulso.SparsePartners.deleted_bound
+#check APulso.SparsePartners.sphere_budget
+#check APulso.SparsePartners.rate_budget
+
+-- §1.25.4. One comparison for arrival
+#check APulso.SparsePartners.cover
+#check APulso.HeatCredit.charge
+#check APulso.HeatCredit.integrated
+#check APulso.HeatCredit.present_limit
+#check APulso.HeatCredit.Budget
+#check APulso.HeatCredit.Budget.action
+#check APulso.HeatCredit.budget_of_arrival
+#check APulso.HeatCredit.reached_iff
+
+-- §1.25.5. Choose the rows before the omissions
+#check APulso.HeatCredit.costly_of_miss
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

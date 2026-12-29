@@ -238,6 +238,13 @@ in three dimensions. At a common decay rate two nonzero products
 can cancel throughout an unforced arc. Change the second sine
 coefficient. Can they both exceed the magnitude left by heat?
 
+Section 1.25 tests arrival on the forced motion itself. Compare
+each pair of row lengths with what heat would have left of their
+product one half-life ago. Add before taking the positive part.
+How many whole decay rates can be dropped from each row's
+calculation? In §1.25.5 choose a single finite set of keys before
+any of the omissions.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -453,6 +460,8 @@ claims with their formal statements still requires reading both.
 | §1.24.3–4 Uniformity of the count | [Backward uniqueness](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) | Compactness at a fixed row, the moving-row construction and the uniform action estimate are proved in the text. |
 | §1.24.5–6 Two rates | [Ordered products](../APulso/FourierProducts.lean) | `two_rates_square` stays valid at equality. Only `separate` requires a gap. The correction uses the full forced arc. |
 | §1.24.6–7 A persistent cancellation | [Odd data](../APulso/EqualDecay.lean) | `cancellation` uses the two nonzero terms at the central output on an actual attained arc. The added sine is a separate hand calculation. |
+| §1.25.1–2 The earlier products | [Forced slope](../APulso/ForcedSlope.lean) · [One delay](../APulso/HeatCredit.lean) · [All ordered pairs](../APulso/PairCarry.lean) | The initial allowance uses the inverse-frequency mass. Each delay stays fixed for one pair. |
+| §1.25.3–5 Omit whole rates | [Sparse partners](../APulso/SparsePartners.lean) · [Arrival](../APulso/HeatExcess.lean) | The lists may depend on the finite set and on the whole attained prefix. A single bound must work for all sets and prefixes. The constant test one keeps a subsequent global coast separate. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
