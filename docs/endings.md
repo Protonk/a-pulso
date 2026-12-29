@@ -125,6 +125,14 @@ $$
 The derivative term matters. It accounts for the variation of the
 coefficient already used in the preceding row.
 
+[Section 1.23](../paper/A-PULSO.md#123-how-far-can-a-cancellation-continue)
+uses this recurrence at base $n=0$. Its polynomial at row $k+1$
+is $P_k$ here with that base. On a line where the source cancels,
+successive vanishing derivatives at a single row force the
+successive predicted values at the same point. The input $h$
+below remains in the equation, so that argument alone does
+not give the conclusion about these pulses.
+
 Extend the correction by zero to negative dates, since $s>0$.
 Exclude the right-isolated zeros of the $z_j$ and of all functions
 $z_{n+k+1}-P_k(\rho)z_n$ for all $n,k$. This is a countable

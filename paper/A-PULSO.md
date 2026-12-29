@@ -97,6 +97,8 @@ a wave receiving a transfer affects the other waves.
 
 §1.22 What does a difference need from the agreement?
 
+§1.23 How far can a cancellation continue?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -10720,6 +10722,580 @@ At level zero the two translates agree throughout either run.
 It is just there that we changed the sign. In the first
 multiplication $-2d\cos y\,\partial_x(m\cos x)$ the sign
 already enters the calculation of a row on which they differ.
+
+### 1.23. How far can a cancellation continue?
+
+#### 1.23.1. What comes after the two equal rows?
+
+On the line of §1.22.2 take $d=1/4$ and
+$$
+ (a_0,a_1,a_2,a_3,a_4)=(1,0,1,-16,B).
+$$
+With zero input the two ones cancel in $a'_1$. The $-16$ cancels the second
+derivative by §1.22.5. What must $B$ be to cancel the third?
+
+We have $a'_0=a'_2=-1$ and
+$a'_3=160+(1-B)/4$. Since $a'_1=a''_1=0$, we get
+$$
+ \begin{aligned}
+ a''_0&=1,\\
+ a''_2&=5-4-\tfrac14\big(160+(1-B)/4\big),\\
+ a'''_1&=\tfrac14(a''_0-a''_2)=\frac{641-B}{64}.
+ \end{aligned}
+$$
+The $-4$ comes from differentiating $d$. We need $641$.
+Take $B=640$ and the first row starts positive. Take $B=642$
+and it starts negative. At $641$ the next row has a say.
+
+**Can we go on?** We can cancel any finite number of orders,
+even inside a motion. But on a fixed bounded line, cancellation
+to all orders at **one** positive row forces the **whole** line
+to vanish there. This holds at every point with some interval
+of the equations remaining to the right.
+
+Keep $d>0$, $d'=-d$, $q_j=1+j^2$. We may equally take the
+difference of two lines with the same shear and the same input.
+Subtract the equations first. The input disappears even if it
+has no derivatives. Write $z_j=(-1)^j a_j$. In either case
+$$
+ z'_0=-z_0+2dz_1,\qquad
+ z'_j=-q_jz_j+d(z_{j+1}-z_{j-1})\quad(j\ge1).
+$$
+Each further differentiation uses only finitely many neighbors,
+so the derivatives of every order exist and are continuous,
+from the right at a start. Count the value as order zero.
+
+#### 1.23.2. Each derivative fixes one more row
+
+Suppose the first $m$ orders of $z_1$ vanish at a point.
+Which values elsewhere on the line does this require?
+
+Put $\rho=1/d$. As $d'=-d$, we have $\rho'=\rho$. Form
+polynomials in $\rho$ by
+$$
+ P_0=1,\quad P_1=0,\qquad
+ P_{j+1}=P_{j-1}+\rho(\rho\partial_\rho+j^2)P_j\quad(j\ge1).
+$$
+The first three new values are $1,4\rho,1+40\rho^2$.
+At $\rho=4$ they give $1,16,641$ in the new signs.
+
+All $P_j$ from $P_2$ on are positive for $\rho>0$ by
+nonnegativity of their coefficients and the recurrence.
+For $j\ge2$ each ratio $r_j=P_{j+1}/P_j$ has a finite continued
+fraction. Read backwards from $j$ to $2$ in
+$$
+ r_2=4\rho,\qquad
+ r_j=\rho\left(j^2+\rho\frac{\partial_\rho P_j}{P_j}\right)
+            +\frac1{r_{j-1}}\quad(j\ge3).
+$$
+In particular $r_3=10\rho+1/(4\rho)$. Holding the previous
+coefficient fixed while differentiating would give $9\rho$
+in place of $10\rho$. The product $r_2\cdots r_m$ gives
+$P_{m+1}$ for $m\ge2$.
+
+Put $e_j=z_j-P_j z_0$ along the motion. We have $e_0=0$,
+$e_1=z_1$. Substitute in §1.23.1. The recurrence cancels the
+coefficient of $z_0$ exactly, leaving
+$$
+ e'_j=-q_j e_j+d(e_{j+1}-e_{j-1})-2dP_j e_1 .
+$$
+In particular the center need not be following heat decay
+on any interval. The last term keeps its actual change.
+
+For every $k\ge0$ we get
+$$
+ z_1^{(k)}=d^k e_{k+1}+\sum_{j=1}^k C_{kj}e_j
+$$
+with smooth coefficients. Indeed this starts with $e_1$.
+When we differentiate, only $d^k e'_{k+1}$ reaches $e_{k+2}$
+and its coefficient there is $d^{k+1}$.
+
+Now read the equations in order at the point. Since $d^k\ne0$,
+$$
+ \begin{aligned}
+ z_1^{(k)}=0\ (0\le k<m)
+ &\quad\Longleftrightarrow\quad z_j=P_jz_0\ (0\le j\le m),\\
+ \text{in which case}\qquad z_1^{(m)}
+ &=d^m(z_{m+1}-P_{m+1}z_0).
+ \end{aligned}
+$$
+The sign of the first nonzero derivative persists on a short
+interval to the right. Integrate back down through the zero
+orders. The row itself takes that sign throughout the interval.
+For $a_1$ reverse it.
+
+#### 1.23.3. How large are the required values?
+
+We can estimate every $P_j$ by just its highest power. Put
+$$
+ F_k=P_{k+2},\qquad L_k=\frac{k!(k+3)!}{6},\qquad
+ \lambda_k=(k+1)(k+4).
+$$
+For all $k\ge0$ and $\rho>0$,
+$$
+ L_k\rho^k\ \le\ F_k\ \le\
+ L_k\rho^k\exp\!\left(\frac{5}{144\rho^2}\right).
+$$
+
+Indeed $F_0=1$, $F_1=4\rho$. By §1.23.2 all coefficients
+are nonnegative. On going from degree $k$ to degree $k+1$,
+the leading coefficient picks up the factor
+$k+(k+2)^2=\lambda_k$. This gives $L_k$ and the lower bound.
+
+For the upper bound, $\rho\partial_\rho F_k\le kF_k$ term by
+term. Divide by the leading monomial, writing $U_k=F_k/(L_k\rho^k)$.
+Then $U_0=U_1=1$ and
+$$
+ U_{k+2}\le U_{k+1}+\frac{U_k}{\rho^2\lambda_k\lambda_{k+1}} .
+$$
+Thus the larger of two successive ratios grows by a factor
+at most $1+1/(\rho^2\lambda_k\lambda_{k+1})$. Use $1+x\le e^x$
+and subtract successive terms of
+$$
+ K_k=\frac{2k+5}{6(k+1)(k+2)(k+3)(k+4)},\qquad
+ K_k-K_{k+1}=\frac1{\lambda_k\lambda_{k+1}} .
+$$
+This gives the stated factor since $K_0=5/144$.
+
+**One bounded line.** Suppose $z_1$ vanishes to every order.
+Then $z_j=P_j z_0$ for all $j$. Even just boundedness of these
+values at the point forces $z_0=0$, hence every $z_j=0$.
+Conversely, zero values throughout the line give all the zero
+orders. On any other bounded line a first order survives.
+In particular zeros of $z_1$ accumulating from the right
+force the whole line to be zero at the point by §1.23.2.
+We used no power series for the motion.
+
+#### 1.23.4. Which rates still fit?
+
+Keep $z_0=A$ and prescribe $m$ vanishing orders of $z_1$.
+Allow at most $M\ge0$ in absolute value on each row through
+$m+1$ at the point. We first need
+$$
+ P_j|A|\le M\quad(0\le j\le m).
+$$
+For $m\ge2$ and $\rho\ge4$ it suffices to test $j=m$.
+Indeed $P_2=P_0=1$ and the recurrence increases the values
+from $P_2$ on.
+
+Provided these tests pass, the **whole interval** of possible
+$R=z_1^{(m)}$ is given by
+$$
+ |R+d^mP_{m+1}A|\le d^m M.
+$$
+To see this, let $B=z_{m+1}$ vary from $-M$ to $M$ in
+$R=d^m(B-P_{m+1}A)$. The nearest allowed $B$ to $P_{m+1}A$
+gives
+$$
+ \min |R|=d^m\max(0,P_{m+1}|A|-M).
+$$
+
+For example take $A=M=1$, $d=1/4$. Two orders fit. The
+third would need $z_3=16$. At best $z_3=1$ and the second
+derivative of $a_1$ is still $15/16$.
+
+**Are these actual motions?** Take $d(t)=e^{-t}/4$ and any
+$0\le t<H$. Prescribe the indicated values through $m+1$
+at $t$, reversing the signs on odd rows. At zero use the
+polynomial itself. At positive $t$ use §1.22.6 with $J=m+1$.
+Thus every rate in the interval occurs on an unforced motion
+going on past the point. No bound was imposed on earlier
+values or on higher rows there.
+
+With the cap removed and $A$ fixed, every real $R$ is possible.
+In particular the order of the first nonzero derivative can
+be arbitrarily large as we vary the motion.
+
+#### 1.23.5. Subtracting nearly equal terms
+
+How much does the next derivative change if the entries in the
+subtraction change? Keep $m$ and $d$ fixed. Write
+$$
+ P=P_{m+1},\qquad R=d^m(B-PA).
+$$
+Increasing $B$ by one changes $R$ by $d^m$. Increasing $A$ by
+one changes $R$ by $-d^mP$, provided we also reset each
+$z_j$ through row $m$ to $P_j$ times the new $A$. Otherwise
+an earlier order can already have changed.
+
+For $m\ge1$ the magnitude of this second multiplier satisfies
+$$
+ d\,\frac{(m-1)!(m+2)!}{6}\le d^mP\le
+ d\,\frac{(m-1)!(m+2)!}{6}\exp(5d^2/144)
+$$
+by §1.23.3. Multiplication by $d^m$ cancels all $m-1$ powers
+of the reciprocal shear. Both factorials remain.
+
+Now take $\epsilon\ge0$. Allow independent changes of size at
+most $\epsilon|A|$ and $\epsilon|B|$ in $A$ and $B$, maintaining
+the earlier cancellations as above. The triangle inequality
+gives
+$$
+ \max|\Delta R|=d^m\epsilon(|B|+P|A|).
+$$
+For equality subtract $\epsilon|A|$ from $A$ and add
+$\epsilon|B|$ to $B$. Use either set of data to start
+a motion from polynomial data at any $d>0$ by §1.22.1. For the shear in
+§1.23.4 we can also make both comparisons at an interior point.
+When $R\ne0$ we get
+$$
+ \max\frac{|\Delta R|}{|R|}
+    =\epsilon\,\frac{|B|+P|A|}{|B-PA|}.
+$$
+
+For instance, in §1.23.1 take $B=640$. Increasing just $B$ by
+one changes $a_1'''$ by $-1/64$. This removes the entire third
+derivative. For changes in both entries the relative multiplier
+is $1281$.
+
+Even at fixed order, with $PA\ne0$, this ratio for positive
+$\epsilon$ is unbounded as $B$ approaches $PA$. At equality
+there is no relative change to compute. The absolute formula
+still holds, and the question about the first surviving order
+moves out one more row.
+
+#### 1.23.6. Start at any positive row
+
+Keep $n\ge1$ fixed. Give the values $z_0,\ldots,z_{n-1}$ at
+the point. How many orders can vanish at $z_n$?
+
+In expressions linear in those lower rows, let $\partial$
+differentiate $d$ by $-d$ and the lower rows by §1.23.1
+with $z_n$ replaced by zero. Compute
+$$
+ p_{n-1}=z_{n-1},\quad p_n=0,\qquad
+ p_{j+1}=p_{j-1}+\rho(\partial+q_j)p_j\quad(j\ge n).
+$$
+Thus $p_{n+1}=z_{n-1}$, and for $n\ge2$,
+$$
+ p_{n+2}=4n\rho z_{n-1}-z_{n-2}.
+$$
+The two terms can cancel. At $n=1$ the predictions are
+just $p_j=P_j z_0$.
+
+**Why may we put a zero in the calculation?** Along the actual
+motion $p'_j-\partial p_j$ is a smooth multiple of $z_n$.
+Only the last lower equation has changed, by $dz_n$ for
+$n>1$ and $2dz_1$ for $n=1$. Put $e_j=z_j-p_j$ for
+$j\ge n-1$. Then $e_{n-1}=0$, $e_n=z_n$ and
+$$
+ e'_j=-q_j e_j+d(e_{j+1}-e_{j-1})-(p'_j-\partial p_j)
+ \quad(j\ge n).
+$$
+The induction of §1.23.2 still applies. At the point
+$$
+ \begin{aligned}
+ z_n^{(i)}=0\ (0\le i<m)&\quad\Longleftrightarrow\quad
+ z_j=p_j\ (n\le j<n+m),\\
+ \text{in which case}\qquad z_n^{(m)}&=d^m(z_{n+m}-p_{n+m}).
+ \end{aligned}
+$$
+For any finite $m$ and any real $R$, prescribe these values
+and set $z_{n+m}=p_{n+m}+R/d^m$. The construction of §1.22.6
+as used in §1.23.4 gives an actual motion with the given lower values,
+all $m$ cancellations and next derivative $R$. Either sign
+can follow, even with every lower value held fixed.
+
+#### 1.23.7. Can the lower rows keep cancelling?
+
+At the first row we had a single multiple of $z_0$ to estimate.
+At a higher row even a very large multiplier can be undone by
+another term in the same sum. We will bound the largest of a
+fixed number of consecutive predictions from below. The number
+may depend on $n$ and $d$. It will be independent of how far
+out we go and of all the lower values.
+
+Put $h=d^2$, $y_i=z_i/(-d)^i$ for $0\le i<n$,
+$Y=(y_0,\ldots,y_{n-1})^\top$, and $\mu_i=q_i-i=1+i(i-1)$.
+The rule $\partial$ of §1.23.6 now reads $\partial Y=B(h)Y$,
+where, setting $y_n=0$,
+$$
+ (BY)_0=-y_0-2hy_1,\qquad
+ (BY)_i=-\mu_i y_i+y_{i-1}-hy_{i+1}\quad(1\le i<n).
+$$
+For a polynomial row $G$ in $h$ put
+$$
+ D=-2h\partial_h,\qquad \mathcal L G=DG+GB .
+$$
+Then $\partial(GY)=(\mathcal L G)Y$.
+
+For this $n$ use the factors
+$$
+ \begin{aligned}
+ \lambda_k&=q_{n+1+k}-q_{n-1}+k
+ =(k+1)(k+4)+2(n-1)(k+2),\\
+ A_0&=1,\qquad A_{k+1}=\lambda_k A_k.
+ \end{aligned}
+$$
+We have $A_k\ge k!(k+3)!/6$. Take this growth out of the
+predictions by writing
+$$
+ p_{n+1+k}=(-1)^{n-1}A_k d^{n-1-k}G_k(h)Y .
+$$
+Thus $G_0$ picks out the last entry of $Y$. Substituting in
+§1.23.6 gives
+$$
+ G_{k+1}=G_k+
+ \frac{\mathcal L G_k+\mu_{n-1}G_k}{\lambda_k}
+ +\frac{hG_{k-1}}{\lambda_k\lambda_{k-1}},
+$$
+omitting the last term at $k=0$. Indeed differentiating the
+power of $d$ contributes $k-n+1$, and
+$q_{n+1+k}+k-n+1=\lambda_k+\mu_{n-1}$.
+
+#### 1.23.8. A bound independent of the distance
+
+For $R>0$ write
+$$
+ \|F\|_R=\sum_i |f_i|R^i,\qquad F(h)=\sum_i f_i h^i .
+$$
+Sum over the entries for a row or matrix. The triangle inequality
+applied to coefficients gives $\|FU\|_R\le\|F\|_R\|U\|_R$
+for any compatible product.
+
+For each $R$ the numbers $\|G_k\|_R$ are bounded independently
+of $k$. To see this, the recurrence of §1.23.7 first gives
+$\deg G_k\le k$. Combine the terms $G_k+DG_k/\lambda_k$.
+The coefficient of degree $i$ is multiplied by
+$$
+ 1-\frac{2i}{\lambda_k},
+$$
+which lies between zero and one for $0\le i\le k$.
+With $C_R=\|\mu_{n-1}I+B\|_R$, the larger of two successive
+bounds therefore increases by a factor at most
+$$
+ 1+\frac{C_R}{\lambda_k}+\frac{R}{\lambda_k\lambda_{k-1}} .
+$$
+Again omit the last term at zero. The product stays bounded
+by the exponential of the sum of the increments, since
+$\lambda_k\ge(k+1)(k+2)$.
+
+Now $2i\le2^i$ gives $\|DF\|_R\le\|F\|_{2R}$. Thus for
+each fixed $s$, the rows $\mathcal L^s G_k$ are also bounded
+in this norm for every $R$, uniformly in $k$. Each application
+uses the preceding bound at radii $R$ and $2R$.
+
+Make a square matrix $W_k$ with successive rows
+$$
+ G_k,\ \mathcal L G_k,\ \ldots,\ \mathcal L^{n-1}G_k .
+$$
+Its determinant $\Phi_k$ is a polynomial. Expanding by
+permutations gives a bound on $\|\Phi_k\|_R$ independent of
+$k$. How much of this polynomial can disappear at the actual
+value of $h$?
+
+#### 1.23.9. The determinant at zero
+
+First compute the constant term. At $h=0$ every $DF$ vanishes,
+so with $B_0=B(0)$ the rows of $W_k(0)$ are
+$$
+ G_k(0)B_0^i,\qquad 0\le i<n .
+$$
+Here $B_0$ has diagonal $-\mu_i$, ones immediately below it
+and zeros elsewhere. Starting with the last coordinate row
+$G_0$, multiplication by $B_0$ extends the row one place to
+the left, putting a one in the new place. Reverse the columns
+of $W_0(0)$ to obtain a lower triangular matrix with ones on
+its diagonal.
+
+For the next step the recurrence of §1.23.7 says
+$$
+ G_{k+1}(0)=G_k(0)T_k,\qquad
+ T_k=I+\frac{\mu_{n-1}I+B_0}{\lambda_k}.
+$$
+Since $T_k$ commutes with $B_0$, it multiplies **every** row
+on the right. As $\mu_0=\mu_1=1$ and the rates increase
+thereafter, each diagonal entry of $T_k$ is at least one.
+Consequently
+$$
+ |\Phi_k(0)|=\prod_{j=0}^{k-1}\prod_{i=0}^{n-1}
+ \left(1+\frac{\mu_{n-1}-\mu_i}{\lambda_j}\right)\ge1 .
+$$
+The repeated rate causes no loss.
+
+**Back to the given shear.** Fix $x=d^2>0$ and take
+$M\ge\|\Phi_k\|_{3x}$ for all $k$ by §1.23.8.
+Write $\Phi_k(x+v)=\sum_i b_i v^i$. Expanding each power
+of $x+v$ gives $\sum_i|b_i|(2x)^i\le M$. Choose $r$ with
+$2^{r+1}\ge2M$. At $v=-x$ the terms above $r$ contribute
+at most $M/2^{r+1}\le1/2$ in absolute value. Thus
+$$
+ \sum_{i=0}^r \frac{x^i}{i!}|\Phi_k^{(i)}(x)|\ge\tfrac12
+ \qquad\text{for every }k .
+$$
+We evaluated polynomials at zero. The shear on the motion
+has stayed positive throughout.
+
+#### 1.23.10. Which rows can cancel together?
+
+Set $\ell=n-1+r$ with $r$ as in §1.23.9. For some $c>0$
+depending only on $n,x$, we claim
+$$
+ \max_{0\le i\le\ell}|(\mathcal L^iG_k)(x)Y|
+       \ \ge\ c\|Y\|_\infty
+$$
+for every $k$ and every column $Y$.
+
+First, $h^i F^{(i)}$ is a fixed linear combination of
+$F,DF,\ldots,D^iF$. To go to the next order apply
+$-D/2-i$. So §1.23.9 bounds the largest of
+$|D^i\Phi_k(x)|$, $0\le i\le r$, away from zero uniformly
+in $k$.
+
+For a matrix $U$ of polynomial rows $R_j$, let $U[j:S]$
+replace row $j$ by $S$. Then
+$$
+ D\det U=\sum_j\det U[j:\mathcal L R_j]
+                  -(\operatorname{tr} B)\det U .
+$$
+Indeed the product rule gives the sum with $DR_j$.
+The extra terms with $R_j B$ add up to the coefficient of
+$v$ in $\det(U(I+vB))=\det U\det(I+vB)$.
+
+Apply this identity repeatedly to $W_k$. Each $D^i\Phi_k$,
+$i\le r$, is a sum of determinants with polynomial multipliers
+independent of $k$. Differentiating a multiplier only changes
+that multiplier. Each row in a determinant has the form
+$\mathcal L^jG_k$ with $j\le n-1+i$. Thus at $x$ at least
+one of these finitely many determinants has magnitude bounded
+below by a positive constant independent of $k$.
+
+Its entries are bounded by §1.23.8. Its cofactors are therefore
+bounded too. Divide the adjugate by the determinant. The inverse
+has bounded entries, so the products of these rows with $Y$
+give the claimed bound. The choice of rows may change with $k$.
+
+#### 1.23.11. A large value among neighboring predictions
+
+We need the predictions themselves. The derivatives in
+§1.23.10 were operations on polynomial rows. We can replace
+them all by neighboring rows in the same calculation. Rearrange §1.23.7 as
+$$
+ \mathcal L G_j=\lambda_j G_{j+1}-(\lambda_j+\mu_{n-1})G_j
+                    -\frac{h}{\lambda_{j-1}}G_{j-1}
+ \qquad(j\ge1).
+$$
+Take $k\ge\ell$. After $i\le\ell$ applications,
+$\mathcal L^iG_k$ is a combination of $G_{k+u}$, $|u|\le i$.
+The multipliers are polynomials of degree at most $i$. Each
+coefficient has magnitude at most $C_i(k+1)^{2i}$ for constants
+depending only on $n,i$.
+
+Indeed start with multiplier one. At each step use
+$\mathcal L(fG)=(Df)G+f\mathcal L G$. On the multipliers
+$D$ costs at most $2i$ at step $i$. The displayed formula
+moves at most one place, increases degree by at most one and
+costs at most a constant times $(k+1)^2$ since $|j-k|\le i$.
+This proves the coefficient bound by induction.
+
+Evaluate at $x$ and multiply by $Y$. By §1.23.10 we now get,
+for some $c'>0$ depending only on $n,d$,
+$$
+ \max_{|u|\le\ell}|G_{k+u}(x)Y|
+      \ge\frac{c'\|Y\|_\infty}{(k+1)^{2\ell}} .
+$$
+Restore the factors from §1.23.7. Since $A_{k+u}\ge A_{k-\ell}$
+and $\min_{|u|\le\ell}\rho^u>0$, for another such constant
+$c''>0$,
+$$
+ \max_{|u|\le\ell}|p_{n+1+k+u}|
+ \ \ge\ c''\|Y\|_\infty\,\frac{A_{k-\ell}\rho^k}{(k+1)^{2\ell}} .
+$$
+For $Y\ne0$ this grows without bound by the factorial estimate.
+All these predictions must be actual values if $m\ge k+\ell+2$
+orders vanish. A cap on the rows and fixed nonzero lower data
+therefore put a finite limit on $m$. If $Y=0$, every prediction
+is zero and the distance to the first nonzero row at or above
+$n$ gives the order exactly. Only the zero line can cancel
+every order.
+
+#### 1.23.12. Can reversals accumulate?
+
+Take one of the lines of §1.23.1 on a compact interval $[s,T]$,
+$s<T$, with continuous values up to both ends. Assume the rows are bounded together there, as they are
+for our motions. If the line is nonzero anywhere, **each fixed
+positive row has only finitely many zeros**, counting multiplicity.
+
+First suppose the whole line vanishes at $t>s$. Apply the
+calculation of §1.22.6 on $[s,t]$ for arbitrarily large $J$.
+Put $\lambda=(q_J+q_{J+1})/2$ and
+$$
+ M_J=\sup_{j\ge0,\ s\le v\le t}e^{\lambda(v-s)}|z_j(v)|.
+$$
+Write $C$ for a bound on all starting values and $D_*$ for
+a bound on $d$. The gap from $\lambda$ to every $q_j$ is
+at least $g=J+1/2$. Integrate the weighted equations backwards
+for $j\le J$ and forwards for $j>J$. The low rows have zero
+terminal value. The high rows can contribute as much as $C$
+from the start. At distance $w$ from the respective end the
+weighted magnitude is at most
+$$
+ e^{-gw}C+(1-e^{-gw})\frac{2D_*}{g}M_J .
+$$
+Take $g\ge4D_*$. Then $M_J\le\max(C,M_J/2)$ and hence
+$M_J\le C$. At any $v>s$ in this interval,
+$|z_j(v)|\le Ce^{-\lambda(v-s)}$. Let $J$ increase and then
+use continuity at $s$. The whole earlier line was zero.
+Forward uniqueness from a zero line follows from §1.7.6.
+
+Consequently the line is nonzero at every point. At any zero
+of $z_n$, §1.23.11 gives a finite first nonzero derivative.
+At $T$ use derivatives from the left. Indeed the row equations
+extend continuously to $T$, and integration up to $T$ gives
+the same successive derivative formulas from that side.
+
+An order $m$ zero is isolated. Integrate the derivative of
+constant strict sign down through the $m$ orders on each
+available side. Each integration reverses the sign on the
+left and preserves it on the right. An interior zero changes
+sign exactly for odd $m$. Infinitely many zeros would have
+an accumulation point on $[s,T]$, itself a zero by continuity.
+
+#### 1.23.13. How many turns fit in a short interval?
+
+Fix $n\ge1$, $0\le t<H$ and all values strictly below $n$
+at $t$. Take $d(v)=e^{-v}/4$. Choose any $m\ge1$ and
+$0<\delta<H-t$. There are an unforced motion and a point
+$b\in(t,t+\delta)$ with **exactly** $m$ simple reversals of
+$z_n$ in $(t,b)$. We can also prescribe the first surviving
+order $k\ge0$ at $t$ and its sign $\sigma$.
+
+Start with $k+m$ orders zero and derivative of order $k+m$
+of sign $(-1)^m\sigma$ by §1.23.6. Choose $b$ so close to
+$t$ that this derivative has that strict sign on $[t,b]$.
+The row takes that sign at $b$. Keep this first signed value.
+
+Now add a small positive multiple of a line with all lower
+values zero at $t$ and first surviving derivative of order
+$k+m-1$ there, of the opposite sign. Both lines have the same
+shear. Add only their vertical parts. This gives another motion
+because the vertical equation is linear for this shear.
+
+Preserve the sign at $b$ and the strict sign of the derivative
+of order $k+m$ throughout $[t,b]$. This is possible by continuity
+on the compact interval. The first surviving order at $t$ is now
+$k+m-1$. Take a value of the opposite sign to the one at $b$
+strictly between $t$ and $b$.
+
+Continue down to order $k$, each time choosing the opposite sign
+to the earliest value kept so far. Preserve all the signs already
+obtained and the strict inequality for the highest derivative.
+At each step §1.23.6 supplies the added line with zero lower
+values. Take the new signed value strictly after $t$ and before
+all the others.
+
+The $m+1$ alternating signs give at least $m$ interior zeros.
+Counting also $k$ orders at $t$ gives $k+m$. An additional
+zero or a multiple interior zero would force a zero of the
+derivative of order $k+m$ by repeated Rolle. Thus all $m$
+turns are simple. The construction uses starting data through
+row $n+k+m$. No later perturbation needs a higher starting row.
+
+The two motions in a subtraction may have a common input
+throughout the argument of §1.23.12. If a term remains after
+subtraction, it can change the conclusion. In §1.22.9 one
+forced solution has nonzero vertical rows only at levels zero
+and one throughout a whole interval.
 
 ## 2. Freeboard
 

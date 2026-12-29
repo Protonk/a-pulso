@@ -212,6 +212,22 @@ in §1.21.6 is still open. In §§1.22.8–9 compare a shared cosine
 with a shared sign. The [earlier pulse experiments](../docs/endings.md)
 use the opposite rotation on odd rows.
 
+In §1.23 leave $a_3=-16$ in place. Try $640$,
+$641$ and $642$ at $a_4$ and compute the third derivative of
+$a_1$. The ratios of the values needed to keep cancelling are
+finite continued fractions. The product grows like two factorials
+times a power of the reciprocal shear. The relative error in the
+last subtraction has its own formula in §1.23.5.
+
+For a higher target row, several lower values can cancel one
+another. Sections 1.23.7–11 show why a bounded line still has
+to give way at a finite order unless every row is zero. Compare
+the quantifiers in §§1.23.12–13. Keep one motion fixed, then
+keep only the lower values at one point fixed. In both cases
+the result applies to a difference of lines with common shear
+and common vertical input. An input left in the equation can
+change the answer.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -418,6 +434,11 @@ claims with their formal statements still requires reading both.
 | §1.22.7 Two rates | [Subtraction](../APulso/AgreementComparison.lean) · [Bounds](../APulso/AgreementPrice.lean) | Apply `Rows.prices` after `Rows.sub`. The second bound works without an end condition. Only the difference needs two derivatives. |
 | §1.22.8 Every later date | [Positivity](../APulso/AgreementCone.lean) · [Coasts](../APulso/AgreementCoast.lean) | `all_odd` compares two unforced arcs. The interval of strict positivity excludes the starting point and includes the far endpoint. |
 | §1.22.9 A common sign | [Sign](../APulso/AgreementSign.lean) · [Forced arcs](../APulso/AgreementForced.lean) · [Full support](../APulso/AgreementSupport.lean) | `forced_pair` realizes both motions with one input. `same_magnitudes` checks every initial key. `six_and_infinite` takes the difference of each motion from its own translate. |
+| §1.23.1–2 Each order fixes a row | [Polynomials](../APulso/Cancellation.lean) · [Fractions](../APulso/CancellationFraction.lean) · [Right derivatives](../APulso/CancellationRate.lean) · [Cancellations](../APulso/CancellationOrder.lean) · [Signs](../APulso/CancellationSign.lean) | After `Rows.sub`, reverse the odd signs. In `ratio j` the denominator is the polynomial at row $j+2$. Count order zero in `Rows.delay_iff` and use `Rows.delay_rate` for the next order. |
+| §1.23.3–5 The cost at row one | [Leading term](../APulso/CancellationCost.lean) · [Upper bound](../APulso/CancellationBound.lean) · [Bounded line](../APulso/CancellationFinite.lean) · [Cap](../APulso/CancellationBudget.lean) · [Subtraction](../APulso/CancellationCondition.lean) | `OddPair.growth` at base zero supplies both bounds. `Rows.flat_iff` needs only a bound at the point. `coast_rate_iff` caps a finite prefix. `coast_change` keeps the earlier orders zero as both inputs vary. |
+| §1.23.6 Any positive row | [Predictions](../APulso/CancellationRows.lean) · [Realization](../APulso/CancellationCoast.lean) · [Inside a motion](../APulso/CancellationInside.lean) | `Rows.predict_iff` and `Rows.predict_rate` use target $n+1$ in Lean. `coast_departure` fixes the lower rows at the point and uses initial shear $1/4$. The cutoff applies at the start. |
+| §1.23.7–11 Consecutive predictions | [Constant term](../APulso/CancellationDiagonal.lean) · [Taylor coefficients](../APulso/CancellationTaylor.lean) | `Diagonal.det_lower` and `taylor_floor_of_radius` check two inputs. The polynomial recurrence, uniform estimates, differentiated determinants and resulting lower bound for arbitrary positive rows are hand proofs. |
+| §1.23.12–13 Reversals | [Gap](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) · [Alternating values](../APulso/CancellationTurns.lean) | `Rows.backward_unique` allows any bounded common shear. `coast_turns` prescribes the order, sign and $m+1$ alternating samples for the decaying shear. The compact zero count and the exact number of simple reversals by Rolle are hand arguments. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

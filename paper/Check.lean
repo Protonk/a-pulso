@@ -1949,6 +1949,103 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Agreement.six_card
 #check APulso.Agreement.six_and_infinite
 
+-- §1.23.1. What comes after the two equal rows?
+-- The common input cancels. The remaining equations have d(t) = exp(-t)/4.
+#check APulso.Agreement.Rows.sub
+#check APulso.Agreement.jet
+#check APulso.Agreement.reversed
+
+-- §1.23.2. Each derivative fixes one more row
+#check APulso.Agreement.delay_next
+#check APulso.Agreement.delay_law
+#check APulso.Agreement.delay_pos
+#check APulso.Agreement.ratio_zero
+#check APulso.Agreement.ratio_next
+#check APulso.Agreement.ratio_product
+#check APulso.Agreement.Triangular.leading
+#check APulso.Agreement.Triangular.iff_zero
+#check APulso.Agreement.Rows.delay_jet
+#check APulso.Agreement.Rows.delay_jet_cont
+#check APulso.Agreement.Rows.delay_iff
+#check APulso.Agreement.Rows.delay_rate
+#check APulso.Agreement.Rows.delay_exact
+#check APulso.Agreement.right_sign
+
+-- §1.23.3. How large are the required values?
+#check APulso.OddPair.leading_zero
+#check APulso.OddPair.growth
+#check APulso.Agreement.delay_unbounded
+#check APulso.Agreement.Rows.flat_iff
+#check APulso.Agreement.Rows.first_sign
+#check APulso.Agreement.Rows.zero_of_returns
+
+-- §1.23.4. Which rates still fit?
+#check APulso.Agreement.OnCoast
+#check APulso.Agreement.prescribe_reversed
+#check APulso.Agreement.coast_delay
+#check APulso.Agreement.delay_cap_iff
+#check APulso.Agreement.Rows.delay_floor
+#check APulso.Agreement.coast_rate_iff
+#check APulso.Agreement.coast_minimum
+
+-- §1.23.5. Subtracting nearly equal terms
+#check APulso.Agreement.central_factor
+#check APulso.Agreement.response_change
+#check APulso.Agreement.coast_change
+#check APulso.Agreement.relative_change
+
+-- §1.23.6. Start at any positive row
+-- In these declarations the target row is n+1. The lower values are indexed from 0 to n.
+#check APulso.Agreement.prediction_congr
+#check APulso.Agreement.prediction_first
+#check APulso.Agreement.prediction_three
+#check APulso.Agreement.Rows.predict_jet
+#check APulso.Agreement.Rows.predict_jet_cont
+#check APulso.Agreement.Rows.predict_iff
+#check APulso.Agreement.Rows.predict_rate
+#check APulso.Agreement.Rows.predict_exact
+#check APulso.Agreement.coast_predict
+#check APulso.Agreement.coast_departure
+
+-- §1.23.7. Can the lower rows keep cancelling?
+-- The rescaling and the recurrence for polynomial rows are worked out in the text.
+#check APulso.Agreement.Diagonal.μ_eq_rate_sub
+#check APulso.Agreement.Diagonal.leadingFactor_eq
+#check APulso.OddPair.leading_pos
+
+-- §1.23.8. A bound independent of the distance
+-- The coefficient estimates here are for scalar polynomials.
+#check APulso.Agreement.coefficientMass_add
+#check APulso.Agreement.coefficientMass_mul
+#check APulso.Agreement.coefficientMass_prod
+#check APulso.Agreement.coefficientMass_taylor
+
+-- §1.23.9. The determinant at zero
+-- The constant term determinant and the finite Taylor bound are separate lemmas.
+#check APulso.Agreement.Diagonal.G_succ
+#check APulso.Agreement.Diagonal.stack_succ
+#check APulso.Agreement.Diagonal.det_formula
+#check APulso.Agreement.Diagonal.det_lower
+#check APulso.Agreement.taylor_floor_of_radius
+
+-- §1.23.10. Which rows can cancel together?
+-- The passage to minors of the differentiated rows is a hand argument.
+
+-- §1.23.11. A large value among neighboring predictions
+-- The neighboring lower bound for general n is proved in the text. See §1.23.3 for n = 1.
+
+-- §1.23.12. Can reversals accumulate?
+-- The gap estimate holds for bounded shear. The compact zero count uses §1.23.11.
+#check APulso.Agreement.Rows.gap_bound
+#check APulso.Agreement.Rows.backward_zero
+#check APulso.Agreement.Rows.backward_unique
+
+-- §1.23.13. How many turns fit in a short interval?
+-- The client checks the ordered alternating signs. The exact count uses Rolle in the text.
+#check APulso.Agreement.OnCoast.add_scaled
+#check APulso.Agreement.OnCoast.add_scaled_jet
+#check APulso.Agreement.coast_turns
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
