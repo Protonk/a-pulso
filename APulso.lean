@@ -59,6 +59,7 @@ import APulso.DonorExample
 import APulso.DrawdownTail
 import APulso.EarlyRelease
 import APulso.EqualClasses
+import APulso.EqualDecay
 import APulso.EraseReturn
 import APulso.ExactDates
 import APulso.ExactScale
@@ -71,6 +72,7 @@ import APulso.ForceMemory
 import APulso.FourProductRows
 import APulso.FourReadings
 import APulso.FourierFlip
+import APulso.FourierProducts
 import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking

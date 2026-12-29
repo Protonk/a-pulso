@@ -2074,6 +2074,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Agreement.Rows.predict_rate
 #check APulso.Agreement.OnCoast.add_scaled_jet
 
+-- §1.24.5. Move both factors in three dimensions
+#check APulso.FourierProducts.incoming_eq
+#check APulso.FourierProducts.reversed
+#check APulso.FourierProducts.incoming_rate
+#check APulso.FourierProducts.weighted
+#check APulso.FourierProducts.gap
+#check APulso.FourierProducts.separate
+#check APulso.FourierProducts.projected
+#check APulso.FourierProducts.full_row
+#check APulso.FourierProducts.perpendicular
+
+-- §1.24.6. What remains at equal rates?
+#check APulso.FourierProducts.same_rate
+#check APulso.FourierProducts.transfer_square
+#check APulso.FourierProducts.same_rate_square
+#check APulso.FourierProducts.two_rates_square
+#check APulso.EqualDecay.antisymmetric
+#check APulso.EqualDecay.same_decay
+#check APulso.EqualDecay.incoming_eq
+
+-- §1.24.7. Does either term vanish?
+-- Start any unforced shear arc with the stated odd data. Globality comes from §1.7.
+#check APulso.EqualDecay.first_bound
+#check APulso.EqualDecay.cancellation
+-- The added sine and the resulting strict comparison near launch are a hand calculation.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

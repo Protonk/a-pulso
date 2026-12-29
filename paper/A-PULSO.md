@@ -11505,6 +11505,143 @@ One low row stays fixed at the start and the full interval
 is unchanged. The row making the returns has moved. A bound
 for each fixed row leaves precisely that possibility.
 
+#### 1.24.5. Move both factors in three dimensions
+
+Return to an arbitrary attained forced arc. At a fixed nonzero
+output $k$ let $S$ be any finite set of transported keys $q$.
+For each $q$ put $p=k-q$ and
+$$
+ J_q(x,y)=-i(q\cdot x)\Pi_k y,\qquad
+ P_q=J_q(u_p,u_q),\qquad \lambda_q=|p|^2+|q|^2 .
+$$
+Here $\Pi_k$ projects off the direction $k$. Reversing the
+two keys preserves $\lambda_q$ and can change $P_q$.
+
+Each row satisfies $u'_j+|j|^2u_j=D_j$, where
+$D=B(u,u)+g$ uses **all** the rows. Thus
+$$
+ P'_q+\lambda_q P_q=C_q,\qquad
+ C_q=J_q(D_p,u_q)+J_q(u_p,D_q).
+$$
+Keep $T=\sum_{q\in S}P_q$ and $C=\sum_{q\in S}C_q$.
+No derivative of the force or of an infinite sum enters. For
+any real $\mu$,
+$$
+ T'+\mu T-C=\sum_{q\in S}(\mu-\lambda_q)P_q .
+$$
+For example split $S$ into two parts with rates $a,b$ and
+respective sums $X,Y$. Taking $\mu=b$ gives
+$(b-a)X=T'+bT-C$. With the correction included, a nonzero
+gap suffices to recover both sums. At equality the entire
+identity is $T'+aT=C$.
+
+**What would a second division recover?** Suppose a class has
+just one member. If the factor $-i q\cdot u_p$ is available
+and nonzero, dividing $P_q$ gives $w=\Pi_k u_q$.
+Incompressibility then gives
+$$
+ u_q=w-\frac{q\cdot w}{q\cdot k}\,k
+ \qquad(q\cdot k\ne0).
+$$
+At $q\cdot k=0$, adding any multiple of $k$ to $u_q$
+respects transversality at $q$ and leaves this ordered
+interaction unchanged. This freedom in one product need
+not survive its reverse order.
+
+#### 1.24.6. What remains at equal rates?
+
+Keep the two parts of §1.24.5 and put
+$\mu=(a+b)/2$, $\delta=(b-a)/2$. Then
+$$
+ T'+\mu T=C+\delta(X-Y).
+$$
+Apply §1.24.1 in real coordinates, taking both parts of each
+complex component. On any attained interval,
+$$
+ \begin{aligned}
+ &2\int\left(\left|\delta X+C/2\right|^2
+                  +\left|\delta Y-C/2\right|^2\right)\\
+ &\qquad =\int |T'|^2+(\mu^2+\delta^2)\int |T|^2
+                  +\mu[|T|^2].
+ \end{aligned}
+$$
+Indeed the sum of the two vectors on the left is $\delta T$
+and their difference is $T'+\mu T$. Use the parallelogram
+identity. In the shear calculation $X=L$, $Y=-U$ and
+$\delta=2n$. At equal rates the left side reduces to
+$\int |C|^2$. It measures the correction **after** summing.
+
+Here is a cancellation between two different unordered pairs
+that lasts through every finite interval. Use §1.7.2 with
+no force and initial velocity
+$$
+ (2d\cos y,\,0,\,-4A\cos x\sin y),\qquad
+ 0<d\le1,\quad A\ne0 .
+$$
+For $z_j=\widehat u_z(1,j,0)$ we have $z_{\pm1}(0)=\pm iA$,
+all other initial values on this line zero, and
+$$
+ z'_j+(1+j^2)z_j=-id e^{-t}(z_{j-1}+z_{j+1}).
+$$
+Reflection with a minus sign solves the same equations with
+the same start. By §1.7.6, $z_{-j}=-z_j$. In particular
+$z_0=0$. At $k=(1,0,0)$ only the two transported keys
+$(1,\pm1,0)$ can contribute. The reverse orders vanish since
+a vertical vector has zero dot product with a horizontal key.
+Both rates are three. The two vertical contributions
+$-id e^{-t}z_{\pm1}$ survive projection and sum to zero.
+
+#### 1.24.7. Does either term vanish?
+
+In §1.24.6 put $w_j(t)=e^{2t}z_j(t)$. We claim
+$$
+ |w_1(t)-iA|\le d(1-e^{-t})|A|<|A|
+ \qquad(0\le t<\infty).
+$$
+Fix any finite $H$ and let $M$ be the supremum of $|w_j|$
+over $j\ge2$ and $0\le t\le H$. It is finite by regularity
+on this attained interval. The equations now read
+$$
+ w'_j+(j^2-1)w_j=-id e^{-t}(w_{j-1}+w_{j+1}).
+$$
+At $j=1$ we have $w_0=0$, so
+$$
+ |w_1(t)-iA|\le d(1-e^{-t})M,\qquad |w_1(t)|\le|A|+M.
+$$
+At $j\ge2$ the initial value is zero. The two neighbours
+have total magnitude at most $2M+|A|$, and $j^2-1\ge3$.
+Integration gives
+$$
+ |w_j(t)|\le(2M+|A|)\int_0^t e^{-3(t-r)}\,dr
+              \le(2M+|A|)/3 .
+$$
+Hence $M\le|A|$, proving the claim. The strict inequality
+holds even for $d=1$ at every finite $t$.
+
+Neither contribution vanishes. At any fixed date their
+magnitudes can be made arbitrarily large by increasing $|A|$.
+The whole transfer history at this output is unchanged.
+Its summed correction vanishes too, by the equal-rate equation
+in §1.24.5. Other outputs can distinguish these motions.
+
+**Can both terms beat their heat decay?** Keep $A>0$ and add
+$4B\sin x\sin(2y)$ to the initial vertical velocity, $B>0$.
+The reflection argument still applies. Now $z_2(0)=-B$, so
+$z'_1(0)+2z_1(0)=idB$. For $P(t)=-id e^{-t}z_1(t)$ this gives
+$$
+ P(0)=dA,\qquad P'(0)+3P(0)=d^2B>0.
+$$
+For all sufficiently small positive $t$, both $P$ and $-P$
+therefore have magnitude greater than $e^{-3t}dA$. Here each
+magnitude is the product of the two row magnitudes. Indeed
+there is no vertical velocity on the horizontal shear keys,
+since the longitudinal zero line starts empty and stays empty.
+We used the first rate alone for this variation. The higher
+rows no longer start empty.
+
+These are global coasts. For continuation, how much of the
+arithmetic at equal rates can we omit altogether?
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

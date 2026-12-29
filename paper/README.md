@@ -233,6 +233,11 @@ the incoming transfer at both ends, even when the row itself
 vanishes there. Compare §§1.24.3–4 with the same action bound
 and a fixed nonzero low row. Can the row that turns move?
 
+Sections 1.24.5–7 follow the two factors of an ordered product
+in three dimensions. At a common decay rate two nonzero products
+can cancel throughout an unforced arc. Change the second sine
+coefficient. Can they both exceed the magnitude left by heat?
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -446,6 +451,8 @@ claims with their formal statements still requires reading both.
 | §1.23.12–13 Reversals | [Gap](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) · [Alternating values](../APulso/CancellationTurns.lean) | `Rows.backward_unique` allows any bounded common shear. `coast_turns` prescribes the order, sign and $m+1$ alternating samples for the decaying shear. The compact zero count and the exact number of simple reversals by Rolle are hand arguments. |
 | §1.24.1–2 Prices on intervals | [Two square identities](../APulso/ReturnSquares.lean) · [Excursions](../APulso/ReturnExcursion.lean) | `successive_squares` retains both endpoint terms. `excursion_sum` permits shared endpoints and skipped zeros. The transfer-zero argument and cubic bound are hand proofs. |
 | §1.24.3–4 Uniformity of the count | [Backward uniqueness](../APulso/AgreementInterior.lean) · [Superposition](../APulso/CancellationMix.lean) | Compactness at a fixed row, the moving-row construction and the uniform action estimate are proved in the text. |
+| §1.24.5–6 Two rates | [Ordered products](../APulso/FourierProducts.lean) | `two_rates_square` stays valid at equality. Only `separate` requires a gap. The correction uses the full forced arc. |
+| §1.24.6–7 A persistent cancellation | [Odd data](../APulso/EqualDecay.lean) | `cancellation` uses the two nonzero terms at the central output on an actual attained arc. The added sine is a separate hand calculation. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
