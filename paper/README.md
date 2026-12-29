@@ -258,6 +258,13 @@ much excess a missed horizon would require even after dropping
 the pairs that cancel this way and removing the direct contribution
 of the force. The velocity in the test stays on the forced motion.
 
+Sections 1.25.15–16 use an integer determinant to treat small
+transporting factors. Then §1.25.17 compares each pair's projected
+sum with its own heat history. The rates dropped per output now
+stay fixed on the prefix. Check both directions in §§1.25.18–19.
+In §1.25.20 try adding different pairs of one rate before taking
+the length. What information disappears?
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -479,6 +486,8 @@ claims with their formal statements still requires reading both.
 | §1.25.10–11 Sum over scales | [Shell overlap](../APulso/ShellOverlap.lean) | Lean checks the finite sum with decaying weights. The cube and plane bounds and time integration in (11) are hand proofs. |
 | §1.25.12 Both orders | [Recover the sum](../APulso/ReverseOrders.lean) | For unequal lengths the projected sum determines the unprojected sum. This leaves open cancellation across pairs. |
 | §1.25.13–14 What a miss requires | [One finite set](../APulso/MovingExcess.lean) · [Force error](../APulso/PairDuhamel.lean) | Lean proves the implication given the bound (11) and checks the error for one pair. The text sums the error over all pairs. |
+| §1.25.15–16 Small transporting factors | [Integer determinant](../APulso/ThinPlane.lean) · [Size after projection](../APulso/ReverseOrders.lean) | Lean proves the determinant is zero and the quantitative estimate (16). The shell argument, annulus count and example testing the sixth power are in the text. |
+| §1.25.17–20 Test the projected sums | [Finite comparison](../APulso/ProjectedPrice.lean) | Lean checks (17) and the comparison on the smaller set of pairs. The summation in the fifth Sobolev norm, the full equivalence and the cancellation at one rate are hand proofs. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

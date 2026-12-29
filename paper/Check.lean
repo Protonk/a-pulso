@@ -2176,6 +2176,36 @@ Each check prints the statement including its hypotheses. -/
 -- The single pair estimate is formal. The summed error is in the text.
 #check APulso.PairDuhamel.force_error
 
+-- §1.25.15. How small can a transporting factor be?
+#check APulso.ThinPlane.cross_bound
+#check APulso.ThinPlane.cofactor
+#check APulso.ThinPlane.det_zero
+-- The plane through all partners and the annulus count are in the text.
+
+-- §1.25.16. How much of a pair survives projection?
+#check APulso.FourierProducts.projected_dot
+#check APulso.FourierProducts.factors_bound
+#check APulso.FourierProducts.product_bound
+-- The example testing the sixth power is a hand calculation.
+
+-- §1.25.17. Compare the projected sums with their own past
+#check APulso.ProjectedPrice.weighted
+#check APulso.ProjectedPrice.weighted_cont
+#check APulso.ProjectedPrice.price
+#check APulso.ProjectedPrice.lower
+
+-- §1.25.18. Can the weights alone exhaust the budget?
+#check APulso.ProjectedPrice.price_le
+-- The H⁵ summation and the two integrated estimates are hand proofs.
+
+-- §1.25.19. What a missed horizon requires of the projected sums
+#check APulso.ProjectedPrice.dominates
+-- The text combines (11), the determinant and the finite estimates
+-- to prove the projected criterion. The equivalence is not a Lean theorem.
+
+-- §1.25.20. Does a whole rate survive?
+-- The reflected pairs at one output are a hand example.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -12217,6 +12217,249 @@ required excess on one motion? We have no general bound for
 it. A bound on the number of reversals at each fixed row
 would still leave the moving rows of §1.24.4.
 
+#### 1.25.15. How small can a transporting factor be?
+
+Nonvanishing in §1.25.12 gave no size. Could the products
+needed in §1.25.13 all have arbitrarily small transporting
+factors? Fix $t$ and $p\ne0$ with $v=u_p(t)\ne0$. In a single
+shell $Q\le |q|<2Q$ consider the partners satisfying
+$$
+ |q\cdot v|\le \frac{|v|}{8|p||q|}.                              \tag{15}
+$$
+**They all lie in one plane through the origin containing
+$p$.** Indeed take any two such partners $q,r$. The cofactor
+identity and $p\cdot v=0$ give
+$$
+ \det(p,q,r)v=(q\cdot v)(r\times p)+(r\cdot v)(p\times q).
+$$
+It holds componentwise also for complex $v$. Each term on
+the right has norm at most $|v|/4$ since the two partner
+lengths are within a factor two. Thus the integer determinant
+has magnitude at most $1/2$. It must be zero. Choose any
+partner independent of $p$ to span the plane with $p$. If
+none exists any plane containing $p$ works.
+
+The shell matters. Take $p=e_z$, $q=e_x$, $r=(32,1,0)$ and
+$v=(1,-32,0)$. Both inequalities hold, but the determinant
+is one.
+
+We can therefore enlarge the omissions of §1.25.7 to include
+(15) and its reverse. Choose the plane separately for each
+$p$, partner shell and date. On any one block at most
+$O(P^2)$ first keys can share a plane, since each lies in it.
+This is exactly the premise used in §1.25.10. When $v=0$
+the omitted positive difference is zero as before.
+
+Also omit $\big||p|-|q|\big|\le1$. For $a=|p|\ge1$ the
+unit cubes centred at such nonzero $q$ have disjoint interiors
+in the annulus $(a-2)_+\le |x|\le a+2$. Its volume is
+$O(a^2)$, and $|q|\ge a/2$. Thus a fixed increase of $R$
+in §1.25.3 suffices. With these additions (11) and the
+conclusion of §1.25.13 still hold.
+
+#### 1.25.16. How much of a pair survives projection?
+
+Write $a=|p|$, $b=|q|$ on this page. Keep the notation
+$\alpha,\beta,Z,T$ of §1.25.12. At $k=p+q\ne0$,
+$$
+ |k|^2(p\cdot T)=(b^2-a^2)(p\cdot Z).
+$$
+Indeed $k\cdot Z=2p\cdot Z$ and
+$2p\cdot k=|k|^2+a^2-b^2$. Insert both into the formula
+for the projection. Taking lengths gives
+$$
+ |a-b|\,|\alpha\beta|
+ \le (a+b)\min(a,b)|T|\le 2ab|T|.
+$$
+Here $|k|\le a+b$ and $|p\cdot T|=|q\cdot T|$.
+
+Outside (15) and its reverse, multiply the two lower bounds
+for $|\alpha|$ and $|\beta|$. For $|a-b|>1$ we obtain
+$$
+ x_p x_q\le w_{pq}|T|,\qquad
+ w_{pq}=\frac{128a^3 b^3}{|a-b|}.                                \tag{16}
+$$
+The factor grows quickly. This is a real loss for these
+exclusions. For a positive integer $N$ take
+$$
+ \begin{aligned}
+ p&=(N,0,0),&q&=(1,N+1,0),&d&=1/(ab),\\
+ u_p&=(0,d/(N+1),1),&
+ u_q&=(d/N,-d/(N(N+1)),-1).
+ \end{aligned}
+$$
+Use the same data at the negative keys and zero elsewhere.
+Both vectors are transverse. Here $b-a>1$, the three key
+dot products in §1.25.7 are nonzero, and $\alpha=\beta=d$.
+Both velocity lengths tend to one. In particular both
+transporting factors exceed the thresholds for large $N$.
+Yet $k=(N+1,N+1,0)$ and
+$$
+ T=-\frac{i d^2}{N(N+1)}(1,-1,0).
+$$
+Thus $|T|$ is of order $N^{-6}$. This example tests a
+single pair. It says nothing about how many such pairs
+can occur together on a motion.
+
+#### 1.25.17. Compare the projected sums with their own past
+
+Keep any finite set $F$ of nonzero keys. From $F\times F$
+take all ordered pairs with $\big||p|-|q|\big|>1$. We may
+further drop up to $L$ rates per output. Call the resulting
+set $S$. Choose it once for this prefix. The choice may
+use the whole prefix. Keep both orders in the count, as
+in $W_F^2$, and write $T_{pq}$ for the **sum** of the two
+orders after projection. Put
+$$
+ D_{pq}(t)=w_{pq}|T_{pq}(t)|,\qquad D_S=\sum_{(p,q)\in S} D_{pq}.
+$$
+At both ends of the comparison use this same quantity. For
+$1\le c<2$ put
+$$
+ P_S(t)=\left(\sum_{(p,q)\in S}
+  \big[D_{pq}(t)-c e^{-\lambda_{pq}(t-r_{pq})}D_{pq}(r_{pq})\big]
+       \right)_+ ,
+$$
+where $r_{pq}=\max(s,t-(\log 2)/\lambda_{pq})$ as before.
+Here every term uses the actual projected interactions on
+the forced motion. Nothing else is tested at the earlier date.
+
+**Claim.** Fix $L,c$. The motion reaches $H$ exactly when a
+single bound on $\int_s^b P_S$ works on every attained
+prefix and every $F$, with some allowed choice of $S$ for
+each. At arrival the same bound works for all choices.
+
+The half-life calculation of §1.25.2 gives
+$$
+ (1-c/2)\int_s^b D_S
+    \le\int_s^b P_S+\frac c2\sum_{(p,q)\in S}
+                             \frac{D_{pq}(s)}{\lambda_{pq}} .     \tag{17}
+$$
+Indeed the projected sums are continuous and their two
+orders have the same heat rate. The estimate of the earlier
+integral applies to each $D_{pq}$. Sum before taking the
+positive part. The set $S$ stays fixed in (17). We will
+still use moving omissions to bound its left side from below.
+
+#### 1.25.18. Can the weights alone exhaust the budget?
+
+First we prove, for every state, uniformly in $S$,
+$$
+ D_S\lesssim \|u\|_5^2 .
+$$
+Write $m=|p|$, $n=|q|$ and $z_p=m^5 x_p$. By §1.1.4,
+$|T_{pq}|\le |k|x_p x_q\le(m+n)x_p x_q$. Thus it suffices
+to sum $z_p z_q$ with the weight
+$$
+ \frac{m+n}{m^2 n^2 |m-n|},\qquad |m-n|>1.
+$$
+Outside $m/2\le n\le 2m$ this is at most $3/(m^2 n^2)$.
+Use Cauchy–Schwarz and $\sum_{p\ne0}|p|^{-4}<\infty$.
+Inside that range it is $O(m^{-3})$ with $O(m^3)$ partners
+in each row, and similarly in each column. Use
+$2z_p z_q\le z_p^2+z_q^2$. This proves the bound. In
+particular the initial sum in (17) is bounded independently
+of $F$ and $S$.
+
+An attained arc takes values in $H^5$ but we assumed
+continuity only in $H^3$. To check the time integral, take
+$j=3,4$ in turn. Testing the row equations against
+$|p|^{2j}\overline{u_p}$ and using $2xy\le x^2+y^2$ gives
+$$
+ \int_s^b\|u\|_{j+1}^2
+ \le \|u(s)\|_j^2+\int_s^b\|B(u,u)+g\|_{j-1}^2 .
+$$
+Integrate on finite sets first, drop the nonnegative end
+term and increase the sets. By transversality the derivative
+in $B$ can be taken at the output. The convolution inequality
+and $|p+q|^j\le2^{j-1}(|p|^j+|q|^j)$ give
+$\|B(u,u)\|_{j-1}\le2^j W\|u\|_j$.
+Both $W$ and $\|u\|_3$ are bounded on this arc. The first
+step gives $\int\|u\|_4^2<\infty$, the second
+$\int\|u\|_5^2<\infty$.
+
+At arrival take the full arc. Since $P_S\le D_S$, its
+integral has one bound for all choices on all prefixes.
+
+#### 1.25.19. What a missed horizon requires of the projected sums
+
+Suppose $H$ is missed. On any attained prefix put
+$I=\int_s^b W^2$. Use §1.25.13 with multiplier **one** for
+the products of lengths, with the enlarged omissions in
+§1.25.15 and $\eta=1$. It gives one finite $F$ before any
+choice of $S$.
+
+For each choice of $S$ in §1.25.17, remove from the scalar
+comparison everything outside $S$ and also the pairs satisfying
+(15) or its reverse at the current date. These additional
+omissions are measurable by continuity. The resulting
+$J_F(t)$ is at most the sum of $x_p x_q$ on the remaining
+pairs. By (16) this is at most $D_S(t)$. The small factors
+may change at every date. We used them only to bound $D_S$
+from below.
+
+Consequently **every** such $S$ satisfies
+$$
+ \int_s^b D_S>\tfrac12 I-C(1+\sqrt I)
+$$
+with a common constant after absorbing the initial allowance
+and $\eta$. Now use (17) with the given $c$ and §1.25.18.
+Increasing the constant if necessary gives
+$$
+ \int_s^b P_S>\tfrac12(1-c/2) I-C'(1+\sqrt I).
+$$
+There are attained prefixes with arbitrarily large $I$.
+This proves the claim of §1.25.17. For $c=3/2$ the coefficient
+is $1/8$ with the weights (16). In particular a miss requires
+arbitrarily large excess in a comparison using only projected
+sums of two orders, their keys and their own earlier values.
+The factor of order $N^6$ in §1.25.16 is a reason to keep the
+weights explicit. This proof gives no such conclusion for
+unweighted sums.
+
+The date dependence of the choices differs in the two tests.
+Section 1.25.13 permits changing the omitted rates at each
+date. Here each output may choose its own rates, but must
+hold them fixed over the prefix so that (17) applies.
+
+#### 1.25.20. Does a whole rate survive?
+
+What if we add **all** projected vectors of the same rate
+at an output before taking a length? In §1.24.6 the reverse
+orders vanished. Both pairs there would already be removed
+by (15). Here is a cancellation that survives those exclusions.
+
+Use the two keys and coefficients
+$$
+ p=(1,1,0),\quad q=(3,-1,0),\qquad
+ u_p=(1,-1,0),\quad u_q=(1,3,0).
+$$
+Reflect both the keys and the velocities in $y=0$ to
+obtain a second pair. Include the same real coefficients
+at the four negative keys. Set all other coefficients to
+zero. This is a transverse field. At $k=(4,0,0)$ only
+these two unordered pairs contribute, both at rate $12$.
+
+In the first pair $\alpha=\beta=4$,
+$|q|-|p|=\sqrt{10}-\sqrt2>1$, and
+$p\cdot q=2$, $p\cdot k=4$, $q\cdot k=12$. Neither
+transporting factor satisfies (15). The same holds after
+reflection. Yet their projected sums are
+$$
+ T_{pq}=-8i e_y,\qquad T_{\rm reflected}=8i e_y .
+$$
+Hold this polynomial field fixed with the prescribed
+constant force $g=-\Delta u-B(u,u)$. The cancellation
+persists. With $c=1$ each pair exceeds its heat prediction
+at every date after the start. The summed vector and its
+heat prediction are both zero throughout.
+
+This motion reaches every finite horizon. The example
+prevents recovering the individual contributions from one
+summed rate. Can cancellations of this kind persist across
+enough outputs and rates on **one motion** to hide the excess
+required by §1.25.19? The comparison above leaves this open.
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

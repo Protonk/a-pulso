@@ -130,6 +130,7 @@ import APulso.Pointwise
 import APulso.ProductHistory
 import APulso.ProductRecovery
 import APulso.ProfileShape
+import APulso.ProjectedPrice
 import APulso.QuietWork
 import APulso.RecipientWindow
 import APulso.Reciprocity
@@ -169,6 +170,7 @@ import APulso.Signs
 import APulso.SwitchCost
 import APulso.TailRise
 import APulso.Terminal
+import APulso.ThinPlane
 import APulso.ThreadHistory
 import APulso.ThreadMarkers
 import APulso.ThreadRange
