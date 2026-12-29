@@ -236,6 +236,7 @@ import APulso.ResidueEligible
 import APulso.ResidueHeat
 import APulso.ResidueInput
 import APulso.ResidueMask
+import APulso.ResidueMotion
 import APulso.ResidueNow
 import APulso.ResidueQuadratic
 import APulso.ResidueReceipt
@@ -244,6 +245,7 @@ import APulso.ResidueShare
 import APulso.ResidueSource
 import APulso.ResidueSourceCost
 import APulso.ResidueTree
+import APulso.ResidueWindow
 import APulso.ReturnExcursion
 import APulso.ReturnLine
 import APulso.ReturnMass

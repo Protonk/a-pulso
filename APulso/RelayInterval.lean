@@ -39,15 +39,17 @@ structure Parameters (A L α V ε : ℝ) where
   room : 6 * Real.sqrt (2*K) ≤ 2 * (1-η) * Real.sqrt D
   sparse : 36 * V * (78/D) < ε^2
 
-theorem parameters (ha : 0 ≤ A) (hl : 0 ≤ L) (hp : α ∈ Ioo (0 : ℝ) 1)
-    (he : 0 < ε) (V : ℝ) : Nonempty (Parameters A L α V ε) := by
-  obtain ⟨m,am,mo⟩ := exists_between hp.2
-  obtain ⟨γ,mg,go⟩ := exists_between mo
+/-- Prescribe the marking tolerance before choosing the two higher
+shares. The whole range 0 < η < 1−α is available. -/
+theorem parameters_at {η : ℝ} (ha : 0 ≤ A) (hl : 0 ≤ L) (hp : α ∈ Ioo (0 : ℝ) 1)
+    (he : 0 < ε) (V : ℝ) (hη : η ∈ Ioo (0 : ℝ) (1-α)) :
+    ∃ p : Parameters A L α V ε, p.η = η := by
+  have el : η < 1 := hη.2.trans (sub_lt_self _ hp.1)
+  obtain ⟨m,am,mo⟩ := exists_between (show α < 1-η by linarith only [hη.2])
+  have pos := sub_pos.mpr el
+  obtain ⟨γ,mg,go⟩ := exists_between ((div_lt_one pos).mpr mo)
   obtain ⟨β,gb,bo⟩ := exists_between go
-  have gp := (hp.1.trans am).trans mg
-  let η := (γ-m)/γ
-  have ep : 0 < η := div_pos (sub_pos.mpr mg) gp
-  have el : η < 1 := (div_lt_one gp).mpr (sub_lt_self γ (hp.1.trans am))
+  have gp := (div_pos (hp.1.trans am) pos).trans mg
   let K := max (L+4*A+1) (4*A*m/(m-α))
   have lk := le_max_left (L+4*A+1) (4*A*m/(m-α))
   change L+4*A+1 ≤ K at lk
@@ -60,17 +62,21 @@ theorem parameters (ha : 0 ≤ A) (hl : 0 ≤ L) (hp : α ∈ Ioo (0 : ℝ) 1)
   have pd : p^2 < D := (le_max_left _ _).trans_lt (lt_add_one _)
   have dp := (sq_nonneg _).trans_lt pd
   have qd : q < D := (le_max_right _ _).trans_lt (lt_add_one _)
-  refine ⟨⟨η,γ,β,D,K,m,⟨ep,el⟩,gp,gb,bo,dp,kp,by linarith,?_,?_,?_,?_⟩⟩
+  refine ⟨⟨η,γ,β,D,K,m,⟨hη.1,el⟩,gp,gb,bo,dp,kp,by linarith,?_,?_,?_,?_⟩,rfl⟩
   · rw [sub_mul, one_mul, div_mul_eq_mul_div, le_sub_comm, div_le_iff₀ kp]
     linarith only [km]
-  · unfold η
-    rw [sub_mul, div_mul_cancel₀ _ gp.ne']
-    linarith
+  · exact ((div_lt_iff₀' pos).mp mg).le
   · have pp : 0 ≤ p := div_nonneg (by positivity) (by linarith)
     have pp' : p ≤ Real.sqrt D := (Real.le_sqrt pp dp.le).mpr pd.le
     exact (div_le_iff₀' (by linarith : 0 < 2*(1-η))).mp pp'
   · rw [← mul_div_assoc, div_lt_iff₀ dp]
     exact ((div_lt_iff₀ (sq_pos_of_pos he)).mp qd).trans_eq (mul_comm ..)
+
+theorem parameters (ha : 0 ≤ A) (hl : 0 ≤ L) (hp : α ∈ Ioo (0 : ℝ) 1)
+    (he : 0 < ε) (V : ℝ) : Nonempty (Parameters A L α V ε) := by
+  obtain ⟨η,hη⟩ := exists_between (sub_pos.mpr hp.2)
+  obtain ⟨p,_⟩ := parameters_at ha hl hp he V (show η ∈ Ioo (0 : ℝ) (1-α) from hη)
+  exact ⟨p⟩
 
 /-- Allow an infinite list specified by one key per name. -/
 def Allowed (x : State) (A : ℝ) (F : Set Lattice) : Prop :=

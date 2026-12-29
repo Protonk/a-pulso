@@ -3283,6 +3283,26 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ResidueEarlier.witness
 #check APulso.ResidueEarlier.linear
 
+-- §1.38.9. Which choices can we make together?
+#check APulso.RelayInterval.parameters_at
+#check APulso.SquareWindow.OnDate
+#check APulso.SquareWindow.WindowAt
+#check APulso.SquareWindow.application_at
+#check APulso.ResidueBridge.keep
+#check APulso.ResidueBridge.together
+#check APulso.ResidueMotion.Both
+#check APulso.ResidueWindow.Window
+#check APulso.ResidueWindow.application
+
+-- §1.38.10. What would it cost to keep five?
+#check APulso.ResidueSource.Quadratic.cost
+#check APulso.ResidueSource.quadratic_heat
+#check APulso.ResidueReceipt.quadratic_bound
+#check APulso.ResidueMask.quadraticSelection
+#check APulso.ResidueEarlier.quadratic
+#check APulso.ResidueMotion.extra
+#check APulso.ResidueMotion.on_arc
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

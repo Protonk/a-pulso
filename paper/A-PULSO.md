@@ -17501,6 +17501,84 @@ requires **three** occupied children. We have yet
 to put this together with the five at the current
 output.
 
+#### 1.38.9. Which choices can we make together?
+
+Suppose the forced run misses $H$. Keep §1.37.1 with
+$0<\alpha<1$ and rate tolerance $\tau>0$. When fixing
+$T$ we can also fix $\eta_0>0$ so that any $0<\eta<\eta_0$
+will do in (43). Indeed take $\eta_0=1-\alpha_0$ in
+§1.37.2. For the initial graph of share $\alpha_0$ in
+§1.33.17 use
+$$
+                  \alpha_0<\alpha_1<(1-\eta)\gamma<1-\eta .
+$$
+Use (57) with this $\gamma$ and the prescribed $\eta$,
+starting at exactly the chosen attained date $s$.
+Use the eligible splits directly, as we need no
+earlier avoidance list for (59). The rest of the
+argument of §1.37.2 is unchanged.
+
+Fix the bases, $D$ and $\varepsilon>0$ as in §1.38.4.
+Take any positive depth, $M\ge0$, $0<\theta<1$ and
+$0<\delta<1-\eta$. Given any attained prefix, take
+$s$ at least that late and late enough for (84) with
+$C=C_1$. Take $L$ large enough for §1.38.4 and (65)
+with loss $\rho$. We obtain one graph on one open interval.
+
+At any date there make any allowed deletion and
+take any maximal packing as in (65). From its union
+omit the exception of §1.38.7. Call the rest $J$.
+Every shorter input in $J$ satisfies (85). Apply
+§1.38.4 **inside this $J$**. The edges that pass
+carry more than
+$$
+                         (1-\rho-2\varepsilon)S.              \tag{86}
+$$
+In binary all five choices at a counted level
+have earlier receipts satisfying (85). Even the
+alternatives to the path we followed have that
+property. The five receipts may use different dates.
+
+#### 1.38.10. What would it cost to keep five?
+
+Ask for more than $b^2$ children also at the earlier
+outputs. The failing paths now give a quadratic count
+$C_2 R^2$. We can still run §1.38.6.
+
+Omit zero inputs, which contribute nothing. By
+§1.38.3 the distinct shorter inputs with $|a|\le R$
+have $\sum 1/|a|\le 2 C_2 R$. Thus in the two factors
+of Cauchy's inequality use
+$$
+               \frac1{\sqrt{|a|}\,|h|},\qquad
+               \sqrt{|a|}\,|h|x_a x_h .
+$$
+Include the same factor $|k|$ as before. The first
+sum of squares is bounded by $16 C_2/|k|$. The
+second, over all outputs, is bounded by $2 X Y$.
+So in place of (83) we have
+$$
+                   \sum_k |k| W_k^2
+                          \le 32 C_2\int_s^t X Y .
+$$
+The argument of §§1.38.7–9 now gives (85) and (86)
+with the stronger earlier test whenever
+$$
+          52\cdot32 C_2\int_s^t X Y
+                   \le(\delta\theta\varepsilon\alpha)^2 .    \tag{87}
+$$
+At any receiving date in the interval, failure of
+this stronger conclusion forces a **lower** bound
+on the integral in (87). The family $J$ in the
+stronger conclusion can differ from the first one.
+
+The integral is finite between attained dates.
+The bound on $\int E Y$ used to choose a late start
+in §1.38.9 gives us no such uniform estimate here.
+
+Go back to the three choices. How much of the
+argument needed the integration in the first place?
+
 
 ## 2. Freeboard
 

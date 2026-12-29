@@ -499,6 +499,14 @@ with any family of selections satisfying [`ResidueReceipt.Bound`](../APulso/Resi
 each earlier output. [`ResidueEarlier.linear`](../APulso/ResidueEarlier.lean)
 returns (85) with both orders of each surviving pair.
 
+Use [`ResidueWindow.application`](../APulso/ResidueWindow.lean) for the
+combined statement on a miss. `SquareWindow.application_at` prescribes
+the attained start and the tolerance for (43). The number of levels
+is `n` in `ResidueWindow`, distinct from the packing threshold `D`.
+[`ResidueMotion.Both`](../APulso/ResidueMotion.lean) puts (85) on all
+of `J` and (86) on the part branching within `J`. Its exponent `a`
+is 1 unconditionally and 2 under (87).
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -777,6 +785,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.38.3–4 Shares | [Counts](../APulso/ResidueCount.lean) · [Cutoff](../APulso/ResidueShare.lean) · [Application](../APulso/ResidueNow.lean) | `ResidueShare.share` proves (81). The threshold works for every subfamily. |
 | §1.38.5–6 Distinct inputs | [Mass](../APulso/ResidueInput.lean) · [Orders](../APulso/ResidueSource.lean) · [Source](../APulso/ResidueSourceCost.lean) · [Heat](../APulso/ResidueHeat.lean) | (82) counts only the shorter inputs. (83) allows each one to serve many earlier outputs. |
 | §1.38.7–8 Actual receipts | [Choices](../APulso/ResidueReceipt.lean) · [Share](../APulso/ResidueBridge.lean) · [Eligibility](../APulso/ResidueEligible.lean) · [Signs](../APulso/ResidueRemainder.lean) | At equal lengths, one qualifying order keeps the whole pair in (85). |
+| §1.38.9 One interval | [Parameters](../APulso/RelayInterval.lean) · [Exact start](../APulso/SquareWindow.lean) · [Application](../APulso/ResidueWindow.lean) | The original rate and price bounds hold on the same graph. |
+| §1.38.10 More earlier choices | [Quadratic count](../APulso/ResidueQuadratic.lean) · [Signed sum](../APulso/ResidueEarlier.lean) · [Both tests](../APulso/ResidueMotion.lean) | The second conclusion in `on_arc` has the extra integral hypothesis (87). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
