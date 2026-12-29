@@ -28,20 +28,20 @@ private theorem flat {f : ℝ → ℝ} {r t : ℝ} (h : t ∉ exceptional f)
   exact (he hx.1).elim
 
 /-- Expressions in exp(t) with nonnegative coefficients. -/
-private inductive PosExp : (ℝ → ℝ) → Prop
+inductive PosExp : (ℝ → ℝ) → Prop
   | const (c : ℝ) (hc : 0 ≤ c) : PosExp (fun _ => c)
   | exp : PosExp Real.exp
   | add {f g} : PosExp f → PosExp g → PosExp (f + g)
   | mul {f g} : PosExp f → PosExp g → PosExp (f * g)
 
-private theorem PosExp.nonneg {f} (h : PosExp f) (t : ℝ) : 0 ≤ f t := by
+theorem PosExp.nonneg {f} (h : PosExp f) (t : ℝ) : 0 ≤ f t := by
   induction h with
   | const _ hc => exact hc
   | exp => exact (exp_pos _).le
   | add _ _ ih ik => exact add_nonneg ih ik
   | mul _ _ ih ik => exact mul_nonneg ih ik
 
-private theorem PosExp.diff {f} (h : PosExp f) :
+theorem PosExp.diff {f} (h : PosExp f) :
     PosExp (deriv f) ∧ ∀ t, HasDerivAt f (deriv f t) t := by
   suffices ∃ g, PosExp g ∧ ∀ t, HasDerivAt f (g t) t by
     obtain ⟨g,hg,dg⟩ := this
@@ -65,7 +65,7 @@ def step (t : ℝ) : ℝ := exp (-t) / 4
 
 /-- If the rows on both sides of n vanish, the row at n+1+k
 must equal P n k times the row at n outside the exceptional set. -/
-private def P (n : ℕ) : ℕ → ℝ → ℝ
+def P (n : ℕ) : ℕ → ℝ → ℝ
   | 0 => fun _ => 0
   | 1 => fun _ => 1
   | k+2 => P n k + ((fun _ => (4:ℝ)) * exp) *
@@ -77,7 +77,7 @@ private theorem larger (n k : ℕ) : 0 ≤ rate (n+k+2) - rate n := by
   gcongr
   omega
 
-private theorem positive (n k : ℕ) : PosExp (P n k) := by
+theorem P_posExp (n k : ℕ) : PosExp (P n k) := by
   induction k using Nat.twoStepInduction with
   | zero => exact .const 0 le_rfl
   | one => exact .const 1 zero_le_one
@@ -93,8 +93,8 @@ private theorem lower (n j : ℕ) (t : ℝ) : 1 ≤ P n (2*j+1) t := by
     rw [show 2*(j+1)+1 = 2*j+1+2 by omega, P]
     exact ih.trans (le_add_of_nonneg_right (mul_nonneg
       (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) (exp_pos t).le)
-      (add_nonneg ((positive n _).diff.1.nonneg t)
-        (mul_nonneg (larger n _) ((positive n _).nonneg t)))))
+      (add_nonneg ((P_posExp n _).diff.1.nonneg t)
+        (mul_nonneg (larger n _) ((P_posExp n _).nonneg t)))))
 
 variable {z : ℕ → ℝ → ℝ} {t : ℝ}
 
@@ -132,7 +132,7 @@ private theorem outwards (chain : Chain z t) (good : t ∉ excluded z)
     have ok : t ∉ exceptional (z (n+(k+1)+1) - P n (k+1) * z n) :=
       fun he => good (Or.inr (mem_iUnion.mpr ⟨n,mem_iUnion.mpr ⟨k+1,he⟩⟩))
     have e := flat ok (sub_eq_zero.mpr g)
-      ((chain.law (n+(k+1))).sub (((positive n (k+1)).diff.2 t).mul middle))
+      ((chain.law (n+(k+1))).sub (((P_posExp n (k+1)).diff.2 t).mul middle))
     rw [g, show n+(k+1) = n+k+1 by omega, h, step, exp_neg] at e
     rw [P]
     simp only [Pi.add_apply, Pi.mul_apply]

@@ -16,6 +16,7 @@ import APulso.AgreementSign
 import APulso.AgreementSupport
 import APulso.Background
 import APulso.Budget
+import APulso.Cancellation
 import APulso.Catalogue
 import APulso.CentreReading
 import APulso.ClockGap
