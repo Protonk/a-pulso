@@ -308,6 +308,14 @@ Compare the logarithm in the sum after (32) with the one
 supplied by the motion in (33). If the run misses its horizon,
 try deleting the lists in (35) on the interval of §1.30.8.
 
+In §1.31.1 keep an arbitrary set of inputs fixed throughout a
+coast. Compare the least number of deletions at one date with
+the number needed throughout the coast in (38). The example
+in §§1.31.5–8 has independent contributions at many outputs
+sharing one shear. Compare its cancellation tests with (39).
+The exponential prices in §1.31.4 come from
+[*One Bit Is All You Need*, §5](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#5-what-date-have-we-found).
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -545,6 +553,9 @@ claims with their formal statements still requires reading both.
 | §1.30.1–2 Cyclic averages | [Translations](../APulso/CyclicSheets.lean) · [Parallel rows](../APulso/ParallelRows.lean) · [Comparison](../APulso/CyclicCoast.lean) · [Projected coasts](../APulso/ProjectedCoast.lean) | Lean proves separation of actual coasts starting with a nonzero rate group. The general descent in §1.26.8, the converse and the translation using a Bézout vector are by hand. |
 | §1.30.3–4 Counting labels | [One line](../APulso/ReturnLine.lean) · [Several lines](../APulso/ReturnQuota.lean) · [Joint estimate](../APulso/ReturnMass.lean) | Lean checks (31) on finite sets and the joint bound on the full ordered charges, counting the two signs separately. |
 | §1.30.5–9 Discounting the cost | [Output mass](../APulso/OutputMass.lean) · [Integral comparison](../APulso/OutputGauge.lean) | Lean checks the scalar comparison given (33) and the integral estimate after deletion. The derivation of (33), the cutoff and the simultaneous conclusions for the forced motion are hand proofs. |
+| §1.31.1–2 Fixed inputs | [Complex extension](../APulso/TimeContinuation.lean) · [Partial sums](../APulso/MaskedCoast.lean) | Lean checks continuity from release, analyticity at positive dates and the subgroup formula. The comparison at all restarts is by hand. |
+| §1.31.3–4 Whole intervals | [Zero sets](../APulso/CancellationRecord.lean) · [Actual coasts](../APulso/MaskRecord.lean) | Lean checks (38) and the passage from a lower bound at release to each open interval of a coast. The application to a missed horizon uses §1.30.9 by hand. |
+| §1.31.5–8 Shared inputs | [Shear](../APulso/SharedShear.lean) · [Independence](../APulso/ShearJets.lean) | Lean checks alignment, deletions, (39) and independence given the polynomial derivative formulas. Lean also checks the first nonzero order at release. The polynomial recurrence, sign experiment and identification of the delayed transfer with the discrepancy are by hand. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

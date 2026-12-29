@@ -101,7 +101,7 @@ private theorem disc_real {t : ℝ} (ht : t ∈ Ioo (0:ℝ) (2*R)) :
   simp only [dist_eq_norm,←Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs,abs_lt]
   constructor <;> linarith [ht.1,ht.2]
 
-private theorem restrict_analytic {f : ℂ → CVec} {g : ℝ → CVec}
+theorem restrict_analytic {f : ℂ → CVec} {g : ℝ → CVec}
     (hf : DifferentiableOn ℂ f (Metric.ball (R : ℂ) R))
     (hg : ∀ t ∈ Ioo (0:ℝ) (2*R), g t = f t) :
     AnalyticOnNhd ℝ g (Ioo 0 (2*R)) := by
@@ -110,15 +110,17 @@ private theorem restrict_analytic {f : ℂ → CVec} {g : ℝ → CVec}
   apply (h.restrictScalars.comp (Complex.ofRealCLM.analyticAt t)).congr
   filter_upwards [isOpen_Ioo.mem_nhds ht] with x hx using (hg x hx).symm
 
-/-- Uniform complex convergence follows from a geometric estimate on
-successive increments. On the real diameter we also compare directly
-with the prescribed solution. -/
-theorem continuation (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
+/-- Extend all rows to one time disc with a common summable envelope.
+On the real diameter compare directly with the prescribed solution. -/
+theorem disc (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
     (ha : Summable A) (hna : ∀ p, 0 ≤ A p) (hs : δ * (∑' p, A p) ≤ 1/8)
     (u : ℂ → Coeffs) (hu : ∀ t ∈ Ico (0:ℝ) (2*R), ∀ k, ‖u t k‖ ≤ A k)
     (hc : ∀ k, ContinuousOn (fun t : ℝ => u t k) (Ico 0 (2*R)))
-    (hf : ∀ t ∈ Ioo (0:ℝ) (2*R), ∀ k, u t k = step (u 0) u t k) (k : Lattice) :
-    AnalyticOnNhd ℝ (fun t : ℝ => u t k) (Ioo 0 (2*R)) := by
+    (hf : ∀ t ∈ Ioo (0:ℝ) (2*R), ∀ k, u t k = step (u 0) u t k) :
+    ∃ (M : Lattice → ℝ) (w : ℂ → Coeffs), Summable M ∧
+      (∀ z ∈ Metric.ball (R : ℂ) R, ∀ k, ‖w z k‖ ≤ M k) ∧
+      (∀ k, DifferentiableOn ℂ (fun z => w z k) (Metric.ball (R : ℂ) R)) ∧
+      ∀ t ∈ Ioo (0:ℝ) (2*R), ∀ k, u t k = w t k := by
   obtain ⟨M,hm,hmass,ham,henv⟩ := exists_majorant ha hna hd hs
   have hn (p) := (hna p).trans (ham p)
   let C := ∑' p, M p
@@ -149,12 +151,23 @@ theorem continuation (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
         (fun _ h => (good n).1 _ (ray_mem hz h))
         (ray_cont hz (good (n+1)).2.1) (ray_cont hz (good n).2.1) (nonneg n)
         (fun _ h => ih _ (scaled_mem hz ⟨h.1,h.2.le⟩)) p
-  let F := fun n z => P (n+1) z k - P n z k
-  have analytic := Complex.differentiableOn_tsum_of_summable_norm (F := F) geo
-    (fun n => ((good (n+1)).2.2 k).sub ((good n).2.2 k)) Metric.isOpen_ball
-    (fun n z h => inc n z h k)
-  apply restrict_analytic analytic
-  intro t ht
+  let F := fun k n z => P (n+1) z k - P n z k
+  let w := fun z k => ∑' n, F k n z
+  have limit (z) (hz : z ∈ Metric.ball (R : ℂ) R) (k : Lattice) :
+      Tendsto (fun n => P n z k) atTop (𝓝 (w z k)) := by
+    have sum : Summable (fun n => ‖F k n z‖) :=
+      Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => inc n z hz k) geo
+    have h := (hasSum_iff_tendsto_nat_of_summable_norm sum).mp sum.of_norm.hasSum
+    simpa only [F, Finset.sum_range_sub (fun n => P n z k), show P 0 z k = 0 by rfl,
+      sub_zero] using h
+  refine ⟨M, w, hm, ?_, ?_, ?_⟩
+  · intro z hz k
+    exact le_of_tendsto (limit z hz k).norm (Eventually.of_forall fun n => (good n).1 z (Or.inr hz) k)
+  · intro k
+    exact Complex.differentiableOn_tsum_of_summable_norm (F := F k) geo
+      (fun n => ((good (n+1)).2.2 k).sub ((good n).2.2 k)) Metric.isOpen_ball
+      (fun n z h => inc n z h k)
+  intro t ht k
   have real_bound (n) : ∀ x ∈ Ioo (0:ℝ) (2*R), ∀ p, ‖P n x p - u x p‖ ≤ b n := by
     induction n with
     | zero =>
@@ -179,14 +192,19 @@ theorem continuation (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
       · intro s h q
         rw [scale]
         exact ih _ ⟨mul_pos h.1 hx.1,(mem s (Ioo_subset_Icc_self h)).2⟩ q
-  have sum : Summable (fun n => ‖F n t‖) :=
-    Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => inc n _ (disc_real ht) k) geo
-  symm
-  apply HasSum.tsum_eq
-  rw [hasSum_iff_tendsto_nat_of_summable_norm sum]
-  simp only [F,Finset.sum_range_sub (fun n => P n t k),show P 0 t k = 0 by rfl,sub_zero]
+  refine tendsto_nhds_unique ?_ (limit t (disc_real ht) k)
   exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
     (fun n => real_bound n t ht k) geo.tendsto_atTop_zero)
+
+/-- Restrict a single row of the common extension to the real diameter. -/
+theorem continuation (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
+    (ha : Summable A) (hna : ∀ p, 0 ≤ A p) (hs : δ * (∑' p, A p) ≤ 1/8)
+    (u : ℂ → Coeffs) (hu : ∀ t ∈ Ico (0:ℝ) (2*R), ∀ k, ‖u t k‖ ≤ A k)
+    (hc : ∀ k, ContinuousOn (fun t : ℝ => u t k) (Ico 0 (2*R)))
+    (hf : ∀ t ∈ Ioo (0:ℝ) (2*R), ∀ k, u t k = step (u 0) u t k) (k : Lattice) :
+    AnalyticOnNhd ℝ (fun t : ℝ => u t k) (Ioo 0 (2*R)) := by
+  obtain ⟨_, w, _, _, hw, same⟩ := disc hR hd hr ha hna hs u hu hc hf
+  exact restrict_analytic (hw k) (fun t ht => same t ht k)
 
 end
 end APulso.TimeContinuation

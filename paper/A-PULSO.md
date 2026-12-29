@@ -33,14 +33,10 @@ parentheses refer to equations.
 
 ## 1. Switching off the force in Navier–Stokes flow
 
-Take a regular velocity on the three-dimensional torus and
-a prescribed force. At a specified time add a velocity increment
-and continue with the same force up to a requested time $H$.
-
-**The two questions.** Does the edited motion reach $H$? If so,
-would the unforced motion from the velocity there last forever?
-
-Our reading $G$ is positive exactly for an infinite coast.
+On the three-dimensional torus, edit a velocity and keep
+the prescribed force. Does the motion reach $H$? If so, does
+it last forever unforced from there? Our reading $G$ is
+positive exactly for an infinite coast.
 
 §1.1 The question at a clock
 
@@ -101,6 +97,8 @@ Our reading $G$ is positive exactly for an infinite coast.
 §1.29 Can a product return without its inputs?
 
 §1.30 How many ways of returning are needed?
+
+§1.31 Which cancellations last a whole coast?
 
 ### 1.1. The question at a clock
 
@@ -14424,6 +14422,306 @@ With $P$ the corresponding average and $Z=u-Pu$ as in
 $B_k$ to this relative error. How much of this simultaneous
 requirement can be met using the same input rows at
 different outputs?
+
+### 1.31. Which cancellations last a whole coast?
+
+#### 1.31.1. Keep any part of a row
+
+Let $u$ be an unforced motion from $a$, with positive dates
+$I$ up to its own lifetime. Fix an output $k\ne0$. For any
+fixed set $S$ of keys put
+$$
+ M_S(t)=\sum_{q\in S}-i(k\cdot u_{k-q}(t))\,\Pi_k u_q(t).
+$$
+**Every such sum is continuous from release and analytic
+throughout $I$.** The change in this sum between states
+$u,v$ has length at most
+$$
+ |k|(\|u\|_0+\|v\|_0)\|u-v\|_0 .
+$$
+Expand the difference into two products and use
+Cauchy–Schwarz. This proves continuity even at release.
+
+For analyticity use the one complex disc of §§1.20.13–15
+about any interior date. The iterates converge row by row
+there to holomorphic functions $w_q$, with the **same**
+summable bounds $M_q$ as for the iterates. Replace $u$ by
+$w$ in the displayed sum. The summands have bounds
+$|k|M_{k-q}M_q$, whose sum is finite. Thus the sum is
+holomorphic on the disc and agrees with $M_S$ on its real
+diameter. We placed the derivative on $k$ on the real
+motion before extending the formula.
+
+Consequently, if this part of the row vanishes on
+**any** open stretch of the coast, it vanishes throughout
+the coast, including release. Otherwise its interior
+zeros are isolated. At each such zero a finite derivative
+is nonzero, by the local power series. We assert no
+common bound on the order, or such a test at release.
+
+#### 1.31.2. Can an average start working later?
+
+Take one rational translation and its average $P$ as in
+§1.30.1. Denote its multiplier on input $q$ by $\chi(q)$.
+Fix an output $k$ with $\chi(k)=1$. Partition the
+nonidentity multipliers in the image of $\chi$ into sets
+$j=\{\zeta,\zeta^{-1}\}$, including singletons. Call the
+finite family $J$. Put
+$$
+ C_j=M_{\{q:\chi(q)\in j\}},\qquad
+ D_S=\sum_{j\in J\setminus S} C_j\quad(S\subseteq J).
+$$
+Both orders of a split belong together. The discrepancy
+in (29) at $k$ is $D_\varnothing$.
+
+Suppose $Pu$ follows the unforced equation on some open
+stretch. Then $D_\varnothing$ vanishes there at every
+retained output. By §1.31.1 it vanishes everywhere at
+each one. The equation is automatic on the other rows
+since the retained keys form a subgroup. Thus $Pu$ follows
+the unforced equation throughout. By uniqueness we can
+start the comparison afresh at any date of $u$.
+
+If the average fails, one fixed retained output witnesses
+failure except at isolated interior dates. At an exceptional
+date the averaged velocity may have exactly the right
+derivative. It still cannot follow its own unforced
+equation on any interval from there.
+
+So in §1.30.2 we could let each cycle choose **its own
+open stretch anywhere** on the coast. This conclusion
+concerns the coast in question. A forced motion can pass
+through the initial states of many different coasts.
+
+#### 1.31.3. An integer that survives a restart
+
+Keep the same $P,k$. Record all subsets $S$ for which
+$D_S$ vanishes identically. The record includes $J$.
+Define
+$$
+ r=\min\{|S|:D_S\equiv0\},\qquad
+ r(t)=\min\{|S|:D_S(t)=0\}.
+$$
+Only the sum is edited. The motion supplying its terms
+is the original one. A deletion need not itself be a
+translation average.
+
+By §1.31.1 restricting to any open subinterval preserves
+the entire record. In particular **$r$ is unchanged by
+restarting the coast**. At every attained date $r(t)\le r$.
+There are only finitely many deletions. Exclude the
+isolated zeros of every sum which does not vanish
+identically. On each compact interior interval this
+excludes only finitely many dates. At every remaining
+date the instantaneous record is exactly the full one.
+
+Consequently on every nonempty open subinterval $U$,
+$$
+                         r=\max_{t\in U}r(t).                 \tag{38}
+$$
+Even if we could choose a different deletion of size
+at most $l$ at each date of $U$ to make the sum zero,
+one fixed deletion of size at most $l$ would already
+suffice throughout the coast.
+
+All rational translations, all retained outputs and
+their finite lists of deletions together give only
+countably many tests. Outside a countable set of dates
+all their answers are simultaneously exact. This time
+the argument does not give local finiteness.
+
+#### 1.31.4. What a forced run would have to pass through
+
+Return to §1.30.9. At **every** date in the common
+interval take the unforced coast from the actual state
+at that date. For the same $N$ outputs and the same
+translation at each output we have
+$$
+                         r_k>L_k
+$$
+on each of these coasts. Indeed at release $D_S$ differs
+from $B_k$ by less than $\eta|B_k|$ for every
+$|S|\le L_k$. None of those sums is zero. Apply (38).
+This argument requires no common length for the coasts.
+The relative error estimate belongs to their launches.
+
+What has been counted? Even a hundred positive multiples
+of one nonzero function would require a hundred deletions.
+We could ask instead for linear independence through time.
+
+There is a warning in Step 5 of *One Bit Is All You Need,
+And You Ain't Got It*. The amplitude of harmonic $n=1,2,4,\ldots$
+at age $\tau$ is $2^{-n}e^{-n^2\tau}$. Its negative
+base-two logarithm is exactly
+$$
+                    n+\frac{\tau}{\log 2}\,n^2 .
+$$
+The signs can be chosen independently. A single age
+accounts for the change in all these numbers. Each
+harmonic continues by heat alone.
+
+Can we have many linearly independent contributions to
+one output even when the same shear supplies them at
+many outputs, and the shear itself needs nothing back?
+
+#### 1.31.5. Supply many outputs with the same rows
+
+Use §1.14.2. Fix positive integers $m,N$ and $W\ge N+m$.
+In this example $W$ denotes a band width. Write
+$$
+ J_m=\{j\in\mathbb Z:1\le |j|\le m\},\quad
+ H_j=(0,j,0),\quad V_l=(1,l,0).
+$$
+Take the velocity $\epsilon e_x$ at $H_j$ for $j\in J_m$
+and $\epsilon e_z$ at $V_l$ for $|l|\le W$. Include the
+conjugates and nothing else. Take any real $\epsilon\ne0$.
+The unforced future is global.
+
+At every $V_n$ with $|n|\le N$ there are exactly $2m$
+nonzero ordered contributions at launch,
+$$
+         H_j+V_{n-j}=V_n,\qquad -i\epsilon^2 e_z .
+$$
+The velocity at $V_{n-j}$ cannot advect the shear. Fix
+$Q>2m$ integral and use the translation of §1.30.1 with
+$v=(-n,1,0)/Q$. It fixes $V_n$. The two input phases
+in turns are $j/Q$ and $-j/Q$. Thus we have $m$ distinct
+pairs of nonidentity multipliers, each supplying exactly
+two contributions. The rate
+$$
+                         j^2+1+(n-j)^2
+$$
+also occurs at most twice, by the quadratic in $j$.
+
+Removing any $L$ pairs of multipliers and $R$ rates
+loses at most $(L+R)/m$ of the length. For prescribed
+$N$ choose $m$ so large that this is less than $\eta$
+even with the allowances (35) at all these outputs.
+The strict tests persist on a common short interval.
+Indeed only finitely many nonzero terms occur at release,
+and §1.31.1 bounds the change uniformly in the deletion.
+
+The horizontal inputs are the very same $2m$ rows at
+every output. Each of them decays by heat alone.
+
+#### 1.31.6. Can the equal contributions be independent?
+
+Widen the band to $W\ge N+m^2$. Write $g_l(t)$ for the
+vertical coefficient at $V_l$. The equation is
+$$
+ g'_l=-(1+l^2)g_l-i\epsilon\sum_{h\in J_m}e^{-h^2t}g_{l-h}.
+$$
+At release, for $|l|\le W-dm$, the derivative of order $d$
+is a single even polynomial $P_d(l)$ of degree $2d$, with
+leading coefficient $\epsilon(-1)^d$. Indeed $P_0=\epsilon$.
+Differentiating the equation as in §1.28.3 gives
+$$
+ P_{d+1}(l)=-(1+l^2)P_d(l)
+ -i\epsilon\sum_{a=0}^d\binom{d}{a}
+             \sum_{h\in J_m}(-h^2)^a P_{d-a}(l-h).
+$$
+The sum is even, by changing $h$ to $-h$, and has degree
+at most $2d$. Giving up $m$ places at either edge allows
+every shift used in the induction.
+
+Fix $|n|\le N$. The $m$ nonempty phase pairs contribute
+in direction $e_z$ with coefficients
+$$
+              C_j(t)=-i\epsilon e^{-j^2 t}
+                           (g_{n-j}(t)+g_{n+j}(t)),\quad 1\le j\le m.
+$$
+For $0\le d<m$, $C_j^{(d)}(0)$ is a polynomial of degree
+$d$ in $j^2$, with leading coefficient
+$-2i\epsilon^2(-2)^d$. Indeed apply the product rule,
+take the highest powers from $P_{d-a}(n\pm j)$ and sum
+the binomial coefficients. Our width covers all evaluations.
+
+These polynomials form a basis through degree $m-1$.
+Their evaluation matrix at $1^2,\ldots,m^2$ is invertible.
+A complex linear relation on any open interval would
+extend throughout positive time and hence to every right
+derivative at release. This proves **independence on every
+open interval**, separately at each output. We also have
+$r=m$, since the other phase pairs stay empty.
+
+#### 1.31.7. A sign change invisible to all the deletions
+
+Keep $W\ge N+2m$. Set $s_j=1$ for multiples of three,
+$s_j=-1$ otherwise. Start a second motion with horizontal
+coefficients $\epsilon s_j$ and vertical coefficients
+$\epsilon s_{-l}$, again completing by conjugation.
+All initial row lengths agree.
+
+Look at all the $V_n$ with $3\mid n$ and $|n|\le N$.
+The recipient is unchanged. Since $s_{j-n}=s_j$, each
+individual incoming product is unchanged. Thus **every
+initial deletion gives the same answer** there.
+
+Let $T_j$ be the scalar transfer from $H_j,V_{n-j}$.
+After removing the known heat derivative at its rate
+$\rho_j$, the second motion gives
+$$
+                T'_j(0)+\rho_j T_j(0)
+                  =-\epsilon^3\sum_{h\in J_m}s_j s_h s_{j+h}.
+$$
+Indeed differentiate $-i\epsilon s_j e^{-j^2 t}g_{n-j}$
+and use the vertical equation with horizontal signs.
+The width allows every second shift.
+
+The first motion has all the signs positive. No product
+of three signs exceeds one and $j=h=1$ gives minus one.
+Consequently even after summing over $j$ the derivatives
+differ at each selected output. Alternating signs
+$s_j=(-1)^j$ would have missed this test at even $n$,
+since they satisfy $s_js_h=s_{j+h}$.
+
+Thus the lengths, the individual products at the chosen
+outputs and their heat rates still do not specify what
+the inputs of those products receive. We can have as
+many such outputs together as we wish.
+
+#### 1.31.8. What the shear cannot supply
+
+Even with one phase pair the first nonzero derivative
+at release can be as late in the list as we wish. Fix
+$d\ge0$. Take horizontal velocity $b\cos y$ and vertical
+velocity $c\cos x\cos((d+1)y)$, with $bc\ne0$ and
+$3(|b|+|c|)<1$. Use $V_0$ and $v=(0,1/Q,0)$ with
+$Q>d+2$. Every transfer into $V_0$ uses one of
+$H_1,H_{-1}$ and has rate three. Thus $B_{V_0}$ is the
+discrepancy there.
+
+In the vertical equation each differentiation can
+advance at most one place towards zero. From either
+initial place $\pm(d+1)$ there is only one shortest
+route. Both start at $c/4$ and each step multiplies by
+$-ib/2$. Thus the transfer first appears at derivative
+order $d$, with vertical coefficient
+$$
+                       (-ib/2)^{d+1}c/2 .
+$$
+Indeed the velocity at zero first appears one order
+later, and $B_{V_0}$ has coefficient $g'_0+g_0$.
+
+Now take **any** of the launches of §1.14.2. At $V_n$ the
+shear is subject to a size restriction, regardless of
+the signs, delays or number of terms. By Cauchy–Schwarz,
+$$
+ |B_{V_n}|^2
+ \le \left(\sum_{j\ne0}j^{-2}\right)
+      \sum_{j\ne0}j^2 |a_j|^2 |g_{n-j}|^2
+ \le 4 I_{V_n}.                                             \tag{39}
+$$
+Use telescoping for $|j|\ge2$. The second sum occurs in
+$I_{V_n}$ of (31), with the shear as the weighted input.
+
+In particular this example can withstand all the deletions
+of §1.31.5 while failing the stronger sufficient test (37)
+as soon as one label pair is allowed. That test requires
+$|B_k|^2>32 L_k I_k/\eta^2$.
+
+Can we use the stronger inequality **before** summing
+over the outputs?
 
 ## 2. Freeboard
 

@@ -2535,6 +2535,89 @@ Each check prints the statement including its hypotheses. -/
 -- §1.30.9. One finite cycle per output
 -- The uniform finite truncation and choice of translations are by hand.
 
+-- §1.31.1. Keep any part of a row
+#check APulso.TimeContinuation.disc
+#check APulso.MaskedCoast.mask
+#check APulso.MaskedCoast.summable
+#check APulso.MaskedCoast.univ
+#check APulso.MaskedCoast.continuous
+#check APulso.MaskedCoast.analytic
+#check APulso.MaskedCoast.continuous_live
+#check APulso.MaskedCoast.analytic_live
+-- The finite order at an interior zero follows in the text.
+
+-- §1.31.2. Can an average start working later?
+#check APulso.MaskedCoast.residual
+#check APulso.SheetReturn.equation
+-- The comparison at every restart uses uniqueness in the paper.
+
+-- §1.31.3. An integer that survives a restart
+#check APulso.CancellationRecord.record
+#check APulso.CancellationRecord.instant
+#check APulso.CancellationRecord.subset_instant
+#check APulso.CancellationRecord.restrict
+#check APulso.CancellationRecord.simultaneous
+#check APulso.CancellationRecord.finite_exceptions
+#check APulso.CancellationRecord.fixed_of_frequently
+#check APulso.CancellationRecord.countable_exceptions
+#check APulso.CancellationRecord.exists_simultaneous
+#check APulso.CancellationRecord.price
+#check APulso.CancellationRecord.price_spec
+#check APulso.CancellationRecord.generic_price
+#check APulso.CancellationRecord.greatest_price
+
+-- §1.31.4. What a forced run would have to pass through
+#check APulso.MaskRecord.at_release
+#check APulso.MaskRecord.feasible
+#check APulso.MaskRecord.release_le
+#check APulso.MaskRecord.record_gt
+#check APulso.MaskRecord.price_gt_somewhere
+#check APulso.MaskRecord.price_gt_generically
+-- The input from the forced interval and the age comparison are by hand.
+
+-- §1.31.5. Supply many outputs with the same rows
+#check APulso.SharedShear.mem_band
+#check APulso.SharedShear.band_card
+#check APulso.SharedShear.launch
+#check APulso.SharedShear.global
+#check APulso.SharedShear.pulse
+#check APulso.SharedShear.slot_injective
+#check APulso.SharedShear.split
+#check APulso.SharedShear.aligned
+#check APulso.SharedShear.outside
+#check APulso.SharedShear.combined_aligned
+#check APulso.SharedShear.subsum
+#check APulso.SharedShear.output
+#check APulso.SharedShear.size
+#check APulso.SharedShear.rate_eq
+#check APulso.SharedShear.rate_card
+#check APulso.SharedShear.grouped_eq
+#check APulso.SharedShear.grouped_bound
+#check APulso.SharedShear.phases
+#check APulso.SharedShear.separated
+#check APulso.SharedShear.nontrivial
+#check APulso.SharedShear.phase_pair
+#check APulso.SharedShear.label_count
+#check APulso.SharedShear.deletion_count
+#check APulso.SharedShear.robust
+
+-- §1.31.6. Can the equal contributions be independent?
+#check APulso.ShearJets.distinct
+#check APulso.ShearJets.determinant
+#check APulso.ShearJets.nonsingular
+#check APulso.ShearJets.independent
+#check APulso.ShearJets.traces
+-- The derivative recurrence and its leading coefficients are by hand.
+
+-- §1.31.7. A sign change invisible to all the deletions
+-- The simultaneous change of signs and the derivative are by hand.
+
+-- §1.31.8. What the shear cannot supply
+#check APulso.SharedShear.output_sq
+#check APulso.ShearJets.transfer_jet
+#check APulso.ShearJets.delay
+-- Identifying the transfer with the masked group uses the text.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
