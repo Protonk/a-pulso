@@ -17,6 +17,11 @@ import APulso.AgreementSupport
 import APulso.Background
 import APulso.Budget
 import APulso.Cancellation
+import APulso.CancellationBound
+import APulso.CancellationCost
+import APulso.CancellationOrder
+import APulso.CancellationRate
+import APulso.CancellationSign
 import APulso.Catalogue
 import APulso.CentreReading
 import APulso.ClockGap
