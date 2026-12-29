@@ -2206,6 +2206,65 @@ Each check prints the statement including its hypotheses. -/
 -- §1.25.20. Does a whole rate survive?
 -- The reflected pairs at one output are a hand example.
 
+-- §1.26.1. Three requests for a cancellation
+-- The text derives the ratios from the two Fourier rows.
+#check APulso.Diameters.ratio
+#check APulso.Diameters.three_columns
+
+-- §1.26.2. A shortest pair
+#check APulso.Diameters.occupied
+#check APulso.Diameters.grouped
+#check APulso.Diameters.mem_ends
+#check APulso.Diameters.twice
+#check APulso.Diameters.gap_eq
+#check APulso.Diameters.rate_gap
+#check APulso.Diameters.cross_sum
+#check APulso.Diameters.shorter
+#check APulso.Diameters.least
+
+-- §1.26.3. Unequal lengths
+#check APulso.FourierProducts.quiet_iff
+#check APulso.FourierProducts.quiet_cross_matched
+#check APulso.FourierProducts.quiet_cross
+#check APulso.Diameters.same_sphere
+#check APulso.Diameters.first_unequal
+
+-- §1.26.4. Which velocity lines can be quiet together?
+-- The 3D frame and its connection to the projection are in the text.
+-- Lean checks the contraction after expansion in the chosen frame.
+#check APulso.QuietCircle.contraction
+#check APulso.QuietCircle.diameter
+#check APulso.QuietCircle.turn_invertible
+
+-- §1.26.5. Two routes across the circle
+#check APulso.QuietCircle.two_routes
+#check APulso.QuietCircle.separation
+#check APulso.QuietCircle.signed_crosses
+
+-- §1.26.6. The opposite key
+-- The identification of the two paths as reflections is a hand proof.
+#check APulso.QuietCircle.axis_dot
+#check APulso.QuietCircle.axis_gram
+#check APulso.QuietCircle.two_reflections
+#check APulso.QuietCircle.circular_line
+#check APulso.QuietCircle.circular_diameter
+#check APulso.Diameters.exact_group
+
+-- §1.26.7. What did the opposite key supply?
+-- The four-key example and the rationality of the squared height ratio
+-- are in the text. The coordinate obstruction is formal.
+#check APulso.QuietCircle.opposite_active
+#check APulso.QuietCircle.gram
+#check APulso.QuietCircle.three_lines
+#check APulso.QuietCircle.ratio_obstruction
+#check APulso.QuietCircle.no_three
+
+-- §1.26.8. Follow one cancellation
+-- The unrestricted descent and equivalence use the hand geometry in
+-- §§1.26.4–6. The descent from an unequal pair is proved in Lean.
+#check APulso.Diameters.companion
+#check APulso.Diameters.unequal_descent
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

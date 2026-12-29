@@ -265,6 +265,13 @@ stay fixed on the prefix. Check both directions in §§1.25.18–19.
 In §1.25.20 try adding different pairs of one rate before taking
 the length. What information disappears?
 
+Section 1.26 asks which cancellations the same rows can support
+simultaneously. Try the three requests in §1.26.1. In §1.26.2
+minimize the squared separation over **all** active pairs at one
+state. Follow the two routes in §1.26.5, then see what the
+opposite key adds. The four-key example in §1.26.7 tests that
+last premise.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -488,6 +495,8 @@ claims with their formal statements still requires reading both.
 | §1.25.13–14 What a miss requires | [One finite set](../APulso/MovingExcess.lean) · [Force error](../APulso/PairDuhamel.lean) | Lean proves the implication given the bound (11) and checks the error for one pair. The text sums the error over all pairs. |
 | §1.25.15–16 Small transporting factors | [Integer determinant](../APulso/ThinPlane.lean) · [Size after projection](../APulso/ReverseOrders.lean) | Lean proves the determinant is zero and the quantitative estimate (16). The shell argument, annulus count and example testing the sixth power are in the text. |
 | §1.25.17–20 Test the projected sums | [Finite comparison](../APulso/ProjectedPrice.lean) | Lean checks (17) and the comparison on the smaller set of pairs. The summation in the fifth Sobolev norm, the full equivalence and the cancellation at one rate are hand proofs. |
+| §1.26.1–3 Shortest pairs | [Diameters](../APulso/Diameters.lean) · [Crossing pairs](../APulso/QuietCross.lean) | Lean checks the ratio obstruction, the strict decrease of the squared separation and the exact result for a shortest active pair of unequal lengths. |
+| §1.26.4–8 The opposite key | [Two routes](../APulso/QuietCircle.lean) · [Descent](../APulso/Diameters.lean) | Lean checks the coordinate identities, the reflection argument in the plane and the rational obstruction. The construction of the frames, the examples and the proof combining the cases are in the text. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

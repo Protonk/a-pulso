@@ -47,8 +47,8 @@ readings. The difference tells us about the action still to come.
 We construct forced runs from kicks and estimate how a change
 of history affects the reading. We follow particles and waves,
 recover the unforced reading and study how the rows of one
-motion affect each other. Section 1.25 tests arrival with the
-force left on.
+motion affect each other. Sections 1.25 and 1.26 test arrival and the
+simultaneous cancellation of interactions.
 
 §1.1 The question at a clock
 
@@ -99,6 +99,8 @@ force left on.
 §1.24 What does a return cost?
 
 §1.25 Which products must replace what heat removes?
+
+§1.26 Can the same rows cancel everywhere?
 
 ### 1.1. The question at a clock
 
@@ -12459,6 +12461,348 @@ prevents recovering the individual contributions from one
 summed rate. Can cancellations of this kind persist across
 enough outputs and rates on **one motion** to hide the excess
 required by §1.25.19? The comparison above leaves this open.
+
+### 1.26. Can the same rows cancel everywhere?
+
+#### 1.26.1. Three requests for a cancellation
+
+In §1.25.20 we found two nonzero vectors whose sum was zero.
+How freely could we have specified the second vector? Try
+asking for three cancellations at once.
+
+Choose three distinct positive integers. For each $m$ among
+them take two keys and velocities
+$$
+ p_m=(m,0,0),\quad q_m=(m,1,0),\qquad
+ u_{p_m}=A_m e_y,\quad u_{q_m}=B_m(-1,m,0),
+$$
+with all six coefficients nonzero. Include their conjugates
+at opposite keys. Set the rest to zero.
+
+Take any two indices $m<n$. At output $(m+n,1,0)$ and
+rate $m^2+n^2+1$ the only occupied unordered pairs are
+$\{p_m,q_n\}$ and $\{p_n,q_m\}$. The heights have to be
+zero and one, and the sum and sum of squares determine the
+two horizontal coordinates up to exchange.
+
+Write $d=n^2-m^2$. In §1.25.12 the vector before projection
+for the first pair is $-i A_m B_n(-1,n-m,0)$. Test it
+against $(-1,m+n,0)$, already perpendicular to the output.
+The other pair exchanges $m,n$. Both have zero last component,
+so cancellation is equivalent to
+$$
+ (1+d)A_m B_n+(1-d)A_n B_m=0 .
+$$
+For $b_m=B_m/A_m$ this requires
+$$
+ b_n=f(d)b_m,\qquad f(d)=\frac{d-1}{d+1}.
+$$
+
+Any two of our three requests can be met. Choose a nonzero
+ratio at their shared index and solve for the others. For
+all three we need $f(a+b)=f(a)f(b)$, where $a,b$ are the
+two successive differences of squares. But $f$ is strictly
+increasing and takes values between zero and one here. For
+indices $1,2,3$ the two routes demand $b_3=b_1/3$ and
+$b_3=7b_1/9$.
+
+#### 1.26.2. A shortest pair
+
+We will need no special arrangement of the keys now.
+Fix any one state. Call a key **occupied** if its velocity
+is nonzero. For two keys $p,q$ let $T_{pq}$ be the projected
+sum of the two orders in §1.25.12. Call the pair **active**
+if $T_{pq}\ne0$ and **quiet** otherwise. An active pair has
+both keys occupied and $p\ne\pm q$, by transversality.
+
+At output $k$ and product rate $\rho$ write
+$$
+ G_{k,\rho}=\sum_{\substack{p+q=k\\|p|^2+|q|^2=\rho}}
+                 -i(q\cdot u_p)\Pi_k u_q .
+$$
+This counts ordered pairs. Equivalently add $T_{pq}$ once
+per unordered pair. The diagonal contributes zero. At $k=0$
+every term is zero. This notation groups terms in an identity.
+It specifies no order of operations for the motion.
+
+**Claim.** If any active pair exists, take **any** one
+minimizing $|p-q|^2$ over all active pairs. At its output
+and rate it is the only unordered pair of occupied keys.
+In particular
+$$
+ G_{p+q,\,|p|^2+|q|^2}=T_{pq}\ne0 .
+$$
+The support can be infinite. The squared distances are
+nonnegative integers, so the minimum exists. Once we have
+such a pair, the argument for uniqueness uses the geometry
+of the keys and the presence of their opposites.
+
+Indeed fix $k,\rho$. Every representation satisfies
+$$
+ |p-q|^2=2\rho-|k|^2,\qquad p+q=k .
+$$
+Thus the pairs are diameters of one sphere about $k/2$.
+There are finitely many lattice points on it. For a
+different diameter $\{r,s\}$,
+$$
+ |p-r|^2+|p-s|^2=|p-q|^2,
+$$
+and likewise with $q$ in place of $p$. All four distances
+across the two diameters are strictly smaller. So for our
+shortest active pair all four crosses are quiet. We must
+show that $r,s$ cannot both be occupied.
+
+#### 1.26.3. Unequal lengths
+
+Suppose all four keys are occupied. For a quiet pair of
+unequal lengths, **both** transporting factors vanish. By
+§1.25.12 the unprojected sum vanishes too, and its contraction
+gives the product of the two factors zero. In the sum the
+remaining factor multiplies a nonzero velocity, so it is
+zero as well.
+
+If $\{|p|,|q|\}$ and $\{|r|,|s|\}$ have no common length,
+apply this to all four crosses. Then $u_p$ annihilates
+$r,s$ and $p$, hence $q=r+s-p$ too. Similarly $p\cdot u_q=0$.
+This contradicts activity. If one length is common then
+both match by the equality of the rates.
+
+After exchanging $r,s$ if needed, suppose
+$|p|=|r|\ne|q|=|s|$. Now $p,s$ are independent. Indeed
+for $d=p-r=s-q$ we have
+$$
+ p\cdot d=s\cdot d=|d|^2/2>0.
+$$
+Proportionality would give $p=s$. Similarly $q,r$ are
+independent. The quiet pair $p,s$ has both velocities
+perpendicular to both keys. In three dimensions this leaves
+one complex line. Thus for nonzero scalars $A,B$,
+$$
+ u_s=A u_p,\qquad u_r=B u_q .
+$$
+Write $Z_{pq}$ for the sum before projection. Since
+$r\cdot u_p=q\cdot u_p$ and $s\cdot u_q=p\cdot u_q$,
+$$
+ Z_{pr}=B Z_{pq},\qquad Z_{qs}=A Z_{pq}.
+$$
+The two projections on the left vanish. But $Z_{pq}\ne0$,
+so both $p+r$ and $q+s$ lie on its line. Neither can be
+zero since opposite keys give zero unprojected sum.
+Their sum is $2k\ne0$. This makes $T_{pq}=0$, again
+a contradiction. It remains to consider four equal lengths.
+
+#### 1.26.4. Which velocity lines can be quiet together?
+
+Suppose all four keys have length $\ell$. Write
+$$
+ \begin{aligned}
+ p&=He+Rx,& q&=He-Rx,\\
+ r&=He+Ry,& s&=He-Ry,
+ \end{aligned}
+ \qquad H=|k|/2,\quad e=k/|k|,\quad \ell^2=H^2+R^2 .
+$$
+Here $H,R>0$ and $x,y$ are unit vectors perpendicular to
+$e$. Put $c=x\cdot y$, $t=e\cdot(x\times y)$, so
+$c^2+t^2=1$ and $t\ne0$. The two directions are measured
+in the same plane, with no need to order the four keys.
+
+At $p$ write $v_x$ for the two complex coordinates of $u_p$
+in the orthonormal frame
+$$
+ \left(\frac{Hx-Re}{\ell},\ e\times x\right).
+$$
+Use the analogous frames at the other three keys. Put
+$$
+ M(c,t)=
+ \begin{pmatrix}a&b\\-b&a\end{pmatrix},\qquad
+ a=R^2+(\ell^2+H^2)c,\quad b=2H\ell t .
+$$
+This matrix is invertible. If $t=0$ the diagonal entries
+are $2\ell^2$ or $-2H^2$, and otherwise $a^2+b^2>0$.
+
+**Rule.** The pair $p,r$ is quiet exactly when $v_y$
+lies on the complex line of $M(c,t)v_x$. Indeed
+$(p-r)\cdot Z_{pr}=0$ by §1.25.12. Since $p+r$ is
+perpendicular to $p-r$, it suffices to test $Z_{pr}$
+against $p\times r$. Substitution gives
+$$
+ (p\times r)\cdot Z_{pr}
+    =-i\,\frac{R^2(1-c)}{\ell}\det(M(c,t)v_x,v_y).
+$$
+For example, writing $v_x=(A,B)$ gives
+$r\cdot u_p=R[H(c-1)A+\ell t B]/\ell$ and
+$(p\times r)\cdot u_p=R[-\ell t A+H(c-1)B]$.
+Exchange $x,y$ and reverse the cross product for the
+other two factors. The rule also applies to $p,q$,
+with $M(-1,0)=-2H^2 I$. Activity of $p,q$ therefore
+means that $v_x,v_{-x}$ are independent.
+
+#### 1.26.5. Two routes across the circle
+
+All four crosses are quiet. The coordinate rule in
+§1.26.4 can take the line at $p$ to the line at $q$ by
+way of $r$ or by way of $s$. Thus both matrices
+$$
+ M(-c,t)M(c,t),\qquad M(c,-t)M(-c,-t)
+$$
+take $v_x$ into the line of $v_{-x}$. Add the matrices.
+The off-diagonal entries cancel, giving
+$$
+ \begin{aligned}
+ 2\big(R^4-(\ell^2+H^2)^2 c^2-4H^2\ell^2 t^2\big)I
+     =2\big(R^4 t^2-4H^2\ell^2\big)I .
+ \end{aligned}
+$$
+The columns $v_x,v_{-x}$ are independent, so
+$$
+ R^4(1-c^2)=4H^2\ell^2 .                                        \tag{18}
+$$
+
+This is restrictive, but possible. We have yet to use the
+fact that our velocity field is real. In particular the
+key $-r$ is occupied. Where is it relative to $p,q$?
+
+Equation (18) gives $R^2>2H^2$ and
+$$
+ (R^2-2H^2)^2-R^4c^2=8H^4>0 .
+$$
+Thus $R^2|c|<R^2-2H^2$. Both squared distances from
+$-r$ to $p,q$ are strictly less than $|p-q|^2$,
+$$
+ |p+r|^2,\ |q+r|^2\ \le\ 4H^2+2R^2(1+|c|)<4R^2 .
+$$
+The pairs $p,-r$ and $q,-r$ must therefore be quiet too.
+
+We now have two ways to determine the line of the velocity
+at $-r$ from the one at $r$. These use the pairs through
+$p$ and through $q$. The next step compares the two answers
+in the common plane perpendicular to $r$.
+
+#### 1.26.6. The opposite key
+
+For any two nonparallel unit directions $n,m$ put
+$N=(n\times m)/|n\times m|$. Write the velocities at
+$\ell n,\ell m$ in the frames
+$$
+ (N\times n,N),\qquad (N\times m,N)
+$$
+as $(A,B)$ and $(C,D)$ respectively. The component along
+$N$ of the two orders together is
+$-i\ell|n\times m|(AD-BC)$. Thus when the two occupied
+keys are quiet their coordinate lines agree.
+
+Take $n=r/\ell$, $m=p/\ell$. Going from $n$ through $m$
+to $-n$ uses the same $N$ on both steps. At $-n$ the first
+frame vector reverses while the second stays fixed. So
+the line of $u_{-r}$ in $r^\perp$ is the reflection of
+the line of $u_r$ about the axis $r\times p$. Going by $q$
+gives a second reflection about $r\times q$.
+
+These axes are neither parallel nor perpendicular. Indeed
+$$
+ (r\times p)\cdot(r\times q)
+    =\ell^2(H^2-R^2)-(H^2+R^2c)(H^2-R^2c)=-R^4t^2 ,
+$$
+and the squared area of their parallelogram is
+$\ell^2\det(r,p,q)^2=4H^2R^4\ell^2t^2>0$.
+
+Choose a real orthonormal frame of $r^\perp$ with first
+axis $(1,0)$. Write the direction of the second axis as
+$(a,b)$ of unit length. Then
+$ab\ne0$. For a complex column $(A,B)$ the two images are
+$$
+ (A,-B),\qquad
+ \big((a^2-b^2)A+2ab B,\ 2ab A-(a^2-b^2)B\big).
+$$
+Their determinant $2ab(A^2+B^2)$ must vanish. This gives
+$A^2+B^2=0$, an identity unchanged by real orthonormal
+changes of frame. These are squares, with no conjugation.
+
+In the frame of §1.26.4, $v_y$ must therefore lie on one
+of the two lines $(1,\pm i)$. Every matrix $M$ preserves
+each such line. The quiet pairs from $r$ to $p,q$ now
+put $v_x,v_{-x}$ on the **same** line, contradicting
+activity. This proves the claim of §1.26.2.
+
+#### 1.26.7. What did the opposite key supply?
+
+We used only the presence of $-r$ with a nonzero velocity.
+Even its phase was immaterial. To see the effect of dropping
+this premise, allow complex fields without the requirement
+of conjugate coefficients. Use only the four keys
+$$
+ \begin{aligned}
+ p&=(2,1,-2),&q&=(0,0,3),\\
+ r&=(0,3,0),&s&=(2,-2,1).
+ \end{aligned}
+$$
+Here $k=(2,1,1)$, $\ell=3$, $H^2=3/2$, $R^2=15/2$,
+$c=1/5$ and $t^2=24/25$. Thus (18) holds. In the frames
+of §1.26.4 take
+$$
+ v_x=(1,0),\quad v_{-x}=(0,1),\qquad
+ v_y=M(c,t)v_x,\quad v_{-y}=M(-c,-t)v_x .
+$$
+Both products of matrices in §1.26.5 have zero diagonal
+and are invertible. Thus all four crosses are quiet. Both
+diameters are active, since the columns at $y,-y$ have
+determinant $4H\ell t R^2\ne0$. The two diameters share
+the shortest active distance, output and rate.
+
+**Could they cancel?** At equal lengths $T_{pq}$ lies along
+$k\times p$, by §1.25.12. The second vector lies along the
+distinct line $k\times r$. Cancellation would need at least
+three active diameters. If they were shortest, (18) would
+apply to every two. Their three horizontal unit vectors
+would have all pairwise dot products of one magnitude $d<1$.
+The Gram determinant gives $1-3d^2\pm2d^3=0$, hence $d=1/2$.
+Equation (18) now requires
+$$
+ 3(1-u)^2=16u,\qquad u=H^2/\ell^2 .
+$$
+This is impossible since $u=|k|^2/(4\ell^2)$ is rational
+and the discriminant is $448=64\cdot7$. Thus even without
+opposite keys the shortest active distance leaves a
+nonzero group on the lattice. Uniqueness can fail.
+
+#### 1.26.8. Follow one cancellation
+
+Return to real velocity fields. At the rate $12$ in
+§1.25.20, the two diameters at $(4,0,0)$ have squared
+distance $8$. Cross $p=(1,1,0)$ with the reflected partner
+$s=(3,1,0)$. Their squared distance is $4$. Before projection
+the sum of the two orders is $4i e_y$. Projecting gives
+$$
+ G_{(4,2,0),12}=T_{ps}=\frac{8i}{5}(-1,2,0).
+$$
+The second coordinates of the keys add to two here.
+No other occupied unordered pair has this output. Thus the
+same four velocities that gave zero at one output require
+a nonzero value at another.
+
+More generally, if an active pair has another occupied
+diameter at its output and rate, some strictly closer pair
+among the four endpoints and their negatives must be active.
+Indeed §§1.26.3–6 used only quietness of shorter pairs
+among these keys. If the new pair also has company, repeat.
+The positive integer squared distance decreases strictly.
+
+Consequently, at **any** given state,
+$$
+ \big(\forall k,\rho,\ G_{k,\rho}=0\big)
+ \quad\Longleftrightarrow\quad
+ \big(\forall p,q,\ T_{pq}=0\big).
+$$
+We may even restrict the right side to $|p-q|^2\le D$ if
+we restrict the left side to $2\rho-|k|^2\le D$.
+The descent compares identities at one state. It uses no
+passage of time and gives no order in which the motion
+must compute the terms.
+
+The surviving pair could be very small. Also the vectors
+at different rates can still cancel at a common output.
+How many different rates at one output could a motion
+afford to do without?
 
 ## 2. Freeboard
 
