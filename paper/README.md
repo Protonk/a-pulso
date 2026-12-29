@@ -362,6 +362,16 @@ prefix. This justifies exhaustion before deriving bounds independent
 of $m$. See [the comparison](../APulso/RelayClip.lean) and
 [the induction](../APulso/RelayDepth.lean).
 
+To keep the forests of §1.33.1 on this same interval, start with
+[`RelayTogether.switching`](../APulso/RelayTogether.lean). Specify
+$N$ and a lower bound for $M$. Lean can increase $M$ to pay for the
+names chosen along all the histories. It takes the current allowance
+to be $(A+3N)(1+X)$ so that it can reserve all three names for each
+root before constructing any history. A forest avoids one fixed
+list of weight at most $A$. Its earlier dates and ranks are fixed
+as the receiving date moves. The proof says nothing about the
+share of the sum carried by that particular forest.
+
 In §1.33.17 Lean gets a slightly stronger bound on the total loss.
 Count each pair lost to a forbidden output at **both** of its inputs.
 The same factor of two occurs in the sum before deletion, so the
@@ -613,11 +623,11 @@ claims with their formal statements still requires reading both.
 | §1.32.10–13 Simultaneous outputs | [Production](../APulso/SupplyRoots.lean) · [Coasts](../APulso/MaskRecord.lean) | Lean checks (51) on finite sets and the scalar excess bound. The [actual balance](../APulso/RelayBalanceX.lean), [rejected rows](../APulso/RelayRejected.lean), [integrability](../APulso/RelayCost.lean) and [absorption](../APulso/RelayAbsorb.lean) give [adjustable (50)](../APulso/RelayCritical.lean) from (48) for the capped rows. The switch-off application here is by hand. |
 | §1.33.1–3 Stop separately | [Ranks](../APulso/RelayRank.lean) · [Dates](../APulso/RelayMarks.lean) · [Common term](../APulso/RelayStop.lean) | Lean defines the recursion using the actual heat receipts and proves integrability, openness, monotonicity and existence of an earlier eligible pair. It proves [(54)](../APulso/RelayOmitted.lean) on each active rank and [(55)](../APulso/RelayClip.lean) with clipped iterates. |
 | §1.33.4–7 Cost at the stop | [Dual estimate](../APulso/RelayDual.lean) · [Heat](../APulso/RelayHeat.lean) · [Diagonal](../APulso/RelayRank.lean) | Lean checks (56), the finite heat estimate, scalar absorption and the shift in frequency weight on finite sets. The [array bounds](../APulso/RelayArray.lean), [heat comparison](../APulso/RelayEstimate.lean), [source cost](../APulso/RelaySourceCost.lean) and [row limits](../APulso/RelayDiagonal.lean) give (48) at [every fixed depth](../APulso/RelayDepth.lean). There is a direct [depth one proof](../APulso/RelayFirst.lean). |
-| §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) · [Surplus](../APulso/RelaySurplus.lean) | From adjustable (50), Lean finds a strictly interior date and finite rows in (57). It checks (58) even for infinite lists, the remaining component and a positive combined pair. |
-| §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean checks the construction of a finite family of forests given starting rows and local choices for every allowed list. Supplying the starting triples and choices on the actual motion, the common interval and the switch-off consequence are by hand. |
+| §1.33.8–10 Retain a share | [Outputs](../APulso/RelayRoots.lean) · [Inputs](../APulso/RelayLoss.lean) · [Surplus](../APulso/RelaySurplus.lean) | From adjustable (50), Lean finds a strictly interior date and finite rows in (57). It checks (58) even for infinite lists, the remaining component and a positive combined pair. Integrating the remaining component and summing it over all available roots in §1.33.10 are by hand. |
+| §1.33.11–12 Distinct names | [History](../APulso/RelayChoice.lean) · [Forests](../APulso/RelayForest.lean) · [Finite family](../APulso/RelayMenu.lean) | Lean chooses [current triples](../APulso/RelayStarts.lean) and [earlier pairs](../APulso/RelayEarlier.lean) on the actual motion. [Names](../APulso/RelayNames.lean) identify opposite signs. [Persistence](../APulso/RelayPersistence.lean) gives one interval for the [whole family](../APulso/RelayActualForest.lean). The additional conclusion for an unforced coast is by hand. |
 | §1.33.13–17 Repeated inputs | [Orders](../APulso/RelayOrders.lean) · [Three places](../APulso/RelayVertices.lean) · [Erasures](../APulso/RelayPeel.lean) · [Positive pairs](../APulso/RelayPositive.lean) · [Open interval](../APulso/RelayOpen.lean) · [Deletion](../APulso/RelayDeletion.lean) | Lean checks (60)–(62) for the actual projected terms. From (57) it chooses the pairs in (59) on a common interval, with the sparse bound and removal of any allowed list. |
 | §1.33.18 Changing assignments | [Selections](../APulso/RelaySource.lean) · [Heat kernel](../APulso/RelayKernel.lean) · [Arc](../APulso/RelayMotion.lean) | Lean proves (63) for measurable selections of actual incoming orders. It checks the bound on every finite part, summability over all outputs and the integral with the receiving heat factor. |
-| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). At every fixed positive depth [the full implication](../APulso/RelayApplication.lean) starts with a missed horizon. |
+| §1.33.19 Earlier receipts | [Inputs](../APulso/RelayInputs.lean) · [Prefixes](../APulso/RelayLate.lean) · [Application](../APulso/RelayActual.lean) | Lean proves (64) for the actual marked inputs, the uniform late choice and the constant allowance from the forced energy balance. The [interval theorem](../APulso/RelayInterval.lean) supplies the current contribution and marked inputs from adjustable (50). At every fixed positive depth [the full implication](../APulso/RelayApplication.lean) starts with a missed horizon. The [joint result](../APulso/RelayTogether.lean) includes the forests. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

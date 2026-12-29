@@ -2850,17 +2850,30 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayForest.histories
 #check APulso.RelayForest.reserve
 #check APulso.RelayForest.build
--- Choosing the starting triples and supplying the local choices on actual
--- dates are by hand. The forest reserves a history for each starting row.
+#check APulso.RelayNames.name_iff
+#check APulso.RelayNames.Mark
+#check APulso.RelayNames.AtRank
+#check APulso.RelayNames.Split
+#check APulso.RelayEarlier.empty
+#check APulso.RelayEarlier.choose
+#check APulso.RelayNames.Ready
+#check APulso.RelayStarts.start
+-- Three starting rows per root, each with its own history.
 
 -- §1.33.12. One finite family for every list
 #check APulso.RelayForest.combined_bound
 #check APulso.RelayMenu.finite_family
 #check APulso.RelayMenu.budget
 #check APulso.RelayForest.finite_family
--- The starting rows and local choices must exist for every allowed list,
--- even infinite ones.
--- Passing to a common interval and applying the coast result are by hand.
+#check APulso.RelayNames.Fixed
+#check APulso.RelayPersistence.mark
+#check APulso.RelayPersistence.fixed
+#check APulso.RelayActualForest.history
+#check APulso.RelayActualForest.histories
+#check APulso.RelayActualForest.names
+#check APulso.RelayActualForest.Family
+#check APulso.RelayActualForest.near
+-- The additional conclusion for an unforced coast is by hand.
 
 -- §1.33.13. Can the distinct choices carry the sum?
 -- The statement (59) combines the following steps.
@@ -2943,8 +2956,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.RelayCritical.first_window
 #check APulso.RelayApplication.window
 #check APulso.RelayApplication.switching
--- At every fixed positive depth a miss supplies the common interval,
--- the current family and the bound on earlier receipts.
+#check APulso.RelayTogether.Together
+#check APulso.RelayTogether.application
+#check APulso.RelayTogether.switching
+-- The last result includes the finite family of forests on that interval.
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
