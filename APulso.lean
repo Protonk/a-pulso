@@ -13,6 +13,7 @@ import APulso.AgreementKernel
 import APulso.AgreementLog
 import APulso.AgreementPrice
 import APulso.AgreementSign
+import APulso.AgreementSupport
 import APulso.Background
 import APulso.Budget
 import APulso.Catalogue
