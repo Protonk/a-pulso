@@ -16557,15 +16557,91 @@ divided by.
 
 We shall also need
 $$
-                 W_{-1}(u-v)\le 26\sqrt D/R .                \tag{72}
+                 W_{-1}(u-v)\le 18\sqrt D/R .                \tag{72}
 $$
-Indeed the sum of $|j|^{-5}$ beyond $R$ is at most
-$125\sum_{i\ge0}(2^iR)^{-2}<169/R^2$. The shell from
-$r$ to $2r$ fits in a box of at most $(5r)^3$ keys.
+Put $n=\lfloor R\rfloor$. Beyond $R$ sum $|j|^{-5}$
+inside and outside the cube $|j|_\infty\le n$. By
+§1.13.7, keeping two inverse powers inside and four
+outside gives
+$$
+ \sum_{|j|>R}|j|^{-5}\le 26n/R^3+26/(nR)\le78/R^2.
+$$
 Use Cauchy–Schwarz once for each state.
 
 As the interval of possible answers shrinks, can the
 question of the sign keep falling inside it?
+
+
+#### 1.35.3. Can we do this away from the start?
+
+Choose any date $T>0$. At $H_m=(0,m,0)$ put the
+horizontal coefficient $i A_m e_x$ at time zero. Take a
+rapidly decreasing real odd sequence with $A_1,A_2>0$
+and infinitely many nonzero terms. For instance take a
+positive multiple of $2^{-m}$ for $m>0$. This shear coasts
+by heat, with $A_m$ replaced by $a_m(t)=A_m e^{-m^2 t}$.
+
+Add any vertical $H^5$ field on lines of keys
+$K_j=(N,j,0)$, $N>2$ integral, and their negatives.
+Use real vertical coefficients $v_j$ on a line. The
+conjugacy condition determines the opposite line. It
+imposes no relation between $v_j$ and $v_{-j}$ on this one.
+
+By §1.7.2 the whole field has a global unforced motion.
+Only the shear transports. Projection leaves the vertical
+terms unchanged. On each line
+$$
+ \begin{aligned}
+ v'_j&=-(N^2+j^2)v_j+D_j,\\
+ D_j&=N\sum_{m>0}a_m(t)(v_{j-m}-v_{j+m}).
+ \end{aligned}                                               \tag{73}
+$$
+The plus sign on the first term comes from $-iN$ times $i$.
+
+On $[0,T]$ all rows are bounded by continuity in
+$\|\cdot\|_3$. Thus the sum converges uniformly. The proof
+of §1.7.6 gives uniqueness on the line. Over a duration
+$h$ the supremum of a difference starting at zero is
+bounded by $hB_*$ times itself, with
+$B_*=2N\sum_{m>0}|A_m|$. Subdivide for this one $N$.
+In particular real rows stay real and their evolution
+is linear, whatever we put on the other lines.
+
+#### 1.35.4. Specify a band at the far end
+
+Start with $v_j(0)=0$ for $|j|>n$. We may take $n$ so
+large that $d=n+\tfrac12>B_*$. As in §1.22.6 put the
+exponent halfway between the last heat rate kept and
+the first one left out. Set
+$$
+ y_j(t)=e^{(N^2+n^2+d)(t-T)}v_j(t),\qquad
+ M=\sup_{j,\,0\le t\le T}|y_j(t)|,\quad
+ U=\max_{|j|\le n}|v_j(T)|.
+$$
+The drive in the weighted equation is bounded by $B_*M$.
+The coefficient of $y_j$ is at least $d$ in the band
+and at most $-d$ outside. Integrate **backwards** from
+$T$ inside and **forwards** from zero outside. Thus
+$$
+ |y_j(t)|\le
+ \begin{cases}
+ e^{-d(T-t)}U+(1-e^{-d(T-t)})B_*M/d & (|j|\le n),\\
+ (1-e^{-dt})B_*M/d & (|j|>n).
+ \end{cases}
+$$
+Hence $M\le\max(U,B_*M/d)$, so $M\le U$.
+
+If the final band vanishes the entire launch was zero.
+The linear map from the initial band to the final one is
+square, hence onto. Match any prescribed values there.
+The remaining rows at $T$ are bounded by $B_*U/d$.
+
+Now take a sequence tending to zero at both ends. Match
+its values on increasing bands. The bound just proved
+and the vanishing tail give uniform approximation. The
+initial polynomials may get very expensive. We have
+bounded them only after multiplying by a weight that
+at launch can be very small.
 
 
 ## 2. Freeboard

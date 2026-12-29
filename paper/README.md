@@ -451,6 +451,11 @@ For §1.35 start with [`SquareRemainder.log_rate`](../APulso/SquareRemainder.lea
 `Away` says the added field vanishes at every participating key.
 `response_append` shows how the second operation depends on the first band.
 
+The [line equation](../APulso/ShearBandRows.lean) uses all signed shear
+indices. `ShearBand.start_law` applies it to the actual coast from a finite
+vertical launch. `Rows.low_injective` takes agreement of the high rows at
+launch and the low rows at the terminal date.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -717,7 +722,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.34.3–4 Common columns | [Lattice planes](../APulso/SquarePlane.lean) · [Row sums](../APulso/SquareMatrix.lean) · [Overlap](../APulso/SquareOverlap.lean) · [Incident sums](../APulso/SquareCharge.lean) | `SquarePacking.Low.test` gives the bilinear form of (66). `SquareTail.below_cut` supplies (67) at dyadic cuts. |
 | §1.34.5–6 Largest partners | [Weights](../APulso/SquareWeights.lean) · [Blocks](../APulso/SquareBlock.lean) · [Sets](../APulso/SquareLargest.lean) · [Partition](../APulso/SquarePartition.lean) · [Shell](../APulso/SquareShell.lean) · [Tail](../APulso/SquareTail.lean) | `SquareShell.bound` uses the two orders separately and allows a larger absolute constant. `SquareChange.paired_block` checks the printed factor four. |
 | §1.34.7–10 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. `SquareExample.every_rate` checks (69) with the participating coefficients fixed. |
-| §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. The bounds (71) and (72) are by hand. |
+| §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. See [diameter](../APulso/SquareCompletion.lean) and [distance](../APulso/SquareDistance.lean) for (71) and (72). |
+| §1.35.3–4 Reach a band at a positive date | [Bounds](../APulso/ShearBand.lean) · [Prescription](../APulso/ShearPrescription.lean) · [Coast](../APulso/ShearPrescriptionCoast.lean) | `prescribe_low` solves the finite problem. `approximate` controls the whole terminal line. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

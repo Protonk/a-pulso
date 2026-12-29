@@ -3086,6 +3086,26 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.incoming_sum
 #check APulso.ReturnQuota.at_output
 #check APulso.RelayRoots.Z_sum
+#check APulso.SquareCompletion.diameter
+#check APulso.SquareDistance.inverse_fifth
+#check APulso.SquareDistance.distance
+
+-- §1.35.3. Can we do this away from the start?
+#check APulso.ShearBand.drive
+#check APulso.ShearBand.Rows
+#check APulso.ShearBand.Rows.unique
+#check APulso.ShearBand.heat_bound
+#check APulso.ShearBand.start_global
+#check APulso.ShearBand.start_law
+#check APulso.ShearBand.start_real
+
+-- §1.35.4. Specify a band at the far end
+#check APulso.ShearBand.Rows.gap_bound
+#check APulso.ShearBand.Rows.high_terminal
+#check APulso.ShearBand.Rows.low_injective
+#check APulso.ShearBand.basis
+#check APulso.ShearBand.prescribe_low
+#check APulso.ShearBand.approximate
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

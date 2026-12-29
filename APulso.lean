@@ -234,7 +234,11 @@ import APulso.SharedCorner
 import APulso.SharedKick
 import APulso.SharedShear
 import APulso.ShearAccuracy
+import APulso.ShearBand
+import APulso.ShearBandRows
 import APulso.ShearJets
+import APulso.ShearPrescription
+import APulso.ShearPrescriptionCoast
 import APulso.ShearRelay
 import APulso.ShearSigns
 import APulso.SheetReturn
@@ -246,6 +250,8 @@ import APulso.Signs
 import APulso.SquareBlock
 import APulso.SquareChange
 import APulso.SquareCharge
+import APulso.SquareCompletion
+import APulso.SquareDistance
 import APulso.SquareExample
 import APulso.SquareLargest
 import APulso.SquareMatrix
