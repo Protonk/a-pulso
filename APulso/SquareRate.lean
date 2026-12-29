@@ -81,12 +81,35 @@ theorem contribution_reversed (v : State) (k p : Lattice) :
     c v (k,k-p) = c v (k,p) := by
   simp [c, add_comm]
 
+/-- R_c of §1.34.8. Input rows come first in the arguments of ratio,
+while RelayPositive.c takes the output first in each ordered pair. -/
 def ratio (v : State) (p p' k k' : Lattice) : ℝ :=
   c v (k,p) * c v (k',p') / (c v (k',p) * c v (k,p'))
 
+/-- The alternating sum [J/c] in (68), with the same diagonal as ratio. -/
 def balance (v : State) (g : Coeffs) (p p' k k' : Lattice) : ℝ :=
   adjustment v g k p / c v (k,p) + adjustment v g k' p' / c v (k',p') -
     adjustment v g k' p / c v (k',p) - adjustment v g k p' / c v (k,p')
+
+/-- The order of the rows fixes the sign in (68). Reversing it changes
+both signs, leaving the stationarity condition unchanged. -/
+theorem swap_rows (v : State) (g : Coeffs) (p p' k k' : Lattice) :
+    mark p' p k k' = -mark p p' k k' ∧
+    ratio v p' p k k' = (ratio v p p' k k')⁻¹ ∧
+    balance v g p' p k k' = -balance v g p p' k k' := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [mark, CyclicSheets.dot, Prod.fst_sub, Prod.snd_sub]
+    ring
+  · rw [ratio, ratio, inv_div]
+    congr 1 <;> exact mul_comm _ _
+  · unfold balance
+    ring
+
+theorem compensation_swap (v : State) (g : Coeffs) (p p' k k' : Lattice) :
+    balance v g p' p k k' = (mark p' p k k' : ℝ) ↔
+      balance v g p p' k k' = (mark p p' k k' : ℝ) := by
+  obtain ⟨hm,_,hb⟩ := swap_rows v g p p' k k'
+  rw [hm,hb,Int.cast_neg,neg_inj]
 
 private theorem log_quotient {a b c d : ℝ → ℝ} {A B C D : ℝ}
     (ha : HasDerivWithinAt a A (Ici t) t) (hb : HasDerivWithinAt b B (Ici t) t)

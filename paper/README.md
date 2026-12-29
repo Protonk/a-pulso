@@ -31,6 +31,37 @@ and make a prediction. Later exercises ask you to
 [erase a Fourier pair](onboarding/removal.md).
 For a sitting with fresh readers see [the host's guide](onboarding/workshop.md).
 
+## Use the library
+
+After `import APulso`, use the following names with the `APulso.`
+prefix or with `open APulso`. The [importing client](Check.lean)
+prints the full hypotheses. In the comparison estimates the state
+type is `Toromi.SuccessorProcedure.State`, the inverse-length norm
+$W_{-1}$ is `Toromi.GlobalControl.minusOne` and the fresh $G$ is
+`Toromi.Lifetime.observable`.
+
+| Starting question | First declaration | What it gives |
+| --- | --- | --- |
+| Did the forced run reach $H$? | [`forcedEndpoint_eq_none_iff`](../APulso/ForcedValue.lean) | On $s\le H$, a missing endpoint is equivalent to absence of a forced arc with the given start. `forcedEndpoint_isSome_iff` detects arrival with the constant one. |
+| Can the coast from there last forever? | `forcedSwitchOff_pos_iff` | The positive test with $G$ requires both arrival and a global future. |
+| I have a positive $G$. Can I use the row equations? | [`live_of_pos`](../APulso/CoastLifetime.lean) | For $t\ge0$ use `Arc.of_coast (live_of_pos h ht)`. From `flow.limit v = none` use `live_of_limit_none`. The two results `SlowMode.global_iff_observable_pos` and `SlowMode.global_iff_limit_none` convert between all three forms. |
+| Where does the edited run go? | [`Arc.replay_compare`](../APulso/Intrinsic.lean) | One kick, the original force on its suffix, one attained replay and the comparison at every intermediate date. `Arc.response` gives the disturbance itself. |
+| Can I use the pool calculations? | [`import Freeboard`](../examples/Freeboard.lean) | `Freeboard.coast` starts from the two velocities and seconds. The [station guide](../examples/Water/README.md#start-from-the-red-bead) gives an importing example. |
+
+For a planar velocity use `Planar.live`. The finite shear launches
+in §1.14 and the phase data in §1.13 have `Interference.Launch.live`
+and `Phase.live`. Each supplies a single date for `Arc.of_coast`.
+
+Three results called `reached_iff` test arrival under their respective
+hypotheses. [`Release.reached_iff`](../APulso/EarlyRelease.lean) starts
+at zero and tests one early release.
+[`HeatCredit.reached_iff`](../APulso/HeatExcess.lean) bounds the charge
+after choosing permitted lists on every attained prefix.
+[`OutputMass.reached_iff`](../APulso/OutputMass.lean) bounds the size
+of the nonlinear outputs after cancellation. For a sufficient condition
+using just the initial state and the prescribed force, start with
+[`forced_of_budget`](../APulso/ForceBudget.lean).
+
 ## Read the argument
 
 The first question concerns the future available at an attained state.
@@ -80,7 +111,20 @@ to the original force pattern, allowing an affine part of the
 pressure. The [scope note](../docs/acceleration.md) explains which
 parts of the smooth periodic problem remain outside these statements.
 
-§1.13 asks what a row does while receiving a transfer. In §1.13.2
+§1.13 asks what a row does while receiving a transfer.
+To erase the Fourier pair $\pm k$, use `Brocot.omitRows (Brocot.Rows.pair k) u`.
+Use `Brocot.keepRows` to keep just those rows. With positive work at
+$k$, [`Brocot.single_row_difference`](../APulso/EraseFourierPair.lean)
+gives one occupied surviving row, the initial comparison of rates
+and the strict comparison throughout a short attained interval.
+Both squared amplitudes could still decrease.
+
+`Erase.pair` is the pair of pulses in §1.9. The two masks also have
+different jobs. `Interference.Launch.mask` deletes rows from the launch.
+`MaskedCoast.mask` selects transported inputs in the sum at one output
+and leaves the velocity unchanged.
+
+In §1.13.2
 compare the opening derivatives of velocity and squared amplitude
 in the same empty row. In §§1.13.3–5 distinguish one interval for
 all transfers from an interval of growth for a finite list of rows.
@@ -186,7 +230,10 @@ the stated extra hypothesis. Whether that window is always available
 at a hypothetical finite stop remains open.
 
 In §1.21 keep the horizon fixed and move the date when we switch
-off the force. In §1.21.4 see how much action a surviving coast
+off the force. `Release.discount u H s` (also called `Release.reading`)
+is $D_s$, the discount on the remaining coast. Its fourth root on
+an attained coast is `Release.weight`. The fresh $G$ is
+`Toromi.Lifetime.observable (u s)` and is bounded by $D_s$. In §1.21.4 see how much action a surviving coast
 must spend **by the horizon** if the forced run misses it. In
 §1.21.5 one early switch can certify forced arrival. In §1.21.6
 compare two switches over the same remaining time. In §§1.21.7–8
@@ -394,7 +441,11 @@ the next size $T$, it keeps $\sum f^2+2(\sum f)^2/T$ below six times
 the sum of squared row norms used so far. This gives the same
 uniform estimate as summing the geometric kernel in the paper.
 The [three coasts](../APulso/SquareExample.lean) are independent
-of the miss hypothesis. Start at `SquareExample.table`.
+of the miss hypothesis. Start at `SquareExample.table`. For an
+arbitrary real right derivative $d$ use `SquareExample.every_rate d`.
+Its `.opening` and `.rate` fields keep the four contributions with
+the derivative on the same global solution. `SquareExample.opposite_norm`
+compares opposite derivatives with identical lengths at every key.
 
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
@@ -402,6 +453,10 @@ change the timing and save the current. In §2.2, `red.contact` measures
 the blend of the two layers at the red bead. In §2.3, compare it with
 `toys.coast(red, 0).a`. [`Water.slow_from_contact`](../examples/Water.lean)
 gives their exact relation for the [fitted column](../examples/Water/README.md).
+In [`Water.Station`](../examples/Water/Station.lean), `saved` starts
+at the contact reading, `surface` takes local column time and `coast`
+takes seconds. The station uses $(m,s)$ in m/s. Multiply both by
+depth before giving them to `Water.local_coast`.
 The spill and the motion of the hoop are measurements in Freeboard.
 In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
 Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)
@@ -477,12 +532,20 @@ lake env lean -DwarningAsError=true paper/Check.lean
 go-to-definition on any entry to inspect the proof. For the assumptions
 of an individual result, use `#print axioms` in place of `#check`.
 Replay the local modules with
-`lake env leanchecker -v APulso RestoreShear ActionLoop`.
+`LEAN_NUM_THREADS=2 lake env leanchecker -v APulso RestoreShear ActionLoop Water Freeboard`.
+Limiting the workers reduces peak memory during replay.
 For a smaller replay, select individual modules. For example,
 `lake env leanchecker -v APulso.ThreadHistory APulso.ThreadTurns`
 checks those two modules against their imports.
 The client checks access to the declarations. Comparing the mathematical
 claims with their formal statements still requires reading both.
+
+The guide shortens the names in a few families. In §§1.19.18–41
+look up `Products.history` under
+`APulso.Interference.Cosine.Profile.Products.history`. For the
+three different relay constructions start at `APulso.Relay.wave_law`
+in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
+`APulso.Crosswind.Relay.launch` in §1.19.46.
 
 | Proof steps | Where to begin | What to check |
 | --- | --- | --- |
@@ -649,7 +712,7 @@ claims with their formal statements still requires reading both.
 | §1.34.1–2 Marked squares | [Packing](../APulso/SquarePacking.lean) · [Application](../APulso/Squares.lean) | `Squares.application` gives (65) on the attained interval. The fraction is of the retained positive sum. |
 | §1.34.3–4 Common columns | [Lattice planes](../APulso/SquarePlane.lean) · [Row sums](../APulso/SquareMatrix.lean) · [Overlap](../APulso/SquareOverlap.lean) · [Incident sums](../APulso/SquareCharge.lean) | `SquarePacking.Low.test` gives the bilinear form of (66). `SquareTail.below_cut` supplies (67) at dyadic cuts. |
 | §1.34.5–6 Largest partners | [Weights](../APulso/SquareWeights.lean) · [Blocks](../APulso/SquareBlock.lean) · [Sets](../APulso/SquareLargest.lean) · [Partition](../APulso/SquarePartition.lean) · [Shell](../APulso/SquareShell.lean) · [Tail](../APulso/SquareTail.lean) | `SquareShell.bound` uses the two orders separately and allows a larger absolute constant. `SquareChange.paired_block` checks the printed factor four. |
-| §1.34.7–9 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. |
+| §1.34.7–10 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. `SquareExample.every_rate` checks (69) with the participating coefficients fixed. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

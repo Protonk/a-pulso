@@ -1,11 +1,7 @@
 import Toromi.LifetimeLatticeBound
 import APulso
 import RestoreShear
-import Water.Surface
-import Water.Face
-import Water.Arrival
-import Water.Crossing
-import Water.Travel
+import Freeboard
 
 /-! A client of the public library in the order of the article.
 Each check prints the statement including its hypotheses. -/
@@ -21,6 +17,10 @@ Each check prints the statement including its hypotheses. -/
 #check Toromi.Lifetime.Scaling.action_rows
 #check Toromi.Lifetime.observable
 #check Toromi.Lifetime.observable_pos_iff_global
+#check APulso.live_of_pos
+#check APulso.live_of_limit_none
+#check APulso.SlowMode.global_iff_limit_none
+#check APulso.SlowMode.global_iff_observable_pos
 #check Toromi.Lifetime.weights_vanish_at_breakdown
 #check APulso.Arc.of_coast
 #check Toromi.Lifetime.restart_domain
@@ -156,10 +156,13 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.3.17. Reach the horizon from an original arc
 #check APulso.Arc.replay
+#check APulso.Arc.replay_compare
 #check APulso.Arc.response
 
 -- §1.3.18. Keep the attainment test separate
 #check APulso.forcedEndpoint
+#check APulso.forcedEndpoint_eq_none_iff
+#check APulso.forcedEndpoint_isSome_iff
 #check APulso.forcedValue_pos_iff
 #check APulso.forcedSwitchOff_pos_iff
 #check APulso.forcedValue_restart
@@ -686,6 +689,7 @@ Each check prints the statement including its hypotheses. -/
 #check Toromi.GlobalControl.enstrophy_stretch
 #check APulso.Planar.enstrophy_rate
 #check APulso.Planar.global
+#check APulso.Planar.live
 #check APulso.Trip.reached
 
 -- §1.11.3. Two parts of one fluid
@@ -829,11 +833,19 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.gain_rate
 #check APulso.Brocot.rowWork_sum_zero
 #check APulso.Brocot.omitRows_apply
+#check APulso.Brocot.Rows.pair
+#check APulso.Brocot.omitRows
+#check APulso.Brocot.omitRows_pair_apply
+#check APulso.Brocot.keepRows
+#check APulso.Brocot.keepRows_apply
+#check APulso.Brocot.keepRows_pair
 #check APulso.Brocot.rate_change
 #check APulso.Brocot.outsideReceipt_sum
 #check APulso.Brocot.pair_sum
 #check APulso.Brocot.single_row_receipt
+#check APulso.Brocot.outsideReceipt_pos_iff
 #check APulso.Brocot.early_difference
+#check APulso.Brocot.single_row_difference
 
 -- §1.13.2. What an empty row can report
 #check APulso.Phase.triad_global
@@ -848,6 +860,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.13.3. Receiving and passing on
 #check APulso.Phase.global
+#check APulso.Phase.live
 #check APulso.Relay.wave_law
 #check APulso.Relay.opening
 #check APulso.Relay.power_rate
@@ -918,6 +931,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.14.2. One more reading in a shear
 #check APulso.Interference.Launch.global
+#check APulso.Interference.Launch.live
 #check APulso.Interference.Launch.load_eq
 #check APulso.Interference.Launch.speed_eq
 #check APulso.Interference.Launch.effect_eq
@@ -1816,6 +1830,8 @@ Each check prints the statement including its hypotheses. -/
 -- §1.21.1. Keep the date and move the switch
 #check APulso.Release.impulse
 #check APulso.Release.reading
+#check APulso.Release.discount
+#check APulso.Release.weight
 #check APulso.Release.fresh_le
 
 -- §1.21.2. Follow the separation alone
@@ -2978,6 +2994,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Squares.scale
 #check APulso.Squares.share
 #check APulso.Squares.Return
+#check APulso.Squares.Return.share
+#check APulso.Squares.Return.mass
+#check APulso.Squares.Return.rate
 #check APulso.Squares.application
 
 -- §1.34.3. How many outputs can two inputs share?
@@ -3026,6 +3045,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareRate.balance
 #check APulso.SquareRate.log_ratio_rate
 #check APulso.SquareRate.stationary_iff
+#check APulso.SquareRate.swap_rows
+#check APulso.SquareRate.compensation_swap
 #check APulso.Squares.rate
 #check APulso.Squares.on_arc
 
@@ -3038,7 +3059,21 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareExample.balance_eq
 #check APulso.SquareExample.rate
 #check APulso.SquareExample.Reading
+#check APulso.SquareExample.reading_range
 #check APulso.SquareExample.table
+
+-- §1.34.10. Keep even the participating coefficients
+#check APulso.SquareExample.Extended.launch
+#check APulso.SquareExample.Extended.row_rate
+#check APulso.SquareExample.Extended.balance_eq
+#check APulso.SquareExample.preparation
+#check APulso.SquareExample.Prescribed
+#check APulso.SquareExample.Prescribed.opening
+#check APulso.SquareExample.Prescribed.balance_eq
+#check APulso.SquareExample.Prescribed.rate
+#check APulso.SquareExample.every_rate
+#check APulso.SquareExample.same_elsewhere
+#check APulso.SquareExample.opposite_norm
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
@@ -3046,6 +3081,9 @@ Each check prints the statement including its hypotheses. -/
 -- §2.2. What starts the hoop?
 -- The hoop is measured in examples/freeboard/hoop.mjs.
 #check Water.contact_layers
+#check Water.Station.Reading
+#check Water.Station.measure_state
+#check Water.Station.saved
 #check Water.surface_eq
 #check Water.Surface.return_iff
 
@@ -3056,6 +3094,16 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Column.coast
 #check Water.column
 #check Water.local_coast
+-- Water.local_coast takes momenta. The station takes velocities.
+-- Water.clock converts seconds to the local time used by evolve.
+#check Freeboard.clock
+#check Water.Station.evolve
+#check Water.Station.surface
+#check Water.Station.coast
+#check Freeboard.coast
+#check Water.Station.program
+#check Water.Station.discounted
+#check Water.Station.contrast_bound
 #check Water.Stress.halves
 #check Water.Stress.cost
 #check Water.Stress.swap

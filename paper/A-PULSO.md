@@ -16140,7 +16140,7 @@ pass the local comparison in (59) at all three places?
 
 Draw a line for each split in (59). Join its shorter
 signed input $p$ to its signed output $k$. On a tie
-use the first input in a fixed representative. Keep the
+use the input recorded with $k$ in a fixed representative. Keep the
 two roles separate even when the names agree. The ends
 determine the other input $q=k-p$. No two lines have
 the same ends.
@@ -16423,8 +16423,11 @@ $$
  u_{(5,j,0)}=b\,e_z\quad(-2\le j\le1)
 $$
 with $a,b>0$. Include the conjugate partners and no
-other keys. The planar shear follows heat. By §1.7.2
-each preparation has a global unforced coast.
+other keys. The velocity has the form $(U(y),0,w(x,y))$.
+Only $U\partial_x w$ survives in the advection and the
+pressure is constant in space. Thus $U_t=U_{yy}$ and
+$w_t+U\partial_x w=\Delta w$. By §1.7.2 each preparation
+has a global unforced coast.
 
 At preparation each of the four splits has
 $c_{ij}/|k_j|=5ab^2$. Only the shear transports.
@@ -16449,10 +16452,47 @@ $$
 \end{array}
 $$
 
-These are different full states. The middle reading
-asserts stationarity only at preparation. On a miss,
-how many of the marks in (65) can the same row
-equations offset at once?
+The unscaled contributions are $10$ at $k_1$ and
+$2\sqrt{26}$ at $k_2$ in all three preparations.
+The middle reading asserts a zero derivative only
+at preparation. With $5ab^2=2$ these rates fill exactly $(-\infty,2)$.
+We changed the coefficients that produce the four
+readings. Can we keep those too?
+
+#### 1.34.10. Keep even the participating coefficients
+
+In the middle preparation keep $a=2/5$ and $b=1$. Keep
+both shear coefficients, both outputs and every partner
+in §1.34.1. We can prescribe **any real** value of the
+right derivative of $\log R_c$ at zero.
+
+Add just
+$$
+          u_{(5,-3,0)}=\lambda e_z,\qquad
+          u_{(-5,3,0)}=\lambda e_z,\qquad \lambda\in\mathbb R.
+$$
+The vertical addition still gives a global coast by
+§1.7.2. The four contributions stay exactly as they
+were. What has changed in the three partner equations?
+
+Set $v_{-3}=\lambda$ in the formula for $s_n$.
+Both $s_{-1}$ and $s_{-2}$ gain $5a\lambda$, while
+$s_0$ is unchanged. The partner at $-1$ occurs **twice**
+on the first diagonal. The other two occur once each
+on the second. Hence
+$$
+        [J/c]=2s_{-1}-s_0-s_{-2}=-2+2\lambda,
+         \qquad(\log R_c)'(0+)=2\lambda .                     \tag{69}
+$$
+Choose $\lambda$ to be half the desired rate. Reversing
+its sign reverses the derivative while preserving the
+length of **every** Fourier coefficient in the field.
+
+A single square can therefore leave its rate entirely
+undetermined even with all its own coefficients supplied.
+The freedom here was in a different row of the same
+equation. How many marks in (65) can the same rows
+offset at once?
 
 
 ## 2. Freeboard
@@ -16582,6 +16622,11 @@ these determine the fitted curve $a\cos x+b\cos(3x)$, where
 $x$ runs from zero at the surface to $\pi/2$ at the bed.
 At the surface we read $a+b$. A thin region near the top can
 run against the average of the whole upper half.
+
+In a saved sample, `red.m` and `red.s` are the mean and
+half-difference of the layer velocities in m/s. The solver
+stores both multiplied by depth $h$. The call `toys.coast`
+takes seconds $T$ and uses local time $\mathrm{mixing}\,T/h^2$.
 
 **Let just that column mix.** Use the saved reading at its
 recorded depth of about $1.11$ metres. Leave out the beads
