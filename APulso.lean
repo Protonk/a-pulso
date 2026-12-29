@@ -79,6 +79,7 @@ import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking
 import APulso.HeatExcess
+import APulso.HeatOverlap
 import APulso.HelpDates
 import APulso.Immediate
 import APulso.IndependentOrders
@@ -122,6 +123,7 @@ import APulso.OpeningSign
 import APulso.OrbitSizes
 import APulso.OrbitTests
 import APulso.OuterPair
+import APulso.OutputMass
 import APulso.OverlapLimit
 import APulso.PairDuhamel
 import APulso.PairPlacement
@@ -135,6 +137,7 @@ import APulso.ProjectedPrice
 import APulso.QuietCircle
 import APulso.QuietCross
 import APulso.QuietWork
+import APulso.RateClasses
 import APulso.RecipientWindow
 import APulso.Reciprocity
 import APulso.Recoil
@@ -181,6 +184,7 @@ import APulso.ThreadTurns
 import APulso.ThreeRows
 import APulso.ThreeTables
 import APulso.ThroughOthers
+import APulso.TimeSize
 import APulso.TriangleShift
 import APulso.TripExperiment
 import APulso.TurnCost

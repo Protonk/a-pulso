@@ -2265,6 +2265,53 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Diameters.companion
 #check APulso.Diameters.unequal_descent
 
+-- §1.27.1. Keep the full vector at each output
+#check APulso.Diameters.grouped_sum
+#check APulso.OutputMass.gamma
+#check APulso.OutputMass.gamma_cont
+#check APulso.OutputMass.gamma_le
+#check APulso.OutputMass.Budget
+
+-- §1.27.2. What overlapping heat integrals cost
+#check APulso.HeatOverlap.response
+#check APulso.HeatOverlap.response_cont
+#check APulso.HeatOverlap.response_rate
+#check APulso.HeatOverlap.pair
+#check APulso.HeatOverlap.overlap
+#check APulso.HeatOverlap.square
+#check APulso.TimeSize.triangle
+
+-- §1.27.3. How much must survive on one prefix?
+#check APulso.OutputMass.row
+#check APulso.OutputMass.row_bound
+#check APulso.OutputMass.mass_bound
+#check APulso.OutputMass.finite_bound
+#check APulso.OutputMass.allowance
+#check APulso.OutputMass.one_set
+#check APulso.OutputMass.budget_of_arrival
+#check APulso.OutputMass.costly_of_miss
+#check APulso.OutputMass.reached_iff
+
+-- §1.27.4. How large can one rate be?
+-- The proof of (21) is in the text. It uses (13)–(14) on translated
+-- cubes and sums the two ranges of output sizes separately.
+
+-- §1.27.5. One bound against all the choices
+-- Lean checks the estimate with any continuous subtraction of bounded
+-- time size. The application to the rate supremum uses the hand bound (21).
+#check APulso.OutputMass.reserve
+#check APulso.OutputMass.costly_excess
+#check APulso.Diameters.retained
+
+-- §1.27.6. Many rates at many outputs at once
+#check APulso.Diameters.more
+#check APulso.Diameters.many
+-- The output count and simultaneous conclusion are in the text.
+
+-- §1.27.7. Let the vectors cancel over time too
+-- The text combines the row formula, (19) and (21) to compare
+-- responses with rate choices depending on both dates.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

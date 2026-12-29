@@ -272,6 +272,13 @@ state. Follow the two routes in §1.26.5, then see what the
 opposite key adds. The four-key example in §1.26.7 tests that
 last premise.
 
+Section 1.27 sums the vectors at each output before taking a
+length. Follow the heat rate of the output in §§1.27.1–3 and the
+product rate of the inputs in §1.27.4. If a horizon is missed,
+§1.27.6 requires many distinct rates at many outputs on the
+same interval. In §1.27.7 even the choice of rates removed at
+an earlier date can depend on the later one.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -497,6 +504,8 @@ claims with their formal statements still requires reading both.
 | §1.25.17–20 Test the projected sums | [Finite comparison](../APulso/ProjectedPrice.lean) | Lean checks (17) and the comparison on the smaller set of pairs. The summation in the fifth Sobolev norm, the full equivalence and the cancellation at one rate are hand proofs. |
 | §1.26.1–3 Shortest pairs | [Diameters](../APulso/Diameters.lean) · [Crossing pairs](../APulso/QuietCross.lean) | Lean checks the ratio obstruction, the strict decrease of the squared separation and the exact result for a shortest active pair of unequal lengths. |
 | §1.26.4–8 The opposite key | [Two routes](../APulso/QuietCircle.lean) · [Descent](../APulso/Diameters.lean) | Lean checks the coordinate identities, the reflection argument in the plane and the rational obstruction. The construction of the frames, the examples and the proof combining the cases are in the text. |
+| §1.27.1–3 The whole coefficient | [Rate groups](../APulso/RateClasses.lean) · [Overlapping integrals](../APulso/HeatOverlap.lean) · [Time norm](../APulso/TimeSize.lean) · [Arrival](../APulso/OutputMass.lean) | Lean checks the regrouping, heat estimate and arrival criterion for the full nonlinear coefficient. |
+| §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

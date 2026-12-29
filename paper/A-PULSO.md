@@ -47,7 +47,7 @@ readings. The difference tells us about the action still to come.
 We construct forced runs from kicks and estimate how a change
 of history affects the reading. We follow particles and waves,
 recover the unforced reading and study how the rows of one
-motion affect each other. Sections 1.25 and 1.26 test arrival and the
+motion affect each other. Sections 1.25–1.27 test arrival and the
 simultaneous cancellation of interactions.
 
 §1.1 The question at a clock
@@ -101,6 +101,8 @@ simultaneous cancellation of interactions.
 §1.25 Which products must replace what heat removes?
 
 §1.26 Can the same rows cancel everywhere?
+
+§1.27 How many rates must act together?
 
 ### 1.1. The question at a clock
 
@@ -12803,6 +12805,297 @@ The surviving pair could be very small. Also the vectors
 at different rates can still cancel at a common output.
 How many different rates at one output could a motion
 afford to do without?
+
+### 1.27. How many rates must act together?
+
+#### 1.27.1. Keep the full vector at each output
+
+Section 1.26 concerns exact zeros. A small surviving
+contribution need give little control over the terms
+that cancelled. We now allow cancellation both within and
+between rates. We will show that missing a forced horizon
+would require arbitrarily many distinct rates contributing
+in a common direction at each of arbitrarily many outputs
+**at once**.
+
+Keep $a,g,s,H$ and any attained prefix $[s,b]$ of §1.25.1.
+Write $W=W_0(u)$, $I=\int_s^b W^2$ and keep the bounds
+$E\le M$, $\int_s^b Y\le M$. For a scalar function on
+this prefix put
+$$
+ \mathcal N(f)=\left(\int_s^b f(t)^2\,dt\right)^{1/2}.
+$$
+At each nonzero output $k$ the actual nonlinear coefficient is
+$$
+ B_k=B(u,u)_k=\sum_\rho G_{k,\rho}.
+$$
+This regrouping of the absolutely convergent convolution
+is valid by §1.1.4. The distinct product rates $\rho$ are
+integers. For any finite set $F$ of nonzero outputs let
+$$
+ \Gamma_F=\sum_{k\in F}\frac{|B_k|}{|k|^2}.
+$$
+Only the **full vector** at each output enters this sum.
+The weight uses the heat rate of the output, which can
+differ from every contributing product rate.
+
+**Claim.** The forced motion reaches $H$ exactly when
+$\mathcal N(\Gamma_F)$ has a common finite bound over all
+attained prefixes and all finite $F$.
+
+At arrival $\Gamma_F\le W_{-1}(B)\le W^2/2$ by §1.1.4
+and $|k|\ge1$. All prefixes agree with the attained arc,
+on which $W$ is continuous. For the other direction we
+will compare $\mathcal N(\Gamma_F)$ with $\sqrt I$.
+
+#### 1.27.2. What overlapping heat integrals cost
+
+Give each member $k$ of a finite set a positive number
+$\mu_k$ and a continuous nonnegative function $h_k$. Put
+$$
+ y_k(t)=\int_s^t \mu_k e^{-\mu_k(t-v)}h_k(v)\,dv,\qquad
+ Y_*=\sum_k y_k,\quad H_*=\sum_k h_k .
+$$
+Then
+$$
+ \mathcal N(Y_*)\le 2\mathcal N(H_*).                             \tag{19}
+$$
+The constant is independent of the number and spacing
+of the rates. In particular there is no need to find
+disjoint intervals for the different outputs.
+
+Indeed $y_k'=\mu_k(h_k-y_k)$, with $y_k(s)=0$. Multiply
+by $y_j$ and add the equation with the indices exchanged,
+$$
+ \frac{(y_k y_j)'}{\mu_k+\mu_j}+y_k y_j
+   =\frac{\mu_k h_k y_j+\mu_j h_j y_k}{\mu_k+\mu_j}
+   \le h_k y_j+h_j y_k .
+$$
+The integrated derivative on the left is nonnegative.
+Integrate, then sum over all ordered pairs to get
+$$
+ \int_s^b Y_*^2\le 2\int_s^b Y_* H_*
+    \le 2\mathcal N(Y_*)\mathcal N(H_*).
+$$
+This proves (19), including the case of a zero left side.
+
+The normalization matters. A source $d_k$ entering an
+equation $z'_k+\mu_k z_k=d_k$ contributes
+$\int_s^t e^{-\mu_k(t-v)}d_k(v)\,dv$ to $z_k(t)$.
+Its magnitude is bounded by $y_k$ with
+$h_k=|d_k|/\mu_k$. This is how the weight in
+§1.27.1 enters.
+
+#### 1.27.3. How much must survive on one prefix?
+
+Put $W_F=\sum_{k\in F}|u_k|$. The equation on each row gives
+$$
+ u_k(t)=e^{-|k|^2(t-s)}a_k+
+     \int_s^t e^{-|k|^2(t-v)}\big(B_k(v)+g_k(v)\big)\,dv .
+$$
+Use (19) with $\mu_k=|k|^2$ and
+$h_k=(|B_k|+|g_k|)/\mu_k$. Then
+$$
+ \begin{aligned}
+ \mathcal N(W_F)&\le C_0+2\mathcal N(\Gamma_F),\\
+ C_0&=\sqrt{H-s}\,W_0(a)
+       +2\left(\int_s^H W_0(g(t))^2\,dt\right)^{1/2}.
+ \end{aligned}                                                   \tag{20}
+$$
+Indeed the initial contribution to $W_F$ is at most $W_0(a)$,
+and the force contributes at most $W_0(g)$ to the sum of
+the $h_k$. Apply the triangle inequality in time. These
+two allowances use only the given data.
+
+On this prefix increase $F$ to all nonzero keys. Then
+$\mathcal N(W_F)$ increases to $\sqrt I$. In particular
+for every $\eta>0$ there is one finite $F$ on which
+$$
+ \sqrt I<C_0+2\mathcal N(\Gamma_F)+\eta .
+$$
+If the right side has a uniform bound for all prefixes,
+§1.3.16 gives arrival. This proves the claim of §1.27.1.
+
+The finite set was chosen by the mass of the velocity on
+this prefix. We may now test the very same $F$ against
+different accounts of which rates contributed to $B_k$.
+How much could we lose by taking away the largest group
+at each output?
+
+#### 1.27.4. How large can one rate be?
+
+At each date put
+$$
+ m_k=\sup_\rho |G_{k,\rho}|,\qquad
+ h_k=\frac{1}{|k|}\sup_\rho
+       \sum_{\substack{p+q=k\\|p|^2+|q|^2=\rho}} x_p x_q ,
+ \qquad x_p=|u_p| .
+$$
+Transversality gives $q\cdot u_p=k\cdot u_p$. Thus
+$m_k/|k|^2\le h_k$. Both suprema are continuous in time.
+Indeed the change of any restricted convolution of the
+products between states $u,v$ is at most
+$(\|u\|_0+\|v\|_0)\|u-v\|_0$ by Cauchy–Schwarz. For the
+vector convolution include the factor $|k|$. These estimates
+are uniform in the restriction.
+
+We claim, with a numerical constant,
+$$
+ \sum_{k\ne0} h_k \le C\sqrt{EY}.                                 \tag{21}
+$$
+Select one rate independently at each of finitely many
+outputs. We bound the sum for these choices and then
+take suprema. Work on the shells $P,Q$ of §1.25.10,
+with $X_P$ the $\ell^2$ norm of $x$ on shell $P$.
+Suppose $P\le Q$. If $P\le Q/4$ then $|k|>Q/2$, so
+(14) divided by $Q/2$ costs at most
+$C\sqrt{PQ}\,X_P X_Q$.
+
+For $Q/2\le P\le Q$ also restrict $K\le |k|<2K$.
+Partition both input shells on a common grid of half-open
+cubes of side $2K$. A cube meets at most $27$ partner
+cubes under $|p+q|<2K$, in either direction. Indeed each
+pair of coordinate indices sums to $-2,-1$ or $0$.
+Apply (13) on each cube pair and divide by $K$. Summing
+by Cauchy–Schwarz with this bounded multiplicity costs
+at most $C K X_P X_Q$. Summing dyadic $K\le2Q$ gives
+again $C\sqrt{PQ}\,X_P X_Q$.
+
+Finally $\sqrt{PQ}=Q\sqrt{P/Q}$. At fixed dyadic ratio,
+$\sum X_P Q X_Q\le\sqrt{EY}$ by Cauchy–Schwarz. Sum
+the geometric series and exchange the inputs for $P>Q$.
+This proves (21).
+
+#### 1.27.5. One bound against all the choices
+
+Fix $0\le\alpha<1/2$, $A\ge0$ and an integer $L\ge0$.
+On any attained prefix use the finite set $F$ of §1.27.3.
+For any continuous $D$ we have
+$$
+ \begin{aligned}
+ (\tfrac12-\alpha)\sqrt I
+   <\mathcal N\big((\Gamma_F-\alpha W-D)_+\big)
+        +\mathcal N(D)+(C_0+\eta)/2 .
+ \end{aligned}
+$$
+Indeed $\Gamma_F\le(\Gamma_F-\alpha W-D)_++\alpha W+D$.
+Use the triangle inequality. In particular take
+$$
+ D=A+L\sum_{k\in F}\frac{m_k}{|k|^2},\qquad
+ \mathcal N(D)\le A\sqrt{H-s}+CLM ,
+$$
+by (21), $E\le M$ and $\int_s^b Y\le M$.
+
+If $H$ is missed, the time size
+$\mathcal N((\Gamma_F-\alpha W-D)_+)$ therefore exceeds
+any prescribed bound on some prefix and finite set.
+This requires a positive excess on a set of positive
+duration. It cannot be supplied at an isolated date.
+
+For each output now remove any $L$ or fewer whole rates
+from $B_k$. Call the remaining vector $\widetilde B_k$.
+At every date
+$$
+ |\widetilde B_k|\ge (|B_k|-L m_k)_+ .
+$$
+In fact for $B_k\ne0$ its real component along $B_k$ is
+at least $|B_k|-L m_k$, by taking the real part of the
+inner product with $B_k/|B_k|$. Thus even after all the
+choices, the sum of $|\widetilde B_k|/|k|^2$ over $F$
+exceeds $\alpha W+A$ by at least the original excess
+wherever it was positive.
+
+This gives another equivalent test for arrival. In
+§1.27.1 allow such removals, changing freely at every
+date and output. Require one bound, with some measurable
+choice for each prefix and $F$. At arrival take empty
+lists. For a miss use the preceding estimate with
+$\alpha=A=0$.
+
+#### 1.27.6. Many rates at many outputs at once
+
+A miss would require more than the failure of a finite
+budget. Give **any** integers $N,L\ge1$. On an attained
+interval of positive length there would be at least $N$
+distinct outputs, each with more than $L$ distinct product
+rates having strictly positive component along the actual
+nonlinear coefficient of that output. Even the outputs
+and the witnessing rates can be held fixed on this interval.
+
+Indeed take $A=NM+1$ in §1.27.5 and any date of positive
+excess. Put
+$$
+ V=\{k\in F: |B_k|>L m_k\}.
+$$
+Then
+$$
+ \alpha W+A
+   <\sum_{k\in V}\frac{|B_k|-L m_k}{|k|^2}
+   \le M\sum_{k\in V}\frac1{|k|}\le M\,\#V .
+$$
+Here $|B_k|\le |k|\sum_{p+q=k} x_p x_q\le |k|E$.
+Thus even $N$ outputs would be too few. We can exclude any
+prescribed finite set of outputs by increasing $N$ by
+its cardinality.
+
+At each $k\in V$ we have
+$$
+ |B_k|^2=\sum_\rho\operatorname{Re}
+                       \langle B_k,G_{k,\rho}\rangle .
+$$
+Each summand is at most $|B_k|m_k$. If at most $L$ were
+positive, their sum would fall short. Select $L+1$ positive
+ones for each of $N$ outputs. Their strict inequalities
+persist on a common interval by continuity. The directions
+$B_k$ themselves can change.
+
+The conclusion can be required after any earlier attained
+date strictly below $H$. Apply the argument starting with
+the state there. Arrival from that state under the continuing
+force would give arrival of the original motion by joining
+the arcs.
+
+#### 1.27.7. Let the vectors cancel over time too
+
+In §1.27.5 we took lengths of the remaining vectors at each
+date. We can first integrate their signed contributions.
+On the attained prefix let
+$$
+ R_k(t)=\int_s^t e^{-|k|^2(t-v)}
+   \left(B_k(v)-\sum_{\rho\in U_k(t,v)}G_{k,\rho}(v)\right)dv .
+$$
+Use measurable lists of at most $L$ rates. The list may
+depend even on both dates. We have
+$$
+ \left|\mathcal N\left(\sum_{k\in F}|R_k|\right)
+                 -\mathcal N(W_F)\right|\le C_0+2CLM .
+$$
+
+Indeed the removed source at $v$ has length at most
+$L|k|^2 h_k(v)$ with $h_k$ from §1.27.4. This bound is
+independent of $t$. Apply (19) to $L h_k$ and then (21).
+The removed integrals cost at most $2CLM$ in the time
+size of the sum of their lengths. The initial and force
+terms in the row formula cost at most $C_0$ just as in
+§1.27.3. The two triangle inequalities give the claim.
+
+Thus at arrival the responses have a common bound for all
+the choices. For a miss there would be prefixes and finite
+sets on which their time size is arbitrarily large for
+**every** such choice. Use the same $F$ approximating
+$\sqrt I$ as in §1.27.3.
+
+The two conclusions answer different questions about
+simultaneous cancellation. At one state a second occupied
+diameter demands a shorter active pair if the first pair
+is active. On a motion missing a horizon even the vectors
+left after summation over rates and integration against
+heat would have to supply unbounded time size. Neither
+argument has given a general bound on this last quantity.
+
+Can the same coefficients meet the simultaneous requirements
+of §1.27.6 while supplying this much of the motion over
+their overlapping heat intervals?
 
 ## 2. Freeboard
 
