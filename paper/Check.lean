@@ -1993,6 +1993,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Agreement.response_change
 #check APulso.Agreement.coast_change
 #check APulso.Agreement.relative_change
+#check APulso.Agreement.coast_cancel_iff
 
 -- §1.23.6. Start at any positive row
 -- In these declarations the target row is n+1. The lower values are indexed from 0 to n.

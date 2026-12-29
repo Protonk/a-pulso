@@ -10943,16 +10943,26 @@ $$
     =\epsilon\,\frac{|B|+P|A|}{|B-PA|}.
 $$
 
-For instance, in §1.23.1 take $B=640$. Increasing just $B$ by
-one changes $a_1'''$ by $-1/64$. This removes the entire third
-derivative. For changes in both entries the relative multiplier
-is $1281$.
+**How much change buys one more cancellation?** It is possible
+exactly when
+$$
+ |B-PA|\le\epsilon(|B|+P|A|).
+$$
+Necessity follows from the absolute bound. For sufficiency put
+$S=|B|+P|A|$. If $S=0$ the terms already agree. Otherwise
+take $c=(B-PA)/S$. Then $|c|\le\epsilon$ and
+$$
+ B-c|B|=P(A+c|A|).
+$$
+Below this allowance every permitted change preserves the strict
+sign of a nonzero $R$. Above it the sign can be reversed.
 
-Even at fixed order, with $PA\ne0$, this ratio for positive
-$\epsilon$ is unbounded as $B$ approaches $PA$. At equality
-there is no relative change to compute. The absolute formula
-still holds, and the question about the first surviving order
-moves out one more row.
+In §1.23.1 take $B=640$. Increasing just $B$ by one cancels
+the third derivative. If both entries can change, the least
+relative allowance is $1/1281$. Even at fixed order with
+$PA\ne0$, the relative multiplier tends to infinity as $B$
+approaches $PA$. At equality the relative change is undefined.
+The test for the next cancellation moves out one more row.
 
 #### 1.23.6. Start at any positive row
 
