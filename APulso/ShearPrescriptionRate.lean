@@ -170,7 +170,8 @@ theorem geometric_band (d : ℝ) : Band (phase (geometric d)) := by
         _ = _ := by ring
     rw [summable_int_iff_summable_nat_and_neg]
     constructor <;> simpa [phase,geometric,abs_mul,abs_pow] using s
-  · norm_num [phase,geometric]
+  · have two : starRingEnd ℂ 2 = 2 := by rw [show (2:ℂ) = 1+1 by norm_num,map_add,map_one]
+    simp [phase,geometric,two]
 
 end
 end APulso.ShearBand

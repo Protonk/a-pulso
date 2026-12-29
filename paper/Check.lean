@@ -3091,6 +3091,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SquareDistance.distance
 
 -- §1.35.3. Can we do this away from the start?
+#check APulso.ShearBand.geometric_band
+#check APulso.ShearBand.geometric_infinite
+#check APulso.ShearBand.geometric_positive
 #check APulso.ShearBand.drive
 #check APulso.ShearBand.Rows
 #check APulso.ShearBand.Rows.unique

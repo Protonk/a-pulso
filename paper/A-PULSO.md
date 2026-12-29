@@ -16578,7 +16578,7 @@ Choose any date $T>0$. At $H_m=(0,m,0)$ put the
 horizontal coefficient $i A_m e_x$ at time zero. Take a
 rapidly decreasing real odd sequence with $A_1,A_2>0$
 and infinitely many nonzero terms. For instance take a
-positive multiple of $2^{-m}$ for $m>0$. This shear coasts
+positive multiple of $m2^{-m}$ for $m>0$. This shear coasts
 by heat, with $A_m$ replaced by $a_m(t)=A_m e^{-m^2 t}$.
 
 Add any vertical $H^5$ field on lines of keys
