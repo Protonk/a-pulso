@@ -456,6 +456,13 @@ indices. `ShearBand.start_law` applies it to the actual coast from a finite
 vertical launch. `Rows.low_injective` takes agreement of the high rows at
 launch and the low rows at the terminal date.
 
+For the [square with an arbitrary rate](../APulso/ShearPrescriptionRate.lean)
+use `ShearBand.every_rate`. It takes a fixed shear with infinite support
+and prescribes the vertical coefficients in a finite band, subject to
+the common value at the vertices. This result alone places no bound
+on the launch cost. The manuscript scales two launches on each line
+to respect one common bound.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -724,6 +731,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.34.7–10 Changes and rates | [Earlier state](../APulso/SquareChange.lean) · [Rate](../APulso/SquareRate.lean) · [Examples](../APulso/SquareExample.lean) | `SquareChange.changed` fixes the deletion list. `SquareRate.stationary_iff` checks the compensation at one date. `SquareExample.table` verifies the three initial readings and right derivatives on global unforced coasts. `SquareExample.every_rate` checks (69) with the participating coefficients fixed. |
 | §1.35.1–2 Supplying the remaining rows | [Operation](../APulso/SquareRemainder.lean) | `log_rate` checks (70) on a forced arc. See [diameter](../APulso/SquareCompletion.lean) and [distance](../APulso/SquareDistance.lean) for (71) and (72). |
 | §1.35.3–4 Reach a band at a positive date | [Bounds](../APulso/ShearBand.lean) · [Prescription](../APulso/ShearPrescription.lean) · [Coast](../APulso/ShearPrescriptionCoast.lean) | `prescribe_low` solves the finite problem. `approximate` controls the whole terminal line. |
+| §1.35.5–7 The next sign | [Weights](../APulso/ShearPrescriptionSquare.lean) · [Contributions](../APulso/ShearPrescriptionEdges.lean) · [Rates](../APulso/ShearPrescriptionRate.lean) | `every_rate` and `detect_square` concern a single line on actual coasts. The countable family, simultaneous choice of radii and estimate (75) are by hand. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

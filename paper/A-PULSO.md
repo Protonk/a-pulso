@@ -16644,6 +16644,116 @@ bounded them only after multiplying by a weight that
 at launch can be very small.
 
 
+#### 1.35.5. The reading outside every band
+
+Use $H_1,H_2$ and $K_0,K_g$ for any integer $g\ge1$.
+At $T$ make the two outputs and all four partners have
+the same vertical coefficient $b>0$. Before substituting
+these values the contribution is
+$$
+             c_{m,j}=|K_j|N a_m v_j v_{j-m}.
+$$
+The shear and output factors cancel from the ratio. The
+mark is $-2g$. By (73),
+$$
+ \begin{aligned}
+ (\log R_c)'(T)&=2g+F(v)/b,\\
+ F(v)&=D_{-1}+D_{g-2}-D_{g-1}-D_{-2}.
+ \end{aligned}                                               \tag{74}
+$$
+When $g=1$ the row at $-1$ is counted twice.
+
+Can $F$ be read from some finite band? Suppress the
+date on $a$. In $F/N$ the coefficient of $v_{-2-m}$,
+for $m>0$, is
+$$
+                 (a_{m+1}-a_m)-(a_{m+g+1}-a_{m+g}).
+$$
+If these coefficients eventually vanished, the first
+differences of $a$ would eventually repeat with period
+$g$. They tend to zero. They would therefore vanish on
+a tail, and so would $a$ itself. Every nonzero shear
+row survives to $T$. We chose infinitely many.
+
+We can thus prescribe **any finite band and $F$ exactly**.
+Indeed match the band. Choose an index outside it with
+nonzero weight in $F$. Approximate the unit sequence
+there by §1.35.4, keeping exact zeros throughout the
+band. Since the weights are summable, some such launch
+has nonzero reading. Add a multiple to correct $F$.
+
+#### 1.35.6. Ask the next question inside the interval
+
+Prescribe positive tolerances $\varepsilon_n$ tending to
+zero as fast as we like and positive integers $g_n$. We
+will give a family of global coasts indexed by **every**
+sequence $\sigma_n\in[-1,1]$, $n\ge1$. Use one date
+$T>0$ throughout.
+
+Choose the shear and $\delta>0$ so that its $\|\cdot\|_5$
+plus $2\delta$ is at most $1/30$. Reserve two vertical
+launches at each stage, each of norm at most
+$\delta 2^{-n}$ including its conjugates. Then every
+resulting initial state has $G\ge1/2$ by §§1.1.3 and
+1.1.4. By §1.1.2 we can take
+$D=(2^{32}/30)^2$ as a common bound on $Z$ at all dates.
+
+Use a new $N_n$ larger than two and all previous radii.
+By §1.35.5 take a vertical launch $P$ giving ones on the
+participating vertical rows and $F=-2g_n$. Scale by
+$b_n>0$ to fit its allowance. The square now has rate zero.
+
+Choose $R_n$ containing its keys. Increase it until
+(71) and (70) give diameter less than $\varepsilon_n$
+for the rate among **all** states agreeing through $R_n$
+with $Z\le D$, under zero force. We can do this before
+knowing the other coefficients. The map $L$ uses only the
+participating ones.
+
+Now choose a second vertical launch $Q$ on this line
+giving zeros through $R_n$ at $T$ and $F=1$. Take $h_n>0$
+small enough for its allowance. Use
+$$
+                  b_n P+\sigma_n h_n Q .
+$$
+By (74) the rate is exactly $\sigma_n h_n/b_n$.
+
+#### 1.35.7. Which choices have we made?
+
+For every earlier line include in $R_n$ a band as in
+§1.35.4 wide enough to contain both of its launch
+polynomials. Thus the earlier parameters can be read
+at $T$. Indeed the band determines the launch on its
+line and $Q$ was nonzero. The present $Q$ gives zero
+through $R_n$. All later lines lie entirely outside.
+So two members of the family agree through $R_n$ at
+$T$ **if and only if** they agree on the first $n-1$
+parameters.
+
+The vertical launches sum in $H^5$. Add them to the
+shear once, at zero. Apply §1.7.2 once to that state,
+then uniqueness in (73) on each line. This gives the
+whole sequence of answers on a single motion, without
+any new choice at $T$. We may arrange $g_n\to\infty$.
+An arbitrarily large heat term can then be offset on
+either side of exact equality in an arbitrarily small
+interval. Each new question uses a new square.
+
+What share of the sum in (59) have we accounted for?
+Put $x_j=|u_j|$ and $w_j=|j|^{3/2}x_j$. For any positive
+split with $|p|\le|q|$,
+$$
+ l_e c_e\le l_e |k|^2 x_p x_q x_k
+            \le 2\sqrt2\, x_p w_q w_k.                     \tag{75}
+$$
+Use §1.1.4 and $l_e\le 2|q|$. Sum at fixed $p$ by
+Cauchy–Schwarz. Even counting all distinct positive
+splits with $l_e>N$ gives at most
+$2\sqrt2\,W_0 Z/N$. At this date their share tends to
+zero. The next sign can escape every proposed radius.
+Can the question of continuation do that too?
+
+
 ## 2. Freeboard
 
 ### 2.1. Catch the return

@@ -3107,6 +3107,28 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ShearBand.prescribe_low
 #check APulso.ShearBand.approximate
 
+-- §1.35.5. The reading outside every band
+#check APulso.ShearBand.mark
+#check APulso.ShearBand.contribution
+#check APulso.ShearBand.log_rate
+#check APulso.ShearBand.weights_unbounded
+#check APulso.ShearBand.invisible
+#check APulso.ShearBand.prescribe
+#check APulso.ShearBand.prescribe_coast
+#check APulso.ShearBand.prescribe_square
+
+-- §1.35.6. Ask the next question inside the interval
+#check APulso.ShearBand.every_rate
+#check APulso.ShearBand.shear_row
+#check APulso.ShearBand.vertical_row
+#check APulso.ShearBand.off_line
+
+-- §1.35.7. Which choices have we made?
+-- The assembly over infinitely many lines is by hand.
+#check APulso.ShearBand.Rows.detect
+#check APulso.ShearBand.detect_square
+#check APulso.SquareWeights.longest_le_other
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

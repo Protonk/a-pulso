@@ -239,6 +239,9 @@ import APulso.ShearBandRows
 import APulso.ShearJets
 import APulso.ShearPrescription
 import APulso.ShearPrescriptionCoast
+import APulso.ShearPrescriptionEdges
+import APulso.ShearPrescriptionRate
+import APulso.ShearPrescriptionSquare
 import APulso.ShearRelay
 import APulso.ShearSigns
 import APulso.SheetReturn
