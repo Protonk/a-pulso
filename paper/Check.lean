@@ -2618,6 +2618,91 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ShearJets.delay
 -- Identifying the transfer with the masked group uses the text.
 
+-- §1.32.1. How to count a branching
+-- The necessary condition is proved across §§1.32.2–13.
+
+-- §1.32.2. An allowance at each output
+#check APulso.SupplyBound.cheap_bound
+#check APulso.SupplyBound.cheap_rows
+#check APulso.SupplyBound.along
+#check APulso.SupplyBound.deficit
+#check APulso.SupplyBound.more
+#check APulso.SupplyBound.many
+#check APulso.SupplyLabels.sameLabel
+#check APulso.SupplyLabels.touched
+#check APulso.SupplyLabels.swap
+#check APulso.SupplyLabels.label_symm
+#check APulso.SupplyLabels.label_cost
+#check APulso.SupplyLabels.deficit
+#check APulso.SupplyLabels.retained
+#check APulso.SupplyLabels.opposite
+#check APulso.SupplyLabels.combined_positive
+#check APulso.SupplyLabels.outside
+#check APulso.SupplyLabels.eligible_swap
+#check APulso.SupplyLabels.many
+
+-- §1.32.3. What a row receives from an earlier date
+-- Projecting the heat equation, the receiving test and monotone convergence are by hand.
+
+-- §1.32.4. A finite number of steps to a branching
+#check APulso.SupplyBound.eligible
+-- The date and membership recursion is defined in the paper.
+
+-- §1.32.5. How much can the same input do?
+#check APulso.SupplyTree.count_eq
+#check APulso.SupplyTree.Choice
+#check APulso.SupplyTree.History
+#check APulso.SupplyTree.distinct
+-- The tree argument assumes an earlier choice outside each forbidden list.
+-- The application to the actual dates and opposite keys is by hand.
+
+-- §1.32.6. The inequality for rows left out
+#check APulso.SupplyBound.missing
+#check APulso.SupplyBound.uncovered
+#check APulso.SupplyBound.rejected
+-- The open tests, union over stages and heat comparison are by hand.
+
+-- §1.32.7. Charge the shorter input
+#check APulso.SupplyConvolution.kernel
+#check APulso.SupplyConvolution.kernel_series
+#check APulso.SupplyConvolution.row
+#check APulso.SupplyConvolution.converges
+#check APulso.SupplyConvolution.pairs
+#check APulso.SupplyConvolution.bound
+#check APulso.SupplyConvolution.norm_bound
+#check APulso.SupplyConvolution.rest_sum
+#check APulso.SupplyConvolution.rest_le
+#check APulso.SupplyConvolution.residual
+#check APulso.SupplyConvolution.rejected
+
+-- §1.32.8. The cost outside every fixed depth
+#check APulso.SupplyEnergy.gronwall
+#check APulso.SupplyEnergy.energy
+#check APulso.SupplyEnergy.uniform
+#check APulso.SupplyEnergy.fourth
+-- Lean checks the scalar estimate for a given integral inequality.
+-- Testing the heat majorant and the induction over depth are by hand.
+
+-- §1.32.9. The cost of the rows that remain
+-- The weighted integral, intersection and open interval are by hand.
+
+-- §1.32.10. Require both inputs at the first step
+-- The half-derivative balance on the actual prefix is in the text.
+
+-- §1.32.11. Two different uses of a mixed product
+-- The absorption and continuation argument are by hand.
+
+-- §1.32.12. How many at once?
+#check APulso.SupplyRoots.production
+#check APulso.SupplyRoots.row
+#check APulso.SupplyRoots.bill
+#check APulso.SupplyRoots.excess
+-- The passage to open intervals and the necessary condition (52) are by hand.
+
+-- §1.32.13. A consequence at switch-off
+#check APulso.MaskRecord.price_gt_generically
+-- The finite cycle and the application at switch-off are by hand.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

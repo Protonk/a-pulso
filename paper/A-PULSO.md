@@ -100,6 +100,8 @@ positive exactly for an infinite coast.
 
 §1.31 Which cancellations last a whole coast?
 
+§1.32 Who supplies both inputs?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -14722,6 +14724,497 @@ $|B_k|^2>32 L_k I_k/\eta^2$.
 
 Can we use the stronger inequality **before** summing
 over the outputs?
+
+### 1.32. Who supplies both inputs?
+
+#### 1.32.1. How to count a branching
+
+Take the forced run of §1.25.1. Start at any attained
+date $s$. How much of a row at $t>s$ must have come
+from interactions since $s$? How much did **both** their
+inputs have to receive in turn?
+
+We will give a necessary condition for missing $H$.
+Choose any finite depth $d$ and number $N$ of rows.
+There must be an open interval and $N$ fixed rows with
+the following property throughout it.
+
+Start with a row and go to an earlier
+contribution to it. Follow one of the two inputs back
+through finitely many such steps until a branching,
+where we follow both. We can require $d$ branchings
+on every path to an end. Our argument gives no advance
+bound on the number of intervening steps.
+
+For example at depth two we follow both inputs at
+a first branching. On each side we must reach another
+branching, giving four ends. It will not suffice for
+one side to supply the other three times.
+
+At each step we shall have many choices at the same
+output and earlier date. We can even require all
+the input keys selected at branchings to be distinct
+up to sign across a prescribed finite number of trees.
+All these assertions concern one actual motion. We do
+not run it again with rows removed.
+
+Fix $0<\theta,\eta<1$ and $M>0$, however close $\theta$
+is to one, however small $\eta$ and however large $M$.
+At a row we follow, the positive contributions passing
+our tests must together supply more than $\theta$ of
+its length in its own direction, after heat decay. At
+each contributing date we allow less than $\eta$ of
+the tested component to be accounted for by ineligible
+splits, even in absolute value.
+
+The size requirement concerns the sum of the passing
+contributions. A single chosen path may supply very little.
+
+#### 1.32.2. An allowance at each output
+
+Use $x_p=|u_p|$, $E,Y,W$ of §1.25.1. Put
+$$
+ I_k=\sum_q |q|^2 x_q^2 x_{k-q}^2,\qquad
+ c_k=M\sqrt{|k| I_k}.
+$$
+Recall that $\sum_k I_k=EY$. Use the same norms as in
+§1.1.1 for real exponents and also for scalar arrays
+vanishing at zero. Before taking any sum of lengths we
+have
+$$
+                 \|c\|_{-1/2}^2\le M^2 EY.                    \tag{40}
+$$
+The integral of the right side has one bound for all
+attained prefixes. This is where we use the particular
+power of $|k|$ in $c_k$.
+
+Fix $k\ne0$, a unit vector $e$ in the complex coefficient
+space and a collection of eligible unordered splits
+$p+q=k$. Write $\beta=\operatorname{Re}\langle e,B_k\rangle$.
+Let $U$ be the sum of the lengths of the **ordered**
+contributions in the remaining splits. Our two tests are
+$$
+                         \beta>c_k,\qquad U<\eta\beta.         \tag{41}
+$$
+If they hold, the component along $e$ from eligible
+splits exceeds $(1-\eta)\beta$. Even discarding any $L$
+opposite pairs of labels of §1.30.1 leaves a strictly
+positive component provided
+$$
+                      32L\le (1-\eta)^2 M^2 |k| .             \tag{42}
+$$
+Indeed the absolute loss is at most $\sqrt{32 L I_k}$
+by (32). There are therefore more than $L$ eligible
+unordered pairs with positive **combined** component,
+at distinct labels up to sign. Otherwise delete the
+labels of all such pairs. The rates may coincide.
+
+#### 1.32.3. What a row receives from an earlier date
+
+When $x_k(t)>0$ put $e=u_k(t)/x_k(t)$. Use this same $e$
+at each $s<v<t$ in (41), testing $B_k(v)$ and the inputs
+at $v$. The eligible splits will be specified below. Put
+$$
+ J_k(t)=\int_s^t e^{-|k|^2(t-v)}
+              {\bf1}_{\{\beta>c_k,\ U<\eta\beta\}}\,\beta\,dv. \tag{43}
+$$
+The integrand is nonnegative. The test on the receiving
+row is $J_k(t)>\theta x_k(t)$.
+
+This comparison uses precisely the heat decay at the
+output. For a single freely decaying pair the corresponding
+multiplier would be $e^{-(|p|^2+|q|^2)(t-v)}$ by (23).
+Here the product was taken at $v$. It is its contribution
+to the row $k$ that has to reach $t$.
+
+Project the row equation in §1.27.3 onto $e$. On the
+dates rejected by (41), $\beta\le c_k+U/\eta$.
+If the receiving row fails its test, we get
+$$
+ \begin{aligned}
+ (1-\theta)x_k(t)
+ &\le e^{-|k|^2(t-s)}x_k(s)\\
+ &\quad+\int_s^t e^{-|k|^2(t-v)}
+                  (|g_k|+c_k+U/\eta)(v)\,dv .
+ \end{aligned}                                                \tag{44}
+$$
+The bound also holds for $x_k(t)=0$. A larger eligible
+set only increases (43). For increasing sets we can take
+their union. The excluded absolute sum decreases to its
+value for the union by summability, and the strict test
+in (43) passes at a finite stage whenever it passes for
+the union. Use monotone convergence.
+
+Negative components have been discarded in (43). A
+large receipt alone cannot guarantee a large final row.
+
+#### 1.32.4. A finite number of steps to a branching
+
+Let $P_0(t)$ consist of all occupied keys. Suppose we have
+defined $P_{d-1}$ at all dates, where $d\ge1$. Start with
+$P_{d,0}(t)=\varnothing$. At date $v$ allow a split if
+$$
+ \begin{array}{ll}
+        p,q\in P_{d-1}(v) & \text{or}\\
+        p\in P_{d,n}(v)\ \text{or}\ q\in P_{d,n}(v).&
+ \end{array}                                                 \tag{45}
+$$
+Use these eligible splits in (43). Put $k$ in
+$P_{d,n+1}(t)$ if $x_k(t)>0$ and $J_k(t)>\theta x_k(t)$.
+The sets increase in $n$, by induction and §1.32.3.
+Write $P_d(t)=\bigcup_n P_{d,n}(t)$.
+
+For a member of $P_{d,n+1}(t)$ there is an earlier
+$v\in(s,t)$ satisfying (41). Choose a positive eligible
+pair there. Under the first alternative follow both
+inputs at depth $d-1$. Each belongs at some finite stage
+if $d-1>0$. Under the second follow one at depth $d$,
+now at stage $n$. We call this a relay. A relay spends
+one stage. A branching spends one depth on both paths.
+At stage zero a relay cannot continue.
+
+Thus every selected tree is finite, by induction first
+on $d$, then on $n$. Its terminal rows at depth zero
+are occupied. All dates decrease strictly on each path.
+The two inputs of a split occur at the same date. The
+subsequent choices on their paths can use different dates.
+
+Membership is a condition on the already given motion.
+In particular a velocity coefficient occurs just once
+in $u$ however many of these tests it passes.
+
+#### 1.32.5. How much can the same input do?
+
+At a single output, ruling out an input key $p$ and its
+negative costs at most **one** pair of labels. In every
+split touching that key, both inputs lie in the classes of $p$ or $-p$
+modulo $\mathbb Z k$. By (42) we can avoid any list
+of at most $L$ forbidden names, where a name identifies
+a key with its negative.
+
+Suppose we want $N$ trees of depth $d$ and begin
+with a list of $F$ forbidden names. Choose $M$ so that
+$$
+               (1-\eta)^2 M^2\ge32(F+N(2^{d+1}-1)).
+$$
+This makes (42) available at every nonzero output for
+the entire list we shall use. Take $N$ starting rows of
+different names outside the list and add their names.
+We shall prove their availability on a miss.
+
+At each step avoid the current list. At a branching
+add both names and keep them on the list for all
+subsequent choices in the forest. The two names are
+different. Opposite inputs give zero output key and
+equal inputs give zero transfer. At a relay we need
+add nothing. A tree of depth $d$ adds exactly
+$2^{d+1}-2$ names, since the count starts at zero
+and each branching doubles the previous count and
+adds two. The allowance therefore suffices.
+
+The key count at branchings leaves open how many
+independent parameters specify the velocity. Relay
+paths may reuse a row.
+
+#### 1.32.6. The inequality for rows left out
+
+For fixed $k$ all the membership tests above give
+relatively open sets of dates. To check the induction,
+occupancy is open. So is eligibility of any fixed split
+in (45) if the previous memberships are open. Each
+excluded length is then upper semicontinuous. On a
+compact prefix the tails of the sum of lengths are
+uniformly small by §1.31.1 and compactness of the
+velocity path in $\ell^2$. Thus $U$ is upper
+semicontinuous. The strict tests (41) are open in
+$(v,t)$ on the occupied domain. Extend the integrand
+of (43) by zero outside $s<v<t$. It is nonnegative and
+lower semicontinuous there and on the boundary. Fatou's
+lemma gives lower semicontinuity of the integral at
+occupied dates. This completes the induction.
+
+Put $h_{d,k}=x_k{\bf1}_{\{k\notin P_d\}}$, so $h_0=0$.
+Use (45) with $P_d$ itself in place of $P_{d,n}$.
+By §1.32.3, failure at every finite stage gives (44)
+for this union. In an excluded split both inputs are
+outside $P_d$ and at least one is outside $P_{d-1}$.
+Consequently
+$$
+ U\le2|k|(h_{d-1}*h_d)_k,\qquad
+ (a*b)_k=\sum_{p+q=k}a_p b_q .
+$$
+The two possible orientations account for the factor
+two. This estimate uses the **same** two arrays at
+every output at that date.
+
+Write $\mathcal H(a,f)$ for the rowwise heat evolution
+from $a$ at $s$ with source $f$. We have
+$$
+ \begin{aligned}
+ h_d&\le w=(1-\theta)^{-1}\mathcal H(x(s),f),\\
+ f_k&=|g_k|+c_k+(2/\eta)|k|(h_{d-1}*h_d)_k.
+ \end{aligned}                                                \tag{46}
+$$
+All entries are nonnegative. Where the test succeeds
+the left side is zero. No derivative of a membership
+indicator was taken.
+
+#### 1.32.7. Charge the shorter input
+
+For scalar arrays $a,b$ vanishing at zero we have
+$$
+          \sum_{k\ne0}|k|\,|(a*b)_k|^2
+              \le312\|a\|_1^2\|b\|_1^2.                     \tag{47}
+$$
+Take $K=|k|\ge1$, $N=\lfloor K\rfloor$. We first bound
+$$
+              \sum_{p+q=k,\ p,q\ne0}
+                    \frac{1}{|p|^2|q|^2}\le\frac{312}{K}.
+$$
+Suppose $|p|\le |q|$, so $|q|\ge K/2$. In the cube
+$\|p\|_\infty\le N$ use $4/(K^2|p|^2)$, outside it
+$1/|p|^4$. There are $24r^2+2\le26r^2$ points with
+$\|p\|_\infty=r\ge1$. The first sum therefore costs
+at most $104N/K^2\le104/K$. The second costs at most
+$26/N\le52/K$ by comparison with an integral. Exchange
+$p,q$ to cover the other half.
+
+Cauchy–Schwarz now gives
+$$
+ |(a*b)_k|^2\le\frac{312}{|k|}\sum_{p+q=k}
+                         |p|^2 |a_p|^2 |q|^2 |b_q|^2 .
+$$
+Multiply by $|k|$ and count each ordered pair once.
+This proves (47), first on finite sets and then by
+exhaustion using absolute values. In particular it
+controls the squared $H^{-1/2}$ norm of the last source
+in (46). No independence of the different products
+is assumed.
+
+#### 1.32.8. The cost outside every fixed depth
+
+For every fixed $d$ we claim a common bound on
+$$
+ \sup_{s\le t\le b}\|h_d(t)\|_{1/2}^2+
+ \int_s^b\left(\|h_d\|_{3/2}^2+\|h_d\|_1^4\right)             \tag{48}
+$$
+over all attained prefixes. The bound may depend on
+$s,d,\theta,\eta,M$ and the data.
+
+Use induction from $h_0=0$. On each compact prefix,
+(40), (47) and $0\le h_j\le x$ give
+$f\in L^2 H^{-1/2}$ in (46). For the heat solution $w$
+write $A=\|w\|_{1/2}^2$, $G=\|w\|_{3/2}^2$. Multiply each
+scalar equation by $2|k|w_k$ and use
+$2ab\le a^2+b^2$. This gives
+$$
+ A(t)+\int_s^t G\le A(s)+(1-\theta)^{-2}
+                                   \int_s^t\|f\|_{-1/2}^2 .
+$$
+Apply first on finite sets. Applied to tails the same
+bound gives continuity in $H^{1/2}$. Exhaustion gives
+the displayed inequality.
+
+The data, force and (40) have a common allowance on
+every prefix. For the last source use (47) and $h_d\le w$
+to bound its cost in the integrand by
+$$
+ C\|h_{d-1}\|_1^2\|w\|_1^2
+ \le C\|h_{d-1}\|_1^2\sqrt{AG}
+ \le G/2+C'\|h_{d-1}\|_1^4 A .
+$$
+Absorb $G/2$. The coefficient of $A$ is integrable
+with one bound by induction. Grönwall bounds $A$
+and then $\int G$. Finally $\|h_d\|_1^4\le AG$, proving
+(48). This is the use of the relay in (45). Without it
+the second factor in the first line could be the entire
+velocity, for which this argument has no such bound.
+
+#### 1.32.9. The cost of the rows that remain
+
+We return to the logarithm. Put $I(t)=\int_s^t W^2$ and
+$R=2+\|u(t)\|_3^2$. Section 1.30.5 gives
+$1+\log R\le C(1+I(t))$. For any $0\le h\le x$ split its
+sum of lengths $W(h)$ at frequency $R$. Cauchy–Schwarz
+gives
+$$
+ W(h)\le C\sqrt{1+\log R}\,\|h\|_{3/2}
+                         +C R^{-3/2}\|u\|_3 .
+$$
+Indeed the two sums of weights are $\sum_{0<|k|\le R}|k|^{-3}$
+and $\sum_{|k|>R}|k|^{-6}$. Use dyadic shells. The
+last term in the display is bounded. Thus
+$$
+           \int_s^b\frac{W(h)^2}{1+I}
+                 \le C\left(1+\int_s^b\|h\|_{3/2}^2\right).   \tag{49}
+$$
+For $h=h_d$ the right side is bounded uniformly by (48).
+For $h=x$ the left side is exactly $\log(1+I(b))$.
+It must be unbounded on a miss by §1.3.16.
+
+Consequently the left side for $x-h_d$, the rows in
+$P_d$, is unbounded on a miss. The same holds for the
+intersection of any finite number of such tests, even
+with different parameters. The omitted sum is bounded
+by the sum of their omitted lengths. Even removing any
+fixed number $n$ of further rows at each date costs at
+most $\sqrt{nE}$ in $W$, by Cauchy–Schwarz.
+
+In particular arbitrarily many selected rows must be
+present together on some interval, by openness. We can
+exclude any fixed list and choose different names. And
+we could have begun at any later attained date.
+
+#### 1.32.10. Require both inputs at the first step
+
+We can insist on more at the starting rows. Fix $d$.
+At the current date take only $k\in P_d$ and put
+$e=u_k/x_k$. Apply (41) **at this date**, now making a
+split eligible only if **both** inputs belong to $P_d$.
+Call the passing rows $R_d$. Set
+$$
+ X=\|u\|_{1/2}^2,\qquad Z=\|u\|_{3/2}^2,\qquad
+ F=\sum_{k\in R_d}|k|\operatorname{Re}\langle u_k,B_k\rangle .
+$$
+Here $F$ is positive whenever $R_d$ is nonempty. On a
+miss we claim unbounded values of
+$$
+                  \int_s^b\frac{(F-Z/2)_+}{1+X}.             \tag{50}
+$$
+
+Test the row equation against $|k|u_k$ and sum real
+parts. This gives $X'/2+Z$ on the left. All terms
+converge on each compact prefix by $H^3$ continuity,
+or integrate first on finite sets. We estimate the
+contributions outside $F$. Write $h=h_d$.
+
+Outputs outside $P_d$ contribute in absolute value at most
+$$
+ \|h\|_{3/2}\|B\|_{-1/2}
+       \le C\|h\|_{3/2}\|u\|_1^2
+       \le C\|h\|_{3/2}\sqrt{XZ}.
+$$
+Here (47) applies to $x*x$ since
+$|B_k|\le |k|(x*x)_k$. The force at all outputs costs
+at most $\|g\|_{-1/2}\sqrt Z$.
+
+We still have to estimate the rows in $P_d$ that fail
+one of the two tests. This time even one input outside
+$P_d$ makes a split ineligible.
+
+#### 1.32.11. Two different uses of a mixed product
+
+On the remaining rows, $\beta\le c_k+U/\eta$. Now
+$U\le2|k|(h*x)_k$, since an ineligible split has at
+least one input outside $P_d$. Thus their total
+contribution is bounded above by
+$$
+ \sqrt Z\big(M\sqrt{EY}+C_\eta\|h\|_1\|u\|_1\big)
+ \le M\sqrt{ZEY}+C_\eta\|h\|_1 X^{1/4} Z^{3/4}
+$$
+by (40), (47) and interpolation. The entire velocity
+has reappeared, just where §1.32.8 warned against it.
+But now we are estimating **its own** differential
+inequality. We have the $Z$ on the left.
+
+Use Young's inequality on this bound and those of
+§1.32.10, spending in all at most $Z/4$. With a constant
+depending on the parameters this gives
+$$
+ \begin{aligned}
+ X'/2+3Z/4 &\le F+A+DX,\\
+ A&=C(\|g\|_{-1/2}^2+EY),\\
+ D&=C(\|h\|_{3/2}^2+\|h\|_1^4).
+ \end{aligned}
+$$
+Both $A$ and $D$ have bounded integrals by §1.25.1 and
+(48). Subtract $Z/2$ on both sides, divide by $1+X$
+and integrate. A uniform bound on (50) would bound
+$\log(1+X)$ and $\int Z/(1+X)$, hence also $\int Z$.
+By (49) with $h=x$ this gives arrival. Conversely at
+arrival (50) is bounded by continuity of the full
+absolute majorants. This proves the claim.
+
+At each of the contributing outputs the receiving row
+and **both** inputs of every eligible pair have reached
+depth $d$. No alignment with a future velocity was
+assumed here.
+
+#### 1.32.12. How many at once?
+
+By incompressibility and Cauchy–Schwarz,
+$|B_k|\le\sum_{p+q=k} x_p |q| x_q\le\sqrt{EY}$.
+For any finite set $R$ of nonzero keys we therefore have
+$$
+ \left(\sum_{k\in R}|k|\operatorname{Re}\langle u_k,B_k\rangle
+       \right)^2\le 4 Z E Y\sum_{k\in R}\frac1{|k|}.           \tag{51}
+$$
+Use $|k|^{3/2}x_k$ in the first factor of Cauchy–Schwarz.
+The direct estimate even gives one in place of four.
+
+Fix $D_0>0$. On a miss there must be a common open
+interval and one finite set $R\subset R_d$ there with
+$$
+ \begin{aligned}
+ \sum_{k\in R}|k|\operatorname{Re}\langle u_k,B_k\rangle
+      &> Z/2,\\
+                    \sum_{k\in R}|k|^{-1}&>D_0(1+X).
+ \end{aligned}                                                \tag{52}
+$$
+Indeed otherwise at any date with $F>Z/2$ exhaust
+$R_d$ by finite sets. Once the first test holds the
+second would have to fail, since both tests and the
+memberships are open. By (51) and $2ab\le a^2+b^2$,
+$(F-Z/2)_+\le 2 D_0 EY(1+X)$. This contradicts (50).
+Strictness supplies the interval.
+
+This improves a count. The farther out the outputs,
+the more of them are required. Each costs at most one
+in the second sum and opposite keys cost at most two.
+Take $D_0$ large enough to choose all the starting
+rows in §1.32.5 outside any prescribed finite list.
+We may repeat the whole argument from any later
+attained date.
+
+#### 1.32.13. A consequence at switch-off
+
+On the interval of (52) take any one of the selected
+outputs and an integer $L$ satisfying (42). The component
+from its eligible splits stays positive after any $L$
+deletions. In fact even the **full** output projected
+onto its current direction $e=u_k/x_k$ keeps a positive
+component after discarding any $L$ pairs of labels.
+Use $\beta>c_k$ and (32) directly.
+
+On a closed subinterval of positive length the lower
+bound $\beta-\sqrt{32 L I_k}$ has a positive minimum.
+Truncate the splits with absolute tail smaller than
+half this minimum. Use §1.30.1 to fix one finite cycle
+separating the labels on this list, including zero and
+both inputs. The zero label contributes nothing. Even
+discarding the entire tail as well as the chosen labels
+leaves positive component. More precisely, compare with
+the full output, charging just the selected splits on
+the list and then at most the whole tail in absolute
+value. This covers every possible collision with the
+tail in the finite cycle.
+
+Do this for the finite set $R$ on the same subinterval.
+Turn off the force at **any** date there. On the resulting
+coast the integer of (38) exceeds $L$ at each selected
+output for its chosen cycle. This concerns the full
+velocity. We never had to assume that membership in
+$P_d$ would persist on switching off.
+
+Thus the histories just proved necessary on the forced
+side also require exact distinctions on the unforced
+side, however long that coast lasts. The shear of
+§1.31 shows the danger in reversing the implication.
+
+The number of relays is finite in each selected tree.
+Our bounds depend on depth. We have neither a single
+infinite tree nor a bound on how long the intervening
+paths can be. How much can those paths share?
 
 ## 2. Freeboard
 

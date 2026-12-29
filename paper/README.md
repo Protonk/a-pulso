@@ -316,6 +316,14 @@ sharing one shear. Compare its cancellation tests with (39).
 The exponential prices in §1.31.4 come from
 [*One Bit Is All You Need*, §5](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#5-what-date-have-we-found).
 
+In §1.32 follow a contribution back through the same forced run.
+At a branching, follow both inputs. At a relay, follow one.
+Try dropping the relay from (45) and find the factor in (46)
+that changes. Compare the two uses of that factor in §§1.32.8
+and 1.32.11. Equation (52) gives a simultaneous requirement
+on a missed horizon. The [discussion](../docs/who-supplies-both.md)
+describes the attempted stronger rule and how the teams tested it.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -556,6 +564,9 @@ claims with their formal statements still requires reading both.
 | §1.31.1–2 Fixed inputs | [Complex extension](../APulso/TimeContinuation.lean) · [Partial sums](../APulso/MaskedCoast.lean) | Lean checks continuity from release, analyticity at positive dates and the subgroup formula. The comparison at all restarts is by hand. |
 | §1.31.3–4 Whole intervals | [Zero sets](../APulso/CancellationRecord.lean) · [Actual coasts](../APulso/MaskRecord.lean) | Lean checks (38) and the passage from a lower bound at release to each open interval of a coast. The application to a missed horizon uses §1.30.9 by hand. |
 | §1.31.5–8 Shared inputs | [Shear](../APulso/SharedShear.lean) · [Independence](../APulso/ShearJets.lean) | Lean checks alignment, deletions, (39) and independence given the polynomial derivative formulas. Lean also checks the first nonzero order at release. The polynomial recurrence, sign experiment and identification of the delayed transfer with the discrepancy are by hand. |
+| §1.32.1–6 Branches and relays | [Allowances](../APulso/SupplyBound.lean) · [Labels](../APulso/SupplyLabels.lean) · [Selection](../APulso/SupplyTree.lean) | Lean checks the cost at rejected rows, positive combined inputs outside any allowed list and a finite tree selection given the local choices. The date recursion and heat comparison are by hand. |
+| §1.32.7–9 Unselected rows | [Convolution](../APulso/SupplyConvolution.lean) · [Integral inequality](../APulso/SupplyEnergy.lean) | Lean checks (47), including its lattice estimate, and the scalar Grönwall step. The heat inequality, induction and use of the logarithm are by hand. |
+| §1.32.10–13 Simultaneous outputs | [Production](../APulso/SupplyRoots.lean) · [Coasts](../APulso/MaskRecord.lean) | Lean checks (51) on finite sets and the scalar excess bound. The critical balance, simultaneous conclusion (52) and switch-off application are hand proofs. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
