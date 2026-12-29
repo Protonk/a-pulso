@@ -41,14 +41,10 @@ and continue with the same force up to a requested time $H$.
 would the unforced motion from the velocity there last forever?
 
 Our reading $G$ is positive exactly when that unforced motion
-lasts forever. Two motions that last forever can give different
-readings. The difference tells us about the action still to come.
+lasts forever. Two such motions can give different readings
+because of the action still to come.
 
-We construct forced runs from kicks and estimate how a change
-of history affects the reading. We follow particles and waves,
-recover the unforced reading and study how the rows of one
-motion affect each other. Sections 1.25–1.27 test arrival and the
-simultaneous cancellation of interactions.
+Sections 1.25–1.28 test arrival and simultaneous cancellation between rows.
 
 §1.1 The question at a clock
 
@@ -103,6 +99,8 @@ simultaneous cancellation of interactions.
 §1.26 Can the same rows cancel everywhere?
 
 §1.27 How many rates must act together?
+
+§1.28 How many derivatives can vanish together?
 
 ### 1.1. The question at a clock
 
@@ -13096,6 +13094,389 @@ argument has given a general bound on this last quantity.
 Can the same coefficients meet the simultaneous requirements
 of §1.27.6 while supplying this much of the motion over
 their overlapping heat intervals?
+
+### 1.28. How many derivatives can vanish together?
+
+#### 1.28.1. A cancellation at every output
+
+At a single output we could add up all its rates and get
+zero. Could that happen at **every** output of one state
+with an active pair? Could the same cancellations hold
+after weighting the rates by *any polynomial*?
+
+Write $X=(x,y)$ and $JX=(-y,x)$. Choose a smooth, nonnegative,
+nonzero $\psi(X)=\phi(|X|^2)$ supported strictly inside the
+unit disc. Extend periodically, independently of the third
+coordinate. Take
+$$
+                 a=(J\nabla\psi,0).
+$$
+This is a smooth real velocity of mean zero and divergence
+zero. Every $\Delta^j a$ has the form $(f(|X|^2)JX,0)$
+on the disc and vanishes near its rim. Indeed the Laplacian
+commutes with $J\nabla$ and preserves radial symmetry.
+
+For two such fields $v,w$ with factors $f,h$, respectively,
+$$
+             (v\cdot\nabla)w=(-fhX,0).
+$$
+The derivative along $JX$ kills $h$ and takes $JX$ to
+$-X$. The result is a gradient, with potential
+$-\tfrac12\int_0^{|X|^2} f(s)h(s)\,ds$ constant outside
+the disc. Projection kills it. Thus even the ordered
+terms $B(\Delta^i a,\Delta^j a)$ vanish for every $i,j$.
+
+Expand $\rho^m=(|p|^2+|q|^2)^m$ at each output. This gives
+$$
+ \sum_\rho \rho^m G_{k,\rho}(a)
+ =(-1)^m\sum_{j=0}^m \binom{m}{j}
+     B(\Delta^j a,\Delta^{m-j}a)_k=0.                         \tag{22}
+$$
+Smoothness gives absolute convergence for each $m$. We
+still have to find an active pair.
+
+#### 1.28.2. The coefficient at rate three
+
+Take $p=(1,0,0)$, $q=(1,1,0)$ and $k=p+q=(2,1,0)$.
+Write $A=\widehat\psi_p$ and $D=\widehat\psi_q$. Both
+are real by symmetry and strictly positive. On the support
+both phases have absolute value at most $\sqrt2<\pi/2$,
+so both cosines are positive. Thus
+$$
+          a_p=iA(0,1,0),\qquad a_q=iD(-1,1,0).
+$$
+The two orders give $-iAD(1,0,0)$ before projection.
+The squared separation is one, so a second unordered
+pair at the same output and rate would give a positive
+integer less than one by §1.26.2. Consequently
+$$
+        G_{k,3}(a)=T_{pq}=-\frac{iAD}{5}(1,-2,0)\ne0 .
+$$
+In (22) the other rates must supply exactly $-3^m G_{k,3}$
+for every $m$. Infinitely many must contribute. Otherwise a
+polynomial equal to one at three and zero on the others
+would contradict (22).
+
+What if we let each input diffuse? Write $h(t)=e^{t\Delta}a$.
+The row becomes
+$$
+          B_k(h(t))=\sum_{n\ge0}e^{-nt}G_{k,n}(a).             \tag{23}
+$$
+This cannot vanish throughout any open interval of positive
+times. In the variable $z=e^{-t}$ the power series is analytic
+on $|z|<1$. Vanishing on an interval would make its coefficient
+at degree three zero. Yet every right derivative at $t=0$
+vanishes by (22). That date corresponds to $z=1$.
+
+
+#### 1.28.3. Which derivatives belong to the coast?
+
+For any smooth initial state $v$ let $u$ be its unforced
+motion and put $b(t)=B(u(t),u(t))$. Suppose all derivatives
+of $b$ of orders less than $m$ vanish at zero, **at all
+outputs together**. Then
+$$
+ u^{(j)}(0)=\Delta^j v\quad(0\le j\le m),\qquad
+ b_k^{(m)}(0)=(-1)^m\sum_n n^m G_{k,n}(v).                    \tag{24}
+$$
+The first assertion follows successively from $u'=\Delta u+b$.
+For the second differentiate the two factors and use the
+binomial expansion in (22). This includes $m=0$. By induction
+the first order to survive anywhere is the same for these
+derivatives and for the moments. The first order may be
+infinite. Vanishing at just one output would give no such
+control on its inputs.
+
+Here is the regularity needed at zero. On a compact attained
+interval repeat §1.25.18 with $g=0$, keeping the terminal
+term. For each $j\ge3$ this gives
+$$
+ \|u(t)\|_j^2+\int_0^t\|u\|_{j+1}^2
+ \le\|v\|_j^2+4^j\int_0^t W^2\|u\|_j^2 .
+$$
+Start with $H^3$ continuity and bounded $W$. At each step the
+right side is finite by the preceding step. Integrate on
+finite sets and increase them as there. We get uniform bounds
+in every order. A bound one order higher makes the tails
+uniformly small, hence gives continuity in $H^j$.
+
+The convolution estimate there with two different inputs
+gives continuity of $B$ on smooth fields in these norms.
+Integrate the row equations to obtain $u'=\Delta u+b$ in
+every $H^j$, with a right derivative at zero. Repeated
+differentiation now follows by bilinearity.
+
+#### 1.28.4. A row with every derivative zero at release
+
+Release $\epsilon a$ for the circular field of §1.28.1.
+For all sufficiently small $\epsilon>0$ the coast $u$ is
+global by §1.1.7. By (22) and (24) **every** derivative
+of $B(u,u)$ at release is zero, including its value.
+
+Still take $k=(2,1,0)$. Fix $t_*>0$ with $B_k(h(t_*))\ne0$
+by §1.28.2. We claim that for all sufficiently small positive
+$\epsilon$ the same row on the actual coast is nonzero at
+$t_*$. Write $w=u/\epsilon$ and $z=w-h$. Then
+$$
+ w'=\Delta w+\epsilon B(w,w),\qquad
+ \tfrac12(\|z\|_0^2)'+\|z\|_1^2
+ =-\epsilon\Re\langle h,B(w,w)\rangle .
+$$
+Indeed the pairing with $w$ has zero real part by total
+work cancellation. Also $\|w\|_0\le\|a\|_0$, and at any
+output $j$ we have $|B_j(w)|\le |j|\|a\|_0^2$. Thus
+$$
+ \|z(t_*)\|_0^2\le 2\epsilon t_* W_1(a)\|a\|_0^2 .
+$$
+By §1.27.4, at that date
+$$
+ \big|\epsilon^{-2}B_k(u)-B_k(h)\big|
+ \le 2|k|\|a\|_0\|z\|_0\longrightarrow 0 .
+$$
+This proves the claim.
+
+On positive dates $B_k(u)=u'_k+|k|^2u_k$ is real analytic
+by §1.20.15. Hence it is nonzero somewhere in **every**
+open interval of positive dates, however close to zero.
+There is no first nonzero Taylor coefficient at release.
+
+#### 1.28.5. Give the release a smooth past
+
+Could this difference occur at an interior date of a smooth
+forced motion? We can arrange for all the nonlinear rows to
+vanish throughout the past and for the prescribed force to
+vanish to every order at the joining date.
+
+Take a smooth cutoff $\chi$ supported inside $(-1,1)$ and
+equal to one near zero. On $[-1,0]$ put
+$$
+ v(t)=\epsilon a+
+ \epsilon\sum_{j\ge1}\chi(t/\delta_j)\frac{t^j}{j!}\Delta^j a .
+$$
+Choose decreasing $0<\delta_j\le2^{-j}$ so the $j$th summand
+and its time derivatives through order $j-1$ have $H^j$ norm
+at most $2^{-j}$. This is possible since a derivative of
+order $r<j$ costs a constant times $\delta_j^{j-r}$.
+
+In any fixed space and time orders the tails now converge
+uniformly. At zero $v^{(j)}(0)=\epsilon\Delta^j a$ for all
+$j$. At each negative date only finitely many terms occur.
+They still give a circular field, so $B(v,v)=0$ there.
+
+Prescribe $g=v'-\Delta v$ on this past. Every derivative of
+$g$ at zero vanishes. Extend $g$ by zero and join $v$ to
+the actual coast of §1.28.4. All velocity derivatives match
+by (24). Shifting the parameter by one gives a smooth forced
+arc with the joining date in its interior.
+
+Thus the entire prior record of the nonlinear rows is zero.
+Even their derivatives of all orders at the join agree with
+that record. Yet two coefficients of the state there already
+give the nonzero rate in §1.28.2, scaled by $\epsilon^2$.
+The continued motion is unique for the prescribed input.
+
+
+#### 1.28.6. A finite test from one surviving rate
+
+What extra information about a state would rule out the
+example? Suppose a state $v$ has, for some $s>0$,
+$$
+        \sum_p e^{s|p|}|v_p|\le A .
+$$
+Assume one pair is active. Take a shortest one. By §1.26.2
+we have its output $k$, its positive integer rate $r$ and
+the exact length $g=|G_{k,r}(v)|=|T_{pq}|>0$. Set
+$c_n=G_{k,n}(v)$ and $M=|k|A^2$. Since
+$\sqrt{|p|^2+|q|^2}\le |p|+|q|$, we have
+$$
+      \sum_{n\ge0} e^{s\sqrt n}|c_n|\le M .
+$$
+Indeed each ordered contribution costs at most
+$|k||v_p||v_q|$ before weighting.
+
+Use the square roots of the rates in the auxiliary function
+$$
+              F(z)=\sum_{n\ge0} c_n\cos(\sqrt n\,z).
+$$
+The variable $z$ is free. This series is holomorphic and
+bounded by $M$ on $|\Im z|<s$. Its odd derivatives at zero
+vanish, and $F^{(2j)}(0)=(-1)^j\sum_n n^j c_n$.
+
+If the first $m$ moments vanish, the zero has order at
+least $2m$. Map the strip onto the unit disc by
+$w=\tanh(\pi z/(4s))$. Divide every scalar projection of
+norm one by $w^{2m}$ in that disc. The maximum principle
+on circles of radii tending to one gives, for $R>0$,
+$$
+ \sup_{|x|\le R,\ x\in\mathbb R}|F(x)|
+ \le M\tanh\!\left(\frac{\pi R}{4s}\right)^{2m}.                \tag{25}
+$$
+How small could the left side be with $c_r$ fixed?
+
+#### 1.28.7. Recover one coefficient to half its length
+
+Put $\gamma=\sqrt{r+1}-\sqrt r$. Among the frequencies
+$\pm\sqrt n$ every one different from $\sqrt r$ misses
+it by at least $\gamma$. Indeed the gaps between successive
+nonnegative square roots decrease.
+
+Average over $N$ variables in $[-D,D]$, using normalized
+length in each. Write $x$ for their sum. Twice the average
+of $F(x)\cos(\sqrt r\,x)$ is
+$$
+ \begin{aligned}
+ S&=\sum_n w_n c_n,\\
+ w_n&=\operatorname{sinc}\big(D(\sqrt n-\sqrt r)\big)^N
+       +\operatorname{sinc}\big(D(\sqrt n+\sqrt r)\big)^N .
+ \end{aligned}
+$$
+Here $\operatorname{sinc}(y)=\sin(y)/y$ with value one at
+zero. This follows by expanding the product of cosines
+and averaging $e^{i\xi x}$ in each variable. Absolute
+convergence justifies the exchange.
+
+At $n=r$ the first term of $w_n$ is one. Every other term
+has absolute value at most $(D\gamma)^{-N}$. Thus
+$$
+                |S-c_r|\le 2M(D\gamma)^{-N}.
+$$
+Choose
+$$
+ C=4M/g,\quad N=\lceil\log C\rceil,\quad D=e/\gamma,\quad R=ND .
+$$
+The error is at most $g/2$. Since $|x|\le R$, we get
+$$
+        g/4\le\sup_{|x|\le R,\ x\in\mathbb R}|F(x)|.
+$$
+These integrations estimate a coefficient already fixed by
+two rows. No part of the motion has to perform them.
+
+#### 1.28.8. How long can the list of zeros be?
+
+Combining (25) with §1.28.7 gives a finite upper bound
+on the number $m$ of consecutive zero moments starting
+with order zero at the chosen output,
+$$
+ m\le \frac{\log C}{-2\log\tanh(\pi R/(4s))}
+    \le \frac{\log C}{4}\exp\!\left(\frac{\pi R}{2s}\right).  \tag{26}
+$$
+Use $\log((1+y)/(1-y))\ge2y$ at $y=e^{-\pi R/(2s)}$.
+Since $R=e\lceil\log C\rceil/\gamma$, the bound grows at
+most polynomially in $C$ for fixed $s\gamma$.
+
+By (24) this also bounds the first order at which **some**
+nonlinear output on the actual coast is nonzero. Another
+output may change the inputs before we get to that order
+at $k$. The estimate makes no prediction of which output
+comes first.
+
+For example, occupy only $\pm p,\pm q$ from §1.28.2 with
+the velocities given there and their conjugates. No pair
+sums to $2p+q$. Every heat moment there is zero. Yet the
+first derivative of the actual nonlinear row there is
+nonzero. In differentiating, the only contributing split
+is $p+(p+q)$. The split $q+2p$ gives zero since the
+diagonal gives zero, and neither negative key has a partner
+produced by two occupied keys. The new input at $p+q$ is
+the vector computed in §1.28.2. Paired with $p$ it has
+unequal key lengths and nonzero transporting factors, so
+§1.26.3 gives the assertion.
+
+Conversely the circular example cannot satisfy the
+exponential bound of §1.28.6 for any $s>0$. It has
+$g>0$ and meets every one of the moment cancellations.
+
+
+#### 1.28.9. Where the coast supplies the bound
+
+At any positive attained date $t$ of a coast we get the
+weight in §1.28.6 from the earlier motion. Use the envelope
+$A_k$ of §1.20.11 through $t$, with $m_0=\sum_k A_k$. Restart
+at $t-T$, where $0<T\le t$ is so small that
+$$
+       \eta=\sqrt{2eT},\qquad \eta e^{1/4}m_0\le1/8 .
+$$
+On the real interval of elapsed times $0\le x\le T$ apply
+the iteration of §1.20.12 with weight $e^{\sqrt x|k|}$
+on row $k$. The initial term costs at most $e^{1/4}A_k$
+since $y-y^2\le1/4$.
+
+At the integration point $0\le y\le x$ split the weight
+$e^{\sqrt y|k|}$ between the two inputs by the triangle
+inequality. For $h=x-y$ the remaining multiplier satisfies
+$$
+ e^{(\sqrt x-\sqrt y)|k|-h|k|^2}
+ \le \sqrt e\,e^{-h|k|^2/2}.
+$$
+Indeed $\sqrt x-\sqrt y\le\sqrt h$. After integration the
+factor including the derivative is at most
+$\sqrt e\min(x|k|,2/|k|)\le\eta$ for $k\ne0$.
+
+Thus §1.20.13 with initial envelope $e^{1/4}A_k$ bounds
+the weighted iterates by a sequence of sum at most
+$2e^{1/4}m_0$. It also bounds the unweighted iterates and
+the given motion. The unweighted comparison of §1.20.15
+identifies the row limits. At $x=T$ this gives the desired
+estimate with $s=\sqrt T$ and $A=2e^{1/4}m_0$.
+
+Consequently the circular state of §1.28.1 has no positive
+length of unforced history ending there. Section 1.28.5
+supplied a smooth forced history.
+
+#### 1.28.10. What survives truncation?
+
+Take a real or imaginary component $b$ of a nonlinear row on a coast,
+with $b(0)=0$ and nonzero values arbitrarily near zero. Look
+at actual functions on small right intervals, identifying
+two that agree on some such interval. The space
+$$
+               V_d=\operatorname{span}\{1,b,\ldots,b^d\}
+$$
+has dimension $d+1$ since the values of $b$ contain a
+nontrivial interval. For $j\ge1$ let $K_j$ consist of the
+functions in $V_d$ whose derivatives of orders less than
+$j$ vanish at zero. Count the mean order up to a cutoff $n$
+by
+$$
+                \frac1{d+1}\sum_{j=1}^n\dim K_j .
+$$
+
+If $b$ first survives at order $m<\infty$, its powers
+have distinct orders $0,m,\ldots,dm$. Thus the mean is
+$$
+        \frac1{d+1}\sum_{i=0}^d\min(n,im)\le md/2.
+$$
+At a state as in §1.28.6 with all nonlinear outputs zero,
+choose a real or imaginary component of the first surviving
+derivative. Equation (26) bounds the mean by a multiple of
+$d$ independent of the cutoff.
+
+For §1.28.4 take a real or imaginary component nonzero at
+$t_*$. All positive powers vanish to every order. The mean
+is $nd/(d+1)$. Replacing the functions by their Taylor
+series before counting would have reduced the space to
+constants and lost the difference.
+
+**Can the cancellation itself occur inside a coast?**
+Take an open interval of unforced motion with an active
+pair somewhere. There must be an active pair at every
+date in the interval. Otherwise from a date with every
+pair quiet, heat alone would solve the equations for the
+rest of the interval. Each $T_{pq}$ would simply acquire
+a common factor $e^{-\rho t}$ for its two orders, with
+$t$ measured from that date. Uniqueness and analyticity
+of each pair by §1.20.15 would give quietness throughout.
+
+On any compact subinterval (26) now gives a uniform bound.
+Use one short restart length in §1.28.9. At each date
+choose a surviving rate. Its length stays above half its
+value nearby by continuity. A finite cover suffices, since
+(25)–(26) work with any such rate.
+
+We have bounded how many orders can vanish together.
+Can even order zero vanish at all outputs at one of these
+dates? The smooth forced past of §1.28.5 leaves this open.
+
 
 ## 2. Freeboard
 

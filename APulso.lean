@@ -79,6 +79,7 @@ import APulso.FrameBalance
 import APulso.FrameFloor
 import APulso.FrameTracking
 import APulso.HeatExcess
+import APulso.HeatMoments
 import APulso.HeatOverlap
 import APulso.HelpDates
 import APulso.Immediate
@@ -137,7 +138,9 @@ import APulso.ProjectedPrice
 import APulso.QuietCircle
 import APulso.QuietCross
 import APulso.QuietWork
+import APulso.RateAverage
 import APulso.RateClasses
+import APulso.RateSpacing
 import APulso.RecipientWindow
 import APulso.Reciprocity
 import APulso.Recoil
@@ -173,6 +176,7 @@ import APulso.ShellOverlap
 import APulso.SignalHistory
 import APulso.SignalRecord
 import APulso.Signs
+import APulso.SwirlPair
 import APulso.SwitchCost
 import APulso.TailRise
 import APulso.Terminal

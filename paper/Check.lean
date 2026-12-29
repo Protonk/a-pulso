@@ -2312,6 +2312,51 @@ Each check prints the statement including its hypotheses. -/
 -- The text combines the row formula, (19) and (21) to compare
 -- responses with rate choices depending on both dates.
 
+-- §1.28.1. A cancellation at every output
+-- The radial fields and the moment expansion (22) are in the text.
+
+-- §1.28.2. The coefficient at rate three
+#check APulso.SwirlPair.pair
+#check APulso.SwirlPair.rate_three
+#check APulso.HeatMoments.unique
+#check APulso.HeatMoments.exists_nonzero
+#check APulso.HeatMoments.grouped_nonzero
+#check APulso.SwirlPair.responds
+-- The two input coefficients are premises in Lean. Their derivation
+-- from the circular state and the identification of (23) are in the text.
+
+-- §1.28.3. Which derivatives belong to the coast?
+-- The regularity argument and the common order induction are in the text.
+
+-- §1.28.4. A row with every derivative zero at release
+-- The comparison with the actual coast is by hand.
+
+-- §1.28.5. Give the release a smooth past
+-- The cutoff construction is by hand.
+
+-- §1.28.6. A finite test from one surviving rate
+-- The strip and maximum principle estimates are in the text.
+
+-- §1.28.7. Recover one coefficient to half its length
+#check APulso.RateSpacing.gap_pos
+#check APulso.RateSpacing.gap_le_sum
+#check APulso.RateSpacing.gap_le_diff
+#check APulso.RateSpacing.weight_bound
+#check APulso.RateAverage.isolate
+-- The text identifies the repeated integral with these weights.
+
+-- §1.28.8. How long can the list of zeros be?
+#check APulso.RateAverage.finite_order
+#check APulso.RateAverage.repeated
+-- Lean rules out a geometric upper bound at all orders for the weighted
+-- sum under the stated error estimate. The explicit (26) is by hand.
+
+-- §1.28.9. Where the coast supplies the bound
+-- The weighted real iteration is by hand.
+
+-- §1.28.10. What survives truncation?
+-- The dimension count and the uniform bound on compact intervals are by hand.
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

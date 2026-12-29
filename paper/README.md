@@ -279,6 +279,14 @@ product rate of the inputs in §1.27.4. If a horizon is missed,
 same interval. In §1.27.7 even the choice of rates removed at
 an earlier date can depend on the later one.
 
+Section 1.28 gives a smooth circular field with an active pair
+and exact cancellation at every output under every polynomial
+weight in the product rate. In §1.28.4 the nonlinear term on
+the coast vanishes to every order at release. Try predicting
+its future from those derivatives. Sections 1.28.6–9 give
+a finite bound on the common order when the state has an
+exponential bound in the lengths of its wave vectors.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -506,6 +514,8 @@ claims with their formal statements still requires reading both.
 | §1.26.4–8 The opposite key | [Two routes](../APulso/QuietCircle.lean) · [Descent](../APulso/Diameters.lean) | Lean checks the coordinate identities, the reflection argument in the plane and the rational obstruction. The construction of the frames, the examples and the proof combining the cases are in the text. |
 | §1.27.1–3 The whole coefficient | [Rate groups](../APulso/RateClasses.lean) · [Overlapping integrals](../APulso/HeatOverlap.lean) · [Time norm](../APulso/TimeSize.lean) · [Arrival](../APulso/OutputMass.lean) | Lean checks the regrouping, heat estimate and arrival criterion for the full nonlinear coefficient. |
 | §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
+| §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. |
+| §1.28.6–10 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula, explicit order bound, spatial weight and dimension count are in the text. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
