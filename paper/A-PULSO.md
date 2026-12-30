@@ -3017,8 +3017,10 @@ $$
 $$
 Indeed the first two coordinates stay fixed, so both vertical
 velocities there are $a(t)\cos r$. The initial positions agree because $P(0)=0$, and the same identity
-at $1$ brings every tracer home. Label $0$ occupies the trough
-at $s$ and label $\pi$ the crest.
+at $1$ brings every tracer home. Mark two tracers with lights.
+At $s$ the light at label $0$ is in the trough and the one at
+label $\pi$ is on the crest. We will follow these same two
+particles after the push.
 
 #### 1.9.2. Integrating the paths after the push
 
@@ -3087,11 +3089,13 @@ a different argument. Allow $0\le s<H$ to vary with
 $$
  19(H-s)^2<8.
 $$
-Use the same kick of four with **any** $C^1$ profile nonnegative
-on $[s,H]$ and positive at some $t\in[s,H)$. Our profile qualifies
-since $P$ increases strictly between $s$ and $H$. We use $a(H)=0$
-to turn a change from the original wave into a difference from the
-bare shear.
+The 19 comes from the curvature bound in §1.9.5 and the 8
+from the chord estimate in §1.9.6. In our films $s=1/2$ and
+$H=1$, so $19(H-s)^2=19/4<8$.
+
+Use the same kick of four with **any** $C^1$ profile $a$
+nonnegative on $[s,H]$ and positive at some $t\in[s,H)$.
+In our films $a=P'$ is positive between the push and release.
 
 Use the rows $z_m$ of §1.7.5 and write $p=e^{s-t}$, so $4z_m$ is the coefficient of
 the blue vertical excess over $a\cos x$ at $(1,m,0)$. All start
@@ -3115,6 +3119,10 @@ $$
  F=-R_0/(4p^2),\quad M=\max_{[s,H]}|F|,\quad
  Y=\sup_{j\ge2,\ s\le t\le H}|z_j(t)|.
 $$
+The minus sign reverses our target. We now want **$F(H)>0$**.
+When $a(H)=0$ this will give a nonzero vertical field in blue
+at release while gold has none.
+
 The first two equations give
 $$
  R'_0=-R_0+4p I_1,\quad I'_1=-2I_1-2p(R_0+R_2)-pa/4,
@@ -3219,8 +3227,9 @@ coefficient $F$ of §1.9.4 starts with zero value and slope because
 the excess rows start at zero. Its curvature satisfies the hypothesis
 of §1.9.6 by §1.9.5.
 
-Apply §1.9.7. In this system $F\equiv0$ would give $Y=0$ and then
-$a=0$ by the equation for $F''$. Hence $F(H)>0$. At wavevector
+Apply §1.9.7. If $F\equiv0$, then $M=0$. By §1.9.5,
+$|R_2|\le Y\le6M=0$. The equation for $F''$ would force
+$a=0$. Hence $F(H)>0$. At wavevector
 $(1,0,0)$ the real vertical coefficient in the edited blue field is
 $$
  \frac{a(H)}2+4\operatorname{Re}z_0(H)
@@ -3331,8 +3340,10 @@ In §1.10 we ask what happens if we keep only the speeds.
 
 #### 1.9.12. Locating the two lights in phase
 
-The two lights in §1.9.1 are the labels
-$0$ and $\pi$. We aim to prove
+Return to the two lights of §1.9.1 in the blue replay.
+Label $0$ was in the trough and label $\pi$ on the crest.
+We will show that at release the first rises and the second
+falls, each with vertical speed greater than one.
 $$
  Z'_0(1)>1,\qquad Z'_\pi(1)<-1 .
 $$
@@ -3361,7 +3372,8 @@ $$
 $$
 At $r=0$ all transverse phases are one. Even rows are real, so
 their contribution to the vertical speed is suppressed by the small
-cosine. Odd rows are imaginary. To exploit this, remove the common
+cosine. Odd rows are imaginary. Recall from §1.9.4 that
+$d_m=-i$ at $m=\pm1$ and zero elsewhere. Remove the common
 heat decay and separate the direct response. Set
 $$
  \begin{aligned}
@@ -3371,26 +3383,32 @@ $$
  \omega_m=\begin{cases}1&m\text{ odd},\\0.004&m\text{ even}.\end{cases}
  \end{aligned}
 $$
-The two directly driven rows together give
+The two direct terms have the same phase, $d_1=d_{-1}=-i$.
+Each contributes $D(1)\sin\theta$ since
+$\operatorname{Re}(-ie^{i\theta})=\sin\theta$. Thus
 $$
  \frac{Z'_0(1)}{2p(1)}
  \ge 2D(1)\sin\theta-\sum_m\omega_m|E_m(1)|.
  \tag{6}
 $$
-Indeed $4z_m(1)=p(1)(E_m(1)+D(1)d_m)$, and taking the real part
+Indeed $4z_m(1)=p(1)(E_m(1)+D(1)d_m)$. Taking the real part
 after multiplication by $e^{i\theta}$ costs at most the indicated
-weight on each error. The problem is to estimate this particular
-sum over the entire chain.
-
-In particular the positions of the two directly excited indices
-matter. Their phases $d_1=d_{-1}=-i$ give the same positive real
-part $\sin\theta$ after multiplication by $e^{i\theta}$.
+weight on each error. We need a bound on this sum over the entire
+chain.
 
 #### 1.9.14. Moving the observation weights back through the rows
 
-Take $E_m,X_m,D,d_m$ as in §1.9.13. Since $D'=-D+a$,
-the equation for $E_m$ has damping $m^2$ and source
-$-2ip\sum_{j=m\pm1}(E_j+Dd_j)$. We have $D\ge0$, $X_m(s)=0$ and
+The central coefficient gave us a sign. To bound the speed
+of the light from the trough we need the size of the error in (6).
+Return to the rows of §1.9.4,
+$$
+ z'_m=-(1+m^2)z_m-2ip(z_{m-1}+z_{m+1})+\tfrac14pa\,d_m .
+$$
+In $E_m=4z_m/p-Dd_m$ dividing by $p$ removes one unit of
+damping since $p'=-p$. The direct input cancels since
+$D'=-D+a$ and $m^2d_m=d_m$. This leaves damping $m^2$ and input
+$-2ip\sum_{j=m\pm1}(E_j+Dd_j)$. With $D\ge0$, the quantities
+$X_m=|E_m|+D|d_m|$ start at zero and satisfy
 $$
  X'_m\le -m^2 X_m+2p(X_{m-1}+X_{m+1})+a|d_m|.
 $$
@@ -3407,10 +3425,11 @@ $$
  q(x)=2.44+3.12x\ge 4e^{x-1/2}.
  \tag{7}
 $$
-The last inequality follows from convexity and the two endpoint
-values. To see the use of the first two, let $W_m$ be the weight
-of row $m$. Each neighbor has the other weight. An odd row has
-damping at least one and an even row at least zero. Consequently
+The last inequality follows by convexity from the endpoints.
+Since $4e^{x-1/2}=4p(t)$, each neighbour costs $2p(t)\le q(x)/2$.
+Write $W_m$ for the weight of row $m$.
+Both neighbours have the other weight. Damping is at least
+one on odd rows and at least zero on even rows, so
 $W'_m+m^2W_m\ge qW_{m+1}$. Define
 $$
  b_m=\int_s^1 q(1-t)W_{m+1}(1-t)X_m(t)\,dt,\qquad
@@ -3418,8 +3437,8 @@ $$
 $$
 Multiply the differential inequality by $W_m(1-t)$ and differentiate
 the product. Its own row contributes at most $-qW_{m+1}X_m$.
-Each neighbor contributes at most half the corresponding quantity
-with positive sign for that neighbor. Integration gives
+Each neighbour contributes at most half the corresponding quantity
+with positive sign for that neighbour. Integration gives
 $$
  0\le\omega_m X_m(1)\le
  (b_{m-1}+b_{m+1})/2-b_m+C|d_m|.
@@ -3480,13 +3499,24 @@ Thus §1.9.15 applies to these weights all the way back to the push.
 
 #### 1.9.17. Evaluating the weighted impulse
 
-By (6), §1.9.12 and §1.9.15, the lower bound we need depends
-on just one integral,
+How much of the direct response must survive for label zero
+to rise faster than one? The error in (6) costs at most
+$2C-2D(1)$ by §1.9.15. With $D(1)\ge0$ and
+$\sin\theta\ge0.999$ by §1.9.12,
+$$
+ \frac{Z'_0(1)}{2p(1)}
+ \ge 2D(1)\sin\theta+2D(1)-2C
+ \ge 2\big(1.999D(1)-C\big).
+$$
+Thus $Z'_0(1)\ge4e^{-1/2}\big(1.999D(1)-C\big)$.
+It suffices to get $0.42$ inside the bracket since
+$4\cdot0.6065\cdot0.42>1$.
+We have just one integral to evaluate,
 $$
  1.999D(1)-C=\int_s^1\big(1.999 e^{t-1}-U(1-t)\big)a(t)\,dt,
 $$
 where $s=1/2$ and $U$ is the quartic of §1.9.16.
-It remains to show $1.999D(1)-C\ge0.42$. Use the tangent bound
+Use the tangent bound
 $e^{-x}\ge e^{-0.3}(1.3-x)\ge0.74(1.3-x)$, where the cubic
 alternating sum suffices. Put $J(x)=1.999\cdot0.74(1.3-x)-U(x)$.
 Since $a\ge0$ on the suffix,
@@ -3506,32 +3536,19 @@ $$
  +\left(\frac{J'}{k}-\frac{J'''}{k^3}\right)\sin kt
 $$
 with all polynomials evaluated at $1-t$. Substitution gives the
-displayed value. Use $0.1\le\pi^{-2}\le0.103$ for the inequality.
-
-In the last estimate take $0.1$ in the positive term and
-$0.103^2$ in the negative quartic term. The bounds on $\pi$ in
-§1.9.12 justify both substitutions.
+displayed value. By §1.9.12, $0.1\le\pi^{-2}\le0.103$.
+Use $0.1$ in the positive term and $0.103^2$ in the
+negative quartic term.
 
 #### 1.9.18. The signs persist through switch-off
 
-Observe the moving label at the trough.
-The error in (6) costs at most $2C-2D(1)$ by §1.9.15. Since
-$D(1)\ge0$ and $\sin\theta\ge0.999$,
-$$
- \frac{Z'_0(1)}{2p(1)}\ge2D(1)\sin\theta+2D(1)-2C
- \ge 2\big(1.999D(1)-C\big).
-$$
-The last bracket exceeds $0.42$ by §1.9.17.
-Substitution gives
-$$
- Z'_0(1)\ge4e^{-1/2}\big(1.999D(1)-C\big)
- \ge4\cdot0.6065\cdot0.42>1.
-$$
-Reflection gives the opposite speed at $\pi$. Gold has zero vertical
+For the light that was in the trough, §1.9.17 gives
+$Z'_0(1)\ge4\cdot0.6065\cdot0.42>1$. Reflection gives the
+opposite speed at $\pi$. Gold has zero vertical
 speed and horizontal speed $4e^{-1/2}$ at both lights at switch-off.
 Look along the push and the whole gold thread appears to have
-stopped. Turn the exposure and we can see how much motion was
-hidden in that view.
+stopped. Look down from above and the two films still agree
+by §1.9.2.
 
 The velocity is continuous along both paths through release by
 §1.9.2. There is therefore an open interval about $1$ on which
@@ -3560,10 +3577,15 @@ Yet the particle starting at the origin has permanent lifted heights
 $B<0$ in blue and $A>0$ in gold, with $A-B=L$. Taking $L=1$ makes
 the positions distinct even modulo the period.
 
-We will make two pulses. Each by itself erases the vertical velocity
-in blue. It leaves a small residual wave in the original. The issue is
-whether closing that wave with the second pulse also closes the gap
-between the particles.
+Did §1.9.8 rule this out? For a short replay with a nontrivial
+$a\ge0$ ending at zero, blue still had a nonzero vertical field
+at release. Here we allow a long replay and a change of sign.
+
+We will make two pulses. Each alone erases the vertical velocity
+in blue. Each leaves a small wave in the original and therefore
+in gold, where the push preserves the vertical amplitude by
+§1.9.2. Can we cancel that wave without also cancelling
+the gap between the two heights?
 
 Write $p=e^{-t}$ and $D=d/dt$.
 Construct the **total** blue vertical coefficients at $(1,\pm j,0)$ in the form
@@ -3604,6 +3626,10 @@ $$
  c_r e^{-rd}\le \int_d^{d+1} e^{-rt}U_j(t)\,dt\le M_0 e^{-rd}.
  \tag{9}
 $$
+Why keep $r$ free? The early pulse needed to cancel the leftover
+wave will have a multiplier of order $e^{-2d}$, from $r=2$.
+The late pulse can still contribute heights of order $e^{-d}$,
+from $r=1$.
 
 **The two comparisons.** The point of a row weight is to let one
 decrease in row index pay for one more time derivative.
@@ -3734,8 +3760,10 @@ alone gives (9) with $c_r=\int_0^1 e^{-rx}\beta(x)\,dx>0$.
 The upper bound follows from $M_0$.
 
 This proves the descent lemma of §1.9.20. In particular
-every $U_j$ is nonzero as a function. The lower bounds can be used with
-**different** exponents on the same construction.
+every $U_j$ is nonzero as a function. We can now test the
+**same pulse** with both $e^{-2t}$ and $e^{-t}$. The first
+will tell us how much of the early pulse we need, the second
+how much height the late one can leave.
 
 #### 1.9.25. The original wave left by a single pulse
 
@@ -3758,14 +3786,18 @@ follow by differentiation. Indeed $4pY_1=8p^2U_1=I'$, so
 $$
  Y_0'=-4pY_1+g_d/(2p),\qquad
  a_d'+a_d=2p(Y_0'+I')=g_d.
-$$ Both $a_d$ and $g_d$ start at zero.
+$$
+Both $a_d$ and $g_d$ start at zero.
 After $d+1$ the drive and all the blue vertical rows vanish.
-The original still has amplitude $2p(t)J_d$, where
+The original and the gold replay still have vertical amplitude
+$2p(t)J_d$, where
 $$
  J_d=8\int_d^{d+1}p^2 U_1,\qquad 0<J_d\le 8M_0 e^{-2d}
 $$
-by (9). Thus the cost of closing the original wave is concentrated in
-a single scalar $J_d$. We have its sign and its decay with delay.
+by (9) with $r=2$. Compare pulses of delays $0$ and $d$ at
+the **same** $t\ge d+1$. The factor $2p(t)$ cancels in the
+ratio. To erase the wave left by the late pulse we need to
+subtract $J_d/J_0$ times the early pulse.
 
 #### 1.9.26. Identifying the constructed rows with the fluid
 
@@ -3816,8 +3848,10 @@ this equals $A_d-a_d(t)$ by the drive equation. Thus when we close
 the original wave the combined impulse will be precisely the gold
 height.
 
-Both signs here come from (9). The lower bound for $A_d$ has just
-one factor $e^{-d}$, whereas $J_d$ is at most $8M_0e^{-2d}$.
+Here (9) with $r=1$ gives the lower bound on the first term
+of $C_d$. With $r=3$ it makes both corrections involving $p^3$
+positive. Thus $A_d$ retains a term of size $e^{-d}$ while
+$J_d$ is at most $8M_0e^{-2d}$.
 
 #### 1.9.28. What blue retains
 
@@ -3859,8 +3893,9 @@ after release. Let the early pulse have delay zero and the late
 pulse have delay $d$. The two positive numbers $J_0$ and $J_d$
 are determined by the delay and the fixed wind.
 
-Take $d=H-1>1$. For every quantity linear in the
-input form the difference
+Take $d=H-1>1$. Subtract $J_d/J_0$ times the early pulse
+as in §1.9.25 and multiply through by $J_0$. For every
+quantity linear in the input this gives
 $$
  [Q]_d=J_0 Q_d-J_d Q_0.
 $$
@@ -3899,7 +3934,9 @@ magnitudes. By §1.9.27 the permanent gold height is $[A]_d$, since
 the original wave has closed. By §1.9.28 the blue height is $[B]_d$.
 
 At time one the combined profile equals $-2p(1)J_dJ_0<0$.
-Its integral up to release is positive, so it changes sign.
+Its integral up to release is the positive gold height $[A]_d$.
+Thus the profile changes sign. It violates the nonnegativity
+hypothesis in §1.9.8 as well as the shortness condition.
 
 Finally multiply the vertical input in both orientations by
 $L/([A]_d-[B]_d)$. This gives the prescribed separation with the
@@ -3907,10 +3944,13 @@ same push and the same dates. The unedited diagonal still follows
 $(r,r,\cos r\int_0^t a)$ in either original, with $a$ now including
 this multiplier.
 
-All three tests for return to the shear succeed. Even a film of
-the velocity from release onward cannot give the distance between
-the two particles. The choice of profile used the prescribed kick.
-Changing that kick changes the equations we solved in (8).
+All three tests of §1.9.10 report the bare shear at release.
+Every vertical Fourier coefficient vanishes, every label on the
+transported diagonal has zero vertical speed and the fresh reading
+is $\exp(-8e^{-2H})$. Even a film of the velocity from release onward
+cannot give the distance between the two particles. The choice
+of profile used the prescribed kick. Changing that kick changes
+the equations we solved in (8).
 
 ### 1.10. Half a movie and one height
 
@@ -3972,11 +4012,14 @@ make the sum zero.
 
 Now keep only speeds, even on the entire thread. Suppose we know
 the initial heights were opposite. Would one height measurement at
-label zero suffice? We could start all the tracers at height zero,
-or use the invisible record of §1.10.1 for $S=[0,\pi]$ as their
-initial heights. In the same fluid the speeds would agree, and so
-would the heights on $[0,\pi]$ at every clock. Elsewhere a height
-difference would persist.
+label zero suffice?
+
+**No.** Start all tracers at height zero, or start them at the
+heights $g(r)-g(Rr)$ of §1.10.1 with the tent supported outside
+$[0,\pi]$. This interval reflects into itself, so both terms
+vanish there. In the same fluid every speed agrees, and even the
+heights on $[0,\pi]$ agree at every clock. At the tip of the
+tent the height difference stays $\eta$.
 
 This freedom concerned the placement of tracers at the push.
 Our experiment places them **before** the push.
@@ -4024,13 +4067,14 @@ any real number $L$. We will add $L\cos r$ to the lifted heights
 throughout the movie, while preserving the **entire velocity**
 from the push onward.
 
-Use the function $P$ of §1.9.1, extended by zero. This time put
-a copy of it into the original **velocity** profile. Set
+In §1.9.1 the height $P$ at label zero returned to zero.
+Now play the curve at double speed and use it as a **velocity**.
+It keeps one sign, so its integral leaves a displacement. Put
 $$
- p(t)=P(2t),\qquad M=\int_0^s p(t)\,dt,\qquad
- \widetilde b(t)=b(t)+\frac{L}{M}p(t).
+ p(t)=P(2t),\qquad C_p=\int_0^s p(t)\,dt,\qquad
+ \widetilde b(t)=b(t)+\frac{L}{C_p}p(t).
 $$
-We have $M<0$ since $p\le0$ and $p(1/4)=-8/5$. The pulse and
+Indeed $C_p<0$ since $p\le0$ and $p(1/4)=-8/5$. The pulse and
 its derivative vanish at zero and from $s$ onward. Thus
 $\widetilde b$ is $C^1$, the initial velocities agree and even
 the forces agree at time zero. Between zero and the push we
@@ -4173,8 +4217,10 @@ $(C_b-C_c)\cos r$. Hence
 $$
  \max_{r\in I}|Z_r^{(b)}(t)-Z_r^{(c)}(t)|=K d.
 $$
-Label zero attains the maximum in every frame. The distance
-$d$ compares the readings of two possible movies.
+Label zero attains the maximum in every frame. The factor
+$K=1/|\cos q|$ is the error magnification of §1.10.5. Here
+we pay it to fit the possible readings into a semicircle,
+and $d$ compares two admissible movies.
 
 #### 1.10.9. No single marker can do better
 
@@ -6108,6 +6154,8 @@ $$
 $$
 Each shear key has zero work and gain $-256$. Hence
 $Y'=4(-256+g_0+2g_1+5g_2)$ is $108$ and $352$ respectively.
+The squared slope rises in both launches. It rises faster
+at $h=2$ even though the recipient's gain $g_2=108$ is unchanged.
 
 In both launches $D_{2,1}(u)=128$. At $h=1$ the helper
 gives up $64$ in total. At $h=2$ it receives exactly as much
@@ -6115,7 +6163,8 @@ as it sends. It still shrinks, by diffusion alone.
 
 At $h=2$ the only donor pair is that of $0$ and the only growing
 pair is that of $2$. There is no shear at distance two, so
-$D_{2,0}(u)=0$. **No donor helps a growing row.** How much
+$D_{2,0}(u)=0$. In the launch with the larger rise of $Y$,
+**no donor helps a growing row.** How much
 work has to be received and sent at the same time for this
 to happen?
 
@@ -6240,10 +6289,11 @@ $$
 Both derivatives are positive and $w_k$ stays negative by
 continuity. This proves the claim.
 
-In the example both derivatives are $1024$. The donor at
-$0$ immediately helps a growing row. This conclusion does
-not require us to decide whether row $1$ continues to receive
-as much as it sends.
+At the empty row $-1$ in our example, $B=-32i\,e_z$ and
+erasing the pair of $0$ gives $B^-=0$. Thus
+$g'_{-1}=D'_{-1,0}=32^2=1024$. The donor at $0$ immediately
+helps a growing row. This conclusion does not require us to
+decide whether row $1$ continues to receive as much as it sends.
 
 #### 1.16.5. Many recipients with many donors
 
