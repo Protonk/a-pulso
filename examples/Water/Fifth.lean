@@ -102,5 +102,90 @@ theorem detected (a b q t : ℝ) (ht : 0 < t) :
     (Column.moments (a * exp (-t)) (b * exp (-9*t))).1 ↔ _
   simp [shift, diff, Real.pi_ne_zero]
 
+/-! ### Two columns with the same initial readings (§2.3) -/
+
+def turns : State := Column.profile (1/2) (-1)
+def forward : State := adjusted (1/2) (-1) (3/17)
+
+theorem pair_profiles (x : ℝ) :
+    (velocity turns.val 2 ![x,0,0]).re = 1/2 * cos x - cos (3*x) ∧
+    (velocity forward.val 2 ![x,0,0]).re =
+      1/2 * cos x - 8/17 * cos (3*x) + 15/17 * cos (5*x) := by
+  unfold turns forward
+  rw [Surface.read, Column.read_profile]
+  simp [angle, Nine.xMode, Column.third, vector, Fin.sum_univ_three]
+  constructor <;> ring
+
+/-- Both the two layer readings and the integrated square agree. -/
+theorem pair_initial :
+    Column.measure forward = Column.measure turns ∧ square forward = square turns := by
+  have h := equal_initial (1/2) (-1)
+  rw [show reflect (-1 : ℝ) = 3/17 by unfold reflect; norm_num] at h
+  exact h
+
+/-- At launch the two common layer averages are strictly positive. -/
+theorem pair_layers :
+    let p := Column.measure turns
+    p.1 + p.2 = √2 / (3*π) ∧ p.1 - p.2 = (10 - √2) / (3*π) ∧
+      0 < p.1 + p.2 ∧ 0 < p.1 - p.2 := by
+  rw [show Column.measure turns = Column.moments (1/2) (-1) by rfl, Column.moments_eq]
+  dsimp
+  have root : √2 < 10 := by nlinarith [sq_sqrt (show (0:ℝ) ≤ 2 by norm_num)]
+  field_simp
+  constructor
+  · ring
+  constructor
+  · ring
+  constructor <;> linarith [sqrt_pos.mpr (show (0:ℝ) < 2 by norm_num)]
+
+/-- Read the surface of the isolated column at local time t. -/
+def surfaceAt (u : State) (t : ℝ) : ℝ :=
+  (velocity (PeriodicIVP.flow.value u t).val 2 ![0,0,0]).re
+
+theorem pair_readings (t : ℝ) (ht : 0 ≤ t) :
+    t ∈ (flowPrefix turns).attained ∧ t ∈ (flowPrefix forward).attained ∧
+    surfaceAt turns t = 1/2 * exp (-t) - exp (-9*t) ∧
+    surfaceAt forward t = 1/2 * exp (-t) - 8/17 * exp (-9*t) + 15/17 * exp (-25*t) := by
+  obtain ⟨hu,vu⟩ := Column.coast (1/2) (-1) t ht
+  obtain ⟨hv,vv⟩ := coast (1/2) (-1) (3/17) t ht
+  refine ⟨hu, hv, ?_, ?_⟩
+  · unfold surfaceAt turns
+    rw [vu, Column.read_profile]
+    simp [angle, Fin.sum_univ_three]
+    ring
+  · unfold surfaceAt forward
+    rw [vv, Surface.read, Column.read_profile]
+    simp [angle, Fin.sum_univ_three, decay]
+    ring
+
+/-- One surface changes sign exactly once. The other has a positive
+lower bound after the decay of the slow mode is removed. -/
+theorem pair_signs (t : ℝ) (ht : 0 ≤ t) :
+    (surfaceAt turns t < 0 ↔ t < log 2 / 8) ∧
+    (surfaceAt turns t = 0 ↔ t = log 2 / 8) ∧
+    (0 < surfaceAt turns t ↔ log 2 / 8 < t) ∧
+    1/34 ≤ exp t * surfaceAt forward t := by
+  obtain ⟨first, second⟩ := (pair_readings t ht).2.2
+  have scale : 0 < 2 * exp (9*t) := by positivity
+  have compare : 2 * exp (9*t) * surfaceAt turns t = exp (8*t) - exp (log 2) := by
+    rw [first, exp_log (by norm_num : (0:ℝ) < 2)]
+    have a : exp (9*t) * exp (-t) = exp (8*t) := by rw [← exp_add]; ring_nf
+    have b : exp (9*t) * exp (-9*t) = 1 := by
+      rw [← exp_add, show 9*t + -9*t = 0 by ring, exp_zero]
+    linear_combination a - 2*b
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [← mul_lt_mul_iff_right₀ scale, mul_zero, compare, sub_neg, exp_lt_exp,
+      lt_div_iff₀ (by norm_num : (0:ℝ) < 8), mul_comm t]
+  · have eq : 2 * exp (9*t) * surfaceAt turns t = 0 ↔ surfaceAt turns t = 0 :=
+      mul_eq_zero.trans (or_iff_right scale.ne')
+    rw [← eq, compare, sub_eq_zero, exp_eq_exp, eq_div_iff (by norm_num : (8:ℝ) ≠ 0),
+      mul_comm t]
+  · rw [← mul_pos_iff_of_pos_left scale, compare, sub_pos, exp_lt_exp,
+      div_lt_iff₀ (by norm_num : (0:ℝ) < 8), mul_comm t]
+  · rw [second]
+    have first_decay : exp t * exp (-t) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
+    have third_decay : exp t * exp (-9*t) ≤ 1 := by rw [← exp_add, exp_le_one_iff]; linarith
+    linarith only [first_decay, third_decay, mul_pos (exp_pos t) (exp_pos (-25*t))]
+
 end
 end Water.Fifth

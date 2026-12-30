@@ -1156,6 +1156,20 @@ about $+0.074$ and $-0.235$ m/s. Each call uses a saved profile
 in isolation. A claim about the live pool would need a measurement
 there, where water can move sideways and beads can exert forces.
 
+**Keep the two layer averages instead.** For the two profiles at
+the end of §2.3 subtract the first velocity from the second.
+The difference starts at $3q\cos 3x+5q\cos 5x$ with $q=3/17$.
+After a local time $\tau$ integrate each decayed cosine from
+zero to $\pi/2$ and divide by $\pi/2$. The mean difference is
+$$
+       \frac{2q}{\pi}(e^{-25\tau}-e^{-9\tau}).
+$$
+It is negative at **every** positive time. An exact reading can
+distinguish the profiles even before the first surface reverses.
+The gap tends to zero both as $\tau$ decreases to zero and as
+$\tau$ grows without bound. With a positive error allowance the
+possible readings overlap near both ends.
+
 **Try a change.** Can the magnitude of the sum grow while both
 terms shrink? Take slow contribution $+1$ and fast contribution
 $-1.282$ so the same surface speed is seen initially. In this

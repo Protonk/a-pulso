@@ -3957,11 +3957,16 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Station.surface
 #check Water.Station.coast
 #check Freeboard.coast
--- The energy match and choice of three amplitudes are by hand.
+-- Water.Fifth compares the two periodic columns in the final experiment.
 #check Water.Fifth.equal_initial
 #check Water.Fifth.at_top
 #check Water.Fifth.coast
 #check Water.Fifth.detected
+#check Water.Fifth.pair_profiles
+#check Water.Fifth.pair_initial
+#check Water.Fifth.pair_layers
+#check Water.Fifth.pair_readings
+#check Water.Fifth.pair_signs
 #check Water.Station.program
 #check Water.Station.discounted
 #check Water.Station.contrast_bound

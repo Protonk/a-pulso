@@ -656,10 +656,13 @@ at the contact reading, `surface` takes local column time and `coast`
 takes seconds. The station uses $(m,s)$ in m/s. Multiply both by
 depth before giving them to `Water.local_coast`.
 
-In [`Water.Fifth`](../examples/Water/Fifth.lean) take $a=1/2$, $b=-1$
-and $q=3/17$. Theorems `equal_initial` and `coast` give the equal
-averages, equal energy and subsequent evolution. The comparison
-of the two surface signs in §2.3 is by hand.
+In [`Water.Fifth`](../examples/Water/Fifth.lean) compare `turns` and
+`forward` at the end of §2.3. Use `pair_profiles` to see the
+cosines. Theorems `pair_initial` and `pair_layers` check the common
+layer averages and integrated square. At any nonnegative local
+time `pair_readings` gives attainment and both surface velocities,
+and `pair_signs` locates the sole reversal. The [workshop](onboarding/pool.md#23)
+asks what the mean can already tell us before that date.
 The spill and the motion of the hoop are measurements in Freeboard.
 In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
 Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)

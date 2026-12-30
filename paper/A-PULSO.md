@@ -20942,21 +20942,30 @@ Freeboard runs this motion briefly at each place and takes the
 two averages again. The two seconds above belong to the saved
 column alone.
 
-**Do the two averages settle the turn?** In the depth coordinate
-$x$ take two profiles
+**Do the two averages settle the turn?** Try a new column.
+Start with $\tfrac12\cos x-\cos 3x$. Add the derivative of
+$q(\sin 3x+\sin 5x)$. This primitive vanishes at the surface,
+the middle and the bed. Both initial layer averages stay
+fixed at $\sqrt2/(3\pi)$ above and $(10-\sqrt2)/(3\pi)$
+below. Both point forward. Can we keep the integral of
+the squared speed too?
+By orthogonality we need
+$$
+ (-1+3q)^2+(5q)^2=1.
+$$
+Besides zero this gives $q=3/17$. Compare the two profiles
 $$
  \tfrac12\cos x-\cos 3x,\qquad
  \tfrac12\cos x-\tfrac8{17}\cos 3x+\tfrac{15}{17}\cos 5x .
 $$
-Their difference integrates to zero over each layer.
-They even have the same initial energy by orthogonality
-and $8^2+15^2=17^2$. In the local time $\tau$ each cosine
-of frequency $j$ acquires the factor $e^{-j^2\tau}$.
-At $x=0$ the first profile reverses at $\tau=(\log 2)/8$.
-Multiply the other surface velocity by $e^\tau$. It stays
-at least $1/2-8/17=1/34$. The choice of two cosines mattered.
+In local time $\tau$ each cosine of frequency $j$ acquires
+the factor $e^{-j^2\tau}$. At the surface $x=0$ multiply
+both velocities by $e^\tau$. The first becomes
+$1/2-e^{-8\tau}$, changing sign at $\tau=(\log 2)/8$.
+The second stays at least $1/2-8/17=1/34$.
+The choice of two cosines mattered.
 
-The pool also uses the curve when water moves between cells.
+The pool also uses the fitted two cosines at the cell faces.
 For momentum perpendicular to a shared face it averages the
 square of that velocity component in each half. Even where
 opposing currents average to zero, their squares can still

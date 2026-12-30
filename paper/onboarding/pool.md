@@ -57,6 +57,12 @@ pair, with the same initial sum. Will its surface reverse? Does
 your example settle the claim? What would it let you say about
 the live pool at the same date?
 
+Now try the two profiles at the end of §2.3. Both start with the
+same layer averages and the same integral of squared speed. Cover
+the surface reading. How long must we let each column coast before
+an exact reading of the mean over its whole depth can distinguish
+them? What changes if the reading has a fixed tolerance?
+
 ## §2.4
 
 Before running the stroke, predict which of the two sums will be

@@ -318,6 +318,16 @@ without its choice of profile.
 means when the perturbation is nonzero. The [live test](../freeboard/README.md#does-the-hidden-current-come-back)
 keeps this extra mode on one experimental branch.
 
+For the comparison in [§2.3](../../paper/A-PULSO.md#23-can-the-surface-turn-around-on-its-own)
+take `Fifth.turns` and `Fifth.forward`. The first cosine now has
+coefficient $1/2$ in both profiles. The last two coefficients are
+$(-1,0)$ and $(-8/17,15/17)$. Theorems `Fifth.pair_initial` and
+`Fifth.pair_layers` give the same two positive layer averages
+and the same integral of squared speed. Follow the isolated
+coasts with `Fifth.pair_readings` and `Fifth.pair_signs`.
+The first surface crosses zero at local time $\log(2)/8$.
+The second is at least $e^{-t}/34$ at every finite $t\ge 0$.
+
 ## Ask one running pool
 
 [Two local preparations and a tagged spill](../freeboard/control.md)
