@@ -549,6 +549,12 @@ For the continued fraction in §1.40.11 see
 calculation on the motion. The common band contains the upper ends
 of runs. Their other vertices can lie outside it.
 
+For [§1.40.18](../APulso/LineBoth.lean) start with
+`LineWork.both`. A positive gap suffices even if every fixed
+nonlinear output settles. [`Side.survives`](../APulso/LineKeep.lean)
+allows each occupied row to choose its own deletion in (124).
+All comparisons here concern attained dates before the cut.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -846,6 +852,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.40.8–9 Signed orders | [Comparable inputs](../APulso/LineMatch.lean) · [Two cuts](../APulso/LineSignal.lean) · [Common band](../APulso/LineCrowd.lean) · [Application](../APulso/LineDemand.lean) | `LineDemand.Supply.remains` allows any deletion satisfying (108). |
 | §1.40.10–12 Consecutive links | [Both orders](../APulso/LineLink.lean) · [Sine ratios](../APulso/LineSine.lean) · [Paths](../APulso/LinePath.lean) | `LinePath.path` takes the finite list in (115) as input. |
 | §1.40.13–14 Threshold | [Marking](../APulso/LineRun.lean) · [Actual motion](../APulso/LineEnds.lean) | `LinePath.runs` gives the signed bound on the marked ends. `consecutive` locates them by band and line. |
+| §1.40.15–16 Both signs | [Loss](../APulso/LineLoss.lean) · [Order of limits](../APulso/LineDrop.lean) · [Opposite signs](../APulso/LineSigns.lean) | `LineWork.drop` permits any integrable allowance in (119). |
+| §1.40.17–18 Supplying the rows | [Output count](../APulso/LineWork.lean) · [Input lines](../APulso/LineFeeding.lean) · [Simultaneous selections](../APulso/LineBoth.lean) · [Deletion](../APulso/LineKeep.lean) | `LineWork.both` gives (123) on both signs at one date. The bands need not agree. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

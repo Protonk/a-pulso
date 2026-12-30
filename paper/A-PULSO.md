@@ -18699,6 +18699,160 @@ receive nothing from the nonlinearity. What must
 the other rows supply if a positive $D$ is to
 occur on **one motion**?
 
+#### 1.40.15. A loss on every sufficiently large finite set
+
+We can now drop the hypothesis about a discrepancy
+at one output. Suppose just $D>0$ in §1.39.3.
+For a finite set $F$ put
+$E_F(t)=\sum_{p\in F}|u_p(t)|^2$.
+Give any integrable function $b$ on $[s,T]$ and
+any $\delta<D$. Take the limits in the order
+indicated, from the inside out.
+$$
+ \lim_{r\uparrow T}\lim_{F\uparrow}\lim_{t\uparrow T}
+ \left(E_F(r)-E_F(t)-\int_r^t b\right)=D .                    \tag{119}
+$$
+Indeed, hold $r$ and $F$ fixed. By (91) the inner
+limit gives $E_F(r)-\sum_{p\in F}|a_p|^2-\int_r^T b$.
+Exhausting the lattice now gives
+$E(r)-\|a\|_0^2-\int_r^T b$. Send $r$ to $T$.
+
+Consequently for every sufficiently late $r$, for
+every sufficiently large $F$ depending on $r$, and
+then for every sufficiently late $t$ depending on
+both, we have
+$$
+                 E_F(r)-E_F(t)>\delta+\int_r^t b .
+$$
+Here sufficiently large means containing a particular
+finite set. We compare the **same** rows at $r$ and
+$t$. We can use this loss even if $B_k(u,u)$ settles
+to the prediction of the trace at every fixed $k$.
+
+#### 1.40.16. Both signs at the same date
+
+At a single date put
+$$
+         w_p=2\operatorname{Re}\langle u_p,B_p(u,u)\rangle .
+$$
+This is the nonlinear contribution to the derivative
+of $x_p^2$. Either sign is possible. Heat and the
+prescribed force also enter the derivative.
+
+Give $K>0$. Suppose on a final interval every finite
+$F$ has $-\sum_{p\in F}w_p\le K Y$. Use the equation
+of each row there. Since
+$-2\operatorname{Re}\langle u_p,g_p\rangle
+ \le x_p^2+|g_p|^2$, we obtain
+$$
+ E_F(r)-E_F(t)\le
+ \int_r^t\big((2+K)Y+E+\|g\|_0^2\big) .
+$$
+This follows by integrating the continuous right
+derivatives on the attained interval and adding the
+finite list. The integrand on the right is integrable
+up to $T$. Take it as $b$ in (119) and use $\delta=0$.
+We have a contradiction.
+
+Thus arbitrarily late there is a finite $F$ at a
+single date with $-\sum_{p\in F}w_p>K Y$. At that
+same date the absolutely convergent sum of all $w_p$
+is zero by cancellation of transport. Enlarge $F$
+until the sum on the enlargement is sufficiently close
+to zero. Its difference $G$ from $F$ satisfies
+$$
+               -\sum_{p\in F}w_p>K Y,\qquad
+                 \sum_{p\in G}w_p>K Y .                       \tag{120}
+$$
+This use of the full sum finds a second finite list
+of simultaneous row comparisons. The equations on
+the motion have not been changed.
+
+#### 1.40.17. The outputs and their own inputs
+
+We have two ways of bounding part of (120).
+For $p\ne0$ use
+$$
+             |w_p|\le |p|^2 x_p^2+\frac{|B_p|^2}{|p|^2}.
+$$
+The zero row does no work. First let $S$ satisfy
+(108). In the band of radius $R=2^n$ the second
+term costs at most $16 E H_n$ per row by (105).
+Using the pointwise bound before (106) gives
+$$
+             \sum_{p\in S}|w_p|\le(1+128CE)Y .               \tag{121}
+$$
+This time the selection is made among the **outputs**.
+
+Now use $p$ as the step for its own inputs. Choose
+any parts of at most $C|p|^2$ lines at $p$, counting
+opposite lines separately as in (31). Index the
+orders by the transported input $q$, so they are
+$T_{p-q}$ at output $p$. Write $b_p$ for the sum
+of the selected orders. By (31),
+$$
+ |b_p|^2\le 16C|p|^2 I_p,\qquad
+ I_p=\sum_q |q|^2 x_q^2 x_{p-q}^2 .
+$$
+Thus the absolute work of this part is at most
+$$
+       U_p=|p|^2 x_p^2+16 C I_p,\qquad
+       \sum_p U_p=(1+16CE)Y .                                \tag{122}
+$$
+The last equality uses $\sum_p I_p=EY$.
+Each output can make its own selection. If we
+take at most $C|p|^2$ individual orders we may
+replace $16$ by $1$, by Cauchy–Schwarz directly
+with the squares in $I_p$.
+
+#### 1.40.18. What a positive gap would require
+
+Give $C\ge0$ and $A>1$ before choosing the date.
+In (120) take
+$$
+              K=1+128CM+A(1+16CM).
+$$
+On $G$ take $\sigma=1$, on $F$ take $\sigma=-1$.
+On each side keep exactly the rows with
+$$
+                         \sigma w_p>A U_p .                   \tag{123}
+$$
+The discarded signed sum on either side is at most
+$A(1+16CM)Y$ by (122). What remains on **each**
+side exceeds $(1+128CM)Y$. Hence neither remaining
+set satisfies (108), by (121).
+
+Each retained row is occupied. On **every** such
+row, delete any parts of up to $C|p|^2$ input lines
+as in §1.40.17. The remaining orders still give
+$$
+  2\sigma\operatorname{Re}\langle u_p,B_p-b_p\rangle
+                      >(1-1/A)\sigma w_p .                    \tag{124}
+$$
+Indeed the deleted part costs at most $U_p$.
+Take $A=100$. Each retained row on both sides
+keeps over $99\%$ of its signed contribution, even
+if it chooses the lines that help its sign most.
+This is a statement about signed contributions
+at the original state. Deleting terms in a comparison
+does not give another motion.
+
+If $D>0$, all of this is required at arbitrarily
+late attained dates. At one such date **each sign**
+has a band with more than $C R^2$ retained rows.
+The bands can differ. By increasing $C$ we can
+exclude any fixed initial list of bands. We can
+also use (110) to locate many of these rows on
+each of many lines of any prescribed fixed step.
+
+We now have many outputs at once. At each of them
+even the most useful $C|p|^2$ lines can be dispensed
+with. But the remaining inputs are rows of the
+same motion. Recall the obstruction to direct
+help in §1.16.3. Can rows failing (123) for both
+signs relay almost everything between the two
+sides, however large we require $K$ to be?
+
 
 ## 2. Freeboard
 

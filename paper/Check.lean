@@ -3536,6 +3536,37 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LinePath.rate_two
 #check APulso.LinePath.consecutive
 
+-- §1.40.15. A loss on every sufficiently large finite set
+#check APulso.LineWork.drop
+#check APulso.LineWork.allowance_integrable
+#check APulso.LineWork.no_gap
+
+-- §1.40.16. Both signs at the same date
+#check APulso.LineWork.work
+#check APulso.LineWork.loss
+#check APulso.LineWork.outward
+#check APulso.LineWork.balance
+#check APulso.LineWork.opposite
+
+-- §1.40.17. The outputs and their own inputs
+#check APulso.LineWork.charge
+#check APulso.LineWork.sparse
+#check APulso.LineWork.allowance
+#check APulso.LineWork.allowance_sum
+#check APulso.LineWork.Supported
+#check APulso.LineWork.sources
+#check APulso.LineWork.few
+#check APulso.LineWork.lines
+#check APulso.LineWork.removed
+
+-- §1.40.18. What a positive gap would require
+#check APulso.LineWork.Side
+#check APulso.LineWork.both
+#check APulso.LineWork.Side.positive
+#check APulso.LineWork.Side.occupied
+#check APulso.LineWork.Side.survives
+#check APulso.LineWork.Side.many
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
