@@ -327,10 +327,17 @@ import APulso.SwirlPair
 import APulso.SwitchCost
 import APulso.TailRise
 import APulso.Terminal
+import APulso.TerminalComparison
+import APulso.TerminalDates
+import APulso.TerminalDigit
 import APulso.TerminalEnergy
 import APulso.TerminalFirst
+import APulso.TerminalHead
 import APulso.TerminalJoin
+import APulso.TerminalLaplacian
+import APulso.TerminalList
 import APulso.TerminalMass
+import APulso.TerminalPartner
 import APulso.TerminalProbe
 import APulso.TerminalRows
 import APulso.ThinPlane

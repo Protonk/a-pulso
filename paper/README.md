@@ -520,6 +520,13 @@ For §1.39 start with [the first missed date](../APulso/TerminalFirst.lean).
 Every row has an exact limit. [Joining at a proposed state](../APulso/TerminalJoin.lean)
 tests both the rows and a recurring bound on the third-order norm.
 
+In §1.39.5–9 keep the [dates](../APulso/TerminalDates.lean)
+separate from the [choices within each pair](../APulso/TerminalList.lean).
+The dates work for all the choices. The trace supplies the cancellations.
+[`TerminalComparison.first`](../APulso/TerminalComparison.lean)
+applies this to a missed request. Open the scope
+`APulso.TerminalPartner` for the real inner product on the complex Fourier space.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -805,6 +812,10 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.39.1–2 Limiting rows | [First miss](../APulso/TerminalFirst.lean) · [Trace](../APulso/TerminalRows.lean) | `TerminalFirst.first` puts the attained prefixes on one motion. (91) holds without assigning a state at the cut. |
 | §1.39.3 Squared distances | [Hilbert space](../APulso/TerminalProbe.lean) · [Balance](../APulso/TerminalEnergy.lean) · [Trace and energy](../APulso/TerminalMass.lean) | `TerminalRows.Run.two_tests` uses the two traces of a given pair of runs. |
 | §1.39.4 Joining | [Continuation](../APulso/TerminalJoin.lean) | `join_at` proves (93). The finite witnesses in `fresh` can vary with the date. |
+| §1.39.5 Head and tail | [Affine action](../APulso/TerminalHead.lean) | `append` and `tail` give (95) and the radius for all subsequent choices. |
+| §1.39.6 The fixed partner | [Continuation in second order](../APulso/TerminalLaplacian.lean) · [Transfer](../APulso/TerminalPartner.lean) | `smooth` proves (97). The force is prescribed through the cut. |
+| §1.39.7–8 Two dates at each place | [Directions](../APulso/TerminalDigit.lean) · [Dates](../APulso/TerminalDates.lean) · [Orders](../APulso/TerminalList.lean) | `stable` proves (100) for every completion in the ball. |
+| §1.39.9 Interchanging the limits | [Application](../APulso/TerminalComparison.lean) | `criterion` characterizes a join. `Witness.at_candidate` assumes that the trace is a state. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

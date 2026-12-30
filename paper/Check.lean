@@ -3373,6 +3373,49 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.TerminalJoin.escape_outside
 #check APulso.TerminalJoin.fresh
 
+-- §1.39.5. What does the head do to the tail?
+#check APulso.TerminalHead.action
+#check APulso.TerminalHead.append
+#check APulso.TerminalHead.converges
+#check APulso.TerminalHead.tends
+#check APulso.TerminalHead.tail
+
+-- §1.39.6. Put both derivatives on the fixed partner
+#check APulso.TerminalLaplacian.wiener_le
+#check APulso.TerminalLaplacian.discount
+#check APulso.TerminalLaplacian.criterion
+#check APulso.TerminalPartner.large
+#check APulso.TerminalPartner.smooth
+#check APulso.TerminalPartner.transfer
+#check APulso.TerminalPartner.fixed
+#check APulso.TerminalPartner.costs
+
+-- §1.39.7. Choose the dates before the cancellations
+#check APulso.TerminalDigit.mix_le
+#check APulso.TerminalDigit.gain
+#check APulso.TerminalDates.Dates
+#check APulso.TerminalDates.select
+#check APulso.TerminalPartner.list
+
+-- §1.39.8. Can a later choice undo this one?
+#check APulso.TerminalHead.past
+#check APulso.TerminalHead.robust
+#check APulso.TerminalList.dates
+#check APulso.TerminalList.stable
+#check APulso.TerminalList.alternates
+#check APulso.TerminalComparison.Witness.rough
+
+-- §1.39.9. Ask the trace for zero
+#check APulso.TerminalDigit.cancel_pair
+#check APulso.TerminalList.cancel
+#check APulso.TerminalComparison.witness
+#check APulso.TerminalComparison.Witness.heads
+#check APulso.TerminalComparison.Witness.alternates
+#check APulso.TerminalComparison.Witness.at_candidate
+#check APulso.TerminalComparison.Interchange
+#check APulso.TerminalComparison.criterion
+#check APulso.TerminalComparison.first
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

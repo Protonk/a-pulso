@@ -17918,6 +17918,214 @@ from it with the force prescribed farther. Whether
 the first line in (93) can then hold without the
 second remains open here.
 
+#### 1.39.5. What does the head do to the tail?
+
+The continued fractions $[0;2]$ and $[0;1,1]$ both
+give $1/2$. Append the same digit 2. Now they give
+$2/5$ and $3/5$. Put the tail back in the calculation
+**before** asking whether the heads agree.
+
+Use the [continued-fraction rule for Minkowski's question
+mark](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/CHANGE-EVALUATION.md).
+In this coordinate a digit $d$ acts on a tail $x$ by
+$(2-x)/2^d$. Indeed in the alternating sum with
+successive terms $\pm 2^{1-(d_1+\cdots+d_j)}$, prefixing
+$d$ contributes $2^{1-d}$ and multiplies every old
+term by $-2^{-d}$. The two heads act by
+$$
+             \tfrac12-\tfrac14 x,\qquad
+             \tfrac12+\tfrac14 x .
+$$
+The empty tail gives zero as input to both. Appending
+2 supplies $x=1/2$ and gives $3/8$ and $5/8$.
+
+Keep just the arithmetic of the **first** operation.
+Put a vector $z$ of norm at most one in place of the
+unit in its constant term. Use $y\mapsto z/2-y/4$,
+with the first operation outermost. After $n$ places
+the action is
+$$
+ \begin{aligned}
+ A_n(y)&=P_n+(-1/4)^n y,\\
+ P_n&=\tfrac12\sum_{j<n}(-1/4)^j z_j .
+ \end{aligned}                                                \tag{95}
+$$
+Indeed $A_{n+1}(y)=A_n(z_n/2-y/4)$. The $P_n$ tend
+in the Hilbert space to one vector $P$. Every
+completion after $n$ places lies within
+$(2/3)4^{-n}$ of $P_n$ by the geometric sum.
+
+We are free to form this comparison. We have assumed
+no continued-fraction digits in the fluid. Can we fill
+every place from the same motion so that **every finite
+head** gives zero in the limit, yet the one completed
+sum gives arbitrarily large answers of both signs?
+
+#### 1.39.6. Put both derivatives on the fixed partner
+
+Return to §1.39.1. Write $X(t)=-\Delta u(t)$, with
+length and real inner product in $L^2$. When $X(t)$
+is nonzero put $v(t)=X(t)/\|X(t)\|_0$, and otherwise
+put $v(t)=0$.
+
+First,
+$$
+ u\text{ joins at }T\quad\Longleftrightarrow\quad
+                  \sup_{s\le t<T}\|X(t)\|_0<\infty .           \tag{96}
+$$
+A join gives continuity of $X$ through $T$. Conversely
+a bound $B$ on $\|X(t)\|_0=\|u(t)\|_2$ gives
+$W_0(u(t))\le8B$ by §1.1.4. Every prefix discount is
+at least $\exp(-(T-s)(8B)^2)$. Now §1.3.15 bounds
+$\|u(t)\|_3$ throughout and (93) gives a join at the
+state supplied by continuation. Thus if the motion
+fails to join, $\|X(t)\|_0$ is unbounded after **any**
+cut short of $T$, by continuity on closed prefixes.
+
+What if we compare $X(t)$ with a fixed $w$ in $H^2$?
+Move the factor $|k|^2$ to the other side of the
+inner product and use §1.39.2. We obtain
+$$
+ (X(t),w)_0=(u(t),-\Delta w)_0
+                  \longrightarrow (a,-\Delta w)_0 .           \tag{97}
+$$
+In particular at any attained $r<T$, $v(r)$ belongs
+to $H^2$ because $u(r)$ belongs to $H^5$. Write
+$$
+ \ell(r)=(a,-\Delta v(r))_0,\qquad
+ C(r)=\sqrt M\,\|-\Delta v(r)\|_0 .
+$$
+Then $|(X(t),v(r))_0|\le C(r)$ at **every** attained
+$t$. Only the limit $\ell(r)$ uses the trace. The
+allowance $C(r)$ uses the prefix budget and one
+attained state.
+
+#### 1.39.7. Choose the dates before the cancellations
+
+Suppose the motion fails to join. We will prepare
+pairs of dates $r_n<q_n$, each pair after the previous
+one and both tending to $T$. Leave two choices open
+at **every** place. Take $(t_n,p_n)$ to be either
+order of $(r_n,q_n)$ and take any $-1\le c_n\le1$.
+Use
+$$
+                z_n=\tfrac12(v(t_n)-c_n v(p_n)) .              \tag{98}
+$$
+This has norm at most one.
+
+Start with $K_0=0$. At place $n$, $K_n$ is the maximum
+of zero and the allowances $C$ of both dates in every
+earlier pair. Require at both new dates $t$
+$$
+                 n+K_n < 4^{-n}\|X(t)\|_0/48 .                 \tag{99}
+$$
+By (96) choose $r_n$ meeting (99), after the previous
+pair, after $s$ and as late as desired. We may for
+instance take it within $1/(n+1)$ of $T$. Choose
+$q_n$ still later meeting (99) and also
+$\|X(q_n)\|_0>4C(r_n)$. Set
+$K_{n+1}=\max(K_n,C(r_n),C(q_n))$.
+
+By (97) and the allowance following it,
+$$
+ |(v(q_n),v(r_n))_0|\le1/4 .
+$$
+Both directions have norm one by (99). Thus for
+**either** order in (98),
+$$
+ (X(t_n),z_n)_0
+ \ge\tfrac12(1-\tfrac14)\|X(t_n)\|_0
+ =\tfrac38\|X(t_n)\|_0 .
+$$
+
+The dates are chosen. We have yet to use a single
+value of $\ell$, or to commit to an order or a
+multiplier. These are comparisons of the given
+motion. No second motion has to realize (98).
+
+#### 1.39.8. Can a later choice undo this one?
+
+Take any of the choices left open in §1.39.7. At
+$t_n$, every earlier $z_j$ has inner product with
+$X(t_n)$ of absolute value at most $K_n$ by (98).
+The absolute weights in (95) sum to at most $2/3$.
+In particular $|(X(t_n),P_n)_0|\le K_n$.
+
+Now allow **any** $y$ in the ball
+$$
+            \|y-P_{n+1}\|_0\le\tfrac23\,4^{-(n+1)} .
+$$
+This includes $P$ for every continuation of the head
+through place $n$. Taking the sign at this place,
+$$
+ \begin{aligned}
+ (-1)^n (X(t_n),y)_0
+ &\ge -K_n + 4^{-n}\|X(t_n)\|_0
+            \left(\tfrac12\cdot\tfrac38-\tfrac16\right)\\
+ &=-K_n + 4^{-n}\|X(t_n)\|_0/48\\
+ &> n .
+ \end{aligned}                                                \tag{100}
+$$
+The $1/6$ pays for **all** remaining places, even
+if their whole contribution opposes this one. This
+is why we kept the contraction of digit 2. With a
+factor $1/2$ in place of $1/4$, the later absolute
+weights would sum to the whole current weight.
+
+In particular, choose one order and one multiplier
+at each place, once for all. At the strictly
+increasing dates $t_n$ tending to $T$, the very
+same vector $P$ gives both signs with unbounded
+magnitude. By (97) it cannot belong to $H^2$.
+Each $P_n$ does.
+
+There is no need to predict the later choices in
+order to secure (100). We still have the freedom
+to make a different demand at every place.
+
+#### 1.39.9. Ask the trace for zero
+
+Use the same pairs of dates as in §1.39.7. Now, and
+only now, use the trace. Choose the order with
+$|\ell(t_n)|\le|\ell(p_n)|$. Then
+$$
+             \ell(t_n)=c_n\ell(p_n),\qquad |c_n|\le1 .
+$$
+Take the quotient when possible, and zero when both
+values vanish. By (97) each $(X(t),z_n)_0$ tends to
+zero as $t\uparrow T$. Consequently
+$$
+ \begin{aligned}
+ &\lim_{n\to\infty}\lim_{t\uparrow T}(X(t),P_n)_0=0,\\
+ &\lim_{n\to\infty}(X(t),P_n)_0=(X(t),P)_0
+                         \quad(s\le t<T).
+ \end{aligned}                                                \tag{101}
+$$
+The second line has no limit as $t\uparrow T$, by
+(100). Even if the trace $a$ is a state, evaluating
+the completed comparison there gives **exactly zero**.
+Indeed $(-\Delta a,z_n)_0=0$ at every place, so
+$(-\Delta a,P)_0=0$ by convergence of (95).
+
+This gives a criterion for joining. Allow any list
+(98) using two distinct attained dates in $(s,T)$
+at each place and $|c_n|\le1$. **Whenever every
+individual comparison tends to zero, does the
+comparison with the completed sum tend to zero?**
+
+A join says yes. Then $X(t)$ is continuous through
+$T$, so its endpoint is orthogonal to every $z_n$,
+hence to $P$. Conversely, on failure we have just
+constructed a single list giving no. This applies
+at the first miss of any requested horizon.
+
+We have proved neither that a miss occurs nor that
+one can have a state for its trace. The comparisons
+use only attained velocities, but we chose their
+multipliers with hindsight. Where in the equation
+of the motion itself must a cancellation pass from
+every finite head to the completed sum?
+
 
 ## 2. Freeboard
 
