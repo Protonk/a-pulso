@@ -46,12 +46,18 @@ The library can support many more experiments than the paper needs.
 
 ## What the reader is allowed to need
 
-Allow one external mathematical source, Toromi at
+The proofs in §1 may depend on one external mathematical source, Toromi at
 [`21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 Use the full revision and a permanent remote link in the article.
 The companion library consumes the
 [interface at the same revision](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean).
 A change of revision requires checking the borrowed statements again.
+
+Credit a construction where it helps the reader use it. In §4
+distinguish a source we followed from a comparison we found later.
+Give the precise point of contact and any difference in hypotheses.
+Keep consequences requiring further external results separate and
+identify their extra inputs.
 
 Write down the domain, conventions and precise statements we take
 from Toromi. The initial list covers the maximal periodic flow,

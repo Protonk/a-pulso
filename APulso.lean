@@ -218,8 +218,12 @@ import APulso.ParallelRows
 import APulso.PlanarFamily
 import APulso.PointSpeed
 import APulso.Pointwise
+import APulso.ProductChart
+import APulso.ProductCompletion
 import APulso.ProductHistory
+import APulso.ProductLimit
 import APulso.ProductRecovery
+import APulso.ProductScale
 import APulso.ProfileShape
 import APulso.ProjectedCoast
 import APulso.ProjectedPrice
@@ -351,6 +355,7 @@ import APulso.ShearPrescriptionRate
 import APulso.ShearPrescriptionSquare
 import APulso.ShearRelay
 import APulso.ShearSigns
+import APulso.SheetConverse
 import APulso.SheetReturn
 import APulso.ShellOverlap
 import APulso.SignMoments
@@ -427,6 +432,7 @@ import APulso.ThroughOthers
 import APulso.TimeSize
 import APulso.TriangleShift
 import APulso.TripExperiment
+import APulso.TripSmall
 import APulso.TurnCost
 import APulso.TracerPair
 import APulso.Uniform

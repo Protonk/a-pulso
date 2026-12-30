@@ -757,7 +757,12 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.11.9. How large can the disturbance grow?
 #check APulso.Trip.shear_load
+#check APulso.Trip.damped_work_rate
 #check APulso.Trip.work_rate
+#check APulso.Trip.disturbance_rate
+#check APulso.Trip.disturbance_bound
+#check APulso.Trip.kick_disturbance
+#check APulso.Trip.weak_shear
 #check APulso.Trip.control
 
 -- §1.11.10. Bound the remaining interactions
@@ -1460,7 +1465,54 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.kept_unique
 #check APulso.Interference.Cosine.Profile.Products.kept_count
 
--- §1.19.25. How many readings must we spend?
+-- §1.19.25. Fill in the missing square
+-- The elimination when s is positive is by hand.
+#check APulso.Interference.Cosine.Profile.Products.SignedSquares
+#check APulso.Interference.Cosine.Profile.Products.SignedSquares.symmetric
+#check APulso.Interference.Cosine.Profile.Products.SignedSquares.restrict
+#check APulso.Interference.Cosine.Profile.Products.completion_iff
+#check APulso.Interference.Cosine.Profile.Products.SignedSquares.congr
+#check APulso.Interference.Cosine.Profile.Products.signedSquares_iff_inertia
+#check APulso.Interference.Cosine.Profile.Products.completion_inertia_iff
+#check APulso.Interference.Cosine.Profile.Products.firstBlock
+#check APulso.Interference.Cosine.Profile.Products.firstBlock_squares
+#check APulso.Interference.Cosine.Profile.Products.no_extra_rank_iff
+
+-- §1.19.26. How can a difference disappear in the limit?
+-- The general closure argument is by hand.
+#check APulso.Interference.Cosine.Profile.Products.normalized_difference
+#check APulso.Interference.Cosine.Profile.Products.UnitDifference.null_rows
+#check APulso.Interference.Cosine.Profile.Products.approaching
+#check APulso.Interference.Cosine.Profile.Products.approaching_unit
+#check APulso.Interference.Cosine.Profile.Products.approaching_limit
+#check APulso.Interference.Cosine.Profile.Products.limit_unattainable
+#check APulso.Interference.Cosine.Profile.Products.limit_direction
+
+-- §1.19.27. Recover the whole table and lose a square root
+#check APulso.Interference.Cosine.Profile.Products.omitLimit
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_exact
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_unstable
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_family
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_sharp
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_not_lipschitz
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_centre_sq
+#check APulso.Interference.Cosine.Profile.Products.omitLimit_holder
+
+-- §1.19.28. Count without an invertible square
+#check APulso.Interference.Cosine.Profile.Products.small_iff_rank
+#check APulso.Interference.Cosine.Profile.Products.four_plane
+#check APulso.Interference.Cosine.Profile.Products.leftCol
+#check APulso.Interference.Cosine.Profile.Products.plane_rows
+#check APulso.Interference.Cosine.Profile.Products.plane_blocks
+#check APulso.Interference.Cosine.Profile.Products.four_chart
+#check APulso.Interference.Cosine.Profile.Products.ChartEntry
+#check APulso.Interference.Cosine.Profile.Products.chart_count
+#check APulso.Interference.Cosine.Profile.Products.chartTable
+#check APulso.Interference.Cosine.Profile.Products.continuous_chartTable
+#check APulso.Interference.Cosine.Profile.Products.chart_iff
+
+-- §1.19.29. How many readings must we spend?
+-- The example without an invertible square for the first 4m readings is by hand.
 #check APulso.Interference.Cosine.Profile.Products.outer
 #check APulso.Interference.Cosine.Profile.Products.reflected
 #check APulso.Interference.Cosine.Profile.Products.late_pair
@@ -1469,7 +1521,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.delayed_difference
 #check APulso.Interference.Cosine.Profile.Products.necessary
 
--- §1.19.26. Which way do the readings part?
+-- §1.19.30. Which way do the readings part?
 #check APulso.Interference.Cosine.Profile.Products.extend_record
 #check APulso.Interference.Cosine.Profile.Products.DecidesCentre
 #check APulso.Interference.Cosine.Profile.Products.decides_next_iff
@@ -1478,7 +1530,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.last_gap
 #check APulso.Interference.Cosine.Profile.Products.stable_next_iff
 
--- §1.19.27. How many tables fit one record?
+-- §1.19.31. How many tables fit one record?
 #check APulso.Interference.Cosine.Profile.Products.gram_centre
 #check APulso.Interference.Cosine.Profile.Products.gram_difference
 #check APulso.Interference.Cosine.Profile.Products.Invisible
@@ -1491,7 +1543,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.same_alternative
 #check APulso.Interference.Cosine.Profile.Products.fixed_difference
 
--- §1.19.28. What a third table would require
+-- §1.19.32. What a third table would require
 #check APulso.Interference.Cosine.Profile.Products.Slice
 #check APulso.Interference.Cosine.Profile.Products.NoThree
 #check APulso.Interference.Cosine.Profile.Products.FullFour
@@ -1501,7 +1553,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.belowFour_of_line
 #check APulso.Interference.Cosine.Profile.Products.at_most_two
 
--- §1.19.29. A cycle that rules out a line
+-- §1.19.33. A cycle that rules out a line
 #check APulso.Interference.Cosine.Profile.Products.no_three_of_embedding
 #check APulso.Incidence.common_minor_line_bound
 #check APulso.Incidence.ShareLine
@@ -1509,7 +1561,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Incidence.eq_of_coprime
 #check APulso.Incidence.no_shared_line
 
--- §1.19.30. How to count a whole orbit
+-- §1.19.34. How to count a whole orbit
 #check APulso.Incidence.independent_evaluations
 #check APulso.Incidence.sumMask
 #check APulso.Incidence.sublist_bit
@@ -1522,14 +1574,14 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Incidence.others43_indivisible
 #check APulso.Incidence.coprime43
 
--- §1.19.31. Which extra readings fail?
+-- §1.19.35. Which extra readings fail?
 #check APulso.Interference.Cosine.Profile.Products.bad_extra_iff
 #check APulso.Interference.Cosine.Profile.Products.unit_in_slice
 #check APulso.Interference.Cosine.Profile.Products.same_probe_zeros
 #check APulso.Interference.Cosine.Profile.Products.stable_of_slice
 #check APulso.Interference.Cosine.Profile.Products.bracket_reading
 
--- §1.19.32. Can two comparisons identify a direction?
+-- §1.19.36. Can two comparisons identify a direction?
 #check APulso.Interference.Cosine.Profile.Products.same_direction_of_ratio
 #check APulso.Incidence.nonzero_everywhere
 #check APulso.Incidence.coordinate_fibre_dvd
@@ -1538,7 +1590,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Incidence.coordinate_injective
 #check APulso.Incidence.ratio_injective
 
--- §1.19.33. Does a direction locate the pair?
+-- §1.19.37. Does a direction locate the pair?
 #check APulso.Interference.Cosine.Profile.Products.InFourSpace
 #check APulso.Interference.Cosine.Profile.Products.pair_factors
 #check APulso.Interference.Cosine.Profile.Products.transport_four
@@ -1550,14 +1602,14 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.placed_endpoint
 #check APulso.Interference.Cosine.Profile.Products.pair_placement
 
--- §1.19.34. Could this table come from a launch?
+-- §1.19.38. Could this table come from a launch?
 #check APulso.Interference.Cosine.Profile.Products.Compatible
 #check APulso.Interference.Cosine.Profile.Products.compatible_gram
 #check APulso.Interference.Cosine.Profile.Products.gram_of_compatible
 #check APulso.Interference.Cosine.Profile.Products.LaunchTable
 #check APulso.Interference.Cosine.Profile.Products.launchTable_iff
 
--- §1.19.35. Three in a line give a whole interval
+-- §1.19.39. Three in a line give a whole interval
 #check APulso.Interference.Cosine.Profile.Products.BelowThree
 #check APulso.Interference.Cosine.Profile.Products.belowThree_of_line
 #check APulso.Interference.Cosine.Profile.Products.belowThree_affine
@@ -1566,7 +1618,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.gram_segment
 #check APulso.Interference.Cosine.Profile.Products.straight_iff
 
--- §1.19.36. Do two comparisons share a launch?
+-- §1.19.40. Do two comparisons share a launch?
 #check APulso.Interference.Cosine.Profile.Products.cornerTable_gram
 #check APulso.Interference.Cosine.Profile.Products.shared_corner
 #check APulso.Interference.Cosine.Profile.Products.commonTable
@@ -1574,19 +1626,19 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.common_iff
 #check APulso.Interference.Cosine.Profile.Products.no_reverse
 
--- §1.19.37. Moving all three tables together
+-- §1.19.41. Moving all three tables together
 #check APulso.Interference.Cosine.Profile.Products.Triangle.rival_iff
 #check APulso.Interference.Cosine.Profile.Products.Triangle.exists_rival_iff
 #check APulso.Interference.Cosine.Profile.Products.Triangle.Rival.lift
 
--- §1.19.38. What if we compare them forever?
+-- §1.19.42. What if we compare them forever?
 #check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_gram
 #check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_centre
 #check APulso.Interference.Cosine.Profile.Products.Triangle.exchange_readings
 #check APulso.Interference.Cosine.Profile.Products.history_difference
 #check APulso.Interference.Cosine.Profile.Products.contact_difference
 
--- §1.19.39. One kick for every launch
+-- §1.19.43. One kick for every launch
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.same_increment
 #check APulso.Interference.Cosine.Profile.Products.commonKick_iff
 #check APulso.Interference.Cosine.Profile.Products.cross_iff_residual
@@ -1595,7 +1647,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.cross_of_readings
 #check APulso.Interference.Cosine.Profile.Products.compareOn_iff
 
--- §1.19.40. How much absolute history must we keep?
+-- §1.19.44. How much absolute history must we keep?
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.shift
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.pairwise
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.squares
@@ -1603,11 +1655,11 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.witness
 #check APulso.Interference.Cosine.Profile.Products.KickFamily.coast_witness
 
--- §1.19.41. One record for all six launches
+-- §1.19.45. One record for all six launches
 #check APulso.Interference.Cosine.Profile.Products.measure_kick_zero
 #check APulso.Interference.Cosine.Profile.Products.shared_kick
 
--- §1.19.42. Let another wave participate
+-- §1.19.46. Let another wave participate
 #check APulso.Crosswind.state
 #check APulso.Crosswind.same_kick
 #check APulso.Crosswind.global
@@ -1617,7 +1669,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.part
 #check APulso.Crosswind.comparison
 
--- §1.19.43. Which phase discloses the kick?
+-- §1.19.47. Which phase discloses the kick?
 #check APulso.Crosswind.field
 #check APulso.Crosswind.first_rate
 #check APulso.Crosswind.start
@@ -1626,7 +1678,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.sine_change
 #check APulso.Crosswind.generated
 
--- §1.19.44. Why the comparison stays silent
+-- §1.19.48. Why the comparison stays silent
 #check APulso.FourierFlip.coast
 #check APulso.Crosswind.real_axis
 #check APulso.Crosswind.imag_axis
@@ -1634,7 +1686,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.hidden
 #check APulso.Crosswind.private_iff
 
--- §1.19.45. When is a common change private?
+-- §1.19.49. When is a common change private?
 #check APulso.Crosswind.Family.global
 #check APulso.Crosswind.Family.increment
 #check APulso.Crosswind.Family.coast_add
@@ -1644,7 +1696,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Family.work_iff
 #check APulso.Crosswind.Family.split_effect
 
--- §1.19.46. Leave the revealing wave out
+-- §1.19.50. Leave the revealing wave out
 #check APulso.Crosswind.Relay.launch
 #check APulso.Crosswind.Relay.same_kick
 #check APulso.Crosswind.Relay.vacant
@@ -1658,7 +1710,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.start
 #check APulso.Crosswind.Relay.flat
 
--- §1.19.47. Account for the moving recipient
+-- §1.19.51. Account for the moving recipient
 #check APulso.Trip.acceleration
 #check APulso.Trip.acceleration_right
 #check APulso.Crosswind.Relay.branch_eq
@@ -1669,7 +1721,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.initial_second
 #check APulso.Crosswind.Relay.isolate
 
--- §1.19.48. Read the sign in the new wave
+-- §1.19.52. Read the sign in the new wave
 #check APulso.Crosswind.Relay.second
 #check APulso.Crosswind.Relay.second_from_row
 #check APulso.Crosswind.opening_sign
@@ -1684,7 +1736,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.same_privacy
 #check APulso.Crosswind.Relay.active_hidden
 
--- §1.19.49. What can change with the date?
+-- §1.19.53. What can change with the date?
 #check APulso.Crosswind.Relay.axes
 #check APulso.Crosswind.Relay.coast_translate
 #check APulso.Crosswind.Relay.marked_translate
@@ -1698,7 +1750,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Crosswind.Relay.signal_law
 #check APulso.Crosswind.Relay.joint_law
 
--- §1.19.50. If the wave grows, do the readings move apart?
+-- §1.19.54. If the wave grows, do the readings move apart?
 #check APulso.Crosswind.Balance.family
 #check APulso.Crosswind.Balance.common
 #check APulso.Crosswind.Balance.same_kick
@@ -2386,7 +2438,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.MirrorAddress.sq_mirror
 #check APulso.MirrorAddress.mirror_sub
 -- The identification with the projected velocity in (27) is in the text.
--- The scalar coefficient is checked in §1.29.14.
+-- The scalar coefficient is checked in §1.29.15.
 
 -- §1.29.2. The only other split
 #check APulso.MirrorAddress.ordered_split
@@ -2461,10 +2513,20 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.SheetReturn.residual
 #check APulso.SheetReturn.equation
 
--- §1.29.13. Keep the next product in the actual equation
+-- §1.29.13. Which rows may we keep?
+#check APulso.SheetConverse.subgroup_part
+#check APulso.SheetConverse.classification
+#check APulso.SheetConverse.two_waves
+#check APulso.SheetConverse.witness
+#check APulso.SheetConverse.residual_iff
+#check APulso.SheetConverse.at_rate_iff
+#check APulso.SheetConverse.equation
+#check APulso.SheetConverse.coast_iff
+
+-- §1.29.14. Keep the next product in the actual equation
 -- Rescaling, the expansion in amplitude and its remainder are by hand.
 
--- §1.29.14. Six ways to contribute below thirteen
+-- §1.29.15. Six ways to contribute below thirteen
 #check APulso.CoverCubic.pair_eq
 #check APulso.CoverCubic.pair_swap
 #check APulso.CoverCubic.e_ge
@@ -2474,12 +2536,12 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CoverCubic.low_rate
 #check APulso.CoverCubic.weights
 
--- §1.29.15. A nonzero cubic coefficient
+-- §1.29.16. A nonzero cubic coefficient
 #check APulso.CoverCubic.coefficient
 #check APulso.CoverCubic.positive
 -- The integral remainder and the bounds on the stream samples are in the text.
 
--- §1.29.16. The same average throughout a smooth past
+-- §1.29.17. The same average throughout a smooth past
 -- The comparison of coasts, identical averaged pasts and their forcing is by hand.
 
 -- §1.30.1. Translations that fix one output
@@ -3528,6 +3590,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LinePath.fraction
 
 -- §1.40.12. Which vertices have to pay?
+-- Sharpness via sine weights on separate prepared states is by hand.
 #check APulso.LinePath.path
 #check APulso.LinePath.ends
 #check APulso.LinePath.short
@@ -3894,6 +3957,11 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Station.surface
 #check Water.Station.coast
 #check Freeboard.coast
+-- The energy match and choice of three amplitudes are by hand.
+#check Water.Fifth.equal_initial
+#check Water.Fifth.at_top
+#check Water.Fifth.coast
+#check Water.Fifth.detected
 #check Water.Station.program
 #check Water.Station.discounted
 #check Water.Station.contrast_bound

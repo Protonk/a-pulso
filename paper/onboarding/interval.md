@@ -19,7 +19,7 @@ Counting both signs, $\sum_k\mathcal R_k=6P$ and
 $|\mathcal R_k|\le6x_k\sqrt{YD}$. Use these facts and the
 existence of the rapid rise quoted in this step.
 
-[Read page 219](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=219)
+[Read page 223](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=223)
 
 ### A list chosen after the date
 
@@ -32,7 +32,7 @@ allow the original estimate to apply?
 
 ## §1.20.7
 
-[Read page 220](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=220)
+[Read page 224](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=224)
 
 ### What is shared?
 
@@ -45,7 +45,7 @@ this test of the argument says about Fourier rows.
 
 ## §1.20.8
 
-[Read page 221](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=221)
+[Read page 225](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=225)
 
 ### Collect different witnesses
 
@@ -58,7 +58,7 @@ Must any of these witnesses have zero work at $s$?
 
 ## §1.20.9
 
-[Read page 222](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=222)
+[Read page 226](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=226)
 
 ### A tolerance for a second observer
 
@@ -80,7 +80,7 @@ $\sigma=\pm1$. Include the conjugates. At launch
 $P=8000\sigma$. For any output $k$, each advection term contains
 $k\cdot u_p$ since $p\cdot u_p=0$.
 
-[Read page 223](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=223)
+[Read page 227](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=227)
 
 ### Widen the recording
 

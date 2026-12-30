@@ -33,7 +33,7 @@ The two examples also cannot be joined by a continuous change of pairs
 that preserves the two centre values and the 37 agreements. Such a
 change would pass through a zero of the next difference, contrary to
 recovery at 38. The [general
-argument](../APulso/NextReading.lean) is §1.19.26. The fixed-record
+argument](../APulso/NextReading.lean) is §1.19.30. The fixed-record
 calculation gives a separate test and requires additional computation.
 
 Run from the root with assertions enabled. The last script uses NumPy
@@ -47,7 +47,9 @@ python3 -B examples/nine_rows.py
 python3 -B examples/vanishing_minors.py 5 6 7 8
 ~~~
 
-The general implications in §§1.19.18–26 are in Lean. The counts in
+For the general tests in §§1.19.18–24 and §§1.19.29–30 see
+[the Lean guide](../paper/README.md). It also separates the formal
+and hand proofs about completions in §§1.19.25–28. The counts in
 this table use additional finite calculations outside Lean. They concern
 exact derivatives. They give no sampling or noise guarantee for video.
 
@@ -78,7 +80,23 @@ $\ker H_N$ of rank at most four, by [the difference test](../APulso/ProductRecov
 An invertible $H$ always works at the full count. The script checks
 its determinant modulo 101 at each width. [Four selected rows](../APulso/FourProductRows.lean)
 explain the candidate $8m-2$ at widths $m\ge4$ when the corresponding
-principal square is invertible. That count alone gives no rank test. At every positive width,
+principal square is invertible. When it is singular,
+[the same count of parameters](../APulso/ProductChart.lean)
+still covers the possibilities. The count alone cannot decide
+whether a kernel contains one of them.
+
+For a more selective test write $G=[A\mid B]$, with $A$
+the symmetric first block. Let $p,q$ count its positive and
+negative eigenvalues and set $s=\operatorname{rank}G-\operatorname{rank}A$.
+Sections 1.19.25–26 give two tests. An actual difference occurs
+exactly when $p+s\le2$ and $q+s\le2$. A limit occurs exactly
+when $p,q\le2$ and the rank of $G$ is at most four.
+See the [completion test](../APulso/ProductCompletion.lean) and
+[an unattainable limit](../APulso/ProductLimit.lean).
+A kernel element of rank at most four would still have to pass
+the appropriate sign test to defeat recovery.
+
+At every positive width,
 [the two outer rows](../APulso/OuterPair.lean) give a lower bound
 of $5m$ readings for table recovery. For $m>1$ that pair has the
 same centre on both sides. The boxes below go further by changing

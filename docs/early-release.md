@@ -3,7 +3,7 @@
 Can a prescribed force miss a finite date $H>0$ if the unforced
 coast from **every** earlier state would be global? This is still
 open here. The [earlier calculation](abstract-questions.md) looked
-at the whole future. [Section 1.21](../paper/A-PULSO.pdf#page=232)
+at the whole future. [Section 1.21](../paper/A-PULSO.pdf#page=236)
 now puts the cost inside the time remaining to $H$.
 
 Take one force $g$ continuous in $H^5$ through $H$ and one forced

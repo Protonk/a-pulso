@@ -9,7 +9,7 @@ $\lambda=|k|^2$. A continuous function with right derivatives that
 ends above its starting value has a positive right derivative
 somewhere before the end (§1.13.8).
 
-[Read page 229](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=229)
+[Read page 233](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=233)
 
 ### Where to begin the last rise
 
@@ -29,7 +29,7 @@ $X(T)=\sum_{k\in T}|u_k(s)|$. For nonzero keys, the sum of
 $1/\lambda_k$ in the cube is at most $26m$ and that of
 $1/\lambda_k^2$ outside it is at most $26/m$.
 
-[Read page 230](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=230)
+[Read page 234](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=234)
 
 ### Two ways to pay
 
@@ -48,7 +48,7 @@ as given. Here $S_F$ includes the list and the rows too small
 compared with their readings at $r$, and $Z_\delta$ includes the
 rows with work magnitude at most $\delta c_k$.
 
-[Read page 231](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=231)
+[Read page 235](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=235)
 
 ### Can the window move?
 

@@ -1491,7 +1491,8 @@ In §1.5.2 someone with the instructions could try the probe
 and send one bit **after** it was named. On this table a match
 tells us to answer $e^{-x}$ and a miss $1$, both within
 $\beta\le\varepsilon$. Here the word comes **first** and must
-serve every probe.
+serve every probe. For a change of rules with two bits and
+public randomness see §4.1.
 
 #### 1.6.4. Fix the finishing time before the width
 
@@ -2011,7 +2012,8 @@ together with the reserve, give one.
 
 An intervention may produce a Fourier coefficient, carry its effect
 elsewhere, then leave that coefficient exactly zero. We first isolate
-a geometry in which we can follow the transfer.
+a geometry in which we can follow the transfer. The shear
+of Bardos, Titi and Wiedemann (§4.2) is the basic example.
 
 Call a field **planar** if it is independent of $z$ and horizontal,
 and **vertical** if it is independent of $z$ and points along $e_z$.
@@ -4597,7 +4599,7 @@ control the two contributions from $B(w,w)$.
 
 #### 1.11.9. How large can the disturbance grow?
 
-Take $A=20$, $T=1/8$ and put $D(t)=\|w(t)\|_0^2$.
+Keep the shear amplitude $A$ free and put $D(t)=\|w(t)\|_0^2$.
 The difference of the two coast equations gives
 $$
  w'=\Delta w+B(U,w)+B(w,U)+B(w,w).
@@ -4621,12 +4623,27 @@ $$
 $$
 As $p$ runs through all keys, so does $q$. Summing costs
 at most $D$. By §1.11.2, $\langle w,\Delta w\rangle=-\|w\|_1^2$ and
-$\langle w,B(w,w)\rangle=0$. Consequently
+$\langle w,B(w,w)\rangle=0$. Since $\|w\|_1^2\ge D$,
 $$
- D'\le40e^{-4t}D,\qquad D(0)=\varepsilon^2/2 .
+ D'\le(-2+2|A|e^{-4t})D,\qquad D(0)=\varepsilon^2/2 .
 $$
-Multiply by $\exp[-10(1-e^{-4t})]$ and use $e^{-4t}\ge3/5$
-for $0\le t\le T$. This gives throughout the interval
+Multiply by the exponential of minus the integral of the
+coefficient to get
+$$
+ D(t)\le\tfrac12\varepsilon^2
+            \exp\big[-2t+|A|(1-e^{-4t})/2\big].
+$$
+**Beat the recording. Can we beat the kick?** Take
+$0<|A|\le1$ and $\varepsilon\ne0$. For $t>0$ the exponent
+is strictly negative since $1-e^{-4t}<4t$. Both signs of
+the kick key occur in $w$ and together contribute at least
+$a(t)^2/2$ to $D$. Hence by §1.11.7
+$$
+              |\varepsilon|e^{-t}<|a(t)|<|\varepsilon|.
+$$
+
+Now take $A=20$, $T=1/8$. Drop $-2t$ from the exponent.
+Using $e^{-4t}\ge3/5$ for $0\le t\le T$ gives
 $$
  D(t)\le\tfrac12 e^{10(1-e^{-4t})}\varepsilon^2
  \le\tfrac12 e^4\varepsilon^2\le28\varepsilon^2.
@@ -4727,7 +4744,8 @@ integer row. Set
 $$
  b(t)=\lambda t^2e,\qquad g_\lambda(t,x)=g(t,x+b(t)).
 $$
-The frame starts at rest. Its acceleration is constant.
+This is Tao's quadratic translation (§4.1). The frame
+starts at rest. Its acceleration is constant.
 The force has exactly its old size $X(g(t))$ at every date.
 In §1.12.9 we return to the original force pattern by allowing
 a spatial mean velocity and an affine part of the pressure.
@@ -4747,6 +4765,12 @@ The order of choice matters. After fixing the acceleration we
 can choose a date and ask whether its two endpoints are close.
 We can even choose the test after seeing one of them.
 The comparison takes place in the moving frame.
+
+**What if the force can stand still?** If $e\cdot e_x=0$,
+the force $e^{-t}e_y\cos x$ is unchanged by every such
+translation. From rest the velocity is $te^{-t}e_y\cos x$,
+since the shear does not transport itself. At $t=1$ even
+the constant test one detects the loss of discount.
 
 #### 1.12.2. Integrate one row before taking its size
 
@@ -5666,7 +5690,8 @@ $$
  T_{kp}=-i(p\cdot u_{k-p})\Pi_k u_p .
 $$
 Here row $k-p$ transports row $p$ and $\Pi_k$ is the projection
-at $k$.
+at $k$. We keep that order. In §1.16.2 it will give the
+work done on the recipient by each sender.
 Even the $N$ largest contributions have small total length
 compared with the length of the full sum.
 For every list $A$ of at most $N$ keys,
@@ -6207,9 +6232,9 @@ $$
  w_q=\sum_p A_{qp}.
 $$
 Here $q-p$ transports $p$ into $q$. This is the effective
-mode-to-mode transfer of Dar, Verma and Eswaran.
-Reversing the transfer
-gives $A_{pq}=-A_{qp}$. Indeed projection drops out against
+mode-to-mode transfer of Dar, Verma and Eswaran (§4.2).
+Reversing the transfer gives $A_{pq}=-A_{qp}$. Indeed
+projection drops out against
 the test row, $p\cdot u_{q-p}=q\cdot u_{q-p}$ by incompressibility,
 and $u_{p-q}=\overline{u_{q-p}}$. The sums below converge
 absolutely since $|A_{qp}|\le x_q |p|x_p x_{q-p}$ and
@@ -6259,7 +6284,8 @@ Each step at each sign now counts $256+128+128$ instead
 of $128$. Gross work becomes $2048$.
 
 We have changed an assignment on paper. The velocity gives
-us the particular ordered product above.
+us the particular ordered product above. For a single
+formula giving both assignments see §4.2.
 
 #### 1.16.3. Count both inputs to the same transfer
 
@@ -7356,7 +7382,10 @@ derivative estimate would miss this conclusion.
 
 #### 1.19.6. No first motion after infinite-order silence
 
-Use the same change of clock in the complex plane.
+Foiaș, Hoang and Nicolaenko used the half-plane argument
+below for helicity at late times (§4.2). Our change of
+clock sends the date $a$ to infinity. Use it now in the
+complex plane.
 For $\Re z\ge0$ put
 $$
              F(z)=\mathcal D\left(a+\frac1{1+z}\right).
@@ -8124,9 +8153,213 @@ At width five we keep 38 of the 51 entries.
 What would it take to recover these entries? We have assumed
 an invertible square. Even when one exists, the
 observations are prescribed derivatives of a single
-effect. We cannot ask for the four rows.
+effect. We cannot ask for the four rows. Compare the
+count for generic measurements in §4.3.
 
-#### 1.19.25. How many readings must we spend?
+#### 1.19.25. Fill in the missing square
+
+Can we recognize **every** difference, including the ones
+without an invertible square? Place one more block of rows
+under the table of §1.19.18. We now have all the real
+products of the list $(S,W)$ with itself. This is the Gram
+matrix used in conjugate phase retrieval (§4.3). The
+missing square contains the products $[W_i,W_j]$ of
+two left entries.
+
+Write a proposed difference as $K=[A\mid B]$, with $A$
+now the **whole** symmetric first block. Let $p,q$ count
+its positive and negative eigenvalues with multiplicity.
+Put $s=\operatorname{rank}K-\operatorname{rank}A$.
+Then two launches give $K$ exactly when
+$$
+                         p+s\le2,\qquad q+s\le2 .
+$$
+
+Indeed we may fill the missing square in the difference
+by any symmetric $D$ that makes
+$$
+                   \begin{pmatrix}A&B\\B^{\mathsf T}&D\end{pmatrix}
+$$
+have at most two eigenvalues of each sign. Each launch
+supplies two real squares. Conversely diagonalize the filled
+matrix, put the positive squares in the first launch, the
+negative ones in the second, and pad with zeros. The lists
+are free by §1.19.18.
+
+**Why does each extra direction cost both signs?** In an
+orthonormal basis write $A$ as its invertible part $A_0$
+and a zero block. Write $B$ in the same rows as $B_0,E$.
+Completing the square in the first variables leaves $A_0$
+and
+$$
+ \begin{pmatrix}
+    0&E\\ E^{\mathsf T}&D-B_0^{\mathsf T} A_0^{-1}B_0
+ \end{pmatrix},\qquad \operatorname{rank}E=s .
+$$
+Omit the correction if $A=0$. Restrict to $s$ rows
+and $s$ columns of $E$ giving an invertible square.
+Change coordinates to make that square the identity.
+The restricted form is $2x\cdot y+y^{\mathsf T}Cy$.
+Replacing $x$ by $x-Cy/2$ leaves $2x\cdot y$, with
+$s$ directions of each sign. Invertible substitutions
+preserve the maximal dimension on which a form is positive,
+and likewise for negative. This proves necessity.
+
+Choose $D$ to cancel the entire lower square after the
+subtraction. Reducing $E$ by row and column operations
+leaves precisely those $s$ pairs and zeros. We have
+attained both minima at once.
+
+#### 1.19.26. How can a difference disappear in the limit?
+
+Put $m=2$ and take, in order, the three sums and the two
+left entries. For $s>0$ launch
+$$
+ u=(1,0,0,0,0),\qquad v=(0,s,is,-1/s,-i/s).
+$$
+One centre stays at one, the other at zero. Subtract.
+$$
+ K(s)=P(u)-P(v)=
+ \begin{pmatrix}
+ 1&0&0&0&0\\
+ 0&-s^2&0&1&0\\
+ 0&0&-s^2&0&1
+ \end{pmatrix}.
+$$
+Let $K(0)$ be the table obtained by putting zero in this
+matrix. Can any two launches give it?
+
+Its first square has one positive direction. The last two
+columns add two more independent directions. Section 1.19.25
+would require $1+2\le2$. Thus **the limit is impossible**.
+We can see where the launch escaped. The two left entries
+grew without bound in exactly the places whose products
+with each other we had left out.
+
+**Which limits do we need?** Return to any width. Use
+$p,q,s$ as in §1.19.25. The closure of the differences
+of unrestricted launches is given by
+$$
+               p\le2,\qquad q\le2,\qquad
+               \operatorname{rank}K\le4 .
+$$
+These closed conditions are necessary. A definite form
+on a fixed subspace stays definite under small perturbations,
+and a nonzero minor stays nonzero.
+
+Conversely, in the null space of $A$ choose an orthonormal
+basis of the column space of $E$ from §1.19.25. Give $A$
+tiny nonzero eigenvalues along those $s$ vectors. We may
+assign the signs since $(2-p)+(2-q)\ge s$. Leave $B$ alone.
+Its columns now lie in the range of the new square.
+The extra rank is zero, so the perturbed table is an actual
+difference. Let the new eigenvalues tend to zero.
+
+For exact recovery exclude the nonzero differences of
+§1.19.25 from $\ker H_N$. For the uniform bound exclude
+the nonzero tables in this closure. Indeed all positive
+multiples of differences are differences by scaling the
+launches. Intersect the closure with the unit sphere and
+use compactness as in §1.19.19.
+
+Rank alone would admit even $A=I_3$, $B=0$. Three
+positive directions rule this out even as a limit.
+
+#### 1.19.27. Recover the whole table and lose a square root
+
+Could a linear reading really know every table exactly
+and still miss a difference as large as one within an
+arbitrarily small tolerance?
+
+For this experiment at width two we **choose** the reading.
+With $K(0)$ from §1.19.26 put
+$$
+                         L(P)=P-P_{00}K(0).
+$$
+Equal readings force equal tables. Indeed a nonzero
+difference killed by $L$ would be a nonzero multiple
+of $K(0)$. Exchange the launches if necessary and rescale
+to obtain $K(0)$ itself, which is impossible.
+Yet for $0<s\le1$ we have $\|K(s)\|=1$ and
+$\|L(K(s))\|=s^2$ in the largest-entry norm.
+
+**Bound every entry of $(S,W)$ by one.** Multiply both lists
+of §1.19.26 by $s$. We have just met the bound. The
+difference of tables now has size $s^2$ while the difference
+of readings has size $s^4$. Even here no fixed multiple of
+the latter bounds the former.
+
+We can recover to within a fixed multiple of its square
+root. Write $G=P-P'$, $\delta=G_{00}$, $h=\|L(G)\|$.
+Complete $G$ using the two launches. The full five by five
+difference has rank at most four, so it kills a real column
+$x$ with $\max_j|x_j|=1$. In the first three rows use
+$G=\delta K(0)+L(G)$ to obtain
+$$
+ |\delta|\,m_0\le5h,\qquad
+ m_0=\max(|x_0|,|x_3|,|x_4|).
+$$
+The last two rows begin with the transposes of the last
+two visible columns. Each entry of the missing square
+has magnitude at most two. Thus
+$$
+ |\delta|\max(|x_1|,|x_2|)\le3h+4m_0 .
+$$
+Multiply by $|\delta|\le1$ and use the first estimate.
+Whichever coordinate has magnitude one, $\delta^2\le23h$.
+Since $h\le3$, we get $\|G\|\le|\delta|+h\le7\sqrt h$.
+The scaled example rules out any larger exponent.
+
+For lists bounded by $R>0$, divide by $R$ and restore
+the two powers of $R$ in the products. The bound becomes
+$7R\sqrt h$. Our prescribed readings $H_N$ still have
+to be tested on their own kernel.
+
+#### 1.19.28. Count without an invertible square
+
+Return to width $m\ge4$. What if we cannot find the
+square of §1.19.24? Do we have to keep more numbers?
+
+Take **any** $K=[A\mid B]$ of rank at most four with
+$A$ symmetric. Choose a basis from the rows of $K$.
+If fewer than four rows suffice, add other row indices
+until there are four. Write $I$ for the list. Express
+every row in terms of these four and put the coefficients
+in a matrix $U$ with four columns. On the chosen rows
+use the identity matrix, even if those rows are dependent.
+
+Write $C=A_{I,I}$ and $F=B_{I,:}$. We have
+$A=U A_{I,:}$ and $A_{:,I}=UC$. Transposing the
+second identity and using symmetry gives
+$$
+                     K=[UCU^{\mathsf T}\mid UF].
+$$
+Conversely **any** such choice with $C$ symmetric gives
+a table with symmetric front and rank at most four.
+For each of the finitely many lists $I$ we have only
+$$
+           4(m-3)+10+4m=8m-2
+$$
+real parameters. They give the rows of $U$ outside $I$,
+the upper triangle of $C$ and the entries of $F$.
+We have recovered the count. With $C$ singular the four
+rows of the table need not tell us which $U$ to use.
+
+**Could a difference of rank four need this precaution?**
+In §1.19.25 its rank is $p+q+s$, while
+$p+q+2s\le4$. Thus $s=0$ and $A$ has rank four.
+Consequently $C$ is invertible. For two actual launches,
+failure to find such a square forces rank at most three.
+
+But for a **limit** take $A=0$ and give $B$ four
+independent columns. It passes §1.19.26. We may approach
+it with invertible squares which all become singular.
+For a uniform estimate we must keep this possibility.
+
+Knowing how to write the difference still leaves us to
+ask which differences the derivatives can miss.
+
+#### 1.19.29. How many readings must we spend?
 
 At every width $m\ge1$, recovery of the table requires
 **at least $5m$ readings**. At $m=1$ the five readings
@@ -8168,11 +8401,20 @@ the extra condition on $v_a$ there is a nonzero
 solution. The two launches agree on the readings
 and have different tables.
 
+**Can an actual difference hide without an invertible
+four by four square?** Require also that $v$ on the front
+be real except at $b$. Its $3m+2$ remaining real coordinates
+still give distinct $C(v)$. Every column now lies in the
+span of $e_a,e_b$ and the real part of the front of $v$.
+For the first $4m$ readings at most $3m+1$ equations remain after
+the delay. Thus some nonzero difference of rank at most
+three can hide that far.
+
 For $m\ge4$, do the first $8m-2$ readings suffice
 for a positive uniform bound in §1.19.21, including
 when the square of §1.19.24 cannot be found?
 
-#### 1.19.26. Which way do the readings part?
+#### 1.19.30. Which way do the readings part?
 
 Keep the unit centre on the first launch and the empty
 centre on the second. Require the first $N$ readings
@@ -8221,7 +8463,7 @@ The estimate allows either sign.
 For $m\ge4$ and $N=8m-3$, can we rule out a zero
 of $\ell_N$ on the directions still invisible to $H_N$?
 
-#### 1.19.27. How many tables fit one record?
+#### 1.19.31. How many tables fit one record?
 
 Fix the first $N$ readings. The same list might have
 come from an empty centre or an occupied one. Leave
@@ -8265,7 +8507,7 @@ fixed down to its sign and magnitude. It is nonzero
 if $N+1$ readings decide emptiness. We still have
 to observe which of the two readings occurs.
 
-#### 1.19.28. What a third table would require
+#### 1.19.32. What a third table would require
 
 Suppose $A,B,E$ are three distinct launch tables
 with one record. Write $G=A-E$, $J=B-E$. The third
@@ -8307,7 +8549,7 @@ table of one launch and factors through just two
 real coordinates. Its determinant on this square
 must vanish. This proves the claim.
 
-#### 1.19.29. A cycle that rules out a line
+#### 1.19.33. A cycle that rules out a line
 
 We need a way to check the last test. Allow $X$ to
 sit inside a larger finite set $Y$, keeping collinear
@@ -8349,11 +8591,11 @@ Any three points on a line would remain on a line
 under every permutation. By the first argument they
 would have identical marks. This is impossible.
 
-#### 1.19.30. How to count a whole orbit
+#### 1.19.34. How to count a whole orbit
 
 Can we check transitivity without listing the points?
 At width $m=5$ we have eleven launch rows. Take
-$N=8m-3=37$ readings as in §1.19.26, one fewer than
+$N=8m-3=37$ readings as in §1.19.30, one fewer than
 the 38 entries retained in §1.19.24. Here we count
 tables that fit, leaving the next reading aside.
 A separate calculation with these 37 readings
@@ -8413,15 +8655,15 @@ raise it to the least common multiple of the lengths
 other than 43. None of those lengths is divisible by
 43. Only a single 43-cycle remains, and 43 is prime
 to $16\,745$. Under the incidence and permutation
-hypotheses of §1.19.29 this excludes three points
+hypotheses of §1.19.33 this excludes three points
 of $X$ on a line. With the centre and rank tests
-of §1.19.27, at most two tables fit the record.
+of §1.19.31, at most two tables fit the record.
 
-#### 1.19.31. Which extra readings fail?
+#### 1.19.35. Which extra readings fail?
 
 Suppose we may add one linear measurement $L(P)$
 to the first $N$ readings. We want it to work on
-every record. Keep the first test of §1.19.27.
+every record. Keep the first test of §1.19.31.
 Among the points of $X$ let $R$ consist of the
 differences supplied by a unit centre against an
 empty centre.
@@ -8460,9 +8702,9 @@ readings of the difference have opposite signs.
 Their magnitudes can be made smaller than
 $d\|K\|$ for any prescribed $d>0$.
 
-#### 1.19.32. Can two comparisons identify a direction?
+#### 1.19.36. Can two comparisons identify a direction?
 
-Take the finite set $Y$ of §§1.19.29–30 with a
+Take the finite set $Y$ of §§1.19.33–34 with a
 transitive group and a permutation with the first
 list of cycle lengths. Let $L,M$ be extra readings
 whose values on $X$ extend to $Y$. Suppose the group
@@ -8484,13 +8726,13 @@ by transitivity. Suppose a class contains a point moved
 by the single 43-cycle and one fixed by it. Applying
 the cycle repeatedly puts all 43 moved points $B$
 in this class. Now use the **original permutation**
-from §1.19.30. It takes $B$ to itself, hence preserves
+from §1.19.34. It takes $B$ to itself, hence preserves
 the class containing $B$.
 
 The class size is therefore 43 plus a sum from the
 remaining entries of the first list. It also divides
 $16\,745$. The only possibility is $16\,745$. To
-check, start the marks of §1.19.30 at 43 and use
+check, start the marks of §1.19.34 at 43 and use
 the remaining entries. For each divisor below 130
 test it and its partner against the marks. This
 exhausts the factor pairs since $130^2>16\,745$.
@@ -8500,7 +8742,7 @@ each class stays inside or outside $B$. Their common
 size divides 43 as well, so is one.
 
 For two distinct tables on one record let $G$ be
-their difference. Under the centre test of §1.19.27,
+their difference. Under the centre test of §1.19.31,
 $$
                \frac{L(G)}{M(G)}=q(G/G_{00}).
 $$
@@ -8508,7 +8750,7 @@ The ratio identifies $G/G_{00}$ even across different
 records. It requires the two differences. Observing
 one launch alone need not supply either.
 
-#### 1.19.33. Does a direction locate the pair?
+#### 1.19.37. Does a direction locate the pair?
 
 Suppose we know the common record and the direction
 of the difference $G=A-B$ of two distinct tables.
@@ -8528,7 +8770,7 @@ $$
 The symmetry here uses transpose without conjugation.
 
 Factor $G=XY$ through four coordinates as in
-§1.19.28. The test forces rank four. Thus the columns
+§1.19.32. The test forces rank four. Thus the columns
 of $X$ span exactly the column space of $G$, and the
 rows of $Y$ its row space. Both $A$ and $B$ use only
 these spaces, since we obtain either by keeping two
@@ -8553,13 +8795,13 @@ The common record makes both terms vanish under
 $H_N$. The test forces $A'-A=zG$. Taking real parts
 puts $A'$ on the line through $A,B$.
 
-By §1.19.28 a third launch table on this line would
+By §1.19.32 a third launch table on this line would
 contradict rank four. The same applies to $B'$, so
 the two pairs agree up to exchange. Whenever the
-ratio of §1.19.32 recovers the direction, the ratio
+ratio of §1.19.36 recovers the direction, the ratio
 and record together now identify the pair.
 
-#### 1.19.34. Could this table come from a launch?
+#### 1.19.38. Could this table come from a launch?
 
 For the next questions we will have to recognize a
 proposed table $P$ without knowing its launch. Write
@@ -8604,10 +8846,10 @@ $$
 with the imaginary part omitted if $R=0$. Their real
 products give precisely $P$.
 
-#### 1.19.35. Three in a line give a whole interval
+#### 1.19.39. Three in a line give a whole interval
 
-Set aside the tests of §1.19.27 and §1.19.33.
-Suppose the case excluded in §1.19.28 occurs.
+Set aside the tests of §1.19.31 and §1.19.37.
+Suppose the case excluded in §1.19.32 occurs.
 Three distinct launch tables on one record lie
 on a line. Name the outer two $A,B$. Choose any
 three front entries of the middle launch. These
@@ -8624,7 +8866,7 @@ column from $W$.
 
 It follows that every linear combination of $A,B$
 has rank at most two. For a convex combination the
-other tests in §1.19.34 hold as well. A zero requires
+other tests in §1.19.38 hold as well. A zero requires
 a zero at each end carrying positive weight.
 Linearity of $H_N$ keeps the record fixed. Every
 point of the segment is therefore a launch table
@@ -8648,11 +8890,11 @@ $$
 Choose $L$ greater than the sum of the absolute
 entries of $D$. Then $LI+sD$ is positive definite.
 The first square of $P_s$ is $U(LI+sD)U^{\mathsf T}$.
-A zero in the test of §1.19.34 forces the corresponding
+A zero in the test of §1.19.38 forces the corresponding
 combination of rows of $U$ to vanish. All the tests
 hold, and $P_s=P_0+sG$ has constant readings.
 
-#### 1.19.36. Do two comparisons share a launch?
+#### 1.19.40. Do two comparisons share a launch?
 
 At width five take two proposed differences $G,J$
 killed by $H_N$. Write $g,j$ for their first squares
@@ -8687,7 +8929,7 @@ $$
 $$
 which retains just the rows of the common launch.
 
-Apply §1.19.34 to $C,G+C,J+C$. If all pass, we have
+Apply §1.19.38 to $C,G+C,J+C$. If all pass, we have
 the three launches. Their readings agree by linearity.
 For a prescribed record $r$ also require $H_N C=r$.
 
@@ -8696,13 +8938,13 @@ three comparisons $G,J,G-J$. Each reversed difference
 still occurs between two launches on this record. But
 replacing $G,J$ by $-G,-J$ forces the three tables
 to become $-A,-B,-C$. A table and its negative can
-both pass §1.19.34 only if all diagonal entries and
+both pass §1.19.38 only if all diagonal entries and
 hence all rows vanish. This contradicts invertibility.
 The reversed comparisons cannot occur together.
 
-#### 1.19.37. Moving all three tables together
+#### 1.19.41. Moving all three tables together
 
-What if the six rows in §1.19.36 are dependent?
+What if the six rows in §1.19.40 are dependent?
 Choose real lists $p,q$ independent on the front.
 Allow three arbitrary imaginary lists. For the real
 parts use $p,q,ap+bq$ with $ab\ne0$.
@@ -8749,7 +8991,7 @@ This test concerns a specified plane. It keeps all
 differences, leaving open whether the readings of
 any one launch will change.
 
-#### 1.19.38. What if we compare them forever?
+#### 1.19.42. What if we compare them forever?
 
 Take real lists $p,q$ with $p_0=1,q_0=0$. Form
 launches with real part $xp+yq$ and zero imaginary
@@ -8765,7 +9007,7 @@ The first real part is $q$, the second $3p/4+5q/4$.
 The third is $-5/9$
 times the first plus $16/9$ times the second.
 If the fronts of $p,q$ are independent, the first
-two real parts give the basis of §1.19.37 and the
+two real parts give the basis of §1.19.41 and the
 move passes its test since $16/9>1+5/9$.
 
 The product in row $i$, column $j$ changes by
@@ -8810,9 +9052,9 @@ at $W_1$ to one. The initial reading is the product
 in row zero at $W_1$. It increases by one for every
 member of the family.
 
-#### 1.19.39. One kick for every launch
+#### 1.19.43. One kick for every launch
 
-The exchange in §1.19.38 generally adds a different
+The exchange in §1.19.42 generally adds a different
 velocity at each point. What if the kick itself must
 be the same?
 
@@ -8874,10 +9116,10 @@ $$
 $$
 Both lists on the right are allowed launches. Thus
 §1.19.19 gives $C=0$. Conversely $C=0$ preserves the
-comparison at every date by §1.19.38. Agreement on
+comparison at every date by §1.19.42. Agreement on
 an arbitrarily short initial interval suffices.
 
-#### 1.19.40. How much absolute history must we keep?
+#### 1.19.44. How much absolute history must we keep?
 
 At a fixed width, suppose we want to tell whether
 the centre was empty at launch. We have the first
@@ -8902,7 +9144,7 @@ consider two possible launches
 $$
           u_r=u+r\,i w,\qquad v_r=u_r+w .
 $$
-The lists $u_r-u_s$ pass the test of §1.19.39.
+The lists $u_r-u_s$ pass the test of §1.19.43.
 Comparing with label zero gives
 $$
           P(v_r)-P(u_r)=P(v)-P(u).
@@ -8910,7 +9152,7 @@ $$
 Apply $H_N$. The image of the right side vanishes, so the
 alternatives agree on the first $N$ readings at
 each label. Subtract the identity at two labels.
-By §1.19.38 their difference in signed effects
+By §1.19.42 their difference in signed effects
 is the same in both families for the entire coast.
 
 These are distinct tables even within one family.
@@ -8926,7 +9168,7 @@ The record at label zero need not be the record at
 label one. Requiring a single record for all launches
 changes the problem.
 
-#### 1.19.41. One record for all six launches
+#### 1.19.45. One record for all six launches
 
 Let $u,v,z$ give distinct tables sharing one record.
 Add the same $w$, with $w_0\ne0$, preserving table
@@ -8934,17 +9176,17 @@ differences. Suppose $P(u+w)\ne P(u)$ and the record
 at $u$ survives. Then all six launches share it, since
 each table changes by $P(u+w)-P(u)$. Moving one
 centre from empty to occupied meets both
-nonvanishing conditions. Under the test in §1.19.39
+nonvanishing conditions. Under the test in §1.19.43
 we can check preservation of table differences on
 the signed effects alone. The number $M$ used for
 that test may exceed the shared record length $N$.
 
 **Some nonzero table with symmetric front and rank
 at most two is killed by $H_N$.** It can therefore
-give a whole segment on some record by §1.19.35.
+give a whole segment on some record by §1.19.39.
 
 If the front of $w$ spans the plane, the three lists
-have the form $u+t\,i w$ by §1.19.39. Three distinct
+have the form $u+t\,i w$ by §1.19.43. Three distinct
 parameters give the same readings. These are quadratics
 in $t$, so their leading coefficients vanish. The coefficient
 of $t^2$ in the table is $P(w)$ since the quarter
@@ -8959,7 +9201,7 @@ Writing $w_j=a_j w_0$ displays two outer products.
 
 It remains that $w_k=a_k w_0$ on the front alone.
 Write $v-u=s\,i w+e$, $z-u=t\,i w+f$ as in
-§1.19.39. Both remainders vanish on the front.
+§1.19.43. Both remainders vanish on the front.
 Choose real $x,y$, not both zero, with $xs+yt=0$.
 Put $V=P(v)-P(u)$ and $Z=P(z)-P(u)$. Expand
 $V_{kj}=[u_k,v_j-u_j]+[v_k-u_k,v_j]$ and likewise
@@ -8977,14 +9219,14 @@ lie on the line of $i w_0$. The second also has rank
 at most one. Both $V,Z$ have symmetric front and are
 killed by $H_N$. Use this combination if nonzero.
 If it vanishes, the three original tables lie on a
-line, so $V$ itself suffices by §1.19.35.
+line, so $V$ itself suffices by §1.19.39.
 
 Thus if $H_N$ kills no nonzero array of rank at most
 two with symmetric front, a common kick with $w_0\ne0$
 that changes a table and preserves all three differences
 must change the shared record.
 
-#### 1.19.42. Let another wave participate
+#### 1.19.46. Let another wave participate
 
 Can the flow make a common change visible in a
 comparison? Keep the same vertical kick and change
@@ -9032,7 +9274,7 @@ and vertical components pair separately.
 **Compare two labels $r\ne s$.** At each real label
 $r$ change $\alpha=ir$ to $1+ir$. This adds the same
 velocity to every launch. For $a=0$ this is precisely
-§1.19.40 with $u=0$ and $w=(1,1,0)$ in the order
+§1.19.44 with $u=0$ and $w=(1,1,0)$ in the order
 $S_0,S_1,W_1$. For arbitrary $a$ the change in
 the difference of the two ordered contributions
 is exactly
@@ -9040,9 +9282,9 @@ $$
     \Delta=(D_{1+ir}-D_{1+is})-(D_{ir}-D_{is}) .
 $$
 
-#### 1.19.43. Which phase discloses the kick?
+#### 1.19.47. Which phase discloses the kick?
 
-For the two labels of §1.19.42 we claim
+For the two labels of §1.19.46 we claim
 $$
     \Delta(t)=0\text{ for every }t\ge0
               \quad\Longleftrightarrow\quad \Re a=0 .
@@ -9086,7 +9328,7 @@ in a row that started empty.
 The vanishing of $\Delta'(0)$ in the sine case
 leaves every later comparison to be settled.
 
-#### 1.19.44. Why the comparison stays silent
+#### 1.19.48. Why the comparison stays silent
 
 Suppose $\Re a=0$. Separate real and imaginary
 vertical amplitudes. We show that for real $x,r$,
@@ -9132,21 +9374,21 @@ Add the two vertical solutions in the common
 horizontal motion. Each mixed product in
 $[F_q,-i h F_p]$ pairs a real number with a purely
 imaginary one. Both vanish at every date. This
-proves the identity and completes §1.19.43.
+proves the identity and completes §1.19.47.
 
 In the sine example the absolute change is the
 whole function $D_1(t)$, common to every label.
 Its initial derivative is $-2$. The comparison loses
 a change that is already occurring in the fluid.
 
-#### 1.19.45. When is a common change private?
+#### 1.19.49. When is a common change private?
 
 Call a kick **private to a comparison** at a date if
 it leaves the difference of the two readings unchanged
 there. The readings themselves may change. What
 arithmetic in the fluid decides this?
 
-Keep the keys $q=(1,0)$ and $p=(1,-1)$ of §1.19.42.
+Keep the keys $q=(1,0)$ and $p=(1,-1)$ of §1.19.46.
 Allow any admissible planar launch. Label the added
 vertical fields by complex numbers, with addition
 of labels giving addition of vertical fields. The
@@ -9158,7 +9400,7 @@ The planar motion is common to the labels.
 Let $h$ be its horizontal $x$ component at $q-p$.
 Put $Q_x=F_q(x)$ and $P_x=-ihF_p(x)$. The part
 of the ordered contribution that depends on the
-label is $D_x=[Q_x,P_x]$ by §1.19.42. Both factors
+label is $D_x=[Q_x,P_x]$ by §1.19.46. Both factors
 add under addition of labels. Indeed the sum of
 two vertical solutions in this planar motion solves
 the same linear equation with the sum of the initial
@@ -9181,15 +9423,15 @@ One product uses the response to the kick at the
 recipient, the other at the neighbour. Their sum
 can vanish by cancellation. To conclude privacy
 throughout the coast we need the equality at every
-date. In §1.19.44 two reflections made each product
+date. In §1.19.48 two reflections made each product
 zero separately.
 
 Can the fluid create a coefficient it needs to make
 this sum nonzero?
 
-#### 1.19.46. Leave the revealing wave out
+#### 1.19.50. Leave the revealing wave out
 
-In §1.19.43 the waves at $H=(0,1)$ and $A=(2,0)$
+In §1.19.47 the waves at $H=(0,1)$ and $A=(2,0)$
 created $K=H+A=(2,1)$. Now seed $K$ and leave
 $A$ empty. Can $K$ and the conjugate at $-H$
 create the wave that discloses the kick?
@@ -9206,7 +9448,7 @@ $$
 Here $U$ denotes the horizontal motion and $F$ the
 vertical one. Both waves are transverse to their keys.
 Again compare $ir,is$ before and after adding one.
-The kick is exactly the velocity increment of §1.19.42.
+The kick is exactly the velocity increment of §1.19.46.
 
 Write $a(t)$ for the $y$ component of $U_A(t)$.
 The two ordered inputs to $A$ at launch are from
@@ -9238,9 +9480,9 @@ $\Delta(0)=\Delta'(0)=0$, whatever the seed.
 The recipient already depends on $b$ through its
 rate. How much of the next reading comes from $A$?
 
-#### 1.19.47. Account for the moving recipient
+#### 1.19.51. Account for the moving recipient
 
-Differentiate the vertical equation of §1.19.46
+Differentiate the vertical equation of §1.19.50
 at $p$. All rates here are right rates at zero.
 The product rule for the full sum holds by §1.11.5.
 Each resulting sum has one undifferentiated factor,
@@ -9288,21 +9530,21 @@ from differentiating the transported velocity.
 **All dependence on $b$ at this order comes through
 the newly produced row $A$.**
 
-#### 1.19.48. Read the sign in the new wave
+#### 1.19.52. Read the sign in the new wave
 
 Write $S(t)=\Re a(t)$. For distinct labels $r,s$
 the change in the comparison is
 $$
     \Delta=(D_{1+ir}-D_{1+is})-(D_{ir}-D_{is}).
 $$
-Insert §1.19.47. The changes from $5|\alpha|^2$
+Insert §1.19.51. The changes from $5|\alpha|^2$
 cancel and we obtain
 $$
     \Delta''(0)=-8(r-s)\Im b=-2(r-s)S'(0).
 $$
-In §1.19.43 we had $\Delta'(0)=-2(r-s)S(0)$.
+In §1.19.47 we had $\Delta'(0)=-2(r-s)S(0)$.
 Here the wave at $A$ starts at zero. The cancellation
-in §1.19.47 lets its rate enter with the same factor
+in §1.19.51 lets its rate enter with the same factor
 one order later.
 
 Suppose $\Im b\ne0$. Put $c=\Delta''(0)\ne0$. Both
@@ -9322,7 +9564,7 @@ $$
                   (r-s)S(t)\Delta(t)<0 .
 $$
 
-Now let $b$ be real. The reflections of §1.19.44
+Now let $b$ be real. The reflections of §1.19.48
 conjugate and multiply by $-i^{R_x k_x+R_y k_y}$
 with $(R_x,R_y)=(2,2)$ and $(0,2)$ respectively.
 At $K=(2,1)$ the exponents are $6$ and $2$. Both
@@ -9330,7 +9572,7 @@ factors are $+1$, fixing the real seed. At $A=(2,0)$
 the exponents are $4$ and $0$. Both factors are $-1$,
 requiring a purely imaginary coefficient. The
 horizontal motion is common to all labels. Thus $S$
-stays zero, and the same argument as in §1.19.44
+stays zero, and the same argument as in §1.19.48
 gives $\Delta=0$ throughout.
 
 Consequently **privacy at every date is equivalent
@@ -9344,7 +9586,7 @@ change $D_1(t)$, since $D'_1(0)=-1$ and $D_1(0)=0$.
 This settles the opening sign and the question of
 permanent privacy. What about a zero at just one date?
 
-#### 1.19.49. What can change with the date?
+#### 1.19.53. What can change with the date?
 
 Make the horizontal seed explicit in $D_\alpha(t;b)$
 and $a(t;b)$. At each amplitude $\rho\ge0$, run two
@@ -9382,7 +9624,7 @@ $$
 $$
 For $r\ne s$, **the kick is private at a given date
 exactly when $\Im b=0$ or $J_\rho(t)=0$**. This
-includes $b=0$ by §1.19.48.
+includes $b=0$ by §1.19.52.
 
 Suppose the two readings meet at $C=D_1(t;\rho)=D_i(t;\rho)$.
 Then for **every phase** of the seed the formula for
@@ -9406,11 +9648,11 @@ The factors that can change with time are different
 readings of the real-seed motion. Whether their
 later zeros must agree remains open.
 
-#### 1.19.50. If the wave grows, do the readings move apart?
+#### 1.19.54. If the wave grows, do the readings move apart?
 
 We can prescribe the two initial rates independently.
 Here we **start with the wave present**. Keep the keys
-of §1.19.46 and put $R=p+A=(3,-1)$. For real $B,c,m$
+of §1.19.50 and put $R=p+A=(3,-1)$. For real $B,c,m$
 and $\alpha=x+iy$, launch
 $$
  \begin{aligned}
@@ -9421,10 +9663,10 @@ $$
 $$
 Include the conjugate partners. At fixed $B$ the entire
 horizontal motion is common to all these coasts by
-§1.19.45. Adding one to $\alpha$ leaves $y$ fixed, so
+§1.19.49. Adding one to $\alpha$ leaves $y$ fixed, so
 this is still the same kick.
 
-Write $S=\Re a$ as before and take $r=1,s=0$ in §1.19.48.
+Write $S=\Re a$ as before and take $r=1,s=0$ in §1.19.52.
 Thus $\Delta=(D_{1+i}-D_1)-(D_i-D_0)$. It also compares
 two perpendicular directions of equal length in the
 **label plane**. By additivity of the vertical solutions,
@@ -9435,7 +9677,7 @@ $$
 
 Take right derivatives at launch, where $S=1$.
 The supply from $-H,K$ gives $4B$
-as in §1.19.46. Diffusion costs $4$. At $H$ the pair
+as in §1.19.50. Diffusion costs $4$. At $H$ the pair
 $-A,K$ contributes $-B$ in the first component. Hence
 $$
         S'(0)=4(B-1),\qquad h'(0)=-1-B.
@@ -9443,7 +9685,7 @@ $$
 At $q$ the new input from $p$ is $-iF_p=cy$. At $p$ the
 waves $A,-A$ transport from $(-1,-1)$ and $R$ respectively.
 Diffusion at the occupied $p$ now contributes $-2F_p$.
-Including the inputs from §1.19.46 gives
+Including the inputs from §1.19.50 gives
 $$
  F'_q=iB\bar\alpha+cy,\qquad
  F'_p=-2icy-i\alpha+\bar\alpha+imy .
@@ -9472,7 +9714,7 @@ falls at rate $15$, with the whole horizontal future fixed.
 Take $B=-2$ instead. The wave weakens at rate $12$ and
 the same two choices give $\Delta'(0)=5,-11$ respectively.
 
-What became of the sign rule of §1.19.48? There
+What became of the sign rule of §1.19.52? There
 $A$ and $p$ started empty. Here $r-s=S(0)=1$
 and $\Delta(0)=c$. For $c\ne0$ the product
 $(r-s)S(t)\Delta(t)$ keeps the sign of $c$ for
@@ -10814,7 +11056,8 @@ $(2J+1)/2$.
 
 For $j>J$ integrate forward from the zero at $s$. For $j\le J$
 integrate backward from the zero at $t$. In each direction the
-exponential factor decays. In either case
+exponential factor decays. This is the exponential
+dichotomy of §4.3. In either case
 $$
  |y_j(r)|\le\frac M2\int_0^\infty e^{-(2J+1)v/2}\,dv
            =\frac{M}{2J+1}.
@@ -11174,6 +11417,9 @@ $$
  \max\frac{|\Delta R|}{|R|}
     =\epsilon\,\frac{|B|+P|A|}{|B-PA|}.
 $$
+The ratio multiplying $\epsilon$ is the relative condition
+number for adding $B$ and $-PA$ (§4.3). The earlier rows
+had to move with $A$ to realize that change.
 
 **How much change buys one more cancellation?** It is possible
 exactly when
@@ -12329,7 +12575,8 @@ The intervals in (12) were allowed to overlap throughout.
 There is a further reason to keep the two orders of a pair
 together. They always have the same product decay. Can the
 pressure projection erase their sum even when both orders
-are nonzero?
+are nonzero? Compare the pair test of Kishimoto and Yoneda
+(§4.3). We will also recover what the projection removed.
 
 Write $k=p+q$, $\alpha=q\cdot u_p$, $\beta=p\cdot u_q$ and
 $$
@@ -12942,7 +13189,8 @@ to $-n$ uses the same $N$ on both steps. At $-n$ the first
 frame vector reverses while the second stays fixed. So
 the line of $u_{-r}$ in $r^\perp$ is the reflection of
 the line of $u_r$ about the axis $r\times p$. Going by $q$
-gives a second reflection about $r\times q$.
+gives a second reflection about $r\times q$. Compare
+the closed chain of Kishimoto and Yoneda in §4.3.
 
 These axes are neither parallel nor perpendicular. Indeed
 $$
@@ -13493,6 +13741,7 @@ forced motion? We can arrange for all the nonlinear rows to
 vanish throughout the past and for the prescribed force to
 vanish to every order at the joining date.
 
+Use the shrinking cutoffs of Borel's lemma (§4.4).
 Take a smooth cutoff $\chi$ supported inside $(-1,1)$ and
 equal to one near zero. On $[-1,0]$ put
 $$
@@ -13722,6 +13971,11 @@ value nearby by continuity. A finite cover suffices, since
 We have bounded how many orders can vanish together.
 Can even order zero vanish at all outputs at one of these
 dates? The smooth forced past of §1.28.5 leaves this open.
+Here is a smaller question. Suppose only finitely many
+rows are occupied at that date and a pair is active.
+If all nonlinear outputs vanish, can their first
+derivatives vanish at every **empty** key?
+For a separate argument with an extra input see §4.3.
 
 
 ### 1.29. Can a product return without its inputs?
@@ -14165,7 +14419,8 @@ For any subgroup $H$ of Fourier keys let $P$ keep its
 rows. Put $V=PU$, $Z=U-PU$. At any $k\in H$ the
 two inputs of one split either both belong to $H$ or
 both lie outside. Their classes modulo $H$ are opposites.
-There are no mixed terms at this output. Consequently
+There are no mixed terms at this output. This is the
+averaging rule behind Germano's stress (§4.4). Consequently
 $$
  G_{k,\rho}(U)-G_{k,\rho}(V)=G_{k,\rho}(Z).
 $$
@@ -14193,7 +14448,54 @@ the two coasts have identical averages to every order at
 release by (24). An argument from those derivatives
 cannot tell us what the last term of (29) will do.
 
-#### 1.29.13. Keep the next product in the actual equation
+#### 1.29.13. Which rows may we keep?
+
+Did we need a subgroup for (29)? Take **any** set
+$H=-H$ containing zero. Let $P$ keep those rows.
+We want the two mixed terms to drop out at each retained
+output for **every** state. This holds exactly when
+$$
+      H\text{ is a subgroup or is contained in a line through zero.}
+$$
+
+A subgroup works by §1.29.12. On a line the two labels
+of a mixed pair at a retained output must both lie on
+that line. For instance $H=\{0,\pm e_x\}$ admits
+$-e_x+2e_x=e_x$. The labels mix, but transversality
+kills each transport.
+
+**Try a ball instead.** Keep $|k|\le1$. Launch
+$u_{e_y}=e_x$ and $u_{e_x-e_y}=e_z$ with conjugates,
+all other entries zero. At $e_x$ the mixed contribution
+is $-i e_z$. Neither part alone supplies it.
+
+In general take independent $p,k\in H$. If $q=k-p$
+is omitted, put $n=p\times q$ and launch just
+$$
+             u_p=n\times p,\qquad u_q=n
+$$
+and their conjugates. Both entries are transverse.
+The two orders at $k$ give
+$$
+ -i\Pi_k\big((q\cdot u_p)u_q+(p\cdot u_q)u_p\big)
+                 =-i|n|^2 n\ne0 .
+$$
+Thus $H$ must contain every difference of independent
+members. If it extends beyond one line, take distinct
+nonzero parallel members $p,k$ and choose $r\in H$ off
+their line. Now $p-r,k-r$ belong to $H$ and are
+independent. Their difference $k-p$ must belong too.
+This proves closure under all differences.
+
+Requiring the identity at **all** product rates gives
+the same classification. The ball above passes at rate
+two but fails at rate three.
+Even if we ask for (29) only at the initial right
+derivative of every unforced coast, the two-wave launch
+detects the missing term. Return now to the five sheets.
+There the mixed terms vanish. What does $P B(Z,Z)$ do?
+
+#### 1.29.14. Keep the next product in the actual equation
 
 Let $Q$ be the rotation with columns $k/\sqrt5,Jk/\sqrt5$.
 Set $X=\sqrt5 Qy$, $t=5\tau$. For a planar velocity $U$
@@ -14231,7 +14533,7 @@ The remainder here is for $\epsilon\to0$ at fixed $T$.
 We will first find a finite date at which the cubic
 coefficient is nonzero.
 
-#### 1.29.14. Six ways to contribute below thirteen
+#### 1.29.15. Six ways to contribute below thirteen
 
 Use an unordered inner pair $a,b$ of rescaled keys, written
 in lexicographic order $a<b$. The third key is
@@ -14267,14 +14569,14 @@ $$
 Here reflection changes the sign of **both** determinants.
 The two copies of each weight add.
 
-#### 1.29.15. A nonzero cubic coefficient
+#### 1.29.16. A nonzero cubic coefficient
 
-The coefficient from §1.29.13 in units of $iJK$ is
+The coefficient from §1.29.14 in units of $iJK$ is
 $$
  L e^{-11\tau}+O((1+\tau)e^{-13\tau}),\qquad
  L=\frac{X_5(34X_1X_5-19X_2X_4)}{170}.                       \tag{30}
 $$
-Indeed double the three entries of §1.29.14 with their
+Indeed double the three entries of §1.29.15 with their
 respective stream factors. Their faster exponentials
 cost $O(e^{-13\tau})$. For $d,e\ge13$ the integral factor
 is at most $\tau e^{-13\tau}$. The two interaction factors
@@ -14305,11 +14607,11 @@ disc gives a nonzero cubic leading term, the five copies
 a nonzero quadratic one. No joint limit of time and
 amplitude was taken.
 
-#### 1.29.16. The same average throughout a smooth past
+#### 1.29.17. The same average throughout a smooth past
 
 Write $U,\widetilde U$ for the coasts on the cover from
 $\epsilon v,\epsilon Pv$ respectively. Choose the common
-date in §1.29.15, then any sufficiently small $\epsilon>0$.
+date in §1.29.16, then any sufficiently small $\epsilon>0$.
 Translation invariance and uniqueness give
 $P\widetilde U=\widetilde U$ throughout. At this date the
 two nonlinear coefficients differ at the retained key
@@ -15134,6 +15436,11 @@ $$
 $$
 Use these eligible splits in (43). Put $k$ in
 $P_{d,n+1}(t)$ if $x_k(t)>0$ and $J_k(t)>\theta x_k(t)$.
+The two alternatives in (45) are the test for a tree
+to have Horton–Strahler number at least $d$ (§4.4).
+On a relay give the unused input a leaf. We require
+the heat integral to pass its test as well.
+
 The sets increase in $n$, by induction and §1.32.3.
 Write $P_d(t)=\bigcup_n P_{d,n}(t)$.
 
@@ -15316,7 +15623,8 @@ $$
 $$
 Indeed the two sums of weights are $\sum_{0<|k|\le R}|k|^{-3}$
 and $\sum_{|k|>R}|k|^{-6}$. Use dyadic shells. The
-last term in the display is bounded. Thus
+last term in the display is bounded. For this logarithmic
+split compare Brézis and Gallouët (§4.4). Thus
 $$
            \int_s^b\frac{W(h)^2}{1+I}
                  \le C\left(1+\int_s^b\|h\|_{3/2}^2\right).   \tag{49}
@@ -16437,6 +16745,7 @@ $$
 columns in the plane, since $m\le4r$.
 
 The divisor here belongs to the primitive direction.
+For the two plane counts see §4.4.
 Multiplying $n$ by a hundred would leave the plane through
 zero unchanged.
 
@@ -18219,7 +18528,8 @@ attained state.
 
 #### 1.39.7. Choose the dates before the cancellations
 
-Suppose the motion fails to join. We will prepare
+Suppose the motion fails to join. We use a gliding
+hump argument (§4.5). We will prepare
 pairs of dates $r_n<q_n$, each pair after the previous
 one and both tending to $T$. Leave two choices open
 at **every** place. Take $(t_n,p_n)$ to be either
@@ -18825,6 +19135,21 @@ use at most half the sum of squares.
 For $h=3$ the two applications of (115) give
 $1/\sqrt2$ and $\sqrt2$ at $\alpha=1/\sqrt2$.
 
+**Can we lower the price?** Take $n=h\ge2$ in
+§1.40.10. Multiply row $p_j$ and its conjugate
+by $a_j=\sin(j\theta)$, with $a_0=a_{h+1}=0$.
+These are the equality weights for the discrete
+Wirtinger inequality (§4.5). Indeed
+$a_{j-1}+a_{j+1}=2\alpha a_j$. Multiply by $a_j$
+and add. With only $h-1$ consecutive links we get
+$$
+ |B_k|=\sum_{j=2}^h a_ja_{j-1}=\alpha\sum_{j=1}^h a_j^2,
+ \qquad E\longrightarrow 2\sum_{j=1}^h a_j^2
+$$
+as odd $b$ tends to infinity. These are separate
+prepared states. We have no such sequence of dates
+on one motion.
+
 Now let $G$ be any finite set of upper ends.
 Mark **every** $p$ for which
 $$
@@ -19087,7 +19412,9 @@ $$
 $$
 At each $q$ outside, keep its summand too. A complete
 cut uses only the net work of its rows. Keeping just
-some destinations requires the ordered work.
+some destinations requires the ordered work. The change
+of assignment in §1.16.2 preserves (125) but can double
+the transfer to a specified row (§4.2).
 
 In §1.16.1 take one sign and $h=2$. On $\{0\}$ the
 whole $256$ goes to row $1$. On $\{0,1\}$ the same
@@ -19144,6 +19471,9 @@ $$
 $$
 by the balance on $[s,r]$ and §1.39.3. This proves
 (126) without any sign assumption on the summands.
+For comparison with the jump in §4.5, the energy
+there includes a half and the final value comes
+first in the subtraction. The jump is $-D/2$.
 
 #### 1.41.3. Where to take the absolute value
 
@@ -19734,7 +20064,8 @@ of them?
 
 #### 1.42.1. A four worth eighteen
 
-Take a deck of fifty-two cards. Deal these six.
+Use a 500 Rummy variant (§4.6). From fifty-two cards
+deal these six.
 $$
  \boxed{\begin{gathered}\,\mathsf A\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
  \boxed{\begin{gathered}\,2\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
@@ -19901,6 +20232,8 @@ $$
 $$
 The first contribution alone tends to $D$.
 Every single row contributes a vanishing amount.
+For a second way to get this limit from the sum
+of absolute values see Brezis and Lieb in §4.5.
 
 Try the limit in the **other** place. Keep $t$
 fixed and send $b\uparrow T$ in $\Delta_t(b)$.
@@ -20002,7 +20335,7 @@ $$
  0&\le D+A(t)-P_r(t,T)\le K_r(T-t).
  \end{aligned}                                                  \tag{150}
 $$
-Take $K_r=\sum_p c_p(r)+\sup_{[r,T]}\|g\|_0^2$.
+Take $K_r=\sum_p c_p(r)+\sup_{[s,T]}\|g\|_0^2$.
 At fixed $t$ we may also pass from the first
 line to the second. Each $P_p$ is dominated by
 $[W_p(r,t)]_+$, a summable list independent of
@@ -20013,7 +20346,7 @@ picks up the extra $D$.
 $\Delta_r(t,b)=S(r,t)+S(t,b)-S(r,b)$, so
 $\Delta_r(t,T)=\Delta_r(t)$. With the very same $K_r$,
 $$
- 0\le\Delta_r(t,b)-P_r(t,b)\le K_r(b-t),\qquad t<b\le T .
+ 0\le\Delta_r(t,b)-P_r(t,b)\le K_r(b-t),\qquad r<t<b\le T .
 $$
 At one row put $x=W_p(r,t)$, $y=W_p(t,b)$,
 $U=[-y]_+$ and $L(z)=[-W_p(r,z)]_+$. The extra score is
@@ -20129,6 +20462,7 @@ is at least $1/8$ all the way up to $T$.
 By §1.3.15 this bounds $\|u(b)\|_3$ uniformly in
 $b$. Apply (93) to obtain a join, a contradiction.
 Hence $Y(y)>N/4096$, proving (152).
+For the exponent in Leray's estimate see §4.5.
 
 #### 1.42.10. Make the unknown term disappear
 
@@ -20608,6 +20942,20 @@ Freeboard runs this motion briefly at each place and takes the
 two averages again. The two seconds above belong to the saved
 column alone.
 
+**Do the two averages settle the turn?** In the depth coordinate
+$x$ take two profiles
+$$
+ \tfrac12\cos x-\cos 3x,\qquad
+ \tfrac12\cos x-\tfrac8{17}\cos 3x+\tfrac{15}{17}\cos 5x .
+$$
+Their difference integrates to zero over each layer.
+They even have the same initial energy by orthogonality
+and $8^2+15^2=17^2$. In the local time $\tau$ each cosine
+of frequency $j$ acquires the factor $e^{-j^2\tau}$.
+At $x=0$ the first profile reverses at $\tau=(\log 2)/8$.
+Multiply the other surface velocity by $e^\tau$. It stays
+at least $1/2-8/17=1/34$. The choice of two cosines mattered.
+
 The pool also uses the curve when water moves between cells.
 For momentum perpendicular to a shared face it averages the
 square of that velocity component in each half. Even where
@@ -20873,10 +21221,12 @@ work. Turning and resting replenish them.
 
 On a $192\times96$ grid the pool carries depth and the horizontal
 momentum of each layer. It stores the mean and half-difference
-of these momenta.
-The order of the two sweeps alternates. Fast waves can require
-several substeps. After each pair of sweeps, water can spill
-from the upper layer. The columns then mix at their new depths.
+of these momenta. The order of the two sweeps alternates.
+Fast waves can require several substeps. After each sweep the
+thicker layer sends its surplus at its own velocity to restore
+equal depths (§4.6). After each pair of sweeps water can spill
+from the upper layer. The pool assumes a free outfall. The
+columns then mix at their new depths.
 
 **What travels.** A seeded draw picks places for white strokes
 using the slope, rise, convergence and opposition between the
@@ -20993,3 +21343,254 @@ and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/free
 supply the numerical examples in §§2.1–8.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.
+
+The following pages identify constructions, comparisons and the
+questions that led us to them. The proofs in §1 use the unforced
+theory above. They give the other arguments on the page.
+
+### 4.1. A reading, a message and a moving frame
+
+**The reading.** Toromi's discussion of related work points to
+[Lei and Lin](https://arxiv.org/pdf/1203.2699#page=4) for the
+inverse-frequency norm and the absorption of the quadratic term
+by dissipation. For the periodic problem see
+[Ambrose, Lopes Filho and Nussenzveig Lopes](https://arxiv.org/pdf/2205.12383#page=4).
+Their [square-root weight](https://arxiv.org/pdf/2205.12383#page=10)
+also appears in §1.28.9. There we restart for a short time from
+an attained state, with no smallness assumption on the launch.
+
+For a relative of the restart identity in §1.1.2 see
+[Meng, Zhou and Liu, Proposition 24](https://arxiv.org/pdf/2311.15119#page=7)
+on the Zubov–Koopman operator. Evolve, read at the new state
+and multiply by a discount for the intervening motion. In §1.3
+we have to keep a separate test of whether we got there at all.
+
+**The message.** For two high frequencies making a fixed low
+one in §1.5.4 compare [Bourgain and Pavlović, Section 3](https://arxiv.org/pdf/0807.0882#page=6)
+and the [two-wave calculation of Cheskidov and Dai](https://arxiv.org/pdf/1212.3801#page=6).
+Here which kick brings out the low frequency identifies a return.
+
+The finite table in §1.6.3 is the one-way Equality problem.
+Compare [Roughgarden, Lecture 3, Theorem 1.1](https://theory.stanford.edu/~tim/w15/l/l3.pdf#page=2).
+Give each of the five returns an independent public color
+among four, uniformly. Write its color in two bits. Answer $e^{-x}$ if
+the probe has that color and $1$ otherwise. For each return
+and probe fixed before coloring, the chance of a correct answer
+within tolerance is at least $3/4$. Yet **every** coloring
+makes some pair of returns indistinguishable. In §1.6.3 one
+word has to serve all the probes.
+
+**The frame.** In §1.12 we follow [Terence Tao's proof of
+Proposition 1.7](https://arxiv.org/pdf/1108.1165#page=38).
+[Remark 6.2](https://arxiv.org/pdf/1108.1165#page=40) distinguishes
+a solution for each horizon from one solution for the half-line.
+Our integrable force tail lets one sufficiently large constant
+acceleration serve all dates in the discounted comparison.
+The acceleration of the mean requires the pressure freedom
+specified in §1.12.9.
+
+### 4.2. Follow a coefficient
+
+**A shear and its recording.** [Bardos, Titi and Wiedemann,
+proof of Theorem 5](https://arxiv.org/pdf/1208.2352#page=4)
+give the geometry of §1.7.1. A horizontal shear follows
+heat and transports a vertical field that cannot act back.
+Independence of height matters. Add $e_z\cos y$ to $e_x\cos z$
+instead. The new term immediately contributes $e_x\cos y\sin z$
+to the horizontal equation. Projection leaves it alone.
+
+For §1.11 compare [Vasudevan's reduction to Fourier classes](https://arxiv.org/pdf/2011.02244#page=4)
+and [Theorem 2.9](https://arxiv.org/pdf/2011.02244#page=15)
+on Kolmogorov flow. The class $(1,2j)$ has one key strictly
+inside the shear circle. The weights $|k|^2-4$ in §1.11.6 are
+$-3,1,13,\ldots$ there. The instability theorem concerns a
+maintained shear and the linearized equation. Our shear decays
+and we use the nonlinear balance on the whole even lattice.
+
+**Who sends what?** With the receiving key negated,
+[Dar, Verma and Eswaran, (2.7) and (2.11)](https://arxiv.org/pdf/nlin/0109004#page=3)
+give the ordered work in §1.16.2. [Plunian, Stepanov and Verma,
+(3.11) and (3.15)](https://arxiv.org/pdf/2004.10107#page=8)
+give a family of assignments with the same combined work.
+Our ordered product corresponds to their parameter zero.
+See [the two assignments on the same eight rows](https://github.com/Protonk/a-pulso/blob/main/docs/transfer-conventions.md)
+for the change in gross work and the cost of truncating (125).
+
+**An infinite wait at launch.** We first used the half-plane
+argument of [Foiaș, Hoang and Nicolaenko](https://doi.org/10.1112/plms/pdl003)
+for a question about eventual sign. See the
+[account by Foiaș, Hoang and Saut, p. 744](https://www.jaac-online.com/data/article/jaac/preview/pdf/20180306.pdf#page=18)
+of its use for helicity. Sections 1.19.5–6 send the launch
+to their end of the clock. Mere flatness would allow
+$e^{-1/(t-a)}$ on the right of $a$. After our substitution
+it becomes $e^{-(1+z)}$, bounded on the half-plane but
+beating only the slower exponentials.
+
+### 4.3. Which products can occur together?
+
+**The missing square.** Compare [Evans and Lai, Theorems 2.1,
+2.3 and 2.5](https://arxiv.org/pdf/1709.08836#page=5) on
+conjugate phase retrieval by real vectors. A complex list gives
+a real Gram matrix by taking the real parts of its products.
+Two lists give a difference of rank at most four.
+In §1.19.18 cover the square of products of two left entries.
+The visible rows are precisely our table.
+
+For $M\ge4$ their sufficient count for generic real
+measurements is $4M-6$. At length $M=2m+1$ this gives
+$8m-2$. Those measurements can involve the covered square.
+Our readings are successive derivatives of one effect. The
+question in §1.19.29 remains even after accounting for every
+difference of tables. For the rank and sign calculations in
+§1.19.25 compare [Tian, Lemmas 2.8 and 2.9](https://files.ele-math.com/articles/jmi-08-01.pdf#page=8).
+
+**Two ways to perturb.** The midpoint shift of §1.22.6
+puts the small and large indices on opposite sides of zero.
+For this exponential dichotomy see [Zelik, (2.20)–(2.23)](https://arxiv.org/pdf/1303.4457#page=7).
+We use the two decay directions on a finite interval.
+
+The ratio multiplying the relative allowance in §1.23.5
+is the condition number for summing $B$ and $-PA$ under
+componentwise perturbations. Compare
+[Higham, Section 2, p. 785](https://nhigham.com/wp-content/uploads/2023/10/high93s.pdf#page=3).
+Changing $A$ here costs a change of the earlier rows as well.
+
+**A pair and a circuit.** [Kishimoto and Yoneda, Proposition 2.2
+and Remark 2.4](https://arxiv.org/pdf/2110.08039#page=9)
+give the quiet-pair criterion in §1.25.12 and §§1.26.3–6.
+Compare their [closed chain in the proof of Proposition 4.4](https://arxiv.org/pdf/2110.08039#page=18)
+with our two routes to an antipode. We need the opposite
+key occupied. Its phase does no work here.
+
+**An extra input for the last question of §1.28.10.**
+Their stationary Euler classification gives an answer for an
+unforced motion with finite support at a **single** date.
+If some pair is active but every nonlinear output vanishes,
+the first derivative of the nonlinearity is nonzero at some
+empty key. Its velocity begins quadratically. See the separate
+argument in [An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/main/docs/finite-silence.md).
+The descent of §1.26.8 works even with infinite support.
+
+### 4.4. Averages, trees and planes
+
+**All the derivatives.** The shrinking cutoffs of §1.28.5
+are the construction in Borel's lemma. See
+[Casselman's proof, pp. 2–3](https://personal.math.ubc.ca/~cass/research/pdf/Emile.pdf#page=2).
+We also increase the number of spatial derivatives under control.
+
+For the opposite outcome in §1.28.6 compare Hardy's condition
+in [Lin, Theorem 2](https://arxiv.org/pdf/1703.01027#page=6).
+An exponential moment of the square root suffices to determine
+a measure on the half-line from its moments. For a real
+component with all moments zero, its positive and negative
+parts would have the same moments, including their mass.
+Sections 1.28.7–8 ask how many derivatives we have to take.
+
+**The missing term.** [Germano, (21) and (24)](https://www.ams.jhu.edu/~eyink/Turbulence/classics/Germano92.pdf#page=4)
+writes the stress of a filtered velocity as the difference
+between the filtered product and the product of the filtered
+velocities. In §1.29.12 the subgroup gives the Reynolds rules
+for averaging. The stress reduces to $P(Z\otimes Z)$.
+Section 1.29.13 tests what remains if we choose the rows to keep
+by some other rule.
+
+**Both children.** The two alternatives in (45) count the
+Horton–Strahler number of a binary tree. See
+[Hackl, Heuberger and Prodinger, p. 4](https://arxiv.org/pdf/1602.06200#page=4).
+Start a leaf at zero. Keep the larger of two different
+numbers and add one if they agree. The tree tells us where
+to branch. The additional heat integral asks how much
+eligible work the motion supplies.
+
+For the logarithm in §1.32.9 compare the Fourier split in
+[Brézis and Gallouët, Lemma 2](https://sites.math.rutgers.edu/~brezis/PUBlications/84-journal.pdf#page=1).
+Here the critical order is $3/2$ in three dimensions.
+
+**The same divisor twice.** [Gressman, Sohinger and Staffilani,
+Lemmas 3.7 and 3.10](https://warwick.ac.uk/fac/sci/maths/people/staff/vedran_sohinger/3dtorusgrosspitaevskii.pdf#page=17)
+give the two estimates behind §§1.34.3–4. Count points on
+one plane using the primitive normal. Then sum the reciprocal
+primitive lengths over the original differences, multiples
+included. Our residue count uses $P\le r$ to absorb the
+linear term in the plane estimate.
+
+### 4.5. At the last date
+
+**One test for many dates.** For the gliding hump in
+§§1.39.7–10 compare [Sokal's proof of uniform boundedness](https://arxiv.org/pdf/1005.1585#page=2).
+A small change answers a large functional. Arrange that
+all subsequent changes together cannot undo the answer.
+Here we choose the pairs of dates before settling their order
+and still require the final test to cancel against the trace.
+
+**Runs.** Equation (116) is the discrete Wirtinger inequality of
+[Fan, Taussky and Todd, Theorem 9](https://doi.org/10.1007/BF01302991).
+Put zeros just beyond the two ends of a path. Expand the sum
+of the squares of consecutive differences. The continued
+fraction in (115) supplies ratios of consecutive entries
+of the sine vector giving equality.
+
+**The jump.** For the weak trace and the flux on a fixed
+final interval compare [Cheskidov and Luo, Lemma 2.6](https://arxiv.org/pdf/1910.04204#page=6)
+and their [equation (3.7) and Lemma 4.3](https://arxiv.org/pdf/1910.04204#page=9).
+Their change of energy is $-D/2$ in our units. They keep a
+possible error in the work of the force. In (127) the force
+term passes to the limit by domination for arbitrary finite
+sets increasing to the lattice. See [Which time weights can
+we use?](https://github.com/Protonk/a-pulso/blob/main/docs/transfer-conventions.md#which-time-weights-can-we-use)
+for a qualification about the mode of convergence.
+
+**A score on each half.** Compare [Brezis and Lieb, Theorem 1,
+Remark (ii)](https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf#page=3)
+at exponent one. The list $W(r,t)$ tends row by row to
+$W(r,T)$. Subtracting that limit leaves $d(t)$.
+Their splitting of the sum of absolute values recovers (147)
+once we know $V(t)\to D$. Keeping the two signs in (146)
+also lets us compare the scores at the scale of (151).
+
+**The rate of the slope.** Square the gradient norm in
+[Leray, Section 21, after (3.19)](https://warwick.ac.uk/fac/sci/maths/people/staff/james_robinson/lf/leray.pdf#page=70)
+to see the exponent of (152). Leray treats the unforced
+problem in space. Here we hold a cube still and compare
+twice to allow for the force on the torus.
+
+### 4.6. Freeboard and the games
+
+**The two layers.** The exchange of mass in §2.8 follows
+[Audusse, Bristeau, Perthame and Sainte-Marie,
+(2.27)–(2.29)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=6).
+At the end of each directional sweep the thicker layer sends
+its surplus to the thinner one at the velocity of the donor.
+This restores the two equal thicknesses. At a face the normal
+flux uses [Rusanov dissipation](https://www.sciencedirect.com/science/article/abs/pii/0041555362900629).
+Each layer carries its tangential velocity from the upwind side.
+
+We follow the ANUGA team's distinction between
+[reflection at a wall](https://anuga.readthedocs.io/en/latest/setup_anuga_script/boundaries.html)
+and [flow over a weir](https://anuga.readthedocs.io/en/develop/setup_anuga_script/riverwalls.html).
+The pool assumes a free outfall. Water on the deck cannot
+reduce the discharge. We use the periodic solution in §2.3
+for the isolated mixing step. Stability of the whole pool
+does not follow from that solution or from the estimates
+for the other numerical schemes.
+
+**Questions that changed a calculation.** The common age
+in §1.31.4 comes from [*One Bit Is All You Need, And You
+Ain't Got It*, Step 5](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#5-what-date-have-we-found).
+A discussion with Opus 5.6 suggested testing growth of the
+squared half-derivative norm in §1.32.10.
+[*The Master's Tools*, “Which dollar?”](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d1-which-dollar)
+suggested keeping two counts at the same payment in §1.33.3.
+
+What can we pay for just once when each summand gets
+its own choice? The common terminals and the change of
+summation order after (6.1) in [OpenAI, *Paths, trees and
+grids separate Valiant's hierarchy*](https://mathcommunity.github.io/oai-math-revised/papers/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf#page=15)
+suggested that question in §§1.33.13–15. No tensor theorem
+enters the estimate.
+
+The seven hearts and the calculation of the gain at a
+common date in §§1.42.1–4 came from the research note
+*The Fourteenth Card*, supplied by a web agent. For the two
+scores of an ace see [500 Rummy](https://www.pagat.com/rummy/500rum.html).
+We added the walk of the second hole in §1.42.2.

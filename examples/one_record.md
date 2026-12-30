@@ -28,7 +28,7 @@ a permutation action below are **outside Lean**. The kernel checks the
 the [integer restrictions given the cycle lengths](../APulso/OrbitSizes.lean)
 including [the orbit bound](../APulso/OneOrbit.lean), and the
 [consequences for extra readings](../APulso/ExtraReading.lean).
-The paper states the hypotheses of those implications in §§1.19.27–32.
+The paper states the hypotheses of those implications in §§1.19.31–36.
 
 ## Reproduce
 

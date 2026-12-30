@@ -6,9 +6,9 @@ open Toromi Toromi.Lifetime Toromi.GlobalControl Toromi.SuccessorProcedure
 open Toromi.Sobolev Toromi.PeriodicStability Toromi.PeriodicL2 Set Real
 noncomputable section
 
-private theorem start (ε : ℝ) :
-    energy (stateDifference (initial 20 ε) (Wave.cosine shear 20)) = ε^2/2 := by
-  rw [show stateDifference (initial 20 ε) (Wave.cosine shear 20) = Wave.cosine kick ε from
+theorem initial_disturbance (A ε : ℝ) :
+    energy (stateDifference (initial A ε) (Wave.cosine shear A)) = ε^2/2 := by
+  rw [show stateDifference (initial A ε) (Wave.cosine shear A) = Wave.cosine kick ε from
     Subtype.ext (add_sub_cancel_left _ _), SlowMode.l2]
   change (∑' p, ‖Wave.rows kick ((ε:ℂ)/2) p‖^2) = _
   rw [tsum_eq_sum (s := {kick.k,-kick.k})
@@ -46,7 +46,9 @@ theorem control {ε t : ℝ} (ht : 0 ≤ t) (hT : t ≤ 1/8)
     rw [abs_of_pos (by positivity), ← mul_assoc, show (2:ℝ)*20 = 40 by norm_num] at hb
     exact ⟨d,hd,hb⟩
   choose! d hd bound using rate
-  have e0 : E 0 = ε^2/2 := by rw [same,PeriodicIVP.flow.initial,PeriodicIVP.flow.initial]; exact start ε
+  have e0 : E 0 = ε^2/2 := by
+    rw [same,PeriodicIVP.flow.initial,PeriodicIVP.flow.initial]
+    exact initial_disturbance 20 ε
   let L := fun r : ℝ => 10 * (1 - exp (-4*r))
   have deriv (r : ℝ) : HasDerivAt (fun s => exp (-L s))
       (exp (-L r) * (-(40 * exp (-4*r)))) r := by

@@ -1,7 +1,7 @@
 # Does the new wave have to carry the news?
 
 Run `python3 -B examples/relay.py` with the standard library. Use the
-launch in §§1.19.46–49. At wavevectors $(0,1)$ and $(2,1)$ place
+launch in §§1.19.50–53. At wavevectors $(0,1)$ and $(2,1)$ place
 the horizontal velocities $(1,0)$ and $b(-1,2)$. Give the vertical
 velocity coefficients $\alpha,i\alpha$ at $(1,0),(1,1)$ and add all
 conjugate partners. Let $b=i$. Start the horizontal wave at $A=(2,0)$
@@ -81,7 +81,7 @@ of dates both changes stay negative at every step. Across the second
 both stay positive. The measured component of the wave increases at
 every step from the first date to the last.
 
-The script also runs the two real-seed controls from §1.19.49.
+The script also runs the two real-seed controls from §1.19.53.
 For $b=15i$ the prediction is $\Delta=D_1(t;15)-D_i(t;15)$.
 At any exact meeting of those controls at a value $C$, both
 individual changes would equal $C$. The [formula for arbitrary
@@ -136,7 +136,7 @@ via $p$ at $0.19950$, and the first positive $\Delta'$ at $0.21250$
 within that interval. The five runs agree on the order. These are
 sample times in a numerical experiment.
 
-[Section 1.19.50](../APulso/RelayBalanceLaw.lean) gives a separate
+[Section 1.19.54](../APulso/RelayBalanceLaw.lean) gives a separate
 exact test. It starts with $A$ occupied and varies the vertical
 input at $p+A=(3,-1)$. This fixes the whole horizontal motion while
 allowing either sign for the initial rate of the comparison.

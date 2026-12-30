@@ -6,7 +6,10 @@ The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the proofs about switching off a force, §2 for the
 [Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool,
 or §3 for practical verification and replication. The sources
-are in §4.
+are in §4. Toromi supplies the external theory used in §1.
+Sections 4.1–6 give precedents, comparisons and credits for the
+experiments. The [finite-support consequence](../docs/finite-silence.md)
+uses an additional classification and stands separately.
 
 The abstract sets the target for the paper. The current proofs give
 conditions for continuation and necessary conditions for a finite
@@ -99,7 +102,9 @@ the best single marker when we know a bound on that number.
 fluid after a kick. Read §§1.11.4–5 together for the first transfer
 out and back. §§1.11.6–7 give a comparison at **every** positive
 time, even after the rows that carried the response might have
-disappeared. §§1.11.8–11 show that the original wave can exceed
+disappeared. Section 1.11.9 shows why beating the recording
+can still leave us below the initial amplitude. The larger shear
+of §§1.11.9–11 shows that the original wave can exceed
 its opening amplitude with no further input. In `APulso.Trip`,
 `live_vs_recorded` compares the two experiments and `amplification`
 gives the finite gain. Neither theorem truncates the dynamics.
@@ -174,43 +179,47 @@ obstruction at launch read §§1.19.4–6. For the obstruction at late
 dates follow the term with a fixed sign in §1.19.10. Then compare
 the two things we may hold fixed in §§1.19.12–13. The three-row calculation
 in §§1.19.15–17 tests which readings a single launch can supply.
-§§1.19.18–20 follow the products into the future. In §§1.19.21–26,
+§§1.19.18–20 follow the products into the future. In §§1.19.21–30,
 try to distinguish a unit centre from an empty centre. Why should
-one such test say anything about the other rows? The separate
+one such test say anything about the other rows? Cover one block
+of a real Gram matrix in §1.19.25. Section 1.19.27 gives a linear
+reading with exact recovery. On bounded lists its square-root
+error bound is sharp. We choose that reading. The successive
+derivatives in §1.19.29 must be tested separately. The
 [nine-row](../examples/nine_rows.md) and
 [eleven-row](../examples/eleven_rows.md) calculations test particular
 observation counts outside the kernel.
 
-In §§1.19.27–32 hold the entire record fixed. How many different
+In §§1.19.31–36 hold the entire record fixed. How many different
 tables could have produced it? The [width-five calculation](../examples/one_record.md)
 finds at most two for 37 readings. It explains where the four
-lists in §1.19.30 come from. The modular calculations and the lifting
+lists in §1.19.34 come from. The modular calculations and the lifting
 argument that supplies the permutations are outside Lean. The kernel
 checks what follows from the specified inputs. At 31 readings
 [three tables](../examples/three_at_31.py) can still agree.
 
-In §§1.19.33–38 keep the disagreements between launches. What can
+In §§1.19.37–42 keep the disagreements between launches. What can
 be recovered with the common record in hand? What if we lose it?
 Try [two triples](../examples/placements.py) which keep the same
 comparisons even while one loses its empty centre. The width-five
 rank tests and numerical instances are in [one record](../examples/one_record.md).
 The general implications and the comparison at all dates are in Lean.
 
-In §§1.19.39–41 give every launch the same velocity increment.
+In §§1.19.43–45 give every launch the same velocity increment.
 [One kick](../examples/one_record.md#one-velocity-increment-for-everyone)
 distinguishes preserving each label's own readings from requiring
-one record across every label. In §§1.19.42–44 change the phase of
+one record across every label. In §§1.19.46–48 change the phase of
 a second horizontal wave. A common kick can change the individual
 readings while leaving all comparisons fixed forever, or change
 the comparisons immediately. Both horizontal waves evolve.
 
-In §§1.19.45–49 start the revealing wave at zero. The motion
+In §§1.19.49–53 start the revealing wave at zero. The motion
 creates it. Which part of the change in a comparison can be traced
 to that wave? At a later date two readings of one horizontal motion
 decide whether the change is still visible. [Two ways of removing
 the wave](../examples/relay.md) test the limits of the calculation.
 
-In §1.19.50 the wave starts present. What does knowing its whole
+In §1.19.54 the wave starts present. What does knowing its whole
 future tell us about the rate at which two readings draw apart?
 Keep the wave and reverse the sign of one vertical input.
 
@@ -348,7 +357,9 @@ Section 1.29.8 counts the missing reflections at any represented
 rate. Try the exception in §1.29.9. On the five sheets in
 §1.29.11 compare a single disc with five copies at one fifth
 amplitude. Their averages agree throughout the smooth past
-of §1.29.16. Equation (29) gives the missing term exactly.
+of §1.29.17. Equation (29) gives the missing term exactly.
+For the converse in §1.29.13 try the unit ball. The first
+derivative of a two-wave coast already exposes its mixed term.
 
 In §1.30.1 fix an output. Which inputs can a translation
 distinguish while leaving that output alone? Section 1.30.2
@@ -644,6 +655,11 @@ In [`Water.Station`](../examples/Water/Station.lean), `saved` starts
 at the contact reading, `surface` takes local column time and `coast`
 takes seconds. The station uses $(m,s)$ in m/s. Multiply both by
 depth before giving them to `Water.local_coast`.
+
+In [`Water.Fifth`](../examples/Water/Fifth.lean) take $a=1/2$, $b=-1$
+and $q=3/17$. Theorems `equal_initial` and `coast` give the equal
+averages, equal energy and subsequent evolution. The comparison
+of the two surface signs in §2.3 is by hand.
 The spill and the motion of the hoop are measurements in Freeboard.
 In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
 Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)
@@ -703,6 +719,11 @@ missing glyphs, overfull boxes and unresolved references. Rebuilding
 at fixed tool and font versions should leave
 `git diff -- paper/A-PULSO.pdf` empty.
 
+Run `python3 -B examples/triads.py` from the root for the
+[two transfer assignments](../docs/transfer-conventions.md) and
+the finite example beside §1.28.10. The [script](../examples/triads.py)
+uses only the standard library.
+
 ## Read the formal statements
 
 With the [project toolchain](../lean-toolchain) installed, run these
@@ -727,12 +748,12 @@ checks those two modules against their imports.
 The client checks access to the declarations. Comparing the mathematical
 claims with their formal statements still requires reading both.
 
-The guide shortens the names in a few families. In §§1.19.18–41
+The guide shortens the names in a few families. In §§1.19.18–45
 look up `Products.history` under
 `APulso.Interference.Cosine.Profile.Products.history`. For the
 three different relay constructions start at `APulso.Relay.wave_law`
 in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
-`APulso.Crosswind.Relay.launch` in §1.19.46.
+`APulso.Crosswind.Relay.launch` in §1.19.50.
 
 | Proof steps | Where to begin | What to check |
 | --- | --- | --- |
@@ -769,7 +790,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.11.1–3 The two experiments | [Planar coasts](../APulso/PlanarCoast.lean), [parity](../APulso/TripSplit.lean), [playback](../APulso/TripExperiment.lean) | `Planar.global` covers every planar datum. `Trip.split` sorts the nonlinear interaction. `recorded_parts` and `receiving_equation` specify exactly what is held fixed. |
 | §1.11.4–5 The first return | [Rows](../APulso/TripModes.lean), [differentiation](../APulso/TripDerivative.lean), [return](../APulso/TripReturn.lean) | `outgoing_rate` gives both signed coefficients after projection. `returning_rate` isolates the contribution of the odd rows. `early_return` detects it while the original amplitude is below its starting size. |
 | §1.11.6–7 Strict comparison | [Spectrum](../APulso/TripSpectrum.lean), [dissipation](../APulso/TripBalance.lean), [phase](../APulso/TripPhase.lean), [comparison](../APulso/TripComparison.lean) | `weighted_strict` requires only one occupied higher row at one time. `kick_real` and `signed` convert a quadratic estimate to a signed comparison. |
-| §1.11.8–9 Energy of the change | [Transfer](../APulso/TripTransfer.lean), [shear load](../APulso/TripLoad.lean), [work](../APulso/TripWork.lean) | `a_transfer` and `b_transfer` retain the full quadratic remainder. `work_rate` uses `shear_load` to bound the rate of change of the squared distance from the unedited shear. |
+| §1.11.8–9 Energy of the change | [Transfer](../APulso/TripTransfer.lean), [shear load](../APulso/TripLoad.lean), [work](../APulso/TripWork.lean), [small shear](../APulso/TripSmall.lean) | `a_transfer` and `b_transfer` retain the full quadratic remainder. `disturbance_bound` integrates `disturbance_rate`, which keeps the dissipation from `damped_work_rate`. For a nonzero kick and a shear of magnitude in $(0,1]$, `weak_shear` gives both strict inequalities at every positive date. |
 | §1.11.10–11 A finite gain | [Errors](../APulso/TripError.lean), [comparison](../APulso/TripGain.lean), [conclusion](../APulso/TripBounds.lean) | `gain_rates` supplies both inequalities to `gain`. `amplification` applies to either direction of the kick. |
 | §1.12.1–2 One direction and all stopping times | [Translation](../APulso/FrameSpatial.lean), [one row](../APulso/Quadratic.lean), [summation](../APulso/FrameTail.lean), [primitive](../APulso/FrameInput.lean) | `Frame.exists_direction` avoids every resonance. `Frame.input_small` controls every prefix up to the chosen cut. |
 | §1.12.3–4 Correct the path and restore the discount | [Residual](../APulso/Impulse.lean), [discount](../APulso/ImpulseDiscount.lean), [endpoint](../APulso/ImpulseValue.lean), [window](../APulso/FrameWindow.lean) | `Arc.impulse_test_value` applies to any small primitive. `Frame.test_window` uses it for a translated force. |
@@ -812,31 +833,35 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §§1.19.21–22 Empty and occupied | [Mix two launches](../APulso/AbsentProduct.lean) | `Products.centre_bound_iff` keeps the same constant for the whole table. For equal readings only, compare `Products.zero_iff_square` and `Products.test_profiles`. |
 | §1.19.23 The other three components | [Table test](../APulso/UnitDifference.lean) | `Products.centre_ambiguity_iff` tests the centre. `Products.directions_iff` includes limit directions and tests stability of the entire table. |
 | §1.19.24 Four rows | [Reconstruct the difference](../APulso/FourProductRows.lean) | `Products.kept_unique` requires an invertible principal block. `Products.kept_count` counts the retained entries. |
-| §1.19.25 A lower bound | [The two outer rows](../APulso/OuterPair.lean) | `Products.delayed_difference` constructs a failure below $5m$. `Products.necessary` applies the bound to any positive launch width. |
-| §1.19.26 The next difference | [A continuous change of launches](../APulso/NextReading.lean) | `Products.no_crossing` lets the common readings change. Compare the tests in `Products.decides_next_iff` and `Products.stable_next_iff`. |
-| §§1.19.27–28 One record | [Centre square](../APulso/CentreReading.lean) · [Three launch tables](../APulso/ThreeTables.lean) · [Two alternatives](../APulso/OneRecord.lean) | `Products.at_most_two` takes three tests on invisible differences. With both alternatives present, `Products.fixed_difference` fixes the signed next difference. |
-| §1.19.29 Lines and cycles | [Minor on a line](../APulso/MinorLine.lean) · [Prime cycle](../APulso/CycleLines.lean) · [Equal classes](../APulso/EqualClasses.lean) · [Incidence test](../APulso/RecordLines.lean) | `Incidence.no_shared_line` can use permutations of a larger set. Apply `Products.no_three_of_embedding` to the real directions. |
-| §1.19.30 The orbit | [Cycle lengths](../APulso/OrbitSizes.lean) · [Counting with eigenvectors](../APulso/OneOrbit.lean) | `Incidence.orbit_mask` checks the integer calculation on the four lists. `Incidence.orbit_spans` requires the orbit sizes to pass those tests. |
-| §1.19.31 Extra measurements | [Exact failure and a stability test](../APulso/ExtraReading.lean) | `Products.bad_extra_iff` needs an actual pair. `Products.stable_of_slice` tests the full real slice. |
-| §1.19.32 Ratios | [One coordinate](../APulso/OneCoordinate.lean) · [Orbit tests](../APulso/OrbitTests.lean) | `Incidence.ratio_injective` uses the permitted sizes of a class containing the cycle. `Products.same_direction_of_ratio` compares two pairs of launches. |
-| §1.19.33 A pair on a fixed record | [Pair placement](../APulso/PairPlacement.lean) · [Complex test](../APulso/ComplexFour.lean) | Apply `Products.pair_placement` with `h.real` and `h.unique` from the complex four-minor test `h`. |
-| §1.19.34 Recognize a launch | [Table test](../APulso/LineRecord.lean) | `Products.launchTable_iff` includes the implications of a zero for the remaining columns. |
-| §1.19.35 Straight segments | [Rank](../APulso/LineRank.lean) · [Build a family](../APulso/LineFamily.lean) · [Keep a record](../APulso/LineRecord.lean) | `Products.straight_iff` permits any record. `Products.segment_on_record` keeps the given one. |
-| §1.19.36 A common launch | [Formula](../APulso/SharedCorner.lean) · [Test](../APulso/CornerTest.lean) | `Products.common_iff` tests the three candidates. `Products.no_reverse` rules out reversing all three comparisons. |
-| §1.19.37 Change the three tables | [Plane](../APulso/TriangleShift.lean) | `Products.Triangle.exists_rival_iff` gives the strict side test. `Products.Triangle.Rival.lift` retains arbitrary imaginary lists. |
-| §1.19.38 Compare at every date | [Exchange](../APulso/TriangleShift.lean) · [Two dates](../APulso/ProductHistory.lean) | `Products.Triangle.exchange_gram` adds a common table. `Products.history_difference` and `Products.contact_difference` propagate equality of differences. |
-| §1.19.39 One velocity increment | [Kick](../APulso/CommonKick.lean) · [Fields](../APulso/KickWitness.lean) | `Products.commonKick_iff` and `Products.cross_iff_residual` test the table differences. `Products.KickFamily.same_increment` recovers equality of field increments. [`Products.compareOn_iff`](../APulso/KickWindow.lean) tests on an initial interval under `Separates`. |
-| §1.19.40 All later comparisons | [Family](../APulso/KickFamily.lean) · [Coasts](../APulso/KickWitness.lean) | `Products.KickFamily.coast_witness` starts with failure of `DecidesCentre` and supplies two families of actual coasts. |
-| §1.19.41 One record for everyone | [Three parameters](../APulso/KickRank.lean) · [All fronts](../APulso/SharedKick.lean) | `Products.shared_kick` gives a nonzero table killed by the readings with all three-row minors zero. |
-| §1.19.42 A second horizontal wave | [Global coasts](../APulso/CrosswindGlobal.lean) · [Addition](../APulso/CrosswindSum.lean) · [Ordered work](../APulso/CrosswindWork.lean) | `Crosswind.comparison` identifies the measured difference in ordered contributions. |
-| §1.19.43 Initial rates | [Launch](../APulso/CrosswindLaunch.lean) · [Derivatives](../APulso/CrosswindRate.lean) | `Crosswind.opening` and `Crosswind.separates` give the initial rate and interval of separation. `Crosswind.generated` follows the new horizontal row. |
-| §1.19.44 All later dates | [Reflection](../APulso/FourierFlip.lean) · [Two axes](../APulso/CrosswindAxes.lean) · [Comparison](../APulso/CrosswindComparison.lean) | `Crosswind.split_effect` cancels the mixed terms. `Crosswind.private_iff` gives the exact phase test for this family. |
-| §1.19.45 Privacy at a date | [Planar families](../APulso/PlanarFamily.lean) | `Crosswind.Family.work_iff` reduces privacy to the sum of two products in the live motion. |
-| §1.19.46 Leave a wave out | [Launch](../APulso/RelayLaunch.lean) · [Rates](../APulso/RelayRates.lean) · [Family](../APulso/RelayFamily.lean) | In `Crosswind.Relay`, `same_kick` identifies the velocity increment. `vacant` and `born` give the horizontal row's value and initial rate. |
-| §1.19.47 Account for the recipient | [Finite sums](../APulso/LaunchAcceleration.lean) · [Product](../APulso/MarkedRate.lean) · [Calculation](../APulso/RelayAcceleration.lean) | `Trip.acceleration_right` uses finite support at launch. `Crosswind.Relay.isolate` identifies the surviving input in the second derivative. |
-| §1.19.48 Read the sign | [Right derivative](../APulso/OpeningSign.lean) · [Comparison](../APulso/RelayComparison.lean) · [Signal](../APulso/RelaySignal.lean) | In `Crosswind.Relay`, `visible_sign` holds on a short interval. `same_privacy` compares two all-time conditions. `active_hidden` supplies the common nonzero change. |
-| §1.19.49 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. At equality, `kick_at_meeting` tests any shared increment. Compare `phase_law` with `signal_law` to see what depends on the date. |
-| §1.19.50 Two independent rates | [Launch](../APulso/RelayBalance.lean) · [Inputs](../APulso/RelayBalanceRates.lean) · [Rates](../APulso/RelayBalanceLaw.lean) | In `Crosswind.Balance`, `common` fixes the horizontal motion. `carried` isolates the vertical input and `prescribe` gives both initial rates. |
+| §1.19.25 The missing square | [Completion](../APulso/ProductCompletion.lean) | `Products.completion_inertia_iff` tests for a symmetric completion with at most two eigenvalues of each sign. `no_extra_rank_iff` gives the case $s=0$. The elimination for $s>0$ is by hand. |
+| §1.19.26 A missing limit | [Limit directions](../APulso/ProductLimit.lean) | `Products.approaching_unit`, `limit_unattainable` and `limit_direction` give the example at width two. The characterization of the full closure is by hand. |
+| §1.19.27 A chosen reading | [Reading](../APulso/ProductLimit.lean) · [Scaling](../APulso/ProductScale.lean) | `Products.omitLimit_exact` gives uniqueness. On bounded lists `omitLimit_holder` and `omitLimit_sharp` give the optimal exponent for this map. |
+| §1.19.28 Counting parameters | [Four rows](../APulso/ProductChart.lean) | `Products.chart_iff` covers the symmetric-front tables of rank at most four. `chart_count` gives $8m-2$ parameters even when the principal block is singular. |
+| §1.19.29 A lower bound | [The two outer rows](../APulso/OuterPair.lean) | `Products.delayed_difference` constructs a failure below $5m$. `Products.necessary` applies the bound to any positive launch width. The example of rank at most three for the first $4m$ readings is by hand. |
+| §1.19.30 The next difference | [A continuous change of launches](../APulso/NextReading.lean) | `Products.no_crossing` lets the common readings change. Compare the tests in `Products.decides_next_iff` and `Products.stable_next_iff`. |
+| §§1.19.31–32 One record | [Centre square](../APulso/CentreReading.lean) · [Three launch tables](../APulso/ThreeTables.lean) · [Two alternatives](../APulso/OneRecord.lean) | `Products.at_most_two` takes three tests on invisible differences. With both alternatives present, `Products.fixed_difference` fixes the signed next difference. |
+| §1.19.33 Lines and cycles | [Minor on a line](../APulso/MinorLine.lean) · [Prime cycle](../APulso/CycleLines.lean) · [Equal classes](../APulso/EqualClasses.lean) · [Incidence test](../APulso/RecordLines.lean) | `Incidence.no_shared_line` can use permutations of a larger set. Apply `Products.no_three_of_embedding` to the real directions. |
+| §1.19.34 The orbit | [Cycle lengths](../APulso/OrbitSizes.lean) · [Counting with eigenvectors](../APulso/OneOrbit.lean) | `Incidence.orbit_mask` checks the integer calculation on the four lists. `Incidence.orbit_spans` requires the orbit sizes to pass those tests. |
+| §1.19.35 Extra measurements | [Exact failure and a stability test](../APulso/ExtraReading.lean) | `Products.bad_extra_iff` needs an actual pair. `Products.stable_of_slice` tests the full real slice. |
+| §1.19.36 Ratios | [One coordinate](../APulso/OneCoordinate.lean) · [Orbit tests](../APulso/OrbitTests.lean) | `Incidence.ratio_injective` uses the permitted sizes of a class containing the cycle. `Products.same_direction_of_ratio` compares two pairs of launches. |
+| §1.19.37 A pair on a fixed record | [Pair placement](../APulso/PairPlacement.lean) · [Complex test](../APulso/ComplexFour.lean) | Apply `Products.pair_placement` with `h.real` and `h.unique` from the complex four-minor test `h`. |
+| §1.19.38 Recognize a launch | [Table test](../APulso/LineRecord.lean) | `Products.launchTable_iff` includes the implications of a zero for the remaining columns. |
+| §1.19.39 Straight segments | [Rank](../APulso/LineRank.lean) · [Build a family](../APulso/LineFamily.lean) · [Keep a record](../APulso/LineRecord.lean) | `Products.straight_iff` permits any record. `Products.segment_on_record` keeps the given one. |
+| §1.19.40 A common launch | [Formula](../APulso/SharedCorner.lean) · [Test](../APulso/CornerTest.lean) | `Products.common_iff` tests the three candidates. `Products.no_reverse` rules out reversing all three comparisons. |
+| §1.19.41 Change the three tables | [Plane](../APulso/TriangleShift.lean) | `Products.Triangle.exists_rival_iff` gives the strict side test. `Products.Triangle.Rival.lift` retains arbitrary imaginary lists. |
+| §1.19.42 Compare at every date | [Exchange](../APulso/TriangleShift.lean) · [Two dates](../APulso/ProductHistory.lean) | `Products.Triangle.exchange_gram` adds a common table. `Products.history_difference` and `Products.contact_difference` propagate equality of differences. |
+| §1.19.43 One velocity increment | [Kick](../APulso/CommonKick.lean) · [Fields](../APulso/KickWitness.lean) | `Products.commonKick_iff` and `Products.cross_iff_residual` test the table differences. `Products.KickFamily.same_increment` recovers equality of field increments. [`Products.compareOn_iff`](../APulso/KickWindow.lean) tests on an initial interval under `Separates`. |
+| §1.19.44 All later comparisons | [Family](../APulso/KickFamily.lean) · [Coasts](../APulso/KickWitness.lean) | `Products.KickFamily.coast_witness` starts with failure of `DecidesCentre` and supplies two families of actual coasts. |
+| §1.19.45 One record for everyone | [Three parameters](../APulso/KickRank.lean) · [All fronts](../APulso/SharedKick.lean) | `Products.shared_kick` gives a nonzero table killed by the readings with all three-row minors zero. |
+| §1.19.46 A second horizontal wave | [Global coasts](../APulso/CrosswindGlobal.lean) · [Addition](../APulso/CrosswindSum.lean) · [Ordered work](../APulso/CrosswindWork.lean) | `Crosswind.comparison` identifies the measured difference in ordered contributions. |
+| §1.19.47 Initial rates | [Launch](../APulso/CrosswindLaunch.lean) · [Derivatives](../APulso/CrosswindRate.lean) | `Crosswind.opening` and `Crosswind.separates` give the initial rate and interval of separation. `Crosswind.generated` follows the new horizontal row. |
+| §1.19.48 All later dates | [Reflection](../APulso/FourierFlip.lean) · [Two axes](../APulso/CrosswindAxes.lean) · [Comparison](../APulso/CrosswindComparison.lean) | `Crosswind.split_effect` cancels the mixed terms. `Crosswind.private_iff` gives the exact phase test for this family. |
+| §1.19.49 Privacy at a date | [Planar families](../APulso/PlanarFamily.lean) | `Crosswind.Family.work_iff` reduces privacy to the sum of two products in the live motion. |
+| §1.19.50 Leave a wave out | [Launch](../APulso/RelayLaunch.lean) · [Rates](../APulso/RelayRates.lean) · [Family](../APulso/RelayFamily.lean) | In `Crosswind.Relay`, `same_kick` identifies the velocity increment. `vacant` and `born` give the horizontal row's value and initial rate. |
+| §1.19.51 Account for the recipient | [Finite sums](../APulso/LaunchAcceleration.lean) · [Product](../APulso/MarkedRate.lean) · [Calculation](../APulso/RelayAcceleration.lean) | `Trip.acceleration_right` uses finite support at launch. `Crosswind.Relay.isolate` identifies the surviving input in the second derivative. |
+| §1.19.52 Read the sign | [Right derivative](../APulso/OpeningSign.lean) · [Comparison](../APulso/RelayComparison.lean) · [Signal](../APulso/RelaySignal.lean) | In `Crosswind.Relay`, `visible_sign` holds on a short interval. `same_privacy` compares two all-time conditions. `active_hidden` supplies the common nonzero change. |
+| §1.19.53 Two axis readings | [Scaling](../APulso/RelayAxes.lean) · [Translation](../APulso/RelayTranslation.lean) · [Phase](../APulso/RelayPhase.lean) | `Crosswind.Relay.private_at` gives the test at each date. At equality, `kick_at_meeting` tests any shared increment. Compare `phase_law` with `signal_law` to see what depends on the date. |
+| §1.19.54 Two independent rates | [Launch](../APulso/RelayBalance.lean) · [Inputs](../APulso/RelayBalanceRates.lean) · [Rates](../APulso/RelayBalanceLaw.lean) | In `Crosswind.Balance`, `common` fixes the horizontal motion. `carried` isolates the vertical input and `prescribe` gives both initial rates. |
 | §1.20.1–5 Work and deletion | [Middle row](../APulso/MiddleSign.lean) · [Deletion](../APulso/ProductionRemoval.lean) · [Sum](../APulso/Redistribution.lean) · [Separated readings](../APulso/SeparateRows.lean) | Each deletion starts with the whole state. Counting signed keys gives six times production. |
 | §1.20.6–10 Earlier growth | [Selecting dates](../APulso/WorkIntervals.lean) · [Growth](../APulso/RedistributionHistory.lean) · [Small work](../APulso/QuietWork.lean) · [Shear](../APulso/WindWork.lean) | Compare the two clauses of `QuietAfterGrowth` with `wind_history` and `wind_signs`. |
 | §1.20.11–15 A disc at any interior date | [Real bounds](../APulso/TimeCoast.lean) · [Ray](../APulso/TimeContinuationHeat.lean) · [Majorant](../APulso/TimeMajorant.lean) · [Iteration](../APulso/TimeContinuation.lean) · [Restart](../APulso/TimeEquation.lean) | The real trajectory is compared directly to the iterates on a diameter. The next disc may be smaller. |
@@ -879,7 +904,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.29.4–7 Missing reflections | [Signs](../APulso/SignMoments.lean) | Lean checks the two signs in every tail under the moment hypotheses. The dilation and simultaneous conclusions for the motion are in the text. |
 | §1.29.8–10 Rates and signs | [Traces](../APulso/MirrorTrace.lean) · [Mixed moments](../APulso/SignMoments.lean) | Lean checks the trace recurrence, its denominator, the count by exits and polynomial reweighting. The smooth exceptional profile is constructed by hand. |
 | §1.29.11–12 Averaging | [Five sheets](../APulso/MirrorAddress.lean) · [Retained rows](../APulso/SheetReturn.lean) | Lean checks the rate-three enumeration and the exact equation on retained rows. |
-| §1.29.13–16 Actual coasts | [Six contributions](../APulso/CoverCubic.lean) | Lean checks the finite classification at low rates, their coefficients and positivity under the sample bounds. The expansions, estimates, smooth pasts and conclusion on the actual coasts are hand proofs. |
+| §1.29.13 Which rows to keep | [Converse](../APulso/SheetConverse.lean) | `SheetConverse.classification` gives the subgroup and single-line cases for symmetric selections containing zero. `residual_iff`, `at_rate_iff` and `coast_iff` test the sum, all rates and the initial right derivative of every coast. |
+| §1.29.14–17 Actual coasts | [Six contributions](../APulso/CoverCubic.lean) | Lean checks the finite classification at low rates, their coefficients and positivity under the sample bounds. The expansions, estimates, smooth pasts and conclusion on the actual coasts are hand proofs. |
 | §1.30.1–2 Cyclic averages | [Translations](../APulso/CyclicSheets.lean) · [Parallel rows](../APulso/ParallelRows.lean) · [Comparison](../APulso/CyclicCoast.lean) · [Projected coasts](../APulso/ProjectedCoast.lean) | Lean proves separation of actual coasts starting with a nonzero rate group. The general descent in §1.26.8, the converse and the translation using a Bézout vector are by hand. |
 | §1.30.3–4 Counting labels | [One line](../APulso/ReturnLine.lean) · [Several lines](../APulso/ReturnQuota.lean) · [Joint estimate](../APulso/ReturnMass.lean) | Lean checks (31) on finite sets and the joint bound on the full ordered charges, counting the two signs separately. |
 | §1.30.5–9 Discounting the cost | [Output mass](../APulso/OutputMass.lean) · [Integral comparison](../APulso/OutputGauge.lean) | Lean checks the scalar comparison given (33) and the integral estimate after deletion. The derivation of (33), the cutoff and the simultaneous conclusions for the forced motion are hand proofs. |
@@ -929,7 +955,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.40.5 Changing lines | [Two counts](../APulso/LineCover.lean) · [Large steps](../APulso/LineCount.lean) | `LineCover.obstruction` shows why (110) pays for the full step. |
 | §1.40.6–7 Substituting the trace | [Uniform selection](../APulso/LineOutput.lean) · [Half the gap](../APulso/LineDefect.lean) | `LineDefect.orders` controls even the sum of absolute differences in (112). |
 | §1.40.8–9 Signed orders | [Comparable inputs](../APulso/LineMatch.lean) · [Two cuts](../APulso/LineSignal.lean) · [Common band](../APulso/LineCrowd.lean) · [Application](../APulso/LineDemand.lean) | `LineDemand.Supply.remains` allows any deletion satisfying (108). |
-| §1.40.10–12 Consecutive links | [Both orders](../APulso/LineLink.lean) · [Sine ratios](../APulso/LineSine.lean) · [Paths](../APulso/LinePath.lean) | `LinePath.path` takes the finite list in (115) as input. |
+| §1.40.10–12 Consecutive links | [Both orders](../APulso/LineLink.lean) · [Sine ratios](../APulso/LineSine.lean) · [Paths](../APulso/LinePath.lean) | `LinePath.path` takes the finite list in (115) as input. The sharpness example using separate states is by hand. |
 | §1.40.13–14 Threshold | [Marking](../APulso/LineRun.lean) · [Actual motion](../APulso/LineEnds.lean) | `LinePath.runs` gives the signed bound on the marked ends. `consecutive` locates them by band and line. |
 | §1.40.15–16 Both signs | [Loss](../APulso/LineLoss.lean) · [Order of limits](../APulso/LineDrop.lean) · [Opposite signs](../APulso/LineSigns.lean) | `LineWork.drop` permits any integrable allowance in (119). |
 | §1.40.17–18 Supplying the rows | [Output count](../APulso/LineWork.lean) · [Input lines](../APulso/LineFeeding.lean) · [Simultaneous selections](../APulso/LineBoth.lean) · [Deletion](../APulso/LineKeep.lean) | `LineWork.both` gives (123) on both signs at one date. The bands need not agree. |
@@ -947,8 +973,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
 | §1.42.1–2 Two vacancies | [One suit](../APulso/Ace.lean) · [Run scanner](../site/ace/deck.js) | `Ace.one_hole` uses the whole suit. `Ace.vacancies` removes an ordinary card. `Ace.both` locates the six allowed holes. |
 | §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Absolute sums](../APulso/CutShort.lean) | Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
-| §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). `extra_peak_bound` adds the extra score to both lines. |
-| §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) | `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
+| §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) · [Both scores](../APulso/CutScoreCompare.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). `extra_peak_bound` adds the extra score to both lines. |
+| §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) · [Fixed start](../APulso/CutScoreCompare.lean) | `CutFlow.extra_peak_rate` compares both scores with $(V+D)/2$ at a fixed start. `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
 | §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_small` applies the bound on one closed prefix. |
 | §1.42.12–13 The next date | [One step](../APulso/CutHalf.lean) · [Criteria](../APulso/CutThree.lean) | Compare `CutFlow.short_step`, `CutFlow.midpoint_test` and `CutFlow.drop_test`. |
 | §1.42.14–15 Remove rows | [Finite approximation](../APulso/CutPeakTail.lean) · [Band bound](../APulso/CutPeakCount.lean) · [Quantifiers](../APulso/CutWitness.lean) | `CutFlow.missed_witness_scale` gives (154) for all later attained dates. |

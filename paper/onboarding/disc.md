@@ -10,7 +10,7 @@ $p\in\mathbb Z^3$. The squared norm $\|u\|_j^2$ is the sum of
 $|k|^{2j}|u_k|^2$. You may use the product estimate on this page,
 continuity in $\|\cdot\|_3$ and $\sum_{k\ne0}|k|^{-4}<\infty$.
 
-[Read page 224](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=224)
+[Read page 228](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=228)
 
 ### A bound at each date
 
@@ -22,7 +22,7 @@ where the argument for the coast gets the extra information.
 
 ## §1.20.12
 
-[Read page 225](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=225)
+[Read page 229](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=229)
 
 ### Slide the ray to the imaginary axis
 
@@ -43,7 +43,7 @@ the quadratic input is bounded by $|k|D_k$ along the ray. The
 starting point $0$ lies on the boundary. On the real diameter
 the given coast solves the same integral equation.
 
-[Read page 225](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=225)
+[Read page 229](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=229)
 
 ### Spend more on each iteration
 
@@ -54,7 +54,7 @@ being iterated.
 
 ## §1.20.14
 
-[Read page 226](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=226)
+[Read page 230](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=230)
 
 ### A primitive on the open disc
 
@@ -65,7 +65,7 @@ would require more than existence of the primitive?
 
 ## §1.20.15
 
-[Read page 226](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=226)
+[Read page 230](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=230)
 
 ### Find the actual coast
 

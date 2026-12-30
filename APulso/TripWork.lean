@@ -98,13 +98,14 @@ private def pair {u v : ℝ → Coeffs} {U V : ℝ → Hilbert} {t : ℝ}
   exact_equation k := by rw [add_sub_cancel]; exact s.equation k
   reference_equation k := by rw [show (0 : Hilbert) k = 0 from rfl,add_zero]; exact r.equation k
 
-theorem work_rate (x y : State) {t H : ℝ} (ht : 0 ≤ t)
+/-- Keep the dissipation of at least one unit per nonzero wave. -/
+theorem damped_work_rate (x y : State) {t H : ℝ} (ht : 0 ≤ t)
     (lx : before (PeriodicIVP.flow.limit x) t) (ly : before (PeriodicIVP.flow.limit y) t)
     (hy : PeriodicIVP.flow.value y t = Wave.cosine shear H) :
     let U := fun r => hilbert3 (PeriodicIVP.flow.value x r)
     let V := fun r => hilbert3 (PeriodicIVP.flow.value y r)
     let E := fun r => ‖unweight (U r - V r)‖^2
-    ∃ D, HasDerivWithinAt E D (Ici t) t ∧ D ≤ 2*|H| * E t := by
+    ∃ D, HasDerivWithinAt E D (Ici t) t ∧ D ≤ (-2 + 2*|H|) * E t := by
   intro U V E
   let p := pair (PeriodicIVP.flow.equation x t ht lx) (PeriodicIVP.flow.equation y t ht ly)
   let v := PeriodicIVP.flow.value y t
@@ -132,7 +133,20 @@ theorem work_rate (x y : State) {t H : ℝ} (ht : 0 ≤ t)
     simpa only [one_smul,show p.residual = 0 from rfl,sub_zero] using q.equation
   rw [eq,same]
   simp only [map_add,inner_add_right,Complex.add_re,self,add_zero]
-  linarith only [heat,cancel,cost,sq_nonneg ‖unweight (U t - V t)‖]
+  change (inner ℂ (unweight (U t - V t)) (unweight q.lap)).re ≤ -E t at heat
+  rw [same] at heat
+  linarith only [heat,cancel,cost]
+
+theorem work_rate (x y : State) {t H : ℝ} (ht : 0 ≤ t)
+    (lx : before (PeriodicIVP.flow.limit x) t) (ly : before (PeriodicIVP.flow.limit y) t)
+    (hy : PeriodicIVP.flow.value y t = Wave.cosine shear H) :
+    let U := fun r => hilbert3 (PeriodicIVP.flow.value x r)
+    let V := fun r => hilbert3 (PeriodicIVP.flow.value y r)
+    let E := fun r => ‖unweight (U r - V r)‖^2
+    ∃ D, HasDerivWithinAt E D (Ici t) t ∧ D ≤ 2*|H| * E t := by
+  obtain ⟨D,der,bound⟩ := damped_work_rate x y ht lx ly hy
+  exact ⟨D,der,bound.trans (mul_le_mul_of_nonneg_right
+    (add_le_of_nonpos_left (by norm_num)) (sq_nonneg _))⟩
 
 end
 end APulso.Trip

@@ -10,7 +10,7 @@ up to launch. At some dates $s$ every zero reading $w_k(s)=0$
 persists on an open interval about $s$, possibly a different one
 for each $k$.
 
-[Read page 227](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=227)
+[Read page 231](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=231)
 
 ### How many exceptions can you avoid?
 
@@ -34,7 +34,7 @@ $4L A(Z_\delta)<6P$ on the page are available. Here $L\ge1$.
 The second bound holds for all sufficiently small positive
 $\delta$ after fixing the scales. Assume $N\ge1$.
 
-[Read page 228](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=228)
+[Read page 232](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=232)
 
 ### A list that learns the tolerance
 
