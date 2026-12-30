@@ -115,6 +115,8 @@ positive exactly for an infinite coast.
 
 §1.38 Which choices have to recur?
 
+§1.39 What can we do with a limiting velocity?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -17745,6 +17747,176 @@ separate two groups by moving one place. Can we
 renew the choice with each group carrying at least
 a fixed fraction of $\beta$, independent of the
 requested depth?
+
+### 1.39. What can we do with a limiting velocity?
+
+#### 1.39.1. Find the first missing date
+
+In §1.38.14 the interval may change every time we ask
+for another level. Suppose we could give **every row**
+its exact value at the end of the motion. Which of our
+questions would that settle?
+
+First find the end meant here. Prescribe the projected
+force $g$ continuous in $H^5$ on $[0,H]$ and the initial
+state at zero. Suppose the run misses $H$. Take
+$$
+ T=\sup\{t\in[0,H]:\text{an arc reaches }t\}.
+$$
+Zero belongs to this set. If an arc reached $T$, we
+would have $T<H$ by the miss. The local construction
+of §1.3.6 through §1.3.9 would then give another
+attained date above $T$. Hence $0<T\le H$ and the
+run misses $T$.
+
+Every $0\le t<T$ belongs to the set by restriction
+from some later member. At each such $t$ take the
+endpoint of any arc reaching it. Uniqueness (§1.3.5)
+makes these choices agree with **one** motion on
+$[0,T)$. In particular, on every closed prefix they
+agree with an arc there. Restriction also rules out
+every later endpoint, even with the force prescribed
+farther.
+
+We can now work more generally. Take $s<T$ and a
+motion $u$ on $[s,T)$ giving an arc on every closed
+prefix, with $g$ prescribed through $T$ as above.
+Say it **joins** at $T$ if an arc on $[s,T]$ agrees
+with it throughout $[s,T)$. Allow either answer.
+For the first missing date we have just proved the
+answer is no.
+
+No velocity at $T$ has entered this construction.
+The question about switching off at $T$ still
+requires attainment there.
+
+#### 1.39.2. Supply every row
+
+Use §1.25.1 with $T$ in place of $H$. Write
+$E(t)=\|u(t)\|_0^2$ and $Y(t)=\|u(t)\|_1^2$. We have
+$$
+ E(t)+\int_s^t Y\le M,\qquad s\le t<T .
+$$
+Fix $k$. In the nonlinear term the derivative costs
+$|k|$ by §1.27.6, even on pairs of very long inputs.
+Cauchy–Schwarz gives
+$$
+ |B_k(u,u)|\le |k|\sum_p |u_p|\,|u_{k-p}|
+ \le |k| E .
+$$
+The right derivative of $u_k$ therefore has length at
+most
+$$
+ C_k=|k|^2\sqrt M+|k|M+\max_{[s,T]} |g_k| .
+$$
+Apply the right derivative bound on each closed
+prefix. The row is Lipschitz with constant $C_k$ on
+the whole half-open interval. Completeness gives
+one array $a$ with
+$$
+                  |u_k(t)-a_k|\le C_k(T-t) .                 \tag{91}
+$$
+Zero mean, conjugacy and $k\cdot a_k=0$ pass to the
+limit. For any finite set $F$ of keys we have
+$\sum_{k\in F}|a_k|^2\le M$. Hence $a$ is a velocity
+in $L^2$. Call it the **trace**. Any join has
+precisely these rows at $T$.
+
+In fact $u(t)$ tends weakly to $a$ in $L^2$. Pair
+with any fixed square-summable array $w$, using the
+real part of the inner product. On $F$ use (91).
+Off $F$ the error in the pairing is at most
+$2\sqrt M\,\|w_{F^c}\|_0$. Choose $F$ first.
+
+This last instruction matters. In (91) the constants
+grow with the key. A different key at each date
+does not come with the same estimate.
+
+#### 1.39.3. What can a squared distance add?
+
+The energy balance on the prefixes gives a limit
+$$
+ E_*=\lim_{t\uparrow T}E(t)
+ = E(s)+2\int_s^T (u,g)_0-2\int_s^T Y .
+$$
+Indeed the second integral on the right is bounded
+by §1.39.2 and the first integrand is bounded by
+$\sqrt M\|g\|_0$. Values assigned at $T$ make no
+difference to the integrals. Taking finite sums as
+before gives $D=E_*-\|a\|_0^2\ge0$.
+
+For any fixed $w\in L^2$, expand the square and use
+weak convergence in the cross term. We get
+$$
+ R(w)=\lim_{t\uparrow T}\|u(t)-w\|_0^2
+                =D+\|a-w\|_0^2 .                              \tag{92}
+$$
+Every squared distance has the same addition $D$.
+Two runs agree on all these questions exactly when
+their traces and limiting energies agree. For **a
+given pair** it suffices to try their two traces.
+Indeed if these are $a,b$, equality at $a$ and $b$
+requires
+$$
+ D_a=D_b+\|a-b\|_0^2,\qquad D_b=D_a+\|a-b\|_0^2 .
+$$
+
+Put $e_F(t)=\sum_{k\notin F}|u_k(t)|^2$. Subtract
+the finite sum on $F$ from $E(t)$. We find
+$$
+ \lim_{F\uparrow}\lim_{t\uparrow T}e_F(t)=D,\qquad
+ \lim_{t\uparrow T}\lim_{F\uparrow}e_F(t)=0 ,
+$$
+where $F$ increases through finite sets. Thus strong
+$L^2$ convergence, by (92) at $a$, amounts to $D=0$.
+Equivalently, for each $\varepsilon>0$ some fixed $F$
+leaves $e_F<\varepsilon$ arbitrarily late. Indeed the
+time limit for that $F$ is $D+\sum_{k\notin F}|a_k|^2$.
+
+A join gives $D=0$. We have yet to infer a join from
+any of these unweighted comparisons.
+
+#### 1.39.4. Name the state and try to join
+
+Supply a state $b$ in the sense of §1.1.1. Here is
+an exact test for joining with endpoint $b$.
+$$
+ \begin{gathered}
+ b_k=a_k\quad\text{for every }k,\\
+ \exists K\quad\forall r<T\quad\exists t\in[s,T)
+       \quad r<t,\qquad \|u(t)\|_3\le K .                       \tag{93}
+ \end{gathered}
+$$
+A join gives the first line by (91) and a bound
+everywhere in the second by continuity on $[s,T]$.
+
+Conversely, the second line alone gives a join.
+At every date meeting that bound, §1.3.6 through
+§1.3.9 give the same positive length $\delta$ of
+local continuation, shortened if necessary to end
+at $T$. Take just **one** such date after $T-\delta$.
+Glue the new piece there. Uniqueness gives agreement
+with the old motion on every closed prefix, even
+after the chosen date. The first line now identifies
+the endpoint.
+
+Consequently on failure to join, for every fixed finite $F$,
+$$
+ \lim_{t\uparrow T}\sum_{k\notin F}|k|^6 |u_k(t)|^2
+                  =+\infty .                                  \tag{94}
+$$
+Indeed failure of the second line forces the full
+norm past each bound at **all** sufficiently late
+dates. The part on $F$ costs at most
+$M\sum_{k\in F}|k|^6$. At each such late date a
+finite set outside $F$ witnesses the excess over a
+prescribed threshold. No one fixed finite set can
+witness every threshold.
+
+If $a$ itself is a state we may start a local arc
+from it with the force prescribed farther. Whether
+the first line in (93) can then hold without the
+second remains open here.
 
 
 ## 2. Freeboard

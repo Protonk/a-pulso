@@ -3339,6 +3339,40 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.ResidueReturns.application
 #check APulso.ResidueReturns.binary
 
+-- §1.39.1. Find the first missing date
+#check APulso.TerminalFirst.cutoff
+#check APulso.TerminalFirst.first
+#check APulso.TerminalRows.Run
+#check APulso.TerminalJoin.Joins
+
+-- §1.39.2. Supply every row
+#check APulso.TerminalRows.Run.increment
+#check APulso.TerminalRows.Run.error
+#check APulso.TerminalRows.Run.existsUnique
+#check APulso.TerminalRows.Run.admissible
+#check APulso.TerminalRows.Run.trace_eq
+#check APulso.TerminalRows.Run.weak
+
+-- §1.39.3. What can a squared distance add?
+#check APulso.TerminalRows.Run.energy_limit
+#check APulso.TerminalRows.Run.gap_nonneg
+#check APulso.TerminalRows.Run.distance
+#check APulso.TerminalRows.Run.two_tests
+#check APulso.TerminalRows.Run.probes_iff
+#check APulso.TerminalRows.Run.tails
+#check APulso.TerminalMass.tails_first
+#check APulso.TerminalRows.Run.strong_iff
+#check APulso.TerminalRows.Run.strong_iff_tight
+#check APulso.TerminalRows.Run.gap_zero
+
+-- §1.39.4. Name the state and try to join
+#check APulso.TerminalJoin.join_at
+#check APulso.TerminalJoin.criterion
+#check APulso.TerminalJoin.samples
+#check APulso.TerminalJoin.escape
+#check APulso.TerminalJoin.escape_outside
+#check APulso.TerminalJoin.fresh
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -327,6 +327,12 @@ import APulso.SwirlPair
 import APulso.SwitchCost
 import APulso.TailRise
 import APulso.Terminal
+import APulso.TerminalEnergy
+import APulso.TerminalFirst
+import APulso.TerminalJoin
+import APulso.TerminalMass
+import APulso.TerminalProbe
+import APulso.TerminalRows
 import APulso.ThinPlane
 import APulso.ThreadHistory
 import APulso.ThreadMarkers

@@ -515,6 +515,11 @@ the three natural numbers after `M` count the requested moves, the
 remaining depth and the current stage. A relay lowers the stage and
 can keep the depth. Only the first number drops at every move.
 
+For §1.39 start with [the first missed date](../APulso/TerminalFirst.lean).
+`TerminalRows.Run` uses only closed prefixes short of that date.
+Every row has an exact limit. [Joining at a proposed state](../APulso/TerminalJoin.lean)
+tests both the rows and a recurring bound on the third-order norm.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -797,6 +802,9 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.38.10 More earlier choices | [Quadratic count](../APulso/ResidueQuadratic.lean) · [Signed sum](../APulso/ResidueEarlier.lean) · [Both tests](../APulso/ResidueMotion.lean) | The second conclusion in `on_arc` has the extra integral hypothesis (87). |
 | §1.38.11 At one output | [Local bound](../APulso/ResidueLocal.lean) · [Signed pairs](../APulso/ResiduePoint.lean) · [Receipt](../APulso/ResidueDirect.lean) | (88) uses the same input squares as (41). No late start is needed when `M` is large enough. |
 | §1.38.12–14 Renewing the choice | [Histories](../APulso/ResidueHistory.lean) · [Alternatives](../APulso/ResidueItinerary.lean) · [Application](../APulso/ResidueReturns.lean) | On every move either input of one pair differs in residue from either input of the alternative. The next move can use another modulus. |
+| §1.39.1–2 Limiting rows | [First miss](../APulso/TerminalFirst.lean) · [Trace](../APulso/TerminalRows.lean) | `TerminalFirst.first` puts the attained prefixes on one motion. (91) holds without assigning a state at the cut. |
+| §1.39.3 Squared distances | [Hilbert space](../APulso/TerminalProbe.lean) · [Balance](../APulso/TerminalEnergy.lean) · [Trace and energy](../APulso/TerminalMass.lean) | `TerminalRows.Run.two_tests` uses the two traces of a given pair of runs. |
+| §1.39.4 Joining | [Continuation](../APulso/TerminalJoin.lean) | `join_at` proves (93). The finite witnesses in `fresh` can vary with the date. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
