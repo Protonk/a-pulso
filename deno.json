@@ -1,6 +1,7 @@
 {
   "fmt": {
     "include": [
+      "site/ace/*.js",
       "site/freeboard/*.js",
       "examples/freeboard/*js"
     ],

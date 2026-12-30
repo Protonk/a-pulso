@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The fourteenth card · A pulso</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="table.css">
+  <script type="module" src="table.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../">A pulso</a>
+    <span>§ 1.42 &emsp; / &emsp; A game for one suit</span>
+  </header>
+  <article>
+    <figure>
+      <div id="felt">
+        <div class="cut" aria-hidden="true"></div>
+        <div id="positions" role="group" aria-label="Fourteen positions, clockwise from ace low"></div>
+        <div id="reading" aria-hidden="true">
+          <span id="count"></span>
+          <strong id="points"></strong>
+          <span id="caption"></span>
+        </div>
+      </div>
+      <figcaption>
+        <div id="suits" role="group" aria-label="Suit">
+          <button aria-label="Hearts">♥</button>
+          <button aria-label="Spades">♠</button>
+          <button aria-label="Diamonds">♦</button>
+          <button aria-label="Clubs">♣</button>
+        </div>
+        <span>Tap a rank to deal it in or out.<br>Tap either end to move the ace.</span>
+      </figcaption>
+    </figure>
+    <section>
+      <h1>The fourteenth card</h1>
+      <p class="lead">How much can the four be worth?</p>
+      <div id="hands" role="group" aria-label="Deal a hand">
+        <button>Six cards</button><button>Add the 4</button><button>Move a hole</button>
+        <button>Full suit</button><button>K–A–2</button>
+      </div>
+      <div id="travel" hidden>
+        <label for="gap">Hold out <strong id="omit"></strong></label>
+        <button aria-label="Previous missing rank">−</button>
+        <input type="range" min="1" max="12" step="1" value="3" id="gap">
+        <button aria-label="Next missing rank">+</button>
+      </div>
+      <div id="plays" role="group" aria-label="Place the ace">
+        <button><b>Ace low</b><span></span><strong></strong></button>
+        <button><b>Ace high</b><span></span><strong></strong></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <span class="sr" id="summary"></span>
+        <p id="lesson"></p>
+      </div>
+      <p class="rules">Play every card in runs of at least three. Count pips, ten for a face, one for the low ace and fifteen for the high ace. An ace left in hand costs fifteen. Gold edges mark cards still in hand.</p>
+      <details>
+        <summary>Where is the cut?</summary>
+        <p>Go clockwise from 1 to 2 in thirteen equal steps on a logarithmic scale. Position <i>j</i> stands at 2<sup><i>j</i>/13</sup>. The ends have the same rank, one octave apart. The slit keeps them separate. No run may cross it.</p>
+        <p>Try the full suit. One end stays empty. Now hold out the four and move that second hole to the jack, one rank at a time. When must the first hole move?</p>
+      </details>
+      <noscript>Enable JavaScript to deal the deck.</noscript>
+    </section>
+  </article>
+  <footer>
+    <a href="../paper/A-PULSO.pdf">Read the paper</a>
+    <a href="https://github.com/Protonk/a-pulso/blob/main/APulso/Ace.lean">Check the hands in Lean</a>
+  </footer>
+</main>
+</body>
+</html>
