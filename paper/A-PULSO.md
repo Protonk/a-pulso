@@ -117,6 +117,8 @@ positive exactly for an infinite coast.
 
 §1.39 What can we do with a limiting velocity?
 
+§1.40 Can the supply keep changing lines?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -18168,6 +18170,156 @@ product still uses a whole Fourier array. We use
 (102) to compare parts of a solution. We have yet
 to find where the motion must make such a comparison
 in order to continue.
+
+### 1.40. Can the supply keep changing lines?
+
+#### 1.40.1. Ask the other input
+
+In §1.39.9 we chose a second date to cancel a first.
+At a nonzero output $k$ the equation already pairs the
+input $p$ with $k-p$. Reality gives us a neighbor. Write
+$p_j=p+jk$ for $j\in\mathbb Z$. Then
+$$
+ k-p_j=-p_{j-1},\qquad u_{k-p_j}=\overline{u_{p_{j-1}}}.
+$$
+Call $p+\mathbb Z k$ a line, keeping the step $k$ even
+if its coordinates have a common divisor. The ordered
+term with transporting key $p_j$ is
+$$
+ -i(k\cdot u_{p_j})\Pi_k\overline{u_{p_{j-1}}} .              \tag{103}
+$$
+Here $p_j\cdot u_{p_j}=0$ moved the derivative to $k$.
+
+Keep the motion on $[s,T)$ of §1.39.1 with either answer
+about joining. Write $E=\|u\|_0^2\le M$ and $Y=\|u\|_1^2$
+as in §1.39.2. For $j\ne0$, incompressibility also gives
+$k\cdot u_{p_j}=-p\cdot u_{p_j}/j$. The lengths of (103)
+for $|j|>N$ therefore sum to at most $|p|M/N$ by
+Cauchy–Schwarz. Every fixed line gives the right answer
+at the trace by (91). What if the supply changes lines?
+
+Use the equation supplying **each input**. Write $B_p$
+for $B_p(u,u)$, $x_p=|u_p|$ and $\lambda=|p|^2$.
+Expand the square of $u'_p+\lambda u_p=B_p+g_p$.
+The cross term is $\lambda(x_p^2)'$, so for $s\le t<T$,
+$$
+ \lambda x_p(t)^2+
+ \int_s^t\big(|u'_p|^2+\lambda^2 x_p^2\big)
+ =\lambda x_p(s)^2+\int_s^t|B_p+g_p|^2 .                     \tag{104}
+$$
+The row equation and its continuous right side on
+closed prefixes suffice. We can choose $t$ separately
+for every $p$.
+
+#### 1.40.2. How often can one input pay?
+
+Use $R=2^n$ for $n=0,1,\ldots$ and the band
+$R\le |p|<2R$. For every split $p=q+r$, **at least
+one** of $|q|,|r|$ is at least $R/2$. Keep equality.
+Write
+$$
+ H_n(t)=\sum_{2|q|\ge R} x_q(t)^2 .
+$$
+At a fixed date, sum $x_q x_{p-q}$ first over the
+terms with $2|q|\ge R$, then over the rest. On the
+first part use Cauchy–Schwarz with $H_n$ on the
+first factor and $E$ on the other. On the second
+part exchange the roles. The sum is at most
+$2\sqrt{E H_n}$. As in §1.39.2 the derivative costs
+$|p|$, giving
+$$
+                      |B_p|^2\le16R^2 E H_n .                \tag{105}
+$$
+This is a common bound for every row in the band.
+We have made no estimate of their sum by that number.
+
+One $q$ can occur in many $H_n$. Before integrating,
+count the whole cost of using it at different radii.
+The geometric series ends at the last $R\le 2|q|$,
+so
+$$
+ \sum_{n:\,2^n\le 2|q|}4^n\le8|q|^2 .
+$$
+Multiply by $x_q^2$ and sum. For every finite list of
+distinct bands the result is bounded by $8Y$. Thus
+$$
+               \sum_{n\ge0}4^n\int_s^T H_n
+                  \le8\int_s^T Y <\infty .                   \tag{106}
+$$
+Indeed each $H_n$ is continuous on closed prefixes
+by subtracting a finite sum from $E$. Integrate
+the finite bound and exhaust the bands. No value
+of the motion at $T$ is needed.
+
+#### 1.40.3. Different dates in every band
+
+Give the force one bound $\|g(t)\|_3\le G$ on $[s,T]$.
+For a fixed state $v$ and $|p|\ge R\ge1$,
+$$
+             |p|^2 |v_p|^2\le R^{-2}\|v\|_3^2 .
+$$
+Apply this to the initial row and to the force. In
+(104) use $|B_p+g_p|^2\le2|B_p|^2+2|g_p|^2$, then
+(105). Extend the integrals of the nonnegative
+bounds up to $T$. This gives a single list
+$$
+ d_n=4^{-n}\big(\|u(s)\|_3^2+2(T-s)G^2\big)
+             +32M\,4^n\int_s^T H_n .
+$$
+By (106) we have
+$$
+ \begin{aligned}
+ &\sum_n d_n<\infty ,\\
+ &4^n x_p(t)^2\le d_n
+ \quad(s\le t<T,\ 2^n\le |p|<2^{n+1}).
+ \end{aligned}                                                \tag{107}
+$$
+In particular the sum over $n$ of the **suprema**
+on the second line is finite. Taking a supremum
+after summation would let all the rows peak
+together. Here they may peak at different dates,
+in any order.
+
+Make an array $b$ by choosing, separately at each
+$p$, either $u_p(t_p)$ at any attained $t_p$ or the
+trace $a_p$. Inequality (107) holds for $|b_p|$,
+using (91) for the trace. This array need not be
+a velocity on the motion. We have not even required
+opposite keys to come from the same date.
+
+#### 1.40.4. A selection that can change with every use
+
+Give $C\ge0$. Take any finite set $F$ of keys such
+that, for every $R=2^n$,
+$$
+          \#\{p\in F:R\le |p|<2R\}\le C R^2 .                 \tag{108}
+$$
+For any array $b$ allowed by §1.40.3, multiply the
+number of keys in the band by $d_n/R^2$. Summing
+the resulting bounds gives
+$$
+ \sum_{\substack{p\in F\\ |p|\ge 2^N}}|b_p|^2
+                    \le C\sum_{n\ge N} d_n .                  \tag{109}
+$$
+Thus for each $\varepsilon>0$ one cutoff suffices
+to leave less than $\varepsilon$ in the sum on
+the left. We may choose $F$ and **all** the dates
+after fixing that cutoff. The same estimate holds
+for infinite sets by exhaustion.
+
+For example, at a radius $R$ a line with nonzero
+integer step has at most $4R+1$ keys of length
+less than $2R$. Take a coordinate in which the step
+is nonzero. Its values are distinct integers between
+$-2R$ and $2R$. So we can take even $L R$ lines in
+that band, with $C=5L$ for the whole selection.
+At the next radius the lines may all change.
+
+If we could use (109) for the entire lattice we
+would have $D=0$ in §1.39.3. The number of keys
+per band there grows cubically. How many of them
+must act together for the supply at one output to
+differ from the prediction of its trace?
 
 
 ## 2. Freeboard

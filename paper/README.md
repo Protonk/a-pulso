@@ -532,6 +532,11 @@ to the end from the selection rule. `Pass` takes the current array,
 earlier directions and a place number. `towards` recovers the approach
 to the cut from successful tests.
 
+For §1.40 start with [the row identity](../APulso/LineMotion.lean)
+and [the bound on peaks](../APulso/LinePeak.lean). In (107) one
+summable list works for all the dates and all the keys.
+`LineScale.Envelope.assemble` even allows a different date at each key.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -822,6 +827,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.39.7–8 Two dates at each place | [Directions](../APulso/TerminalDigit.lean) · [Dates](../APulso/TerminalDates.lean) · [Orders](../APulso/TerminalList.lean) | `stable` proves (100) for every completion in the ball. |
 | §1.39.9 Interchanging the limits | [Application](../APulso/TerminalComparison.lean) | `criterion` characterizes a join. `Witness.at_candidate` assumes that the trace is a state. |
 | §1.39.10 Choosing without the end date | [Selection](../APulso/TerminalSelection.lean) | `extend` allows any finite set of earlier dates. The comparisons still use whole arrays. |
+| §1.40.1–2 Supplying an input | [Row equation](../APulso/LineMotion.lean) · [High rows](../APulso/LineHigh.lean) · [Convolution](../APulso/LineSupply.lean) · [Budget](../APulso/LineBudget.lean) | `LineBudget.total` charges the same input across all the bands in (106). |
+| §1.40.3–4 Different dates | [Bands](../APulso/LineScale.lean) · [Peaks](../APulso/LinePeak.lean) · [Selections](../APulso/LineSparse.lean) | `LinePeak.exists_envelope` gives (107). The cutoff in (109) is independent of the selection. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -3425,6 +3425,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.TerminalSelection.bounded
 #check APulso.TerminalSelection.towards
 
+-- §1.40.1. Ask the other input
+#check APulso.LineMotion.balance
+#check APulso.LineMotion.payment
+
+-- §1.40.2. How often can one input pay?
+#check APulso.LineSupply.high
+#check APulso.LineSupply.high_cont
+#check APulso.LineSupply.nonlinear
+#check APulso.LineBudget.geometric
+#check APulso.LineBudget.pay
+#check APulso.LineBudget.integrable
+#check APulso.LineBudget.total
+
+-- §1.40.3. Different dates in every band
+#check APulso.LineScale.smooth
+#check APulso.LineScale.Envelope
+#check APulso.LinePeak.bill
+#check APulso.LinePeak.envelope
+#check APulso.LinePeak.exists_envelope
+#check APulso.LineScale.Envelope.assemble
+
+-- §1.40.4. A selection that can change with every use
+#check APulso.LineScale.Thin
+#check APulso.LineScale.Thin.high
+#check APulso.LineScale.Envelope.sparse
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
