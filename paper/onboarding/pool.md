@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 430](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=430)
+[Read page 431](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=431)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 431](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=431)
+[Read page 432](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=432)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 432](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=432)
+[Read page 433](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=433)
 
 ### A second column
 
@@ -62,7 +62,7 @@ the live pool at the same date?
 Before running the stroke, predict which of the two sums will be
 zero. What would you change in a control run?
 
-[Read page 433](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=433)
+[Read page 434](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=434)
 
 ### Two ordinary tiles
 
@@ -77,7 +77,7 @@ Can you tell that the first sweep will start the water moving
 without knowing which way? What pair of entries in the two lists
 of possible pushes would defeat that prediction?
 
-[Read page 434](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=434)
+[Read page 435](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=435)
 
 ### A still surface
 
@@ -93,7 +93,7 @@ on tick twelve. If the solver took twice as many ticks each second,
 which would you expect to stay the same, the tick number or the
 elapsed time? Give a reason before you open the table.
 
-[Read page 435](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=435)
+[Read page 436](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=436)
 
 ### Two arrival times
 
@@ -108,7 +108,7 @@ it averages the velocities of two currents. Can you give two pairs
 of signed velocities with the same average, one pair running together
 and the other running in opposite directions?
 
-[Read page 436](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=436)
+[Read page 437](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=437)
 
 ### Who chooses the sign?
 
@@ -123,7 +123,7 @@ Give your prediction before the replay. Choose the coordinates
 to save at each of the two ticks and say what you will compare.
 What will count as still halfway?
 
-[Read page 437](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=437)
+[Read page 438](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=438)
 
 ### A third path
 

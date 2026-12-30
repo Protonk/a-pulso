@@ -18126,6 +18126,49 @@ multipliers with hindsight. Where in the equation
 of the motion itself must a cancellation pass from
 every finite head to the completed sum?
 
+#### 1.39.10. Must we know how far we are from the end?
+
+In §1.39.7 we chose $r_n$ close to $T$. Remove that
+instruction. Remove even the allowance from the
+selection rule. For a finite set $F$ of earlier dates
+put
+$$
+ B_F(t)=\max\big(\{0\}\cup\{|(X(t),v(r))_0|:r\in F\}\big).
+$$
+At place $n$ accept a later attained date $t$ if
+$$
+                 n+B_F(t)<4^{-n}\|X(t)\|_0/48 .               \tag{102}
+$$
+Use all the preceding pairs for $F$ when taking the
+first date. Add that date to $F$ when taking the
+second, still at place $n$.
+
+For **either** date, $B_F(t)$ pays for the earlier
+head in §1.39.8. At the second, divide (102) by
+$\|X(t)\|_0$. Its direction has absolute inner product
+less than $1/48$ with the first. This is more than
+enough for (100) in either order. Nothing about the
+trace has entered (102).
+
+On failure to join, **every finite choice** of earlier
+dates leaves room for another, after any attained date.
+Indeed $B_F(t)$ is bounded by the maximum of zero and
+the finitely many $C(r)$ from §1.39.6. Use (96). This
+is where the proof that another date exists needs a
+bound which the test itself can omit.
+
+Conversely, each success requires $\|X(t)\|_0>48n$.
+On a joined arc this bounds the possible places. On
+any closed prefix short of $T$ it does the same. Thus
+any dates passing at successive places must tend to
+$T$, even without requiring them to be in order.
+
+Only finitely many dates enter one test. Each inner
+product still uses a whole Fourier array. We use
+(102) to compare parts of a solution. We have yet
+to find where the motion must make such a comparison
+in order to continue.
+
 
 ## 2. Freeboard
 

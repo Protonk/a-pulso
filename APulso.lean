@@ -340,6 +340,7 @@ import APulso.TerminalMass
 import APulso.TerminalPartner
 import APulso.TerminalProbe
 import APulso.TerminalRows
+import APulso.TerminalSelection
 import APulso.ThinPlane
 import APulso.ThreadHistory
 import APulso.ThreadMarkers

@@ -43,6 +43,20 @@ theorem dates (d : Dates X s T a b K) (order : Choices a b t p c) :
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le (tendsto_nhdsWithin_iff.mp d.towards).1
     tendsto_const_nhds (fun n => (location d order n).1) (fun n => (hi n).le)
 
+/-- A single place needs only the comparisons already made. -/
+theorem at_pair (order : Choices a b t p c) (n : ℕ) {B : ℝ} (nn : 0 ≤ B)
+    (old : ∀ i < n, ∀ r, r = a i ∨ r = b i →
+      |inner ℝ (X (t n)) (unit (X r))| ≤ B)
+    (big : (n:ℝ) + B < weight n * ‖X (t n)‖ / 48)
+    (overlap : |inner ℝ (unit (X (t n))) (unit (X (p n)))| ≤ 1/4)
+    (y : E) (later : ‖y - head (letters X t p c) (n+1)‖ ≤ (2/3 : ℝ) * weight (n+1)) :
+    (n:ℝ) < (-1 : ℝ)^n * inner ℝ (X (t n)) y := by
+  refine robust (n := n) (z := letters X t p c) (x := X (t n)) (past nn ?_)
+    (gain (order n).2 overlap) big later
+  intro i hi
+  exact mix_bound (order i).2 (old i hi _ (order.here i).1)
+    (old i hi _ (order.here i).2)
+
 /-- At either chosen date, even replacing the whole remaining tail
 by any vector in the indicated ball preserves the signed inequality. -/
 theorem stable (d : Dates X s T a b K) (order : Choices a b t p c)
@@ -55,11 +69,8 @@ theorem stable (d : Dates X s T a b K) (order : Choices a b t p c)
     rcases (order n).1 with ⟨e,f⟩|⟨e,f⟩
     · rw [e,f]; exact d.overlap n
     · rw [e,f,real_inner_comm]; exact d.overlap n
-  refine robust (n := n) (z := letters X t p c) (x := X (t n)) (past (d.nonneg n) ?_)
-    (gain (order n).2 overlap) (d.big n _ (order.here n).1) later
-  intro i hi
-  exact mix_bound (order i).2 (d.past n i hi _ (order.here i).1 _ ht)
-    (d.past n i hi _ (order.here i).2 _ ht)
+  exact at_pair order n (d.nonneg n) (fun i hi r hr => d.past n i hi r hr _ ht)
+    (d.big n _ (order.here n).1) overlap y later
 
 theorem alternates [CompleteSpace E] (d : Dates X s T a b K) (order : Choices a b t p c)
     (n : ℕ) :

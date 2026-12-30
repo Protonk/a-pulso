@@ -3416,6 +3416,15 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.TerminalComparison.criterion
 #check APulso.TerminalComparison.first
 
+-- §1.39.10. Must we know how far we are from the end?
+#check APulso.TerminalSelection.Pass
+#check APulso.TerminalSelection.Pass.size
+#check APulso.TerminalSelection.Pass.overlap
+#check APulso.TerminalSelection.Pass.stable
+#check APulso.TerminalSelection.extend
+#check APulso.TerminalSelection.bounded
+#check APulso.TerminalSelection.towards
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
