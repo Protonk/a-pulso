@@ -3451,6 +3451,60 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LineScale.Thin.high
 #check APulso.LineScale.Envelope.sparse
 
+-- §1.40.5. A few keys on every line
+#check APulso.LineCover.Same
+#check APulso.LineCover.line
+#check APulso.LineCover.varying
+#check APulso.LineCover.Covered
+#check APulso.LineCover.Covered.thin
+#check APulso.LineCover.Sparse
+#check APulso.LineCover.cost
+#check APulso.LineCover.Sparse.thin
+#check APulso.LineCover.combined
+#check APulso.LineCover.obstruction
+
+-- §1.40.6. Change the output too
+#check APulso.LineOutput.term
+#check APulso.LineOutput.bound
+#check APulso.LineOutput.products
+#check APulso.LineOutput.small
+#check APulso.LineOutput.term_limit
+#check APulso.LineOutput.one
+#check APulso.LineOutput.substitution
+
+-- §1.40.7. Pay with different parts of the same row
+#check APulso.LineDefect.parallel
+#check APulso.LineDefect.factor
+#check APulso.LineDefect.cost
+#check APulso.LineDefect.cost_sum
+#check APulso.LineDefect.term_le
+#check APulso.LineDefect.term_sum
+#check APulso.LineDefect.cut
+#check APulso.LineDefect.capture
+#check APulso.LineDefect.thin
+#check APulso.LineDefect.orders
+#check APulso.LineDefect.uniform
+#check APulso.LineDefect.tendsto
+
+-- §1.40.8. Keep the sign of the discrepancy
+#check APulso.LineDemand.direction
+#check APulso.LineDemand.read
+#check APulso.LineMatch.pair
+#check APulso.LineMatch.Aligned
+#check APulso.LineMatch.outside
+#check APulso.LineMatch.retain
+#check APulso.LineMatch.pair_sum
+#check APulso.LineMatch.select
+#check APulso.LineMatch.extract
+#check APulso.LineDemand.Supply
+#check APulso.LineDemand.discrepancy
+
+-- §1.40.9. Many times on many lines at once
+#check APulso.LineMatch.comparable
+#check APulso.LineCrowd.Many
+#check APulso.LineCrowd.find
+#check APulso.LineDemand.Supply.many
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

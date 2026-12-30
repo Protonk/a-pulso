@@ -537,6 +537,12 @@ and [the bound on peaks](../APulso/LinePeak.lean). In (107) one
 summable list works for all the dates and all the keys.
 `LineScale.Envelope.assemble` even allows a different date at each key.
 
+[The two orders](../APulso/LineDefect.lean) give (112) with
+one late interval for every output. For the converse question see
+[what a discrepancy requires](../APulso/LineDemand.lean).
+`LineDemand.discrepancy` uses the direction of that very discrepancy.
+`Supply.many` gives the common band in §1.40.9.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -829,6 +835,9 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.39.10 Choosing without the end date | [Selection](../APulso/TerminalSelection.lean) | `extend` allows any finite set of earlier dates. The comparisons still use whole arrays. |
 | §1.40.1–2 Supplying an input | [Row equation](../APulso/LineMotion.lean) · [High rows](../APulso/LineHigh.lean) · [Convolution](../APulso/LineSupply.lean) · [Budget](../APulso/LineBudget.lean) | `LineBudget.total` charges the same input across all the bands in (106). |
 | §1.40.3–4 Different dates | [Bands](../APulso/LineScale.lean) · [Peaks](../APulso/LinePeak.lean) · [Selections](../APulso/LineSparse.lean) | `LinePeak.exists_envelope` gives (107). The cutoff in (109) is independent of the selection. |
+| §1.40.5 Changing lines | [Two counts](../APulso/LineCover.lean) · [Large steps](../APulso/LineCount.lean) | `LineCover.obstruction` shows why (110) pays for the full step. |
+| §1.40.6–7 Substituting the trace | [Uniform selection](../APulso/LineOutput.lean) · [Half the gap](../APulso/LineDefect.lean) | `LineDefect.orders` controls even the sum of absolute differences in (112). |
+| §1.40.8–9 Signed orders | [Comparable inputs](../APulso/LineMatch.lean) · [Two cuts](../APulso/LineSignal.lean) · [Common band](../APulso/LineCrowd.lean) · [Application](../APulso/LineDemand.lean) | `LineDemand.Supply.remains` allows any deletion satisfying (108). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

@@ -18321,6 +18321,198 @@ per band there grows cubically. How many of them
 must act together for the supply at one output to
 differ from the prediction of its trace?
 
+#### 1.40.5. A few keys on every line
+
+Instead of taking all the keys on a few lines,
+take at most $m$ keys per line in each band. Here
+use one fixed step $k\ne 0$. Let $\rho$ be the
+largest absolute coordinate of $k$.
+
+Translate **each** selected key in the band by
+$$
+          0,\ k,\ 2k,\ \ldots,\ \lfloor R/\rho\rfloor k .
+$$
+All the images lie in the cube of radius $3R$.
+At a destination we can recover the translation
+from the original key. All possible originals
+are on the same line, so the multiplicity is
+at most $m$. If we took $b$ keys, then
+$$
+        b R/\rho\le m(6R+1)^3\le343mR^3.
+$$
+We can combine the two selections of §§1.40.4–5.
+Take every key on up to $L R$ lines **and** up to
+$m$ keys on every remaining line in each band.
+Condition (108) holds with
+$$
+                      C=5L+343m\rho .                         \tag{110}
+$$
+
+Why pay for the step? Take the largest dyadic
+$H\le\rho$. The integer box
+$$
+              [2H,3H)\times[0,H)\times[0,H)
+$$
+lies in the band $R=2H$. Any two keys differ by
+less than $H$ in every coordinate. Thus its $H^3$
+keys lie on different lines. Even with $m=1$,
+(108) requires $C\ge H/4>\rho/8$. The dependence
+on the step is necessary in this count.
+
+#### 1.40.6. Change the output too
+
+Write $T_p(x)$ for the ordered term (103) at $k$
+using the array $x$. In particular
+$B_k(x,x)=\sum_p T_p(x)$. For $x=u(t)$ or $a$,
+$$
+                  |T_p(x)|\le |k|\,|x_p|\,|x_{k-p}|.
+$$
+Both sums converge absolutely by Cauchy–Schwarz.
+For $F$ satisfying (108), restrict to $|p|\ge2^N$.
+By (109) the sum of $|T_p(x)|$ there is at most
+$$
+                   |k|\sqrt{MC\sum_{n\ge N}d_n}.
+$$
+We spent the entire bound $M$ on the other square.
+Translating $F$ to $k-F$ need not preserve (108)
+with the same constant.
+
+Give $C\ge0$ and $\varepsilon>0$. For all $t$
+sufficiently close to $T$ from below, simultaneously
+for **all** $k$ and all such finite $F$,
+$$
+       \sum_{p\in F}|T_p(u(t))-T_p(a)|
+                     \le\varepsilon |k| .                    \tag{111}
+$$
+Indeed the preceding bound takes care of both tails.
+There are only finitely many remaining $p$. For each
+one, $k-p$ might still go arbitrarily far. Apply the
+same product estimate with the singleton $\{k-p\}$
+as the selection, with $C=1$. The product is symmetric
+in its two lengths. Choose this second cutoff so the
+cost per remaining $p$ is arbitrarily small in units
+of $|k|$. Now both inputs range over finite sets.
+Use (91) for those pairs.
+
+The zero output costs zero throughout. At a fixed
+output the absolute error in (111) tends to zero
+even if we keep changing the selection.
+
+#### 1.40.7. Pay with different parts of the same row
+
+How much can go wrong on the **whole** lattice?
+Write $z^\perp=\Pi_k z$, $z^\parallel=z-z^\perp$.
+The derivative uses only $x_p^\parallel$ and the
+projection keeps only $x_{k-p}^\perp$. Thus
+$$
+ |T_p(x)|\le\frac{|k|}{2}
+              \big(|x_p^\parallel|^2+|x_{k-p}^\perp|^2\big).
+$$
+The sum of the two squares over all $p$ is exactly
+$\|x\|_0^2$. The same identity holds on any set
+closed under $p\mapsto k-p$.
+
+Fix a finite set $P$. Make just enough room for the
+partners by taking $P\cup(k-P)$. This set satisfies
+(108) with $C=2\#P$ for every $k$. Use (111) on it.
+Outside it, the preceding identity bounds the sum
+of absolute differences by
+$$
+       \frac{|k|}{2}\sum_{p\notin P}(|u_p(t)|^2+|a_p|^2).
+$$
+By §1.39.3 the sum on the right tends to
+$D+2\sum_{p\notin P}|a_p|^2$. First choose $P$ to
+make the trace tail small, then take $t$ late.
+For every $\varepsilon>0$, eventually for all $k$,
+$$
+ \begin{aligned}
+ |B_k(u,u)-B_k(a,a)|
+ &\le\sum_p |T_p(u)-T_p(a)|\\
+ &\le (D/2+\varepsilon)|k| .
+ \end{aligned}                                                \tag{112}
+$$
+If $D=0$ every fixed output settles to the prediction
+of the trace. We have yet to prove that $D$ vanishes.
+Even its vanishing would leave the higher norms in
+the joining test (93) to be controlled.
+
+#### 1.40.8. Keep the sign of the discrepancy
+
+Fix $\delta>0$, $C\ge0$ and any finite set $Q$
+to avoid. Write
+$$
+             z=B_k(u(t),u(t))-B_k(a,a) .
+$$
+Suppose $|z|>\delta |k|$ at a sufficiently late
+date. Use its own direction
+$f(w)=\operatorname{Re}\langle z,w\rangle/|z|$.
+There is a finite set $F$ with **both** $p,k-p$
+outside $Q$ for every $p\in F$, such that
+$$
+ \begin{aligned}
+ f(T_p(u))&>c|k|\big(|u_p|^2+|u_{k-p}|^2\big)
+                  &&(p\in F),\\
+ \sum_{p\in F}f(T_p(u))&>\delta |k|/2,\qquad
+                    c=\frac{\delta}{8(M+1)} .
+ \end{aligned}                                                \tag{113}
+$$
+Even after deleting **any** selection satisfying
+(108), the remaining sum exceeds $\delta |k|/4$.
+
+First enlarge $Q$ to include a ball so large that
+the product bound of §1.40.6 outside it costs at most
+$\delta |k|/4$ on any such selection. Take $P$
+containing this enlarged set with trace tail
+$\sum_{p\notin P}|a_p|^2<\delta/4$. At late dates
+(111) costs at most $\delta |k|/8$ on $P\cup(k-P)$.
+Outside it, the trace alone costs at most as much
+by §1.40.7.
+
+Take a finite sum still witnessing $f(z)>\delta|k|$.
+After removing the cut and the remaining trace terms
+we have more than $3\delta|k|/4$ from the motion.
+Discard the orders failing the first line of (113).
+Their signed sum is at most $2cM|k|$. This proves
+(113), and the ball pays for the final deletion.
+
+#### 1.40.9. Many times on many lines at once
+
+For each order retained in (113) both inputs are
+nonzero. Moreover,
+$$
+                 c |u_p|<|u_{k-p}|,\qquad
+                 c |u_{k-p}|<|u_p| .
+$$
+Compare the first line of (113) with the product
+bound of §1.40.6. Neither member of this comparison
+was chosen independently of the other.
+
+Fix $k\ne0$ and give $L,m\ge0$. Take $C$ from
+(110). If the discrepancy of §1.40.8 occurs late
+enough, there is **one band** in which more than
+$L R$ different lines each supply **more than $m$**
+orders satisfying (113) at that date.
+
+For if this failed, in each band take the lines
+with more than $m$ members of $F$. There are at
+most $L R$ of them. On every other line take
+the remaining members of $F$. By (110) we could
+delete all of $F$, contradicting the positive
+sum that must remain.
+
+The band can be required to lie beyond any fixed
+radius. Put the lower bands into $Q$. The assertion
+is conditional on a discrepancy of fixed size in
+units of $|k|$. It gives no fixed share of the sum
+to one band. Nor does having many orders on a line
+put them next to one another.
+
+Can we force even **two consecutive** uses of the
+same line? We must decide first what counts as one
+use. The ordered term at $p$ uses the neighbor
+$p-k$. The same pair also occurs in the opposite
+order, at $k-p$.
+
 
 ## 2. Freeboard
 
