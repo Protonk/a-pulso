@@ -19152,6 +19152,146 @@ Either reading can be negative. This calculation
 uses no pairing of individual arrivals with
 subsequent departures.
 
+#### 1.41.9. What stays at a row?
+
+We have been following the part passed on. Try the
+part **kept**, allowing cancellation over the whole
+interval. Fix $r$ as in (126) and put
+$$
+ \ell_p=(d_p(r))_+,\qquad h_p=(-d_p(r))_+,\qquad
+       d_p(r)=-\int_r^T w_p .
+$$
+Thus $\ell_p$ is a net nonlinear loss and $h_p$
+a net nonlinear gain. Both sums are finite by
+§1.41.3. A gain here can all go into heat.
+
+The loss always satisfies the stronger bound
+$$
+       \sum_p |p|^2\ell_p\le Y(r)+\int_r^T\|g\|_0^2 .          \tag{135}
+$$
+On the gain side even **one** power of length
+settles the question in §1.39.1.
+$$
+ \boxed{\displaystyle
+ u\text{ joins at }T\quad\Longleftrightarrow\quad
+                 \sum_p |p|h_p<\infty .}                      \tag{136}
+$$
+In particular a failure to join would require this
+sum to diverge at **every** attained start, even
+if $D=0$. To see the distinction, (126) asks for
+$\sum_p(\ell_p-h_p)$. In (136) a row losing on
+balance contributes nothing at all.
+
+We will prove both statements from (127). We will
+then recover the test for joining from the changes
+in (125) alone, without finding $D$ first.
+
+#### 1.41.10. Use the sign before discarding it
+
+Take any $0\le b_p\le |p|^2$. Young's inequality
+at each attained date gives
+$$
+ 2b_p\operatorname{Re}\langle u_p,g_p\rangle
+ \le b_p^2 x_p^2+|g_p|^2
+ \le b_p |p|^2 x_p^2+|g_p|^2 .
+$$
+Multiply (127) for the singleton by $b_p$. Keep
+one of the two heat terms. We have
+$$
+ b_p |a_p|^2+\int_r^T b_p |p|^2 x_p^2+b_p d_p(r)
+       \le b_p x_p(r)^2+\int_r^T |g_p|^2 .                   \tag{137}
+$$
+Use $b_p=|p|^2$ on any finite list of rows with
+$d_p(r)\ge0$. Drop the trace and heat, add and
+exhaust this set. We have (135).
+
+Now use $b_p=|p|$ on an arbitrary finite set $F$.
+This is allowed since every nonzero length is at
+least one. Move the signed term to the right and
+bound $-d_p(r)$ by $h_p$. Thus
+$$
+ \begin{aligned}
+ &\sum_{p\in F}|p||a_p|^2+
+            \int_r^T\sum_{p\in F}|p|^3 x_p^2\\
+ &\qquad\le Y(r)+\int_r^T\|g\|_0^2+\sum_{p\in F}|p|h_p .
+ \end{aligned}                                                \tag{138}
+$$
+The gain is taken on $[r,T)$ even if we now
+shorten the heat integral on the left. A row may
+have changed sign as often as it liked.
+
+#### 1.41.11. A single interval suffices
+
+Suppose $\sum_p |p|h_p<\infty$. In (138) shorten
+the heat integral to $[r,t]$, $t<T$, and exhaust
+the lattice. We have one bound independent of $t$
+on $\int_r^t Z$, where $Z=\sum_p |p|^3 x_p^2$.
+
+Use (49) with the entire array $x$ and starting
+date $r$. Write $I(t)=\int_r^t W_0^2$. The left
+side of (49) is then exactly
+$$
+        \int_r^t\frac{W_0^2}{1+I}=\log(1+I(t)).
+$$
+The right side is bounded by $C(1+\int_r^t Z)$.
+So $I$ stays bounded. The discount in §1.3.15
+stays above a positive constant and $\|u(t)\|_3$
+stays bounded. Apply (93) to obtain a join.
+
+Conversely, on a joined arc we have
+$$
+ \sum_p |p|^5\int_r^T |w_p|
+       \le\int_r^T \big(\|u\|_3^2+\|B(u,u)\|_2^2\big)
+       <\infty .                                              \tag{139}
+$$
+Indeed split $|p|^5$ as $|p|^3|p|^2$ in the inner
+product and use $2ab\le a^2+b^2$. Both norms on
+the right are continuous on the closed interval.
+Since $h_p\le\int_r^T|w_p|$, this proves the other
+direction of (136).
+
+In fact **any** weights between $|p|$ and $|p|^5$
+give the same test. Finiteness with the smallest
+weight after integrating the signed work implies
+finiteness with the largest even after moving the
+absolute value **inside** the integral.
+
+#### 1.41.12. Move the cut twice as far
+
+For each positive integer $n$ take the rows with
+$|p|<n$ and write $C_n$ for the integral of (125)
+on this cut from $r$ to $T$. Compare $C_n$ with
+$C_{2n}$. Both tend to $D$. Nevertheless
+$$
+ \boxed{\displaystyle
+ \begin{aligned}
+ \text{join}\qquad &\sum_{n\ge1}|C_n-C_{2n}|<\infty ,\\
+ \text{failure to join}\qquad
+   &\sum_{n=1}^N(C_n-C_{2n})\longrightarrow+\infty .
+ \end{aligned}}                                              \tag{140}
+$$
+These are the two alternatives in §1.39.1.
+
+Indeed the difference is exactly
+$$
+             C_n-C_{2n}=\sum_{n\le|p|<2n}(h_p-\ell_p) .
+$$
+How many times have we asked about row $p$?
+Put $m=\lfloor |p|\rfloor$. The integers in question
+satisfy $\lfloor m/2\rfloor<n\le m$. Their number
+is $m-\lfloor m/2\rfloor$, between $|p|/4$ and
+$|p|$ inclusive. Add the two nonnegative parts
+separately. By (135) the losses cost a finite
+amount in all. The gains cost a finite amount
+exactly in case (136).
+
+Use **every integer**. Just taking
+$n=1,2,4,\ldots$ would make the signed sum
+telescope to $C_1-D$ in either case. Each row of
+positive length would appear just once. It is the
+repetition of a row in overlapping comparisons
+that supplies the length in (136).
+
 
 ## 2. Freeboard
 

@@ -3634,6 +3634,42 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.middle
 #check APulso.CutFlow.middle_difference
 
+-- §1.41.9. What stays at a row?
+#check APulso.CutFlow.loss
+#check APulso.CutFlow.gain
+#check APulso.CutFlow.loss_bound
+#check APulso.CutFlow.criterion
+
+-- §1.41.10. Use the sign before discarding it
+#check APulso.CutFlow.signed_gain_row
+#check APulso.CutFlow.gain_row
+#check APulso.CutFlow.signed_weighted
+#check APulso.CutFlow.weighted
+#check APulso.CutFlow.losses
+#check APulso.CutFlow.linear
+#check APulso.CutFlow.quadratic
+
+-- §1.41.11. A single interval suffices
+#check APulso.CutFlow.prefix_Z
+#check APulso.CutFlow.joins_of_Z
+#check APulso.CutFlow.joins_of_gain
+#check APulso.CutFlow.absolute_of_joins
+#check APulso.CutFlow.criterion_weight
+
+-- §1.41.12. Move the cut twice as far
+#check APulso.CutFlow.ball
+#check APulso.CutFlow.mem_ball
+#check APulso.CutFlow.ringAt
+#check APulso.CutFlow.distances
+#check APulso.CutFlow.count
+#check APulso.CutFlow.compare
+#check APulso.CutFlow.ring_sum
+#check APulso.CutFlow.losses_linear
+#check APulso.CutFlow.changeAt
+#check APulso.CutFlow.change_eq
+#check APulso.CutFlow.change_criterion
+#check APulso.CutFlow.change_diverges
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

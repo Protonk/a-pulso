@@ -572,6 +572,13 @@ transporter. In (134) use the full layers again.
 [`CutFlow.middle_identity`](../APulso/CutMiddle.lean) holds before
 taking a limit.
 
+For the join test compare [net gains](../APulso/CutGain.lean)
+and [net losses](../APulso/CutLoss.lean). Both take their signs
+after time integration. [`CutFlow.criterion`](../APulso/CutJoin.lean)
+needs one power of the length. In [the doubling test](../APulso/CutTest.lean)
+`changeAt u r T n` uses radii `n+1` and `2*(n+1)`, beginning at 1.
+Its inputs do not include a gap or a terminal state.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -876,6 +883,9 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.4–5 Restrict the destinations | [Lists](../APulso/CutReach.lean) · [Price](../APulso/CutWindow.lean) · [Integrals](../APulso/CutReturn.lean) | `CutFlow.finite` passes to the limit in the error in (129). |
 | §1.41.6 New sources and destinations | [Two enlargements](../APulso/CutReturn.lean) · [Iteration](../APulso/CutRepeat.lean) | `CutFlow.step_two` allows different multipliers. `CutFlow.repeated` gives (132). |
 | §1.41.7–8 The third key and the middle layer | [Three keys](../APulso/CutThird.lean) · [Disagreement](../APulso/CutMiddle.lean) | `CutFlow.confined` gives (133). `CutFlow.middle_difference` gives (134) with the signs retained. |
+| §1.41.9–10 Two signs | [Row estimate](../APulso/CutGain.lean) · [Losses](../APulso/CutLoss.lean) | `CutFlow.loss_bound` gives (135) and `CutFlow.linear` gives (138) on finite lists. |
+| §1.41.11 Joining | [Gain criterion](../APulso/CutJoin.lean) · [Logarithm](../APulso/RelayArrival.lean) | `CutFlow.criterion_weight` includes (136). `CutFlow.absolute_of_joins` takes absolute values before integration. |
+| §1.41.12 Doubling | [Counting](../APulso/CutCount.lean) · [Signed test](../APulso/CutTest.lean) | `CutFlow.change_criterion` and `CutFlow.change_diverges` give the two alternatives in (140). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In
