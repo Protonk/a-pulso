@@ -3670,6 +3670,38 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.change_criterion
 #check APulso.CutFlow.change_diverges
 
+-- §1.41.13. A unit through every cut
+#check APulso.CutChain.edge
+#check APulso.CutChain.reverse
+#check APulso.CutChain.row
+#check APulso.CutChain.finite_cut
+#check APulso.CutChain.unit
+#check APulso.CutChain.transfer
+#check APulso.CutChain.orders
+#check APulso.CutChain.not_summable
+
+-- §1.41.14. How much did each repetition cost?
+#check APulso.CutChain.price
+#check APulso.CutChain.total
+#check APulso.CutChain.pay
+#check APulso.CutChain.necessary
+
+-- §1.41.15. Let the layers keep a little
+#check APulso.CutLeak.amount
+#check APulso.CutLeak.reverse
+#check APulso.CutLeak.transfer
+#check APulso.CutLeak.pay
+#check APulso.CutLeak.total
+#check APulso.CutLeak.gain_eq
+#check APulso.CutLeak.loss_eq
+#check APulso.CutLeak.gain_total
+#check APulso.CutLeak.finite_cut
+#check APulso.CutLeak.lower
+#check APulso.CutLeak.exhaust
+#check APulso.CutLeak.layer_moment
+#check APulso.CutLeak.not_summable
+#check APulso.CutLeak.subcritical
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

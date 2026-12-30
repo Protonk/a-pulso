@@ -579,6 +579,10 @@ needs one power of the length. In [the doubling test](../APulso/CutTest.lean)
 `changeAt u r T n` uses radii `n+1` and `2*(n+1)`, beginning at 1.
 Its inputs do not include a gap or a terminal state.
 
+§1.41.13–15 uses [a table of numbers](../APulso/CutChain.lean).
+`CutChain` and `CutLeak` have their own row labels. Their
+prices test (141). Neither table supplies an arc.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -886,6 +890,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.9–10 Two signs | [Row estimate](../APulso/CutGain.lean) · [Losses](../APulso/CutLoss.lean) | `CutFlow.loss_bound` gives (135) and `CutFlow.linear` gives (138) on finite lists. |
 | §1.41.11 Joining | [Gain criterion](../APulso/CutJoin.lean) · [Logarithm](../APulso/RelayArrival.lean) | `CutFlow.criterion_weight` includes (136). `CutFlow.absolute_of_joins` takes absolute values before integration. |
 | §1.41.12 Doubling | [Counting](../APulso/CutCount.lean) · [Signed test](../APulso/CutTest.lean) | `CutFlow.change_criterion` and `CutFlow.change_diverges` give the two alternatives in (140). |
+| §1.41.13–14 A repeated unit | [Transfers](../APulso/CutChain.lean) · [Prices](../APulso/CutPrices.lean) | Compare `CutChain.pay` and `CutChain.necessary` on the same lists. |
+| §1.41.15 What the layers keep | [Varying the unit](../APulso/CutLeak.lean) | `CutLeak.layer_moment` gives three per layer after the root. `CutLeak.exhaust` gives the limiting outward amount. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

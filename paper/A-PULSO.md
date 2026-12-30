@@ -19292,6 +19292,116 @@ positive length would appear just once. It is the
 repetition of a row in overlapping comparisons
 that supplies the length in (136).
 
+#### 1.41.13. A unit through every cut
+
+Could the bound in (128) itself make (132)
+impossible? Try some numbers in place of the
+integrated transfers. These are labels with
+assigned lengths. We give no velocities or dates.
+
+In layer $j=0,1,\ldots$ put $N_j=64^j$ rows of
+length $R_j=4^j$. Call the sole row of layer zero
+the root. From every row in $j$ to every row in
+$j+1$ put
+$$
+                   e_{pq}=\frac{1}{N_j N_{j+1}} .
+$$
+Reverse with a minus sign and otherwise put zero.
+One unit goes from each layer to the next. The
+root sends one. Every other row receives $1/N_j$
+and sends $1/N_j$. Consequently the signed amount
+out of **any** finite set containing the root is
+one. The set can cut through as many layers as we
+like. All transfers internal to it cancel.
+
+Each row has only finitely many neighbours. Yet
+$$
+      \sum_p\sum_q e_{pq}=1,\qquad
+      \sum_q\sum_p e_{pq}=-1 .
+$$
+The outer sums converge absolutely in both cases.
+The joint sum fails to converge absolutely. This
+is one reason to specify how a comparison like
+(126) is made.
+
+All the net gains in this example vanish. By
+(136) this would give a join on the actual motion,
+and hence $D=0$. First see how little the transfers
+themselves cost. Then we will let each layer keep
+something.
+
+#### 1.41.14. How much did each repetition cost?
+
+Ask for numbers $P_q\ge0$ giving the last bound
+of (128) for our table, for every finite list $S$.
+$$
+           \sum_{p\in S}|e_{pq}|
+                \le\frac{\sqrt{\# S}}{R_j}P_q
+                \qquad(q\text{ in layer }j).                  \tag{141}
+$$
+For $j\ge1$ try the whole preceding layer as $S$.
+We obtain
+$$
+          \sum_{q\text{ in }j} P_q
+          \ge\frac{R_j}{\sqrt{N_{j-1}}}=8\cdot 2^{-j}.
+$$
+This is almost enough for **all** lists at once.
+Indeed a neighbouring layer with $k$ rows gives
+a vector of $k$ absolute values $1/(kN_j)$ at
+$q$. Its Euclidean norm is $1/(\sqrt k N_j)$.
+The two neighbours together give norm at most
+$$
+     \frac{8+1/8}{8^j N_j}\le\frac{9}{8^j N_j}
+$$
+and the upper bound works also at the root.
+By Cauchy–Schwarz we may take
+$$
+         P_q=\frac{9\cdot 2^{-j}}{N_j},\qquad
+                         \sum_q P_q=18 .
+$$
+The unit has been sent infinitely often. The
+sum of the prices required by (141) can be
+finite. At the receiving row the number of
+sources has grown faster than the square of
+its assigned length.
+
+#### 1.41.15. Let the layers keep a little
+
+Multiply the entries from layer $j$ to layer
+$j+1$, and their reverses, by
+$$
+                         1+4^{-j} .
+$$
+Doubling the previous prices suffices in (141).
+The root now sends two. The net gains are uniform
+within each layer. For $j\ge1$ they sum there to
+$$
+          (1+4^{-(j-1)})-(1+4^{-j})=3\cdot4^{-j}.
+$$
+All gains together sum to one. For any finite set
+containing the root, subtract the gains inside from
+two to get the amount out. It exceeds one and tends
+to one under exhaustion.
+
+Multiply each gain by its row length. The result
+is **three per layer**, forever. Multiplying instead
+by $a^j$ for any $0<a<4$ gives a convergent sum.
+We have exactly the divergence required in (136)
+and only one row with any net loss.
+
+We can even do (140) by hand. Each layer $j\ge1$
+enters the difference at $4^j/2<n\le4^j$. This
+adds $3/2$ to the series per layer. Yet at the
+single cut $n=4^j$ the amount above one is just
+$$
+                        \sum_{i\ge j}3\cdot4^{-i}
+                            =4/n .
+$$
+Could the excess over a **positive** $D$ be that
+small on the motion? In our table there was never
+any requirement that the transfer from $p$ to $q$
+use an actual coefficient at $q-p$.
+
 
 ## 2. Freeboard
 

@@ -56,13 +56,16 @@ import APulso.CrosswindRate
 import APulso.CrosswindSum
 import APulso.CrosswindWork
 import APulso.CutBalance
+import APulso.CutChain
 import APulso.CutCount
 import APulso.CutFlow
 import APulso.CutGain
 import APulso.CutJoin
+import APulso.CutLeak
 import APulso.CutLimit
 import APulso.CutLoss
 import APulso.CutMiddle
+import APulso.CutPrices
 import APulso.CutReach
 import APulso.CutRelay
 import APulso.CutRepeat
