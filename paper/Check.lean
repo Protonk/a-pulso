@@ -337,6 +337,9 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Nine.test_fourier
 
 -- §1.7.6. Uniqueness in a whole band of rows
+-- The accumulated coupling bounds a whole family. For uniqueness the
+-- source must first cancel in the difference. See scaled_envelope in §1.19.8.
+#check APulso.RowEnvelope.bound
 -- RowSystem.unique assumes |ε| (H − τ) < 1. At arbitrary amplitude the
 -- bounded difference vanishes by Slice.Strip.silent. See also Thread.rows_of_law in §1.9.26.
 #check APulso.Slice.Strip.silent

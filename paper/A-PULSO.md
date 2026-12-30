@@ -2164,31 +2164,58 @@ $\varepsilon$.
 
 #### 1.7.6. Uniqueness in a whole band of rows
 
-The row system of §1.7.5 has at most one solution among those that are
-continuous in time in each row and uniformly bounded in row and time on $[\tau,H]$. Let $D_m$ be the difference
-of two such solutions. On a subinterval $[u,v]$ where the initial
-differences vanish, integration gives
-$$
- D_m(t)=-\frac{i\varepsilon}{2}
-   \int_u^t e^{-(1+m^2)(t-b)}p(b)(D_{m-1}+D_{m+1})(b)\,db.
-$$
-The integrating factor applies also to a continuous row with the
-stated continuous right derivative. Indeed subtract the integral
-of that derivative and use the zero right derivative criterion of §1.1.5
-componentwise.
+Subtract two solutions of §1.7.5 with the same profile and
+kick. The source cancels. The difference starts at zero.
+To bound it in one row we need its two neighbours, then
+theirs, with no last row. We can bound them all at once.
 
-As $0<p\le1$, the supremum of $|D_m(t)|$ over all rows and this
-interval is at most itself times $|\varepsilon|(v-u)$. Subdivide
-$[\tau,H]$ so that this factor is below one and apply the argument
-on successive intervals. The differences vanish throughout.
+**Let the wind keep the time.** Each neighbour can supply
+at most $|\varepsilon|p(t)/2$ times its own size. Add the two
+multipliers in absolute value and integrate.
+$$
+ \sigma(t)=|\varepsilon|\int_\tau^t p(b)\,db
+           =|\varepsilon|(1-e^{-(t-\tau)}).
+$$
+This clock is known before the replay. The action of §1.1.2
+integrates $W_0(u)^2$ and depends on the motion itself.
 
-The same uniqueness argument applies to the total vertical rows.
-At longitudinal frequency $k$ replace the heat rate by $k^2+m^2$
-and the coupling by $-ik\varepsilon p/2$, so the factor on each
-interval becomes $|k\varepsilon|(v-u)$. Thus every longitudinal frequency
-has its own uniqueness statement. In particular this argument
-covers arbitrary finite kick amplitudes. The length of each
-subinterval may depend on the frequency.
+Here is the estimate we shall use. On $[\tau,H]$ take continuous
+rows $r_m$ uniformly bounded in row and time. Suppose
+$$
+ r_m'=-h_m r_m+F_m,\qquad h_m\ge0,\qquad
+ |F_m(t)|\le\sigma'(t)\sup_n |r_n(t)|,
+$$
+with constant heat rates, continuous inputs and any continuously
+differentiable nondecreasing $\sigma$ starting at zero.
+If $|r_m(\tau)|\le B$ for every $m$, then
+$$
+                   |r_m(t)|\le B e^{\sigma(t)} .
+$$
+
+Why the exponential? If every row stays below $S e^{\sigma(t)}$
+in magnitude then every input is bounded by the derivative of
+that very function. Take the least such $S$,
+$$
+ S=\sup_{m,t}|r_m(t)|e^{-\sigma(t)}<\infty .
+$$
+Integrate each row with its heat factor $e^{-h_m(t-b)}\le1$ for $b\le t$.
+Right derivatives suffice. After applying the integrating
+factor, subtract the integral of the continuous right derivative.
+What remains is constant by §1.1.5. We obtain
+$$
+ |r_m(t)|\le B+S\int_\tau^t \sigma'(b)e^{\sigma(b)}\,db
+           =B+S(e^{\sigma(t)}-1).
+$$
+If $S>B$, divide by $e^{\sigma(t)}$. Every ratio is at most
+$S-(S-B)e^{-\sigma(H)}$, short of the supremum by a fixed
+positive amount. Hence $S\le B$.
+
+For the difference above take $B=0$ and $h_m=1+m^2$.
+Every row vanishes. The same proof works for the total vertical
+rows at any fixed longitudinal frequency $k$. The heat rate
+is $k^2+m^2$ and the input from each neighbour has multiplier
+$-ik\varepsilon p/2$. Use $\sigma'=|k\varepsilon|p$. Uniqueness
+requires no restriction on the size of the kick.
 
 Superposition in $a$ for the vertical response follows by adding
 the row equations at a fixed kick. The common kick is applied once
@@ -2532,9 +2559,9 @@ $$
  p\,\frac{P^h_{j,m-1}+P^h_{j,m+1}}2\right),
 $$
 with both parities represented.
-Use the clock
+At unit kick the clock of §1.7.6 advances between $u$ and $t$ by
 $$
- C(u,t)=\int_u^t p(y)\,dy,\qquad V_n(u,t)=C(u,t)^n/n!.
+ C(u,t)=\sigma(t)-\sigma(u)=\int_u^t p(y)\,dy,\qquad V_n(u,t)=C(u,t)^n/n!.
 $$
 Choose $x<B<d$ and then an integer $M>1$ so large that
 $\rho C(B,H)>C(d,H)$, where $\rho=1-1/M$.
@@ -2605,7 +2632,11 @@ for an integer $N$. The bound on the price is independent of $N$, since the four
 $$
  z_j'=-(1+j^2)z_j-\frac{ib}{2}e^{-t}(z_{j-1}+z_{j+1}).
 $$
-Only longitudinal frequencies $\pm1$ occur in the vertical velocity. Indeed every other longitudinal frequency obeys its own homogeneous system with zero initial data. As in §1.7.6, on each short interval its heat integrals bound the supremum by itself times the interval length times the absolute longitudinal frequency times $|b|$. Subdivide until that factor is below one. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
+Only longitudinal frequencies $\pm1$ occur in the vertical
+velocity. At any other frequency $k$ the rows start at zero,
+are bounded on compact time intervals by regularity and obey
+the homogeneous equation with $\sigma'=|kb|e^{-t}$ in §1.7.6.
+They stay zero. The mean is therefore $2e_z\operatorname{Re}(e^{ix}z_0)$.
 
 #### 1.8.2. Delay the first visible derivative
 
@@ -2668,14 +2699,15 @@ $$
  Z_j(t)=e^{-j^2t}Z_j(0)+r\int_0^t
  e^{-j^2(t-s)}e^{-s}(Z_{j-1}-Z_{j+1})(s)\,ds .
 $$
-Take the supremum $M_T$ of the magnitudes of the rescaled rows
-on $[0,T]$. Writing $M_0$ for the initial supremum, we have
+Let $M_0$ be the initial supremum of the row magnitudes.
+The two neighbours in this integral give $\sigma'=2|r|e^{-t}$ in §1.7.6. On every finite
+interval we obtain
 $$
- M_T\le M_0+2|r|M_T\int_0^T e^{-t}\,dt,\qquad M_T\le2M_0.
+ |Z_j(t)|\le M_0 e^{2|r|(1-e^{-t})}\le 2M_0 ,
 $$
-Here $2|r|<1/2$. The same estimate with $M_0=0$ proves
-uniqueness among solutions uniformly bounded in row and time on
-compact intervals.
+since $2|r|<1/2$ and $e^{1/2}<2$. Taking zero initial bound
+for the difference gives uniqueness among rows uniformly
+bounded on each compact time interval.
 
 At $j=0$ there is no heat decay left. Hence
 $$
@@ -5049,22 +5081,12 @@ Put $Z_j=i^jz_j$ for every integer $j$. On $[0,1]$ we have
 $$
  Z'_j+\lambda_j Z_j=c(Z_{j-1}-Z_{j+1}).
 $$
-The $Z_j$ are uniformly bounded in $j$ and time by the
-initial $\|u\|_0$, by the first law of §1.11.2. The initial
-values are real. We show that every $Z_j$ stays real without
-imposing a last row on the system.
-
-Suppose $|\operatorname{Im}Z_j(t)|\le R e^{4t}$ throughout,
-for all $j$. Some $R>0$ works by the uniform bound. Either sign
-$f$ of the imaginary part at row $j$ starts at zero and satisfies
-$$
- f'+\lambda_j f\le 2R e^{4t}.
-$$
-The function $(R/2)e^{4t}$ starts above it, and applying the
-same differential operator gives
-$(4+\lambda_j)(R/2)e^{4t}\ge2R e^{4t}$. Multiply the difference
-by $e^{\lambda_j t}$ and integrate. We have halved the common
-bound. Iteration gives zero for every imaginary part.
+By the first law of §1.11.2 the initial $\|u\|_0$ bounds
+every $|Z_j|$ throughout. The coefficients in the equation
+are real, so the imaginary parts obey the same equation.
+They start at zero since only $Z_0(0)=1/2$ is nonzero.
+The two neighbours give $\sigma'=2c=2e^{-t}$ in §1.7.6.
+Taking $B=0$ keeps every row real without imposing a last row.
 
 Write $b_j=Z_j$ for $j\ge0$. Now $F_j=c b_j b_{j+1}$.
 It suffices to keep the real numbers $b_j$ strictly positive
@@ -5082,15 +5104,19 @@ $$
  d'_j+\lambda_j d_j&=c d_{j-1}+(2j+1-c)b_{j+1}+c b_{j+2}.
  \end{aligned}
 $$
-Every coefficient on the right is nonnegative. Suppose all
-$b_j,d_j$ for $j\ge1$ are bounded below by $-R e^{8t}$. Again
-some $R>0$ works. Both right sides are bounded below by
+Every coefficient on the right is nonnegative, but $2j+1-c$
+grows with $j$. We need the heat rate of each row this time.
+Suppose $b_j,d_j$ for $j\ge1$ are bounded below by $-R e^{8t}$.
+Some $R>0$ works by the uniform bound in §1.13.4. Both right
+sides are bounded below by
 $-(2j+2)R e^{8t}$. Since
 $$
  2j+2<(\lambda_j+8)/2 ,
 $$
-comparison with $-(R/2)e^{8t}$ halves the bound as in §1.13.4.
-Iteration gives $b_j\ge b_{j+1}\ge0$ for $j\ge0$.
+for $f=b_j$ or $d_j$ we have
+$(\partial_t+\lambda_j)(f+(R/2)e^{8t})\ge0$.
+Multiply by $e^{\lambda_j t}$ and integrate from zero.
+This halves $R$. Iteration gives $b_j\ge b_{j+1}\ge0$ for $j\ge0$.
 
 Now $b_0>0$. Induct on $j$ at an interior time.
 If $b_{j-1}>0$ and $b_j=0$, then $b_{j+1}=0$, so
@@ -6529,31 +6555,22 @@ whenever their sums $c_j+c_{-j}$ agree at launch for every $j$.
 The indices $j,-j$ here both have first coordinate 1. They
 are reflections, each with its own conjugate.
 
-To see this for the actual coasts, let $z_j$ be the difference
-of their coefficients and $y_j=z_j+z_{-j}$. Both sequences
-satisfy the same row equation since reflection exchanges the
-neighbours. Fix $T>0$ and on $[0,T]$ put
+Subtract the two families of vertical coefficients in §1.17.3.
+Their difference $z_j$ obeys the same equation. Reflection
+exchanges the two neighbours, so $y_j=z_j+z_{-j}$ satisfies
 $$
- M=2+W_0(u)+W_0(\widetilde u),\qquad
- A(t)=\int_0^t M(s)^2\,ds .
+ y_j'=-(1+j^2)y_j-i e^{-t}(y_{j-1}+y_{j+1}).
 $$
-This continuous $M$ bounds $2e^{-t}$ and every $|z_j|$.
-In particular $|y_j|\le2M$. Each $y_j$ starts at zero and
-its input has length at most $2M^2$. Integrating with the
-heat factor gives $|y_j(t)|\le2A(t)$.
+The common shear is essential here. It gives both launches
+the same coefficient $-i e^{-t}$ at either neighbour.
 
-If $X$ bounds the squared lengths of both neighbours at a
-date, the equation and completion of a square give
-$$
- (|y_j|^2)'\le -2|y_j|^2+2M|y_j|\sqrt X\le M^2X/2 .
-$$
-Starting at $4A^2$ and repeating this estimate $m$ times
-bounds every $|y_j|^2$ by
-$$
-                  \frac{8A^{m+2}}{2^m(m+2)!}.
-$$
-Indeed each step integrates the preceding bound against
-$dA/2$. At $T$ let $m$ tend to infinity. Then $2z_0=y_0=0$.
+All $y_j$ start at zero. On each $[0,T]$ the two coasts have
+bounded norms and hence uniformly bounded coefficients.
+Use §1.7.6 with $\sigma'=2e^{-t}$ and $B=0$. Every $y_j$
+vanishes. The argument works for any two families bounded
+on compact intervals and obeying this row equation.
+At the centre reflection counts the same row twice, so
+$2z_0=y_0=0$.
 This proves equality at every date, without inferring a
 future from agreement of derivatives at launch.
 
@@ -6714,11 +6731,11 @@ sign of $s$ at all sufficiently small positive times.
 hence its gain stay fixed. For a change $w,-w$ at a single
 pair the new vertical coefficients have the form
 $c_j(t)+w e_j(t)$. Here $e$ starts with $1,-1$ there and
-zero elsewhere in the vertical field, with the same shear. Indeed the difference
-from this formula solves the row equation with zero initial
-data. Apply the estimate of §1.17.5 directly to that
-difference, taking $M$ large enough to bound the three
-motions with their multipliers on $[0,T]$.
+zero elsewhere in the vertical field, with the same shear.
+The difference from this formula solves the row equation
+with zero initial data. All three families are bounded on
+$[0,T]$. Apply §1.7.6 to their difference with $\sigma'=2e^{-t}$
+and $B=0$.
 
 Thus the neighbouring work rates and $\Delta$ are jointly
 continuous in time and the turn. For the gap use
@@ -7113,14 +7130,14 @@ converges there too. We have the row equations, including
 right derivatives at zero, and holomorphic rows in the
 open half-plane.
 
-At any attained date these are the actual rows. Indeed
-the difference solves the same equations with zero initial
-values. On the compact interval to that date each family
-is bounded uniformly in the row index, for the actual
-flow by its continuous sum of absolute coefficients.
-The estimate in §1.19.8 below with zero initial bound
-gives equality. Continuing the rows alone makes no claim
-of attainment.
+At any attained date these are the actual rows. On the
+compact interval to that date both families are bounded
+uniformly in the row index, the series by the estimate
+above and the actual flow by its continuous sum of
+absolute coefficients. Their difference obeys the same
+row equations with zero initial values. The two neighbours
+give $\sigma'=2e^{-t}$ in §1.7.6, so the difference vanishes.
+Continuing the rows alone makes no claim of attainment.
 
 #### 1.19.3. Put a complex clock on a real reading
 
@@ -7298,38 +7315,28 @@ Write $Z_j(t)=e^t c_j(t)$. Then
 $$
  Z_j'=-j^2 Z_j-i e^{-t}(Z_{j-1}+Z_{j+1}).
 $$
-We shall use $|Z_j(t)|\le M=e^2B$ for $j\in\mathbb Z$,
-$t\ge0$. Only a bound
-on the initial rows and boundedness on each compact
-time interval are required.
+How much can the wind add after we have taken out
+the common heat decay? Each neighbour still comes
+with a factor of size $e^{-t}$. Together they give
+the clock of §1.7.6,
+$$
+                  \sigma(t)=2\int_0^t e^{-s}\,ds=2(1-e^{-t}).
+$$
+It never reaches two. The heat rates left over are
+$j^2\ge0$, even at the centre where the rate is zero.
 
-**Take the supremum on a finite interval first.**
-Fix $T>0$ and set
+Suppose $|c_j(0)|\le B$ and the rows are uniformly
+bounded on each compact time interval. The same
+holds for $Z_j$ since $e^t\le e^T$ on $[0,T]$.
+For instance the series in §1.19.2 gives the rough
+bound $B e^{3T}$ there. Apply §1.7.6 to get
 $$
- E(t)=e^{2(1-e^{-t})},\qquad
- S=\sup_{j\in\mathbb Z,\ 0\le t\le T}\frac{|Z_j(t)|}{E(t)} .
+ |Z_j(t)|\le B e^{2(1-e^{-t})}\le M=e^2 B .
 $$
-Use the integrating factor for the diagonal term.
-The multiplier $e^{-j^2(t-s)}$ from time $s$ to $t$
-is at most one. Consequently
-$$
- |Z_j(t)|\le B+\int_0^t 2e^{-s} E(s)S\,ds
-       = B+(E(t)-1)S .
-$$
-If $S>B$, division by $E(t)$ gives
-$$
-   \frac{|Z_j(t)|}{E(t)}\le S-\frac{S-B}{E(t)}
-              \le S-\frac{S-B}{e^2}<S.
-$$
-This contradicts the definition of $S$ since the gap
-is uniform. Thus $S\le B$, independently of $T$.
-For two bounded row computations starting together
-the same argument on their difference gives
-$S=0$.
-
-The central equation in particular gives
-$|Z_0'|\le 2Me^{-t}$. This will let us use a reading
-at one date to constrain other dates.
+This bound is independent of $T$. At the centre
+the equation now gives $|Z_0'|\le 2Me^{-t}$. This
+will let us use a reading at one date to constrain
+other dates.
 
 #### 1.19.9. One reading of the recipient
 
@@ -7797,11 +7804,11 @@ It is bounded on every compact interval by the
 row bound times $|e|$. Do the same on the other
 coast using any fixed $e'$.
 
-If the projected rows agree initially, they agree
-thereafter by uniqueness in §1.17.5. If only their
-reflected sums agree initially, we still have
-agreement at the centre. These statements apply to
-the difference of the two projected families.
+If the projected rows agree initially, §1.7.6
+with $\sigma'=2e^{-t}$ keeps them equal. If only
+their reflected sums agree initially, §1.17.5
+still gives agreement at the centre. Both arguments
+apply to the difference of the projected families.
 
 **Use this twice.** First fix any initial index $k$.
 Take $e=r_k$ and $e'=r'_k$. Equality of the tables
@@ -16670,11 +16677,14 @@ $$
 The plus sign on the first term comes from $-iN$ times $i$.
 
 On $[0,T]$ all rows are bounded by continuity in
-$\|\cdot\|_3$. Thus the sum converges uniformly. The proof
-of §1.7.6 gives uniqueness on the line. Over a duration
-$h$ the supremum of a difference starting at zero is
-bounded by $hB_*$ times itself, with
-$B_*=2N\sum_{m>0}|A_m|$. Subdivide for this one $N$.
+$\|\cdot\|_3$. Thus the sum converges uniformly. At this
+fixed $N$ the total of the absolute multipliers is bounded by
+$$
+  2N\sum_{m>0}|a_m(t)|\le B_*=2N\sum_{m>0}|A_m|<\infty .
+$$
+Use $\sigma(t)=B_*t$ in §1.7.6 on the difference of
+two solutions starting together. This gives uniqueness
+on the line even with infinitely many neighbours.
 In particular real rows stay real and their evolution
 is linear, whatever we put on the other lines.
 
