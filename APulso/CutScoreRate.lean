@@ -94,7 +94,7 @@ theorem small_iff_totalAbs (h : Run u g s T) (hr : r ∈ Ico s T) :
 
 /-- The absolute work at one state can be bounded with just one
 frequency on the output. -/
-private theorem absolute_work_le (x : State) (F : Finset Lattice) :
+theorem absolute_work_le (x : State) (F : Finset Lattice) :
     (∑ p ∈ F, ‖out x {p}‖) ≤ 2 * energy x * plusOne x.val := by
   have w := (summable_masses x.property.1.1
     (lower_order x.property.1.1 (by decide : 3 ≤ 5) x.property.2)).2.2
