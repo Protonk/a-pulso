@@ -63,6 +63,7 @@ import APulso.CutClock
 import APulso.CutCount
 import APulso.CutFlow
 import APulso.CutGain
+import APulso.CutHalf
 import APulso.CutJoin
 import APulso.CutLate
 import APulso.CutLeak
@@ -71,6 +72,8 @@ import APulso.CutLoss
 import APulso.CutLower
 import APulso.CutMiddle
 import APulso.CutOverlap
+import APulso.CutPeak
+import APulso.CutPeakSum
 import APulso.CutPrices
 import APulso.CutRadialCost
 import APulso.CutRadialFlow
@@ -82,10 +85,12 @@ import APulso.CutRelay
 import APulso.CutRepeat
 import APulso.CutReturn
 import APulso.CutScoreRate
+import APulso.CutShort
 import APulso.CutSlope
 import APulso.CutSplit
 import APulso.CutTest
 import APulso.CutThird
+import APulso.CutThree
 import APulso.CutTransfer
 import APulso.CutWeight
 import APulso.CutWeightRow
