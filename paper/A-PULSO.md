@@ -19079,6 +19079,79 @@ There is no assertion that a row receives before
 it sends. We have changed the rows in the question
 at each repetition.
 
+#### 1.41.7. Where is the third row?
+
+Each $J_{pq}$ in (131) uses a third row, $q-p$.
+Could the same old rows do all the transporting?
+Keep $G,H$ as before but go only **half** as far
+for the destinations. Take
+$$
+ L=G\setminus F,\qquad
+ M'=\{q\notin G:|q|<\tfrac{\lambda}{2}\sqrt{\# G}\}.
+$$
+By (131) the integral of $J(L,M')$ still tends
+to $D$. At each $q\in M'$ strike out all terms
+with $q-p\in F$. There are at most $\# F$ of them
+since $p\mapsto q-p$ is injective. Also
+$|q|\ge\lambda\sqrt{\# F}$. Thus (128) bounds the
+total absolute work struck out by the same tail
+as in (129). We have proved
+$$
+ \lim_{F\uparrow}\int_r^T
+    \sum_{q\in M'}\ \sum_{\substack{p\in L\\ q-p\notin F}}
+                    J_{pq}=D .                               \tag{133}
+$$
+Now $|p|<|q|$, so $|q-p|<2|q|<\lambda\sqrt{\# G}$.
+**All three rows** lie in $H\setminus F$.
+We used half the distance to leave room for the
+third one.
+
+Apply this at each $F_i$ in (132). A retained
+triple meets both $L_i$ and $L_{i+1}$ and lies
+entirely in their union. It cannot be a retained
+triple at another step, even with its roles
+permuted. We can take $F_0$ symmetric under
+negation by adjoining its negatives at the start.
+Then the same holds even up to conjugacy.
+
+#### 1.41.8. Did the same rows send it on?
+
+Take three successive full layers $L,M,R$ starting
+outside $F$. Here $M$ denotes the middle layer.
+Write $j(A,B)=\int_r^T J(A,B)$ and at $p\in M$ put
+$$
+ i_p=j(L,\{p\}),\qquad o_p=j(\{p\},R),\qquad
+ P=\{p\in M:o_p\le i_p\}.
+$$
+Both totals tend to $D$ by (131). How much do the
+individual readings disagree? We claim
+$$
+       2 j(P,M\setminus P)-\sum_{p\in M}|i_p-o_p|
+                      \longrightarrow 0 .                    \tag{134}
+$$
+Draw the cut around $K=F\cup L\cup P$. Put
+$B=F\cup L$, $Q=M\setminus P$, $U=B\cup M\cup R$.
+Cancel transfers inside $K$ and expand what is left.
+$$
+ j(K,U)=
+ \sum_{p\in M}\min(i_p,o_p)+j(P,Q)+j(B,R)+j(F,Q).
+$$
+Indeed $L$ sends to $Q$ and $P$ sends to $R$.
+These give exactly the smaller readings.
+
+The two last terms tend to zero by (129), as each
+skips a whole layer. And $U$ contains the required
+enlargement of $K$, since $K\subseteq B\cup M$.
+So $j(K,U)\to D$ by (130). Use
+$2\min(i,o)=i+o-|i-o|$ to obtain (134).
+
+A large disagreement requires a large signed
+transfer **inside** the middle layer, across a
+division picked out by the disagreement itself.
+Either reading can be negative. This calculation
+uses no pairing of individual arrivals with
+subsequent departures.
+
 
 ## 2. Freeboard
 

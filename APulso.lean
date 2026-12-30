@@ -58,10 +58,12 @@ import APulso.CrosswindWork
 import APulso.CutBalance
 import APulso.CutFlow
 import APulso.CutLimit
+import APulso.CutMiddle
 import APulso.CutReach
 import APulso.CutRelay
 import APulso.CutRepeat
 import APulso.CutReturn
+import APulso.CutThird
 import APulso.CutTransfer
 import APulso.CutWindow
 import APulso.CycleLines

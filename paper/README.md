@@ -567,6 +567,11 @@ and [the iteration](../APulso/CutRepeat.lean) together.
 positive multiplier. For the change when the start varies see
 `CutFlow.late_start`.
 
+For (133) [`CutFlow.third`](../APulso/CutThird.lean) locates the
+transporter. In (134) use the full layers again.
+[`CutFlow.middle_identity`](../APulso/CutMiddle.lean) holds before
+taking a limit.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -870,6 +875,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.2–3 Recover the gap | [Balance](../APulso/CutBalance.lean) · [Limit](../APulso/CutLimit.lean) | `CutFlow.restart` gives (126) for every fixed attained start. `CutFlow.rows` sums the signed singleton integrals. |
 | §1.41.4–5 Restrict the destinations | [Lists](../APulso/CutReach.lean) · [Price](../APulso/CutWindow.lean) · [Integrals](../APulso/CutReturn.lean) | `CutFlow.finite` passes to the limit in the error in (129). |
 | §1.41.6 New sources and destinations | [Two enlargements](../APulso/CutReturn.lean) · [Iteration](../APulso/CutRepeat.lean) | `CutFlow.step_two` allows different multipliers. `CutFlow.repeated` gives (132). |
+| §1.41.7–8 The third key and the middle layer | [Three keys](../APulso/CutThird.lean) · [Disagreement](../APulso/CutMiddle.lean) | `CutFlow.confined` gives (133). `CutFlow.middle_difference` gives (134) with the signs retained. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

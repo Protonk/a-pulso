@@ -3619,6 +3619,21 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.skip
 #check APulso.CutFlow.late_start
 
+-- §1.41.7. Where is the third row?
+#check APulso.CutFlow.third
+#check APulso.CutFlow.old_card
+#check APulso.CutFlow.removed_bound
+#check APulso.CutFlow.kept
+#check APulso.CutFlow.confined
+
+-- §1.41.8. Did the same rows send it on?
+#check APulso.CutFlow.signed
+#check APulso.CutFlow.lesser
+#check APulso.CutFlow.side
+#check APulso.CutFlow.middle_identity
+#check APulso.CutFlow.middle
+#check APulso.CutFlow.middle_difference
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
