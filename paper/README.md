@@ -555,6 +555,12 @@ nonlinear output settles. [`Side.survives`](../APulso/LineKeep.lean)
 allows each occupied row to choose its own deletion in (124).
 All comparisons here concern attained dates before the cut.
 
+For §1.41 compare [the two launches](../APulso/CutRelay.lean)
+using `CutFlow.insert_helper`. The sign in (125) is outward.
+[`CutFlow.restart`](../APulso/CutLimit.lean) exhausts finite cuts
+after fixing the start, whereas `CutFlow.at_state` exhausts them at
+one date. `CutFlow.rows` takes the absolute value after integration.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -854,6 +860,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.40.13–14 Threshold | [Marking](../APulso/LineRun.lean) · [Actual motion](../APulso/LineEnds.lean) | `LinePath.runs` gives the signed bound on the marked ends. `consecutive` locates them by band and line. |
 | §1.40.15–16 Both signs | [Loss](../APulso/LineLoss.lean) · [Order of limits](../APulso/LineDrop.lean) · [Opposite signs](../APulso/LineSigns.lean) | `LineWork.drop` permits any integrable allowance in (119). |
 | §1.40.17–18 Supplying the rows | [Output count](../APulso/LineWork.lean) · [Input lines](../APulso/LineFeeding.lean) · [Simultaneous selections](../APulso/LineBoth.lean) · [Deletion](../APulso/LineKeep.lean) | `LineWork.both` gives (123) on both signs at one date. The bands need not agree. |
+| §1.41.1 Add a helper | [Signs](../APulso/CutFlow.lean) · [Cancellation](../APulso/CutTransfer.lean) · [Launches](../APulso/CutRelay.lean) | `CutFlow.cross` gives (125). Even keeping every destination does not determine the new sum. |
+| §1.41.2–3 Recover the gap | [Balance](../APulso/CutBalance.lean) · [Limit](../APulso/CutLimit.lean) | `CutFlow.restart` gives (126) for every fixed attained start. `CutFlow.rows` sums the signed singleton integrals. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

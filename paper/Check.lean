@@ -3567,6 +3567,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LineWork.Side.survives
 #check APulso.LineWork.Side.many
 
+-- §1.41.1. Add the helper
+#check APulso.CutFlow.edge
+#check APulso.CutFlow.reverse
+#check APulso.CutFlow.received
+#check APulso.CutFlow.sent
+#check APulso.CutFlow.internal
+#check APulso.CutFlow.out
+#check APulso.CutFlow.cross
+#check APulso.CutFlow.landing
+#check APulso.CutFlow.out_insert
+#check APulso.CutFlow.landing_insert
+#check APulso.CutFlow.relay
+#check APulso.CutFlow.insert_helper
+#check APulso.CutFlow.no_restart
+
+-- §1.41.2. A quantity we can recover
+#check APulso.CutFlow.integrable
+#check APulso.CutFlow.edge_integrable
+#check APulso.CutFlow.balance
+#check APulso.CutFlow.force_sum
+#check APulso.CutFlow.restart
+
+-- §1.41.3. Where to take the absolute value
+#check APulso.CutFlow.rows
+#check APulso.CutFlow.at_state
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

@@ -119,6 +119,8 @@ positive exactly for an infinite coast.
 
 §1.40 Can the supply keep changing lines?
 
+§1.41 Can we start again at every cut?
+
 ### 1.1. The question at a clock
 
 #### 1.1.1. The problem at an attained instant
@@ -18852,6 +18854,117 @@ same motion. Recall the obstruction to direct
 help in §1.16.3. Can rows failing (123) for both
 signs relay almost everything between the two
 sides, however large we require $K$ to be?
+
+### 1.41. Can we start again at every cut?
+
+#### 1.41.1. Add the helper
+
+Draw a cut around any finite set $F$ of rows. Write
+$J_{pq}=2 A_{qp}$ with the indices in the order
+**from** $p$ **to** $q$. We doubled the work of
+§1.16.2 to use the squares of §1.40.16. Thus
+$$
+ w_q=\sum_p J_{pq},\qquad J_{pq}=-J_{qp}.
+$$
+Every transfer internal to $F$ cancels. The signed
+amount going out per unit time is
+$$
+ \Phi_F=-\sum_{p\in F}w_p
+       =\sum_{q\notin F}\sum_{p\in F}J_{pq}.                 \tag{125}
+$$
+At each $q$ outside, keep its summand too.
+
+In §1.16.1 take one sign and $h=2$. On $\{0\}$ the
+whole $256$ goes to row $1$. On $\{0,1\}$ the same
+$256$ goes to row $2$. The helper has zero net work.
+Could we predict the effect of adding it if we kept
+every summand in (125)?
+
+Start at the **other** end. Take $F=\{2\}$.
+For **both** launches the answer is $-256$,
+all at row $1$. Now include row $1$.
+$$
+ \Phi_{\{1,2\}}=
+ \begin{cases}
+   -128 & h=1,\\
+   -256 & h=2 .
+ \end{cases}
+$$
+We needed the work at row $1$, including what it
+received from row $0$. The two launches agree on
+every transfer across the original cut. Enlarging
+the cut asks for a transfer entirely outside it.
+
+#### 1.41.2. A quantity we can recover
+
+Return to the motion of §1.39. Fix **any**
+$s\le r<T$. We have
+$$
+ \boxed{\displaystyle\lim_{F\uparrow}
+              \int_r^T\Phi_F=D.}                             \tag{126}
+$$
+The limit runs over all finite sets by inclusion.
+We can take $r=s$. We can also take $r$ arbitrarily
+close to $T$ and recover exactly the same quantity.
+
+Indeed put $Y_F=\sum_{p\in F}|p|^2 x_p^2$ and
+$(u,g)_F=\sum_{p\in F}\operatorname{Re}\langle u_p,g_p\rangle$.
+Integrate the row equations on $[r,t]$, then send
+$t\uparrow T$. By (91),
+$$
+ \int_r^T\Phi_F
+ = E_F(r)-\sum_{p\in F}|a_p|^2
+    +2\int_r^T(u,g)_F-2\int_r^T Y_F .                         \tag{127}
+$$
+Each fixed row has bounded nonlinear work by the
+bound on $B_p$ in §1.39.2. No value of the velocity
+at $T$ enters this calculation.
+
+Exhaust the lattice on the right. Use $Y_F\le Y$
+and $2|(u,g)_F|\le E+\|g\|_0^2$ under the integrals.
+The result is
+$$
+ E(r)-\|a\|_0^2+2\int_r^T(u,g)_0-2\int_r^T Y
+                =E_*-\|a\|_0^2
+$$
+by the balance on $[s,r]$ and §1.39.3. This proves
+(126) without any sign assumption on the summands.
+
+#### 1.41.3. Where to take the absolute value
+
+Put $d_p(r)=\int_r^T\Phi_{\{p\}}$. We have just
+proved that
+$$
+          \sum_p d_p(r)=D,\qquad \sum_p |d_p(r)|<\infty .
+$$
+Indeed the partial sums over **all** finite sets
+converge by (126). In particular we may gather the
+positive terms and the negative terms separately.
+
+What if we add first? At every attained date
+$\sum_p w_p=0$ absolutely, by §1.40.16. Hence
+$$
+ \int_r^T\lim_{F\uparrow}\Phi_F=0 .
+$$
+If $D>0$ there can be no integrable majorant for
+all $|\Phi_F|$ on any such interval, by dominated
+convergence. In particular
+$$
+                    \sum_p\int_r^T |w_p|=\infty .
+$$
+The sum of the absolute works would otherwise do.
+
+There is another way to get zero. Fix $F$ and send
+$r\uparrow T$ in (127). Both the change of the
+squares and the two integrals vanish. So even on a
+sequence of expanding cubes we could choose the
+start on each cube so late that the answers tend
+to zero. In (126) we choose the start **before**
+asking how large a set we need.
+
+Can we recover $D$ using just finitely many
+destinations for each $F$? How far away must we
+look?
 
 
 ## 2. Freeboard
