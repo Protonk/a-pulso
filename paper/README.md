@@ -543,6 +543,12 @@ one late interval for every output. For the converse question see
 `LineDemand.discrepancy` uses the direction of that very discrepancy.
 `Supply.many` gives the common band in §1.40.9.
 
+For the continued fraction in §1.40.11 see
+[`LinePath.fraction`](../APulso/LineSine.lean).
+[`LinePath.consecutive`](../APulso/LineEnds.lean) applies the finite
+calculation on the motion. The common band contains the upper ends
+of runs. Their other vertices can lie outside it.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -838,6 +844,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.40.5 Changing lines | [Two counts](../APulso/LineCover.lean) · [Large steps](../APulso/LineCount.lean) | `LineCover.obstruction` shows why (110) pays for the full step. |
 | §1.40.6–7 Substituting the trace | [Uniform selection](../APulso/LineOutput.lean) · [Half the gap](../APulso/LineDefect.lean) | `LineDefect.orders` controls even the sum of absolute differences in (112). |
 | §1.40.8–9 Signed orders | [Comparable inputs](../APulso/LineMatch.lean) · [Two cuts](../APulso/LineSignal.lean) · [Common band](../APulso/LineCrowd.lean) · [Application](../APulso/LineDemand.lean) | `LineDemand.Supply.remains` allows any deletion satisfying (108). |
+| §1.40.10–12 Consecutive links | [Both orders](../APulso/LineLink.lean) · [Sine ratios](../APulso/LineSine.lean) · [Paths](../APulso/LinePath.lean) | `LinePath.path` takes the finite list in (115) as input. |
+| §1.40.13–14 Threshold | [Marking](../APulso/LineRun.lean) · [Actual motion](../APulso/LineEnds.lean) | `LinePath.runs` gives the signed bound on the marked ends. `consecutive` locates them by band and line. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

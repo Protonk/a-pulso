@@ -3505,6 +3505,37 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LineCrowd.find
 #check APulso.LineDemand.Supply.many
 
+-- §1.40.10. Let the neighbors exchange jobs
+#check APulso.LineLink.link
+#check APulso.LineLink.swap
+#check APulso.LineLink.reverse
+#check APulso.LineLink.pair_bound
+#check APulso.LineLink.bound
+#check APulso.LineLink.full
+#check APulso.LineLink.limit
+
+-- §1.40.11. A continued fraction for how far back
+#check APulso.LinePath.Chain
+#check APulso.LinePath.rate
+#check APulso.LinePath.rate_bounds
+#check APulso.LinePath.fraction
+
+-- §1.40.12. Which vertices have to pay?
+#check APulso.LinePath.path
+#check APulso.LinePath.ends
+#check APulso.LinePath.short
+#check APulso.LinePath.split
+
+-- §1.40.13. A threshold for consecutive uses
+#check APulso.LinePath.Good
+#check APulso.LinePath.Good.order
+#check APulso.LinePath.loss
+#check APulso.LinePath.runs
+
+-- §1.40.14. How far to mark a return
+#check APulso.LinePath.rate_two
+#check APulso.LinePath.consecutive
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

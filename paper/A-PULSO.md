@@ -18513,6 +18513,192 @@ use. The ordered term at $p$ uses the neighbor
 $p-k$. The same pair also occurs in the opposite
 order, at $k-p$.
 
+#### 1.40.10. Let the neighbors exchange jobs
+
+Give a real linear functional $f$ of norm at most
+one. Group the two orders into a **link**. At the
+upper end $p$ of the step from $p-k$ put
+$$
+ W_p=f\big(T_p(u)+T_{k-p}(u)\big).
+$$
+The sum over all $p$ is $2f(B_k(u,u))$. We counted
+the reflected link at $k-p$ too. Write $x_p=|u_p|$.
+With the projections of §1.40.7, Cauchy–Schwarz on
+two real coordinates gives
+$$
+ \begin{aligned}
+ W_p&\le |k|\big(|u_p^\parallel|\,|u_{k-p}^\perp|
+               +|u_p^\perp|\,|u_{k-p}^\parallel|\big)\\
+    &\le |k| x_p x_{p-k}.
+ \end{aligned}                                                \tag{114}
+$$
+Reality gave the last subscript.
+
+To see why we need both orders take $k=(1,0,0)$,
+$p_j=(j,0,b)$ for $1\le j\le n$ and $b$ a large
+odd integer. Prescribe
+$$
+ u_{p_j}=i^j
+ \begin{cases}
+ (1,0,-j/b)& j\ \text{even},\\
+ (0,1,0)& j\ \text{odd}.
+ \end{cases}
+$$
+Include the conjugates and set all other rows to
+zero. Each row is transverse. For $2\le j\le n$
+exactly one order of the pair $p_j,-p_{j-1}$
+contributes, giving $(0,1,0)$ by (103). The
+transporting row always has even first coordinate.
+
+Thus $|B_k|=n-1$ while $E=2n+O(n^3/b^2)$.
+Take $n$ large and $b/n$ large. We can approach
+$E/2$ without consecutive transporting rows.
+These are separate states. Every occupied row has
+**zero** nonlinear supply. Two odd last coordinates
+cannot add to an odd one.
+
+#### 1.40.11. A continued fraction for how far back
+
+Take a finite set $S$ of upper ends. Suppose there
+are no $h$ consecutive links in it, $h\ge1$. Each
+vertex $p$ can ask how far back the links go.
+Let $d(p)$ be the first $j\ge0$ with $p-jk\notin S$.
+Then $d(p)<h$ and, for $p\in S$,
+$$
+                     d(p)=1+d(p-k).
+$$
+Give a vertex $2\alpha$ times its own square. Reserve
+$r_j$ times the square for the link arriving there
+when $d=j$. Leave $2\alpha-r_j$ for the outgoing link.
+What must one end leave if the other has already
+reserved its share?
+
+To cover $2xy$ by $(2\alpha-r_j)x^2+r_{j+1}y^2$
+with nonnegative coefficients it suffices that
+their product be one. Complete the square. Starting
+at an absent link, try
+$$
+ r_0=0,\qquad r_{j+1}=\frac{1}{2\alpha-r_j}
+                           \quad(j+1<h).                     \tag{115}
+$$
+We can afford exactly $h$ possible depths with
+$$
+ \theta=\frac{\pi}{h+1},\qquad \alpha=\cos\theta,\qquad
+ r_j=\frac{\sin(j\theta)}{\sin((j+1)\theta)}
+                     \quad(0\le j<h).
+$$
+The sine addition formula gives
+$2\alpha-r_j=\sin((j+2)\theta)/\sin((j+1)\theta)$.
+This is positive until the last depth and zero
+there. The next reciprocal would fail. No link
+in $S$ needs it.
+
+#### 1.40.12. Which vertices have to pay?
+
+Sum the inequalities from (115) over $p\in S$,
+using $x=x_{p-k}$ and $y=x_p$. A vertex can
+appear at most once in each job. Its two shares
+add to $2\alpha$. Hence
+$$
+ \sum_{p\in S} x_p x_{p-k}
+       \le \cos\frac{\pi}{h+1}
+                \sum_{p\in S\cup(S-k)} x_p^2 .               \tag{116}
+$$
+We need only the vertices actually touched.
+For $h=2$ this says that isolated links can
+use at most half the sum of squares.
+For $h=3$ the two applications of (115) give
+$1/\sqrt2$ and $\sqrt2$ at $\alpha=1/\sqrt2$.
+
+Now let $G$ be any finite set of upper ends.
+Mark **every** $p$ for which
+$$
+              p,\ p-k,\ \ldots,\ p-(h-1)k\in G .
+$$
+Write $J$ for the set of marks. Remove the links
+with upper ends in $J$. If $h$ consecutive links
+remained, the upper end of that run would already
+have been marked. Overlapping runs cause no problem.
+
+If $p$ and $p-k$ are outside $P$ for all $p\in G$,
+(114) and (116) give
+$$
+ \sum_{p\in G} W_p
+    \le |k|\,\alpha\sum_{p\notin P} x_p^2+\sum_{p\in J} W_p .
+$$
+The marked ends must pay for everything the
+shorter paths cannot supply.
+
+#### 1.40.13. A threshold for consecutive uses
+
+Give $h\ge1$, $\varepsilon>0$, $C\ge0$ and a
+finite $Q$ to avoid. Keep $\alpha=\cos(\pi/(h+1))$
+from (116). Write $z$ for the discrepancy of
+§1.40.8 and $f$ for its direction. At sufficiently
+late dates suppose
+$$
+                     |z|>(\alpha D/2+3\varepsilon)|k| .            \tag{117}
+$$
+Take $P$ closed under negation, containing $Q$ and
+a large ball. Require the squared trace tail to
+be below $\varepsilon$. Eventually the squared
+tail of $u$ is below $D+\varepsilon$ by §1.39.3.
+
+Remove $P\cup(k-P)$ as in §1.40.8. The cut costs
+at most $\varepsilon |k|/2$ by (111), and the
+remaining trace at most that much by §1.40.7.
+Every sufficiently large finite partial sum
+witnesses the strict inequality (117). We may
+therefore close its index set under $p\mapsto k-p$.
+On what remains the sum of $W_p$ exceeds
+$(\alpha D+4\varepsilon)|k|$, since it counts both
+orders twice.
+
+Keep as $G$ the links there with
+$$
+ W_p>\frac{\varepsilon}{2(M+1)}\,|k|
+                          (x_p^2+x_{p-k}^2) .                 \tag{118}
+$$
+The discarded signed sum is at most
+$\varepsilon |k|$. For each kept link at least
+one order meets the same test with half the
+coefficient. Which order can change at each step.
+
+#### 1.40.14. How far to mark a return
+
+Mark the ends $J$ in $G$ as in §1.40.12.
+We have
+$$
+ (\alpha D+3\varepsilon)|k|
+    <\sum_{p\in G} W_p
+    \le |k|\,\alpha(D+\varepsilon)+\sum_{p\in J} W_p .
+$$
+In particular the marks carry more than
+$\varepsilon |k|$. The ball in §1.40.13 can
+be taken large enough in advance that this is
+impossible for **any** $J$ satisfying (108).
+Use (114) and the product estimate of §1.40.6.
+
+Fix $k\ne0$. Choose $L,m\ge0$ and take $C$ from
+(110). Apply the argument of §1.40.9 to the marks
+themselves. In one band, beyond any prescribed
+cutoff, more than $L R$ lines each have more than
+$m$ ends of runs of $h$ consecutive links satisfying
+(118). The **ends** are in the common band. The
+other vertices can lie outside it.
+
+In particular a discrepancy exceeding $D|k|/4$
+by a fixed positive margin at arbitrarily late
+dates forces consecutive pairs there. Approaching
+$D|k|/2$ for $D>0$ forces runs of every prescribed
+finite length. Fix the margin and the length before
+asking how late to look.
+
+In §1.40.10 the rows doing all the work for $k$
+receive nothing from the nonlinearity. What must
+the other rows supply if a positive $D$ is to
+occur on **one motion**?
+
 
 ## 2. Freeboard
 
