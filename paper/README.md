@@ -583,6 +583,13 @@ Its inputs do not include a gap or a terminal state.
 `CutChain` and `CutLeak` have their own row labels. Their
 prices test (141). Neither table supplies an arc.
 
+In §1.41.16–18 the [heat tail](../APulso/CutRadius.lean)
+includes equality at the cutoff. Read
+[`CutFlow.hot_bound`](../APulso/CutRadialCost.lean) with
+[`CutFlow.radial_bound`](../APulso/CutRadialFlow.lean).
+`CutFlow.radial_excess` gives (145) for every strict lower
+threshold. The last question about the matching upper bound is open.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -892,6 +899,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.12 Doubling | [Counting](../APulso/CutCount.lean) · [Signed test](../APulso/CutTest.lean) | `CutFlow.change_criterion` and `CutFlow.change_diverges` give the two alternatives in (140). |
 | §1.41.13–14 A repeated unit | [Transfers](../APulso/CutChain.lean) · [Prices](../APulso/CutPrices.lean) | Compare `CutChain.pay` and `CutChain.necessary` on the same lists. |
 | §1.41.15 What the layers keep | [Varying the unit](../APulso/CutLeak.lean) | `CutLeak.layer_moment` gives three per layer after the root. `CutLeak.exhaust` gives the limiting outward amount. |
+| §1.41.16 Heat and both inputs | [Cuts](../APulso/CutRadius.lean) · [Signed excess](../APulso/CutRadialCost.lean) · [Input tail](../APulso/CutRadialInput.lean) | `CutFlow.input_tail` gives (143) on arbitrary finite lists beyond the cut. |
+| §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

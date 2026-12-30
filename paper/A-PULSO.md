@@ -19402,6 +19402,118 @@ small on the motion? In our table there was never
 any requirement that the transfer from $p$ to $q$
 use an actual coefficient at $q-p$.
 
+#### 1.41.16. Who supplies the price?
+
+Return to the actual motion. Fix $r$ as before,
+use $C_n$ from §1.41.12 and put
+$$
+ \begin{aligned}
+ Y_{\ge n}&=\sum_{|p|\ge n}|p|^2 x_p^2,\qquad
+ \mathcal H_n=\int_r^T Y_{\ge n},\\
+ B_r&=Y(r)+\int_r^T\|g\|_0^2 .
+ \end{aligned}
+$$
+First use (137) with $b_p=n^2$ on $|p|\ge n$.
+Discard the trace. The sum of $d_p(r)$ over
+these rows is $D-C_n$ by §1.41.3. We get
+$$
+                   \mathcal H_n\le C_n-D+B_r/n^2 .                     \tag{142}
+$$
+Indeed divide by $n^2$ and use
+$\sum_{|p|\ge n} x_p(r)^2\le Y(r)/n^2$.
+The heat sums are dominated by $Y$.
+
+Now use the **same rows** in the inputs at
+the more distant cut. We claim at each date
+$$
+              \sum_{|q|\ge 2n} I_q \le 2 E\,Y_{\ge n}.         \tag{143}
+$$
+In each summand of $I_q$ at least one of $p,q-p$
+has length at least $n$. Put the square of the
+length on the longer one, which can only increase
+the summand. If it is $p$, summing the products
+$|p|^2 x_p^2 x_{q-p}^2$ costs at most $Y_{\ge n}E$.
+If it is $q-p$, exchange the two roles to get the
+same bound. Count ties just once.
+
+In the numerical table we could prescribe a price
+at each destination. In (143) its input part must
+come from the very coefficients in (142).
+
+#### 1.41.17. How fast can the excess disappear?
+
+The cut at $2n$ has at most $(4n+1)^3$ rows.
+At every destination $|q|\ge 2n$ their number
+therefore has square root at most $12\sqrt n\,|q|$.
+Apply (128) to all these sources. The sum of
+$P_q$ at these destinations is at most
+$(1+2E)Y_{\ge n}$ by (143). With $M$ again the
+bound for $E$, we obtain
+$$
+              |C_{2n}|\le K\sqrt n\,\mathcal H_n,\qquad
+                    K=12(1+2M).                               \tag{144}
+$$
+All destinations beyond the cut were included,
+however far away. Combining (142) and (144),
+$$
+       \sqrt n\,(C_n-D)
+              \ge \frac{|C_{2n}|}{K}-\frac{B_r}{n^{3/2}} .
+$$
+Now $C_{2n}\to D$. Thus for **every** fixed
+attained start,
+$$
+ \boxed{\displaystyle
+    \liminf_{n\to\infty}\sqrt n\,(C_n-D)\ge D/K .}             \tag{145}
+$$
+The constant is independent of the start. How
+far we have to go to exceed a smaller bound can
+depend on it.
+
+In particular if $D>0$ the cuts must approach
+their limit from above. And even a **half power**
+now gives
+$$
+                    \sum_p\sqrt{|p|}\,h_p=\infty .
+$$
+Indeed $C_n-D$ is the sum of $h_p-\ell_p$ outside
+the cut. If the displayed series converged, its
+tail would bound the left side of (145) before
+taking the limit and would tend to zero.
+
+#### 1.41.18. Try the table again
+
+At $n=4^j$ the excess in §1.41.15 is $4/n$.
+Multiplication by $\sqrt n$ sends it to zero.
+The limiting amount is one. **This table fails
+(145).** We could also use the half power directly.
+Its weighted gains sum to $\sum_{j\ge1}3\cdot2^{-j}$.
+
+Notice the two different tests. A failure to join
+requires the divergence in (140), whatever the
+gap. A positive gap requires the additional
+lower bound (145). When the gap is zero the latter
+gives no positive lower bound at all.
+
+What if the amount passed on in the table were
+$1+2^{-j}$? The layers after the root would keep
+$2^{-j}$ each. At $n=4^j$ the excess would be
+$2/\sqrt n$. We could still double the original
+prices in (141).
+
+This suggests a question on the motion. Suppose
+$D>0$. Could we have, for some fixed $A$ and all
+large $n$,
+$$
+                  C_n-D\le A/\sqrt n\ ?
+$$
+Then by (142) and (144) the integrated heat
+$\mathcal H_n$ would be bounded above and below
+by positive multiples of $1/\sqrt n$. How many
+of the triples $p,q,q-p$ would have to contribute
+together to make (144) work at **every** such cut?
+And what would their own row equations require
+of them?
+
 
 ## 2. Freeboard
 

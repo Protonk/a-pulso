@@ -3702,6 +3702,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutLeak.not_summable
 #check APulso.CutLeak.subcritical
 
+-- §1.41.16. Who supplies the price?
+#check APulso.CutFlow.hot
+#check APulso.CutFlow.hot_nn
+#check APulso.CutFlow.hot_integrable
+#check APulso.CutFlow.heatTail
+#check APulso.CutFlow.flux
+#check APulso.CutFlow.hot_bound
+#check APulso.CutFlow.hot_boundary
+#check APulso.CutFlow.input_tail
+
+-- §1.41.17. How fast can the excess disappear?
+#check APulso.CutFlow.far_price
+#check APulso.CutFlow.radial_now
+#check APulso.CutFlow.radial_bound
+#check APulso.CutFlow.ball_atTop
+#check APulso.CutFlow.flux_limit
+#check APulso.CutFlow.lower_of_bounds
+#check APulso.CutFlow.radial_excess
+#check APulso.CutFlow.half_tail
+#check APulso.CutFlow.half_moment
+
+-- §1.41.18. Try the table again
+#check APulso.CutLeak.subcritical
+#check APulso.CutFlow.radial_excess
+#check APulso.CutFlow.half_moment
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
