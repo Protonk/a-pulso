@@ -12,7 +12,8 @@ Adam (adam@adampunk.com)
 
 Sections 1, 2 and 3 can be read independently. Begin with the
 proofs about switching off a force, the pool in Freeboard, or the
-instructions for reproducing the work.
+instructions for reproducing the work. To try the game of
+§1.42, [deal the cards](https://protonk.github.io/a-pulso/ace/).
 
 §1 Switching off the force in Navier–Stokes flow
 
@@ -120,6 +121,8 @@ positive exactly for an infinite coast.
 §1.40 Can the supply keep changing lines?
 
 §1.41 Can we start again at every cut?
+
+§1.42 Where can the ace play?
 
 ### 1.1. The question at a clock
 
@@ -19514,6 +19517,672 @@ together to make (144) work at **every** such cut?
 And what would their own row equations require
 of them?
 
+
+### 1.42. Where can the ace play?
+
+#### 1.42.1. A four worth eighteen
+
+Take a deck of fifty-two cards. Deal these six.
+$$
+ \boxed{\begin{gathered}\,\mathsf A\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+ \boxed{\begin{gathered}\,2\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+ \boxed{\begin{gathered}\,3\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+ \qquad
+ \boxed{\begin{gathered}\,\mathsf J\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+ \boxed{\begin{gathered}\,\mathsf Q\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+ \boxed{\begin{gathered}\,\mathsf K\,\\[-3pt]{\color{red}\heartsuit}\end{gathered}}
+$$
+Play all the cards in runs of three or more in one
+suit. Count the pips, ten for a face, one for the
+ace low and fifteen for the ace high. An ace caught
+in hand costs fifteen. We allow A–2–3 and Q–K–A.
+We forbid K–A–2.
+
+These six give 36. Try to score the ace high and
+you strand the two and three. Now deal the four
+of hearts.
+$$
+ \begin{array}{llr}
+ \text{A–2–3–4}&\text{J–Q–K}&40\\
+ \text{2–3–4}&\text{J–Q–K–A}&54
+ \end{array}
+$$
+Either way we can add the five. Either way we can
+add the ten. The four itself scores four. It also
+lets the ace change ends. The best complete play
+improves by eighteen.
+
+On a whole interval we can give a row one sign
+according as it received or gave more. What would
+we earn by letting it play both parts?
+
+Here is where we are going. We shall require
+four inequalities at the **same** row. With a
+single middle date for all the rows we get a test
+for joining at $T$, even when $D=0$. In the end
+we can take all three dates strictly before $T$.
+
+#### 1.42.2. Walk the hole round
+
+Lay out all the hearts. Leave a place for the ace
+at either end. Here it is low.
+$$
+ \begin{array}{c}
+ \boxed{\phantom{\mathsf A}}\ \big|\ \boxed{\mathsf A}\\[2pt]
+ \boxed{\mathsf K}\hspace{7em}\boxed{2}\\[9pt]
+ \boxed{\mathsf Q}\hspace{11em}\boxed{3}\\[11pt]
+ \boxed{\mathsf J}\hspace{6em}{\color{red}\heartsuit}\hspace{6em}\boxed{4}\\[11pt]
+ \boxed{10}\hspace{11em}\boxed{5}\\[9pt]
+ \boxed{9}\hspace{7em}\boxed{6}\\[2pt]
+ \boxed{8}\qquad\boxed{7}
+ \end{array}
+$$
+The slit at the top separates $2$ on the left
+from $1$ on the right. Go clockwise from $1$
+in thirteen equal steps on a logarithmic scale.
+At position $j$ put $2^{j/13}$, $0\le j\le13$.
+Reduce $\log_2$ modulo one to make the
+log-circle. Lift it back to this
+single binade with both endpoints marked. Keep
+the cut between the two marks. A run must stay
+on the lift. The two places over the cut ask for
+**one card**.
+
+Move the ace. The empty place moves to the other
+end. The full suit gives 85 or 99. Now take out
+one ordinary card. There are two holes. Walk this
+second hole round by replacing the missing card
+and taking out its neighbour.
+$$
+ \begin{array}{c|ccccccc}
+ \text{absent}&2&3&4&5\text{ to }10&\mathsf J&\mathsf Q&\mathsf K\\ \hline
+ \text{low}&-&-&+&+&-&-&+\\
+ \text{high}&+&-&-&+&+&-&-
+ \end{array}
+$$
+Indeed, number the faces 11 through 13. At a hole
+$m$ the two lengths are $m-1,13-m$ low and
+$m-2,14-m$ high. A length may be zero or at least
+three. Each plus marks a complete play.
+Walk the hole from four to jack, keeping a complete
+play at every step. The ace **must** change ends.
+Which step made it move?
+
+Choose any one of the seven transitions. Play
+low up to it and high after it. Every such choice
+works. The need to move follows from the two
+ends. No single transition requires it.
+
+#### 1.42.3. Give every row the same middle date
+
+Take the motion on $[s,T)$ of §1.39.1. Its force
+$g$ is prescribed through $T$. Keep an attained
+$r$ fixed. Use the signed nonlinear work rate
+$w_p$ of §1.40.16 and write
+$$
+ W_p(x,y)=\int_x^y w_p,\qquad
+ S(x,y)=\sum_p [W_p(x,y)]_+,\qquad [z]_+=\max(z,0).
+$$
+Integrate **before** taking the positive part.
+As in §1.41.3 we have $d_p(t)=-W_p(t,T)$ by a
+limit from below, $\sum_p|d_p(t)|<\infty$ and
+$\sum_p d_p(t)=D$. Hence all our sums are finite
+since $W_p(x,y)=d_p(y)-d_p(x)$, taking $d_p(T)=0$.
+
+For $r<t<T$ ask how much more we count.
+$$
+           \Delta_r(t)=S(r,t)+S(t,T)-S(r,T).
+$$
+For two numbers $x,y$ of like sign the gain
+$[x]_++[y]_+-[x+y]_+$ is zero. For opposite signs
+it is $\min(|x|,|y|)$. Put $\ell_p=[d_p]_+$,
+$h_p=[-d_p]_+$ and $A(t)=\sum_p h_p(t)$.
+The two contributions to $\Delta_r(t)$ are
+$$
+ \begin{aligned}
+ \text{receive then give}\quad&
+ D+A(t)-\sum_p\min(\ell_p(r),\ell_p(t)),\\
+ \text{give then receive}\quad&
+ A(t)-\sum_p\min(h_p(r),h_p(t)).
+ \end{aligned}                                                   \tag{146}
+$$
+For example the first counts
+$\min([d_p(t)-d_p(r)]_+,\ell_p(t))$ at $p$.
+Subtract this from $\ell_p(t)$ and we have the
+first minimum. Sum and use $\sum_p\ell_p(t)=D+A(t)$.
+
+We changed no velocity. We have no instruction
+for matching a particular arrival with a departure.
+
+#### 1.42.4. Which total reaches the end?
+
+Put $e_p=|u_p|^2$, $\lambda_p=|p|^2$ and
+$f_p=2\operatorname{Re}\langle u_p,g_p\rangle$.
+Write $e_p(T)=|a_p|^2$ for the limiting square.
+The row equation and (127) give
+$$
+ e'_p+2\lambda_p e_p=w_p+f_p,\qquad
+ d_p(t)=e_p(t)-e_p(T)+\int_t^T(f_p-2\lambda_p e_p).
+$$
+Thus with $E=\sum_p e_p$ and $Y=\sum_p\lambda_p e_p$,
+$$
+ A(t)\le\sum_p[e_p(T)-e_p(t)]_+
+        +\int_t^T(E+\|g\|_0^2+2Y).
+$$
+Each summand tends to zero under the summable
+bound $e_p(T)$. The integral vanishes by §1.39.
+So $A(t)\to0$. In (146) the first overlap also
+vanishes by domination by $\ell_p(r)$. Hence
+$$
+      \boxed{\lim_{t\uparrow T}\Delta_r(t)=D.}                 \tag{147}
+$$
+The first contribution alone tends to $D$.
+Every single row contributes a vanishing amount.
+
+Try the limit in the **other** place. Keep $t$
+fixed and send $b\uparrow T$ in $\Delta_t(b)$.
+By (147), $S(t,b)\to S(t,T)+D$. Up to $b<T$
+the gains equal the losses by cancellation on a
+closed prefix. Consequently
+$$
+ \lim_{b\uparrow T}\sum_p|W_p(t,b)|=2A(t)+2D,\qquad
+ \sum_p|W_p(t,T)|=2A(t)+D .
+$$
+Passing the limit through this sum is equivalent
+to $D=0$. Passing it through any **finite** sum
+was free all along.
+
+#### 1.42.5. How fast can an old loss change?
+
+Omit the zero row, which vanishes. Put
+$$
+ B_p(x)=\lambda_p e_p(x)+\int_x^T |g_p|^2,\qquad
+ c_p(x)=2M\sqrt{B_p(x)}
+$$
+where $E\le M$. For $x\le y\le T$ Young's
+inequality $f_p\le\lambda_p e_p+|g_p|^2/\lambda_p$
+gives
+$$
+       -\lambda_p W_p(x,y)\le B_p(x)-B_p(y).                \tag{148}
+$$
+Watch $L(y)=[-W_p(x,y)]_+$ with $x$ fixed.
+Where $L$ is positive, $B_p(y)\le B_p(x)$.
+The convolution bound of §1.39 gives
+$$
+         |w_p(y)|\le2M|p|\sqrt{e_p(y)}\le c_p(x)
+$$
+there. Thus $L$ is Lipschitz with constant $c_p(x)$.
+Indeed work on each interval of positivity and
+pass to its ends by continuity. If a zero intervenes,
+bound each reading from a zero between them.
+
+We can add these constants. Cauchy–Schwarz gives
+$$
+ \sum_{p\ne0}c_p(x)\le
+ 2M\left(\sum_{p\ne0}|p|^{-4}\right)^{1/2}
+ \left(\|u(x)\|_3^2+\int_x^T\|g\|_2^2\right)^{1/2}.
+$$
+Use the shells in §1.13.7. In particular the first
+overlap in (146) is at most $(T-t)\sum_p c_p(r)$.
+Its summand is exactly $[L(T)-L(t)]_+$ with $x=r$,
+as one sees by subtracting the two signed works.
+We have obtained a rate at a **fixed** start.
+
+#### 1.42.6. Four tests at one row
+
+A gain could have gone into heat. Make the
+square itself rise and fall. For $r<t<b\le T$ put
+$$
+ \begin{aligned}
+ P_p(r,t,b)&=\big[\min\{W_p(r,t),-W_p(t,b),\\
+            &\hspace{68pt} e_p(t)-e_p(r),e_p(t)-e_p(b)\}\big]_+,\\
+ P_r(t,b)&=\sum_p P_p(r,t,b).
+ \end{aligned}
+$$
+Each positive reading passes all four tests by
+at least the amount counted. The middle date
+need not be a local maximum.
+
+Write $U=[-W_p(t,b)]_+$ and $c=c_p(r)$. We claim
+$$
+ 0\le U-P_p(r,t,b)\le c(b-t)+\int_t^b |g_p|^2 .              \tag{149}
+$$
+If $B_p(t)\le B_p(r)$, restart §1.42.5 at $t$.
+Then $U\le c(b-t)$. Otherwise put
+$z=(B_p(t)-B_p(r))/\lambda_p>0$.
+Both $W_p(r,t)$ and $e_p(t)-e_p(r)$ are at least
+$z$ by (148) and the definition of $B_p$.
+
+If $B_p(b)\ge B_p(r)$, (148) gives $U\le z$.
+If it is smaller, take any $y$ between $t$ and $b$
+with $B_p(y)=B_p(r)$. Pay at most $z$ up to $y$,
+then restart §1.42.5 at $y$. Either way
+$U\le z+c(b-t)$.
+
+Finally if $U>0$, (148) gives
+$U\le e_p(t)-e_p(b)+\int_t^b|g_p|^2$ since
+$\lambda_p\ge1$. Take the minimum to obtain (149).
+All arguments at $b=T$ use only limits at this row.
+
+#### 1.42.7. Which start can we move?
+
+Sum (149). By §1.42.4 and §1.42.5, for some finite
+$K_r$ independent of $t,b$,
+$$
+ \begin{aligned}
+ 0&\le S(t,b)-P_r(t,b)\le K_r(b-t) &&(b<T),\\
+ 0&\le D+A(t)-P_r(t,T)\le K_r(T-t).
+ \end{aligned}                                                  \tag{150}
+$$
+Take $K_r=\sum_p c_p(r)+\sup\|g\|_0^2$.
+At fixed $t$ we may also pass from the first
+line to the second. Each $P_p$ is dominated by
+$[W_p(r,t)]_+$, a summable list independent of
+$b$. On the left of the subtraction $S(t,b)$
+picks up the extra $D$.
+
+So even after imposing both changes of length
+we recover $D$ in the limit $t\uparrow T$.
+With $D>0$ and any $0<d<D$, choose $t$ so late
+that $P_r(t,T)>d$. Finitely many rows suffice,
+and we can close at an attained $b<T$ with the
+same strict inequality on that list.
+
+We can now start again. For instance, split
+$[r,T)$ at $t$, keep the extra score of more
+than $d$ by (146), then split $[t,T)$ sufficiently
+late and repeat. The total can exceed any bound.
+
+Reverse the order of choice. Given $t$, bring
+$r$ up to it. The extra score is bounded by
+$\sum_p|W_p(r,t)|$, which goes to zero by (139)
+on this closed prefix. So does $P_r(t,b)$,
+uniformly in $b$. By choosing a new $r$ for each
+$t$ we can make either reading smaller than any
+prescribed positive function of $t$.
+
+#### 1.42.8. A rate when the gap is zero
+
+Write $\rho(t)=\sqrt{T-t}$ and
+$V(t)=\sum_p|d_p(t)|=D+2A(t)$.
+For **any** fixed $s\le r<T$ we claim
+$$
+ \boxed{\begin{aligned}
+ u\text{ joins at }T
+ &\ \Longleftrightarrow\ V(t)=o(\rho(t))\\
+ &\ \Longleftrightarrow\ \Delta_r(t)=o(\rho(t))\\
+ &\ \Longleftrightarrow\ P_r(t,T)=o(\rho(t)).
+ \end{aligned}}                                                \tag{151}
+$$
+All limits here are from below. Indeed each of
+the last two readings is at most $V$. Each is at
+least $D+A(t)-K_r(T-t)$ by (146), §1.42.5 and
+(150). So the three rates are equivalent.
+
+On a joined arc
+$$
+ \sum_p|w_p|\le 2E\sum_p |p||u_p|=2E W_1(u)
+$$
+is bounded throughout by continuity in $H^3$
+and the shell estimate. Hence on every subinterval
+$[x,y]$ the sum $\sum_p |W_p(x,y)|$ is at most a
+constant times $y-x$. This proves necessity.
+
+Why might the rate suffice? Squaring a coefficient
+gives an equation with a term of unknown sign.
+But we have its **primitive at that very row**.
+In fact
+$$
+      (e_p-d_p)'=-2\lambda_p e_p+f_p .
+$$
+To take advantage of this equality we have to
+make one choice for all the rows. First find out
+what a missed date would require of them.
+
+#### 1.42.9. Leave room for the force
+
+If the motion fails to join, then at **every**
+sufficiently late $y$,
+$$
+       \rho(y)Y(y)\ge c,\qquad c=1/8192 .                     \tag{152}
+$$
+Take $\tau=T-y$, $N=\lfloor1/\sqrt\tau\rfloor$.
+We may assume $N\sqrt\tau\ge1/2$ and
+$\int_y^T W_{-1}(g)\le1/24$ by continuity of the
+force. Suppose $Y(y)\le N/4096$.
+
+Hold the cube of §1.13.7 still at its value $v$
+from $u(y)$. The three shell bounds there give
+$$
+ W_{-1}(u(y)-v)\le1/12,\qquad W_1(v)\le N^2/8,
+ \qquad W_0(v)^2\le N^2/100 .
+$$
+Use (3) with test one and horizon $b-y$ for any
+$y<b<T$. The held cube has residual price per
+unit time at most $W_1(v)+W_0(v)^2/2$ and discount
+at least $1-(b-y)W_0(v)^2$. Thus the coast from
+$u(y)$ has discounted reading at least
+$$
+ 1-3/12-(b-y)(3W_1(v)+\tfrac52 W_0(v)^2)
+ \ \ge\ 1-1/4-2/5>1/4.
+$$
+Use (3) **again**, with the actual arc as reference
+for this same coast. The starting distance is zero.
+The price is at most $3/24$. So the actual discount
+is at least $1/8$ all the way up to $T$.
+
+By §1.3.15 this bounds $\|u(b)\|_3$ uniformly in
+$b$. Apply (93) to obtain a join, a contradiction.
+Hence $Y(y)>N/4096$, proving (152).
+
+#### 1.42.10. Make the unknown term disappear
+
+Keep (152) and suppose $V(y)=o(\rho(y))$.
+We want to use $e_p-d_p$ on a **finite** list
+$F$ for a whole interval. Put $\tau=T-y$.
+Choose a short duration $h>0$. For $a=2\lambda_p$
+set
+$$
+ z=h+\tau,\qquad v=\frac{az}{1+az},\qquad
+ R=\frac{a\tau h}{z(1+az)}.
+$$
+We use this same rule at every frequency.
+Why this fraction? It is small far from the
+end and it has the following two signs. For
+$\tau\ge h$ we have $0\le R\le h/\tau$ and
+$$
+ \begin{aligned}
+ R_\tau&=\frac h{z^2}\left(\frac h z v-\frac{\tau}z v^2\right),\\
+ aR+R_\tau&=a\frac h z
+   \left(\frac{\tau}z v^2+\frac h z(1-v)\right)\ge0.
+ \end{aligned}
+$$
+Thus $|R_\tau|\le2h/\tau^2$. On $h\le\tau\le2h$,
+both fractions in the parentheses are at least
+$1/3$ and $v^2+1-v\ge3/4$. We can keep $a/24$
+as a lower bound for the last line.
+
+Put $Q(y)=\sum_{p\in F}R(e_p-d_p)$. Differentiate
+in the date $y$, so the weight contributes
+$-R_\tau$. By §1.42.8
+$$
+ Q'=\sum_{p\in F}
+ \big(-(aR+R_\tau)e_p+R_\tau d_p+R f_p\big).
+$$
+There is no $w_p$ left, even for a single row.
+The price of using its primitive is the term
+$R_\tau d_p$.
+
+#### 1.42.11. Keep the list through the interval
+
+Set $\varepsilon=c/1000$. Fix $x<T$ so late that
+(152) holds from $x$ on and there
+$$
+ V(y)\le\varepsilon\sqrt\tau,\qquad
+ \sqrt\tau(E(y)+\|g(y)\|_0^2)\le\varepsilon .
+$$
+Take $2h<T-x$. On $[T-2h,T-h]$ choose **one**
+finite $F$ with
+$$
+             \sum_{p\in F}\lambda_p e_p(y)
+                        \ge c/(4\sqrt h)
+$$
+throughout. Indeed the full sum exceeds this
+by (152). Each strict finite inequality persists
+on a neighbourhood. Take the union of the lists
+from a finite subcover.
+
+Since $\sum_p|f_p|\le E+\|g\|_0^2$, on $[x,T-h]$
+we have
+$$
+ Q'\le 3\varepsilon h/\tau^{3/2}
+       -\mathbf 1_{\{\tau\le2h\}}\frac{c}{48\sqrt h}.
+$$
+Use §1.42.10 with $a=2\lambda_p$. The first term
+has primitive $6\varepsilon h/\sqrt\tau$. Split
+at $T-2h$ and integrate to get
+$$
+       Q(T-h)-Q(x)\le(6\varepsilon-c/48)\sqrt h .
+$$
+Yet $Q(T-h)\ge-V(T-h)\ge-\varepsilon\sqrt h$.
+And $Q(x)\le h(E(x)+V(x))/(T-x)\le\varepsilon\sqrt h$
+for sufficiently small $h$, independently of $F$.
+This would give $c/48\le8\varepsilon$.
+
+This proves (151). The list can change when we
+choose a shorter interval. We never differentiated
+a sum over the whole lattice.
+
+#### 1.42.12. How far must the next date be?
+
+Can we dispense with **all** terminal readings
+in the test? Keep $r$ fixed. Suppose for each
+$\varepsilon>0$ and every sufficiently late $t$
+we can choose **some** $b$, $t<b<T$, with
+$$
+             P_r(t,b)\le\varepsilon\sqrt{b-t}.
+$$
+Every motion passes. End a closed prefix halfway
+from $t$ to $T$. On that prefix §1.42.8 bounds
+$S(t,b)$ by a constant times $b-t$. We can always
+take a sufficiently short step.
+
+Change just the ruler. We claim that $u$ joins
+at $T$ exactly when for each $\varepsilon>0$
+and every sufficiently late $t$ there is some
+$t<b<T$ with
+$$
+ \boxed{\displaystyle
+       P_r(t,b)\le\varepsilon\big(\rho(t)-\rho(b)\big).}        \tag{153}
+$$
+We have subtracted **after** taking the roots.
+There is still no minimum step. To see necessity
+use the linear bound on a joined arc and
+$$
+      b-t=(\rho(t)+\rho(b))(\rho(t)-\rho(b)).
+$$
+By this same identity the $K_r(b-t)$ of (150)
+can be made smaller than any positive multiple
+of the difference of roots, uniformly in $b$.
+Thus the test with $S(t,b)$ in place of $P_r(t,b)$
+is equivalent to (153).
+
+It is tempting to take a succession of these
+steps and add the differences. What entitles
+us to suppose the dates so obtained tend to $T$?
+
+#### 1.42.13. Try to take one step
+
+Suppose (153) holds. Give $\eta>0$ and take $x$
+so late that for every $x\le t<T$ we can choose
+$t<b<T$ with
+$$
+             2S(t,b)\le\tfrac12\eta(\rho(t)-\rho(b)).
+$$
+Take **any** finite $F$. The function
+$$
+        Z(t)=\sum_{p\in F}|d_p(t)|-\eta\rho(t)
+$$
+is continuous on $[x,T]$ and zero at $T$. If it
+has a positive maximum, take a date $t$ of that
+maximum. It has a successor $b$ as above. But
+$$
+ \begin{aligned}
+ Z(t)-Z(b)
+ &\le\sum_{p\in F}|W_p(t,b)|-\eta(\rho(t)-\rho(b))\\
+ &\le 2S(t,b)-\eta(\rho(t)-\rho(b))<0 .
+ \end{aligned}
+$$
+The factor two uses cancellation on an attained
+interval. Thus $Z(x)\le0$. Exhaust the lattice
+**at $x$**. We have $V(x)\le\eta\rho(x)$ for
+every sufficiently late $x$. Now apply (151).
+
+In particular the following tests are equivalent
+to joining. Both use only attained dates.
+$$
+ \begin{aligned}
+ &P_r(t,b)=o(\sqrt{b-t})\quad
+      \text{uniformly for }r<t<b<T,\ b-t\downarrow0,\\
+ &P_r(t,(T+t)/2)=o(\rho(t))\quad\text{as }t\uparrow T.
+ \end{aligned}
+$$
+A join gives the first by the linear bound. The
+first gives the second. Even allowing **any** one
+$b$ at or beyond that halfway date, chosen anew
+for each $t$ and tolerance, suffices in the second.
+The drop in $\rho$ is at least $(1-1/\sqrt2)\rho(t)$.
+
+#### 1.42.14. Let the last date be chosen last
+
+Suppose the motion fails to join. We claim there
+is a number $\alpha>0$ with the following property.
+
+Fix **any** attained $r$ and **any** $L>0$.
+Arbitrarily late there is a $t>r$ and a finite
+list $F$ such that
+$$
+ \boxed{\displaystyle
+ \sum_{p\in F\setminus H} P_p(r,t,b)
+        >\alpha\big(\rho(t)-\rho(b)\big)}                      \tag{154}
+$$
+for **every** $t<b<T$ and **every** deletion $H$
+with $\#H\le L/\rho(t)$. We could even choose
+which rows to strike out after seeing $b$.
+
+First negate the test (153) with $S$ in place of
+$P_r$. This gives some $4\alpha>0$ and arbitrarily
+late $t$ at which $S(t,b)>4\alpha(\rho(t)-\rho(b))$
+for **all** $t<b<T$. Neither $r$ nor $L$ has
+entered. Fix them now.
+
+Pay $K_r(b-t)$ in (150). This costs at most
+$\alpha(\rho(t)-\rho(b))$ for all sufficiently
+late $t$. At any one such $t$ restart §1.42.5
+at $t$ itself. Then
+$$
+            P_p(r,t,b)\le c_p(t)(b-t).
+$$
+Since $\sum_p c_p(t)<\infty$, keep a finite $F$
+with $2\rho(t)\sum_{p\notin F}c_p(t)\le\alpha$.
+The very same list works however close we take
+$b$ to either $t$ or $T$. We have twice the
+claimed amount left. Can a few rows carry it all?
+
+#### 1.42.15. Take out the largest readings
+
+Return to the list $d_n$ of (107). Here $n$ is
+a band index. We need the bound there for a
+**single** row at **any** date. In band $n$,
+$$
+ |w_p|\le 2M |p||u_p|\le4M\sqrt{d_n}.
+$$
+Since $\sum_n d_n<\infty$, given $\delta>0$ this
+is at most $\delta$ outside a fixed finite set.
+On that set the sum of absolute rates is bounded
+by a constant $C_\delta$, using $E\le M$ again.
+
+Consequently for every finite $H$,
+$$
+ \begin{aligned}
+ \sum_{p\in H}P_p(r,t,b)
+ &\le (C_\delta+\delta\,\#H)(b-t)\\
+ &\le (2C_\delta\rho(t)+2\delta L)(\rho(t)-\rho(b))
+ \end{aligned}
+$$
+in the range of (154). First take $2\delta L<\alpha/2$.
+Then go late enough to make $2C_\delta\rho(t)<\alpha/2$.
+This proves (154).
+
+In particular, whatever $b$ we choose, more than
+$L/\rho(t)$ rows on the list pass all four tests.
+They can have different pasts and different partners.
+So far even the rows that pass may change with $b$.
+
+Could each positive reading come from a different
+part of the interval, with very few rows giving
+at the same instant? The order of choices in
+(154) lets us ask about the **middle date itself**.
+
+#### 1.42.16. At the middle date itself
+
+Keep $r,t,F$ and $H$ as in (154). Define
+$$
+ m_p(r,t)=
+ \begin{cases}
+ [\min\{-w_p(t),-e'_p(t)\}]_+
+   &\text{if } W_p(r,t)>0\ \text{and } e_p(t)>e_p(r),\\
+ 0 &\text{otherwise}.
+ \end{cases}
+$$
+We claim
+$$
+ \lim_{b\downarrow t}\frac{P_p(r,t,b)}{b-t}=m_p(r,t).
+$$
+If either earlier inequality fails, even by
+equality, the numerator is identically zero.
+Otherwise the two earlier readings are fixed
+and strictly positive. Both later readings
+tend to zero. Divide **these two** by $b-t$
+and use the row equation from the right.
+The minimum and the positive part are continuous.
+
+Now divide (154) by $b-t$. The list is finite.
+We may take the limit in every term and get
+$$
+       \sum_{p\in F\setminus H} m_p(r,t)
+                       \ge\frac{\alpha}{2\rho(t)} .            \tag{155}
+$$
+Indeed the quotient on the right before passing
+to the limit is $\alpha/(\rho(t)+\rho(b))$.
+
+Thus at this very $t$ more than $L/\rho(t)$
+rows have all four strict signs. Each received
+on balance from $r$ and is larger than it was
+there. Each is now giving and getting smaller.
+If there were fewer, or just that many, erase
+them all in (155).
+
+There was no need to find the first change of
+sign at any row. We took a right derivative only
+after fixing the list.
+
+#### 1.42.17. How much of the hand must stay together?
+
+We can now test joining using just $r$ and $t$,
+the work between them and the equation at $t$.
+For every fixed attained $r$,
+$$
+ \boxed{\displaystyle
+ u\text{ joins at }T\quad\Longleftrightarrow\quad
+       \lim_{t\uparrow T}\rho(t)\sum_p m_p(r,t)=0 .}          \tag{156}
+$$
+At each attained $t$ the sum exists by comparison
+with $\sum_p|w_p(t)|$. On a joined arc §1.42.8
+bounds the latter uniformly. On failure (155)
+already rules out the limit zero on finite lists
+chosen at arbitrarily late dates.
+
+Try the hand of §1.42.2 once more. We could make
+the ace move without being able to name the step
+at which it must move. Here we have found a
+common date for arbitrarily many strict changes
+of role, conditional on a failure to join. We can
+take that date arbitrarily late. We have no
+distinguished date of the motion.
+
+How far back does the agreement go? At $t$ the
+same rows give together. At each of them we
+know that the earlier receipt was positive.
+Did appreciably many of them ever **receive
+together**? Could the receipt at each have
+occurred over a different interval, however
+many rows we require to give at once?
+
+This question remains even when $D=0$. We have
+yet to prove that the rate in (156) must hold.
+The question about an infinite coast after
+switching off at $T$ still requires a join there.
 
 ## 2. Freeboard
 

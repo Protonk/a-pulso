@@ -93,7 +93,7 @@ def numbered_pages(blocks):
         # Give the proof map closer paragraph spacing on its own page.
         if block["t"] == "Header" and key == "1":
             laid_out.append({"t": "RawBlock", "c": [
-                "latex", r"\begingroup\setlength{\parskip}{0.1em}"]})
+                "latex", r"\begingroup\setlength{\parskip}{0.05em}"]})
         previous = block["t"]
     if next_number[()] != 5 or next_number.get((1,), 0) <= 1 or group:
         raise ValueError("Expected §§0–4 with numbered proof steps in §1")

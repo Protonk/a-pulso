@@ -3728,6 +3728,133 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.radial_excess
 #check APulso.CutFlow.half_moment
 
+-- §1.42.1. A four worth eighteen
+#check APulso.Ace.position
+#check APulso.Ace.Complete
+#check APulso.Ace.play
+#check APulso.Ace.ace_values
+#check APulso.Ace.six
+#check APulso.Ace.seven
+#check APulso.Ace.move
+#check APulso.Ace.continuations
+
+-- §1.42.2. Walk the hole round
+#check APulso.Ace.recover
+#check APulso.Ace.distinct
+#check APulso.Ace.one_hole
+#check APulso.Ace.no_wrap
+#check APulso.Ace.full_suit
+#check APulso.Ace.lift_bonus
+#check APulso.Ace.vacancies
+#check APulso.Ace.low_gap
+#check APulso.Ace.high_gap
+#check APulso.Ace.both
+#check APulso.Ace.must_change
+#check APulso.Ace.choose_change
+
+-- §1.42.3. Give every row the same middle date
+#check APulso.CutFlow.score
+#check APulso.CutFlow.extra
+#check APulso.CutFlow.split_row
+#check APulso.CutFlow.received_eq
+#check APulso.CutFlow.received_sum
+#check APulso.CutFlow.extra_eq
+
+-- §1.42.4. Which total reaches the end?
+#check APulso.CutFlow.late
+#check APulso.CutFlow.received_limit
+#check APulso.CutFlow.extra_limit
+#check APulso.CutFlow.attained_totalAbs
+#check APulso.CutFlow.attained_score_limit
+#check APulso.CutFlow.attained_totalAbs_limit
+#check APulso.CutFlow.attained_totalAbs_cont_iff
+
+-- §1.42.5. How fast can an old loss change?
+#check APulso.CutFlow.lossBudget
+#check APulso.CutFlow.lossSpeed
+#check APulso.CutFlow.lossSpeed_total
+#check APulso.CutFlow.loss_lipschitz
+#check APulso.CutFlow.overlap_eq
+#check APulso.CutFlow.overlap_bound
+
+-- §1.42.6. Four tests at one row
+#check APulso.CutFlow.peakRow
+#check APulso.CutFlow.peakRow_bound
+
+-- §1.42.7. Which start can we move?
+#check APulso.CutFlow.peak
+#check APulso.CutFlow.peak_sandwich
+#check APulso.CutFlow.peakEnd
+#check APulso.CutFlow.peak_end_limit
+#check APulso.CutFlow.peak_end_sandwich
+#check APulso.CutFlow.peak_limit
+#check APulso.CutFlow.extra_moving_start
+
+-- §1.42.8. A rate when the gap is zero
+#check APulso.CutFlow.Small
+#check APulso.CutFlow.totalAbs
+#check APulso.CutFlow.totalAbs_eq
+#check APulso.CutFlow.small_iff_totalAbs
+#check APulso.CutFlow.absolute_linear_of_joins
+#check APulso.CutFlow.small_of_joins
+
+-- §1.42.9. Leave room for the force
+#check APulso.CutFlow.missed_slope
+
+-- §1.42.10. Make the unknown term disappear
+#check APulso.CutFlow.watch
+#check APulso.CutFlow.watch_deriv
+#check APulso.CutFlow.watch_identity
+#check APulso.CutFlow.watch_lower
+#check APulso.CutFlow.terminal_out_rate
+#check APulso.CutFlow.watchRow_rate
+
+-- §1.42.11. Keep the list through the interval
+#check APulso.CutFlow.finite_slope
+#check APulso.CutFlow.watchSum_continuous
+#check APulso.CutFlow.watchSum_rate
+#check APulso.CutFlow.clock_impossible
+#check APulso.CutFlow.joins_of_small
+#check APulso.CutFlow.totalAbs_criterion
+#check APulso.CutFlow.extra_criterion
+#check APulso.CutFlow.endpoint_test
+
+-- §1.42.12. How far must the next date be?
+#check APulso.CutFlow.short_step
+#check APulso.CutFlow.RootDrop
+#check APulso.CutFlow.drop_test
+
+-- §1.42.13. Try to take one step
+#check APulso.CutFlow.Short
+#check APulso.CutFlow.AfterHalf
+#check APulso.CutFlow.small_of_root_drop
+#check APulso.CutFlow.attained_test
+#check APulso.CutFlow.midpoint_test
+#check APulso.CutFlow.later_test
+
+-- §1.42.14. Let the last date be chosen last
+#check APulso.CutFlow.peakRow_speed
+#check APulso.CutFlow.peak_approx
+
+-- §1.42.15. Take out the largest readings
+#check APulso.CutFlow.out_small
+#check APulso.CutFlow.peak_card_small
+#check APulso.CutFlow.missed_witness_scale
+
+-- §1.42.16. At the middle date itself
+#check APulso.CutFlow.rowRate
+#check APulso.CutFlow.matched
+#check APulso.CutFlow.matched_pos
+#check APulso.CutFlow.peakRow_right
+#check APulso.CutFlow.matched_sum_lower
+#check APulso.CutFlow.missed_joint_scale
+#check APulso.CutFlow.missed_many
+
+-- §1.42.17. How much of the hand must stay together?
+#check APulso.CutFlow.matched_summable
+#check APulso.CutFlow.matchedRate
+#check APulso.CutFlow.matched_criterion
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 

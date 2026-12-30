@@ -138,4 +138,51 @@ theorem both (j : Fin 12) :
   rw [low_gap, high_gap]
   omega
 
+/-- At step i leave out rank i+4, from four to jack inclusive. -/
+def walkHand (i : Fin 8) : Hand := without ⟨i.val + 2, by omega⟩
+
+def Legal (a : Fin 8 → Side) : Prop := ∀ i, Complete (a i) (walkHand i)
+
+def Changes (a : Fin 8 → Side) (j : Fin 7) : Prop :=
+  a j.castSucc ≠ a j.succ
+
+/-- Even walks that change back must change somewhere. -/
+theorem must_change {a : Fin 8 → Side} (ok : Legal a) : ∃ j, Changes a j := by
+  have start : a 0 = low := by
+    have h := ok 0
+    cases e : a 0 with
+    | low => rfl
+    | high => rw [e] at h; exact absurd h (by decide)
+  have stop : a 7 = high := by
+    have h := ok 7
+    cases e : a 7 with
+    | high => rfl
+    | low => rw [e] at h; exact absurd h (by decide)
+  by_contra no
+  have step (j : Fin 7) : a j.castSucc = a j.succ :=
+    Classical.byContradiction (fun ne => no ⟨j,ne⟩)
+  have all (i : Fin 8) : a i = low := by
+    induction i using Fin.induction with
+    | zero => exact start
+    | succ j ih => exact (step j).symm.trans ih
+  exact absurd (stop.symm.trans (all 7)) (by decide)
+
+/-- Any one of the seven transitions can be the only change. -/
+theorem choose_change (j : Fin 7) :
+    ∃ a, Legal a ∧ ∀ k, Changes a k ↔ k = j := by
+  refine ⟨fun i => if i.val ≤ j.val then low else high, ?_, ?_⟩
+  · intro i
+    dsimp only [walkHand]
+    split
+    · rw [low_gap]
+      dsimp
+      omega
+    · rw [high_gap]
+      dsimp
+      omega
+  · intro k
+    unfold Changes
+    simp only [Fin.val_castSucc, Fin.val_succ]
+    split_ifs <;> simp <;> omega
+
 end APulso.Ace

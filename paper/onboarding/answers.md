@@ -1018,6 +1018,56 @@ $m\le c\sqrt N$. The fixed bound $E(b)\le E(0)$ gives no such
 decay. This is the price of this particular estimate. Whether
 the shorter window always exists remains open.
 
+## §1.42.1
+
+**Hint.** Which run would need the ace if the ten came?
+
+A–2–3 and 10–J–Q–K give 46. Moving the ace high would strand
+the two and three. The ten is worth more on its face, but
+the four alone raises the best score to 54. With both, play
+2–3–4 and 10–J–Q–K–A for 64. Compare
+[`Ace.seven` and `Ace.continuations`](../../APulso/Ace.lean).
+
+## §1.42.2
+
+**Hint.** Keep a finger on the empty position at the cut
+while you move the other hole. Does it have to move yet?
+
+One end of the full suit is empty. Taking out the four adds
+a second vacancy. With the four out, low is compulsory. With
+the jack out, high is compulsory. At each of the six missing
+ranks from five to ten both placements work. The switch can
+occur at any of seven transitions. No one of them is forced.
+In the longer walk, missing three and missing queen each rule
+out both placements. Compare [`Ace.must_change` and
+`Ace.choose_change`](../../APulso/Ace.lean).
+
+## §1.42.3
+
+**Hint.** Add across a row before throwing away a negative value.
+
+With I, all three totals are zero. Dividing earns ten.
+With II, A keeps five, B gives five and C breaks even. Dividing
+earns five. C contributes the same in each case. A supplies the
+difference because its second entry in I undoes its first.
+A constant square has no effect on [the score](../../APulso/CutSplit.lean).
+It would disqualify A in the [four tests](../../APulso/CutPeak.lean)
+of §1.42.6.
+
+## §1.42.4
+
+**Hint.** Leave two readings in place and move a third to
+a new label each time.
+
+Use $3,-5$ on the first two labels. Put $2$ on label $n+2$
+at step $n\ge1$, zero elsewhere. Each list sums to zero and
+the absolute sum is ten. At every fixed label after the first
+two the limit is zero. The row limits have signed sum $-2$
+and absolute sum eight. With thirteen labels a limit commutes
+with both sums, so neither discrepancy could occur. This tests
+the bookkeeping of [the two limits](../../APulso/CutShort.lean).
+Constructing such readings by a motion is a separate question.
+
 ## §2.1
 
 **Hint.** Is escaped volume a measurement of the current? At what

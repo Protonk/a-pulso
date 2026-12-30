@@ -23,7 +23,8 @@ lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
 The [reading workshop](onboarding/) has independent entrances at
-[the two clocks](onboarding/clocks.md) and [the pool](onboarding/pool.md).
+[the two clocks](onboarding/clocks.md), [the fourteenth card](onboarding/ace.md)
+and [the pool](onboarding/pool.md).
 Take a proof step at a time or stop before a Freeboard measurement
 and make a prediction. Later exercises ask you to
 [recover a particle movie](onboarding/history.md) and
@@ -590,6 +591,41 @@ includes equality at the cutoff. Read
 `CutFlow.radial_excess` gives (145) for every strict lower
 threshold. The last question about the matching upper bound is open.
 
+In §1.42 [deal a suit](https://protonk.github.io/a-pulso/ace/)
+or take the [four exercises](onboarding/ace.md).
+The [deck](../site/ace/deck.js) has 52 cards. Each suit shares
+one set of rules, formalized for one suit in [Ace](../APulso/Ace.lean).
+A rank is recovered modulo thirteen. Consecutive positions are
+tested on the lift. Run `node examples/freeboard/ace.mjs` to
+check both placements on all 8,192 subsets against the criterion
+that each card must lie in a consecutive triple.
+
+For the flow start with [the three dates](../APulso/CutThree.lean).
+`CutFlow.peak u r t b` uses the actual row at each of three
+attained dates. For a closing date at the horizon use
+`CutFlow.peakEnd` instead. It uses the row limits even if no
+state is attained there. The sign of `out` on a singleton is
+the opposite of the paper's $w_p$.
+
+The short route to (156) is [the difference of roots](../APulso/CutHalf.lean),
+[the finite list](../APulso/CutWitness.lean) and
+[the right derivative](../APulso/CutRight.lean).
+In `CutFlow.missed_joint_scale` fix the tolerance before the
+starting date and the deletion allowance. Keep the middle
+date and finite list through every allowed deletion and every
+later reading. Different entries in that list can supply the
+lower bound at different dates. `CutFlow.matched_criterion`
+needs only the earlier work and the rates at the split.
+It gives an equivalence for joining the prescribed motion.
+Whether the limit must vanish remains open.
+
+[Three dates for the same rows](../docs/three-dates.md) gives
+two further calculations by hand. With a positive gap the
+four tests exceed their limiting total on most late dates.
+With the additional upper bound from §1.41.18 along a subsequence,
+many of the same rows receive and give on two common intervals.
+These conditional calculations are outside the Lean proof.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -901,6 +937,14 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.15 What the layers keep | [Varying the unit](../APulso/CutLeak.lean) | `CutLeak.layer_moment` gives three per layer after the root. `CutLeak.exhaust` gives the limiting outward amount. |
 | §1.41.16 Heat and both inputs | [Cuts](../APulso/CutRadius.lean) · [Signed excess](../APulso/CutRadialCost.lean) · [Input tail](../APulso/CutRadialInput.lean) | `CutFlow.input_tail` gives (143) on arbitrary finite lists beyond the cut. |
 | §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
+| §1.42.1–2 Two vacancies | [One suit](../APulso/Ace.lean) · [Run scanner](../site/ace/deck.js) | `Ace.one_hole` uses the whole suit. `Ace.vacancies` removes an ordinary card. `Ace.both` locates the six allowed holes. |
+| §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Absolute sums](../APulso/CutShort.lean) | Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
+| §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). |
+| §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) | `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
+| §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_small` applies the bound on one closed prefix. |
+| §1.42.12–13 The next date | [One step](../APulso/CutHalf.lean) · [Criteria](../APulso/CutThree.lean) | Compare `CutFlow.short_step`, `CutFlow.midpoint_test` and `CutFlow.drop_test`. |
+| §1.42.14–15 Remove rows | [Finite approximation](../APulso/CutPeakTail.lean) · [Band bound](../APulso/CutPeakCount.lean) · [Quantifiers](../APulso/CutWitness.lean) | `CutFlow.missed_witness_scale` gives (154) for all later attained dates. |
+| §1.42.16–17 Giving together | [Rates](../APulso/CutRight.lean) · [Count](../APulso/CutRightWitness.lean) · [Two dates](../APulso/CutMatched.lean) | `CutFlow.missed_joint_scale` combines (154) and (155). `CutFlow.matched_criterion` gives (156). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

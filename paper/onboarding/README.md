@@ -21,6 +21,7 @@ proof.
 | [A disc at one date](disc.md) | 1.20.11–15 | Try a ray on the imaginary axis and change the size of the time step. |
 | [A date with no accidental zeros](zeros.md) | 1.20.16–17 | Test what isolated zeros say about an interval. Let an observer see the tolerance before excluding rows. |
 | [A supply of work before the visit](recent.md) | 1.20.18–20 | Locate work on one row and test what would let you shorten the window. |
+| [The fourteenth card](ace.md) | 1.42.1–4 | Move a hole round a suit, score the same rows twice and try taking a limit in two orders. |
 | [At the pool](pool.md) | 2.1–8 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current, a moving probe and a white stroke. |
 
 ## Take one step
