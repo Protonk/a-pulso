@@ -8,9 +8,12 @@ effort and the subsequent exchange of problems between the teams.
 ## Three ways to be independent
 
 In [Step 5 of *One Bit Is All You Need, And You Ain't Got It*](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#5-what-date-have-we-found),
-one can choose the signs separately. The same age determines the
-change in the logarithmic price of every sign. None of the velocity
-rows needs a product of two others to keep it going.
+one can choose the signs separately. For the infinite series,
+how many binary places of a distance reveal the sign of harmonic
+$N=2,4,8,\ldots$ relative to the first? In the estimate, the
+coefficient of $N^2$ is the age in half-lives of the first term.
+None of the velocity rows needs a product of two others to keep
+it going.
 
 We tried an example in which products really do supply the tested
 outputs. A common horizontal shear can give each of many vertical
@@ -86,11 +89,12 @@ same row. The estimates apply to each finite depth separately.
 
 ## What to subtract before stopping
 
-In [*A gambler at the end of the universe?* and the next step, *Which dollar?*](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31c1-a-gambler-at-the-end-of-the-universe)
-the proprietor counts who is still seated at a payment and who
-is seated just afterwards. If the last payment is the $m$th, at
-payment $i$ both counts exceed their final values by $m-i$. The
-difference already gives the right answer. Nobody has to recognize
+In [*the master's tools?*, §31d.1, “Which dollar?”](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d1-which-dollar)
+Adam credits Fable with two head counts at the last payment.
+How many gamblers are seated as the proprietor pays, and how many
+just afterwards? Try both counts at **every** payment. If the last
+is the $m$th, at payment $i$ both counts exceed their final values
+by $m-i$. Their difference is already one. Nobody has to recognize
 the last payment.
 
 In [§1.33](../paper/A-PULSO.md#133-can-every-relay-use-fresh-inputs)
@@ -131,8 +135,9 @@ aggregate **and** disjoint names across the histories carrying it?
 
 An Astra reader took this question to OpenAI's *Paths, trees and
 grids separate Valiant's hierarchy* (24 November 2026). Look at
-the common terminal sites on pages 6–8 and the change in order of
-summation just below (6.1) on page 15. The choices may differ for
+the common terminal sites on pages 6–8 and the [change in order of
+summation](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L185-L222)
+just below (6.1) on page 15. The choices may differ for
 every summand. What can we still pay for once across all of them?
 
 Here an unordered split may charge its output or either input.

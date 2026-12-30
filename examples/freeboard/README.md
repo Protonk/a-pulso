@@ -360,10 +360,16 @@ supplies no energy balance for the extended system.
   The normal momentum flux uses the mean square of the fitted current
   in each half under a shared hydrostatic head. Opposing currents can
   transport momentum even at zero mean velocity.
-  After a sweep, the thicker layer transfers its
-  surplus with its own velocity, restoring equal thickness. This follows
-  the layer exchange idea of [Audusse, Bristeau, Perthame and Sainte-Marie](https://numdam.org/item/10.1051/m2an/2010036.pdf).
-  The [face calculations](../Water/README.md#cross-a-face) use Rusanov
+  After each directional sweep, the thicker layer transfers its
+  surplus at its provisional velocity, restoring equal thickness.
+  For the fixed fractions see [Audusse, Bristeau, Perthame and
+  Sainte-Marie, (2.27)–(2.30)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=6)
+  with $l=1/2$. Their [display after (5.110)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=23)
+  selects the same donor but uses its earlier velocity $u^n$.
+  With the mass sign of [equation (2.11)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=4),
+  [equation (2.23)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=5)
+  selects the receiver.
+  The [face calculations](../Water/README.md#cross-a-face) use Rusanov-type
   dissipation in the normal flux and carry the upwind tangential
   velocity of each layer. Sweep order alternates. Ticks last
   1/120 s with shorter substeps for the directional Courant limit of 0.76.

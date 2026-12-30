@@ -18,12 +18,18 @@ mean from the mean of the applied force.
 [Tao, *Localisation and compactness properties of the Navier–Stokes
 global regularity problem*, §6](https://arxiv.org/pdf/1108.1165#page=38)
 uses a quadratic translation in the proof of Proposition 1.7 on a
-finite interval. [Remark 6.2](https://arxiv.org/pdf/1108.1165#page=40)
-distinguishes a solution for each horizon from one solution on the
-whole half-line and discusses a more general growing frame velocity.
-We use a single **constant acceleration** for an input with integrable
-$W_{-1}$ size. We compare the answers uniformly over the whole
-half-line using the discount.
+finite interval. Assuming his unforced Conjecture 1.4, the linear
+frame velocity can be chosen separately for each horizon.
+[Remark 6.2](https://arxiv.org/pdf/1108.1165#page=40) also describes
+how a sufficiently rapidly growing nonlinear frame velocity would
+give **one smooth solution on the whole half-line**. Tao omits the
+details. Both arguments allow pressure without periodic normalization.
+
+In §1.12 the question is how accurately one accelerated frame can
+recover the unforced reading. For an input with integrable $W_{-1}$
+size, one **constant acceleration** chosen for the desired accuracy
+suffices for the discounted comparison at all dates. The comparison
+itself makes sense even if some dates are missed.
 
 ## What the library supplies
 

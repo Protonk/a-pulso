@@ -10,8 +10,15 @@ at the date itself.
 This is a separate consequence by hand of an external
 classification. The proof in §1 of the paper does not depend
 on it. The research note *Where the Transfer Goes* suggested
-looking at Kishimoto and Yoneda's theorem about an interval.
-Their **stationary Euler** theorem lets us use a single date.
+looking at Kishimoto and Yoneda's results on an open interval.
+Suppose a fixed finite set of keys suffices for a real,
+mean-zero field throughout that interval.
+Their [Theorem 1.4](https://arxiv.org/pdf/2110.08039#page=6)
+shows that every such Euler motion is stationary and classifies
+the fields. Their [Theorem 5.1](https://arxiv.org/pdf/2110.08039#page=22)
+also treats viscosity. With unit viscosity and zero rotation
+the field follows heat. We will apply the Euler classification
+to a field frozen at one date of viscous motion.
 
 ## What the row equation forces
 
@@ -56,8 +63,26 @@ The normal velocity is
 $$
  w=F(\psi)-\langle F(\psi)\rangle .
 $$
-Its degree $d$ must be at least two. A constant or linear
+The degree $d$ of $F$ must be at least two. A constant or linear
 choice would leave the field on one shell.
+
+Draw the convex hull of the frequencies of $\psi$. This is
+also the polygon of the scalar vorticity. Take any edge
+with endpoints $p,q$. The polygon contains zero in its
+interior by antipodal symmetry and the two independent
+directions. Choose a linear functional whose maximum on
+the polygon is one, attained exactly along this edge.
+Only $p,q$ on the frequency circle attain one. Thus only
+these two keys can contribute to terms of $\psi^d$ where
+the functional takes value $d$.
+
+Kishimoto and Yoneda already use unequal heat rates in
+their [proof of Theorem 5.1, Case A,
+equation (5.8)](https://arxiv.org/pdf/2110.08039#page=25).
+For example, $dp$ and $(d-1)p+q$ occur in the top power
+$\psi^d$ and $|(d-1)p+q|^2<|dp|^2$. They use these differences
+to rule out $d>1$ over the interval. We will see what happens
+at the empty key $dp+q$.
 
 ## Put the motion back
 
@@ -77,9 +102,11 @@ $$
 We differentiated the spatial polynomial to compute a
 Laplacian. The polynomial relation need not hold at later dates.
 
-Choose a real linear functional giving distinct values to the
-frequencies of $\psi$. The top two, $p,q$, have positive values
-by antipodal symmetry and are nonparallel. In the cubic
+Tilt the functional slightly toward $p$. The list is finite,
+so we can put $p$ first and $q$ second with both values
+positive. The two keys are nonparallel.
+
+In the cubic
 $J\nabla\psi\cdot\nabla|\nabla\psi|^2$ the all-$p$ term vanishes.
 The next highest possible sum is $2p+q$. Only the permutations
 of these three keys contribute. Putting $q$ in the first slot
@@ -96,7 +123,9 @@ $-d(d-1)F_d\psi_p^{d-2}\ne0$. All other choices are lower
 in the chosen order. The label lies strictly above $dp$,
 hence outside the support of the entire snapshot. At that
 label $u'=0$, so differentiating the row equation gives the
-asserted $u''_k=B'_k$.
+asserted $u''_k=B'_k$. Tilting toward $q$ instead gives the
+same conclusion at $p+dq$. Thus either orientation of every
+edge supplies a key.
 
 Take $\psi=\cos x+\cos y$, $F(z)=z^2$ and $n=e_3$.
 The row $(2,1,0)$ starts at $h^2e_3/4+o(h^2)$.
@@ -108,10 +137,8 @@ remains open here.
 
 ## What the interval theorem buys
 
-[Theorem 5.1 of the same paper](https://arxiv.org/pdf/2110.08039#page=22)
-with viscosity one and zero rotation says that a solution
-confined to a fixed finite set of keys over an open interval
-follows heat. That would make every pair quiet by §1.30.2.
+Under the finite support hypothesis of Theorem 5.1, heat
+evolution would make every pair quiet by §1.30.2.
 
 On an open coast with some active pair there must therefore
 be infinitely many analytic rows that are not identically

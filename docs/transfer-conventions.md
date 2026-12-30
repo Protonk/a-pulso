@@ -9,6 +9,13 @@ gets 128 and the shear transports one into the other. Include the
 conjugates. The four transfers give 512. We will count 2,048
 on exactly the same field, preserving each combined input.
 
+[Kraichnan, pp. 514–515](https://courses.physics.ucsd.edu/2017/Winter/physics216/Kraichnan-First%20DIA_W17.pdf#page=18)
+already distinguishes two questions. How much passes between two
+particular modes? What is the mean transport across a wavenumber
+cutoff? The latter can be determined despite ambiguity in the former.
+Here we can draw a cut around any finite set and ask the question at
+a single date.
+
 ## Fix the sign first
 
 Use the triad $k+p+h=0$ with $k=-q$ and $h=q-p$. The kinetic
@@ -22,8 +29,10 @@ $u_k=\overline{u_q}$. This is the real work of the ordered
 product in §1.16.2. In §1.41.1 we use $J_{pq}=2A_{qp}$,
 putting the sender first and counting a change of square.
 
-If only the two orders together are prescribed, consider the
-alternative in [Plunian, Stepanov and Verma, (3.11) and (3.15)](https://arxiv.org/pdf/2004.10107#page=8).
+Dar, Verma and Eswaran already describe a circulation around
+the triad [after (2.16)](https://arxiv.org/pdf/nlin/0109004#page=3).
+It leaves the two orders taken together unchanged. For an explicit
+family see [Plunian, Stepanov and Verma, (3.11) and (3.15)](https://arxiv.org/pdf/2004.10107#page=8).
 Write $[a,b,c]=a\cdot(b\times c)$ and $\omega_j=i j\times u_j$.
 Add to $A_{qp}$ the quantity
 $$
@@ -81,6 +90,17 @@ $\alpha$. Preserving the combined work alone would supply
 no such estimate.
 
 ## Which time weights can we use?
+
+[Cheskidov and Luo, Lemma 4.3](https://arxiv.org/pdf/1910.04204v2#page=10)
+rule out anomalous work for dyadic filters in their solution class
+when, for example, $g\in L^1_tL^2_x$. The same bound on $g$ suffices
+for the force term in (127) along any increasing exhaustion.
+Indeed, when $E\le M$ we have
+$$
+ 2\sum_p|\operatorname{Re}\langle u_p,g_p\rangle|
+ \le 2\sqrt M\|g\|_0 .
+$$
+What happens if we weight the nonlinear work by a function of time?
 
 Fix an attained $r$. Put $H_F(y)=\int_y^T\Phi_F$. By (127)
 the primitives are uniformly bounded and by (126) tend to
