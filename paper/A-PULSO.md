@@ -6206,7 +6206,9 @@ $$
  A_{qp}=\operatorname{Re}\langle u_q,T_{qp}\rangle,\qquad
  w_q=\sum_p A_{qp}.
 $$
-Here $q-p$ transports $p$ into $q$. Reversing the transfer
+Here $q-p$ transports $p$ into $q$. This is the effective
+mode-to-mode transfer of Dar, Verma and Eswaran.
+Reversing the transfer
 gives $A_{pq}=-A_{qp}$. Indeed projection drops out against
 the test row, $p\cdot u_{q-p}=q\cdot u_{q-p}$ by incompressibility,
 and $u_{p-q}=\overline{u_{q-p}}$. The sums below converge
@@ -6237,6 +6239,27 @@ In §1.16.1 count both signs. The two launches have the same
 $F=F_\uparrow=256$. Gross work is $384$ and $512$, so
 $\Theta$ is $128$ and $256$. The strict test succeeds at
 $h=1$. At equality the conclusion fails.
+
+**Try to recover the gross work from the balances.**
+At $h=2$ a vertical row $p$ sends $128$ to $q=p+s$,
+where $s=(0,1,0)$ is the shear key. Try adding $128$
+on each of the arrows
+$$
+             p\longrightarrow q,\qquad
+             q\longrightarrow s,\qquad
+             -s\longrightarrow p .
+$$
+Include the negatives of the keys and subtract on the
+reversed arrows. At $q$ the extra $128$ from $p$ is
+offset by $128$ sent to $s$. At $p$ the extra cost
+is met by $-s$. At $s$ the receipt from $q$ goes to $-p$.
+Thus even the two orders together at each output keep
+their old sum. Do this for both vertical steps of §1.16.1.
+Each step at each sign now counts $256+128+128$ instead
+of $128$. Gross work becomes $2048$.
+
+We have changed an assignment on paper. The velocity gives
+us the particular ordered product above.
 
 #### 1.16.3. Count both inputs to the same transfer
 
@@ -6282,6 +6305,15 @@ row, giving $\mathcal C\le\Theta$.
 Thus in the absence of direct help $F_\uparrow\le\Theta$,
 as required. In §1.16.1 at $h=2$ the two ends of this chain
 are both $256$. Every inequality in it is an equality.
+
+**How much did we need to keep?** Suppose we know only
+$A_{qp}+A_{q,q-p}$ for each input pair at every output.
+We can recover $w_q$ by summing over $p$ and halving.
+The weights in $r_q$ are unchanged by interchanging the inputs,
+so the same calculation recovers $r_q$. With the squares of
+the rows given, the donors, growing rows and $\rho$ are fixed.
+Taking positive parts before adding the orders would cost us
+this freedom.
 
 #### 1.16.4. Look outside the occupied rows
 
@@ -6329,11 +6361,13 @@ decide whether row $1$ continues to receive as much as it sends.
 #### 1.16.5. Many recipients with many donors
 
 Suppose the unforced coast from $a$ has a finite endpoint $H$.
-Fix $0\le b<H$, $v=u(b)$ and $M\ge1$. Here is a sufficient
-condition using only the totals of §1.16.2,
+Fix $0\le b<H$, $v=u(b)$ and $M\ge1$. Use the signed
+test of §1.16.3. Suppose
 $$
-                      Y\Theta\ \text{is integrable on }[b,H).
+               Y\rho\ \text{is integrable on }[b,H).
 $$
+A sufficient condition using just the totals of §1.16.2
+is integrability of $Y\Theta$, since $0\le\rho\le\Theta$.
 For every sufficiently large integer $N$ there is then one
 attained $s\ge b$ in $[H-1/(2N),H-1/N^2)$ with **more than
 $N$ growing keys** $q$ of length at most $N$, each with
@@ -6459,15 +6493,15 @@ $$
 Indeed if this strict inequality fails, the lower bound
 $Y\ge N/131072$ gives
 $2N^2\rho\le262144N(KY+f)$, and §1.16.6 applies.
-Taking $K=0$ and $f=Y\Theta$ proves §1.16.5 since
-$\rho\le\Theta$.
+Take $K=0$ and $f=Y\rho$ to prove §1.16.5. We can
+also take $f=Y\Theta$ since $\rho\le\Theta$.
 
 If no donor helps any growing row on $[b,H)$, the second
 alternative must hold for every proposed $K,f$ at some
-instant in each sufficiently late window. Thus the work
-$\mathcal C$ sent by rows that receive at least as much as
-they send must exceed every fixed bound. Even $Y\mathcal C$
-admits no integrable upper bound on this interval.
+instant in each sufficiently late window. Thus $\rho$ must
+exceed every fixed bound and $Y\rho$ admits no integrable
+upper bound. Both conclusions also hold with $\mathcal C$
+in place of $\rho$, by §1.16.3.
 
 In §1.16.1 the middle row received as much as it sent, yet
 §1.16.4 found a new recipient outside the three rows.
@@ -19051,7 +19085,9 @@ $$
  \Phi_F=-\sum_{p\in F}w_p
        =\sum_{q\notin F}\sum_{p\in F}J_{pq}.                 \tag{125}
 $$
-At each $q$ outside, keep its summand too.
+At each $q$ outside, keep its summand too. A complete
+cut uses only the net work of its rows. Keeping just
+some destinations requires the ordered work.
 
 In §1.16.1 take one sign and $h=2$. On $\{0\}$ the
 whole $256$ goes to row $1$. On $\{0,1\}$ the same
@@ -19966,12 +20002,28 @@ $$
  0&\le D+A(t)-P_r(t,T)\le K_r(T-t).
  \end{aligned}                                                  \tag{150}
 $$
-Take $K_r=\sum_p c_p(r)+\sup\|g\|_0^2$.
+Take $K_r=\sum_p c_p(r)+\sup_{[r,T]}\|g\|_0^2$.
 At fixed $t$ we may also pass from the first
 line to the second. Each $P_p$ is dominated by
 $[W_p(r,t)]_+$, a summable list independent of
 $b$. On the left of the subtraction $S(t,b)$
 picks up the extra $D$.
+
+**How much did the tests on the square cost?** Write
+$\Delta_r(t,b)=S(r,t)+S(t,b)-S(r,b)$, so
+$\Delta_r(t,T)=\Delta_r(t)$. With the very same $K_r$,
+$$
+ 0\le\Delta_r(t,b)-P_r(t,b)\le K_r(b-t),\qquad t<b\le T .
+$$
+At one row put $x=W_p(r,t)$, $y=W_p(t,b)$,
+$U=[-y]_+$ and $L(z)=[-W_p(r,z)]_+$. The extra score is
+$$
+ \delta_p=[x]_++[y]_+-[x+y]_+=U+L(t)-L(b).
+$$
+If $y\ge0$, both $U$ and $P_p$ vanish. Section 1.42.5
+bounds $\delta_p$ by $c_p(r)(b-t)$. If $y<0$, then
+$P_p\le\delta_p=\min([x]_+,U)\le U$. Use (149).
+We charge each row just once and sum.
 
 Even requiring $e_p(t)$ to exceed both $e_p(r)$
 and $e_p(T)$ on every row we count, we recover
@@ -20008,10 +20060,19 @@ $$
  &\ \Longleftrightarrow\ P_r(t,T)=o(\rho(t)).
  \end{aligned}}                                                \tag{151}
 $$
-All limits here are from below. Indeed each of
-the last two readings is at most $V$. Each is at
-least $D+A(t)-K_r(T-t)$ by (146), §1.42.5 and
-(150). So the three rates are equivalent.
+All limits here are from below. In fact, put $\tau=T-t$.
+In §1.42.7 take $b=T$ and sum $\delta_p-U$. The loss
+bound gives
+$$
+ \left|\Delta_r(t)-\frac{V(t)+D}{2}\right|
+ \le \tau\sum_p c_p(r)
+$$
+since $\sum_p U=D+A(t)=(V(t)+D)/2$. By (150) the
+same comparison for $P_r(t,T)$ costs at most $K_r\tau$.
+If $D>0$ all three readings tend to $D$. If $D=0$,
+divide by $\sqrt\tau$. The last two readings now agree
+with **half** the first to within a vanishing error.
+This proves the equivalence of the three rates.
 
 On a joined arc
 $$
@@ -20929,6 +20990,6 @@ connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
-supply the numerical examples in §§2.1–7.
+supply the numerical examples in §§2.1–8.
 
 **Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.

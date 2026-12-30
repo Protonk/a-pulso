@@ -1080,6 +1080,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.16.3. Count both inputs to the same transfer
 #check APulso.Brocot.sameSide
+#check APulso.Brocot.combined_inputs
 #check APulso.Brocot.donor_test
 #check APulso.Brocot.donor_of_sameSide_lt
 #check APulso.Brocot.cost_of_no_direct
@@ -1104,6 +1105,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.DirectlySupplied.donor
 #check APulso.Brocot.DirectlySupplied.history
 #check APulso.Brocot.ManyDirect
+#check APulso.Brocot.direct_of_uncovered
+#check APulso.Brocot.direct_of_integrable_overlap
 #check APulso.Brocot.direct_of_overlap
 
 -- §1.16.6. A test on a finite band
@@ -1124,6 +1127,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.Brocot.late_band
 #check APulso.Brocot.late_donors
 #check APulso.Brocot.direct_of_majorant
+#check APulso.Brocot.uncovered_of_avoidance
 #check APulso.Brocot.price_of_avoidance
 
 -- §1.17.1. Two rates with the same loss
@@ -3790,6 +3794,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.peakEnd
 #check APulso.CutFlow.peak_end_limit
 #check APulso.CutFlow.peak_end_sandwich
+#check APulso.CutFlow.extra_loss_bound
+#check APulso.CutFlow.extra_row_peak
+#check APulso.CutFlow.attained_extra_limit
+#check APulso.CutFlow.extra_peak_bound
 #check APulso.CutFlow.peak_limit
 #check APulso.CutFlow.extra_moving_start
 
@@ -3797,6 +3805,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.Small
 #check APulso.CutFlow.totalAbs
 #check APulso.CutFlow.totalAbs_eq
+#check APulso.CutFlow.extra_totalAbs_half
+#check APulso.CutFlow.extra_peak_rate
 #check APulso.CutFlow.small_iff_totalAbs
 #check APulso.CutFlow.absolute_linear_of_joins
 #check APulso.CutFlow.small_of_joins

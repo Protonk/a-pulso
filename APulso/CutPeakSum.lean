@@ -20,7 +20,8 @@ theorem peak_sum (h : Run u g s T) (st : s ≤ t) (tb : t < b) (bt : b < T) (r :
   (Summable.of_nonneg_of_le (peakRow_nn u r t b) (peakRow_le u r t b)
     (attained_losses h st tb bt).summable).hasSum
 
-private theorem force_squares (h : Run u g s T) :
+/-- One force cost per unit time suffices on every finite list of rows. -/
+theorem force_squares (h : Run u g s T) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t b, s ≤ t → t ≤ b → b ≤ T → ∀ F : Finset Lattice,
       (∑ p ∈ F, ∫ q in t..b, ‖(g q).val p‖^2) ≤ C * (b-t) := by
   obtain ⟨C,cap⟩ := isCompact_Icc.bddAbove_image (RelayCost.energy_cont h.force3)

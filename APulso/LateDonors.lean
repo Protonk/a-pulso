@@ -1,4 +1,5 @@
 import APulso.BandRate
+import APulso.DonorSplit
 import APulso.DonorSpread
 import APulso.WorkTotals
 
@@ -68,6 +69,19 @@ theorem direct_of_majorant (stop : PeriodicIVP.flow.limit a = some H)
   obtain ⟨s,hs,live,bs,_,_,alt⟩ := h
   exact ⟨s,hs,live,bs,alt.resolve_right (not_lt.mpr (pay s ⟨bs,hs.2.trans (span H hn).2.1⟩))⟩
 
+/-- It suffices to integrate the positive part of the signed test on
+growing rows, weighted by the squared slope. -/
+theorem direct_of_uncovered (stop : PeriodicIVP.flow.limit a = some H)
+    (hb : b ∈ Ico 0 H) (M : ℝ)
+    (hf : IntegrableOn (fun s => let u := PeriodicIVP.flow.value a s
+      slopeSize u * uncoveredTotal u) (Ico b H)) :
+    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
+      s ∈ (flowPrefix a).attained ∧ b ≤ s ∧
+      ManyDirect (PeriodicIVP.flow.value a s) (PeriodicIVP.flow.value a b) N M := by
+  apply direct_of_majorant stop hb M le_rfl hf
+  intro s _
+  simp only [zero_mul, zero_add, le_refl]
+
 /-- A test involving totals alone, with no choice of donors or recipients. -/
 theorem direct_of_overlap (stop : PeriodicIVP.flow.limit a = some H)
     (hb : b ∈ Ico 0 H) (M : ℝ) (hk : 0 ≤ K) (hf : IntegrableOn f (Ico b H))
@@ -82,6 +96,36 @@ theorem direct_of_overlap (stop : PeriodicIVP.flow.limit a = some H)
   exact (mul_le_mul_of_nonneg_left ((uncovered_total_le u).trans (compensation_le_overlap u))
     (show 0 ≤ slopeSize u from sq_nonneg _)).trans (pay s hs)
 
+/-- Integrability with the full overlap gives the same conclusion. -/
+theorem direct_of_integrable_overlap (stop : PeriodicIVP.flow.limit a = some H)
+    (hb : b ∈ Ico 0 H) (M : ℝ)
+    (hf : IntegrableOn (fun s => let u := PeriodicIVP.flow.value a s
+      slopeSize u * (grossWork u - drawdown u)) (Ico b H)) :
+    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
+      s ∈ (flowPrefix a).attained ∧ b ≤ s ∧
+      ManyDirect (PeriodicIVP.flow.value a s) (PeriodicIVP.flow.value a b) N M := by
+  apply direct_of_overlap stop hb M le_rfl hf
+  intro s _
+  simp only [zero_mul, zero_add, le_refl]
+
+/-- Without direct help the signed test itself must defeat every
+proposed allowance. -/
+theorem uncovered_of_avoidance (stop : PeriodicIVP.flow.limit a = some H)
+    (hb : b ∈ Ico 0 H) (hk : 0 ≤ K) (hf : IntegrableOn f (Ico b H))
+    (avoid : ∀ s ∈ Ico b H, let u := PeriodicIVP.flow.value a s
+      ∀ q, 0 < gain u q → ∀ k, rowWork u k < 0 → effect u k u.val q ≤ 0) :
+    ∀ᶠ N : ℕ in atTop, ∃ s ∈ Ico (opening H N) (start H N),
+      s ∈ (flowPrefix a).attained ∧ b ≤ s ∧
+        let u := PeriodicIVP.flow.value a s
+        K * slopeSize u + f s < slopeSize u * uncoveredTotal u := by
+  filter_upwards [eventually_ge_atTop 4,late_donors stop hb 1 hk hf] with n hn h
+  obtain ⟨s,hs,live,bs,_,_,alt⟩ := h
+  refine ⟨s,hs,live,bs,alt.resolve_left ?_⟩
+  intro many
+  obtain ⟨q,_,_,direct⟩ := many ∅ (by simp)
+  obtain ⟨k,_,_,gives,helps⟩ := direct.donor zero_le_one ∅ (by simp)
+  exact (avoid s ⟨bs,hs.2.trans (span H hn).2.1⟩ q direct.1.spread.grows k gives).not_gt helps
+
 /-- If every donor fails to help every growing row, the work sent by
 non-donors must itself defeat each proposed allowance. -/
 theorem price_of_avoidance (stop : PeriodicIVP.flow.limit a = some H)
@@ -92,16 +136,11 @@ theorem price_of_avoidance (stop : PeriodicIVP.flow.limit a = some H)
       s ∈ (flowPrefix a).attained ∧ b ≤ s ∧
         let u := PeriodicIVP.flow.value a s
         K * slopeSize u + f s < slopeSize u * compensation u := by
-  filter_upwards [eventually_ge_atTop 4,late_donors stop hb 1 hk hf] with n hn h
-  obtain ⟨s,hs,live,bs,_,_,alt⟩ := h
+  filter_upwards [uncovered_of_avoidance stop hb hk hf avoid] with n h
+  obtain ⟨s,hs,live,bs,large⟩ := h
   let u := PeriodicIVP.flow.value a s
-  refine ⟨s,hs,live,bs,?_⟩
-  rcases alt with many | large
-  · obtain ⟨q,_,_,direct⟩ := many ∅ (by simp)
-    obtain ⟨k,_,_,gives,helps⟩ := direct.donor zero_le_one ∅ (by simp)
-    exact False.elim ((avoid s ⟨bs,hs.2.trans (span H hn).2.1⟩ q direct.1.spread.grows k
-      gives).not_gt helps)
-  · exact large.trans_le (mul_le_mul_of_nonneg_left (uncovered_total_le u) (sq_nonneg _))
+  exact ⟨s,hs,live,bs,large.trans_le
+    (mul_le_mul_of_nonneg_left (uncovered_total_le u) (sq_nonneg _))⟩
 
 end
 end APulso.Brocot

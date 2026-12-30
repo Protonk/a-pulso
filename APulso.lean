@@ -89,6 +89,7 @@ import APulso.CutRepeat
 import APulso.CutReturn
 import APulso.CutRight
 import APulso.CutRightWitness
+import APulso.CutScoreCompare
 import APulso.CutScoreRate
 import APulso.CutShort
 import APulso.CutSlope

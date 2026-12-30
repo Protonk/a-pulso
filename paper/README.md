@@ -150,7 +150,9 @@ row. What would it take to identify a member of both groups?
 §1.16 asks whether the groups must meet even if we name no one.
 In §1.16.1 change only the first of three rows. The last gets the
 same help either way. Compare the totals in §1.16.2, then look at
-an empty row in §1.16.4. The remaining steps ask what it would
+an empty row in §1.16.4. [Two assignments on the same eight
+rows](../docs/transfer-conventions.md) explains why the gross work
+can change while the signed test stays put. The remaining steps ask what it would
 cost to avoid direct help on the way to a finite stop.
 
 §1.17 leaves a little motion in that row. Try turning the two
@@ -607,6 +609,12 @@ attained dates. For a closing date at the horizon use
 state is attained there. The sign of `out` on a singleton is
 the opposite of the paper's $w_p$.
 
+[Compare the two scores](../APulso/CutScoreCompare.lean) before
+choosing the last date. In `CutFlow.extra_peak_bound` the same constant
+works on both sides of the distinction between $b<T$ and $b=T$.
+The comparison with $(V+D)/2$ in `CutFlow.extra_peak_rate` keeps
+the start fixed, even when $D=0$.
+
 The short route to (156) is [the difference of roots](../APulso/CutHalf.lean),
 [the finite list](../APulso/CutWitness.lean) and
 [the right derivative](../APulso/CutRight.lean).
@@ -781,10 +789,10 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.15.3–4 Bound the rise | [Cube](../APulso/DrawdownLattice.lean), [input](../APulso/DrawdownInput.lean), [bound](../APulso/Drawdown.lean), [integration](../APulso/DrawdownClock.lean) | `Brocot.drawdown_bound` uses only negative work and squared slope. `drawdown_log` follows the rise along a coast. |
 | §1.15.5–6 An earlier date | [Omitted work](../APulso/WorkMask.lean), [remainder](../APulso/DrawdownTail.lean), [first visit](../APulso/BrocotRise.lean), [common date](../APulso/LateSupply.lean) | `excess_unbounded` uses a single lower bound for all lists. `late_supply` chooses a time for both tests. |
 | §1.15.7–9 Help received | [Sum](../APulso/PresenceSum.lean), [lists](../APulso/PresenceList.lean), [earlier velocity](../APulso/PresenceEnvelope.lean), [helpers](../APulso/RecentSupply.lean), [history](../APulso/LateSupply.lean) | `Supplied.small` bounds the part of the help covered by either exclusion. `Supplied.helper_history` finds earlier growth outside both. |
-| §1.16.1–3 Do the groups meet? | [Two launches](../APulso/ShearRelay.lean), [inputs](../APulso/DonorTest.lean), [assignment](../APulso/CompensatedWork.lean), [totals](../APulso/WorkTotals.lean) | `direct_of_totals` finds a growing row helped by a donor. `Interference.Relay.equality` and `no_direct` show why the test is strict. |
+| §1.16.1–3 Do the groups meet? | [Two launches](../APulso/ShearRelay.lean), [inputs](../APulso/DonorTest.lean), [assignment](../APulso/CompensatedWork.lean), [totals](../APulso/WorkTotals.lean) | `direct_of_totals` finds a growing row helped by a donor. `Interference.Relay.equality` and `no_direct` show why the test is strict. [Combined inputs](../APulso/DonorSplit.lean) checks the invariance of the weighted test. |
 | §1.16.4 An empty row | [Derivatives](../APulso/EmptyRecipient.lean), [application](../APulso/ShearRelay.lean) | `direct_after_erasure` compares input lengths at launch. `Interference.Relay.immediately` follows the intact coast. |
 | §1.16.5–6 Many donors | [Lists](../APulso/DonorSpread.lean), [band](../APulso/SlopeBand.lean) | `direct_outside` allows a list of recipients. For each passing recipient, `DirectlySupplied.history` allows a fresh list of donors. |
-| §1.16.7–8 The cost of avoiding help | [Window](../APulso/BandWindow.lean), [rate](../APulso/BandRate.lean), [alternatives](../APulso/LateDonors.lean) | `band_crossing` places the rise. Compare `direct_of_overlap` with `price_of_avoidance` under the same hypothetical stop. |
+| §1.16.7–8 The cost of avoiding help | [Window](../APulso/BandWindow.lean), [rate](../APulso/BandRate.lean), [alternatives](../APulso/LateDonors.lean) | `band_crossing` places the rise. Use `direct_of_uncovered` for $Y\rho$, `direct_of_integrable_overlap` for $Y\Theta$ and `uncovered_of_avoidance` to test the price of avoiding help. |
 | §1.17.1–2 At balance | [Two derivatives](../APulso/RecipientRate.lean), [input lengths](../APulso/BalancedRecipient.lean), [interval](../APulso/RecipientWindow.lean) | Compare `direct_at_balance` with `direct_in_window`. The latter allows both initial readings to be negative. |
 | §1.17.3–5 A moving recipient | [Donors](../APulso/ShearCentre.lean), [launch](../APulso/HelpBalance.lean), [reflection](../APulso/CentreTrace.lean), [edits](../APulso/CentreProfile.lean) | `InWind.only_left` tests all donors at the centre. `Profile.outer_pair` in [HelpCost](../APulso/HelpCost.lean) gives the second derivative. `same_centre` gives equality of velocities at every date. |
 | §1.17.6–8 A sign at any finite order | [Derivatives](../APulso/HelpOrders.lean), [next pair](../APulso/HelpEdge.lean), [phase](../APulso/HelpChoice.lean), [cost](../APulso/HelpCost.lean) | Use `Profile.fixed_centre` with `vary_norm` for the same initial magnitudes. In `small` the order and weights precede the scale, which precedes the sign. |
@@ -939,7 +947,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
 | §1.42.1–2 Two vacancies | [One suit](../APulso/Ace.lean) · [Run scanner](../site/ace/deck.js) | `Ace.one_hole` uses the whole suit. `Ace.vacancies` removes an ordinary card. `Ace.both` locates the six allowed holes. |
 | §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Absolute sums](../APulso/CutShort.lean) | Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
-| §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). |
+| §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). `extra_peak_bound` adds the extra score to both lines. |
 | §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) | `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
 | §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_small` applies the bound on one closed prefix. |
 | §1.42.12–13 The next date | [One step](../APulso/CutHalf.lean) · [Criteria](../APulso/CutThree.lean) | Compare `CutFlow.short_step`, `CutFlow.midpoint_test` and `CutFlow.drop_test`. |
