@@ -7653,7 +7653,11 @@ $$
  \text{change} & h & -2h/3 & 0 & 5h/9 & h
 \end{array}
 $$
-Conversely these changes keep all four readings fixed.
+The launch that gave four zeros and then $52/9$
+in §1.19.16 accounts for **every** possible discrepancy.
+The change above is $h$ times its product list.
+By linearity in the products it keeps the first four
+readings fixed and changes the fifth by $52h/9$.
 
 **Can the new products be realized together?** Think
 of $a,b$ as two vectors in the plane. Write
@@ -8003,7 +8007,8 @@ effect. We cannot ask for the four rows.
 #### 1.19.25. How many readings must we spend?
 
 At every width $m\ge1$, recovery of the table requires
-**at least $5m$ readings**. We can force a delay in
+**at least $5m$ readings**. At $m=1$ the five readings
+of §1.19.15 suffice. As the width grows we can delay
 the observation while leaving many ways to change
 the products.
 
@@ -8224,11 +8229,16 @@ would have identical marks. This is impossible.
 
 #### 1.19.30. How to count a whole orbit
 
-How might we check transitivity without first
-listing every point? Here is a test to try with
-eleven launch rows and 37 readings. We prove the
-implication. Supplying its input for the measurement
-map is a separate problem.
+Can we check transitivity without listing the points?
+At width $m=5$ we have eleven launch rows. Take
+$N=8m-3=37$ readings as in §1.19.26, one fewer than
+the 38 entries retained in §1.19.24. Here we count
+tables that fit, leaving the next reading aside.
+A separate calculation with these 37 readings
+supplies the number $16\,745$ and the four lists
+below. They concern the possible **directions of
+difference** between tables. We prove what follows
+if the stated bounds and permutations hold.
 
 Suppose $Y$ is nonempty with at most $16\,745$
 points. To see how such a bound can arise, evaluate
@@ -8280,7 +8290,10 @@ If the first row comes from a permutation of $Y$,
 raise it to the least common multiple of the lengths
 other than 43. None of those lengths is divisible by
 43. Only a single 43-cycle remains, and 43 is prime
-to $16\,745$. This supplies the cycle in §1.19.29.
+to $16\,745$. Under the incidence and permutation
+hypotheses of §1.19.29 this excludes three points
+of $X$ on a line. With the centre and rank tests
+of §1.19.27, at most two tables fit the record.
 
 #### 1.19.31. Which extra readings fail?
 
@@ -8471,9 +8484,11 @@ products give precisely $P$.
 
 #### 1.19.35. Three in a line give a whole interval
 
-Suppose three distinct launch tables on one record
-lie on a line. Name the outer two $A,B$. Choose
-any three front entries of the middle launch. These
+Set aside the tests of §1.19.27 and §1.19.33.
+Suppose the case excluded in §1.19.28 occurs.
+Three distinct launch tables on one record lie
+on a line. Name the outer two $A,B$. Choose any
+three front entries of the middle launch. These
 three vectors in the real plane admit a nonzero
 linear relation with coefficients $z_i$. Hence
 $$
@@ -8532,9 +8547,11 @@ $$
 $$
 
 Indeed stack the two real rows of each launch in
-the order $A,B,C$ to form a matrix $T$. Write $S$
-for its first six columns. With each diagonal entry
-below repeated twice, put
+the order $A,B,C$ to form a matrix $T$. At width
+five the front has six columns, one for each index
+from 0 to 5. The six real rows therefore give a
+square front $S$. With each diagonal entry below
+repeated twice, put
 $$
           X=\operatorname{diag}(1,0,-1),\qquad
           Y=\operatorname{diag}(0,1,-1).
@@ -8617,10 +8634,17 @@ launches with real part $xp+yq$ and zero imaginary
 part at the centre. Take any number of points with
 $y^2-x^2=1$, including $(0,1)$. Exchange $x,y$ in
 each launch, keeping its imaginary list fixed.
-For instance take the three points
+Here $p,q$ specify how to read the two coordinates.
+For instance take the points
 $$
            (0,1),\qquad (3/4,5/4),\qquad (4/3,5/3).
 $$
+The first real part is $q$, the second $3p/4+5q/4$.
+The third is $-5/9$
+times the first plus $16/9$ times the second.
+If the fronts of $p,q$ are independent, the first
+two real parts give the basis of §1.19.37 and the
+move passes its test since $16/9>1+5/9$.
 
 The product in row $i$, column $j$ changes by
 $$
@@ -8833,6 +8857,11 @@ killed by $H_N$. Use this combination if nonzero.
 If it vanishes, the three original tables lie on a
 line, so $V$ itself suffices by §1.19.35.
 
+Thus if $H_N$ kills no nonzero array of rank at most
+two with symmetric front, a common kick with $w_0\ne0$
+that changes a table and preserves all three differences
+must change the shared record.
+
 #### 1.19.42. Let another wave participate
 
 Can the flow make a common change visible in a
@@ -8938,16 +8967,16 @@ leaves every later comparison to be settled.
 #### 1.19.44. Why the comparison stays silent
 
 Suppose $\Re a=0$. Separate real and imaginary
-vertical amplitudes. We show that for real $b,r$,
+vertical amplitudes. We show that for real $x,r$,
 $$
-                D_{b+ir}=D_b+D_{ir}
+                D_{x+ir}=D_x+D_{ir}
 $$
 throughout the coast. This will give $\Delta=0$ by
-subtraction with $b=1$.
+subtraction with $x=1$.
 
-For integers $R,S$ reflect each Fourier coefficient by
+For integers $R_x,R_y$ reflect each Fourier coefficient by
 $$
-         u_k\longmapsto -i^{R k_x+S k_y}\overline{u_k}.
+         u_k\longmapsto -i^{R_x k_x+R_y k_y}\overline{u_k}.
 $$
 This carries solutions to solutions. The powers of
 $i$ multiply when keys add. The two minus signs
@@ -8957,13 +8986,13 @@ and diffusion are real. The reflection preserves
 the norms, so uniqueness propagates either symmetry
 from the initial data.
 
-For $\alpha=b$ use $(R,S)=(2,2)$. At both horizontal
+For $\alpha=x$ use $(R_x,R_y)=(2,2)$. At both horizontal
 keys the real coefficient at $(0,1)$ and the imaginary
 one at $(2,0)$ are fixed. The factors including
 the minus sign at $(1,0),(1,1)$ are $+1,-1$, fixing
-$b,ib$ after conjugation.
+$x,ix$ after conjugation.
 
-For $\alpha=ir$ use $(R,S)=(0,2)$. The horizontal
+For $\alpha=ir$ use $(R_x,R_y)=(0,2)$. The horizontal
 keys keep the same factors. The two vertical factors
 are now $-1,+1$, fixing $ir,-r$. In each case the
 conjugate partners are fixed as well.
@@ -8973,7 +9002,7 @@ reflections give
 $$
  \begin{array}{c|cc}
        \alpha & F_q & F_p\\ \hline
-       b & \text{real} & \text{imaginary}\\
+       x & \text{real} & \text{imaginary}\\
        ir & \text{imaginary} & \text{real}
  \end{array}
 $$
@@ -9038,9 +9067,12 @@ this sum nonzero?
 
 #### 1.19.46. Leave the revealing wave out
 
-The wave at $A=(2,0)$ in §1.19.43 could disclose
-the kick at once. Start that row empty. Write
-$H=(0,1)$, $K=(2,1)$ and keep $q,p$ as before.
+In §1.19.43 the waves at $H=(0,1)$ and $A=(2,0)$
+created $K=H+A=(2,1)$. Now seed $K$ and leave
+$A$ empty. Can $K$ and the conjugate at $-H$
+create the wave that discloses the kick?
+
+Keep $q,p$ as before.
 Launch just the following coefficients and their
 conjugate partners, with $\alpha,b$ complex,
 $$
@@ -9146,6 +9178,10 @@ cancel and we obtain
 $$
     \Delta''(0)=-8(r-s)\Im b=-2(r-s)S'(0).
 $$
+In §1.19.43 we had $\Delta'(0)=-2(r-s)S(0)$.
+Here the wave at $A$ starts at zero. The cancellation
+in §1.19.47 lets its rate enter with the same factor
+one order later.
 
 Suppose $\Im b\ne0$. Put $c=\Delta''(0)\ne0$. Both
 $\Delta$ and its right rate start at zero. For all
@@ -9164,14 +9200,16 @@ $$
                   (r-s)S(t)\Delta(t)<0 .
 $$
 
-Now let $b$ be real. The two reflections in §1.19.44
-still fix the respective launches. At $K=(2,1)$
-the exponents are $6$ and $2$, so both maps require
-a real coefficient there. At $A=(2,0)$ the exponents
-are $4$ and $0$, so each requires a purely imaginary
-coefficient. The horizontal motion is common to all
-labels. Thus $S$ stays zero, and the same argument
-as in §1.19.44 gives $\Delta=0$ throughout.
+Now let $b$ be real. The reflections of §1.19.44
+conjugate and multiply by $-i^{R_x k_x+R_y k_y}$
+with $(R_x,R_y)=(2,2)$ and $(0,2)$ respectively.
+At $K=(2,1)$ the exponents are $6$ and $2$. Both
+factors are $+1$, fixing the real seed. At $A=(2,0)$
+the exponents are $4$ and $0$. Both factors are $-1$,
+requiring a purely imaginary coefficient. The
+horizontal motion is common to all labels. Thus $S$
+stays zero, and the same argument as in §1.19.44
+gives $\Delta=0$ throughout.
 
 Consequently **privacy at every date is equivalent
 to $S$ vanishing at every date**, and each is
@@ -9312,6 +9350,12 @@ falls at rate $15$, with the whole horizontal future fixed.
 Take $B=-2$ instead. The wave weakens at rate $12$ and
 the same two choices give $\Delta'(0)=5,-11$ respectively.
 
+What became of the sign rule of §1.19.48? There
+$A$ and $p$ started empty. Here $r-s=S(0)=1$
+and $\Delta(0)=c$. For $c\ne0$ the product
+$(r-s)S(t)\Delta(t)$ keeps the sign of $c$ for
+all sufficiently small positive times.
+
 ### 1.20. What can a row do at zero net work?
 
 #### 1.20.1. Reverse the middle row
@@ -9361,11 +9405,12 @@ $3600$ in the first coast and falling at $28400$ in the second.
 
 #### 1.20.2. Measure the effect of one deletion
 
-In §1.20.1 keeping the middle pair changes the two neighbours'
-rates by $-1000\sigma$ and $1000\sigma$ relative to deleting
-it. The changes cancel. The weights of the neighbours are
-$1$ and $5$. With those weights, counting conjugates, the
-changes sum to $8000\sigma$.
+In §1.20.1 we compared the two signs of the middle pair.
+Now delete that pair. The neighbours have only diffusion
+left at launch, giving rates $-100$ and $-500$. Keeping the
+pair adds $-1000\sigma$ and $1000\sigma$ respectively.
+These changes cancel. With weights $1$ and $5$ and counting
+conjugates, they give $2(-1000+5000)\sigma=8000\sigma$.
 
 For any attained state $u$ put $\lambda_k=|k|^2$. Let $u^{\setminus k}$
 denote the state with the pair $\{k,-k\}$ removed. Use the
@@ -9378,7 +9423,10 @@ It has a direct measurement,
 $$
  \boxed{\mathcal R_k(u)=P(u)-P(u^{\setminus k}).}
 $$
-Indeed $\sum_q w_q=0$ in either state. Thus in
+In our example deletion leaves $P=0$. The redistribution
+at the middle pair is the whole $8000\sigma$ of §1.20.1.
+
+To prove the formula use $\sum_q w_q=0$ in either state. In
 $P=\sum_q\lambda_q w_q$ we may subtract $\lambda_k$ from
 every weight. At $q=\pm k$ the new weight is zero. At every
 other $q$ the difference of works is exactly $D_{qk}(u)$.
@@ -9509,12 +9557,19 @@ redistribution. No cancellation between those keys is needed.
 For any state, $\mathcal R_k\ne0$ implies $x_k>0$ by
 §1.20.3 and hence $k\ne0$ by the zero mean. In this example
 every such row is shrinking, since $g_k=-\lambda_k x_k^2<0$.
-Together these rows account for the entire signed sum $6P$.
 
 At launch the totals of §1.13.8 are
 $$
  Y=214r^2,\qquad D=7552r^2,\qquad P=48r^3 .
 $$
+**Where is the rest of $6P$?** The two signs of vertical
+row 5 give $192r^3$. Erase the shear pairs at $4,2,6$
+in separate copies. This removes $x,y,c$ respectively
+from §1.20.4, leaving $P/r^3$ equal to $0,0,96$.
+Subtract each from 48 as in §1.20.2. Counting both signs
+the shear rows give $2(48+48-48)r^3=96r^3$. Together
+we have $288r^3=6P$.
+
 Given $M\ge0$, take $r=158+5M$. Then
 $P-D>M(1+Y)$. The coast is global for every $r$.
 The construction varies the launch. What would it take to
@@ -19613,6 +19668,11 @@ low up to it and high after it. Every such choice
 works. The need to move follows from the two
 ends. No single transition requires it.
 
+The cut keeps the two scores of one ace distinct.
+Walking the hole shows how little that tells us
+about **where** the change occurs. If many rows
+can change parts, can we use one date for them all?
+
 #### 1.42.3. Give every row the same middle date
 
 Take the motion on $[s,T)$ of §1.39.1. Its force
@@ -19633,10 +19693,16 @@ For $r<t<T$ ask how much more we count.
 $$
            \Delta_r(t)=S(r,t)+S(t,T)-S(r,T).
 $$
+The date $t$ plays the four. The four earned four
+points itself and freed the ace to earn $15-1=14$
+more. A date earns nothing itself. We count only
+the gain from a change of role. The same row can
+receive on one side of $t$ and give on the other.
+
 For two numbers $x,y$ of like sign the gain
 $[x]_++[y]_+-[x+y]_+$ is zero. For opposite signs
 it is $\min(|x|,|y|)$. Put $\ell_p=[d_p]_+$,
-$h_p=[-d_p]_+$ and $A(t)=\sum_p h_p(t)$.
+$h_p=[-d_p]_+$ and $A(t)=\sum_p h_p(t)=S(t,T)$.
 The two contributions to $\Delta_r(t)$ are
 $$
  \begin{aligned}
@@ -19739,9 +19805,12 @@ $$
  P_r(t,b)&=\sum_p P_p(r,t,b).
  \end{aligned}
 $$
-Each positive reading passes all four tests by
-at least the amount counted. The middle date
-need not be a local maximum.
+At $b=T$ the first two tests alone count exactly
+the receive-then-give part of (146). Adding the
+two tests on the square can only lower the count.
+Thus $P_r(t,T)\le\Delta_r(t)$. Each positive reading
+passes all four tests by at least the amount counted.
+The middle date need not be a local maximum.
 
 Write $U=[-W_p(t,b)]_+$ and $c=c_p(r)$. We claim
 $$
@@ -19766,8 +19835,10 @@ All arguments at $b=T$ use only limits at this row.
 
 #### 1.42.7. Which start can we move?
 
-Sum (149). By §1.42.4 and §1.42.5, for some finite
-$K_r$ independent of $t,b$,
+Sum (149). Up to $b<T$ the losses sum to the gains
+$S(t,b)$. At $T$ they sum to $\sum_p\ell_p(t)=D+A(t)$
+while the gains sum to $A(t)$. By §1.42.5, for some
+finite $K_r$ independent of $t,b$,
 $$
  \begin{aligned}
  0&\le S(t,b)-P_r(t,b)\le K_r(b-t) &&(b<T),\\
@@ -19781,16 +19852,18 @@ $[W_p(r,t)]_+$, a summable list independent of
 $b$. On the left of the subtraction $S(t,b)$
 picks up the extra $D$.
 
-So even after imposing both changes of length
-we recover $D$ in the limit $t\uparrow T$.
-With $D>0$ and any $0<d<D$, choose $t$ so late
-that $P_r(t,T)>d$. Finitely many rows suffice,
+Even requiring $e_p(t)$ to exceed both $e_p(r)$
+and $e_p(T)$ on every row we count, we recover
+$D$ in the limit $t\uparrow T$.
+With $D>0$ and any $0<d<D$, **every sufficiently
+late** $t$ gives $P_r(t,T)>d$. We have one date for
+all the rows we count. Finitely many rows suffice,
 and we can close at an attained $b<T$ with the
 same strict inequality on that list.
 
 We can now start again. For instance, split
-$[r,T)$ at $t$, keep the extra score of more
-than $d$ by (146), then split $[t,T)$ sufficiently
+$[r,T)$ at $t$, gaining $\Delta_r(t)\ge P_r(t,T)>d$
+by §1.42.6, then split $[t,T)$ sufficiently
 late and repeat. The total can exceed any bound.
 
 Reverse the order of choice. Given $t$, bring
