@@ -18966,6 +18966,119 @@ Can we recover $D$ using just finitely many
 destinations for each $F$? How far away must we
 look?
 
+#### 1.41.4. The length of a destination
+
+Take $m$ proposed sources at $q$. Give $b\ge0$.
+Whenever $\sqrt m\le b|q|$, we have
+$$
+ \begin{aligned}
+ \sum_{p\ \mathrm{chosen}} |J_{pq}|
+  &\le 2 x_q \sqrt m\,\sqrt{I_q}\\
+  &\le 2 b |q|x_q\sqrt{I_q}\le b P_q,\\
+ P_q&=|q|^2 x_q^2+I_q,\qquad
+             \sum_q P_q=(1+E)Y .
+ \end{aligned}                                                \tag{128}
+$$
+Use $|J_{pq}|\le 2 x_q |p| x_p x_{q-p}$ from
+§1.16.2 and Cauchy–Schwarz with $I_q$ of (122).
+These bounds allow a different list at every $q$.
+
+For example, take all the sources in $F$ and
+destinations of length at least $R>0$. Use
+$b=\sqrt{\# F}/R$. Summing the middle bound in
+(128) and using Cauchy–Schwarz again gives
+$$
+ \sum_{|q|\ge R}\sum_{p\in F}|J_{pq}|
+            \le \frac{2\sqrt{M\,\# F}}{R}\,Y .
+$$
+Indeed the two sums of squares are bounded by $Y$
+and $EY$ respectively. This works first on every
+finite list of destinations and hence on all of them.
+
+Take $R=\lambda\sqrt{\# F}$, $\lambda>0$, $F$
+nonempty. We could make the integral of this bound
+small by starting sufficiently late. But we can also
+keep the start fixed. For that we want the **last**
+bound in (128). It remembers where we paid.
+
+#### 1.41.5. How far to go
+
+Write $J(F,G)=\sum_{q\in G}\sum_{p\in F}J_{pq}$.
+Choose $\lambda>0$, however small. Require $G$
+to contain $F$ and every $q$ with
+$|q|<\lambda\sqrt{\# F}$. By (125) and (128),
+$$
+ \begin{aligned}
+ |\Phi_F-J(F,G)|
+   &\le \sum_{q\notin G}\sum_{p\in F}|J_{pq}|\\
+   &\le \lambda^{-1}\sum_{q\notin F}P_q .
+ \end{aligned}                                                \tag{129}
+$$
+The right side tends to zero at each attained date
+as $F$ exhausts the lattice. It is bounded by
+$\lambda^{-1}(1+M)Y$, integrable all the way to
+$T$. Thus for every fixed $r$ in (126),
+$$
+                  \lim_{F\uparrow}\int_r^T J(F,G)=D .         \tag{130}
+$$
+Indeed each finite sum has an integral by the row
+bounds and continuity on the open interval. Apply
+dominated convergence to the **error** in (129)
+and then use (126). The choice of $G$ can depend
+on $F$ throughout.
+
+Internal transfers still cancel, so we may replace
+$G$ in $J(F,G)$ by $G\setminus F$. In particular
+take the smallest allowed enlargement
+$$
+ \mathcal A(F)=F\cup\{q:|q|<\lambda\sqrt{\# F}\}.
+$$
+Only the new rows are needed as destinations. On
+enlarging once more, could all the work still be
+done by the original sources?
+
+#### 1.41.6. Change both ends
+
+Put $G=\mathcal A(F)$ and $H=\mathcal A(G)$. Compare
+three finite answers on the same motion. We have
+$$
+ \begin{aligned}
+ J(G\setminus F,H\setminus G)
+ &= J(G,H\setminus G)\\
+ &\quad-\big(J(F,H)-J(F,G)\big).
+ \end{aligned}
+$$
+The integral of the first term tends to $D$ by
+(130) since $G$ contains $F$. So do the integrals
+of **both** terms in parentheses. For the first of
+those use $H$ itself as the enlargement of $F$.
+We obtain
+$$
+ \lim_{F\uparrow}\int_r^T
+        J(G\setminus F,H\setminus G)=D .                      \tag{131}
+$$
+The second enlargement can even use a different
+fixed positive multiplier.
+
+Suppose $D>0$. Choose $0\le\delta<D$ and any
+finite list we wish to leave behind. Start with
+$F_0$ containing that list and large enough for
+the integral in (131) to exceed $\delta$ on **every**
+superset. Now use the same rule indefinitely.
+$$
+ F_{i+1}=\mathcal A(F_i),\quad L_i=F_{i+1}\setminus F_i,
+ \qquad \int_r^T J(L_i,L_{i+1})>\delta .                     \tag{132}
+$$
+The layers are pairwise disjoint. None can be
+empty, so $\# F_i$ grows without bound. The radii
+therefore tend to infinity, $F_i$ exhausts the
+lattice and the integrals tend to $D$.
+
+All these comparisons use the **same interval**.
+There is no assertion that a row receives before
+it sends. We have changed the rows in the question
+at each repetition.
+
 
 ## 2. Freeboard
 

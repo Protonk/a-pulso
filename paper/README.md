@@ -561,6 +561,12 @@ using `CutFlow.insert_helper`. The sign in (125) is outward.
 after fixing the start, whereas `CutFlow.at_state` exhausts them at
 one date. `CutFlow.rows` takes the absolute value after integration.
 
+For (128)–(132) read [the distance bound](../APulso/CutReach.lean)
+and [the iteration](../APulso/CutRepeat.lean) together.
+`CutFlow.repeated` allows an arbitrary finite seed and a fixed
+positive multiplier. For the change when the start varies see
+`CutFlow.late_start`.
+
 §2 follows a return stroke, a stopped hoop and the water at one
 bead. The [toys guide](../examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
@@ -862,6 +868,8 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.40.17–18 Supplying the rows | [Output count](../APulso/LineWork.lean) · [Input lines](../APulso/LineFeeding.lean) · [Simultaneous selections](../APulso/LineBoth.lean) · [Deletion](../APulso/LineKeep.lean) | `LineWork.both` gives (123) on both signs at one date. The bands need not agree. |
 | §1.41.1 Add a helper | [Signs](../APulso/CutFlow.lean) · [Cancellation](../APulso/CutTransfer.lean) · [Launches](../APulso/CutRelay.lean) | `CutFlow.cross` gives (125). Even keeping every destination does not determine the new sum. |
 | §1.41.2–3 Recover the gap | [Balance](../APulso/CutBalance.lean) · [Limit](../APulso/CutLimit.lean) | `CutFlow.restart` gives (126) for every fixed attained start. `CutFlow.rows` sums the signed singleton integrals. |
+| §1.41.4–5 Restrict the destinations | [Lists](../APulso/CutReach.lean) · [Price](../APulso/CutWindow.lean) · [Integrals](../APulso/CutReturn.lean) | `CutFlow.finite` passes to the limit in the error in (129). |
+| §1.41.6 New sources and destinations | [Two enlargements](../APulso/CutReturn.lean) · [Iteration](../APulso/CutRepeat.lean) | `CutFlow.step_two` allows different multipliers. `CutFlow.repeated` gives (132). |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

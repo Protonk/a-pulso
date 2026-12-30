@@ -3593,6 +3593,32 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.rows
 #check APulso.CutFlow.at_state
 
+-- §1.41.4. The length of a destination
+#check APulso.CutFlow.at_target
+#check APulso.CutFlow.reach
+#check APulso.CutFlow.price
+#check APulso.CutFlow.pay
+#check APulso.CutFlow.total
+
+-- §1.41.5. How far to go
+#check APulso.CutFlow.between
+#check APulso.CutFlow.cancel
+#check APulso.CutFlow.Covers
+#check APulso.CutFlow.miss
+#check APulso.CutFlow.advance
+#check APulso.CutFlow.covers
+#check APulso.CutFlow.vanish
+#check APulso.CutFlow.finite
+#check APulso.CutFlow.layer
+#check APulso.CutFlow.near
+
+-- §1.41.6. Change both ends
+#check APulso.CutFlow.step_two
+#check APulso.CutFlow.step
+#check APulso.CutFlow.repeated
+#check APulso.CutFlow.skip
+#check APulso.CutFlow.late_start
+
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
