@@ -1212,8 +1212,11 @@ We are free to choose $h$ and $M$ together at the end.
 
 #### 1.5.4. Select one direction with a kick
 
-We seek a low frequency in the second coast of §1.5.3 only when the
-probe index $j$ matches the hidden index $i$.
+We want the second coast of §1.5.3 to produce a low frequency
+only when the probe index $j$ matches the hidden index $i$.
+Why low? The wave we seek has heat rate $2$. We can make
+$N^2h$ large while $2h$ stays small. Heat alone would then
+leave nearly all of this wave and very little of either opening wave.
 
 Write $\ell=(1,1,0)$, $q_j=p_j+\ell$ and $\gamma=R/2$. Use
 $$
@@ -1309,7 +1312,7 @@ $$
 v_*-b=\delta d_j-\delta^2 b,\qquad
 48W_{-1}(v_*-b)\le 9\delta
 $$
-by $W_{-1}(b)\le1/8$ and $R\le1/24$. Write $p$ and $q$ for the
+by $W_{-1}(b)\le R/128$ and $R\le1/24$. Write $p$ and $q$ for the
 discounts along the true second coast and the reference respectively,
 each starting at one. For any common continuation $C$ let $J_C$ be
 its discounted reply with initial discount one, extended by zero on
@@ -1335,9 +1338,10 @@ second coast to answer the question of §1.5.2.
 In §1.5.6 take $C$ to be a wait of length $s$ followed by any single kick.
 Both waits are attained, by the price margin for $u_*$ and the
 plane-wave formula for $b$. Put $b_s=e^{-2s}b$. Write $p_s,q_s$ for the discounts
-including these waits. Restart gives $p_s\ge pG(u_*)\ge1/8$,
-since including the earlier part of the edited run can only reduce
-the discounted reply. Maximizing over the last kick as in §1.5.1 gives
+including these waits. Restart gives $p_s\ge pG(u_*)$. Including
+the first coast can only reduce $pG(u_*)$, and even then the
+edited $Q$ is at least $1/8$ by §1.5.4.
+Maximizing over the last kick as in §1.5.1 gives
 $|p_s-q_s|\le\rho$. Thus with the zero kick,
 $$
  |p_s F_{ij}(s)-q_sG(b_s)|\le\rho.
@@ -1357,9 +1361,10 @@ Finally take $h=c/N^2$. The bound becomes
 $$
 48c\left(\frac7N+\frac{2+D}{M}\right)+9e^{-c}.
 $$
-Choose $c>0$ large enough to put the last term below $\eta/2$,
-then $M$ large enough for the first term to be below $\eta/2$ and
-$2h\le T$. This proves the claim of §1.5.2.
+The directions in §1.5.3 fixed $D$, with $N=MD$.
+Choose $c>0$ to put the last term below $\eta/2$,
+then $M$ large enough for the first term to be below $\eta/2$
+and $2h\le T$. This proves §1.5.2.
 The action can thus accumulate in an arbitrarily short
 interval while the separation at a chosen finite wait persists.
 
@@ -1378,8 +1383,8 @@ We use the reserve
 $$
 Q=q_u(0,H)G(b)\ge m+3R.
 $$
-By §1.2.2 this holds, in particular, if the scheduled increments $d_j$
-satisfy $3(\sum_j W_{-1}(d_j)+R)\le G(u_0)-m$.
+By §1.2.2 this holds, in particular, if the scheduled increments $a_j$
+satisfy $3(\sum_j W_{-1}(a_j)+R)\le G(u_0)-m$.
 
 Initially take the class of all such schedules with the stated
 reserve. We will also consider families within this class.
@@ -1443,9 +1448,9 @@ depend on the pair.
 Apply the criterion of §1.6.2 with the reader receiving even more
 exact data than in §1.6.1.
 
-Take $0<R\le1/24$. Start and end at rest, use three kicks at
-$0,h,2h=H\le T$ with $h>0$, zero net impulse and
-$\sum_j W_{-1}(d_j)\le1/4$. Then $Q\ge1/4$, so $m=1/8$ works.
+Take $0<R\le1/24$. Start and end at rest. Use three scheduled kicks
+at $0,h,2h=H\le T$ with $h>0$, zero net impulse and total
+$W_{-1}$ size at most $1/4$. Then $Q\ge1/4$, so $m=1/8$ works.
 Give the reader the entire additional record in §1.5.2, including the
 scalar data at every operation, the net impulse and every future
 reply. Fix the cut just after the second kick, at $\tau=h$. The
@@ -1457,9 +1462,9 @@ $$
 1-e^{-x}\ge\frac{x}{1+x}\ge\frac{2x}{3}>
 2\,\frac{R^2}{100000}.
 $$
-Indeed take $2\varepsilon<1-e^{-x}$. Choose $\beta>0$ with
+Indeed take $2\varepsilon<1-e^{-x}$. Choose $0<\beta\le\varepsilon$ with
 $2\beta+2\varepsilon<1-e^{-x}$. Use §1.5.2 with accuracy $\beta$
-at wait zero and more returns than the $M=2^n$ available words.
+at wait zero and more returns than the $2^n$ available words.
 For probe $i$ the answer on return $i$ is within $\beta$ of $e^{-x}$
 and on every other return within $\beta$ of $1$.
 Two returns must share a word. The probe of either separates
@@ -1467,19 +1472,26 @@ them by more than $2\varepsilon$, contradicting §1.6.2.
 
 **Allow the reader to be unsure.** Let each reply carry its own
 radius, valid for every return consistent with the word and question.
-How often can the radius be at most $\varepsilon$ on return $i$
-when asked about its own probe $i$?
+On how many returns $i$ can the reader give a radius at most
+$\varepsilon$ for the matching probe $i$?
 
-At most $M-1$ times. Each such return needs a word to itself.
+At most $2^n-1$. Each such return needs a word to itself.
 Otherwise the interval for its probe has to contain two answers
 more than $2\varepsilon$ apart. At least one word serves several
-returns. The count is sharp on this table. Name $M-1$ returns
+returns. The count is sharp on this table. Name $2^n-1$ returns
 separately, tabulate their answers and give the others one word
 with interval $[0,1]$.
 
-Give three of five returns their own words from a stock of four.
-The other two must share. Either of their probes exposes the
-ambiguity. Compare the single bit in §1.5.2.
+Try two bits on the five directions at radius five in §1.5.3.
+Scale by $2M$, choosing $M,h$ by §1.5.7 with $D=10$.
+Give three returns a word apiece. The other two must share
+the fourth. Either of their probes exposes the ambiguity.
+
+In §1.5.2 someone with the instructions could try the probe
+and send one bit **after** it was named. On this table a match
+tells us to answer $e^{-x}$ and a miss $1$, both within
+$\beta\le\varepsilon$. Here the word comes **first** and must
+serve every probe.
 
 #### 1.6.4. Fix the finishing time before the width
 
@@ -1490,10 +1502,10 @@ width $n$, use §1.5.2 with ceiling $H$ and $2^n+1$ histories, at
 the accuracy $\beta$ chosen in §1.6.3. Put all the spare time first.
 The new schedule has the form
 $$
- \text{rest for } H-2h,\quad d_1,\quad
- \text{coast for } h,\quad d_2,\quad \text{coast for } h,\quad d_3.
+ \text{rest for } H-2h,\quad a_1,\quad
+ \text{coast for } h,\quad a_2,\quad \text{coast for } h,\quad a_3.
 $$
-Here $d_1,d_2,d_3$ are the original increments. The kicks fall at
+Here $a_1,a_2,a_3$ are the original increments. The kicks fall at
 $H-2h,H-h,H$.
 
 The public record
@@ -1598,7 +1610,9 @@ be chosen from $T,R,m,\varepsilon,\delta_0$ before choosing even $u_0$.
 For each $u_0$ one reader serves every such schedule, using only the
 word and $H,b,\tau,d$. Every physical time is allowed, including
 both endpoints. With the word and other inputs fixed, the reader
-can be made $3$-Lipschitz in $b$ for $W_{-1}$.
+can be made $3$-Lipschitz in $b$ for $W_{-1}$. Why ask for this
+when the reader gets $b$ exactly? In §1.6.18 we will use the
+same word on schedules whose endpoints only approach $b$.
 
 In particular a common modulus, meaning a bound
 $A_u(s,t)\le\omega(t-s)$ with $\omega(0)=0$ and
@@ -1643,8 +1657,9 @@ will convert all our comparisons of discounted tests into estimates
 for fresh $G$.
 
 Let $p_{\tau,d}$ be the discount accumulated by the edited run up
-to $H$, so $p_{\tau,d}\ge m$. As in §1.5.7, append an arbitrary
-terminal kick $g$ in the proof and put
+to $H$. By §1.6.1,
+$p_{\tau,d}\ge p_{\tau,d}G(x_{\tau,d})\ge m$.
+As in §1.5.7, append an arbitrary terminal kick $g$ in the proof and put
 $$
 P_{\tau,d}(g)=p_{\tau,d}G(x_{\tau,d}+g).
 $$
@@ -1727,6 +1742,12 @@ $$
 $$
 where the first bound holds for all $L>0$ and the second uses
 $L=1/\chi$ and $A_u(\tau,\tau+h)\le\chi^2$.
+
+Here is why the first moments matter in §1.6.1. If the original
+spends little action just after $\tau$, we can let the kick
+coast separately at a cost of at most $6\chi$ in the discounted
+reply. The kick may spend much of its own action in those same
+moments.
 
 Indeed, on each coast use the sum $u(t)+z(t-\tau)$ as reference.
 The two paths have the needed regularity and solve the unforced
@@ -1832,16 +1853,20 @@ consulting the message.
 
 #### 1.6.15. Encode the marked cuts in one finite word
 
-For each representative of §1.6.14 we will record a table of
-answers. Its size must be independent of the number of marks.
+For each representative of §1.6.14 we will group the marks
+into time bins and record one answer per occupied bin.
+The table size must be independent of the number of marks.
 
-For each representative $e$ put
+In §1.6.13 we moved the kick back by at most $\delta_0$ and could
+use $\lambda=1$. Two marks in a single bin need not be that
+close. Choose $\lambda$ in §1.6.10 so that even the **whole**
+action costs at most $m\varepsilon/16$. Put
 $$
 \lambda=\frac{m\varepsilon}{40(1+|\log m|)}.
 $$
-Group marks by the intervals of width $m\varepsilon/16$ containing
-$c_\lambda(e)\tau$, starting at zero and including each left
-endpoint. There are at most
+For each $e$ group marks by the intervals of width
+$m\varepsilon/16$ containing $c_\lambda(e)\tau$, starting
+at zero and including each left endpoint. There are at most
 $1+\lfloor16c_\lambda(e)T/(m\varepsilon)\rfloor$ bins. For two
 marks in one bin the time term in §1.6.10 is at
 most $m\varepsilon/16$. The action term is at most this much too,
@@ -1971,8 +1996,14 @@ $$
 The width in §1.6.18 can now be chosen from
 $H,R,m,\varepsilon,L,K$ before choosing even the initial field.
 One reader for that field serves every force within these bounds.
-The obstruction of §1.6.3 concerns returns made with instantaneous
-kicks.
+
+Could the returns of §1.6.3 have a common action modulus?
+The three kicks were instantaneous. In §1.6.6 we could keep
+the heat factor $\delta$ fixed and small while shortening
+the two coasts. Together they still spend $(1-\delta^2)/256$
+of action as $2h\to0$. This rules out a common modulus.
+Here the common bounds on the initial field and force,
+together with the reserve, give one.
 
 ### 1.7. What a signed observation adds
 
@@ -16658,7 +16689,8 @@ $$
 The terms $B(a,w)$ and $B(w,a)$ have moved into the
 second operation. Even if giving $a$ changes none of
 the rates calculated so far, it may change what the
-remaining rows can do.
+remaining rows can do. We will try this with just one
+shear pair and one vertical pair in §1.35.5.
 
 #### 1.35.2. How much room is left?
 
@@ -16683,7 +16715,8 @@ to the difference on just its finitely many rows. The
 constant here can depend on the very contributions we
 divided by.
 
-We shall also need
+How close are the two states themselves? To compare
+their unforced futures in §1.36.3 we will use
 $$
                  W_{-1}(u-v)\le 18\sqrt D/R .                \tag{72}
 $$
@@ -16784,15 +16817,17 @@ these values the contribution is
 $$
              c_{m,j}=|K_j|N a_m v_j v_{j-m}.
 $$
-The shear and output factors cancel from the ratio. The
-mark is $-2g$. By (73),
+The shear and output factors cancel from the ratio.
+By (68) and (73),
 $$
  \begin{aligned}
  (\log R_c)'(T)&=2g+F(v)/b,\\
  F(v)&=D_{-1}+D_{g-2}-D_{g-1}-D_{-2}.
  \end{aligned}                                               \tag{74}
 $$
-When $g=1$ the row at $-1$ is counted twice.
+Heat contributes $2g$, the negative of the mark $-2g$.
+The term $F(v)/b$ comes from the shear transporting the
+partners. When $g=1$ the row at $-1$ is counted twice.
 
 Can $F$ be read from some finite band? Suppress the
 date on $a$. In $F/N$ the coefficient of $v_{-2-m}$,
@@ -16800,7 +16835,22 @@ for $m>0$, is
 $$
                  (a_{m+1}-a_m)-(a_{m+g+1}-a_{m+g}).
 $$
-If these coefficients eventually vanished, the first
+Try the two instalments of §1.35.1. For this calculation
+compare states at one date without asking for a past.
+Keep only the pairs participating in the square. Choose
+$m>g+2$ beyond every key length kept. Supply a shear pair
+with $a_m\ne0$. The vertical indices lie between $-2$ and
+$g$. A shift by $m$ misses them all, so this changes no
+$D$ in (74). Yet the coefficient of $v_{-2-m}$ in $F/N$
+goes from zero to $-a_m$.
+
+Supply the still more distant vertical pair at $K_{-2-m}$.
+By itself it too would leave the rate alone. Together the
+two additions put $Na_m v_{-2-m}$ into $D_{-2}$ and change
+the rate by $-Na_m v_{-2-m}/b$.
+
+Restore the full shear at $T$. If these coefficients
+eventually vanished, the first
 differences of $a$ would eventually repeat with period
 $g$. They tend to zero. They would therefore vanish on
 a tail, and so would $a$ itself. Every nonzero shear
@@ -16840,8 +16890,9 @@ of that line's launch polynomials. Increase it until
 (71) and (70) give diameter less than $\varepsilon_n$
 for the rate among **all** states agreeing through $R_n$
 with $Z\le D$, under zero force. We can do this before
-knowing the other coefficients. The map $L$ uses only the
-participating ones.
+knowing the other coefficients. In (70) the map $L$ turns
+changes in $B$ at the participating rows into a change
+of rate. Those rows already fix every coefficient of $L$.
 
 Now choose a second vertical launch $Q$ on this line
 giving zeros through $R_n$ at $T$ and $F=1$. Take $h_n>0$
@@ -16860,21 +16911,29 @@ The present $Q$ gives zero
 through $R_n$. All later lines lie entirely outside.
 So two members of the family agree through $R_n$ at
 $T$ **if and only if** they agree on the first $n-1$
-parameters.
+parameters. Within this family the rows through $R_n$
+therefore fix the first $n-1$ rates and leave the $n$th
+free to be negative, zero or positive.
 
 The vertical launches sum in $H^5$. Add them to the
 shear once, at zero. Apply §1.7.2 once to that state,
 then uniqueness in (73) on each line. This gives the
 whole sequence of answers on a single motion, without
-any new choice at $T$. We may arrange $g_n\to\infty$.
-An arbitrarily large heat term can then be offset on
-either side of exact equality in an arbitrarily small
-interval. Indeed taking $\sigma_n=\pm1$ gives
-$2h_n/b_n<\varepsilon_n$. Each new question uses a new
-square. For any fixed square with a nonzero rate, (71)
-eventually settles its sign.
+any new choice at $T$.
 
-What share of the sum in (59) have we accounted for?
+Hold the earlier choices fixed and take $\sigma_n=1$
+and $-1$. The two states at $T$ agree through $R_n$ and
+both satisfy $Z\le D$. By the diameter bound in §1.35.6
+their rates differ by $2h_n/b_n<\varepsilon_n$. We may
+arrange $g_n\to\infty$. Thus the shear can offset the
+heat term $2g_n$ in (74) to either side of equality in
+an arbitrarily small interval. Each new question uses a
+new square. For any fixed square with a nonzero rate,
+(71) eventually settles its sign.
+
+On a miss, (59) requires positive splits contributing
+more than $\alpha Z$. Can our increasingly distant squares
+carry that much at this one date?
 Put $x_j=|u_j|$ and $w_j=|j|^{3/2}x_j$. For any positive
 split with $|p|\le|q|$,
 $$
@@ -16884,8 +16943,10 @@ $$
 Use §1.1.4 and $l_e\le 2|q|$. Sum at fixed $p$ by
 Cauchy–Schwarz. Even counting all distinct positive
 splits with $l_e>N$ gives at most
-$2\sqrt2\,W_0 Z/N$. At this date their share tends to
-zero. The next sign can escape every proposed radius.
+$2\sqrt2\,W_0 Z/N$. Every split of square $n$ has
+$l_e\ge N_n$, and $N_n\to\infty$. At this date the share
+of $Z$ carried by all the remaining squares therefore
+tends to zero. The next sign can escape every proposed radius.
 Can the question of continuation do that too?
 
 
