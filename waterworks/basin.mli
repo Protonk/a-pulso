@@ -47,9 +47,17 @@ type report = {
   mix_energy : float; refit_energy : float
 }
 
+(** The default skims the surface. [Upper] takes equal amounts
+    from all upper slabs. Side numbers are far, right, near, left
+    starting at zero. Lane indices increase with x or y. *)
+type withdrawal = Surface | Upper
+type spill = { side : int; lane : int; volume_out : float; mg_out : float }
+
 (** Accept at most [limit] seconds under the joint Courant bound.
     Walls reflect. Both axes act on the same state before one
-    conservative remap, then optional damping and refit.
+    conservative remap. A finite [crest] in metres allows discharge
+    after remap and before damping and refit. [send] records m³ and
+    mg per actual exit face. Both faces share a corner's donor.
     [mixing i j] defaults to 0.09 times 1.12 squared. Return zero
     to disable damping. The observer receives each internal face
     once per slab, including zero transfers. It must not mutate the water.
@@ -60,5 +68,6 @@ type report = {
     discard its readings. The water stays at the previous instant. *)
 val step :
   ?speed:float -> ?overlap:(slice -> unit) ->
+  ?crest:float -> ?withdrawal:withdrawal -> ?send:(spill -> unit) ->
   ?mixing:(int -> int -> float) -> ?refit:bool -> ?observe:(transfer -> unit) ->
   limit:float -> t -> report

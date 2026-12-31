@@ -182,3 +182,46 @@ let () =
     near y (depth *. c.v.(i mod n));
     near mg c.dye.(i mod n)
   ) amounts
+
+(* Still water a metre deep, with a single dose at the far left
+   corner. Both outlets see the same column. Each discharges a
+   depth e and subtracts e times the normal jet velocity. *)
+let corner withdrawal layers =
+  let nx = 3 and ny = 3 and dx = 1. and crest = 0.75 and limit = 1. /. 32. in
+  let p = make ~nx ~ny ~layers ~dx (fun i j ->
+    { h = 1.; u = Array.make layers 0.; v = Array.make layers 0.;
+      dye = Array.init layers (fun k -> if i+j+k = 0 then 1. else 0.) }) in
+  let faces = Array.make 12 false and lost = ref 0. and mg = ref 0. in
+  let jet = sqrt (2. *. 9.81 *. (1. -. crest) /. 3.) in
+  let e = limit *. (2. /. 3.) *. (1. -. crest) *. jet in
+  let send s =
+    let k = 3*s.side+s.lane in
+    assert (not faces.(k));
+    faces.(k) <- true;
+    near s.volume_out e;
+    near s.mg_out (if k = 0 || k = 9 then
+      (match withdrawal with Surface -> min 0.5 (float layers *. e) | Upper -> 2. *. e)
+      else 0.);
+    lost := !lost +. s.volume_out;
+    mg := !mg +. s.mg_out
+  in
+  let before = inventory p in
+  rejects (fun () -> step ~limit ~crest:nan p);
+  let r = step ~limit ~mixing:no_mix ~withdrawal ~crest ~send p in
+  near r.dt limit;
+  assert (Array.for_all Fun.id faces);
+  let after = inventory p in
+  near (after.mg +. !mg) before.mg;
+  near (after.volume +. !lost) before.volume;
+  let c = cell p 0 0 in
+  near c.h (1. -. 2. *. e);
+  List.iter (fun a ->
+    let m,s = Column.moments (column p) a in
+    near (m *. c.h) (e *. jet);
+    near m s
+  ) [c.u; c.v];
+  c
+
+let () =
+  assert (corner Upper 2 = corner Surface 2);
+  List.iter (fun n -> ignore (corner Upper n); ignore (corner Surface n)) [4;8;16;128]

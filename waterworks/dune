@@ -1,6 +1,7 @@
 (library
  (name waterworks)
- (modules instrument trial bottle torque stripe column basin rotor)
+ (modules instrument trial bottle torque stripe column outlet basin rotor)
+ (private_modules outlet)
  (libraries unix))
 
 (test

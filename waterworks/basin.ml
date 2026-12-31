@@ -1,5 +1,8 @@
 module T = Torque.Double
 
+type withdrawal = Outlet.withdrawal = Surface | Upper
+type spill = Outlet.spill = { side : int; lane : int; volume_out : float; mg_out : float }
+
 type cell = { h : float; u : float array; v : float array; dye : float array }
 type inventory = {
   volume : float; px : float; py : float; mg : float;
@@ -238,7 +241,10 @@ let remap p ratio overlap k =
   end;
   { dst with h }
 
-let step ?speed ?overlap ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
+let step ?speed ?overlap ?(crest=infinity) ?(withdrawal=Surface) ?send
+    ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
+  if not (crest >= 0.) || (crest < infinity && (p.nx < 2 || p.ny < 2)) then
+    invalid_arg "An open basin needs at least two cells on each axis and nonnegative crest";
   let dt = interval p limit speed and d = p.change in
   let clear a = Array.fill a 0 (Array.length a) 0. in
   clear d.mass; clear d.fx; clear d.fy; clear d.spent; clear d.incoming;
@@ -248,7 +254,13 @@ let step ?speed ?overlap ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
   let ratio = dt /. p.dx and area = p.dx *. p.dx in
   for k = 0 to Array.length p.cells-1 do
     let c = remap p ratio overlap k in
-    let rate = mixing (k mod p.nx) (k / p.nx) in
+    let i = k mod p.nx and j = k / p.nx in
+    let c = if c.h <= crest then c else
+      let h = Outlet.discharge ~withdrawal ~send ~dx:p.dx ~dt ~crest
+        ~nx:p.nx ~ny:p.ny ~i ~j ~h:c.h ~u:c.u ~v:c.v ~dye:c.dye in
+      { c with h }
+    in
+    let rate = mixing i j in
     if not (nonnegative rate) then invalid_arg "Invalid mixing rate";
     let volume = area *. c.h in
     if rate > 0. then begin
