@@ -28,7 +28,7 @@ private theorem drive (v w : State) {M : ℝ} (energy_le : energy v ≤ M)
   have control : ‖w.val p‖ ^ 2 ≤ (1/4:ℝ)^n * G^2 := by
     have hp : 1 ≤ length p := (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2)).trans lo
     apply (le_mul_of_one_le_left (sq_nonneg _) (one_le_pow₀ (n := 2) hp)).trans
-    exact (smooth lo w).trans (mul_le_mul_of_nonneg_left
+    exact (dyadic_row_bound_h3 lo w).trans (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (norm_nonneg _) bound _) (by positivity))
   have paid := nl.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left energy_le (by positivity)) (high_nn n v))
@@ -71,7 +71,7 @@ private theorem integrate (h : Run u g s T) (ht : t ∈ Ico s T)
   rw [mul_comm 2 n,pow_mul]
   apply (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) lo 2) (sq_nonneg _)).trans
   apply payment.trans
-  apply (add_le_add (smooth lo (u s)) cap).trans_eq
+  apply (add_le_add (dyadic_row_bound_h3 lo (u s)) cap).trans_eq
   unfold A B M bill
   ring
 

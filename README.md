@@ -10,7 +10,7 @@ A pulso is a paper and a Lean proof library about the forced three-dimensional N
 
 We give conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. In §1.12 we recover $G$ from [forced runs alone](docs/acceleration.md) by varying a spatially uniform acceleration. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
 
-[Look up a term](index/) or [start from the Clay problem](index/clay.md). The frame calculation permits an affine pressure on the cover. The corrected periodic problem fixes mean acceleration through the applied force.
+[Look up a term](index/) or [start from the Clay problem](index/clay.md). The frame calculation permits an affine pressure on the cover. The corrected periodic problem fixes mean acceleration through the applied force. [When does an arc give a smooth periodic solution?](docs/smooth.md) follows both velocity and pressure through the initial date.
 
 In §1.42 [deal the fourteenth card](https://protonk.github.io/a-pulso/ace/). Walk a missing rank from four to jack and decide where to move the ace. Then ask which Fourier rows have to change roles together. [Four exercises](paper/onboarding/ace.md) lead into the argument. [Three dates for the same rows](docs/three-dates.md) asks how long the agreement could last under two additional hypotheses.
 

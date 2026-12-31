@@ -35,6 +35,15 @@ The numbers in the text lead to the corresponding pages. Numbers in
 parentheses refer to equations. Links marked with an A and six digits
 lead to the On-Line Encyclopedia of Integer Sequences (OEIS).
 
+**What is smooth?** We mean $C^\infty$ in the variables of the
+object named. For initial velocity these are the space coordinates.
+For a single Fourier coefficient the variable is time.
+The [Clay problem, (11)](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+requires joint smoothness of velocity and pressure through time zero.
+Our arcs start with the weaker requirements of §1.1.1. See §1.28.3
+for the upgrade on an attained interval and a shear that tests the
+initial date. A kick supplies a new initial value.
+
 ## 1. Switching off the force in Navier–Stokes flow
 
 On the three-dimensional torus, edit a velocity and keep
@@ -13698,24 +13707,59 @@ derivatives and for the moments. The first order may be
 infinite. Vanishing at just one output would give no such
 control on its inputs.
 
-Here is the regularity needed at zero. On a compact attained
-interval repeat §1.25.18 with $g=0$, keeping the terminal
-term. For each $j\ge3$ this gives
+**Through the initial date.** Now let $u$ be any arc on $[0,H]$,
+$H>0$, from the same $v$ with a jointly smooth projected force $g$.
+We justify differentiation to every order. The identities (24)
+concern the unforced case. Write $W=W_0(u)$.
+By §1.25.18 with two inputs, for $j\ge3$,
+$$
+ \|B(a,b)\|_{j-1}\le 2^{j-1}
+ (\|a\|_j W_0(b)+W_0(a)\|b\|_j).
+$$
+At $j=3$ each row has continuous right hand side. Subtract
+its integral and apply §1.1.5 to both signs of each real
+component. Thus the row equation integrates through $H$.
+Keep the terminal term in §1.25.18. For $0\le t\le H$,
 $$
  \|u(t)\|_j^2+\int_0^t\|u\|_{j+1}^2
- \le\|v\|_j^2+4^j\int_0^t W^2\|u\|_j^2 .
+ \le\|v\|_j^2+2\int_0^t(4^j W^2\|u\|_j^2+\|g\|_{j-1}^2).
 $$
-Start with $H^3$ continuity and bounded $W$. At each step the
-right side is finite by the preceding step. Integrate on
-finite sets and increase them as there. We get uniform bounds
-in every order. A bound one order higher makes the tails
-uniformly small, hence gives continuity in $H^j$.
+Indeed, test on finite sets of outputs first and increase
+them. Start with $H^3$ continuity and bounded $W$. At each
+new order the preceding integral gives the required norm
+almost everywhere with integrable square. We get uniform
+bounds at every date in every order. One order higher makes
+the tails uniformly small, hence gives continuity in $H^j$.
 
-The convolution estimate there with two different inputs
-gives continuity of $B$ on smooth fields in these norms.
-Integrate the row equations to obtain $u'=\Delta u+b$ in
-every $H^j$, with a right derivative at zero. Repeated
-differentiation now follows by bilinearity.
+The two-input estimate above gives continuity of $B$ on smooth fields in these norms.
+The integrated identities now hold in every $H^j$. Thus
+$u'=\Delta u+B(u,u)+g$ there, one-sided at the ends.
+Iterate by bilinearity, using two more space orders for
+$\Delta$. By §1.1.4 all mixed derivative series converge
+uniformly. After $d$ space derivatives and $r$ time derivatives,
+the absolute tail beyond radius $R$ is at most
+$5R^{-1}\sup_{[0,H]}\|\partial_t^r u\|_{d+3}$.
+
+Put $N=(u\cdot\nabla)u$. It has mean zero by incompressibility.
+Take $p_0=0$ and $p_k=i k\cdot N_k/|k|^2$ for $k\ne0$.
+This gives a real periodic pressure with
+$\nabla p=-(I-\Pi)N$, so $u'+N=\Delta u-\nabla p+g$.
+The multiplier gains one space order and commutes with time derivatives. Both fields are jointly
+smooth through zero. The argument assumes arrival at $H$.
+
+**Why specify the datum?** Take the global shear
+$$
+ u(t,\xi)=e_y\sum_{n\ge1}\frac{e^{-n^2t}\cos(nx)}{8n^6}.
+$$
+Transport vanishes. At zero each pair contributes $1/(128n^2)$
+to the squared norm of order five but $1/128$ at order six.
+Thus the datum lies in $H^5$ and fails to lie in $H^6$.
+Yet $W_{-1}=\sum n^{-7}/8<1/3$ (§1.1.7).
+Every row is entire in time. The sum fails to be smooth
+at launch. At $x=0$ the third time
+derivative of the second component is $-\sum e^{-n^2t}/8$
+for $t>0$, unbounded towards zero. Restart at any positive
+date and the Gaussian factor controls every mixed derivative.
 
 #### 1.28.4. A row with every derivative zero at release
 
@@ -14910,7 +14954,7 @@ For the latter restrict the absolutely convergent sum of
 §1.20.14 to omitted inputs. Both are therefore nonzero
 simultaneously except at isolated positive dates.
 
-Now attach the past of §1.28.5 to the single disc. Attach
+Now attach the smooth past of §1.28.5 to the single disc. Attach
 its translate average to the five copies. These pasts
 consist of disjoint circular fields, so each has zero
 nonlinear term. Differentiation and the Laplacian commute
@@ -21948,7 +21992,7 @@ $$
  \eta_t=-Q_x,\qquad (U_j)_t=-2g b_j\eta_x-rj^2U_j.
 $$
 Move to the right at speed $c=\sqrt{2gH\sum_j b_j^2}$,
-about $3.31$ m/s. On a smooth stretch the spatial derivatives
+about $3.31$ m/s. On a $C^1$ stretch the spatial derivatives
 cancel in the change of $P=Q+c\eta$ along this path. Its rate
 of change is $-H\sum_j b_j rj^2U_j$. Follow it up to the wall.
 

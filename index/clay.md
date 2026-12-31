@@ -25,7 +25,29 @@ every admissible solution for the chosen data.
 | (1)–(3) momentum, divergence and starting velocity | **Navier–Stokes equation**, **Incompressibility**, **Initial data**, **Viscosity**. [§1.1.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-state) uses viscosity one, period $2\pi$ and mean-zero $H^5$ states. Each nonzero Fourier coefficient is perpendicular to its key. The equation uses projected force. |
 | (4)–(7) whole space | Rapid spatial decay of the initial data, rapid decay of the force in space and time, including derivatives, smooth fields and uniformly bounded energy. **Energy** in [§1.25.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-allowance-on-every-attained-interval) controls a normalized periodic integral on attained intervals. Repeating a nonzero periodic field over all space gives infinite energy. |
 | (8)–(9) periodic data | **Periodicity**, **Force**. Clay uses smooth unit-periodic data with rapid time decay of the force and all its derivatives. [§1.3.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-prescribe-force-and-choose-edit) prescribes a projected force continuous in $H^5$ through a fixed horizon. |
-| (10)–(11) periodic solution | **Pressure**, **Regularity**. Read velocity periodicity together with the Errata on pressure below. Both fields must be jointly smooth through time zero. Continuity in $H^3$ and right derivatives of individual rows describe the paper’s arcs. Establishing (11) requires further work. |
+| (10)–(11) periodic solution | **Pressure**, **Smoothness**. Read velocity periodicity together with the Errata on pressure below. Both fields must be jointly smooth in space and time through the initial date, on the entire half-line. |
+
+## Smooth in which variables?
+
+For an initial velocity, **Smoothness** concerns space. At one
+Fourier row it can concern time alone. For (11) it includes all mixed
+derivatives of **both** fields. The pressure may be normalized to have
+zero spatial mean at each time.
+
+The distinction matters even for an unforced **Shear**. In
+[§1.28.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-which-derivatives-belong-to-coast)
+the motion lasts forever, every row is entire in time, and the third
+time derivative of the velocity becomes unbounded towards launch.
+The datum belongs to $H^5$ and fails the smooth-data premise.
+Restarting at a positive time removes the defect.
+
+Conversely, with smooth data and jointly smooth forcing, §1.28.3
+proves joint regularity on each **attained** closed interval by hand.
+[Changing units and restoring the mean and pressure](../docs/smooth.md)
+gives the correspondence with the periodic equations. This leaves
+the question of reaching every finite horizon. For D the force also
+has to meet (9). Even a smooth force with exponentially decaying
+amplitude can have a first time derivative that repeatedly reaches one.
 
 ## Which pressure?
 

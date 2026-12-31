@@ -30,9 +30,9 @@ theorem Thin.mono {C : ℝ} {F G : Finset Lattice} (thin : Thin C F) (sub : G �
   exact le_trans (Nat.cast_le.mpr (Finset.card_le_card (Finset.filter_subset_filter _ sub)))
     (thin n)
 
-/-- Smooth initial data and the prescribed force get an elementary
-summable majorant even after charging two powers of the frequency. -/
-theorem smooth {n : ℕ} {p : Lattice} (lo : (2:ℝ)^n ≤ length p) (v : State) :
+/-- At or above the dyadic cutoff, the squared H³ norm of the state
+times `(1/4)^n` bounds the row's squared amplitude times squared frequency. -/
+theorem dyadic_row_bound_h3 {n : ℕ} {p : Lattice} (lo : (2:ℝ)^n ≤ length p) (v : State) :
     length p ^ 2 * ‖v.val p‖ ^ 2 ≤ (1/4:ℝ)^n * ‖hilbert3 v‖ ^ 2 := by
   have nn : 1 ≤ (2:ℝ)^n := one_le_pow₀ (by norm_num)
   have pp := nn.trans lo
@@ -52,6 +52,8 @@ theorem smooth {n : ℕ} {p : Lattice} (lo : (2:ℝ)^n ≤ length p) (v : State)
   calc
     _ ≤ length p * length p := mul_le_mul_of_nonneg_right lo ht
     _ ≤ length p ^ 3 := by rw [← sq]; exact pow_le_pow_right₀ pp (by decide)
+
+@[deprecated (since := "2026-12-31")] alias smooth := dyadic_row_bound_h3
 
 end
 end APulso.LineScale

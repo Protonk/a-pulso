@@ -58,7 +58,7 @@ paths-separate|one-velocity-and-two-permanent-heights|Tracer heights|prescribing
 paths-descent|one-velocity-and-two-permanent-heights|Pulse construction|infinite row recurrence toward row zero|A last occupied row would immediately excite its neighbor
 paths-factorial|weights-for-infinite-descent|Pulse construction|a lower row pays for another time derivative|one decrease in row index
 paths-contraction|paying-for-time-derivative|Pulse construction|halving derivative bounds at fixed time support|with $B$ halved, by telescoping
-paths-bump|starting-with-one-smooth-pulse|Smoothness|flat pulse with factorial squared derivative bounds|Cauchy's estimate gives
+paths-bump|starting-with-one-smooth-pulse|Smoothness|flat pulse with factorial squared derivative bounds|This is smooth at each endpoint
 paths-all|solving-all-row-equations-at-once|Pulse construction|uniform convergence of every derivative series|we can differentiate the series term by term
 paths-moments|moments-survive-every-correction|Exponential moments|positive integrals for rows allowed to change sign|nonnegative integrals for all rows
 paths-residue|original-wave-left-by-single-pulse|Pulse construction|residual wave fixes the early pulse multiplier|subtract $J_d/J_0$ times the early pulse

@@ -92,7 +92,7 @@ theorem unbounded (w : Witness u s T t p c) (B : ℝ) :
 theorem rough (w : Witness u s T t p c) (h : Run u g s T) :
     ¬ regular 2 ⇑(value (letters (path u) t p c) : Hilbert) := by
   intro reg
-  obtain ⟨B,bound⟩ := (TerminalPartner.smooth h
+  obtain ⟨B,bound⟩ := (TerminalPartner.tendsto_lap_pairing_h2 h
     (y := value (letters (path u) t p c)) reg).abs.isBoundedUnder_le
   obtain ⟨_,hi,lo⟩ := ((w.unbounded B).and_eventually bound).exists
   exact hi.not_ge lo

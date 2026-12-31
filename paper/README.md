@@ -18,6 +18,17 @@ stop. General global existence and regularity for forced and unforced
 data remain to be proved here. The methodology and the discussion of
 recent announcements also remain to be written.
 
+How smooth is a motion that lasts forever? In §1.28.3 every Fourier
+coefficient of a shear is entire in time. At the initial date the
+velocity fails the third time derivative test. With smooth initial
+data and jointly smooth forcing, the same step gives all mixed
+derivatives of velocity and pressure on any attained closed interval.
+The [comparison with Clay’s periodic problem](../docs/smooth.md)
+restores the physical units, the mean and the gradient part of the
+force. These arguments are by hand. The [Lean exercise](onboarding/Smooth.lean)
+checks a force whose derivative fails to decay and shows what survives
+when the prescribed force changes from the horizon onward.
+
 The first page of §1 is a map. Each subsequent page contains one
 proof step or two consecutive steps best read together. The PDF bookmarks
 and blue section numbers lead to individual steps, even on a shared
@@ -172,8 +183,9 @@ gives the finite gain. Neither theorem truncates the dynamics.
 
 §1.12 recovers the unforced lifetime reading from runs in which
 the force stays on. Read §1.12.1 for the experiment and §1.12.8 for
-the criterion. The same acceleration works for every initial state,
-clock and stable test once an accuracy is fixed. §1.12.9 returns
+the criterion. Fix the force and the accuracy first. The same
+acceleration then works for every initial state, clock and stable test.
+Section 1.12.9 returns
 to the original force pattern, allowing an affine part of the
 pressure. The [scope note](../docs/acceleration.md) explains which
 parts of the smooth periodic problem remain outside these statements.
@@ -877,6 +889,7 @@ explicitly by the client.
 lake build
 lake build Toromi.LifetimeLatticeBound
 lake env lean -DwarningAsError=true paper/Check.lean
+lake env lean -DwarningAsError=true paper/onboarding/Smooth.lean
 ```
 
 [Check.lean](Check.lean) prints signatures in proof order. Use
@@ -1041,7 +1054,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.26.4–8 The opposite key | [Two routes](../APulso/QuietCircle.lean) · [Descent](../APulso/Diameters.lean) | Lean checks the coordinate identities, the reflection argument in the plane and the rational obstruction. The construction of the frames, the examples and the proof combining the cases are in the text. |
 | §1.27.1–3 The whole coefficient | [Rate groups](../APulso/RateClasses.lean) · [Overlapping integrals](../APulso/HeatOverlap.lean) · [Time norm](../APulso/TimeSize.lean) · [Arrival](../APulso/OutputMass.lean) | Lean checks the regrouping, heat estimate and arrival criterion for the full nonlinear coefficient. |
 | §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
-| §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. |
+| §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. The proof of joint smoothness on an attained interval and the shear example in §1.28.3 are also by hand. |
 | §1.28.6–8 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula and explicit order bound are by hand. |
 | §1.28.9 One restart | [Heat](../APulso/SpatialHeat.lean) · [Iteration](../APulso/SpatialIteration.lean) · [Actual motion](../APulso/SpatialCoast.lean) | `weighted_envelope` passes the bound through the unweighted Picard limit. `no_coast_past` takes failure of every exponential weight as input. That failure for the circular state is proved by hand. |
 | §1.28.10 An empty key | [Full input](../APulso/ZeroInput.lean) · [Actual derivatives](../APulso/ZeroInputCoast.lean) · [Geometry](../APulso/EmptyEdge.lean) · [Application](../APulso/EmptyRow.lean) | `Brocot.two_inputs_deriv` needs isolation only at the chosen date. `EmptyEdge.second_derivative` takes the supporting functional, support bounds and one active product as inputs. The external classification in §4.3, the dimension count and the uniform order bound are outside Lean. |
@@ -1092,12 +1105,12 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.39.3 Squared distances | [Hilbert space](../APulso/TerminalProbe.lean) · [Balance](../APulso/TerminalEnergy.lean) · [Trace and energy](../APulso/TerminalMass.lean) | `TerminalRows.Run.two_tests` uses the two traces of a given pair of runs. |
 | §1.39.4 Joining | [Continuation](../APulso/TerminalJoin.lean) | `join_at` proves (93). The finite witnesses in `fresh` can vary with the date. |
 | §1.39.5 Head and tail | [Affine action](../APulso/TerminalHead.lean) | `append` and `tail` give (95) and the radius for all subsequent choices. |
-| §1.39.6 The fixed partner | [Continuation in second order](../APulso/TerminalLaplacian.lean) · [Transfer](../APulso/TerminalPartner.lean) | `smooth` proves (97). The force is prescribed through the cut. |
+| §1.39.6 The fixed partner | [Continuation in second order](../APulso/TerminalLaplacian.lean) · [Transfer](../APulso/TerminalPartner.lean) | `TerminalPartner.tendsto_lap_pairing_h2` proves (97) for a fixed $H^2$ test. The force is prescribed through the cut. |
 | §1.39.7–8 Two dates at each place | [Directions](../APulso/TerminalDigit.lean) · [Dates](../APulso/TerminalDates.lean) · [Orders](../APulso/TerminalList.lean) | `stable` proves (100) for every completion in the ball. |
 | §1.39.9 Interchanging the limits | [Application](../APulso/TerminalComparison.lean) | `criterion` characterizes a join. `Witness.at_candidate` assumes that the trace is a state. |
 | §1.39.10 Choosing without the end date | [Selection](../APulso/TerminalSelection.lean) | `extend` allows any finite set of earlier dates. The comparisons still use whole arrays. |
 | §1.40.1–2 Supplying an input | [Row equation](../APulso/LineMotion.lean) · [High rows](../APulso/LineHigh.lean) · [Convolution](../APulso/LineSupply.lean) · [Budget](../APulso/LineBudget.lean) | `LineBudget.total` charges the same input across all the bands in (106). |
-| §1.40.3–4 Different dates | [Bands](../APulso/LineScale.lean) · [Peaks](../APulso/LinePeak.lean) · [Selections](../APulso/LineSparse.lean) | `LinePeak.exists_envelope` gives (107). The cutoff in (109) is independent of the selection. |
+| §1.40.3–4 Different dates | [Bands](../APulso/LineScale.lean) · [Peaks](../APulso/LinePeak.lean) · [Selections](../APulso/LineSparse.lean) | `LineScale.dyadic_row_bound_h3` bounds a row using the third-order norm of a state. `LinePeak.exists_envelope` gives (107). The cutoff in (109) is independent of the selection. |
 | §1.40.5 Changing lines | [Two counts](../APulso/LineCover.lean) · [Large steps](../APulso/LineCount.lean) | `LineCover.obstruction` shows why (110) pays for the full step. |
 | §1.40.6–7 Substituting the trace | [Uniform selection](../APulso/LineOutput.lean) · [Half the gap](../APulso/LineDefect.lean) | `LineDefect.orders` controls even the sum of absolute differences in (112). |
 | §1.40.8–9 Signed orders | [Comparable inputs](../APulso/LineMatch.lean) · [Two cuts](../APulso/LineSignal.lean) · [Common band](../APulso/LineCrowd.lean) · [Application](../APulso/LineDemand.lean) | `LineDemand.Supply.remains` allows any deletion satisfying (108). |

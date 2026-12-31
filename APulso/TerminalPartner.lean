@@ -37,13 +37,15 @@ theorem transfer (a b : State) :
 
 variable {u g : ℝ → State} {s T : ℝ}
 
-/-- Every fixed test with two square-summable derivatives has
-a finite response limit, without any endpoint assumption. -/
-theorem smooth (h : Run u g s T) {y : Hilbert} (reg : regular 2 y) :
+/-- Pairing the negative Laplacian with a fixed H² test has a left
+limit at T. The trace supplies this limit even without a join. -/
+theorem tendsto_lap_pairing_h2 (h : Run u g s T) {y : Hilbert} (reg : regular 2 y) :
     Tendsto (fun t => inner ℝ (lap (u t)) y) (𝓝[<] T)
       (𝓝 (inner ℝ h.limit (pack 2 y reg))) := by
   simp_rw [fun r => shift (u r) y (pack 2 y reg) (fun _ => rfl)]
   exact (Complex.continuous_re.tendsto _).comp (h.weak _)
+
+@[deprecated (since := "2026-12-31")] alias smooth := tendsto_lap_pairing_h2
 
 theorem fixed (h : Run u g s T) (b : State) :
     Tendsto (fun t => inner ℝ (lap (u t)) (lap b)) (𝓝[<] T)

@@ -14,6 +14,12 @@ sys.path.insert(0, str(HERE.parent / "paper"))
 import addresses
 
 
+AUDITS = {
+    "Pressure": re.compile(r"\bpressures?\b", re.I),
+    "Smoothness": re.compile(r"\bsmooth\w*\b", re.I),
+}
+
+
 def lines(group, width):
     paths = sorted((HERE / group).glob("*.psv")) if (HERE / group).is_dir() else [HERE / group]
     for path in paths:
@@ -86,7 +92,8 @@ class Index:
         return names.get(word + "s")
 
     def check(self):
-        seen, covered, pressure = set(), set(), set()
+        seen, covered = set(), set()
+        audited = {heading: set() for heading in AUDITS}
         for c in self.cells.values():
             if c.key not in self.steps:
                 raise ValueError(f"{c.where} missing step {c.key}")
@@ -99,19 +106,28 @@ class Index:
             seen.add(label)
             if not c.excluded:
                 covered.add(c.key)
-            if c.heading == "Pressure":
+            if c.heading in AUDITS:
                 pos = text.index(c.fragment)
-                hits = list(re.finditer(r"\bpressures?\b", c.fragment, re.I))
+                hits = list(AUDITS[c.heading].finditer(c.fragment))
                 if len(hits) != 1:
-                    raise ValueError(f"{c.where} expected one pressure occurrence")
-                pressure.add((c.key, pos + hits[0].start()))
+                    raise ValueError(f"{c.where} expected one occurrence for {c.heading}")
+                hit = (c.key, pos + hits[0].start(), hits[0].group())
+                if hit in audited[c.heading]:
+                    raise ValueError(f"{c.where} double count for {c.heading}")
+                audited[c.heading].add(hit)
         for p in self.steps.values():
             if p.text and p.key not in covered:
                 raise ValueError(f"no positive decision for {p.key}")
-        literal = {(p.key, m.start()) for p in self.steps.values()
-                   for m in re.finditer(r"\bpressures?\b", " ".join(p.text.split()), re.I)}
-        if pressure != literal:
-            raise ValueError(f"review pressure at {pressure ^ literal}")
+        for head, pattern in AUDITS.items():
+            literal = {(p.key, m.start(), m.group()) for p in self.steps.values()
+                       for m in pattern.finditer(" ".join(p.text.split()))}
+            if literal != audited[head]:
+                raise ValueError(f"review {head.lower()} at {audited[head] ^ literal}")
+            # A title can repeat a term. Require evidence in that passage's body.
+            titles = {p.key for p in self.steps.values() if pattern.search(p.title)}
+            missing = titles - {key for key, _, _ in literal}
+            if missing:
+                raise ValueError(f"review {head.lower()} titles {sorted(missing)}")
         self.check_links()
         self.check_questions()
 

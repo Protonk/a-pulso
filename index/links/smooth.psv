@@ -1,0 +1,20 @@
+smooth-fit|uses|smooth-rows|no|The determinant formula combines the vertical rows and the columns of the same evolution at positive times.
+smooth-divisor|comparison|paths-count|yes|Passing to the next row costs one derivative. The nonzero divisor preserves the remaining orders.
+smooth-trial|uses|paths-factorial|yes|The row weights pay for the time derivative in each step of the descent.
+smooth-lifetime|comparison|paths-common|yes|A common positive discount floor would give a global coast. The criterion supplies no such floor for arbitrary smooth data.
+smooth-time|source|clocks-borel|yes|The construction shrinks the time support while raising the spatial order in the bounds.
+smooth-disc|uses|geometry-weight|yes|A positive interval of coasting would give the disc an exponential Fourier weight incompatible with its rate cancellations.
+smooth-horizon|contrast|smooth-half-line|no|Tao chooses a linear frame velocity for each horizon. His remark sketches a rapidly growing nonlinear choice for the whole half-line.
+smooth-horizon|comparison|problem-tao|yes|Tao’s frame argument allows a pressure convention that frees the mean acceleration.
+smooth-integrable|contrast|smooth-interior-pair|no|The interior hypothesis covers both velocity and force. The force bound here follows from continuity on the prescribed interval.
+smooth-clay|comparison|smooth-pair|no|The attained argument assumes data and force of every order and takes the mean-zero pressure.
+smooth-input|contrast|problem-force|yes|Continuity in order five alone gives no time derivative of the force.
+smooth-pair|uses|smooth-periodic|yes|Taking the complementary projection recovers the gradient needed for the pair.
+smooth-series|uses|smooth-input|yes|Repeated time differentiation uses the corresponding derivatives of the force.
+smooth-state|comparison|clocks-small|yes|The negative order sum is small even though the order six norm diverges.
+smooth-shear|contrast|smooth-gaussian|yes|Positive elapsed heat time controls the sum of the differentiated rows.
+smooth-entire|contrast|smooth-shear|yes|All row derivatives can exist without a continuous third derivative of the velocity.
+smooth-pair|contrast|smooth-shear|yes|The shear loses the assumption on its initial state.
+smooth-average|uses|smooth-join|no|Translation commutes with the derivatives at the join.
+smooth-fixed-force|contrast|smooth-input|yes|The frame comparison uses weighted integrability without the all-orders assumption.
+paths-joint|contrast|smooth-pair|no|The frame theorem permits a force that is only continuous in time and an affine pressure on the cover.

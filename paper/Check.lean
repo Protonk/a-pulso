@@ -3510,7 +3510,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.TerminalLaplacian.discount
 #check APulso.TerminalLaplacian.criterion
 #check APulso.TerminalPartner.large
-#check APulso.TerminalPartner.smooth
+#check APulso.TerminalPartner.tendsto_lap_pairing_h2
 #check APulso.TerminalPartner.transfer
 #check APulso.TerminalPartner.fixed
 #check APulso.TerminalPartner.costs
@@ -3564,7 +3564,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.LineBudget.total
 
 -- §1.40.3. Different dates in every band
-#check APulso.LineScale.smooth
+#check APulso.LineScale.dyadic_row_bound_h3
 #check APulso.LineScale.Envelope
 #check APulso.LinePeak.bill
 #check APulso.LinePeak.envelope

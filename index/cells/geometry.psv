@@ -4,7 +4,7 @@ geometry-three|coefficient-at-rate-three|Circular flow|an active pair isolated a
 geometry-infinite|coefficient-at-rate-three|Product rates|vanishing moments force infinitely many compensating rates|a polynomial equal to one at three and zero on the others
 geometry-boundary|coefficient-at-rate-three|Heat flow|nonlinear row flat at launch yet active arbitrarily soon|That date corresponds to $z=1$
 geometry-first|which-derivatives-belong-to-coast|Right derivatives|first nonzero order anywhere matches the first moment to survive|at all outputs together
-geometry-smooth|which-derivatives-belong-to-coast|Smoothness|higher norms give continuity through launch|A bound one order higher makes the tails uniformly small
+geometry-smooth|which-derivatives-belong-to-coast|Smoothness|initial velocity in every spatial order|For any smooth initial state $v$
 geometry-flat|row-with-every-derivative-zero-at-release|Nonlinear input|flat at release on a global coast, active arbitrarily soon|There is no first nonzero Taylor coefficient
 geometry-small|row-with-every-derivative-zero-at-release|Small data|scaled row compared with its heat product|the pairing with $w$ has zero real part
 geometry-borel|give-release-smooth-past|Borel’s lemma|shrinking cutoffs match every velocity derivative|the $j$th summand and its time derivatives

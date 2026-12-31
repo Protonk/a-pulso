@@ -68,36 +68,31 @@ the force is $g_\lambda(t,x)=g(t,x+\lambda t^2e)$.
 
 First choose the pressure convention. In the Clay problem the mean
 trajectory is fixed by the initial mean and the mean force. The
-quadratic translation below can serve that problem only if
+quadratic translation of §1.12 can serve that problem only if
 $h(t)=2\lambda e$ throughout. Under (9) a constant mean force on
 the half-line must vanish. The comparison at arbitrarily large
 accelerations therefore cannot directly supply the required solution.
-For general $h$ one would need an argument with the prescribed mean.
+For general $h$ the translation must follow the prescribed mean.
 
-The following steps concern the broader problem on the cover. They are outside
-the conclusion of `Frame.global_lab`.
+The [physical change of variables](smooth.md) gives a hand proof
+for the prescribed mean. It converts the units and shows that smooth
+data and a jointly smooth force give a smooth periodic velocity and
+pressure on every attained closed interval. It does not prove
+attainment. The theorem `Frame.global_lab` uses weaker regularity
+assumptions and a different mean equation.
 
-1. **Enter from physical data.** Convert unit periods and arbitrary
-   positive viscosity to the paper's units. Separate the initial mean,
-   the mean $h$ of the force, its periodic gradient part $\nabla\chi$
-   and its projected part $g$. For an initial mean $m_0$ the intended
-   displacement is $m_0t+\lambda t^2e$. The first translation can be
-   applied to the input before the experiment. Verify the Fourier
-   hypotheses from (8)–(9), using spatial derivative decay to integrate
-   $W_{-1}(g)$.
-2. **Exit to smooth fields.** Starting with smooth data, propagate all
-   orders on each attained compact interval and recover joint
-   smoothness up to time zero. Reconstruct the periodic pressure, add
-   $\chi$ and the affine part, and verify the pointwise equations,
-   periodic velocity and initial condition in the original units.
-   `LabMotion` currently checks the mean balance, continuity in $H^3$
-   and the projected equations with right derivatives in each row.
-3. **Resolve the unforced question.** The global existence direction
-   uses $G(a)>0$. Establishing this for every smooth periodic datum
-   would address the central unforced regularity issue. In the other
-   direction, a breakdown claim under (D) must exclude **every**
-   permitted smooth solution for one admissible choice of data.
-   The loss of a shared bound as $\lambda$ increases cannot do this.
+On the cover, if the frame argument supplies a global arc and the
+physical inputs are smooth, use the same computation with
+$b(t)=m_0t+\lambda t^2e$. Here $m_0$ is the initial mean. The
+pressure acquires the additional term $(h-2\lambda e)\cdot x$
+to supply the chosen acceleration. This accounts for the freedom
+in §1.12.9.
+
+The global existence direction still uses $G(a)>0$. Establishing
+this for every smooth periodic datum would settle B. A breakdown
+claim under D must exclude **every** permitted smooth solution for
+one admissible choice of data. The loss of a shared bound as
+$\lambda$ increases cannot do this.
 
 The last distinction is visible even at the level of quantifiers.
 A family can have a positive floor for each parameter and still have

@@ -1,0 +1,19 @@
+Smoothness|Which functions inherit time regularity through a determinant formula after release?|smooth-fit|smooth-rows,smooth-divisor|fitted coefficients
+Smoothness|What must the rows entering the descent satisfy before I apply the operation that halves the bounds?|smooth-trial|smooth-descent,paths-bump|trial rows
+Smoothness|Does starting with arbitrarily many spatial derivatives settle how long the unforced motion lasts?|smooth-lifetime|geometry-smooth,paths-joint|every smooth start
+Smoothness|Where does spatial regularity let me sum product rates weighted by any polynomial?|smooth-moments|smooth-stream,smooth-circular|absolute convergence
+Smoothness|Which cutoff shrinks as more derivatives are matched across release?|smooth-time|smooth-space,smooth-join|time cutoff
+Smoothness|Can the circular state have been coasting for a positive time before I reach it?|smooth-disc|smooth-join,smooth-open|no unforced past
+Smoothness|Which part of Tao’s frame discussion proposes one solution for all future dates?|smooth-half-line|smooth-horizon,paths-joint|single solution
+Smoothness|In the comparison at the terminal date, which assumption do Cheskidov and Luo make on the open interval?|smooth-interior-pair|smooth-integrable,smooth-join|interior velocity and force
+Smoothness|Which two fields must have joint derivatives at the initial date in Clay’s problem?|smooth-clay|smooth-rows,paths-joint|together through time zero
+Smoothness|Where is regularity of both fields proved assuming the motion already reached the requested date?|smooth-pair|smooth-clay,paths-joint,smooth-input|pressure on an attained interval
+Smoothness|What extra hypothesis permits repeated differentiation of the prescribed drive?|smooth-input|problem-force,paths-forcing|force in space and time
+Smoothness|Can every row have all its time derivatives while the velocity loses one at the start?|smooth-sum|smooth-rows,smooth-pair,geometry-smooth|rough sum at launch
+Initial data|How do the variables for the datum differ from those in Clay’s condition on the solution?|smooth-datum|problem-initial,smooth-state|spatial derivatives versus
+Fourier rows|Are separate time derivatives of each mode enough to differentiate the velocity at launch?|smooth-modes|terminal-rate,smooth-rows|pass to the sum
+Regularity|What does arrival give for the fields together at the initial date?|smooth-result|smooth-series,problem-return|through zero given arrival
+Pressure|How is the pressure chosen for the projected equation on a closed prefix?|smooth-periodic|problem-gradient,problem-cover|zero mean from convection
+Analyticity|Can I test the differentiability of the velocity at launch by inspecting every row separately?|smooth-entire|smooth-rows,smooth-series|entire rows
+Shear|Can an arbitrarily long lifetime coexist with loss of a derivative at the initial date?|smooth-shear|smooth-gaussian,clocks-small|third time derivative
+Force|May the input be chosen after the acceleration parameter in the uniform comparison?|smooth-fixed-force|paths-forcing,problem-force|before the acceleration
