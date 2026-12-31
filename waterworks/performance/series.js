@@ -181,6 +181,111 @@ function sparse(steps, selectedCells, scalar) {
   return scalar ? fields[0] : fields;
 }
 
+// Each address enters the frontier once. File it under each newly
+// reachable order as edges arrive, so the arithmetic can run in descending
+// order with just one temporary field. A zero weight never removes a bit.
+class Frontier {
+  constructor(orders) {
+    this.masks = new Uint32Array(size);
+    this.addresses = new Uint32Array(size);
+    this.count = 0;
+    this.rows = Array.from({ length: orders }, () => new Uint32Array(16));
+    this.lengths = new Uint32Array(orders);
+  }
+  add(i, mask) {
+    const old = this.masks[i];
+    if (!old) {
+      this.addresses[this.count++] = i;
+    }
+    this.masks[i] = old | mask;
+    for (let bits = mask & ~old; bits; bits &= bits - 1) {
+      const j = 31 - Math.clz32(bits & -bits);
+      const at = this.lengths[j]++;
+      if (at === this.rows[j].length) {
+        const row = new Uint32Array(2 * at);
+        row.set(this.rows[j]);
+        this.rows[j] = row;
+      }
+      this.rows[j][at] = i;
+    }
+  }
+  clear() {
+    for (let k = 0; k < this.count; k++) {
+      this.masks[this.addresses[k]] = 0;
+    }
+    this.count = 0;
+    this.lengths.fill(0);
+  }
+}
+
+// The optional report gives final masks, coefficient visits and retained
+// scratch array bytes, excluding the outputs and copied history.
+function masked(steps, selectedCells, report) {
+  const fields = initial(selectedCells, steps.length), temp = new Float64Array(size);
+  const active = new Frontier(fields.length), middle = new Frontier(fields.length);
+  for (const i of selectedCells.keys()) {
+    active.add(i, 1);
+  }
+  let vertical = 0, horizontalVisits = 0;
+  for (const [step, { face, stride, exchange }] of steps.entries()) {
+    for (let k = 0; k < active.count; k++) {
+      const i = active.addresses[k], mask = active.masks[i];
+      middle.add(i, mask);
+      if (i < cells && exchange[i] < 0) {
+        middle.add(i + cells, mask << 1);
+      } else if (i >= cells && exchange[i - cells] > 0) {
+        middle.add(i - cells, mask << 1);
+      }
+    }
+    active.clear();
+    for (let k = 0; k < middle.count; k++) {
+      const i = middle.addresses[k], mask = middle.masks[i];
+      const before = i < stride ? 0 : face[i - stride];
+      if (retained(Math.max(0, -before), Math.max(0, face[i])) > 0) {
+        active.add(i, mask);
+      }
+      if (before > 0) {
+        active.add(i - stride, mask);
+      }
+      if (face[i] < 0) {
+        active.add(i + stride, mask);
+      }
+    }
+    for (let j = step + 1; j >= 0; j--) {
+      const same = fields[j], below = fields[j - 1];
+      const via = middle.rows[j], donors = active.rows[j];
+      const n = middle.lengths[j], m = active.lengths[j];
+      vertical += n;
+      horizontalVisits += m;
+      // The middle includes every old bit. Only this address reads
+      // same[i], and lower orders have yet to change.
+      for (let k = 0; k < n; k++) {
+        const i = via[k];
+        temp[i] = equalize(i, exchange, same, below);
+        same[i] = 0;
+      }
+      for (let k = 0; k < m; k++) {
+        const i = donors[k];
+        same[i] = horizontal(i, face, stride, temp);
+      }
+      for (let k = 0; k < n; k++) {
+        temp[via[k]] = 0;
+      }
+    }
+    middle.clear();
+  }
+  if (report) {
+    const bytes = (f) => [f.addresses, f.masks, f.lengths, ...f.rows].reduce((n, a) => n + a.byteLength, 0);
+    report({
+      masks: active.masks,
+      vertical,
+      horizontal: horizontalVisits,
+      scratchBytes: temp.byteLength + bytes(active) + bytes(middle),
+    });
+  }
+  return fields;
+}
+
 // Independent full-grid reachability. Bit j means a positive path with
 // j switches, even if the product of its fractions underflows.
 function support(steps, selectedCells) {
@@ -219,10 +324,24 @@ export function prepareSeries(transfers) {
   }
   const selectedCells = terminal(transfers.at(-1));
   const steps = Array.from(transfers.slice(0, -1), sweep).reverse();
+  function read(cells) {
+    return {
+      dense: () => dense(steps, cells),
+      sparse: () => sparse(steps, cells, false),
+      masked: (report) => masked(steps, cells, report),
+      reverse: () => sparse(steps, cells, true),
+      support: () => support(steps, cells),
+    };
+  }
   return {
-    dense: () => dense(steps, selectedCells),
-    sparse: () => sparse(steps, selectedCells, false),
-    reverse: () => sparse(steps, selectedCells, true),
-    support: () => support(steps, selectedCells),
+    ...read(selectedCells),
+    // Restrict the terminal observation on this same release. At a
+    // corner the captured cell can include two selected sends.
+    atCell(i) {
+      if (!selectedCells.has(i)) {
+        throw new RangeError('Expected a selected outlet cell');
+      }
+      return read(new Map([[i, selectedCells.get(i)]]));
+    },
   };
 }

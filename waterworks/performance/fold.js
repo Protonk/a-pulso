@@ -2,7 +2,11 @@
 // binary64 products. Dividing x by DX can round a neighbour onto a cut.
 import { DX, NX } from '../../site/freeboard/fluid.js';
 
-const cuts = Float64Array.from({ length: NX - 1 }, (_, i) => (i + 1) * DX);
+export function makeCuts() {
+  return Float64Array.from({ length: NX - 1 }, (_, i) => (i + 1) * DX);
+}
+
+const cuts = makeCuts();
 
 // Keep every launch index, including repeats. Loss takes precedence
 // over the coordinates on the surviving pieces of the line.
@@ -149,12 +153,17 @@ export function range(line) {
 
 // Row k marks the first k cuts. Bit zero in word zero is face 1.
 const words = Math.ceil(cuts.length / 32);
-const prefixes = new Uint32Array((cuts.length + 1) * words);
-for (let i = 0; i < cuts.length; i++) {
-  const row = (i + 1) * words;
-  prefixes.copyWithin(row, row - words, row);
-  prefixes[row + (i >>> 5)] |= 1 << (i & 31);
+export function makePrefixes() {
+  const rows = new Uint32Array((cuts.length + 1) * words);
+  for (let i = 0; i < cuts.length; i++) {
+    const row = (i + 1) * words;
+    rows.copyWithin(row, row - words, row);
+    rows[row + (i >>> 5)] |= 1 << (i & 31);
+  }
+  return rows;
 }
+
+const prefixes = makePrefixes();
 
 export function masks(line) {
   if (line === null) {

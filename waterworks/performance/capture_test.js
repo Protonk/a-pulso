@@ -55,3 +55,33 @@ Deno.test('portable buffer manifest describes every file and matches the origina
   assert.equal(manifest.files['response.f64'].elements, 2 * cells);
   assert.equal(manifest.files['16.order.f64'].elements, 2 * cells);
 });
+
+Deno.test('the three final cells have distinct queries with additive exact coefficients', () => {
+  const history = firstSpill();
+  const run = prepareSeries(history);
+  const full = fractions(history);
+  const parts = history.at(-1).exits.map(({ cell }) => {
+    const exits = history.at(-1).exits.map((e) => e.cell === cell ? e : { ...e, selected: 0 });
+    const selection = [...history.slice(0, -1), { exits }];
+    const separate = prepareSeries(selection);
+    assert.deepStrictEqual(run.atCell(cell).reverse(), separate.reverse());
+    const exact = fractions(selection);
+    const fields = run.atCell(cell).sparse();
+    assert.deepStrictEqual(fields, separate.dense());
+    assert.ok(compareTerms(exact, fields).relativeEpsilons <= 16);
+    return exact.table;
+  });
+  assert.throws(() => run.atCell(0), /selected/);
+  for (const component of parts) {
+    for (const [i, row] of component) {
+      for (const k of row.keys()) {
+        assert.ok(full.table.get(i)?.has(k));
+      }
+    }
+  }
+  for (const [i, row] of full.table) {
+    for (const [k, amount] of row) {
+      assert.equal(parts.reduce((sum, t) => sum + (t.get(i)?.get(k) ?? 0n), 0n), amount);
+    }
+  }
+});
