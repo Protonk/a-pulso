@@ -162,7 +162,7 @@ the conclusion about the pair. This preserves the heading, step and
 link while failing the question. The replay tests the edited routes.
 We did not ask the same readers to guess again.
 
-The manuscript now has 33 occurrences of *smooth* and four of
+At `16e6de9` the manuscript had 33 occurrences of *smooth* and four of
 *smoothness* across 23 passage bodies. We excluded two occurrences
 of *smoothed* and one of *smoother*. Four titles use the same stem.
 The regular and reflowed copies both passed readback of all 1,369

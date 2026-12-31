@@ -13707,45 +13707,46 @@ derivatives and for the moments. The first order may be
 infinite. Vanishing at just one output would give no such
 control on its inputs.
 
-**Through the initial date.** Now let $u$ be any arc on $[0,H]$,
-$H>0$, from the same $v$ with a jointly smooth projected force $g$.
-We justify differentiation to every order. The identities (24)
-concern the unforced case. Write $W=W_0(u)$.
-By §1.25.18 with two inputs, for $j\ge3$,
-$$
- \|B(a,b)\|_{j-1}\le 2^{j-1}
- (\|a\|_j W_0(b)+W_0(a)\|b\|_j).
-$$
-At $j=3$ each row has continuous right hand side. Subtract
-its integral and apply §1.1.5 to both signs of each real
-component. Thus the row equation integrates through $H$.
-Keep the terminal term in §1.25.18. For $0\le t\le H$,
-$$
- \|u(t)\|_j^2+\int_0^t\|u\|_{j+1}^2
- \le\|v\|_j^2+2\int_0^t(4^j W^2\|u\|_j^2+\|g\|_{j-1}^2).
-$$
-Indeed, test on finite sets of outputs first and increase
-them. Start with $H^3$ continuity and bounded $W$. At each
-new order the preceding integral gives the required norm
-almost everywhere with integrable square. We get uniform
-bounds at every date in every order. One order higher makes
-the tails uniformly small, hence gives continuity in $H^j$.
+**Through the initial date.** Fix $H>0$ and a jointly smooth projected force
+$g$ on $[0,H]$. For paths of states from $v$,
+**arrival is equivalent to existence of a smooth periodic pair**
+solving the equation with this force and zero pressure mean.
+Equation (24) still concerns the unforced coast.
 
-The two-input estimate above gives continuity of $B$ on smooth fields in these norms.
-The integrated identities now hold in every $H^j$. Thus
-$u'=\Delta u+B(u,u)+g$ there, one-sided at the ends.
-Iterate by bilinearity, using two more space orders for
-$\Delta$. By §1.1.4 all mixed derivative series converge
-uniformly. After $d$ space derivatives and $r$ time derivatives,
-the absolute tail beyond radius $R$ is at most
-$5R^{-1}\sup_{[0,H]}\|\partial_t^r u\|_{d+3}$.
+Write $R_j(a)=\sup_{t,k}|k|^j|a_k(t)|$, taking $0^0=1$.
+Reading mode $k$ after translation by $x$ gives $e^{ik\cdot x}a_k$.
+Differentiate this identity under the normalized integral on a period
+cube. Spatial derivatives bring down the components of $ik$. Time
+derivatives act on the field. Compactness gives finite $R_j$ for $v$,
+$g$ and every time derivative of $g$, including at the ends.
 
-Put $N=(u\cdot\nabla)u$. It has mean zero by incompressibility.
-Take $p_0=0$ and $p_k=i k\cdot N_k/|k|^2$ for $k\ne0$.
-This gives a real periodic pressure with
-$\nabla p=-(I-\Pi)N$, so $u'+N=\Delta u-\nabla p+g$.
-The multiplier gains one space order and commutes with time derivatives. Both fields are jointly
-smooth through zero. The argument assumes arrival at $H$.
+Suppose an arc arrives. Put $M=\sup_t W_0(u(t))$, finite by
+§1.1.4. Thus $R_0(u)\le M$. If $R_j(u)\le A$, use
+$|k|^j\le2^j(|p|^j+|k-p|^j)$ in the convolution. Incompressibility
+lets us charge the gradient to $k$, giving
+$$
+ |k|^j|B_k(u,u)|\le 2^{j+1}|k|AM,\qquad
+ R_{j+1}(u)\le R_{j+1}(v)+2^{j+1}AM+R_j(g).
+$$
+Indeed each nonzero row damps at rate $|k|^2$. Multiply by
+$e^{|k|^2t}$ and use §1.1.5 with the indicated bound on the input. Integration pays $|k|^{-2}$ against one power of $|k|$ from convection.
+This gains one order at a time, uniformly through $H$.
+
+Four spare powers give a summable majorant by §1.1.4.
+Hence convolution is continuous on smooth fields in these bounds.
+The continuous row equations integrate through $H$, giving
+$u'=\Delta u+B(u,u)+g$ one-sided at the ends. Iterate by the
+product rule. Each derivative retains every spatial order, so
+all mixed derivative series converge uniformly.
+
+Put $N=(u\cdot\nabla)u$. Take $p_0=0$ and
+$p_k=i k\cdot N_k/|k|^2$ for $k\ne0$. This gives a real periodic
+pressure with $\nabla p=-(I-\Pi)N$, so $u'+N=\Delta u-\nabla p+g$.
+This multiplier gains one space order and commutes with time derivatives.
+Both fields are jointly smooth through zero. The forward argument assumes
+arrival at $H$. Conversely, extracting coefficients from this equation
+recovers the row law. The same bounds give $H^3$ continuity.
+Thus the constant-one test of §1.3.18 detects exactly this existence.
 
 **Why specify the datum?** Take the global shear
 $$

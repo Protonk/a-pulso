@@ -41,8 +41,11 @@ time derivative of the velocity becomes unbounded towards launch.
 The datum belongs to $H^5$ and fails the smooth-data premise.
 Restarting at a positive time removes the defect.
 
-Conversely, with smooth data and jointly smooth forcing, §1.28.3
-proves joint regularity on each **attained** closed interval by hand.
+Conversely, with smooth data and jointly smooth projected forcing,
+§1.28.3 proves joint regularity on each **attained** closed interval.
+[Lean checks both directions](../APulso/SmoothArrival.lean) in the
+mean-zero state representation. Under **Attainment** look for
+*existence of the periodic pair on a closed interval*.
 [Changing units and restoring the mean and pressure](../docs/smooth.md)
 gives the correspondence with the periodic equations. This leaves
 the question of reaching every finite horizon. For D the force also

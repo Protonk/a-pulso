@@ -2404,7 +2404,21 @@ Each check prints the statement including its hypotheses. -/
 -- from the circular state and the identification of (23) are in the text.
 
 -- §1.28.3. Which derivatives belong to the coast?
--- The regularity argument and the common order induction are in the text.
+-- Smooth inputs in physical coordinates give uniform Fourier bounds.
+#check APulso.rapid_initial
+#check APulso.physical_rows
+-- Arrival supplies every spatial order. Then differentiate on the closed interval.
+#check APulso.Arc.rapid_rows
+#check APulso.Rows.raw
+#check APulso.Arc.orders
+#check APulso.Rows.joint
+#check APulso.Arc.momentum
+#check APulso.PeriodicPair
+#check APulso.Arc.periodic_pair_of_smooth
+#check APulso.PeriodicPair.arc
+#check APulso.smooth_arrival_iff
+#check APulso.observable_positive_iff_smooth_coast
+-- The common order induction and the rough launch example are in the text.
 -- For m = 1 in (24) these use the full sum over ordered inputs.
 #check APulso.Brocot.inputRate_of_inputAt_eq_zero
 #check APulso.Brocot.input_deriv

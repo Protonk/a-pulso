@@ -10,7 +10,7 @@ smooth-target|start-at-any-positive-row|Smoothness|time multiplier of the omitte
 smooth-stream|cancellation-at-every-output|Smoothness|radial stream function inside the unit disc|Choose a smooth, nonnegative, nonzero $\psi(X)=\phi(|X|^2)$
 smooth-circular|cancellation-at-every-output|Smoothness|circular velocity extended to the torus|This is a smooth real velocity of mean zero
 smooth-moments|cancellation-at-every-output|Smoothness|absolute convergence of every rate moment|Smoothness gives absolute convergence for each $m$
-smooth-product|which-derivatives-belong-to-coast|Smoothness|bilinear map on fields of every spatial order|continuity of $B$ on smooth fields in these norms
+smooth-product|which-derivatives-belong-to-coast|Smoothness|bilinear map on fields of every spatial order|convolution is continuous on smooth fields in these bounds
 smooth-interior|give-release-smooth-past|Smoothness|forced motion with release at an interior date|an interior date of a smooth forced motion
 smooth-time|give-release-smooth-past|Smoothness|time cutoff equal to one near the joining date|Take a smooth cutoff $\chi$ supported inside $(-1,1)$
 smooth-join|give-release-smooth-past|Smoothness|all velocity derivatives match across release|Shifting the parameter by one gives a smooth forced arc
@@ -39,7 +39,7 @@ smooth-shear|which-derivatives-belong-to-coast|Shear|third time derivative diver
 smooth-gaussian|which-derivatives-belong-to-coast|Restart|positive delay controls every mixed derivative|the Gaussian factor controls every mixed derivative
 smooth-state|which-derivatives-belong-to-coast|Initial data|global shear in order five failing order six|the datum lies in $H^5$ and fails to lie in $H^6$
 smooth-series|which-derivatives-belong-to-coast|Regularity|uniform convergence of mixed derivative series|all mixed derivative series converge uniformly
-smooth-result|which-derivatives-belong-to-coast|Regularity|velocity and pressure through zero given arrival|Both fields are jointly smooth through zero. The argument assumes arrival
+smooth-result|which-derivatives-belong-to-coast|Regularity|velocity and pressure through zero given arrival|Both fields are jointly smooth through zero. The forward argument assumes arrival
 smooth-datum|introduction|Initial data|spatial derivatives versus joint derivatives of the pair|For initial velocity these are the space coordinates
 smooth-modes|which-derivatives-belong-to-coast|Fourier rows|time derivatives of each mode need not pass to the sum|Every row is entire in time. The sum fails to be smooth
 smooth-entire|which-derivatives-belong-to-coast|Analyticity|entire rows with a singular derivative of the sum|Every row is entire in time
@@ -48,3 +48,7 @@ smooth-fixed-force|keep-force-and-change-motion-past|Force|fixed before the acce
 !smooth-product-lag|integrate-smoothed-product|Smoothness|heat operator on a product estimate|ordered heat-smoothed product
 !smooth-lag-one|construct-local-solution-at-order-three|Smoothness|use of the heat operator at one fixed lag|continuous smoothed product at lag one
 !smooth-replace|keep-exact-time-intervention|Smoothness|comparative description of a replacement|replace the inserted field by a smoother one
+smooth-exists|which-derivatives-belong-to-coast|Smoothness|arrival equivalent to a periodic pair|equivalent to existence of a smooth periodic pair
+smooth-gauge|which-derivatives-belong-to-coast|Pressure|mean fixed in the arrival criterion|solving the equation with this force and zero pressure mean
+smooth-back|which-derivatives-belong-to-coast|Fourier rows|translation recovers spatial orders from physical fields|Reading mode $k$ after translation
+smooth-iff|which-derivatives-belong-to-coast|Attainment|existence of the periodic pair on a closed interval|detects exactly this existence

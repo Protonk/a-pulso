@@ -21,11 +21,15 @@ recent announcements also remain to be written.
 How smooth is a motion that lasts forever? In §1.28.3 every Fourier
 coefficient of a shear is entire in time. At the initial date the
 velocity fails the third time derivative test. With smooth initial
-data and jointly smooth forcing, the same step gives all mixed
+data and jointly smooth projected forcing, the same step gives all mixed
 derivatives of velocity and pressure on any attained closed interval.
+[Lean checks the equivalence](../APulso/SmoothArrival.lean) in the
+paper’s state representation. The physical solution side asks for
+the [periodic pair](../APulso/SmoothArc.lean) alone. We recover the
+arc from its equations.
 The [comparison with Clay’s periodic problem](../docs/smooth.md)
 restores the physical units, the mean and the gradient part of the
-force. These arguments are by hand. The [Lean exercise](onboarding/Smooth.lean)
+force by hand. The [Lean exercise](onboarding/Smooth.lean)
 checks a force whose derivative fails to decay and shows what survives
 when the prescribed force changes from the horizon onward.
 
@@ -421,6 +425,14 @@ exponential bound in the lengths of its wave vectors.
 The [continuous rows](../APulso/RowSupremumExample.lean) in §1.28.9
 have uniformly small tails even though their separate maxima have
 divergent sum. The example tests the two orders on general lists.
+
+For the regularity proof at §1.28.3 start from
+[`smooth_arrival_iff`](../APulso/SmoothArrival.lean). Both hypotheses
+on differentiability refer to fields in physical coordinates. See
+[the translation argument](../APulso/ModeShift.lean) for the passage
+to Fourier bounds. In the [unforced corollary](../APulso/UnforcedPair.lean),
+one velocity and its canonical pressure serve every finite horizon.
+No theorem here supplies positivity of $G$ for arbitrary data.
 
 For §1.28.10 the [two ordered inputs](../APulso/ZeroInputCoast.lean)
 are indexed by the **transported** keys. In the [edge calculation](../docs/finite-silence.md#the-two-products-at-an-empty-key)
@@ -1054,7 +1066,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.26.4–8 The opposite key | [Two routes](../APulso/QuietCircle.lean) · [Descent](../APulso/Diameters.lean) | Lean checks the coordinate identities, the reflection argument in the plane and the rational obstruction. The construction of the frames, the examples and the proof combining the cases are in the text. |
 | §1.27.1–3 The whole coefficient | [Rate groups](../APulso/RateClasses.lean) · [Overlapping integrals](../APulso/HeatOverlap.lean) · [Time norm](../APulso/TimeSize.lean) · [Arrival](../APulso/OutputMass.lean) | Lean checks the regrouping, heat estimate and arrival criterion for the full nonlinear coefficient. |
 | §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
-| §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. The proof of joint smoothness on an attained interval and the shear example in §1.28.3 are also by hand. |
+| §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) · [Arrival](../APulso/SmoothArrival.lean) | Lean checks the rate at the specified rows, nonvanishing of the heat sum and the equivalence between arrival and a smooth periodic pair for smooth inputs. The circular field, its moments, the common order argument in (24), the shear example and the smooth past are in the text. |
 | §1.28.6–8 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula and explicit order bound are by hand. |
 | §1.28.9 One restart | [Heat](../APulso/SpatialHeat.lean) · [Iteration](../APulso/SpatialIteration.lean) · [Actual motion](../APulso/SpatialCoast.lean) | `weighted_envelope` passes the bound through the unweighted Picard limit. `no_coast_past` takes failure of every exponential weight as input. That failure for the circular state is proved by hand. |
 | §1.28.10 An empty key | [Full input](../APulso/ZeroInput.lean) · [Actual derivatives](../APulso/ZeroInputCoast.lean) · [Geometry](../APulso/EmptyEdge.lean) · [Application](../APulso/EmptyRow.lean) | `Brocot.two_inputs_deriv` needs isolation only at the chosen date. `EmptyEdge.second_derivative` takes the supporting functional, support bounds and one active product as inputs. The external classification in §4.3, the dimension count and the uniform order bound are outside Lean. |

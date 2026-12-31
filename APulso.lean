@@ -408,7 +408,6 @@ import APulso.SquareSensitivity
 import APulso.SquareShell
 import APulso.SquareShort
 import APulso.SquareTail
-import APulso.SmoothArc
 import APulso.SquareVariation
 import APulso.SquareWeights
 import APulso.SquareWindow
@@ -451,6 +450,7 @@ import APulso.TripExperiment
 import APulso.TripSmall
 import APulso.TurnCost
 import APulso.TracerPair
+import APulso.UnforcedPair
 import APulso.Uniform
 import APulso.UniformTests
 import APulso.UnitDifference

@@ -20,7 +20,7 @@ ask-other-input|ff3fdffe6e24b12dade951ee|d13e46996486c6ea48109b35
 ask-trace-for-zero|3d3c723c46e290d046ff0db6|9cc79afaba78f09e62d56503
 at-last-date|6e4505f6ee0609207b828a45|87fac48bf1208dc6b68c6011
 at-middle-date-itself|4f01f38951a16205a7238128|ae8b40e39514b8df0855432a
-attainment|075e9a49d45563752543440c|6dbd5976397fde8c5e89826b
+attainment|075e9a49d45563752543440c|181fcef8af5a1705484de9b8
 average-start-working-later|7b260816bbc71d340b5b9fee|40af61a3f2c80c37d331084a
 averages-trees-and-planes|72d004a552470291a415eb82|2319ec7aa5c7b6b7bad554d2
 blue-retains|992aa484ef7dae0a49995046|99c47c12db9825b7aa63865c
@@ -246,7 +246,7 @@ integrate-from-edge-disc|6544520d788828f1bd03b645|6f5e66f6da0ea1d9de4a107e
 integrate-one-row-before-taking-its-size|2e06a93b82e802edafede72a|21331e37d1d8b424beef711b
 integrate-smoothed-product|468ee3be4a84e28b6767edbc|0fcbe2b1f7b100cd0e1c2b34
 integrating-paths-after-push|5215ca960489aa0c0a171a5b|3036311a88f1ff6ab33758a5
-introduction|c172125ff9515204374f65c0|635aa3a757673ebef5a2f1e1
+introduction|c172125ff9515204374f65c0|1556456380651233b7507337
 invert-every-leading-square-block|35e02d8345cfc07a83eaa007|be7364d03d2c4a2d3772f614
 join-at-trace|88bc306c4b4a5a2f061d88f8|ad174f4948e24d6e3c1f9250
 join-two-comparison-estimates|d72990a9f71bb5258f263fb7|d70171ecb96151d8762367b0
@@ -432,7 +432,7 @@ restart-from-every-point-local-solution|d274a90a7968e78eb1aa91b8|e7dee26ba21e22c
 restore-discount|ddc03d4b9d06680076a17f07|5ebf18c47a28d7479e04351c
 restore-photograph|a910357e9da5d551f54d0292|454abd8da5d12ddf6dec4ac1
 return-cost|7bf14fe1e57e39ba6b2e0284|e3b0c44298fc1c149afbf4c8
-return-to-laboratory|c38ebcf0e5ce1d9ee7008001|da41ea3d6ef38fa141b7953f
+return-to-laboratory|c38ebcf0e5ce1d9ee7008001|f4b706df2d7639de70665beb
 reversals-accumulate|d16f956d52ebf577f94f7e41|37ff37a008335a14aa52cdf9
 reverse-just-one-common-sign|79fd9470e80ac2c3bce01a0c|ecb89a44ccd960edddd37023
 reverse-middle-row|cf9f881c308c38611a45393e|3789563f276d906679d4b158
@@ -574,7 +574,7 @@ which-cancellations-last-whole-coast|69cb333d1b23c458997ceeab|e3b0c44298fc1c149a
 which-choices-have-made|ff2e9321f7834b1b9c692689|464ffe9257879b71a7b9a759
 which-choices-have-to-recur|55146c1ed82ea4099a9c23b0|e3b0c44298fc1c149afbf4c8
 which-choices-make-together|43dc32f5826d38415f36735e|d7d7c3f40ba5c8c2a3f7661f
-which-derivatives-belong-to-coast|8a9523820904fc1e0bfaa684|da7730a39c3fbc8e77e3ce7c
+which-derivatives-belong-to-coast|8bd19adab81b7e3a4b914e82|da789ae6259a9a92380d0866
 which-extra-readings-fail|80cd4d034ec521707c668fa1|7e6e4c9dd60da1afa6964b2b
 which-labels-suffice-by-reflection|d899165f66677f6572807fd8|041e4eadc0d68ef7829e6f11
 which-lengths-carry-sum|b9fa0d6fceec3db2c4a46651|b83d79bb9fa71ac9d353008c

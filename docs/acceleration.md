@@ -74,11 +74,11 @@ the half-line must vanish. The comparison at arbitrarily large
 accelerations therefore cannot directly supply the required solution.
 For general $h$ the translation must follow the prescribed mean.
 
-The [physical change of variables](smooth.md) gives a hand proof
-for the prescribed mean. It converts the units and shows that smooth
-data and a jointly smooth force give a smooth periodic velocity and
-pressure on every attained closed interval. It does not prove
-attainment. The theorem `Frame.global_lab` uses weaker regularity
+The [physical change of variables](smooth.md) treats the prescribed
+mean and the units by hand. In the resulting coordinates
+[`smooth_arrival_iff`](../APulso/SmoothArrival.lean) equates arrival
+with existence of a smooth periodic pair for smooth data and force.
+It does not prove attainment. The theorem `Frame.global_lab` uses weaker regularity
 assumptions and a different mean equation.
 
 On the cover, if the frame argument supplies a global arc and the

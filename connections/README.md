@@ -177,7 +177,7 @@ launch. Following the motion supplies additional information.
 
 ## trace_price
 
-[§1.39.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-trace-tests) · [Rocq](Questions.v#L93) · [Lean inputs](../paper/Check.lean#L3481)
+[§1.39.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-trace-tests) · [Rocq](Questions.v#L93) · [Lean inputs](../paper/Check.lean#L3495)
 
 Take $s=\|a-b\|_0^2$. Formula (92) gives two rows of replies,
 $(D_a,D_a+s)$ and $(D_b+s,D_b)$. Reverse the preferred questions
@@ -195,7 +195,7 @@ Try the reader's [restriction on which answers are allowed](readings.md).
 
 ## join_endpoint
 
-[§1.39.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-join-at-trace) · [Rocq](Return.v#L50) · [Lean inputs](../paper/Check.lean#L3493)
+[§1.39.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-join-at-trace) · [Rocq](Return.v#L50) · [Lean inputs](../paper/Check.lean#L3507)
 
 Use one motion on $[s,T)$, with $s<T$, and the same initial state and
 force throughout. Restrict any full arc to each closed prefix. Forward
@@ -213,7 +213,7 @@ The implication from that fact alone to a join remains open.
 
 ## helper_price
 
-[§1.41.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-add-helper) · [Rocq](Shear.v#L109) · [Lean inputs](../paper/Check.lean#L3696)
+[§1.41.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-add-helper) · [Rocq](Shear.v#L109) · [Lean inputs](../paper/Check.lean#L3710)
 
 In the two launches [the transfers](#two_edges) are $64h,128$.
 For $h=1,2$ the singleton cut gives $-256$ at its only nonzero
@@ -228,7 +228,7 @@ now has to serve three possible answers.
 
 ## same_rows
 
-[§1.42.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-give-every-row-same-middle-date) · [Rocq](Rows.v#L12) · [Lean inputs](../paper/Check.lean#L3881)
+[§1.42.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-give-every-row-same-middle-date) · [Rocq](Rows.v#L12) · [Lean inputs](../paper/Check.lean#L3895)
 
 Use one finite list in both totals, with the same date for each occurrence
 of a row on the two sides. The triangle inequality bounds the discrepancy
@@ -250,7 +250,7 @@ one at every stage. This is a test of the summation rule.
 
 ## work_price
 
-[§1.42.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-work-gap) · [Rocq](Questions.v#L110) · [Lean inputs](../paper/Check.lean#L3896)
+[§1.42.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-work-gap) · [Rocq](Questions.v#L110) · [Lean inputs](../paper/Check.lean#L3910)
 
 For each run fix an earlier date. Let $M$ be the limit of the sum of
 absolute works, $N$ the sum after taking the row limits. The two
@@ -280,7 +280,7 @@ from the price.
 
 ## different_dates
 
-[§1.42.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-four-tests-at-one-row) · [Rocq](Rows.v#L144) · [Lean inputs](../paper/Check.lean#L3939)
+[§1.42.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-four-tests-at-one-row) · [Rocq](Rows.v#L144) · [Lean inputs](../paper/Check.lean#L3953)
 
 The two dates are $3/8$ and $7/8$. Supply the agreement of the recorded
 row readings there, the common coefficient of the two strips at every
@@ -295,7 +295,7 @@ field occurred. The [late bound](#matched_peak) uses one common time $t$.
 
 ## matched_peak
 
-[§1.42.17](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-matched-threshold) · [Rocq](Return.v#L139) · [Lean inputs](../paper/Check.lean#L4029)
+[§1.42.17](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-matched-threshold) · [Rocq](Return.v#L139) · [Lean inputs](../paper/Check.lean#L4043)
 
 Choose one attained $r$ and keep it fixed. The bound is strict and must
 hold at all sufficiently late times. A sequence tending to $T$ on which

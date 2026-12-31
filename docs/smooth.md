@@ -9,8 +9,46 @@ Smoothness here includes all mixed derivatives of velocity and
 pressure, continuous up to both ends, with one-sided time derivatives
 there. Both fields are periodic as required by
 [Fefferman’s statement and its Errata](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf).
-The argument below is by hand. Attainment remains to be proved for
-the given data.
+Lean checks the equivalence in the projected equation. The change of
+units and reconstruction for a general force below are by hand.
+Attainment remains to be proved for the given data.
+
+## What the Lean statements require
+
+[The arrival theorem](../APulso/SmoothArrival.lean) takes a positive
+interval length, a spatially smooth initial state and a projected
+force whose synthesized field is jointly smooth. The endpoint is present
+if and only if some state path from that datum supplies the
+[periodic pair](../APulso/SmoothArc.lean). The latter assertion asks
+for the physical equations, joint smoothness, reality, incompressibility,
+periodicity and the canonical pressure with mean zero. Its hypotheses
+contain no arc equation or continuity in the third-order norm.
+The Fourier sums are complex-valued with vanishing imaginary parts.
+
+1. [Translate before taking a coefficient](../APulso/ModeShift.lean).
+   A translation multiplies mode $k$ by a phase. Differentiate this
+   identity under a bounded [integral on the period cube](../APulso/ExtractMode.lean).
+   Spatial derivatives yield powers of the frequency. Differentiating
+   in time gives coefficients of the next derivative. This obtains the
+   [input bounds](../APulso/PhysicalRows.lean) from physical smoothness.
+2. On arrival, [each heat equation](../APulso/ArcOrders.lean) pays for two
+   frequency powers. Convection costs one. Starting with the bounded
+   sum of row lengths gives every spatial order. [Integrating the row
+   law](../APulso/ArcTime.lean) recovers its left derivative at the final
+   date. [The full convolution](../APulso/RowConvection.lean) and
+   [the equation](../APulso/ArcMomentum.lean) then give every time order.
+3. [Sum on the closed slab](../APulso/JointSeries.lean). Each joint
+   directional derivative is another series of the same kind.
+   The [pressure multiplier](../APulso/RowSymbols.lean) acts on
+   advection before projection. Projecting first would lose the gradient.
+4. Conversely, apply the translation argument to the velocity of
+   the pair. Summing its [weighted rows](../APulso/RowsH3.lean) gives
+   the required strong continuity. [Extract the momentum equation](../APulso/RecoverEquation.lean)
+   at each frequency to finish the arc.
+
+The representation is important. Both inputs and the velocity are
+mean-zero solenoidal states in the paper’s units. Starting with arbitrary
+physical data requires the following steps.
 
 ## Change units
 
@@ -112,9 +150,11 @@ global unforced future.
 **Clay B** asks for a global smooth solution for every such initial
 velocity with zero force. By [§1.1.2](../paper/A-PULSO.pdf#nameddest=ap-fresh-clock),
 $G(a)>0$ means infinite unforced lifetime.
-[Unforced arcs of every duration](../APulso/VerticalScale.lean) also
-imply this positivity. Thus B amounts to positivity for every smooth
-state. Toromi’s [smooth_at and smooth_breakdown_iff](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeSmoothing.lean)
+[The unforced theorem](../APulso/UnforcedPair.lean) identifies this
+positivity for a smooth state with the same canonical pair solving the
+equation on every closed prefix, including the initial date. Thus B
+amounts to positivity for every smooth state. Toromi’s
+[smooth_at and smooth_breakdown_iff](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeSmoothing.lean)
 let us equivalently ask for it on all states. Every positive attained
 unforced date gives spatially smooth data. Restarting there would
 preserve a finite remaining lifetime if one existed. This gives no
