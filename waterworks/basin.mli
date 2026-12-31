@@ -32,6 +32,14 @@ type transfer = {
   volume : float; tangent : float; mg : float
 }
 
+(** One nonempty contribution to an equal slab before damping.
+    Thickness is in metres. Velocities belong to the provisional donor.
+    Dye is just the mass in the overlap. Indices start at zero. *)
+type slice = {
+  col : int; row : int; donor : int; recipient : int;
+  thickness : float; velocity_x : float; velocity_y : float; dye_mg : float
+}
+
 (** Wall impulses applied to the water and their moment about (0,0).
     Energies are signed changes. All are per density. *)
 type report = {
@@ -45,8 +53,12 @@ type report = {
     [mixing i j] defaults to 0.09 times 1.12 squared. Return zero
     to disable damping. The observer receives each internal face
     once per slab, including zero transfers. It must not mutate the water.
+    [overlap] receives the actual pieces in remap order, including
+    unchanged slabs. [speed] can prescribe a single face speed in m/s
+    for both axes, checked against the entering water on every step.
     The calls are provisional until [step] returns. If the step raises,
     discard its readings. The water stays at the previous instant. *)
 val step :
+  ?speed:float -> ?overlap:(slice -> unit) ->
   ?mixing:(int -> int -> float) -> ?refit:bool -> ?observe:(transfer -> unit) ->
   limit:float -> t -> report

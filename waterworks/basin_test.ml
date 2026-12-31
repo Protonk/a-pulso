@@ -150,3 +150,35 @@ let () =
   assert (inventory p = before);
   (cell p 0 0).dye.(0) <- -1.;
   rejects (fun () -> step ~limit:0.01 p)
+
+(* Every overlap comes from a particular provisional slab. Reconstruct
+   each final recipient independently of the solver's accumulation. *)
+let () =
+  let n = 8 in
+  let p = make ~nx:3 ~ny:2 ~dx ~layers:n (fun i j ->
+    let f k = float (2*i+j+k) /. 12. in
+    { h = 1.; u = Array.init n f; v = Array.init n (fun k -> -.f k);
+      dye = Array.init n (fun k -> f (7-k)) }) in
+  let plain = copy p in
+  let amounts = Array.make (6*n) (0.,0.,0.,0.) in
+  let overlap s =
+    assert (s.thickness > 0. && s.donor >= 0 && s.donor < n);
+    let k = (3*s.row+s.col)*n+s.recipient in
+    let depth,x,y,mg = amounts.(k) in
+    amounts.(k) <- (depth +. s.thickness, x +. s.thickness *. s.velocity_x,
+                    y +. s.thickness *. s.velocity_y, mg +. s.dye_mg)
+  in
+  let advance = step ~mixing:no_mix ~limit:1. in
+  List.iter (fun speed -> rejects (fun () -> advance ~speed p)) [4.; infinity; nan];
+  assert (inventory plain = inventory p);
+  let t = advance ~speed:5. ~overlap p in
+  assert (t = advance ~speed:5. plain);
+  near t.dt (0.76 *. dx /. 10.);
+  Array.iteri (fun i (depth,x,y,mg) ->
+    let c = cell p (i/n mod 3) (i/n/3) in
+    assert (c = cell plain (i/n mod 3) (i/n/3));
+    near depth (c.h /. float n);
+    near x (depth *. c.u.(i mod n));
+    near y (depth *. c.v.(i mod n));
+    near mg c.dye.(i mod n)
+  ) amounts

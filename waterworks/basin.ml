@@ -9,6 +9,10 @@ type transfer = {
   x_face : bool; i : int; j : int; slab : int;
   volume : float; tangent : float; mg : float
 }
+type slice = {
+  col : int; row : int; donor : int; recipient : int;
+  thickness : float; velocity_x : float; velocity_y : float; dye_mg : float
+}
 type report = {
   dt : float; wall_x : float; wall_y : float; wall_moment : float;
   mix_energy : float; refit_energy : float
@@ -85,7 +89,7 @@ let inventory p =
     kinetic = !kinetic; potential = !potential }
 
 (* All layers share one speed bound per direction on a face. *)
-let interval p limit =
+let interval p limit speed =
   if not (positive limit) then invalid_arg "Expected a positive time limit";
   let x = ref 0. and y = ref 0. in
   let peak a = Array.fold_left (fun m u -> max m (abs_float u)) 0. a in
@@ -97,7 +101,16 @@ let interval p limit =
     x := max !x p.sx.(k);
     y := max !y p.sy.(k)
   ) p.cells;
-  let dt = min limit (0.76 *. p.dx /. (!x +. !y)) in
+  let bound = match speed with
+    | None -> !x +. !y
+    | Some a ->
+        if not (positive a && a >= !x && a >= !y) then
+          invalid_arg "Prescribed face speed does not bound the water";
+        Array.fill p.sx 0 (Array.length p.sx) a;
+        Array.fill p.sy 0 (Array.length p.sy) a;
+        a +. a
+  in
+  let dt = min limit (0.76 *. p.dx /. bound) in
   if not (positive dt) then invalid_arg "Basin clock cannot advance";
   dt
 
@@ -169,7 +182,7 @@ let collect p dt observe x_face =
 (* Combine both axes before changing the vertical boundaries. In the
    scratch arrays mass now marks each donor's lower edge and spent is
    its thickness. Move both velocity components and dye by overlap. *)
-let remap p ratio k =
+let remap p ratio overlap k =
   let src = p.cells.(k) and dst = p.next.(k) and d = p.change in
   let n = Column.count p.column in
   let first = n*k and total = ref 0. and equal = ref true in
@@ -186,10 +199,20 @@ let remap p ratio k =
     d.mass.(i) <- !total
   done;
   let h = if !equal then d.spent.(first) else !total /. float n in
+  let trace i s width mg =
+    match overlap with
+    | None -> ()
+    | Some emit ->
+        emit { col = k mod p.nx; row = k / p.nx; donor = i-first; recipient = s;
+               thickness = width /. float n; velocity_x = d.fx.(i);
+               velocity_y = d.fy.(i); dye_mg = mg }
+  in
   if !equal then begin
     Array.blit d.fx first dst.u 0 n;
     Array.blit d.fy first dst.v 0 n;
-    Array.blit d.incoming first dst.dye 0 n
+    Array.blit d.incoming first dst.dye 0 n;
+    if Option.is_some overlap then
+      for s = 0 to n-1 do trace (first+s) s h dst.dye.(s) done
   end else begin
     let donor = ref first and top = ref 0. in
     for s = 0 to n-1 do
@@ -202,7 +225,9 @@ let remap p ratio k =
         if not (positive width) then invalid_arg "Cannot resolve a layer boundary";
         u := !u +. width *. d.fx.(i);
         v := !v +. width *. d.fy.(i);
-        mg := !mg +. width /. d.spent.(i) *. d.incoming.(i);
+        let carried = width /. d.spent.(i) *. d.incoming.(i) in
+        trace i s width carried;
+        mg := !mg +. carried;
         top := cut;
         if cut = d.mass.(i) then incr donor
       done;
@@ -213,8 +238,8 @@ let remap p ratio k =
   end;
   { dst with h }
 
-let step ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
-  let dt = interval p limit and d = p.change in
+let step ?speed ?overlap ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
+  let dt = interval p limit speed and d = p.change in
   let clear a = Array.fill a 0 (Array.length a) 0. in
   clear d.mass; clear d.fx; clear d.fy; clear d.spent; clear d.incoming;
   let wall_x, mx = collect p dt observe true in
@@ -222,7 +247,7 @@ let step ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
   let mix_energy = ref 0. and refit_energy = ref 0. in
   let ratio = dt /. p.dx and area = p.dx *. p.dx in
   for k = 0 to Array.length p.cells-1 do
-    let c = remap p ratio k in
+    let c = remap p ratio overlap k in
     let rate = mixing (k mod p.nx) (k / p.nx) in
     if not (nonnegative rate) then invalid_arg "Invalid mixing rate";
     let volume = area *. c.h in
