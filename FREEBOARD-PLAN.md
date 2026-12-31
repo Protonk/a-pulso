@@ -691,11 +691,19 @@ At landing, follow the water transfers on the ground, including the
 pinned film. Clear the landed packet. In a pool without runoff,
 count the dye at the exit instead.
 
-Begin with zero explicit dye diffusion. The two layers mix internally
-as each receives water. Track how much contrast that approximation
-erases. If we add molecular diffusion or vertical stirring, give each a
-separate coefficient, units, flux law, stability test and zero setting.
-Velocity damping alone moves no dye.
+Keep explicit dye diffusion and unresolved vertical stirring out of
+the [deformation trials](waterworks/DEFORMATION.md). Each half mixes
+internally as it receives water. Track how much contrast that
+approximation erases. Velocity damping alone moves no dye.
+
+Test the exchange itself by rotating two opposing strains. Restoring
+equal halves after each axis can put nearly a fifth of an upper dose
+below in a quarter second, even when the four face volumes balance
+in each half. The [experimental pool](waterworks/joint.js) combines
+the faces before moving water, momentum and dye between halves.
+Test its [first acceleration](waterworks/rotation_test.js) as well as
+its dye. Two choices of stress can both agree across angles while
+disagreeing on the amount transferred.
 
 ### What would persuade us?
 
@@ -730,9 +738,12 @@ at two sites with very different fractions. Predict both recovered
 masses before replaying. The resulting table can also colour a frame
 of the Impulse film.
 
-On a fixed water history with zero explicit diffusion, write each
-accepted transfer as $d'=P d$ on dye masses. Column $j$ distributes one
-donor's water among destinations, including what stays. Keep exits by
+Use the ordinary donor on a fixed water history. The
+[limited slope trial](waterworks/mixture_test.js) changes its weights
+when doses are combined, even at zero explicit diffusion. For the
+ordinary donor write each accepted transfer as $d'=P d$ on dye masses.
+Column $j$ distributes one donor's water among destinations,
+including what stays. Keep exits by
 face and date as absorbing bins before any packet merging.
 Start with ones on the chosen exits and zeros elsewhere. Apply $P^\top$
 in reverse order, including refill and both sweeps. Recompute these

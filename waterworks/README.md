@@ -37,6 +37,8 @@ repeat the old pushes and run to 1.50 s. The two columns show
 (9.85, 4.85) m. **Wall cell** aims at the cell from the earlier
 [tick 72 release](#follow-a-drop). These amounts describe the
 ordinary grid and clock.
+The [same drop on finer grids](DEFORMATION.md#does-the-spill-comparison-survive)
+recovers much less, even as more water goes over.
 
 The [player](../site/waterworks/) makes the recording locally with
 Freeboard's ordinary JavaScript solver. Each visit starts fresh. For a
@@ -47,8 +49,36 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
 Then visit `http://127.0.0.1:8000/waterworks/`. The film needs a
-browser with module workers. The two experiments below use OCaml
-and Deno independently of the player.
+browser with module workers. The experiments below run independently
+of the player.
+
+## Stretch a drop
+
+Try [a fold beside a filament](DEFORMATION.md). From the repository
+root, run the hand and hoop, test the bottle on prescribed folds,
+then rotate a flow that should leave all the dye upstairs.
+
+```sh
+deno run waterworks/compare.js hoop
+deno run waterworks/deformation.js
+deno run waterworks/compare.js rotation
+deno test waterworks
+```
+
+`compare.js` writes one JSON object per trial. In `hoop`, compare
+`surfaceLine.crossings` with and without the hoop. Read the small
+disk's short-axis RMS width in metres at `disk.upper.patch.minor`,
+then `disk.upper.patch.raster.minor` and `disk.bottle.upper.minor`.
+The first two use the same point samples. The third weighs cell
+centres by the dye left in the upper half. In `rotation`, read
+`lower` in mg from a 1 mg dose. Only the prescribed control has a
+known zero target.
+
+Use Node 24 for `node waterworks/refine.js 3 hoop` or replace `hoop`
+with `rotation`, `fold`, `corner`, `overlap`, `paths` or `cut`.
+Scales 1, 3 and 5 keep lengths in metres. Without an experiment
+name the original tick 72 release still runs. The experimental
+solvers and limited slope tracer stay outside the player and worker.
 
 ## Listen to a release
 

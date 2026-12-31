@@ -182,6 +182,30 @@ Now remove the trigger dose. Stop at the first gate decision.
 A recording still opens the rim. A gate looking for this colour
 stays shut. Recompute source fractions if the transfers change.
 
+## Can we see the water fold?
+
+Try [a line beside a small disk](waterworks/DEFORMATION.md) in the
+tick 84 gesture. Keep the hoop and a vertical section sees three
+crossings of the sampled line. Detach the hoop and it sees one.
+The count survives a finer grid. The length changes. Follow the
+disk at the surface, at the upper-half velocity and by the dye
+actually transferred. Keep the motion of samples separate from
+the mass in the two layers.
+
+Keep explicit dye diffusivity and unresolved vertical stirring out
+of these trials. Use the ordinary donor for source weights. Compare
+a limited reconstruction on the same water when asking about shape.
+It resolves a clear gap better but [loses additivity](waterworks/DEFORMATION.md#can-we-still-ask-which-water-filled-the-cup).
+
+Use the bottle to test Motion too. A prescribed strain exposes a
+false vertical transfer when the two sweeps restore equal halves
+separately. [Combining all four faces](waterworks/DEFORMATION.md#can-rotating-the-water-change-layers)
+removes it. A second angle effect in freely evolving water points
+to the transverse momentum flux. Test the fitted stress near a wall
+and repeat the contact and spill comparisons under refinement before
+changing Freeboard. Keep the trials alongside the existing JavaScript
+solver while deciding what to port.
+
 ## What can an observer find out?
 
 Use [Dovetail's finite checks](FREEBOARD-PLAN.md#what-did-the-instrument-settle).
