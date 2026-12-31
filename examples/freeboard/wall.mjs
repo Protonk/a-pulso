@@ -19,6 +19,27 @@ for (let i = 0; i <= dry.steps; i++) {
   near(row.height, -sealed.at(row.time).height);
 }
 
+// A dry grid can miss a release. Use the sealed elevation at the right
+// wall, where the standing wave has the opposite sign to its amplitude.
+const minus = { height: 0, velocity: [1.56, -0.6, -1, 0.7, 0.9] };
+const rim = 0.34903, control = sealedStrip(minus);
+const excess = (time) => -control.at(time).height - rim;
+assert.ok(excess(47 / 60) < 0 && excess(48 / 60) < 0);
+assert.ok(excess(47.5 / 60) > 0.00002);
+for (const [hz, expected] of [[60, 0], [240, 3], [960, 12]]) {
+  const trial = openStrip({ ...minus, rim, step: 1 / hz, steps: hz });
+  let wet = 0;
+  for (let i = 0; i <= trial.steps; i++) {
+    if (trial.at(i).q > 0) {
+      wet++;
+    }
+  }
+  const volume = trial.at(hz).volume;
+  assert.equal(wet, expected);
+  assert.ok(wet === 0 ? volume === 0 : volume > 0);
+  console.log('Narrow opening through 1 s, Hz, wet samples and volume (m²)', hz, wet, volume);
+}
+
 function test(modes, hz) {
   const run = openStrip({ modes, step: 1 / hz, steps: 5 * hz });
   const right = run.station(5), left = run.station(0);
@@ -82,12 +103,24 @@ assert.throws(() => openStrip({ steps: 0 }), RangeError);
 
 // The same drop weights act on signed disturbances. Pointwise positivity
 // of the weights alone gives no bound on work against a changing sign.
-const opts = { modes: 1, velocity: [0.9], steps: 240 };
+const opts = { modes: 1, velocity: [0.9], rim: 0.19, steps: 240 };
 const stride = 40;
 const step = openStrip(opts).roundTrip / stride;
 const train = openStrip({ ...opts, step });
 const weights = train.weights();
 assert.ok(weights.every((v) => v >= 0));
+// Only the first trip spills. Five trips later the old releases still
+// contribute to the reconstructed drop at the outlet.
+const late = 5 * stride + 10;
+assert.equal(train.at(stride).volume, train.at(train.steps).volume);
+assert.ok(train.at(late).returnDrop > 0.001);
+let drop = 0;
+for (let i = 0; i <= stride; i++) {
+  drop += weights[late - i] * train.at(i).q;
+}
+near(train.station(5)(late).drop, drop);
+near(train.at(late).sealed - train.at(late).height, drop);
+
 // Six alternating unit samples, a round trip apart, zero everywhere
 // else. Count each earlier sample once as a cause of a later drop.
 let total = 0, shortMemory = 0;

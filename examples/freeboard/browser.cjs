@@ -10,6 +10,7 @@ async function check() {
     const page = await browser.newPage();
     const origin = 'https://freeboard.test/';
     const noise = [];
+    let wallRequests = 0;
     page.on('pageerror', (e) => noise.push(e.message));
     page.on('console', (m) => {
       // SwiftShader reports its own readback even on the bare page.
@@ -26,6 +27,9 @@ async function check() {
       const url = new URL(route.request().url());
       if (url.origin !== origin.slice(0, -1)) {
         return route.abort();
+      }
+      if (url.pathname === '/freeboard/wall.js') {
+        wallRequests++;
       }
       const name = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
       return route.fulfill({ path: path.join(__dirname, '../../site', name) });
@@ -50,6 +54,7 @@ async function check() {
     await page.waitForURL(origin + 'freeboard/');
     assert.ok(await page.locator('#help').isVisible());
     assert.equal(await page.evaluate(() => typeof globalThis.freeboard), 'undefined');
+    assert.equal(wallRequests, 0);
     await visit('?experiment');
     assert.ok(await page.evaluate(() => freeboard.experiment === freeboard.toys));
     await visit('?toys&aa=0');
@@ -68,6 +73,7 @@ async function check() {
       [false, 0, true, ['0.000', '8.618', '0.000']],
     );
     await visit('?toys');
+    assert.ok(wallRequests > 0);
     // The optical display is a console-only snapshot. Borrow it over a
     // paused player, replace it and put it away without ticking the water.
     assert.ok(
@@ -131,6 +137,10 @@ async function check() {
       const arrival = typeof t.arrival.clocks === 'function' &&
         t.current === h && trial.pool !== h.pool && state() === parked &&
         row.leftX < 0 && row.left === 0 && row.right > 0 && trial.history[12].left < 0;
+      const strip = t.openStrip(), outlet = strip.station(5);
+      const wall = strip.at(240).volume > 0.000188 && strip.at(190).q > 0.00136 &&
+        Math.abs(outlet(190).flux - strip.at(190).q) < 1e-12 && strip.at(0).volume === 0 &&
+        t.current === h && state() === parked;
       const [one, two] = [t.crossing(), t.crossing(0.19)];
       const crossing = t.crossing.predict(one.speeds) < 0 && t.crossing.predict(two.speeds) > 0 &&
         t.current === h && state() === parked;
@@ -188,6 +198,7 @@ async function check() {
         outside,
         drifting,
         arrival,
+        wall,
         crossing,
         stress,
         inert,
