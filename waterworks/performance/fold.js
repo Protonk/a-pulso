@@ -28,8 +28,7 @@ export function pack(points) {
   return line;
 }
 
-// The three kernels take pack(points) and emit the same interleaved
-// Int32 records. Only the point-first traversals need a stable scatter.
+// The kernels take pack(points) and emit the same interleaved Int32 records.
 export function unpack(events) {
   if (events === null) {
     return null;
@@ -149,6 +148,84 @@ export function range(line) {
     a = b;
   }
   return events.finish();
+}
+
+// An even rank 2*i lies strictly above i cuts. An odd rank 2*i+1
+// is exactly on cuts[i]. These integers retain all strict comparisons.
+// The count pass saves the ranks. The write pass needs no new searches.
+function spans(ranks, line, visit) {
+  let before = -1;
+  for (let to = 0; to < ranks.length; to++) {
+    if (line) {
+      const x = line[to], i = left(x);
+      ranks[to] = 2 * i + Number(cuts[i] === x);
+    }
+    if (to === 0 || ranks[to - 1] === ranks[to]) {
+      continue;
+    }
+    const a = ranks[to - 1], b = ranks[to], direction = a < b ? 1 : -1;
+    // Only an odd departure can bridge a run of neutral samples.
+    if ((a & 1) && before >= 0 && (ranks[before] < a) === (a < b)) {
+      const i = a >>> 1;
+      visit(i, i + 1, before, to, direction);
+    }
+    // All cuts strictly between the two ranks have the same labels.
+    const first = (Math.min(a, b) + 1) >>> 1, stop = Math.max(a, b) >>> 1;
+    if (first < stop) {
+      visit(first, stop, to - 1, to, direction);
+    }
+    before = to - 1;
+  }
+}
+
+export function count(line) {
+  if (line === null) {
+    return null;
+  }
+  const ranks = new Uint16Array(line.length);
+  const delta = new Int32Array(NX);
+  spans(ranks, line, (first, stop) => {
+    delta[first]++;
+    delta[stop]--;
+  });
+  // The first prefix sum counts crossings per cut. The second locates
+  // the first record for each cut. Reuse the signed difference buffer.
+  const offsets = new Uint32Array(delta.buffer);
+  let size = 0, total = 0;
+  for (let i = 0; i < cuts.length; i++) {
+    size += delta[i];
+    offsets[i] = total;
+    total += size;
+  }
+  if (total > 0xffffffff) {
+    throw new RangeError('Event offsets must fit unsigned 32-bit integers');
+  }
+  offsets[cuts.length] = total;
+  return { ranks, offsets, total };
+}
+
+// Each cut owns its final interval. Walk the launches in order so each
+// write lands at its final address. A fresh cursor keeps the plan reusable.
+export function emit(plan) {
+  if (plan === null) {
+    return null;
+  }
+  const { ranks, offsets, total } = plan;
+  const next = offsets.slice(), records = new Int32Array(4 * total);
+  spans(ranks, null, (first, stop, from, to, direction) => {
+    for (let i = first; i < stop; i++) {
+      const j = 4 * next[i]++;
+      records[j] = i + 1;
+      records[j + 1] = from;
+      records[j + 2] = to;
+      records[j + 3] = direction;
+    }
+  });
+  return records;
+}
+
+export function direct(line) {
+  return emit(count(line));
 }
 
 // Row k marks the first k cuts. Bit zero in word zero is face 1.

@@ -112,3 +112,62 @@ bit. A fully spent donor can leave a signed subtraction residue,
 and a real positive retention can round away. The tests compare
 the two computations separately. No numerical tolerance decides
 which path to visit.
+
+## What survives an earlier spill?
+
+[The reusable reader](reader.js) can start from a fresh private capture
+or from someone else's records. Both paths return fresh output on each
+call. Only the second needs to take another copy of the signed arrays.
+Both still have to capture the transfers before the pool reuses its
+sweep buffers.
+
+~~~js
+import { captureHistory, captureReader, prepareReader } from './reader.js';
+
+const privateRun = captureReader(84);
+const copied = prepareReader(captureHistory(84));
+const one = privateRun.reverse(13055);
+const all = copied.support();
+const terms = privateRun.masked();
+~~~
+
+Read the sends at the chosen deadline, together or by cell. A corner
+can send through two faces from one cell. Each earlier discharge is
+unselected. It still removes a fraction $f$ of the upper half and draws
+$f/2$ of the lower half up to refill it. If $U,L$ are the readings
+just after the spill, then immediately before it the two readings are
+
+$$
+U'=(1-f)U, \qquad L'=(1-f/2)L+(f/2)zU.
+$$
+
+Use the old $U$ on the right even if the whole upper donor leaves.
+A refill can reach a later exit. It cannot reach the exit that caused
+it. Scalar replay keeps the subtraction order in [source.js](../source.js),
+including the sign of a supplied zero. The order calculation keeps a
+positive refill edge even if its fraction underflows.
+
+The upper mask needs only even orders and the lower mask only odd.
+Bit $k$ means $2k$ upstairs and $2k+1$ downstairs. In a backward walk
+the move from upper to lower therefore keeps the bit index. The
+opposite move increments it. A 32-bit word per address now covers
+orders through 63. The public result expands these bits into ordinary
+64-bit masks. The [independent control](reader_control.js) uses a
+full-grid scan and shifts the actual order on every switch.
+
+| Deadline tick | Sweeps | Earlier discharges | Highest possible by stage count | Highest reached | Addresses at that order |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 78 | 16 | 0 | 16 | 12 | 8 |
+| 84 | 28 | 6 | 34 | 24 | 8 |
+| 93 | 46 | 15 | 61 | 36 | 147 |
+
+At tick 84 omitting all six earlier discharges changes 974 scalar
+weights and 807 order masks for the joint reading. Omitting any one
+changes at least one weight. At tick 93 the reader finds 27,496
+reachable address and order pairs. Tick 94 exceeds the representation.
+The [tests](reader_control_test.js) require explicit refusal, even if a
+particular reading might fit. A fabricated sequence reaches order 63
+by moving right and switching halves on every sweep.
+
+These claims concern a passive mark in one recorded release. Changing
+a force, wall or rule for the water requires another run.

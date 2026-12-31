@@ -11,13 +11,19 @@ function retained(left, right) {
   return (1 - Math.max(left, right)) - Math.min(left, right);
 }
 
-function sweep({ face, exchange, stride, exits }) {
+export function checkedSweep({ face, exchange, stride, exits }) {
   if (
     exits !== undefined || (stride !== 1 && stride !== NX) ||
-    !(face instanceof Float64Array && face.length === size) ||
-    !(exchange instanceof Float64Array && exchange.length === cells)
+    !(face instanceof Float64Array && exchange instanceof Float64Array)
   ) {
-    throw new TypeError('Expected a captured sweep before the first spill');
+    throw new TypeError('Expected a captured sweep');
+  }
+  // Validate the snapshot itself. A caller can override slice() or
+  // supply a view backed by shared storage.
+  face = new Float64Array(face);
+  exchange = new Float64Array(exchange);
+  if (face.length !== size || exchange.length !== cells) {
+    throw new RangeError('Expected a face per address and an exchange per cell');
   }
   for (let i = 0; i < size; i++) {
     const boundary = stride === 1 ? (i + 1) % NX === 0 : i % cells + stride >= cells;
@@ -32,15 +38,15 @@ function sweep({ face, exchange, stride, exits }) {
   if (!exchange.every((e) => Math.abs(e) <= 0.5)) {
     throw new RangeError('Invalid equalization');
   }
-  return { stride, face: face.slice(), exchange: exchange.slice() };
+  return { stride, face, exchange };
 }
 
-function terminal({ exits, face, stride, exchange }) {
+export function checkedExits({ exits, face, stride, exchange }, refills) {
   if (
     !Array.isArray(exits) || !exits.length ||
     face !== undefined || stride !== undefined || exchange !== undefined
   ) {
-    throw new TypeError('Expected a single final spill');
+    throw new TypeError('Expected one discharge record');
   }
   const selectedCells = new Map(), seen = new Set();
   for (const { cell, depth, lost, selected } of exits) {
@@ -54,6 +60,7 @@ function terminal({ exits, face, stride, exchange }) {
       throw new RangeError('Invalid or repeated outlet at cell ' + cell);
     }
     seen.add(cell);
+    refills?.set(cell, { loss: lost / half, selected: selected / half });
     if (selected > 0) {
       selectedCells.set(cell, selected / half);
     }
@@ -61,7 +68,7 @@ function terminal({ exits, face, stride, exchange }) {
   return selectedCells;
 }
 
-function initial(selectedCells, degree) {
+export function initial(selectedCells, degree) {
   const fields = Array.from({ length: degree + 1 }, () => new Float64Array(size));
   for (const [i, weight] of selectedCells) {
     fields[0][i] = weight;
@@ -159,6 +166,21 @@ function sparse(steps, selectedCells, scalar) {
   const fields = initial(selectedCells, scalar ? 0 : steps.length), temp = new Float64Array(size);
   let active = new Set(selectedCells.keys());
   for (const [step, transfer] of steps.entries()) {
+    if (scalar && transfer.refills) {
+      // Both halves see the old upper weight. Preserve the sign of a
+      // supplied zero selection as in source.reverse. At full loss a
+      // negative rounding residue in top makes (1 - loss) * top be -0.
+      const weights = fields[0];
+      for (const [i, { loss, selected }] of transfer.refills) {
+        const top = weights[i], bottom = weights[i + cells];
+        weights[i + cells] = bottom + 0.5 * loss * (top - bottom);
+        weights[i] = selected + (1 - loss) * top;
+        if (active.has(i)) {
+          active.add(i + cells);
+        }
+      }
+      continue;
+    }
     const { face, stride, exchange } = transfer;
     const { middle, donors } = predecessors(active, transfer, scalar);
     for (let j = scalar ? 0 : step + 1; j >= 0; j--) {
@@ -181,11 +203,16 @@ function sparse(steps, selectedCells, scalar) {
   return scalar ? fields[0] : fields;
 }
 
+export function scalarResponse(steps, selectedCells) {
+  return sparse(steps, selectedCells, true);
+}
+
 // Each address enters the frontier once. File it under each newly
 // reachable order as edges arrive, so the arithmetic can run in descending
 // order with just one temporary field. A zero weight never removes a bit.
-class Frontier {
-  constructor(orders) {
+export class Frontier {
+  constructor(orders, packed = false) {
+    this.packed = packed;
     this.masks = new Uint32Array(size);
     this.addresses = new Uint32Array(size);
     this.count = 0;
@@ -199,7 +226,8 @@ class Frontier {
     }
     this.masks[i] = old | mask;
     for (let bits = mask & ~old; bits; bits &= bits - 1) {
-      const j = 31 - Math.clz32(bits & -bits);
+      const bit = 31 - Math.clz32(bits & -bits);
+      const j = this.packed ? 2 * bit + (i < cells ? 0 : 1) : bit;
       const at = this.lengths[j]++;
       if (at === this.rows[j].length) {
         const row = new Uint32Array(2 * at);
@@ -218,6 +246,60 @@ class Frontier {
   }
 }
 
+export function predecessorsByOrder(active, middle, { face, stride, exchange }) {
+  for (let k = 0; k < active.count; k++) {
+    const i = active.addresses[k], mask = active.masks[i];
+    middle.add(i, mask);
+    if (i < cells && exchange[i] < 0) {
+      // With packed parity the bit for 2k upstairs already names
+      // order 2k+1 downstairs. Coming back shifts to bit k+1.
+      middle.add(i + cells, active.packed ? mask : mask << 1);
+    } else if (i >= cells && exchange[i - cells] > 0) {
+      middle.add(i - cells, mask << 1);
+    }
+  }
+  active.clear();
+  for (let k = 0; k < middle.count; k++) {
+    const i = middle.addresses[k], mask = middle.masks[i];
+    const before = i < stride ? 0 : face[i - stride];
+    if (retained(Math.max(0, -before), Math.max(0, face[i])) > 0) {
+      active.add(i, mask);
+    }
+    if (before > 0) {
+      active.add(i - stride, mask);
+    }
+    if (face[i] < 0) {
+      active.add(i + stride, mask);
+    }
+  }
+}
+
+export function evaluateOrders(active, middle, fields, temp, highest, { face, stride, exchange }) {
+  let vertical = 0, horizontalVisits = 0;
+  for (let j = highest; j >= 0; j--) {
+    const same = fields[j], below = fields[j - 1];
+    const via = middle.rows[j], donors = active.rows[j];
+    const n = middle.lengths[j], m = active.lengths[j];
+    vertical += n;
+    horizontalVisits += m;
+    // The middle includes every old bit. Only this address reads
+    // same[i], and lower orders have yet to change.
+    for (let k = 0; k < n; k++) {
+      const i = via[k];
+      temp[i] = equalize(i, exchange, same, below);
+      same[i] = 0;
+    }
+    for (let k = 0; k < m; k++) {
+      const i = donors[k];
+      same[i] = horizontal(i, face, stride, temp);
+    }
+    for (let k = 0; k < n; k++) {
+      temp[via[k]] = 0;
+    }
+  }
+  return { vertical, horizontal: horizontalVisits };
+}
+
 // The optional report gives final masks, coefficient visits and retained
 // scratch array bytes, excluding the outputs and copied history.
 function masked(steps, selectedCells, report) {
@@ -227,51 +309,11 @@ function masked(steps, selectedCells, report) {
     active.add(i, 1);
   }
   let vertical = 0, horizontalVisits = 0;
-  for (const [step, { face, stride, exchange }] of steps.entries()) {
-    for (let k = 0; k < active.count; k++) {
-      const i = active.addresses[k], mask = active.masks[i];
-      middle.add(i, mask);
-      if (i < cells && exchange[i] < 0) {
-        middle.add(i + cells, mask << 1);
-      } else if (i >= cells && exchange[i - cells] > 0) {
-        middle.add(i - cells, mask << 1);
-      }
-    }
-    active.clear();
-    for (let k = 0; k < middle.count; k++) {
-      const i = middle.addresses[k], mask = middle.masks[i];
-      const before = i < stride ? 0 : face[i - stride];
-      if (retained(Math.max(0, -before), Math.max(0, face[i])) > 0) {
-        active.add(i, mask);
-      }
-      if (before > 0) {
-        active.add(i - stride, mask);
-      }
-      if (face[i] < 0) {
-        active.add(i + stride, mask);
-      }
-    }
-    for (let j = step + 1; j >= 0; j--) {
-      const same = fields[j], below = fields[j - 1];
-      const via = middle.rows[j], donors = active.rows[j];
-      const n = middle.lengths[j], m = active.lengths[j];
-      vertical += n;
-      horizontalVisits += m;
-      // The middle includes every old bit. Only this address reads
-      // same[i], and lower orders have yet to change.
-      for (let k = 0; k < n; k++) {
-        const i = via[k];
-        temp[i] = equalize(i, exchange, same, below);
-        same[i] = 0;
-      }
-      for (let k = 0; k < m; k++) {
-        const i = donors[k];
-        same[i] = horizontal(i, face, stride, temp);
-      }
-      for (let k = 0; k < n; k++) {
-        temp[via[k]] = 0;
-      }
-    }
+  for (const [step, transfer] of steps.entries()) {
+    predecessorsByOrder(active, middle, transfer);
+    const counts = evaluateOrders(active, middle, fields, temp, step + 1, transfer);
+    vertical += counts.vertical;
+    horizontalVisits += counts.horizontal;
     middle.clear();
   }
   if (report) {
@@ -322,8 +364,8 @@ export function prepareSeries(transfers) {
   if (!Array.isArray(transfers) || transfers.length < 1 || transfers.length > 17) {
     throw new RangeError('Expected up to 16 sweeps and one final spill');
   }
-  const selectedCells = terminal(transfers.at(-1));
-  const steps = Array.from(transfers.slice(0, -1), sweep).reverse();
+  const selectedCells = checkedExits(transfers.at(-1));
+  const steps = Array.from(transfers.slice(0, -1), checkedSweep).reverse();
   function read(cells) {
     return {
       dense: () => dense(steps, cells),

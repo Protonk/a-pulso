@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { DX, NX } from '../../site/freeboard/fluid.js';
 import { crossings, fold } from '../addresses.js';
-import { exhaustive, masks, pack, range, unpack } from './fold.js';
+import { count, direct, emit, exhaustive, masks, pack, range, unpack } from './fold.js';
 
-const kernels = [exhaustive, range, masks];
+const kernels = [exhaustive, range, masks, direct];
 
 function compare(points, expected = crossings(points)) {
   const line = pack(points), original = line?.slice() ?? null;
@@ -55,6 +55,40 @@ Deno.test('nearest floats, return touches and neutral runs on every cut', () => 
   }
   const c = 32 * DX;
   check([-1, c, c, ...Array(65536).fill(c), NX * DX, c, c, -1]);
+});
+
+Deno.test('direct offsets include both endpoints of the grid and each neutral departure', () => {
+  const [left, a, right] = neighbours(96 * DX);
+  const [low, b, high] = neighbours(97 * DX);
+  // right and low are distinct strict samples in one interval. Only
+  // the later launch is the neighbour of the following neutral run.
+  const xs = [a, a, left, a, a, right, low, b, b, high, b, low, right, a, a, left, 10, 0];
+  const points = xs.map((x) => ({ x })), expected = crossings(points);
+  const line = pack(points), plan = count(line);
+  const offsets = new Uint32Array(NX);
+  for (const { face } of expected) {
+    offsets[face]++;
+  }
+  for (let i = 1; i < NX; i++) {
+    offsets[i] += offsets[i - 1];
+  }
+  assert.deepStrictEqual(plan.offsets, offsets);
+  assert.equal(plan.total, expected.length);
+  const records = emit(plan);
+  assert.deepStrictEqual(unpack(records), expected);
+  line.fill(a);
+  records.fill(-1);
+  assert.deepStrictEqual(unpack(emit(plan)), expected);
+  assert.deepStrictEqual(plan.offsets, offsets);
+});
+
+Deno.test('one crowded cut advances the final address of a later cut past 16 bits', () => {
+  const [left, , right] = neighbours(DX);
+  const xs = Array.from({ length: 65538 }, (_, i) => i % 2 ? left : right);
+  xs.push(NX * DX);
+  const points = xs.map((x) => ({ x })), plan = count(pack(points));
+  assert.equal(plan.offsets[1], 65538);
+  assert.deepStrictEqual(unpack(emit(plan)), crossings(points));
 });
 
 Deno.test('jumps across mask word boundaries and the unused final bit', () => {

@@ -24,7 +24,7 @@ function sample(run, count) {
   return elapsed;
 }
 
-function group(title, variants) {
+export function group(title, variants) {
   const rows = Object.entries(variants).map(([name, run]) => {
     sample(run, 2);
     let batch = 1;

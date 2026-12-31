@@ -139,6 +139,70 @@ let masks cuts line =
   done;
   finish out
 
+(* Rank 2*i lies above exactly i cuts. Rank 2*i+1 is on cut i.
+   A run on a cut can bridge the last strict launch before the run.
+   Every other crossed cut uses the immediately preceding launch. *)
+type plan = { ranks : bytes; starts : bytes }
+let rank ranks j = Bytes.get_uint16_ne ranks (2*j)
+let get starts i = Int32.to_int (Bytes.get_int32_ne starts (4*i))
+let set starts i x = Bytes.set_int32_ne starts (4*i) (Int32.of_int x)
+
+let spans ranks next visit =
+  let before = ref (-1) in
+  for j = 0 to Bytes.length ranks / 2 - 1 do
+    let b = next j in
+    let a = if j = 0 then b else rank ranks (j-1) in
+    if a <> b then begin
+      let direction = if a < b then 1 else -1 in
+      if a land 1 <> 0 && !before >= 0 && (rank ranks !before < a) = (a < b) then
+        visit (a/2) (a/2+1) !before j direction;
+      let first = (min a b + 1) / 2 and stop = max a b / 2 in
+      if first < stop then visit first stop (j-1) j direction;
+      before := j-1
+    end
+  done
+
+(* Reuse the differences for the final start addresses. The fixed
+   inputs have at most 191*512 crossings, well inside signed int32. *)
+let count cuts line =
+  let ranks = Bytes.create (2 * Array.length line) and starts = Bytes.make (4*(faces+1)) '\000' in
+  let save j =
+    let x = line.(j) in
+    let i = left cuts x in
+    let r = 2*i + Bool.to_int (i < faces && cuts.(i) = x) in
+    Bytes.set_uint16_ne ranks (2*j) r;
+    r
+  in
+  spans ranks save (fun first stop _ _ _ ->
+    set starts first (get starts first + 1);
+    set starts stop (get starts stop - 1));
+  let size = ref 0 and total = ref 0 in
+  for i = 0 to faces-1 do
+    size := !size + get starts i;
+    set starts i !total;
+    total := !total + !size
+  done;
+  set starts faces !total;
+  { ranks; starts }
+
+(* Allocate only the final records and a private cursor per cut.
+   Both the coordinate searches and the counts belong to the first pass. *)
+let emit { ranks; starts } =
+  let cursor = Bytes.copy starts and out = Bytes.create (stride * get starts faces) in
+  spans ranks (rank ranks) (fun first stop from dest direction ->
+    for i = first to stop-1 do
+      let address = get cursor i in
+      set cursor i (address+1);
+      let k = stride*address in
+      Bytes.set_int32_le out k (Int32.of_int (i+1));
+      Bytes.set_int32_le out (k+4) (Int32.of_int from);
+      Bytes.set_int32_le out (k+8) (Int32.of_int dest);
+      Bytes.set_int32_le out (k+12) (Int32.of_int direction)
+    done);
+  out
+
+let direct cuts line = emit (count cuts line)
+
 (* Like time.js, warm up each variant and rotate the starting kernel. *)
 let time kernels line =
   let sample kernel count =
@@ -166,13 +230,40 @@ let time kernels line =
     printf "\n%!"
   ) rows
 
+let time_sweep cuts line =
+  (* Only the isolated emission uses this prepared plan. The direct
+     measurement repeats count, allocation and emission on every call. *)
+  let plan = count cuts line in
+  let task name kernel input = name, (fun () -> ignore (Sys.opaque_identity (kernel input))) in
+  time [task "exhaustive" (exhaustive cuts) line;
+        task "range" (range cuts) line;
+        task "direct" (direct cuts) line;
+        task "count" (count cuts) line;
+        task "emit" emit plan] ()
+
+(* Compare buffer payloads as in placement.js. The range scatter uses
+   native integers for its offsets and doubles its initial 32 records. *)
+let buffers name events plan =
+  let output = events*stride and cursor = Bytes.length plan.starts in
+  let saved = Bytes.length plan.ranks + cursor in
+  let rec grow n = if n >= output then n else grow (2*n) in
+  let capacity = grow (32*stride) in
+  let scratch = capacity + (faces+1) * (Sys.word_size / 8) in
+  printf "%s   %d ordered events checked, output %d B, direct scratch %d B (plan %d, cursor %d), \
+          range scratch %d B plus discarded %d B\n%!"
+    name events output (saved+cursor) saved cursor scratch (capacity - 32*stride)
+
 let () =
   if Sys.int_size < 63 then invalid_arg "Use a 64-bit build";
-  let dir,timing = match Array.to_list Sys.argv with
-    | [_; "--time"; dir] | [_; dir; "--time"] -> dir,true
-    | [_; dir] when dir <> "--time" -> dir,false
-    | _ -> invalid_arg "Usage: native_fold.exe DIR [--time]"
+  let rec options dir sweep timing = function
+    | "--time" :: rest when not timing -> options dir sweep true rest
+    | "--sweep" :: rest when not sweep -> options dir true timing rest
+    | path :: rest when dir = None && not (String.starts_with ~prefix:"-" path) ->
+        options (Some path) sweep timing rest
+    | [] when Option.is_some dir -> Option.get dir,sweep,timing
+    | _ -> invalid_arg "Usage: native_fold.exe DIR [--sweep] [--time]"
   in
+  let dir,sweep,timing = options None false false (List.tl (Array.to_list Sys.argv)) in
   let read file = In_channel.with_open_bin (Filename.concat dir file) In_channel.input_all in
   let floats file length =
     let s = read file in
@@ -186,19 +277,36 @@ let () =
     if cuts.(i-1) >= cuts.(i) then failwith "Expected strictly increasing cuts"
   done;
   let kernels = ["exhaustive",exhaustive cuts; "range",range cuts; "masks",masks cuts] in
+  let standard = ["attached",513; "detached",513; "zigzag",513; "touch",64] in
+  let extra = if not sweep then [] else
+    List.map (fun k -> sprintf "span%d" k,513) [0;1;2;4;8;16;32;64;128;192;256;384] @
+    ["narrow",513; "neutral",513; "boundary512",513; "boundary513",513] in
   let lines = List.map (fun (name,length) ->
     let line = floats (name ^ ".x.f64") length in
     let expected = read (name ^ ".events.i32") in
-    List.iter (fun (label,kernel) ->
-      if Bytes.to_string (kernel line) <> expected then failwith (name ^ " differs for " ^ label)
-    ) kernels;
-    printf "%s   %d ordered events checked across all three kernels\n%!" name (String.length expected / stride);
+    let check label output =
+      if Bytes.to_string output <> expected then failwith (name ^ " differs for " ^ label)
+    in
+    List.iter (fun (label,kernel) -> check label (kernel line)) kernels;
+    let events = String.length expected / stride in
+    if sweep then begin
+      let plan = count cuts line in
+      if get plan.starts faces <> events then failwith (name ^ " count differs");
+      check "emit" (emit plan);
+      check "repeated emit" (emit plan);
+      check "direct" (direct cuts line);
+      buffers name events plan
+    end else
+      printf "%s   %d ordered events checked across all three kernels\n%!" name events;
     name,line
-  ) ["attached",513; "detached",513; "zigzag",513; "touch",64] in
+  ) (standard @ extra) in
   if timing then begin
-    print_endline "Median CPU time including event allocation and ordering, seven raw batches per row.";
+    if sweep then
+      print_endline "Median CPU time, seven raw batches. Count builds a plan, emit reuses it, direct does both."
+    else
+      print_endline "Median CPU time including event allocation and ordering, seven raw batches per row.";
     List.iter (fun (name,line) ->
       print_endline name;
-      time kernels line
+      if sweep then time_sweep cuts line else time kernels line
     ) lines
   end
