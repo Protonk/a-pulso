@@ -10,8 +10,9 @@ In **Waterworks** we start with an experiment. What can we change?
 What may the observer learn? Which two histories would make the
 instrument give the same reading when the answers differ?
 
-These are plans for three tanks outside ordinary play. Keep the
-ordinary pool as a control. The readings below are from local trials.
+[Run the first Excursion experiment](waterworks/) outside ordinary
+play. Keep the ordinary pool as a control. The readings below are
+from local trials.
 
 | Tank | What stays fixed? | How do we use it? |
 | --- | --- | --- |
@@ -151,6 +152,10 @@ requested time only for a run that reached it.
 
 ### Try tick 72
 
+From the repository root run `dune exec --root waterworks ./excursion.exe`.
+The [instructions](waterworks/) include how to save a release and
+replay it in a fresh process.
+
 Take the [moving hand and hoop trial at f21c336](https://github.com/Protonk/a-pulso/blob/f21c336b48d10dec609011a05501d0614ea4dd20/examples/freeboard/outlet.mjs)
 through 72 ticks at 120 Hz. At 0.60 s the highest water at the wall
 is still 63.64 mm below the ordinary rim. Detach both contacts.
@@ -168,8 +173,16 @@ the short side first. Run to 1.50 s, using `Infinity` for the sealed rim.
 
 We chose 1.620 m after seeing the sealed peaks. Between 240 and
 480 Hz the answer changes from just under half a millilitre to none.
-Repeat with the other sweep order. Check the first wet date against
-the sealed record and measure volume in the open run itself.
+The experiment checks the first wet date and all tied faces against
+the sealed record and measures volume in the open run itself.
+
+**What changes if we start a tick later?** At 120 Hz, launch the
+same five fields at tick 73. Keep the first sweep along the short
+side. Then repeat from 73, starting along the long side as ordinary
+play would on an odd tick. Both reach 1.620 m at exactly 0.85 s.
+The sealed peaks are 1.635221 and 1.636545 m respectively. A 1.636 m
+bell hears only the second run. Give the clock and the sweep order
+separate controls so that moving the date can leave the water alone.
 
 ### Which water went over?
 
@@ -678,11 +691,10 @@ coefficient to $7/128$ even though the mass budget still closes.
 ## One model, three tanks
 
 Use **native OCaml** for the Excursion and Motion experiments.
-Start a small Dune library with a public interface for preparing
-trials, defining instruments, varying inputs and checking results.
-Make a batch of experiments callable from another program. A command
-line driver can be one client. Keep the Impulse film in JavaScript
-and let it run independently of the native tools.
+The [first library](waterworks/) exposes [preparations and releases](waterworks/trial.mli)
+and [instruments and finite checks](waterworks/instrument.mli).
+The command line experiment is one client. Keep the Impulse film in
+JavaScript and let it run independently of the native tools.
 
 For the first version, have OCaml send a batch of trials to a local
 Deno process running [Freeboard's solver](site/freeboard/fluid.js).
@@ -958,9 +970,9 @@ In general, reaching the forced horizon leaves the global future open.
 
 ## What to build first
 
-1. **Excursion.** Reproduce tick 72 and the two bells from a saved
-   preparation without opening a browser. Check the first send and
-   the counterflow curtain. Close the dye budget at a corner. Predict
+1. **Excursion.** [Tick 72, the two bells and the first sends](waterworks/excursion.ml)
+   now run from a saved preparation. Check the counterflow curtain
+   next. Close the dye budget at a corner. Predict
    a selected spill's dye mass from earlier doses and check it forward.
 2. **Impulse.** Put the tick 84 edit in a playable film. Test seeking,
    removal and restoration in all four corners against sequential replay.

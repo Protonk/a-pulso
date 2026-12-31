@@ -5,9 +5,11 @@ gesture a player can feel. Waterworks begins with an experiment someone
 else can repeat. Give them the water at a particular instant. What else
 must they keep to answer the question?
 
-This is a design for three tanks that share Freeboard's two-layer model.
-The [experiment notebook](FREEBOARD-PLAN.md) records local trials and
-proposed calculations. The tanks are still to be built.
+Three tanks share Freeboard's two-layer model. [Run the first
+Excursion experiment](waterworks/) to save a release, search by ear
+and test the crossing against a real outlet. Impulse, Motion and
+the bottle remain plans. The [experiment notebook](FREEBOARD-PLAN.md)
+records preparations, measurements and proposed calculations.
 
 | Tank | What does the experimenter keep? | Where to work |
 | --- | --- | --- |
@@ -234,8 +236,9 @@ point and leave its final total unknown.
 
 ## What to build first
 
-1. **Excursion.** Reproduce the [two bells](FREEBOARD-PLAN.md#what-did-the-instrument-settle)
-   from a saved release. Then try the [interior curtain](FREEBOARD-PLAN.md#can-you-ring-the-inside-while-the-outside-stays-silent)
+1. **Excursion.** The [first experiment](waterworks/) reproduces the
+   [two bells](FREEBOARD-PLAN.md#what-did-the-instrument-settle) from
+   a saved release. Next try the [interior curtain](FREEBOARD-PLAN.md#can-you-ring-the-inside-while-the-outside-stays-silent)
    and trace the first spill. Balance the dye inventory through a
    corner. Run the two rows and the remote gate with and without dye.
 2. **Impulse.** Reproduce the tick 84 edit in the film. Verify all

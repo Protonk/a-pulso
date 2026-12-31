@@ -2,3 +2,4 @@
 __pycache__/
 .DS_Store
 /paper/onboarding/local/
+/waterworks/_build/

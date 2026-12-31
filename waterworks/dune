@@ -1,0 +1,21 @@
+(library
+ (name waterworks)
+ (modules instrument trial)
+ (libraries unix))
+
+(test
+ (name instrument_test)
+ (modules instrument_test)
+ (libraries waterworks))
+
+(test
+ (name trial_test)
+ (modules trial_test)
+ ; The worker also runs Freeboard sources outside this Dune project.
+ (deps (universe))
+ (libraries waterworks))
+
+(executable
+ (name excursion)
+ (modules excursion)
+ (libraries waterworks unix))
