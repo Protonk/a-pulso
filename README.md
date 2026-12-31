@@ -18,7 +18,7 @@ Can two strokes spill water if neither would do it alone? [Try it in the pool](h
 
 The [JavaScript toys](examples/freeboard/toys.md) let you repeat a stroke at a different time, read the current at one place or release a hoop into the moving water.
 
-[Closing the Freeboard gap](FREEBOARD-PLAN.md) asks how high the water will reach at the wall if we let go now.
+[Waterworks](FREEBOARD-PLAN.md) is a plan for three pools outside ordinary play. Let go, remove a push or change a rule. In each pool, add a measured drop of contrast dye and follow it to the rim.
 
 ## The library
 
