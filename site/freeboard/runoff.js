@@ -1,6 +1,6 @@
-import { landing } from '../motion.js';
-import { BASE, CREST, DROP, L, REST, RIM, W } from './dimensions.js';
-import { DT, DX, firstLane, G, isEndWall, lengthOf, NX, NY, outward, Pool } from './fluid.js';
+import { BASE, CREST, L, REST, RIM, W } from './dimensions.js';
+import { ACCEL, exitSpeed, flight, impact, lipTime } from './flight.js';
+import { DT, DX, firstLane, G, lengthOf, NX, NY, Pool } from './fluid.js';
 
 const { abs, min, max, sqrt, exp, floor, cos, sin } = Math;
 export const CELL = 0.1, MARGIN = 4, COLS = 180, ROWS = 130;
@@ -132,13 +132,11 @@ class Ground {
   }
 }
 
-// One packet per face and tick. The sloping coping supplies g * DROP
-// of specific energy, followed by free fall from its outer edge.
-export const ACCEL = G * DROP / RIM, flight = sqrt(2 * (CREST - DROP) / G);
+// One packet per face and tick.
 const longest = sqrt(2 * RIM / ACCEL) + flight;
 export const LANES = 2 * (NX + NY), PERIOD = (Math.ceil(longest / DT) + 2) * LANES;
 const bank = () => new Float64Array(PERIOD);
-export { lengthOf };
+export { ACCEL, flight, lengthOf };
 export class Runoff {
   constructor() {
     this.ground = new Ground();
@@ -172,8 +170,8 @@ export class Runoff {
     this.speed[k] = (old * this.speed[k] + volume * u) / total;
     this.cross[k] = (old * this.cross[k] + volume * v) / total;
     this.head[k] = (old * this.head[k] + volume * head) / total;
-    this.exit[k] = sqrt(this.speed[k] ** 2 + 2 * G * DROP);
-    this.lip[k] = 2 * RIM / (this.speed[k] + this.exit[k]);
+    this.exit[k] = exitSpeed(this.speed[k]);
+    this.lip[k] = lipTime(this.speed[k], this.exit[k]);
   }
   advance(tick, packets) {
     for (let i = this.count - 1; i >= 0; i--) {
@@ -181,13 +179,14 @@ export class Runoff {
       if (tick * DT - this.born[k] < this.lip[k] + flight) {
         continue;
       }
-      const side = this.side[face], sign = outward(side);
-      const u = this.exit[k], v = this.cross[k], volume = this.volume[k];
-      const along = landing(this.along[face], this.lip[k] + flight, v);
-      const out = sign * (RIM + flight * u);
-      const cell = isEndWall(side)
-        ? this.ground.deposit((side === 1 ? L : 0) + out, along, volume, sign * u, v)
-        : this.ground.deposit(along, (side === 2 ? W : 0) + out, volume, v, sign * u);
+      const { x, y, vx, vy } = impact(
+        this.side[face],
+        this.along[face],
+        this.cross[k],
+        this.exit[k],
+        this.lip[k],
+      );
+      const cell = this.ground.deposit(x, y, this.volume[k], vx, vy);
       packets?.arrive(k, cell, tick);
       this.volume[k] = 0;
       this.active[i] = this.active[--this.count];

@@ -15,6 +15,7 @@ export { decodeSpill, spill, spillSign, watchSpill } from './spill.js';
 export { paired } from './paired.js';
 export { matched } from './matched.js';
 export { exterior } from './exterior.js';
+export { flightAt, flightInventory, release } from './flight.js';
 
 export const strokes = Object.freeze({
   A: Object.freeze([5, 4, 1, 0.32]),

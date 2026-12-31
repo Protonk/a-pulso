@@ -37,6 +37,8 @@ jobs:
           node examples/freeboard/touch.mjs
           node examples/freeboard/paired.mjs
           node examples/freeboard/spill.mjs
+          node examples/freeboard/flight.mjs
+          node examples/freeboard/strip-contact.mjs
           node examples/freeboard/expiry.mjs
           node examples/freeboard/fifth.mjs
           node examples/freeboard/traces.mjs

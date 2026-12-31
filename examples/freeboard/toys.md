@@ -24,6 +24,31 @@ h.power(Math.PI / 3)
 h.close()
 ~~~
 
+## Two parcels over the same edge
+
+At the right wall, send out two litres twice. Reverse the velocity
+along the wall between departures. Give both departures the same date.
+
+~~~js
+const parcel = {time: 0.037, side: 1, along: 2.526, volume: 0.002, normal: 0.36}
+const pair = [0.42, -0.42].map(tangent => toys.release({...parcel, tangent}))
+const date = pair[0].arrival
+pair.map(p => toys.flightAt(p, date).y)
+toys.flightInventory(pair, date)
+~~~
+
+The tangential momenta sum to zero. The landings are about a metre
+apart. The ordinary outlet averages departures on one face in one
+tick and would send out a single packet. Both calculations use the
+same slope, launch speed and ballistic flight.
+
+Use metres, seconds, m³ and m/s. Sides 0–3 are far, right, near and
+left, with distance measured from the low-coordinate end. A reading
+before release is `null`. From landing onward the reading is the
+receipt at impact. The inventory includes the horizontal impulse of
+the coping. It stops accounting for momentum at delivery to the deck.
+[Replay the checks](flight.mjs).
+
 ## Putting it down
 
 There is one display. `toys.current` is its active handle or `null`.
