@@ -1,0 +1,21 @@
+attached   17 ordered events checked across all three kernels
+detached   12 ordered events checked across all three kernels
+zigzag   97792 ordered events checked across all three kernels
+touch   206 ordered events checked across all three kernels
+Median CPU time including event allocation and ordering, seven raw batches per row.
+attached
+exhaustive     88.500 us/line    256 iterations   CPU s 0.022701 0.022431 0.022492 0.022171 0.022656 0.022660 0.022686
+range           5.355 us/line   4096 iterations   CPU s 0.021801 0.021598 0.021934 0.022181 0.021950 0.022257 0.021695
+masks          13.300 us/line   2048 iterations   CPU s 0.027239 0.027411 0.027082 0.027418 0.027040 0.027470 0.027037
+detached
+exhaustive     87.254 us/line    256 iterations   CPU s 0.022771 0.022802 0.023402 0.022247 0.022337 0.022285 0.022119
+range           5.276 us/line   4096 iterations   CPU s 0.022119 0.021669 0.021944 0.021550 0.021210 0.021205 0.021609
+masks          13.316 us/line   2048 iterations   CPU s 0.027937 0.027983 0.027669 0.027271 0.026984 0.027130 0.026765
+zigzag
+exhaustive    557.984 us/line     64 iterations   CPU s 0.035872 0.035664 0.035635 0.036120 0.035711 0.035925 0.035371
+range         972.531 us/line     32 iterations   CPU s 0.031463 0.031121 0.031242 0.031002 0.031481 0.031072 0.030771
+masks        1177.125 us/line     32 iterations   CPU s 0.038034 0.037668 0.037380 0.037650 0.037608 0.038308 0.037871
+touch
+exhaustive     13.501 us/line   2048 iterations   CPU s 0.028013 0.027489 0.027650 0.027513 0.027431 0.027744 0.027906
+range           3.149 us/line   8192 iterations   CPU s 0.025532 0.025796 0.025461 0.026078 0.025810 0.025976 0.025684
+masks           4.319 us/line   8192 iterations   CPU s 0.035983 0.035382 0.035293 0.035601 0.035379 0.035725 0.034967

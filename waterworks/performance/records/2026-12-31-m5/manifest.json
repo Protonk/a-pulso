@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "endian": "little",
+  "nx": 192,
+  "ny": 96,
+  "dx": 0.052083333333333336,
+  "strides": [
+    192,
+    1,
+    192,
+    1,
+    1,
+    192,
+    1,
+    192,
+    192,
+    1,
+    1,
+    192,
+    192,
+    1,
+    1,
+    192
+  ],
+  "exits": [
+    {
+      "cell": 12479,
+      "depth": 1.462328366186102,
+      "lost": 8.31365629272455e-8,
+      "selected": 8.31365629272455e-8
+    },
+    {
+      "cell": 12671,
+      "depth": 1.468145094054836,
+      "lost": 5.439503942172004e-7,
+      "selected": 5.439503942172004e-7
+    },
+    {
+      "cell": 12863,
+      "depth": 1.4638976633142902,
+      "lost": 1.8006181459811077e-7,
+      "selected": 1.8006181459811077e-7
+    }
+  ],
+  "files": {
+    "cuts.f64": {
+      "bytes": 1528,
+      "elements": 191
+    },
+    "attached.x.f64": {
+      "bytes": 4104,
+      "elements": 513
+    },
+    "attached.events.i32": {
+      "bytes": 272,
+      "elements": 68
+    },
+    "detached.x.f64": {
+      "bytes": 4104,
+      "elements": 513
+    },
+    "detached.events.i32": {
+      "bytes": 192,
+      "elements": 48
+    },
+    "zigzag.x.f64": {
+      "bytes": 4104,
+      "elements": 513
+    },
+    "zigzag.events.i32": {
+      "bytes": 1564672,
+      "elements": 391168
+    },
+    "touch.x.f64": {
+      "bytes": 512,
+      "elements": 64
+    },
+    "touch.events.i32": {
+      "bytes": 3296,
+      "elements": 824
+    },
+    "00.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "00.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "01.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "01.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "02.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "02.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "03.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "03.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "04.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "04.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "05.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "05.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "06.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "06.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "07.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "07.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "08.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "08.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "09.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "09.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "10.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "10.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "11.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "11.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "12.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "12.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "13.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "13.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "14.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "14.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "15.face.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "15.exchange.f64": {
+      "bytes": 147456,
+      "elements": 18432
+    },
+    "terminal.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "response.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "support.u32": {
+      "bytes": 147456,
+      "elements": 36864
+    },
+    "00.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "01.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "02.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "03.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "04.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "05.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "06.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "07.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "08.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "09.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "10.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "11.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "12.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "13.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "14.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "15.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    },
+    "16.order.f64": {
+      "bytes": 294912,
+      "elements": 36864
+    }
+  }
+}

@@ -484,6 +484,9 @@ to cross the midpoint in [one step](../../waterworks/ORDERING.md).
 [Labels](Labels.lean) follows two [labelled pieces](../../waterworks/LABELS.md)
 through a second prescribed deformation. It distinguishes the
 exact stored input from a real input known only up to rounding.
+[Cube](Cube.lean) iterates those stretches from the exact tie.
+Its threshold theorem decides which orders of interaction must
+vanish in the [Boolean cube](../../waterworks/performance/CUBE.md).
 
 [Pushes](Pushes.lean) matches the work and first contact of two
 depth profiles. [Launch](Launch.lean) cancels the first discrete

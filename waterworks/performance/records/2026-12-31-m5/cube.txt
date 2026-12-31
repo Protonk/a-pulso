@@ -1,0 +1,28 @@
+
+8 decisions, 256 words. Amounts in units of 1/256.
+Minimum upper P for k M steps, k = 0..8, M first attains each
+  256 256 256 243 81 27 9 3 1
+Nonzero coefficients by order, starting at zero
+  ordered 1 0 0 7 35 49 28 8 1
+  mixed   1 8 0 0 0 0 0 0 0
+Full mask coefficient, ordered -330/256, mixed 0/256.
+Ordered P, table bytes, median CPU times and seven raw samples per row.
+direct        0 bytes     18.99 ns/query   2097152 queries, CPU s   0.039647 0.038849 0.039527 0.039820 0.041167 0.040116 0.039867
+prefix  build      0.054 us           65536 builds, CPU s   0.003937 0.003539 0.003522 0.003371 0.003322 0.003532 0.003454
+prefix      136 bytes     13.92 ns/query   2097152 queries, CPU s   0.030443 0.028686 0.029853 0.029195 0.029023 0.029401 0.028738
+full    build      2.232 us           4096 builds, CPU s   0.008978 0.008860 0.009121 0.009156 0.009203 0.009207 0.009141
+full       2056 bytes      1.64 ns/query   2097152 queries, CPU s   0.003367 0.003411 0.003447 0.003550 0.003369 0.003475 0.003603
+
+16 decisions, 65536 words. Amounts in units of 1/65536.
+Minimum upper P for k M steps, k = 0..16, M first attains each
+  65536 65536 65536 65536 65536 65536 59049 19683 6561 2187 729 243 81 27 9 3 1
+Nonzero coefficients by order, starting at zero
+  ordered 1 0 0 0 0 0 525 3249 6435 8191 7483 4368 1820 560 120 16 1
+  mixed   1 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Full mask coefficient, ordered 6526224/65536, mixed 0/65536.
+Ordered P, table bytes, median CPU times and seven raw samples per row.
+direct        0 bytes     76.24 ns/query   2097152 queries, CPU s   0.163407 0.161353 0.159974 0.159897 0.158653 0.156834 0.154012
+prefix  build      0.724 us           4096 builds, CPU s   0.003030 0.002763 0.002887 0.002899 0.002966 0.003042 0.003017
+prefix     2056 bytes     24.37 ns/query   2097152 queries, CPU s   0.052361 0.049654 0.052852 0.051385 0.050425 0.051101 0.049662
+full    build    563.938 us           16 builds, CPU s   0.009197 0.008773 0.008735 0.009023 0.008997 0.009072 0.009486
+full     524296 bytes      1.92 ns/query   2097152 queries, CPU s   0.003972 0.003823 0.004080 0.004007 0.004026 0.004235 0.004040

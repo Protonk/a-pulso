@@ -483,8 +483,18 @@ water step, contact worker, observers and whole run separately.
 
 The [reference calculations](waterworks/addresses.js) still do
 the full searches. [Test them](waterworks/addresses_test.js) with
-`deno test waterworks/addresses_test.js`. The counts below describe
-the work available to investigate. No speed gain has been measured.
+`deno test waterworks/addresses_test.js`. The [performance folder](waterworks/performance/)
+holds the first measurements and reproducible binary fixtures.
+Range search wins on the transported lines and loses to a full
+scan on the zigzag. Sparse spill queries repay the cost of copying
+one capture when asking about all three outlets separately.
+
+The [stretch cube](waterworks/performance/CUBE.md) supplies a
+different exact exclusion. After sixteen decisions, every
+interaction of orders one through five vanishes. The sixth and
+sixteenth both survive. The [spill polynomial](waterworks/performance/SPILL.md)
+uses another variable. It terminates after twelve changes of half
+on the recorded release, even though sixteen are possible on a control.
 
 1. **Start with the fold.** Pin the 191 vertical cuts to their
    integer face numbers. At tick 180 the 513 surface samples in

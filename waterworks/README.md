@@ -146,6 +146,11 @@ cd waterworks
 dune exec ./contest.exe -- --layers 8 --subdivisions 4 --near-dose
 ```
 
+The [performance experiments](performance/) keep the full fold,
+the passive response of every release address and all histories
+of a two-cell stretch. Compare the CPU measurements or export the
+same inputs and expected outputs for another backend.
+
 ## Listen to a release
 
 **How high can we set the rim and still hear a spill?** Take the water
