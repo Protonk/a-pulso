@@ -6,8 +6,8 @@ on:
     paths:
       - 'site/**'
       - 'examples/freeboard/**'
-      - 'waterworks/record_test.js'
-      - 'waterworks/impulse_test.js'
+      - 'waterworks/**'
+      - 'deno.json'
       - 'paper/A-PULSO.pdf'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -22,20 +22,41 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check every hand at both ends of the suit
-        run: node examples/freeboard/ace.mjs
-      - name: Check when the returning wave spills
-        run: node examples/freeboard/check.mjs
-      - name: Check the two-layer motion and replay the release
-        run: node examples/freeboard/layers.mjs
-      - name: Check the Impulse recording, edits and backward seeks
-        run: node --test waterworks/record_test.js waterworks/impulse_test.js
-      - name: Reproduce the station experiments and their controls
+          fetch-depth: 0
+      - name: Select checks for this push
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
+          # Dispatch, a new branch or a missing base gets the full check.
+          changed() {
+            if git rev-parse --verify --quiet "$BEFORE^{commit}" >/dev/null &&
+               git diff --quiet "$BEFORE" HEAD -- "$@" .github/workflows/pages.yml; then
+              echo false
+            else
+              echo true
+            fi
+          }
+          echo "solve=$(changed site examples/freeboard waterworks deno.json)" >> "$GITHUB_OUTPUT"
+          echo "publish=$(changed site paper/A-PULSO.pdf)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the pool and the fourteenth card
+        run: |
+          node examples/freeboard/ace.mjs
+          node examples/freeboard/check.mjs
+      - name: Exercise the live solver and both edited histories
+        if: steps.changes.outputs.solve == 'true'
+        run: |
+          node --test waterworks/record_test.js waterworks/impulse_test.js
+          node examples/freeboard/layers.mjs
           node examples/freeboard/station.mjs
           node examples/freeboard/exterior.mjs
           node examples/freeboard/touch.mjs
@@ -66,16 +87,26 @@ jobs:
           node examples/freeboard/arrival.mjs
           node examples/freeboard/crossing.mjs
           node examples/freeboard/stress.mjs
+      - uses: denoland/setup-deno@v2
+        if: steps.changes.outputs.solve == 'true'
+        with:
+          deno-version: v2.x
+      - name: Compare the headless experiments
+        if: steps.changes.outputs.solve == 'true'
+        run: deno test --cached-only waterworks
       - name: Include the paper from the same revision
+        if: steps.changes.outputs.publish == 'true'
         run: |
           mkdir site/paper
           cp paper/A-PULSO.pdf site/paper/
       - uses: actions/upload-pages-artifact@v5
+        if: steps.changes.outputs.publish == 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     permissions:
       pages: write
       id-token: write
