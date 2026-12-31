@@ -1,0 +1,228 @@
+// A selected send reads the upper half. Count changes of half on the
+// way there. Horizontal travel has degree zero, and every equalization
+// supplies at most one factor of z. All fractions belong to fixed water.
+import { DX, NX, NY } from '../../site/freeboard/fluid.js';
+
+const cells = NX * NY, size = 2 * cells;
+
+// Subtract the larger departure first. When it is at least 1/2 the
+// first subtraction is exact, even for a donor on the spending limit.
+function retained(left, right) {
+  return (1 - Math.max(left, right)) - Math.min(left, right);
+}
+
+function sweep({ face, exchange, stride, exits }) {
+  if (
+    exits !== undefined || (stride !== 1 && stride !== NX) ||
+    !(face instanceof Float64Array && face.length === size) ||
+    !(exchange instanceof Float64Array && exchange.length === cells)
+  ) {
+    throw new TypeError('Expected a captured sweep before the first spill');
+  }
+  for (let i = 0; i < size; i++) {
+    const boundary = stride === 1 ? (i + 1) % NX === 0 : i % cells + stride >= cells;
+    const left = i < stride ? 0 : Math.max(0, -face[i - stride]);
+    if (
+      !(Math.abs(face[i]) <= 1 && retained(left, Math.max(0, face[i])) >= 0) ||
+      (boundary && face[i] !== 0)
+    ) {
+      throw new RangeError('Invalid horizontal transfer at address ' + i);
+    }
+  }
+  if (!exchange.every((e) => Math.abs(e) <= 0.5)) {
+    throw new RangeError('Invalid equalization');
+  }
+  return { stride, face: face.slice(), exchange: exchange.slice() };
+}
+
+function terminal({ exits, face, stride, exchange }) {
+  if (
+    !Array.isArray(exits) || !exits.length ||
+    face !== undefined || stride !== undefined || exchange !== undefined
+  ) {
+    throw new TypeError('Expected a single final spill');
+  }
+  const selectedCells = new Map(), seen = new Set();
+  for (const { cell, depth, lost, selected } of exits) {
+    const half = depth * (DX * DX) / 2;
+    const rim = cell < NX || cell >= cells - NX || cell % NX === 0 || (cell + 1) % NX === 0;
+    if (
+      !Number.isInteger(cell) || cell < 0 || cell >= cells || !rim || seen.has(cell) ||
+      !Number.isFinite(depth) || !Number.isFinite(lost) || !Number.isFinite(selected) ||
+      !(0 < lost && lost <= half && 0 <= selected && selected <= lost)
+    ) {
+      throw new RangeError('Invalid or repeated outlet at cell ' + cell);
+    }
+    seen.add(cell);
+    if (selected > 0) {
+      selectedCells.set(cell, selected / half);
+    }
+  }
+  return selectedCells;
+}
+
+function initial(selectedCells, degree) {
+  const fields = Array.from({ length: degree + 1 }, () => new Float64Array(size));
+  for (const [i, weight] of selectedCells) {
+    fields[0][i] = weight;
+  }
+  return fields;
+}
+
+// Read the coefficient one order below only when switching halves.
+function equalize(i, exchange, same, below) {
+  const upper = i < cells;
+  const fraction = upper ? Math.max(0, exchange[i]) : Math.max(0, -exchange[i - cells]);
+  const other = upper ? i + cells : i - cells;
+  return (1 - fraction) * same[i] + fraction * (below ? below[other] : 0);
+}
+
+function horizontal(i, face, stride, temp) {
+  const left = i < stride ? 0 : Math.max(0, -face[i - stride]);
+  const right = Math.max(0, face[i]);
+  let value = retained(left, right) * temp[i];
+  if (left) {
+    value += left * temp[i - stride];
+  }
+  if (right) {
+    value += right * temp[i + stride];
+  }
+  return value;
+}
+
+function dense(steps, selectedCells) {
+  const fields = initial(selectedCells, steps.length), temp = new Float64Array(size);
+  for (const [step, { face, stride, exchange }] of steps.entries()) {
+    // Descend so order j-1 still holds its value before this sweep.
+    for (let j = step + 1; j >= 0; j--) {
+      const same = fields[j], below = fields[j - 1];
+      for (let i = 0; i < size; i++) {
+        temp[i] = equalize(i, exchange, same, below);
+      }
+      for (let i = 0; i < size; i++) {
+        same[i] = horizontal(i, face, stride, temp);
+      }
+    }
+  }
+  return fields;
+}
+
+// Follow incoming edges, first in the equalization, then in the sweep.
+// In the scalar calculation a fully spent donor can still leave a
+// subtraction residual in source.js. Keep that dependency too.
+function predecessors(active, { face, stride, exchange }, scalar) {
+  const middle = new Set(active);
+  for (const i of active) {
+    if (i < cells && exchange[i] < 0) {
+      middle.add(i + cells);
+    } else if (i >= cells && exchange[i - cells] > 0) {
+      middle.add(i - cells);
+    }
+  }
+  const donors = new Set();
+  for (const i of middle) {
+    const before = i < stride ? 0 : face[i - stride];
+    if (scalar || retained(Math.max(0, -before), Math.max(0, face[i])) > 0) {
+      donors.add(i);
+    }
+    if (before > 0) {
+      donors.add(i - stride);
+    }
+    if (face[i] < 0) {
+      donors.add(i + stride);
+    }
+  }
+  return { middle, donors };
+}
+
+// Match source.reverse one donor at a time. The smaller face index
+// contributes first, and both faces read the same provisional field.
+function scalarEqualize(i, exchange, weights) {
+  if (i < cells) {
+    return weights[i] + Math.max(0, exchange[i]) * (weights[i + cells] - weights[i]);
+  }
+  return weights[i] + Math.min(0, exchange[i - cells]) * (weights[i] - weights[i - cells]);
+}
+
+function scalarHorizontal(i, face, stride, temp) {
+  let value = temp[i];
+  if (i >= stride && face[i - stride] < 0) {
+    value += face[i - stride] * (temp[i] - temp[i - stride]);
+  }
+  if (face[i] > 0) {
+    value += face[i] * (temp[i + stride] - temp[i]);
+  }
+  return value;
+}
+
+function sparse(steps, selectedCells, scalar) {
+  const fields = initial(selectedCells, scalar ? 0 : steps.length), temp = new Float64Array(size);
+  let active = new Set(selectedCells.keys());
+  for (const [step, transfer] of steps.entries()) {
+    const { face, stride, exchange } = transfer;
+    const { middle, donors } = predecessors(active, transfer, scalar);
+    for (let j = scalar ? 0 : step + 1; j >= 0; j--) {
+      const same = fields[j], below = fields[j - 1];
+      for (const i of middle) {
+        temp[i] = scalar ? scalarEqualize(i, exchange, same) : equalize(i, exchange, same, below);
+      }
+      for (const i of active) {
+        same[i] = 0;
+      }
+      for (const i of donors) {
+        same[i] = scalar ? scalarHorizontal(i, face, stride, temp) : horizontal(i, face, stride, temp);
+      }
+      for (const i of middle) {
+        temp[i] = 0;
+      }
+    }
+    active = donors;
+  }
+  return scalar ? fields[0] : fields;
+}
+
+// Independent full-grid reachability. Bit j means a positive path with
+// j switches, even if the product of its fractions underflows.
+function support(steps, selectedCells) {
+  const bits = new Uint32Array(size), temp = new Uint32Array(size);
+  for (const i of selectedCells.keys()) {
+    bits[i] = 1;
+  }
+  for (const { face, stride, exchange } of steps) {
+    for (let i = 0; i < cells; i++) {
+      const top = bits[i], bottom = bits[i + cells];
+      temp[i] = top | (exchange[i] > 0 ? bottom << 1 : 0);
+      temp[i + cells] = bottom | (exchange[i] < 0 ? top << 1 : 0);
+    }
+    for (let i = 0; i < size; i++) {
+      const a = i < stride ? 0 : Math.max(0, -face[i - stride]);
+      const b = Math.max(0, face[i]);
+      const stays = a >= 0.5 ? b < 1 - a : a < 1 - b;
+      bits[i] = stays ? temp[i] : 0;
+    }
+    for (let i = 0; i < size; i++) {
+      if (face[i] > 0) {
+        bits[i] |= temp[i + stride];
+      } else if (face[i] < 0) {
+        bits[i + stride] |= temp[i];
+      }
+    }
+  }
+  return bits;
+}
+
+// Validate and copy one history outside the timed calls. Each series
+// returns fields[order][address]. Upper addresses precede lower ones.
+export function prepareSeries(transfers) {
+  if (!Array.isArray(transfers) || transfers.length < 1 || transfers.length > 17) {
+    throw new RangeError('Expected up to 16 sweeps and one final spill');
+  }
+  const selectedCells = terminal(transfers.at(-1));
+  const steps = Array.from(transfers.slice(0, -1), sweep).reverse();
+  return {
+    dense: () => dense(steps, selectedCells),
+    sparse: () => sparse(steps, selectedCells, false),
+    reverse: () => sparse(steps, selectedCells, true),
+    support: () => support(steps, selectedCells),
+  };
+}
