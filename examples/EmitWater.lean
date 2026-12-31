@@ -5,6 +5,7 @@ import Water.Travel
 import Water.Collision
 import Water.StripDepth
 import Water.StripContact
+import Water.Wall
 
 /-! Run with `lake env lean --run examples/EmitWater.lean` to compare the
 checked-in modules with the formulas. Pass --write to regenerate them.
@@ -84,6 +85,9 @@ def stationText : String :=
     emit "stripCoupling" "g, h, k, b"
       (StripDepth.coupling (call "sqrt") ⟨"g"⟩ ⟨"h"⟩ ⟨"k"⟩ ⟨"b"⟩),
     emit "stripDecay" "r, j" (StripDepth.resistance ⟨"r"⟩ ⟨"j"⟩),
+    emit "wallLevel" "c, incoming, q" (Wall.level ⟨"c"⟩ ⟨"incoming"⟩ ⟨"q"⟩),
+    emit "wallReturn" "incoming, q" (Wall.reflected ⟨"incoming"⟩ ⟨"q"⟩),
+    emit "outfall" "g, head" (Wall.outfall (call "sqrt") ⟨"g"⟩ ⟨"head"⟩),
     emit "kickWork" "h, u, change" (StripContact.kickWork ⟨"h"⟩ ⟨"u"⟩ ⟨"change"⟩),
     emit "modeSlip" "lever, omega, u" (StripContact.slip ⟨"lever"⟩ ⟨"omega"⟩ ⟨"u"⟩),
     emit "modeResponse" "inertia, lever, gain"

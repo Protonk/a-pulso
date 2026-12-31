@@ -4153,3 +4153,18 @@ Each check prints the statement including its hypotheses. -/
 #check Water.StripSpeed.feedback_bound
 #check Water.StripSpeed.retained_error
 #check Water.StripSpeed.elevation_error
+
+-- §2.11. How much leaves now?
+#check Water.Wall.characteristic
+#check Water.Wall.arrival_eq
+#check Water.Wall.trace_iff
+#check Water.Wall.solve
+#check Water.Wall.compare
+#check Water.Wall.residual
+#check Water.Wall.reflection_bound
+#check Water.Wall.passive
+#check Water.Wall.wall_solve
+#check Water.Wall.opening
+#check Water.Wall.overestimate
+#check Water.Wall.power_balance
+#check Water.Wall.volume_balance

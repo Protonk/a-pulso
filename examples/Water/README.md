@@ -26,6 +26,22 @@ date. The generated expressions cover depth weights, coupling, decay
 and contact arithmetic. The eigenvector calculation, rounding checks
 and the search for a first encounter with a level live outside Lean.
 
+## One open end
+
+Read [Water.Wall](Wall.lean) with `import Freeboard`. For a finite
+list of depth modes, `characteristic` and `arrival_eq` carry
+$P=Q+c\eta$ up to the right wall along a regular segment. Once
+$P$ arrives, the wall sees `level c P q` and sends `reflected P q`
+back. With a continuous nondecreasing outlet law `f`, `solve` gives
+a unique $q=f((P-q)/c)$. The absolute residual of a trial discharge
+bounds its error at fixed $P$ by `residual`.
+
+For the free outlet see `wall_solve`, `opening` and `overestimate`.
+The latter compares answers with **the same incoming value**.
+`power_balance` and `volume_balance` integrate local rates at a fixed
+time. All require the stated regularity where appropriate. Obtaining
+the entire incoming history from a launch is a separate problem.
+
 ## Start from the red bead
 
 Use [`import Freeboard`](../Freeboard.lean) for the pool proofs.

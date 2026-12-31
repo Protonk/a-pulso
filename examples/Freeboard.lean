@@ -20,6 +20,7 @@ import Water.Sweep
 import Water.Touch
 import Water.Transit
 import Water.Travel
+import Water.Wall
 
 /-! The Freeboard column, station, faces and experiments in §2.
 
@@ -32,6 +33,8 @@ For a list of interventions `Freeboard.play` returns the two velocities.
 For the sealed strip use `Water.Strip.flow` and `Water.Strip.flow_add`.
 `Water.StripContact.kick_work` and `Water.StripContact.flow_path` use this
 same state. This linear experiment has no numerical sweeps or weir.
+For the strip with an outlet, `Water.Wall` treats a regular incoming
+characteristic and the scalar equation at the discharging end.
 
 These are exact real identities for parts of the update. Spill volumes,
 hoop motion and the paths of the two stroke tips are pool measurements. -/
