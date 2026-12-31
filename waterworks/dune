@@ -122,3 +122,13 @@
 (rule
  (alias runtest)
  (action (run %{exe:labels.exe})))
+
+(executable
+ (name contest)
+ (modules contest)
+ (libraries waterworks unix))
+
+(rule
+ (alias runtest)
+ (deps (universe))
+ (action (run %{exe:contest.exe} --ticks 91)))
