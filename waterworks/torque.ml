@@ -30,6 +30,34 @@ module Make (S : Scalar) = struct
     (((a + b) - (speed * (k - h))) / two)
   let tangent_flux q h k l r =
     ((q / two) * (if positive q then (l / h) else (r / k)))
+  let normal_flux g speed h k m n left right =
+    ((((left + right) + ((g / two) * ((h * h) + (k * k)))) - (speed * (n - m))) / two)
+  let transport value ratio incoming outgoing =
+    (value + (ratio * (incoming - outgoing)))
+  let stripe_row m outgoing incoming =
+    ((m - outgoing) + incoming)
+  let stripe_reading even odd count =
+    ((even - odd) / count)
+  let stripe_crossed total cut =
+    (total - (two * cut))
+  let stripe_flux d l r =
+    (((l + r) + (d * (l - r))) / two)
+  let stripe_rates a l r =
+    ((l - r),
+     ((two + one) * ((two * a) - (l + r))))
+  let stripe_slope l r =
+    ((r - l) / (two + two))
+  let mode_average sin k l r =
+    (((sin (k * r)) - (sin (k * l))) / (k * (r - l)))
+  let readout pi b q e7 e9 =
+    ((((two * q) * (one + (b * b))) * (e9 - e7)) / pi)
+  let blend k m s =
+    (m + (k * s))
+  let clock rate dt h =
+    ((rate * dt) / (h * h))
+  let amplitudes pi root m s =
+    (((pi / two) * (m + ((root / (two + two)) * (s - ((root - one) * m))))),
+     ((((two + one) * pi) / two) * ((root / (two + two)) * (s - ((root - one) * m)))))
   let twist a b c d =
     ((a + b) - (c + d))
   let power l r a b =

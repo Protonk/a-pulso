@@ -99,6 +99,25 @@ For either wall check, use `node waterworks/refine.js 3 wall` or
 The [Lean proofs and formula checks](../examples/Water/README.md#how-much-did-the-four-faces-turn-the-water)
 tie the standalone OCaml calculation and JavaScript experiments together.
 
+## Which differences survive a wait?
+
+Start with two tests whose answers we can calculate independently.
+Run them from the repository root with just OCaml and Dune.
+
+```sh
+cd waterworks
+dune exec ./stripes.exe
+dune exec ./depth.exe
+```
+
+In [Stripes](STRIPES.md) compare three preparations at 2.50 and
+7.50 seconds. All three read zero. Try an earlier date, then follow
+the sign of R as the donor grid resolves more of each stripe.
+In [Depth](DEPTH.md) start with zero current in every quarter of
+a column. Wait 0.25 seconds and ask which way the hoop would feel
+the water moving. Compare keeping eight slabs with refitting from
+the two half averages just once.
+
 ## Listen to a release
 
 **How high can we set the rim and still hear a spill?** Take the water

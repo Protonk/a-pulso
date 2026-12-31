@@ -22,9 +22,8 @@ records preparations, measurements and proposed calculations.
 At every cut ask **what can still respond to the water?** Try the
 same question about the hand, the hoop and a gate that can see dye.
 
-Next, [test what a square should remember](#what-should-a-square-remember).
-Start with two experiments we can solve by hand, one across the
-water and one through its depth. Then [compare pools](#how-should-we-compare-pools)
+Try [two tests of what a square should remember](waterworks/README.md#which-differences-survive-a-wait),
+one across the water and one through its depth. Then [compare pools](#how-should-we-compare-pools)
 on the same questions as we resolve more of the motion.
 
 ## One instant, three futures
@@ -238,8 +237,8 @@ We added R. It has the same three totals as P. At $5/3$ s even the
 of the choice of what to remember. A recording for a particular
 question can be cheaper than water that can take another push.
 
-Build this comparison first. Prove the balance in Lean and run the
-exact counts and numerical alternatives from OCaml. Keep the
+The [balance proof](examples/Water/Stripes.lean) and the
+[OCaml counts and numerical trials](waterworks/stripes.ml) use
 [shared arithmetic](examples/Water/README.md#reuse-the-formulas).
 Compare the ordinary JavaScript fluxes on the same rows. Keep the
 periodic boundary in the experiment. The player has walls.
@@ -268,8 +267,8 @@ column is $0.1(1+b^2)(e^{-81T}-e^{-49T})/\pi$ m/s.
 | Keep eight or sixteen layers | −0.006355 m/s |
 | Evolve eight layers and refit from the two half averages after each wait | −0.000834 m/s |
 
-These are local checks of the strip mixer and refit at `a645de0`.
-Repeat with the current reversed. Keep the contact weights fixed
+The [column experiment](waterworks/DEPTH.md) repeats the calculation
+with the current reversed. Keep the contact weights fixed
 for both sensing and pushing. As a separate experiment give the
 contact a smooth weight $(\pi/2)\cos z$. Its two half averages
 agree with the hoop weights. It reads zero throughout the exact

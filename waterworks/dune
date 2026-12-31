@@ -1,6 +1,6 @@
 (library
  (name waterworks)
- (modules instrument trial bottle torque)
+ (modules instrument trial bottle torque stripe column)
  (libraries unix))
 
 (test
@@ -16,6 +16,30 @@
 (rule
  (alias runtest)
  (action (run %{exe:mirror.exe})))
+
+(executable
+ (name stripes)
+ (modules stripes)
+ (libraries waterworks))
+
+(test
+ (name stripe_test)
+ (modules stripe_test)
+ (libraries waterworks))
+
+(executable
+ (name depth)
+ (modules depth)
+ (libraries waterworks))
+
+(test
+ (name column_test)
+ (modules column_test)
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (action (progn (run %{exe:stripes.exe}) (run %{exe:depth.exe}))))
 
 (test
  (name instrument_test)

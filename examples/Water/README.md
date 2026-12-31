@@ -455,6 +455,21 @@ cut carries opposite signed transverse impulses per unit time.
 The angular moment represented at cell centres can change while
 the total angular moment stays fixed.
 
+## Which details can we discard?
+
+[Stripes](Stripes.lean) proves the periodic transfer balance and the
+alternating projection of the mean and slope rates. In the
+[eight-row experiment](../../waterworks/STRIPES.md) two preparations
+can agree on the parcel totals chosen for three readings and still
+require opposite answers at a fourth. The sign difference persists
+at tick 33.
+
+[DepthProbe](DepthProbe.lean) proves that two modes hidden from all
+four quarter averages give a nonzero contact velocity after damping.
+A smooth contact with the same two half weights remains silent.
+The [column trial](../../waterworks/DEPTH.md) independently advances
+the slab averages and measures the effect of refitting them.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs

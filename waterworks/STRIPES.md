@@ -4,8 +4,18 @@ Give a solver the whole flow once. Ask for the mean current in each
 row after the water has travelled half a cell. Then change the time
 of the reading without giving the solver the flow again.
 
-This is a proposed Waterworks experiment. The numbers below come
-from calculation. The Lean proofs and OCaml runs are still to do.
+Run the [OCaml experiment](stripes.ml) from the repository root.
+
+~~~sh
+cd waterworks
+dune exec ./stripes.exe
+dune exec ./stripe_test.exe
+~~~
+
+The [proofs](../examples/Water/Stripes.lean) cover the periodic
+balance, the alternating projection, the signed counts and the
+limits on prediction. The [numerical trials](stripe.ml) advance
+all the rows and check them against independent calculations.
 The [four-cell experiment](TURN.md) uses mirrors and measures a
 momentum transfer at release. Here a periodic flow lets us check
 later readings exactly.
@@ -169,24 +179,41 @@ $1+2F(0.97)$ and $1-2F(0.97)$. Since $F(0.97)>1/2$, the sign
 test still works. A half-strip count gives the exact readings in
 the table. For the magnitude at tick 33 we need more of the bump.
 
-## First check to build
+## Does seeing every stripe suffice?
 
-Prove the row balance and signed counts in Lean. In OCaml keep
-the exact cuts as fractions and compare the two records of three
-totals against a translation of all eighteen half-strips. With
-one, three and nine uniform subdivisions per row, first check
-which inputs become distinguishable. Then measure how much the
-chosen update loses. Keep the reading times and the original
-eight scoring rows fixed.
+Keep the [ordinary tangent donor](torque.ml) on the periodic rows.
+Both halves move together. The depth and normal velocity are
+constant, so each face transports the upstream velocity on that
+same water. The experiment uses the player's arithmetic with a
+periodic seam and no damping. At 180 Hz the two fractional
+deadlines land on ticks 200 and 300. Always read back on the
+original eight rows.
 
-Start with the [ordinary donor arithmetic](torque.ml) on the
-periodic rows. Test the emitted formulas against Lean as we do for
-the [mirror](TURN.md#repeat-the-checks). Choose a stable clock
-that hits every deadline, for example a suitable multiple of 180 Hz.
-Save a separate run on the original stripe clock. Give
-[the observer](instrument.mli) just the chosen readings and ask for
-the sign at another time. Keep an explicit pair of conflicting
-preparations whenever one exists.
+| Cells per row | P at $10/9$ s | Q at $10/9$ s | P at $5/3$ s | R at $5/3$ s |
+| ---: | ---: | ---: | ---: | ---: |
+| Translation | +0.013889 | +0.069444 | +0.041667 | −0.013889 |
+| 1 | +0.044504 | +0.044504 | +0.035628 | +0.035628 |
+| 3 | +0.043255 | +0.043255 | +0.028460 | +0.018898 |
+| 9 | +0.032092 | +0.047023 | +0.020111 | +0.010390 |
+| 27 | +0.028354 | +0.053546 | +0.023767 | +0.003174 |
+| 81 | +0.022094 | +0.061160 | +0.030871 | −0.003300 |
+
+One and three cells cannot distinguish P from Q at preparation.
+Nine cells locate every signed strip, yet the update predicts the
+wrong direction for R. Even 27 cells miss the sign. The signs at
+27 and 81 persist at 360 and 720 Hz. To integrate part of a strip
+these tests use $F(t)=1/(1+\exp(1/t-1/(1-t)))$ for $0<t<1$.
+The exact table of half-strip counts requires only symmetry and
+the unit area.
+
+The [tests](stripe_test.ml) move all eighteen half-strips through
+two circuits independently. Between the cuts of a compressed record
+the reading is unavailable. The [finite observer](instrument.mli)
+returns a table or two conflicting preparations for each question.
+For the slope experiment compare a fourth-order Runge–Kutta step
+on the rows with the alternating solution above, at 20 and 40 Hz.
+Run the [emitter check](TURN.md#repeat-the-checks) to compare the
+committed arithmetic to Lean.
 
 This test separates information needed for a scheduled reading
 from information needed to supply a flux at every step. A first-exit
