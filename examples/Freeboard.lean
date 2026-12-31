@@ -21,6 +21,8 @@ import Water.Touch
 import Water.Transit
 import Water.Travel
 import Water.Wall
+import Water.WallCutoff
+import Water.WallVolume
 
 /-! The Freeboard column, station, faces and experiments in §2.
 
@@ -35,6 +37,8 @@ For the sealed strip use `Water.Strip.flow` and `Water.Strip.flow_add`.
 same state. This linear experiment has no numerical sweeps or weir.
 For the strip with an outlet, `Water.Wall` treats a regular incoming
 characteristic and the scalar equation at the discharging end.
+`Water.WallCutoff` compares the limiting responses of two formulas.
+`Water.WallVolume` counts the release across reflected paths.
 
 These are exact real identities for parts of the update. Spill volumes,
 hoop motion and the paths of the two stroke tips are pool measurements. -/

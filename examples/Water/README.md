@@ -42,6 +42,20 @@ The latter compares answers with **the same incoming value**.
 time. All require the stated regularity where appropriate. Obtaining
 the entire incoming history from a launch is a separate problem.
 
+[Water.WallCutoff](WallCutoff.lean) takes limits of the response
+formulas. Compare `full_high` and `cutoff_high`, then `full_low`
+and `cutoff_low`. The derivation of the transforms and their
+inversion are by hand.
+
+[Water.WallVolume](WallVolume.lean) treats a reconstruction from
+dated releases. Given the distance derivative rule for the propagation
+coefficients and a primitive of the discharge, `transport_deriv`
+derives the moving average in the surface drop. Given a continuous
+drop and the primitive's distance derivative, `volume` adds the
+reflected paths and recovers the released volume. These results
+apply to exact arithmetic. They leave the coefficient construction,
+time approximation and floating-point calculations to be checked.
+
 ## Start from the red bead
 
 Use [`import Freeboard`](../Freeboard.lean) for the pool proofs.

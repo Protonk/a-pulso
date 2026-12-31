@@ -4168,3 +4168,17 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Wall.overestimate
 #check Water.Wall.power_balance
 #check Water.Wall.volume_balance
+
+-- §2.12. What did every finite list miss?
+#check Water.WallCutoff.scaled_D_high
+#check Water.WallCutoff.full_high
+#check Water.WallCutoff.cutoff_high
+#check Water.WallCutoff.cutoff_bound
+#check Water.WallCutoff.full_low
+#check Water.WallCutoff.cutoff_low
+
+-- The positive measure and its estimates are by hand.
+-- §2.14. Count the water twice
+#check Water.WallVolume.transport_deriv
+#check Water.WallVolume.pair_volume
+#check Water.WallVolume.volume
