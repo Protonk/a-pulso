@@ -2,7 +2,8 @@
 // All moments are rates of ∫(x my − y mx) dA about the centre, m⁵/s².
 import { DT, DX, G, NX, NY, Pool } from '../site/freeboard/fluid.js';
 import { waveSpeed } from '../site/motion.js';
-import { covariance, FittedPool, JointPool } from './joint.js';
+import { CornerPool, covariance, FittedPool, JointPool } from './joint.js';
+import { edge as edgeMoment } from './torque.js';
 
 const profiles = ['slip', 'shear', 'pressure', 'normal'];
 const dt = DT / (4 * (NX / 192));
@@ -38,8 +39,8 @@ export function seed(pool, profile = 'slip') {
 const x = (k) => (k % NX + 0.5 - NX / 2) * DX;
 const y = (k) => (Math.floor(k / NX) + 0.5 - NY / 2) * DX;
 
-function moments({ h, mx, my, sx, sy }) {
-  let pressure = 0, normal = 0, reflection = 0, strip = 0;
+export function moments({ h, mx, my, sx, sy }) {
+  let pressure = 0, normal = 0, reflection = 0;
   function edge(k, alongX, sign) {
     const arm = alongX ? y(k) : -x(k);
     const m = alongX ? mx[k] : my[k], s = alongX ? sx[k] : sy[k];
@@ -53,29 +54,29 @@ function moments({ h, mx, my, sx, sy }) {
     // The mirror carries no tangent stress. Summing the internal face
     // averages in x minus y leaves just half of two opposing strips.
     // A corner belongs to both sums and cancels.
-    const c = covariance(h[k], mx[k], my[k], sx[k], sy[k]).mean;
-    strip += alongX ? -c : c;
+    return covariance(h[k], mx[k], my[k], sx[k], sy[k]).mean;
   }
+  let left = 0, right = 0, top = 0, bottom = 0;
   for (let k = 0; k < NX * NY; k += NX) {
-    edge(k, true, -1);
-    edge(k + NX - 1, true, 1);
+    left += edge(k, true, -1);
+    right += edge(k + NX - 1, true, 1);
   }
   for (let k = 0; k < NX; k++) {
-    edge(k, false, -1);
-    edge(k + NX * (NY - 1), false, 1);
+    top += edge(k, false, -1);
+    bottom += edge(k + NX * (NY - 1), false, 1);
   }
   return {
     pressure,
     normal,
     reflection,
     wall: pressure + normal + reflection,
-    covariance: DX ** 2 * strip / 2,
+    covariance: DX ** 2 * edgeMoment(left, right, top, bottom),
   };
 }
 
 // Reconstruct the two signed half-column donors from the accepted water
 // fluxes. Each internal normal impulse pair has zero net moment.
-function carried({ h, mx, my, sx, sy }, record) {
+export function carried({ h, mx, my, sx, sy }, record) {
   function face({ mass, contrast }, k, stride, m, s) {
     const upper = mass[k] + contrast[k], lower = mass[k] - contrast[k];
     const a = upper > 0 ? k : k + stride, b = lower > 0 ? k : k + stride;
@@ -119,12 +120,13 @@ export function wall(profile = 'slip') {
     });
     return DX ** 2 / dt * sum;
   }
-  const joint = rate(JointPool), fitted = rate(FittedPool);
+  const joint = rate(JointPool), fitted = rate(FittedPool), corner = rate(CornerPool);
   const error = Math.max(
     Math.abs(joint - terms.wall - donor),
     Math.abs(fitted - terms.wall - donor - terms.covariance),
+    Math.abs(corner - terms.wall - donor),
   );
-  return { profile, dx: DX, dt, ...terms, donor, joint, fitted, error, edgeShearRate };
+  return { profile, dx: DX, dt, ...terms, donor, joint, fitted, corner, error, edgeShearRate };
 }
 
 export function compareWalls() {

@@ -2,7 +2,7 @@
 // prescribed transfers with the water obtained by releasing that flow.
 import { DT, DX, NX, NY, Pool } from '../site/freeboard/fluid.js';
 import { L, W } from '../site/freeboard/dimensions.js';
-import { FittedPool, JointPool, JointSlabs } from './joint.js';
+import { CornerPool, FittedPool, JointPool, JointSlabs } from './joint.js';
 import { jointTransport } from './joint_dye.js';
 import { transport } from './dye.js';
 import { reconstruct } from './reconstruct.js';
@@ -90,7 +90,8 @@ export function rotation(
 ) {
   if (
     !Number.isFinite(degrees) || !Number.isInteger(hz / 4) || hz < 1 / DT ||
-    ![Pool, JointPool, JointSlabs, FittedPool].includes(Water) || !['donor', 'linear'].includes(method)
+    ![Pool, JointPool, JointSlabs, FittedPool, CornerPool].includes(Water) ||
+    !['donor', 'linear'].includes(method)
   ) {
     throw new RangeError('Choose an angle, water, tracer and clock with an integral quarter second');
   }

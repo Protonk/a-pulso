@@ -3,6 +3,7 @@
 // between half-columns. No tracer enters this calculation.
 import { DX, G, NX, NY, Pool } from '../site/freeboard/fluid.js';
 import { Slabs } from '../site/freeboard/stress.js';
+import { corner } from './torque.js';
 import { exchange, massFlux, middle, normalFlux, shearFace, tangentFlux, waveSpeed } from '../site/motion.js';
 
 const size = NX * NY;
@@ -20,6 +21,18 @@ export function covariance(h, mx, my, sx, sy) {
     mean: (plus.mean - minus.mean) / 4 - (mx * my + sx * sy) / h,
     contrast: (plus.contrast - minus.contrast) / 4 - (mx * sy + my * sx) / h,
   };
+}
+
+// Store the vertex at the bottom right of cell k. The right and
+// bottom boundaries start at zero and are never written. Supply
+// zero explicitly at top and left when reading a face.
+function share(values, vertices) {
+  for (let j = 0; j < NY - 1; j++) {
+    for (let i = 0; i < NX - 1; i++) {
+      const k = j * NX + i;
+      vertices[k] = corner(values[k], values[k + 1], values[k + NX], values[k + NX + 1]);
+    }
+  }
 }
 
 // Positive faces use the ordinary pressure, shear and donor rules.
@@ -63,7 +76,11 @@ function collect(pool, alongX, face) {
       let carried = upper + lower, split = upper - lower;
       // Same symmetric correction in x and y. Across a mirror the
       // normal velocity reverses so the two covariances cancel.
-      if (pool.product && !wall) {
+      if (pool.vertices && !wall) {
+        const { mean, contrast } = pool.vertices;
+        carried += middle(line ? mean[k - lineStride] : 0, mean[k]);
+        split += middle(line ? contrast[k - lineStride] : 0, contrast[k]);
+      } else if (pool.product && !wall) {
         carried += middle(pool.product.mean[k], pool.product.mean[next]);
         split += middle(pool.product.contrast[k], pool.product.contrast[next]);
       }
@@ -160,6 +177,10 @@ export class JointPool extends Pool {
           this.product.mean[k] = c.mean;
           this.product.contrast[k] = c.contrast;
         }
+        if (this.vertices) {
+          share(this.product.mean, this.vertices.mean);
+          share(this.product.contrast, this.vertices.contrast);
+        }
       }
       const speed = collect(this, true, record.x) + collect(this, false, record.y);
       const dt = Math.min(remaining, 0.76 * DX / speed);
@@ -194,4 +215,10 @@ export class JointSlabs extends JointPool {
 
 export class FittedPool extends JointPool {
   product = { mean: field(), contrast: field() };
+}
+
+// Only the within-half covariance uses the shared vertex rule.
+// Keep the same donor, pressure, water budget and layer exchange.
+export class CornerPool extends FittedPool {
+  vertices = { mean: field(), contrast: field() };
 }

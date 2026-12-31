@@ -3,7 +3,7 @@
 // between visits, keeping the path, reserve clock and motor commands fixed.
 import { DT, Hand, Pool } from '../site/freeboard/fluid.js';
 import { makeHoop } from '../site/freeboard/hoop.js';
-import { FittedPool, JointPool } from './joint.js';
+import { CornerPool, FittedPool, JointPool } from './joint.js';
 
 export function contactClock(Model, { subdivisions = 1, ticks = 180 } = {}) {
   if (
@@ -75,7 +75,7 @@ export function contactClock(Model, { subdivisions = 1, ticks = 180 } = {}) {
 
 if (import.meta.main) {
   for (const subdivisions of [1, 2, 4, 8]) {
-    for (const Model of [Pool, JointPool, FittedPool]) {
+    for (const Model of [Pool, JointPool, FittedPool, CornerPool]) {
       const { summary } = contactClock(Model, { subdivisions });
       console.log(JSON.stringify(summary));
     }

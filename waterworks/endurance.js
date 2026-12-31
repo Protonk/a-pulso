@@ -4,7 +4,7 @@
 // respond to their own water, sharing the same commands across solvers.
 import { Hand, Pool } from '../site/freeboard/fluid.js';
 import { makeHoop } from '../site/freeboard/hoop.js';
-import { FittedPool, JointPool } from './joint.js';
+import { CornerPool, FittedPool, JointPool } from './joint.js';
 
 const seconds = 4;
 
@@ -107,7 +107,7 @@ export function endurance(Model, contactHz = 120, waterHz = contactHz) {
 if (import.meta.main) {
   // Refine the water clock first, then the contact clock alone.
   for (const [contactHz, waterHz] of [[120, 120], [120, 480], [240, 480]]) {
-    for (const Model of [Pool, JointPool, FittedPool]) {
+    for (const Model of [Pool, JointPool, FittedPool, CornerPool]) {
       console.log(JSON.stringify(endurance(Model, contactHz, waterHz)));
     }
   }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { Pool } from '../site/freeboard/fluid.js';
-import { FittedPool, JointPool, JointSlabs } from './joint.js';
+import { CornerPool, FittedPool, JointPool, JointSlabs } from './joint.js';
 import { rotation } from './rotation.js';
 
 const near = (x, y, tolerance = 1e-12) => assert.ok(Math.abs(x - y) < tolerance, `${x} vs ${y}`);
@@ -58,6 +58,9 @@ Deno.test('the inward force agrees with the selected vertical profile at every t
     near(mixed.contrast, normal * contrast);
     near(fitted.mean, mean);
     near(fitted.contrast, contrast);
+    const corner = first(CornerPool);
+    near(corner.mean, mean);
+    near(corner.contrast, contrast);
   }
 });
 

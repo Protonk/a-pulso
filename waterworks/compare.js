@@ -3,10 +3,11 @@
 import { NX, NY, Pool } from '../site/freeboard/fluid.js';
 import { deformation } from './deformation.js';
 import { moving } from './experiment.js';
-import { FittedPool, JointPool, JointSlabs } from './joint.js';
+import { CornerPool, FittedPool, JointPool, JointSlabs } from './joint.js';
 import { rotation } from './rotation.js';
 import { witness } from './witness.js';
 import { compareWalls } from './wall.js';
+import { compareAdjustment } from './adjustment.js';
 
 const scale = NX / 192;
 const disks = {
@@ -47,10 +48,12 @@ function report(name, result) {
 export function compare(name) {
   if (name === 'wall') {
     compareWalls();
+  } else if (name === 'adjustment') {
+    compareAdjustment();
   } else if (name === 'rotation') {
     const hz = 240 * scale;
     for (const prescribed of [true, false]) {
-      const waters = prescribed ? [Pool, JointPool] : [Pool, JointPool, JointSlabs, FittedPool];
+      const waters = prescribed ? [Pool, JointPool] : [Pool, JointPool, JointSlabs, FittedPool, CornerPool];
       for (const Water of waters) {
         for (const degrees of [0, 22.5, 45]) {
           const trial = rotation(degrees, { Water, prescribed, hz });
@@ -63,7 +66,7 @@ export function compare(name) {
       report(name, { method, turn, returned });
     }
   } else if (name === 'hoop') {
-    for (const Water of [Pool, JointPool, FittedPool]) {
+    for (const Water of [Pool, JointPool, FittedPool, CornerPool]) {
       for (const detach of [false, true]) {
         for (const method of Water === Pool && !detach ? ['donor', 'linear'] : ['linear']) {
           const { checks } = hoopTrial({ Water, detach, method });
@@ -97,7 +100,7 @@ export function compare(name) {
       }
     }
   } else {
-    throw new Error('Choose wall, rotation, fold, hoop, cut, corner, overlap or paths');
+    throw new Error('Choose wall, adjustment, rotation, fold, hoop, cut, corner, overlap or paths');
   }
 }
 
