@@ -72,7 +72,9 @@ using just the initial state and the prescribed force, start with
 operation twice. In §1.28.9 each row may choose its own point of the
 short restart. In §1.42.5 each row may choose its own date between $t$
 and $T$ when we bound the error in replacing the late gain by the overlap.
-The last example returns to one common date to recover the factor $1/2$.
+Move just one nonzero entry of the signed list to a sufficiently late
+date and the total changes. The last example returns to one common
+date to recover the factor $1/2$.
 
 | Import just this module | Start with this result |
 | --- | --- |

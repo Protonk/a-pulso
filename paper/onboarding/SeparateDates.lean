@@ -3,10 +3,11 @@ import APulso.CutOverlapRate
 
 /-! Choose a date at each row in §§1.28.9 and 1.42.5.
 Both applications use the same operation on a summable envelope.
-Only the final example uses the common middle date in (146). -/
+The last two examples test the common middle date in (146). -/
 
 open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
-open Toromi.Lifetime APulso APulso.CutFlow APulso.TerminalRows Set
+open Toromi.Lifetime APulso APulso.CutFlow APulso.TerminalRows Set Filter
+open scoped Topology
 
 variable {s T t r : ℝ}
 
@@ -28,6 +29,17 @@ example (h : Run u g s T) (hr : r ∈ Ico s T) (ht : t ∈ Icc r T)
       |gain u (date p).val T p - rowOverlap u r (date p).val T p|
     Summable error ∧ (∑' p, error p) ≤ (∑' p, lossSpeed u g s r T p) * (T-t) :=
   (workOverlap_uniform h hr ht).select date
+
+-- Move just one row from t to y. Its new reading tends to zero.
+-- If the old one was nonzero, the total changes for every sufficiently late y.
+example (h : Run u g s T) (ht : t ∈ Ico s T) (p : Lattice) (hp : outWork u t T p ≠ 0) :
+    ∀ᶠ y in 𝓝[<] T, t < y ∧
+      (∑' q, Function.update (outWork u t T) p (outWork u y T p) q) ≠ TerminalMass.gap u g s T := by
+  have total : HasSum (outWork u t T) (TerminalMass.gap u g s T) := rows h ht
+  filter_upwards [Ioo_mem_nhdsLT ht.2, (row_late h p).eventually_ne hp.symm] with y hy ne
+  refine ⟨hy.1, ?_⟩
+  rw [(total.update p (outWork u y T p)).tsum_eq, ne_eq, add_eq_right, sub_eq_zero]
+  exact ne
 
 -- A single t < T restores V(t) = D + 2A(t). The endpoint t = T
 -- would set the work on the empty interval to zero even if D > 0.

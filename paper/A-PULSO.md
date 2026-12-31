@@ -13895,7 +13895,7 @@ $$
 On the real interval of elapsed times $0\le x\le T$ apply
 the iteration of §1.20.12 with weight $e^{\sqrt x|k|}$
 on row $k$. The initial term costs at most $e^{1/4}A_k$
-since $y-y^2\le1/4$.
+since $z-z^2\le1/4$ for $z=\sqrt x|k|$.
 
 At the integration point $0\le y\le x$ split the weight
 $e^{\sqrt y|k|}$ between the two inputs by the triangle
@@ -13908,25 +13908,40 @@ Indeed $\sqrt x-\sqrt y\le\sqrt h$. After integration the
 factor including the derivative is at most
 $\sqrt e\min(x|k|,2/|k|)\le\eta$ for $k\ne0$.
 
-Thus §1.20.13 with initial envelope $e^{1/4}A_k$ bounds
-the weighted iterates by a sequence of sum at most
-$2e^{1/4}m_0$. It also bounds the unweighted iterates and
-the given motion. The unweighted comparison of §1.20.15
-identifies the row limits. At $x=T$ this gives the desired
-estimate with $s=\sqrt T$ and $A=2e^{1/4}m_0$.
+Apply §1.20.13 with initial envelope $e^{1/4}A_k$.
+One summable list $M_k$ bounds the weighted iterates for
+every $x$, with $\sum_k M_k\le 2e^{1/4}m_0$. It also bounds
+the unweighted iterates and the given motion since $M_k\ge A_k$.
+Compare them **without** weights as in §1.20.15.
+Take the supremum over $x,k$ of the norm of the difference
+between an iterate and the motion. Each step multiplies
+this error by at most $2\eta\sum_k M_k\le1/2$.
+At each fixed $x,k$ pass the weighted bound to the limit.
 
 **Which sum did we need?** Put $b_k(x)=e^{\sqrt x|k|}|u_k(t-T+x)|$.
-On $0\le x\le T$ we have bounded both sides of
+We have proved
 $$
-             \sup_x\sum_k b_k(x)\le\sum_k\sup_x b_k(x).
+ \sup_{0\le x\le T}\sum_k b_k(x)
+ \le\sum_k\sup_{0\le x\le T} b_k(x)\le 2e^{1/4}m_0.
 $$
-For §1.28.6 a finite bound on the left suffices. We could
-take it from Biswas, Jolly, Martinez and Titi (§4.4).
-The common envelope above gives the explicit bound on the right.
+For §1.28.6 we need only the sum at $x=T$, with $s=\sqrt T$.
+A finite bound on the left suffices. We could take one from
+Biswas, Jolly, Martinez and Titi (§4.4). The middle sum lets
+**each row** choose a different date.
 
-Consequently the circular state of §1.28.1 has no positive
-length of unforced history ending there. Section 1.28.5
-supplied a smooth forced history.
+Does this freedom cost anything? On $[0,1]$ try the continuous rows
+$$
+ c_j(x)=\frac{\min(2^{j+1}x,1)-\min(2^j x,1)}{j+1},
+ \qquad j=0,1,\ldots
+$$
+From $j=N$ on, the sum is at most $1/(N+1)$ by telescoping
+the nonnegative numerators. Even the tails are uniformly small.
+Yet $c_j(2^{-j-1})=1/(2j+2)$. The separate maxima have
+infinite sum. This is a test of the inequality alone.
+
+Return to the coast. Its endpoint bound excludes the circular
+state of §1.28.1 by §1.28.8. No positive length of unforced
+history can end there. Section 1.28.5 supplied a smooth forced history.
 
 #### 1.28.10. What survives truncation?
 
@@ -13985,7 +14000,19 @@ Here is a smaller question. Suppose only finitely many
 rows are occupied at that date and a pair is active.
 If all nonlinear outputs vanish, can their first
 derivatives vanish at every **empty** key?
-For a separate argument with an extra input see §4.3.
+
+To rule that out, look for an empty $k$ at which
+just two **ordered** terms survive, $X$ and $-X$, at
+different product rates $\rho$ and $\sigma$. Since all
+nonlinear outputs vanish, (24) with $m=1$ gives
+$$
+        u_k=u'_k=0,\qquad u''_k=B'_k=(\sigma-\rho)X\ne0 .
+$$
+Every other term contributes zero to this derivative,
+even if it becomes active immediately afterwards. The two
+orders of one pair would have the same rate. Where can we
+find two different ones? In §4.3 we use the classification
+of Kishimoto and Yoneda to supply such a key.
 
 
 ### 1.29. Can a product return without its inputs?
@@ -20218,6 +20245,23 @@ first minimum. Sum and use $\sum_p\ell_p(t)=D+A(t)$.
 We changed no velocity. We have no instruction
 for matching a particular arrival with a departure.
 
+**What did the two minima remove?** Write $\Omega_p(r,t)$
+for their sum at row $p$ and put $\Omega_r(t)=\sum_p\Omega_p(r,t)$.
+For $a=d_p(r)$ and $b=d_p(t)$ we have
+$$
+          |a-b|=|a|+|b|-2\Omega_p(r,t).
+$$
+For opposite signs both minima vanish. For like signs
+$\Omega_p(r,t)$ is the shorter length. Put $V(t)=\sum_p|d_p(t)|$.
+Thus $V(T)=0$ and $V(t)=D+2A(t)$ for $t<T$. We get
+$$
+ \sum_p|W_p(r,t)|=V(r)+V(t)-2\Omega_r(t),\qquad
+ \Delta_r(t)=V(t)-\Omega_r(t).
+$$
+The second equality adds the lines of (146). It also follows
+by replacing each $2[z]_+$ in $2\Delta_r(t)$ by $|z|+z$.
+The signed terms cancel at each row.
+
 #### 1.42.4. Which total reaches the end?
 
 Put $e_p=|u_p|^2$, $\lambda_p=|p|^2$ and
@@ -20242,8 +20286,11 @@ $$
 $$
 The first contribution alone tends to $D$.
 Every single row contributes a vanishing amount.
-For a second way to get this limit from the sum
-of absolute values see Brezis and Lieb in §4.5.
+We can also use the absolute sum of §1.42.3. Each
+$\Omega_p(r,t)$ goes to zero under the summable bound
+$|d_p(r)|$. Thus $\Omega_r(t)\to0$, while
+$V(t)=D+2A(t)\to D$. This gives (147) again. For the
+general splitting argument see Brezis and Lieb in §4.5.
 
 Try the limit in the **other** place. Keep $t$
 fixed and send $b\uparrow T$ in $\Delta_t(b)$.
@@ -20257,6 +20304,11 @@ $$
 Passing the limit through this sum is equivalent
 to $D=0$. Passing it through any **finite** sum
 was free all along.
+
+There is a third operation worth trying. Set the middle
+date equal to $T$. Since $W_p(T,T)=0$, the extra score
+$\Delta_r(T)$ is zero. Formula (147) concerns the limit
+from below. It gives the value at $T$ only when $D=0$.
 
 #### 1.42.5. How fast can an old loss change?
 
@@ -20292,7 +20344,33 @@ Use the shells in §1.13.7. In particular the first
 overlap in (146) is at most $(T-t)\sum_p c_p(r)$.
 Its summand is exactly $[L(T)-L(t)]_+$ with $x=r$,
 as one sees by subtracting the two signed works.
-We have obtained a rate at a **fixed** start.
+
+**Can both overlaps be estimated together?** Fix $x=r$
+and write $L_p(y)=[-W_p(r,y)]_+$. Take $r\le y\le T$.
+For the sum $\Omega_p(r,y)$ of both minima from §1.42.3,
+$$
+       h_p(y)-\Omega_p(r,y)=L_p(y)-L_p(T).
+$$
+Indeed put $a=d_p(r)$ and $b=d_p(y)$. The right side is
+$[a-b]_+-[a]_+$. If $b\ge0$ this removes $\min([a]_+,b)$.
+If $b<0$ it adds $-b-\min([-a]_+,-b)$.
+
+As in §1.28.9 let each row choose its own date. For $r\le t\le T$,
+$$
+ \sum_p\sup_{t\le y\le T}|h_p(y)-\Omega_p(r,y)|
+ \le (T-t)\sum_p c_p(r).
+$$
+Here the **start** $r$ stays fixed. We may even discard rows
+after choosing their dates.
+
+**Can we move the dates freely in the signed total of (146)?**
+Start at a common $t<T$. If $d_p(t)\ne0$ for some row $p$,
+move just its date to $y$ between $t$ and $T$. The new sum is
+$$
+                 D-d_p(t)+d_p(y).
+$$
+Since $d_p(y)\to0$, every sufficiently late choice changes
+the total. Even if $D=0$, one nonzero row suffices.
 
 #### 1.42.6. Four tests at one row
 
@@ -20404,13 +20482,14 @@ $$
  \end{aligned}}                                                \tag{151}
 $$
 All limits here are from below. In fact, put $\tau=T-t$.
-In §1.42.7 take $b=T$ and sum $\delta_p-U$. The loss
-bound gives
+In §1.42.3 we found $\Delta_r(t)=V(t)-\Omega_r(t)$.
+Since $(V(t)+D)/2=D+A(t)$, §1.42.5 gives
 $$
  \left|\Delta_r(t)-\frac{V(t)+D}{2}\right|
- \le \tau\sum_p c_p(r)
+ =|A(t)-\Omega_r(t)|\le \tau\sum_p c_p(r).
 $$
-since $\sum_p U=D+A(t)=(V(t)+D)/2$. By (150) the
+We get the same bound by summing $\delta_p-U$ in
+§1.42.7 at $b=T$, since $\sum_p U=D+A(t)$. By (150) the
 same comparison for $P_r(t,T)$ costs at most $K_r\tau$.
 If $D>0$ all three readings tend to $D$. If $D=0$,
 divide by $\sqrt\tau$. The last two readings now agree
@@ -21565,18 +21644,24 @@ interval, [their Theorem 1.4](https://arxiv.org/pdf/2110.08039v1#page=6)
 proves stationarity for Euler and classifies the fields.
 [Theorem 5.1](https://arxiv.org/pdf/2110.08039v1#page=22)
 gives heat evolution at positive viscosity and zero rotation.
-In [Case A at (5.8)](https://arxiv.org/pdf/2110.08039v1#page=25)
-they already use unequal heat rates to exclude a higher
-power of the vorticity over the interval.
+The two products of §1.28.10 already cancel in their
+[proof of Lemma 3.3](https://arxiv.org/pdf/2110.08039v1#page=13)
+at the first step along a dilated edge. In
+[Case A at (5.8)](https://arxiv.org/pdf/2110.08039v1#page=25)
+they use unequal heat rates to exclude a higher power of
+the vorticity over the interval.
 
 At a **single** date of unforced motion suppose the support
 is finite, all nonlinear outputs vanish and a pair is active.
 Holding the field fixed gives an Euler solution. Apply
-Theorem 1.4 to it, then restore viscosity. Some empty key
-has $u_k=u'_k=0$ and $u''_k=B'_k\ne0$ at that date. Its
-velocity starts quadratically. Whether such a date can be
-interior remains open here. See the separate argument in
-[An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/finite-silence.md).
+Theorem 1.4 to it. The support is planar and the normal
+velocity is a polynomial of degree $d\ge2$ in the scalar
+vorticity. Take an edge $p,q$ of the vorticity polygon.
+At the empty $k=dp+q$ let $X$ be the term transported by $p$.
+Restore viscosity. We get
+$u_k=u'_k=0$ and $u''_k=B'_k=(d-1)|p-q|^2X\ne0$.
+Whether such a date can be interior remains open here. See
+[An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/53452f015733b7d3a7086bdd81aff6a1f4704bd1/docs/finite-silence.md).
 The descent of §1.26.8 works even with infinite support.
 
 ### 4.4. Averages, trees and planes
@@ -21704,33 +21789,32 @@ for a limitation.
 
 **A score on each half.** Compare [Brezis and Lieb, Theorem 1,
 Remark (ii)](https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf#page=3)
-at exponent one. The list $W(r,t)$ tends row by row to
-$W(r,T)$. Subtracting this limit leaves $d(t)$ with
-$\|d(t)\|_{\ell^1}=V(t)$. Their splitting gives
+at exponent one, with counting measure. For any sequence
+$t\uparrow T$ the list $W(r,t)$ tends row by row to $W(r,T)$.
+The difference is $d(t)$ with norm $V(t)\to D$, so the lists
+are bounded in $\ell^1$. Their theorem gives
 $$
  \|W(r,t)\|_{\ell^1}=\|W(r,T)\|_{\ell^1}+V(t)+o(1).
 $$
-Indeed $|W_p(r,t)|-|d_p(t)|$ is bounded in absolute value
-by the summable $|W_p(r,T)|$. Use $2[z]_+=|z|+z$.
-The signed terms cancel in $2\Delta_r(t)$, leaving
-$2V(t)+o(1)$. This proves (147) once we know $V(t)\to D$.
+Indeed the absolute value of $|W_p(r,t)|-|d_p(t)|$ is bounded
+by the summable $|W_p(r,T)|$. Use $2[z]_+=|z|+z$. The signed
+terms cancel in $2\Delta_r(t)$, leaving $2V(t)+o(1)$. This
+proves (147) once we know $V(t)\to D$.
 
-What exactly did the $o(1)$ discard? Let $\Omega$ be the
-sum of the two overlaps subtracted in (146). At each row,
-$|a|+|b|-|a-b|$ counts twice the smaller length for like
-signs and zero for opposite signs. Put $a=d_p(r)$,
-$b=d_p(t)$. The error in the displayed splitting is exactly
-$-2\Omega$. Thus $\Delta_r(t)=V(t)-\Omega$.
-Since $V(t)=D+2A(t)$, the estimate needed in §1.42.8 is
+**What did the $o(1)$ discard?** By §1.42.3 the error is
+$-2\Omega_r(t)$, minus twice the sum of the overlaps in (146).
+For §1.42.8 we need
 $$
- \Delta_r(t)-(V(t)+D)/2=A(t)-\Omega=O_r(T-t).
+ \Delta_r(t)-(V(t)+D)/2=A(t)-\Omega_r(t)=O_r(T-t).
 $$
-This is the change from $T$ back to $t$ in the sum of the
-old losses $[-W_p(r,\cdot)]_+$. Section 1.42.5 bounds it.
-Even exact splitting would give no such rate. Try just
-two numbers with $d(r)=0$ and $d(t)=(T-t)^{1/4}(1,-1)$
-near $T$. Then $\Omega=D=0$ and $A(t)=(T-t)^{1/4}$.
-The losses fail the Lipschitz test.
+The estimate in §1.42.5 bounds the sum of the absolute errors
+even if each row chooses its own date between $t$ and $T$.
+It uses the change in each old loss $[-W_p(r,\cdot)]_+$.
+
+Even exact splitting alone gives no such rate. Try a list of
+two numbers with $d(r)=0$ and $d(t)=(T-t)^{1/4}(1,-1)$ near
+$T$. Then $\Omega_r(t)=D=0$ and $A(t)=(T-t)^{1/4}$.
+This list fails the Lipschitz test on the old losses.
 
 **The rate of the slope.** In [Section 21, after (3.19)](https://warwick.ac.uk/fac/sci/maths/people/staff/james_robinson/lf/leray.pdf#page=70),
 Leray bounds the gradient norm from below by a constant times
