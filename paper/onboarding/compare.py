@@ -26,7 +26,7 @@ def baseline(path):
 
 
 def previous_question(key):
-    return step.exercise(key, baseline("onboarding/" + step.GUIDE[key]))[2].strip()
+    return step.exercise(key, baseline("onboarding/" + step.GUIDE[key]), historical=True)[2].strip()
 
 
 def routes():

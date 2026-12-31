@@ -82,8 +82,7 @@ def hint(step):
     return matches[0].strip()
 
 
-def exercise(step, questions=None):
-    historical = questions is not None
+def exercise(step, questions=None, *, historical=False):
     if questions is None:
         questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
     sections = re.findall(rf"^## §{re.escape(step)}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
