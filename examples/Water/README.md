@@ -479,6 +479,20 @@ for both horizontal momenta and dye, then damps the depth modes.
 Its [comparison](../../waterworks/basin_reference_test.ml) checks
 two slabs against JavaScript and eight against the strip.
 
+[Ordering](Ordering.lean) derives a threshold for a second donor
+to cross the midpoint in [one step](../../waterworks/ORDERING.md).
+[Labels](Labels.lean) follows two [labelled pieces](../../waterworks/LABELS.md)
+through a second prescribed deformation. It distinguishes the
+exact stored input from a real input known only up to rounding.
+
+[Pushes](Pushes.lean) matches the work and first contact of two
+depth profiles. [Launch](Launch.lean) cancels the first discrete
+mass imbalance of their horizontal kick, walls included.
+[Exchange](Exchange.lean) checks a separate change in the
+[live contest](../../waterworks/CONTEST.md). Swapping velocity
+pairs within a half preserves the work of a common contact
+increment there. Subsequent contacts may see different water.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs

@@ -125,3 +125,41 @@ and discharge also act. This comparison cannot tell us how much of
 the spill gap comes from losing vertical detail alone. All these
 pools share hydrostatic pressure and one horizontal mesh. None
 settles convergence.
+
+## Change the order without paying for a fit
+
+Start in clear water. Just before contact 72, swap the first two
+horizontal velocity pairs within each half of every column, once.
+In eight slabs these are 0 with 1 and 4 with 5. Apply the same near
+dose in both runs. The intervention requires at least four slabs
+and excludes refitting.
+
+~~~sh
+cd waterworks
+dune exec ./contest.exe -- --layers 8 --subdivisions 4 --near-dose --ticks 84
+dune exec ./contest.exe -- --layers 8 --subdivisions 4 --near-dose --ticks 84 --exchange
+~~~
+
+Repeat with 8 subdivisions, then omit `--ticks 84` for the full runs.
+[Exchange](../examples/Water/Exchange.lean) proves equality of each
+half's sum of any function of velocity at the swap. This includes
+both momenta, all second moments and the work of adding a common
+velocity increment within that half. The five fields sent to the
+hand and hoop at the intervention match byte for byte. Products
+accumulated with fused multiply-add can round differently. The
+largest observed change among the second moments of each half and
+whole column is $2.22\times10^{-16}$ m²/s².
+
+| Water, eight slabs | Lower µg at 0.70 s | First faces | Spill L at 1.50 s | Lower µg at 1.50 s |
+| --- | ---: | ---: | ---: | ---: |
+| 480 Hz | 36.05238 | 460 | 0.249509 | 273.70429 |
+| 480 Hz, exchange | 35.63202 | 460,472,473 | 0.246951 | 271.47722 |
+| 960 Hz | 35.95996 | 473,474 | 0.182070 | 273.69416 |
+| 960 Hz, exchange | 35.53606 | 473,474 | 0.179947 | 271.47070 |
+
+At 0.70 s all four rims are dry. The difference in dye already
+below the midpoint is about 0.42 µg at either clock. By 1.50 s
+it is about 2.22 µg. Which face goes first gives a much less
+consistent answer. These are consequences of a change in vertical
+order on this grid. Damping, transport and later contacts can all
+respond. The test leaves open which of them matters most.

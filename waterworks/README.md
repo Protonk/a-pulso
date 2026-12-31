@@ -133,6 +133,19 @@ dune exec ./layers.exe
 dune exec ./basin_reference_test.exe -- --layers
 ```
 
+Ask [which slab crossed](ORDERING.md) when two preparations have
+the same work and initial contact. Use [two labels](LABELS.md)
+to separate a misplaced boundary from forgotten order.
+Then [open the rim](CONTEST.md) and drive the pools from rest
+with the same hand and hoop commands. Run the JavaScript and OCaml
+trials at four water intervals per contact, then try eight.
+
+```sh
+deno run waterworks/contest.js --subdivisions 4 --near-dose
+cd waterworks
+dune exec ./contest.exe -- --layers 8 --subdivisions 4 --near-dose
+```
+
 ## Listen to a release
 
 **How high can we set the rim and still hear a spill?** Take the water

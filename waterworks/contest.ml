@@ -7,7 +7,8 @@ module B = Basin
 let nx = 192 and ny = 96 and dx = 10. /. 192.
 let size = nx*ny and area = dx *. dx and faces = 2*(nx+ny)
 let first_lane = [|0; nx; nx+ny; 2*nx+ny|]
-let rest = 1.12 and crest = 1.46 and dt = 1. /. 120. and choice = 84
+let rest = 1.12 and crest = 1.46 and dt = 1. /. 120.
+let branch = 72 and choice = 84
 let cell p k = B.cell p (k mod nx) (k / nx)
 
 let near ?(eps=2e-11) name a b =
@@ -16,7 +17,7 @@ let near ?(eps=2e-11) name a b =
 
 let ticks = ref 180 and subdivisions = ref 2 and layers = ref 2
 let skip = ref false and detach = ref false and refit = ref false and upper = ref false
-let rim_dose = ref false and near_dose = ref false
+let rim_dose = ref false and near_dose = ref false and exchange = ref false
 
 let options () =
   Arg.parse [
@@ -27,10 +28,13 @@ let options () =
     "--detach", Arg.Set detach, " Detach the hoop from tick 84";
     "--rim-dose", Arg.Set rim_dose, " Mark the upper half beside right face 259 at tick 72";
     "--near-dose", Arg.Set near_dose, " Mark the upper half beside near face 460 at tick 72";
+    "--exchange", Arg.Set exchange, " Swap the first two velocity pairs of each half once at tick 72";
     "--refit", Arg.Set refit, " Refit velocities after each accepted water step";
     "--upper", Arg.Set upper, " Drain all upper slabs equally instead of skimming the surface"
   ] (fun s -> raise (Arg.Bad ("Unexpected argument " ^ s))) "contest.exe [options]";
   if !rim_dose && !near_dose then invalid_arg "Choose only one of --rim-dose and --near-dose";
+  if !exchange && (!layers < 4 || !refit) then
+    invalid_arg "--exchange requires at least four slabs and excludes --refit";
   let safe = 9_007_199_254_740_991 in
   if !ticks < 0 || !subdivisions < 1 || !subdivisions > safe || !ticks > safe / !subdivisions
      || !layers < 2 || !layers mod 2 <> 0 then
@@ -77,6 +81,42 @@ let moments p data =
     put (size+k) (c.h *. m); put (2*size+k) (c.h *. q);
     put (3*size+k) (c.h *. s); put (4*size+k) (c.h *. r)
   done
+
+(* Swap the first two terms so even the floating-point half sums
+   agree. A fused multiply-add can still round a second moment differently. *)
+let exchange_pairs p data =
+  let before = Bytes.create (Bytes.length data) and peak = ref 0. in
+  moments p before;
+  let half = !layers/2 in
+  let check = Array.iter2 (fun x y ->
+    near ~eps:2e-14 "Exchange second moment" x y;
+    peak := max !peak (abs_float (x -. y))) in
+  for k = 0 to size-1 do
+    let c = cell p k in
+    if Array.exists ((<>) 0.) c.dye then failwith "Exchange requires clear water";
+    let second first count =
+      let xx = ref 0. and xy = ref 0. and yy = ref 0. in
+      for i = first to first+count-1 do
+        let u = c.u.(i) and v = c.v.(i) in
+        xx := !xx +. u *. u; xy := !xy +. u *. v; yy := !yy +. v *. v
+      done;
+      [|!xx /. float count; !xy /. float count; !yy /. float count|]
+    in
+    let swap i =
+      let old = second i half in
+      let u = c.u.(i) and v = c.v.(i) in
+      c.u.(i) <- c.u.(i+1); c.v.(i) <- c.v.(i+1);
+      c.u.(i+1) <- u; c.v.(i+1) <- v;
+      check old (second i half)
+    in
+    let old = second 0 !layers in
+    swap 0; swap half;
+    check old (second 0 !layers)
+  done;
+  moments p data;
+  if not (Bytes.equal before data) then failwith "Exchange changed contact fields";
+  sprintf "Tick %d exchanged pairs. Contact fields identical, peak second moment gap %.3g m^2/s^2.\n"
+    branch !peak
 
 (* Add the same recorded increments to every slab of a half. Keep
    repeated visits to a cell in order. Measure the work directly
@@ -129,7 +169,7 @@ let reference ic p data summary first exits =
 
 let run ic oc =
   (* Only the tracer moves earlier. The contact edits stay at tick 84. *)
-  let mark = if !rim_dose || !near_dose then 72 else choice in
+  let mark = if !rim_dose || !near_dose then branch else choice in
   if take ic 9 <> [|float nx; float ny; dx; rest; crest; dt; float !ticks;
                    float !subdivisions; float mark|] then failwith "Different contest settings";
   let rates = take ic size in
@@ -144,8 +184,10 @@ let run ic oc =
   let first = Array.make faces 0. and exits = Array.make faces 0. in
   let steps = ref 0 and date = ref (-1.) and escaped = ref 0. and lost = ref 0. in
   let damping = ref 0. and refitting = ref 0. in
+  let exchanged = ref "" in
   let minimum = ref rest and interval = dt /. float !subdivisions in
   for tick = 0 to !ticks-1 do
+    if tick = branch && !exchange then exchanged := exchange_pairs p data;
     if tick = mark then Array.iteri (fun k mg ->
       Array.fill (cell p k).dye 0 (!layers/2) (mg /. float (!layers/2))) dose;
     contacts := contact ic oc p data work;
@@ -194,14 +236,14 @@ let run ic oc =
       (if !rim_dose then " beside right face 259" else if !near_dose then " beside near face 460" else "")
   in
   sprintf "Basin %d %s %s, %d contacts, %d Hz water, %d steps%s%s%s\n\
-           %s\n\
+           %s%s\n\
            First spill %s. %.9f L, %.9g µg out, %.9f µg below, %.9f m minimum.\n\
            Work per density (m^5/s^2) hand %+.9f, hoop %+.9f. Hoop %.9f rad/s%s.\n\
            Energy changes per density (m^5/s^2) damping %+.9f, refit %+.9f.\n"
     !layers (if !refit then "refit" else "keep") (if !upper then "upper" else "surface")
     !ticks (120 * !subdivisions) !steps (if !skip then ", skip" else "")
     (if !detach then ", detach" else "") (if !layers = 2 then ", JointSlabs checked" else "")
-    tracer onset (1000. *. !escaped) (1000. *. !lost) (1000. *. !below) !minimum hand hoop omega
+    !exchanged tracer onset (1000. *. !escaped) (1000. *. !lost) (1000. *. !below) !minimum hand hoop omega
     (if !detach && !ticks > choice then " (frozen)" else "") !damping !refitting
 
 let () = options (); print_string (worker run)

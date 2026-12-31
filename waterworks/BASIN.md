@@ -152,7 +152,7 @@ also check the work against the actual change in kinetic energy.
   and a fitted normal stress. Its corner depth after the three short
   steps differs by about 0.36 mm.
 
-These are checks on particular equations, budgets and measurements.
-The model still assumes hydrostatic pressure. It has no outlet,
-hand or continuous rotor history. A stable sign on several grids
-can still be wrong, as in the [column control](DEPTH.md#can-four-grids-be-wrong-together).
+These checks use hydrostatic pressure and a sealed pool. They omit
+the hand and a continuous rotor history. The [live contest](CONTEST.md)
+adds both and opens the rim. A stable sign on several grids can
+still be wrong, as in the [column control](DEPTH.md#can-four-grids-be-wrong-together).

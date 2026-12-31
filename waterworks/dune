@@ -131,4 +131,6 @@
 (rule
  (alias runtest)
  (deps (universe))
- (action (run %{exe:contest.exe} --ticks 91)))
+ (action (progn
+   (run %{exe:contest.exe} --ticks 91)
+   (run %{exe:contest.exe} --ticks 74 --layers 4 --near-dose --exchange))))
