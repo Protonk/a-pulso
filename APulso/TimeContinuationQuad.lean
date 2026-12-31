@@ -48,13 +48,33 @@ private theorem major (hu : ∀ p, ‖u p‖ ≤ M p) (k p : Lattice) :
   (term_bound _ _ _).trans (mul_le_mul_of_nonneg_left
     (mul_le_mul (hu _) (hu _) (norm_nonneg _) ((norm_nonneg _).trans (hu _))) (norm_nonneg _))
 
+/-- Split any submultiplicative weight at least one between the two input
+rows. The derivative remains on the output. -/
+theorem weighted_quad_bound {w : Lattice → ℝ} (hw : ∀ k, 1 ≤ w k)
+    (split : ∀ k p, w k ≤ w p * w (k-p))
+    (hm : Summable M) (hu : ∀ k, w k * ‖u k‖ ≤ M k) (k : Lattice) :
+    w k * ‖quad u k‖ ≤ length k * ∑' p, M p * M (k-p) := by
+  have unweighted (p) := (le_mul_of_one_le_left (norm_nonneg _) (hw p)).trans (hu p)
+  have nn (p) := zero_le_one.trans (hw p)
+  have bound (p) : w k * ‖term k (u p) (u (k-p))‖ ≤ length k * (M p * M (k-p)) := by
+    refine (mul_le_mul_of_nonneg_left (term_bound ..) (nn k)).trans ?_
+    rw [mul_left_comm]
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+    refine (mul_le_mul_of_nonneg_right (split k p) (by positivity)).trans ?_
+    rw [mul_mul_mul_comm]
+    exact mul_le_mul (hu _) (hu _) (mul_nonneg (nn _) (norm_nonneg _))
+      ((norm_nonneg _).trans (unweighted _))
+  have h := product_sum hm k
+  have g := Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (major unweighted k) h
+  refine (mul_le_mul_of_nonneg_left ((LocalH3.projection_norm k _).trans
+    (norm_tsum_le_tsum_norm g)) (nn k)).trans ?_
+  rw [←tsum_mul_left, ←tsum_mul_left]
+  exact (g.mul_left _).tsum_le_tsum bound h
+
 theorem quad_bound (hm : Summable M) (hu : ∀ k, ‖u k‖ ≤ M k) (k : Lattice) :
     ‖quad u k‖ ≤ length k * ∑' p, M p * M (k-p) := by
-  have h := product_sum hm k
-  have g := Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (major hu k) h
-  rw [←tsum_mul_left]
-  exact (LocalH3.projection_norm k _).trans
-    ((norm_tsum_le_tsum_norm g).trans (g.tsum_le_tsum (major hu k) h))
+  simpa using weighted_quad_bound (w := fun _ => 1) (u := u) (fun _ => le_rfl)
+    (by simp) hm (by simpa only [one_mul] using hu) k
 
 theorem quad_diff {D : ℝ} (hm : Summable M) (hu : ∀ k, ‖u k‖ ≤ M k)
     (hv : ∀ k, ‖v k‖ ≤ M k) (hd : ∀ k, ‖u k - v k‖ ≤ D) (k : Lattice) :

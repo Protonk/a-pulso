@@ -33,7 +33,8 @@ private theorem heat_integral {x : ℝ} (hx : 0 < x) :
   field_simp
   ring
 
-private theorem heat_integral_le {x : ℝ} (hx : 0 < x) :
+/-- The heat integral on the unit interval absorbs a square root of its rate. -/
+theorem heat_integral_le {x : ℝ} (hx : 0 < x) :
     (∫ s : ℝ in 0..1, Real.exp ((-x) * (1-s))) * Real.sqrt x ≤ 1 := by
   let y := ∫ s : ℝ in 0..1, Real.exp ((-x) * (1-s))
   have hy : 0 ≤ y := intervalIntegral.integral_nonneg zero_le_one

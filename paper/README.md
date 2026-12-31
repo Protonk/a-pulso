@@ -66,6 +66,26 @@ of the nonlinear outputs after cancellation. For a sufficient condition
 using just the initial state and the prescribed force, start with
 [`forced_of_budget`](../APulso/ForceBudget.lean).
 
+### Choose a date at each row
+
+[SeparateDates.lean](onboarding/SeparateDates.lean) uses the same
+operation twice. In §1.28.9 each row may choose its own point of the
+short restart. In §1.42.5 each row may choose its own date between $t$
+and $T$ when we bound the error in replacing the late gain by the overlap.
+The last example returns to one common date to recover the factor $1/2$.
+
+| Import just this module | Start with this result |
+| --- | --- |
+| [`APulso.RowSupremum`](../APulso/RowSupremum.lean) | `RowSupremum.bound` takes a summable envelope. Apply `.select` to the result with any function from rows to dates. |
+| [`APulso.SignedOverlap`](../APulso/SignedOverlap.lean) | `SignedOverlap.hasSum_abs_sub` gives the exact remainder for two summable real lists. `tendsto_overlap_zero` needs summability only for the fixed list. |
+| [`APulso.SpatialCoast`](../APulso/SpatialCoast.lean) | `TimeContinuation.weighted_restart` gives both orders of summation and supremum. For just the endpoint use `coast_exponential` with a positive attained date. |
+| [`APulso.CutRemainder`](../APulso/CutRemainder.lean) | `CutFlow.extra_eq_totalAbs_sub_overlap` gives the score. Use `extra_limit_of_totalAbs h hr (totalAbs_limit h)` for (147). |
+| [`APulso.CutOverlapRate`](../APulso/CutOverlapRate.lean) | `CutFlow.workOverlap_uniform` keeps the earlier start fixed and proves a linear bound on the sum of the separate supremum errors. |
+
+The first two modules import only Mathlib. The worked examples use the
+two applications. Run `lake env lean -DwarningAsError=true paper/onboarding/SeparateDates.lean`
+from the repository root after building the library.
+
 ## Read the argument
 
 The first question concerns the future available at an attained state.
@@ -345,6 +365,16 @@ the coast vanishes to every order at release. Try predicting
 its future from those derivatives. Sections 1.28.6–9 give
 a finite bound on the common order when the state has an
 exponential bound in the lengths of its wave vectors.
+The [continuous rows](../APulso/RowSupremumExample.lean) in §1.28.9
+have uniformly small tails even though their separate maxima have
+divergent sum. The example tests the two orders on general lists.
+
+For §1.28.10 the [two ordered inputs](../APulso/ZeroInputCoast.lean)
+are indexed by the **transported** keys. In the [edge calculation](../docs/finite-silence.md#the-two-products-at-an-empty-key)
+the transporters are $p,q$, so the indices at output $k$ are $k-p,k-q$.
+The distinction matters when deciding which term has the larger rate.
+All nonlinear outputs must vanish together at the chosen date.
+The individual products may be nonzero.
 
 In §1.29.2 reflect one pair through its output. Each reflected
 input can fail to be periodic while their product returns.
@@ -618,7 +648,12 @@ For the flow start with [the three dates](../APulso/CutThree.lean).
 attained dates. For a closing date at the horizon use
 `CutFlow.peakEnd` instead. It uses the row limits even if no
 state is attained there. The sign of `out` on a singleton is
-the opposite of the paper's $w_p$.
+the opposite of the paper's $w_p$. Thus `outWork u t T p` is
+$d_p(t)$ and `totalAbs u T t` sums its absolute values. In (146),
+`rowOverlap` includes both minima. The earlier `overlap_eq` names
+the loss minimum alone. At $t=T$ the final interval is empty.
+Use `totalAbs_limit` for the limit from the left and
+`attained_totalAbs_limit` when the other endpoint moves.
 
 [Compare the two scores](../APulso/CutScoreCompare.lean) before
 choosing the last date. In `CutFlow.extra_peak_bound` the same constant
@@ -902,7 +937,9 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.27.1–3 The whole coefficient | [Rate groups](../APulso/RateClasses.lean) · [Overlapping integrals](../APulso/HeatOverlap.lean) · [Time norm](../APulso/TimeSize.lean) · [Arrival](../APulso/OutputMass.lean) | Lean checks the regrouping, heat estimate and arrival criterion for the full nonlinear coefficient. |
 | §1.27.4–7 Simultaneous contributions | [Excess](../APulso/OutputMass.lean) · [Positive components](../APulso/RateClasses.lean) | Lean checks the bound with an arbitrary continuous subtraction and the rates required at one output. The spatial estimate (21), output count and extension to moving choices are in the text. |
 | §1.28.1–5 A circular field | [Two inputs](../APulso/SwirlPair.lean) · [Uniqueness](../APulso/HeatMoments.lean) | Lean checks the rate at the specified rows and nonvanishing of the heat sum. The field, its moments, the actual coast and its smooth past are in the text. |
-| §1.28.6–10 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula, explicit order bound, spatial weight and dimension count are in the text. |
+| §1.28.6–8 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula and explicit order bound are by hand. |
+| §1.28.9 One restart | [Heat](../APulso/SpatialHeat.lean) · [Iteration](../APulso/SpatialIteration.lean) · [Actual motion](../APulso/SpatialCoast.lean) | `weighted_envelope` passes the bound through the unweighted Picard limit. `no_coast_past` takes failure of every exponential weight as input. That failure for the circular state is proved by hand. |
+| §1.28.10 An empty key | [Full input](../APulso/ZeroInput.lean) · [Actual derivatives](../APulso/ZeroInputCoast.lean) · [Geometry](../APulso/EmptyEdge.lean) · [Application](../APulso/EmptyRow.lean) | `Brocot.two_inputs_deriv` needs isolation only at the chosen date. `EmptyEdge.second_derivative` takes the supporting functional, support bounds and one active product as inputs. The external classification in §4.3, the dimension count and the uniform order bound are outside Lean. |
 | §1.29.1–3 Reflected inputs | [Addresses and periods](../APulso/MirrorAddress.lean) | Lean checks both choices at fixed lengths, the period arithmetic, the index of the cover and the five-sheet example. |
 | §1.29.4–7 Missing reflections | [Signs](../APulso/SignMoments.lean) | Lean checks the two signs in every tail under the moment hypotheses. The dilation and simultaneous conclusions for the motion are in the text. |
 | §1.29.8–10 Rates and signs | [Traces](../APulso/MirrorTrace.lean) · [Mixed moments](../APulso/SignMoments.lean) | Lean checks the trace recurrence, its denominator, the count by exits and polynomial reweighting. The smooth exceptional profile is constructed by hand. |
@@ -975,7 +1012,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.16 Heat and both inputs | [Cuts](../APulso/CutRadius.lean) · [Signed excess](../APulso/CutRadialCost.lean) · [Input tail](../APulso/CutRadialInput.lean) | `CutFlow.input_tail` gives (143) on arbitrary finite lists beyond the cut. |
 | §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
 | §1.42.1–2 Two vacancies | [One suit](../APulso/Ace.lean) · [Run scanner](../site/ace/deck.js) | `Ace.one_hole` uses the whole suit. `Ace.vacancies` removes an ordinary card. `Ace.both` locates the six allowed holes. |
-| §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Absolute sums](../APulso/CutShort.lean) | Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
+| §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Both overlaps](../APulso/CutRemainder.lean) · [Absolute sums](../APulso/CutShort.lean) | `CutFlow.totalAbs_split` keeps the exact error. Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
 | §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) · [Both scores](../APulso/CutScoreCompare.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). `extra_peak_bound` adds the extra score to both lines. |
 | §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) · [Fixed start](../APulso/CutScoreCompare.lean) | `CutFlow.extra_peak_rate` compares both scores with $(V+D)/2$ at a fixed start. `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
 | §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_small` applies the bound on one closed prefix. |

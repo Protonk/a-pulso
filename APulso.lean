@@ -73,6 +73,7 @@ import APulso.CutLower
 import APulso.CutMatched
 import APulso.CutMiddle
 import APulso.CutOverlap
+import APulso.CutOverlapRate
 import APulso.CutPeak
 import APulso.CutPeakCount
 import APulso.CutPeakSum
@@ -85,6 +86,7 @@ import APulso.CutRadius
 import APulso.CutRate
 import APulso.CutReach
 import APulso.CutRelay
+import APulso.CutRemainder
 import APulso.CutRepeat
 import APulso.CutReturn
 import APulso.CutRight
@@ -113,6 +115,7 @@ import APulso.Diameters
 import APulso.DonorExample
 import APulso.DrawdownTail
 import APulso.EarlyRelease
+import APulso.EmptyRow
 import APulso.EqualClasses
 import APulso.EqualDecay
 import APulso.EraseFourierPair
@@ -338,6 +341,8 @@ import APulso.ReturnQuota
 import APulso.ReturnRate
 import APulso.ReverseOrders
 import APulso.ReversalExample
+import APulso.RowSupremum
+import APulso.RowSupremumExample
 import APulso.ScaleBounds
 import APulso.ScheduleBudget
 import APulso.SeparateRows
@@ -361,7 +366,9 @@ import APulso.ShellOverlap
 import APulso.SignMoments
 import APulso.SignalHistory
 import APulso.SignalRecord
+import APulso.SignedOverlap
 import APulso.Signs
+import APulso.SpatialCoast
 import APulso.SquareBlock
 import APulso.SquareChange
 import APulso.SquareCharge
@@ -443,5 +450,6 @@ import APulso.RecentWork
 import APulso.WarningCoast
 import APulso.WhichWay
 import APulso.WindWork
+import APulso.ZeroInputCoast
 
 /-! Lifetime estimates, future equivalence and recovery from marked interventions. -/

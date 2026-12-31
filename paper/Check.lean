@@ -1851,10 +1851,13 @@ Each check prints the statement including its hypotheses. -/
 -- §1.20.14. Integrate from the edge of the disc
 #check APulso.TimeContinuation.quad_continuous
 #check APulso.TimeContinuation.quad_analytic
+#check APulso.TimeContinuation.step_integrable
 #check APulso.TimeContinuation.step_analytic
 
 -- §1.20.15. Identify the motion on the real diameter
 #check APulso.TimeContinuation.quad_diff
+#check APulso.TimeContinuation.picard
+#check APulso.TimeContinuation.picard_tendsto
 #check APulso.TimeContinuation.continuation
 #check APulso.Brocot.coefficient_analytic
 
@@ -2402,6 +2405,9 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.28.3. Which derivatives belong to the coast?
 -- The regularity argument and the common order induction are in the text.
+-- For m = 1 in (24) these use the full sum over ordered inputs.
+#check APulso.Brocot.inputRate_of_inputAt_eq_zero
+#check APulso.Brocot.input_deriv
 
 -- §1.28.4. A row with every derivative zero at release
 -- The comparison with the actual coast is by hand.
@@ -2427,10 +2433,33 @@ Each check prints the statement including its hypotheses. -/
 -- sum under the stated error estimate. The explicit (26) is by hand.
 
 -- §1.28.9. Where the coast supplies the bound
--- The weighted real iteration is by hand.
+#check APulso.TimeContinuation.weighted_initial_bound
+#check APulso.TimeContinuation.weighted_ray_bound
+#check APulso.TimeContinuation.weighted_quad_bound
+#check APulso.TimeContinuation.weighted_picard
+#check APulso.TimeContinuation.weighted_envelope
+#check APulso.RowSupremum.bound
+#check APulso.RowSupremum.Bounds.select
+#check APulso.TimeContinuation.weighted_restart
+#check APulso.TimeContinuation.coast_exponential
+#check APulso.RowSupremum.Example.continuous
+#check APulso.RowSupremum.Example.tail
+#check APulso.RowSupremum.Example.sup_sum_le
+#check APulso.RowSupremum.Example.row_sup
+#check APulso.RowSupremum.Example.not_summable_sup
+#check APulso.TimeContinuation.no_coast_past
+-- For the circular state, failure of every exponential weight is by hand.
 
 -- §1.28.10. What survives truncation?
 -- The dimension count and the uniform bound on compact intervals are by hand.
+#check APulso.Brocot.inputRate_two
+#check APulso.Brocot.coefficient_second_right
+#check APulso.Brocot.two_inputs_deriv
+-- The extra argument of §4.3 supplies the edge and active product by hand.
+#check APulso.EmptyEdge.support
+#check APulso.EmptyEdge.rate_gap
+#check APulso.EmptyEdge.rate_lt
+#check APulso.EmptyEdge.second_derivative
 
 -- §1.29.1. Hold the output fixed
 #check APulso.MirrorAddress.dot_mirror
@@ -3829,11 +3858,23 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.received_eq
 #check APulso.CutFlow.received_sum
 #check APulso.CutFlow.extra_eq
+#check APulso.SignedOverlap.term
+#check APulso.SignedOverlap.hasSum_abs_sub
+#check APulso.SignedOverlap.tsum_gain_eq
+#check APulso.CutFlow.outWork_eq
+#check APulso.CutFlow.workOverlap_eq
+#check APulso.CutFlow.totalAbs_split
+#check APulso.CutFlow.extra_eq_totalAbs_sub_overlap
 
 -- §1.42.4. Which total reaches the end?
 #check APulso.CutFlow.late
 #check APulso.CutFlow.received_limit
 #check APulso.CutFlow.extra_limit
+#check APulso.SignedOverlap.tendsto_overlap_zero
+#check APulso.CutFlow.workOverlap_limit
+#check APulso.CutFlow.totalAbs_remainder_limit
+#check APulso.CutFlow.totalAbs_limit
+#check APulso.CutFlow.extra_limit_of_totalAbs
 #check APulso.CutFlow.attained_totalAbs
 #check APulso.CutFlow.attained_score_limit
 #check APulso.CutFlow.attained_totalAbs_limit
@@ -3846,6 +3887,11 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.loss_lipschitz
 #check APulso.CutFlow.overlap_eq
 #check APulso.CutFlow.overlap_bound
+#check APulso.SignedOverlap.neg_part_sub_term
+#check APulso.CutFlow.gain_sub_rowOverlap
+#check APulso.CutFlow.workOverlap_uniform
+#check APulso.CutFlow.workOverlap_abs_bound
+#check APulso.CutFlow.score_sub_workOverlap_bound
 
 -- §1.42.6. Four tests at one row
 #check APulso.CutFlow.peakRow

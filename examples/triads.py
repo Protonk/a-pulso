@@ -70,21 +70,46 @@ for p, q in product(psi, repeat=2):
         velocity.setdefault(k, [0, 0, 0])[2] += psi[p]*psi[q]
 
 
-def nonlinear(order):
-    out = {}
+def ordered_inputs():
     for p, q in product(velocity, repeat=2):
         k = tuple(a+b for a, b in zip(p, q))
-        if not any(k):
-            continue
+        if any(k):
+            yield k, p, q, dot(p, p)+dot(q, q), -1j * dot(velocity[p], q)
+
+
+def project(k, row):
+    part = dot(k, row)/dot(k, k)
+    return tuple(x-part*y for x, y in zip(row, k))
+
+
+def nonlinear(order):
+    out = {}
+    for k, _, q, rate, factor in ordered_inputs():
         row = out.setdefault(k, [0j, 0j, 0j])
-        derivative = (-(dot(p, p)+dot(q, q)))**order
-        scale = -1j * dot(velocity[p], q) * derivative
+        scale = factor * (-rate)**order
         for j in range(3):
             row[j] += scale * velocity[q][j]
-    for k, row in out.items():
-        part = dot(k, row)/dot(k, k)
-        out[k] = tuple(x-part*y for x, y in zip(row, k))
-    return out
+    return {k: project(k, row) for k, row in out.items()}
+
+
+def check_empty_edges(derivative):
+    # At each k = 2p+q, index by the transported key, as in Brocot.incoming.
+    for p, q in product(psi, repeat=2):
+        if dot(p, q):
+            continue
+        k = tuple(2*a+b for a, b in zip(p, q))
+        assert k not in velocity
+        inputs = {}
+        for output, _, j, rate, factor in ordered_inputs():
+            if output == k:
+                term = project(k, tuple(factor*v for v in velocity[j]))
+                if any(term):
+                    inputs[j] = rate, term
+        first = tuple(a+b for a, b in zip(p, q))
+        second = tuple(2*a for a in p)
+        z = cross(p, q)[2] / 4
+        assert inputs == {first: (3, (0, 0, z)), second: (5, (0, 0, -z))}
+        assert derivative[k] == (0, 0, (5-3)*z)
 
 
 def check():
@@ -96,9 +121,9 @@ def check():
 
     assert not any(any(v) for v in nonlinear(0).values())
     # With B zero, only the heat rates enter its first derivative.
-    fresh = (2, 1, 0)
-    assert fresh not in velocity
-    assert nonlinear(1)[fresh] == (0, 0, 0.5)
+    derivative = nonlinear(1)
+    check_empty_edges(derivative)
+    assert derivative[2, 1, 0] == (0, 0, 0.5)
     print("Every nonlinear output vanishes. B'(2,1,0) = (0,0,1/2).")
 
 

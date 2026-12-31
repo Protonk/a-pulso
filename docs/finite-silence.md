@@ -7,15 +7,15 @@ asks about an interior date. Here we bound the duration of
 the agreement when the velocity has finite Fourier support
 at the date itself.
 
-This is a separate consequence by hand of an external
+This separate argument uses an external
 classification. The proof in §1 of the paper does not depend
 on it. The research note *Where the Transfer Goes* suggested
 looking at Kishimoto and Yoneda's results on an open interval.
 Suppose a fixed finite set of keys suffices for a real,
 mean-zero field throughout that interval.
-Their [Theorem 1.4](https://arxiv.org/pdf/2110.08039#page=6)
+Their [Theorem 1.4](https://arxiv.org/pdf/2110.08039v1#page=6)
 shows that every such Euler motion is stationary and classifies
-the fields. Their [Theorem 5.1](https://arxiv.org/pdf/2110.08039#page=22)
+the fields. Their [Theorem 5.1](https://arxiv.org/pdf/2110.08039v1#page=22)
 also treats viscosity. With unit viscosity and zero rotation
 the field follows heat. We will apply the Euler classification
 to a field frozen at one date of viscous motion.
@@ -45,7 +45,7 @@ Keep the field at $a$ constant in time. Vanishing projected
 nonlinearity makes this a stationary Euler solution. The
 periodic field lifts to a finite sum of plane waves with the
 reality and transversality conditions of
-[Kishimoto and Yoneda, Theorem 1.4](https://arxiv.org/pdf/2110.08039#page=6).
+[Kishimoto and Yoneda, Theorem 1.4](https://arxiv.org/pdf/2110.08039v1#page=6).
 
 Collinear support or a field normal to its frequency plane kills
 every ordered transport. In the spatial Beltrami case there is
@@ -76,20 +76,84 @@ Only $p,q$ on the frequency circle attain one. Thus only
 these two keys can contribute to terms of $\psi^d$ where
 the functional takes value $d$.
 
-Kishimoto and Yoneda already use unequal heat rates in
-their [proof of Theorem 5.1, Case A,
-equation (5.8)](https://arxiv.org/pdf/2110.08039#page=25).
-For example, $dp$ and $(d-1)p+q$ occur in the top power
-$\psi^d$ and $|(d-1)p+q|^2<|dp|^2$. They use these differences
-to rule out $d>1$ over the interval. We will see what happens
-at the empty key $dp+q$.
+## The two products at an empty key
+
+Write $\ell$ for the functional just chosen. All occupied keys have
+$\ell\le d$. The output $k=dp+q$ has $\ell(k)=d+1$, so $u_k=0$.
+Which ordered products can reach it?
+
+All frequencies here lie in the plane. A normal velocity cannot
+transport a row in that plane. A transporting key must therefore
+come from $\psi$, where $\ell\le1$. Equality is necessary since
+the transported key has $\ell\le d$. This leaves exactly two choices.
+
+| Transporter | Transported key | Product rate |
+| --- | --- | --- |
+| $p$ | $(d-1)p+q$ | $\rho_p=\lambda^2+\lvert(d-1)p+q\rvert^2$ |
+| $q$ | $dp$ | $\rho_q=\lambda^2+\lvert dp\rvert^2$ |
+
+Both transported rows are normal since $d>1$. Thus projection
+at $k$ preserves them. Write $F_d$ for the leading coefficient of
+$F$. At level $d$ only the degree $d$ term can contribute, and
+only $p,q$ can supply its factors. The normal coefficients at the
+two transported keys are $dF_d\psi_p^{d-1}\psi_q$ and
+$F_d\psi_p^d$. For the first there are $d$ positions for $q$.
+For the second every position holds $p$.
+
+The two contributions to $B_k$ are therefore $X$ and $-X$, with
+$$
+ X=d(Jp\cdot q)F_d\psi_p^d\psi_q\,n\ne0.
+$$
+Indeed $v_p=iJp\,\psi_p$ and $Jq\cdot p=-Jp\cdot q$.
+The endpoints of an edge cannot be antipodal since zero is
+interior. Their equal lengths and distinctness now exclude
+parallelism.
+
+The cancellation is already in [Kishimoto and Yoneda, proof of
+Lemma 3.3, p. 13](https://arxiv.org/pdf/2110.08039v1#page=13).
+Take the first pair of adjacent coefficients along their dilated
+edge. They use all those relations to recover the top power.
+They also use the difference of the squared lengths of these
+keys in [the proof of Theorem 5.1, Case A, at (5.8)](https://arxiv.org/pdf/2110.08039v1#page=25)
+to exclude a higher power over an interval of viscous motion.
 
 ## Put the motion back
 
-At this one date the row equation gives $u'=\Delta u$.
-Both $u$ and $u'$ are independent of the normal coordinate.
-Thus in differentiating the normal component of the nonlinear
-term we can use $-v\cdot\nabla w$. Projection has no effect
+At this date $u'=\Delta u$ at **every** key. By (24) with $m=1$,
+each ordered term in the full derivative is its value multiplied
+by minus its product rate. In particular every other term still
+contributes zero to this derivative. The two-product description
+need hold only at the chosen date. We get
+$$
+ B'_k=-\rho_p X-\rho_q(-X)
+      =(d-1)\lvert p-q\rvert^2 X\ne0 .
+$$
+The last equality expands the squares using $\lvert p\rvert=\lvert q\rvert$.
+Since $u_k=B_k=0$, the row equation gives $u'_k=0$ and
+$u''_k=B'_k$. Interchanging the endpoints gives a second key
+$p+dq$. The argument works for either orientation of every edge.
+
+### What the library proves
+
+The [full derivative](../APulso/ZeroInput.lean) sums the two
+differentiated convolutions before using the support restriction.
+[Two ordered terms](../APulso/ZeroInputCoast.lean) suffice at any
+attained date. In the [geometry](../APulso/EmptyEdge.lean) the
+index in `incoming` is the transported key. For example the first
+line of the table uses `incoming u k (k-p)`.
+
+[EmptyEdge.second_derivative](../APulso/EmptyRow.lean) applies this
+on the actual unforced motion. Supply the supporting functional,
+the bounds on occupied and transporting keys, the equal lengths
+and one active ordered term, together with vanishing of the full
+nonlinearity. The classification and the polynomial calculation
+supplying these data above remain hand arguments.
+
+## Check the coefficient in physical space
+
+Both $u$ and $u'$ are independent of the normal coordinate
+at the chosen date. To differentiate the normal component
+of the nonlinear term we can use $-v\cdot\nabla w$. Projection has no effect
 in that direction. We have
 $$
  v'=-\lambda^2 v,\qquad
@@ -102,36 +166,24 @@ $$
 We differentiated the spatial polynomial to compute a
 Laplacian. The polynomial relation need not hold at later dates.
 
-Tilt the functional slightly toward $p$. The list is finite,
-so we can put $p$ first and $q$ second with both values
-positive. The two keys are nonparallel.
+To reach $dp+q$ again requires $d$ copies of $p$ and one of $q$.
+The all-$p$ cubic vanishes. In the cubic at $2p+q$, putting
+$q$ in the first slot gives $-2(Jp\cdot q)\lambda^2\psi_p^2\psi_q$.
+Each of the other two positions gives
+$(Jp\cdot q)(p\cdot q)\psi_p^2\psi_q$. Multiply their sum by
+$-d(d-1)F_d\psi_p^{d-2}$. Since $2(\lambda^2-p\cdot q)=|p-q|^2$,
+we recover the same coefficient, including its sign.
 
-In the cubic
-$J\nabla\psi\cdot\nabla|\nabla\psi|^2$ the all-$p$ term vanishes.
-The next highest possible sum is $2p+q$. Only the permutations
-of these three keys contribute. Putting $q$ in the first slot
-gives $-2(Jp\cdot q)\lambda^2\psi_p^2\psi_q$. Each of the
-other two choices gives $(Jp\cdot q)(p\cdot q)\psi_p^2\psi_q$.
-The coefficient is therefore
-$$
- 2(Jp\cdot q)(p\cdot q-\lambda^2)\psi_p^2\psi_q\ne0 .
-$$
-
-Multiply by the leading term of $-F''(\psi)$.
-At $k=dp+q$ the coefficient above is multiplied by
-$-d(d-1)F_d\psi_p^{d-2}\ne0$. All other choices are lower
-in the chosen order. The label lies strictly above $dp$,
-hence outside the support of the entire snapshot. At that
-label $u'=0$, so differentiating the row equation gives the
-asserted $u''_k=B'_k$. Tilting toward $q$ instead gives the
-same conclusion at $p+dq$. Thus either orientation of every
-edge supplies a key.
+## A launch
 
 Take $\psi=\cos x+\cos y$, $F(z)=z^2$ and $n=e_3$.
-The row $(2,1,0)$ starts at $h^2e_3/4+o(h^2)$.
+For $p=(1,0,0)$ and $q=(0,1,0)$ the contributions at $(2,1,0)$
+are $e_3/4$ and $-e_3/4$, at rates three and five. Their sum
+vanishes. Their derivative is $(-3+5)e_3/4=e_3/2$.
+The velocity there starts at $h^2e_3/4+o(h^2)$.
 Run `python3 examples/triads.py` to
-[compute the convolution](../examples/triads.py) in both
-orders at every possible output. This gives a launch.
+[compute the full convolution](../examples/triads.py) and check
+the two contributions for all eight directed edges. This gives a launch.
 Whether such a cancellation can occur **inside** a coast
 remains open here.
 

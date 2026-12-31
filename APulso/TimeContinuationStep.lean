@@ -100,6 +100,19 @@ def step (a : Coeffs) (u : ℂ → Coeffs) (z : ℂ) (k : Lattice) : CVec :=
     z • ∫ s : ℝ in 0..1, Complex.exp (-((1-s : ℝ) : ℂ) * z *
       (length k ^ 2 : ℝ)) • quad (u (s • z)) k
 
+/-- The actual convolution in a Picard step is integrable on the
+whole ray, including its starting point. -/
+theorem step_integrable {u : ℂ → Coeffs} {M : Lattice → ℝ} {z : ℂ} (hm : Summable M)
+    (hu : ∀ s ∈ Icc (0:ℝ) 1, ∀ k, ‖u (s • z) k‖ ≤ M k)
+    (cu : ∀ k, ContinuousOn (fun s : ℝ => u (s • z) k) (Icc 0 1)) (k : Lattice) :
+    IntervalIntegrable (fun s : ℝ => Complex.exp (-((1-s : ℝ) : ℂ) * z *
+      (length k ^ 2 : ℝ)) • quad (u (s • z)) k) MeasureTheory.volume 0 1 := by
+  apply ContinuousOn.intervalIntegrable
+  rw [uIcc_of_le zero_le_one]
+  exact (show Continuous (fun s : ℝ => Complex.exp (-((1-s : ℝ) : ℂ) * z *
+    (length k ^ 2 : ℝ))) by fun_prop).continuousOn.smul
+    (quad_continuous (u := fun s : ℝ => u (s • z)) hm hu cu k)
+
 theorem step_analytic (hR : 0 < R) (a : Coeffs) {u : ℂ → Coeffs} {M : Lattice → ℝ}
     (hm : Summable M)
     (hu : ∀ z ∈ insert 0 (Metric.ball (R : ℂ) R), ∀ k, ‖u z k‖ ≤ M k)

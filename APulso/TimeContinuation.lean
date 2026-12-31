@@ -45,18 +45,9 @@ private theorem step_diff (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
     {D : ℝ} (hD : 0 ≤ D)
     (diff : ∀ s ∈ Ioo (0:ℝ) 1, ∀ k, ‖u (s • z) k - v (s • z) k‖ ≤ D)
     (k : Lattice) : ‖step a u z k - step a v z k‖ ≤ D * (1/2) := by
-  let e := fun s : ℝ => Complex.exp (-((1-s : ℝ) : ℂ) * z * (length k ^ 2 : ℝ))
-  have integrable {w : ℂ → Coeffs}
-      (hw : ∀ s ∈ Icc (0:ℝ) 1, ∀ k, ‖w (s • z) k‖ ≤ M k)
-      (cw : ∀ k, ContinuousOn (fun s : ℝ => w (s • z) k) (Icc 0 1)) :
-      IntervalIntegrable (fun s : ℝ => e s • quad (w (s • z)) k) MeasureTheory.volume 0 1 := by
-    apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le zero_le_one]
-    exact (show Continuous e by unfold e; fun_prop).continuousOn.smul
-      (quad_continuous (u := fun s : ℝ => w (s • z)) hm hw cw k)
   unfold step
-  rw [add_sub_add_left_eq_sub,←smul_sub,←intervalIntegral.integral_sub (integrable hu cu)
-    (integrable hv cv)]
+  rw [add_sub_add_left_eq_sub,←smul_sub,←intervalIntegral.integral_sub
+    (step_integrable hm hu cu k) (step_integrable hm hv cv k)]
   simp_rw [←smul_sub]
   have pos : 0 ≤ ∑' p, M p := tsum_nonneg hn
   apply (ray_bound hd hr hz k (show 0 ≤ 2 * (∑' p, M p) * D by positivity)
@@ -64,7 +55,9 @@ private theorem step_diff (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
       (diff s h) k)).trans
   nlinarith [mul_le_mul_of_nonneg_right hs hD]
 
-private def picard (a : Coeffs) : ℕ → ℂ → Coeffs
+/-- Start from zero. Each iterate uses the same launch and all the rows
+of the previous iterate along the integration ray. -/
+def picard (a : Coeffs) : ℕ → ℂ → Coeffs
   | 0 => fun _ _ => 0
   | n+1 => step a (picard a n)
 
@@ -109,6 +102,62 @@ theorem restrict_analytic {f : ℂ → CVec} {g : ℝ → CVec}
   have h := hf.analyticOnNhd Metric.isOpen_ball _ (disc_real ht)
   apply (h.restrictScalars.comp (Complex.ofRealCLM.analyticAt t)).congr
   filter_upwards [isOpen_Ioo.mem_nhds ht] with x hx using (hg x hx).symm
+
+/-- On any closed real segment short enough for the contraction, the
+iterates converge to the given solution. No solution past its end or
+off the real segment is needed. -/
+theorem picard_tendsto {t : ℝ} (hd : 0 < δ) (ht : 0 < t) (short : t < δ ^ 2)
+    (ha : Summable A) (hna : ∀ p, 0 ≤ A p) (hs : δ * (∑' p, A p) ≤ 1/8)
+    (u : ℂ → Coeffs) (hu : ∀ x ∈ Icc (0:ℝ) t, ∀ k, ‖u x k‖ ≤ A k)
+    (hc : ∀ k, ContinuousOn (fun x : ℝ => u x k) (Icc 0 t))
+    (hf : ∀ x ∈ Ioc (0:ℝ) t, ∀ k, u x k = step (u 0) u x k) (k : Lattice) :
+    Tendsto (fun n => picard (u 0) n t k) atTop (𝓝 (u t k)) := by
+  let R := δ ^ 2 / 2
+  have hR : 0 < R := by unfold R; positivity
+  have hr : 2 * R = δ ^ 2 := by unfold R; ring
+  obtain ⟨M,hm,hmass,ham,henv⟩ := exists_majorant ha hna hd hs
+  have hn (p) := (hna p).trans (ham p)
+  let C := ∑' p, M p
+  have pos : 0 ≤ C := tsum_nonneg hn
+  have cap (p) : M p ≤ C := hm.le_tsum p fun q _ => hn q
+  have small : δ * (∑' p, M p) ≤ 1/4 := by
+    nlinarith [mul_le_mul_of_nonneg_left hmass hd.le]
+  let a := u 0
+  let P := picard a
+  have good := admissible hR hd hr.le hm hna ham henv
+    (a := a) (by simpa [a] using hu 0 ⟨le_rfl,ht.le⟩)
+  let b := fun n : ℕ => C * (1/2 : ℝ)^n
+  have nonneg (n) : 0 ≤ b n := by unfold b; positivity
+  have geo : Summable b := (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
+    (by norm_num)).mul_left C
+  have real_bound (n) : ∀ x ∈ Ioc (0:ℝ) t, ∀ p, ‖P n x p - u x p‖ ≤ b n := by
+    induction n with
+    | zero =>
+      intro x hx p
+      rw [show P 0 x p = 0 by rfl,zero_sub,norm_neg,show b 0 = C by simp [b]]
+      exact ((hu x ⟨hx.1.le,hx.2⟩ p).trans (ham p)).trans (cap p)
+    | succ n ih =>
+      intro x hx p
+      have mem (s : ℝ) (h : s ∈ Icc (0:ℝ) 1) : s*x ∈ Icc (0:ℝ) t :=
+        ⟨mul_nonneg h.1 hx.1.le,(mul_le_of_le_one_left hx.1.le h.2).trans hx.2⟩
+      have scale (s : ℝ) : s • (x : ℂ) = ((s*x : ℝ) : ℂ) := by simp [Complex.real_smul]
+      rw [show b (n+1) = b n * (1/2) by unfold b; rw [pow_succ,mul_assoc],hf x hx p]
+      have inside := disc_real (show x ∈ Ioo (0:ℝ) (2*R) from
+        ⟨hx.1,hr.symm ▸ hx.2.trans_lt short⟩)
+      apply step_diff hd hr.le hm hn small a inside
+        (fun _ h => (good n).1 _ (ray_mem inside h)) _
+        (ray_cont inside (good n).2.1) _ (nonneg n) _ p
+      · intro s h q
+        rw [scale]
+        exact (hu _ (mem s h) q).trans (ham q)
+      · intro q
+        simp_rw [scale]
+        exact (hc q).comp (show Continuous (fun s => s*x) by fun_prop).continuousOn mem
+      · intro s h q
+        rw [scale]
+        exact ih _ ⟨mul_pos h.1 hx.1,(mem s (Ioo_subset_Icc_self h)).2⟩ q
+  exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
+    (fun n => real_bound n t ⟨ht,le_rfl⟩ k) geo.tendsto_atTop_zero)
 
 /-- Extend all rows to one time disc with a common summable envelope.
 On the real diameter compare directly with the prescribed solution. -/
@@ -168,33 +217,10 @@ theorem disc (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
       (fun n => ((good (n+1)).2.2 k).sub ((good n).2.2 k)) Metric.isOpen_ball
       (fun n z h => inc n z h k)
   intro t ht k
-  have real_bound (n) : ∀ x ∈ Ioo (0:ℝ) (2*R), ∀ p, ‖P n x p - u x p‖ ≤ b n := by
-    induction n with
-    | zero =>
-      intro x hx p
-      rw [show P 0 x p = 0 by rfl,zero_sub,norm_neg,show b 0 = C by simp [b]]
-      exact ((hu x ⟨hx.1.le,hx.2⟩ p).trans (ham p)).trans (cap p)
-    | succ n ih =>
-      intro x hx p
-      have mem (s : ℝ) (h : s ∈ Icc (0:ℝ) 1) : s*x ∈ Ico (0:ℝ) (2*R) :=
-        ⟨mul_nonneg h.1 hx.1.le,(mul_le_of_le_one_left hx.1.le h.2).trans_lt hx.2⟩
-      have scale (s : ℝ) : s • (x : ℂ) = ((s*x : ℝ) : ℂ) := by simp [Complex.real_smul]
-      rw [show b (n+1) = b n * (1/2) by unfold b; rw [pow_succ,mul_assoc],hf x hx p]
-      apply step_diff hd hr hm hn small a (disc_real hx)
-        (fun _ h => (good n).1 _ (ray_mem (disc_real hx) h)) _
-        (ray_cont (disc_real hx) (good n).2.1) _ (nonneg n) _ p
-      · intro s h q
-        rw [scale]
-        exact (hu _ (mem s h) q).trans (ham q)
-      · intro q
-        simp_rw [scale]
-        exact (hc q).comp (show Continuous (fun s => s*x) by fun_prop).continuousOn mem
-      · intro s h q
-        rw [scale]
-        exact ih _ ⟨mul_pos h.1 hx.1,(mem s (Ioo_subset_Icc_self h)).2⟩ q
-  refine tendsto_nhds_unique ?_ (limit t (disc_real ht) k)
-  exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
-    (fun n => real_bound n t ht k) geo.tendsto_atTop_zero)
+  have sub : Icc 0 t ⊆ Ico 0 (2*R) := fun _ hx => ⟨hx.1,hx.2.trans_lt ht.2⟩
+  exact tendsto_nhds_unique (picard_tendsto hd ht.1 (ht.2.trans_le hr) ha hna hs u
+    (fun x hx => hu x (sub hx)) (fun p => (hc p).mono sub)
+    (fun x hx => hf x ⟨hx.1,hx.2.trans_lt ht.2⟩) k) (limit t (disc_real ht) k)
 
 /-- Restrict a single row of the common extension to the real diameter. -/
 theorem continuation (hR : 0 < R) (hd : 0 < δ) (hr : 2 * R ≤ δ ^ 2)
