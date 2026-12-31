@@ -143,6 +143,82 @@ and keeping every later addition changed the volume at 1.50 s
 from 2.811 to 3.477 L. The recorded hoop impulses act as external
 inputs on the edited branch. A live free rotor could respond differently.
 
+## The time traveller
+
+Give the time traveller its own page outside Freeboard. Let anyone
+play it without the console. Open with a short film of the moving
+trial. Put a **historygram** immediately beneath the film.
+
+Give each hand and the hoop a row. One bar is one push, the whole
+bundle of impulses that contact delivered in one physics tick.
+Time runs left to right. For the height of the bar, sum the lengths
+of the horizontal momentum increments over the cells and multiply
+by cell area. Use one scale for the whole film.
+Leave quiet intervals blank. Keep the ordered additions to both
+layers behind the bars. Their magnitudes alone cannot replay a push.
+
+Drag the playhead back to 0.70 s. Tap the hand’s bar or use the
+arrow keys to move between ticks and rows. Pause just before the
+push. Light up the cells it touched at tick 84. Can you make more
+water spill by taking that push away?
+
+Press **Remove**, then **Play**. Keep the original film and outline
+the missing bar on the edited run. Recompute from the last saved
+state before the edit, applying every later impulse in its original
+place and order. Label the recorded hand and hoop as the sources of
+those impulses. Draw each run's white strokes from its own transported
+tips. **Restore** puts the push back. Allow one removal at a time.
+
+Keep the camera, playhead and scale fixed when switching runs.
+Step one physics tick at a time even if the display skipped a frame.
+On a phone, expand a cluster of bars to pick a single tick. Test
+that scrubbing in either direction finds the same water as playing
+from the start. Stop at the last computed state if a run fails.
+
+### Two histories, two futures, one push
+
+Borrow [Knell’s fourth corner](https://protonk.github.io/knell/paper/square/)
+and its [paired controls](https://github.com/Protonk/knell/blob/1e325f324f05231b490c1f8a292dc36099031957/site/paper/square/index.html).
+Put four equal choices beside one large film. Stack them above it on
+a narrow screen. Within **each** corner switch between **Kept** and
+**Removed**. That gives eight runs with one question about the same
+push. Cover one answer, invite a prediction and let the player reveal it.
+Show both volumes at the playhead and the difference in millilitres.
+
+Use the tick 84 hand push from the original recording in all four
+corners. Start both rows with the first hand stroke. In A omit the
+hoop impulses up to the push. In B keep them through the hoop
+update just before the hand at tick 84. In **Alone** let the water
+go on without further input. In **Rest of film** give both rows
+the same recorded hand and hoop impulses from tick 85 on.
+
+How many extra litres have left by 1.50 s if we remove the push?
+Subtract the kept run from its own edited partner. These are local
+measurements with the ordinary outlet at 120 Hz on the 192 × 96 grid.
+
+| Before the push | Alone | Rest of film |
+| --- | ---: | ---: |
+| A · Hand only | +1.550 L | +0.981 L |
+| B · Hand and hoop | +1.439 L | +0.666 L |
+
+Start with B and the rest of the film. Step forward once. Removing
+the push has saved 1.39 mL. When does the edited run first lose
+more water? It happens at the end of tick 90, about 0.758 s.
+Let the player find that date before showing the final difference.
+
+### What if we repeat the motion?
+
+Try this separately with live contacts. Skip the hand motion at
+tick 84. Join the original path one tick into the second stroke,
+one thirtieth of the way along it, and finish on schedule. Keep the
+same motor commands and free the axle at 0.75 s. Recompute each
+push from the arriving water and the hand's remaining reserve.
+The historygram now belongs to the new run.
+
+In this trial the edited pool lost 3.105 L by 1.50 s. Replaying the
+recorded impulses after the same omission gave 3.477 L. Try stepping
+from tick 84 to 85 and comparing the two bars under the same hand.
+
 ## When can someone try it?
 
 First make tick 72 reproducible in the [console workshop](examples/freeboard/toys.md).
