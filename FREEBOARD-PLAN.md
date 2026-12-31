@@ -1,4 +1,8 @@
-# Waterworks
+# Waterworks experiments
+
+The [Waterworks plan](WATERWORKS-PLAN.md) sets out what to build and
+how to check it. This notebook keeps the preparations, measurements,
+derivations and further experiments together.
 
 In [Freeboard](https://protonk.github.io/a-pulso/freeboard/) we start
 with what a player can feel and do. The model governs what happens.
@@ -170,20 +174,50 @@ the sealed record and measure volume in the open run itself.
 ### Which water went over?
 
 At 120 Hz the ordinary rim first spills at 0.650 s. Three right-wall
-lanes, 64 through 66 counting from zero, release 0.807 mL together.
+lanes, 64 through 66 counting from zero, release 0.807149 mL together.
 The sealed peak comes later, at 0.875 s on both faces of the near
 right corner. Select each corner face separately in the open run.
 Record each `send` before packet merging. The two faces share
 one upper layer and refill once.
 
-Choose one release or a stretch of wall and a time window. Go back
-to the lift. Did water under the hand supply it, or did the wave
-push other water out ahead? Use the [backward calculation](#which-water-supplied-this-spill)
-on that open run. Put a dose in the earlier water, predict the mass
-that will leave through the selection and replay forward. Go only
-as far back as the accepted transfers can be reproduced. A final
-snapshot cannot tell us the earlier shares. Repeat at 1.620 m and
-compare the contributing cells and layers at the two first spills.
+Trace those three sends [back to tick 72](#which-water-supplied-this-spill).
+At release put 1 mg in a disk of radius 1 cm centred on the upper
+cell where the hand stopped, column 182, row 86. Repeat at (191, 65).
+The [donor rule](#what-moves-the-dye) predicts zero and 0.234655
+micrograms recovered. The six ticks contain eight accepted sweep
+pairs. Each moves dye at most one column. The first dose is nine
+columns away. Forward and backward calculations agree on these
+transfers. This checks the accounting. Repeat at 1.620 m and
+on finer grids to see how the inferred sources change.
+
+**Which push would you leave out?** Start with `new Pool(1.09)`
+at 120 Hz. Set `my` to 0.5 across the far row (row 0). Give row 0
+a push of $+0.08$ and row 1 a push of $-0.25$. For each push add
+its value to `my` and $\sqrt 2-1$ times that value to `sy` in every
+cell of the row. Mark both layers of row 1. Predict how much colour
+will cross the far wall in one tick and how much water each removal
+will save. Then try both removals together.
+
+| Prescribed pushes kept | Both | Row 0 | Row 1 | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| Measured far-wall spill (mL) | 30.688 | 0 | 142.075 | 0 |
+
+For total push $d$, the two layer rates from row 0 to row 1 are
+$(0.5+d\pm(\sqrt 2-1)d)/4$. Both are positive in every trial.
+Row 1 supplies none of this spill. Its push slows the departure
+of water from row 0 enough to cause the spill. Removing the other
+push loses an extra 111.39 mL. The two savings do not add.
+This tests prescribed impulses on adjacent rows in one sweep pair.
+
+**Can a drop release clear water?** Start at rest at 1.12 m.
+Mark the upper water at far lane 85. Seal the first tick. If that
+lane reads positive dye, set the whole rim to 1.00 m for tick two.
+Otherwise keep it sealed.
+Collect only lane 90. At 120 Hz the open setting sent 30.760 mL
+there. The rule predicts zero trigger dye in the cup. A second
+colour invisible to the gate at 1 mg/L in the upper half of lane 90
+should return 0.030760 mg. Withhold the first drop. A live gate
+stays closed. Replaying its recorded setting still fills the cup.
 
 **Try to fool the dye bell.** Start at rest at 1.12 m with a 1.00 m
 rim, clear water above and 1 mg/L below. Listen at far lane 85 for
@@ -296,7 +330,7 @@ inputs on the edited branch. A live free rotor could respond differently.
 
 Open with a short film of the moving trial. Put a
 **historygram** immediately beneath the film. Let anyone scrub,
-remove a push and play forward without the console.
+remove a push and choose how to continue without the console.
 
 Give each hand and the hoop a row. One bar is one push, the whole
 bundle of impulses that contact delivered in one physics tick.
@@ -307,22 +341,68 @@ Leave quiet intervals blank. Keep the ordered additions to both
 layers behind the bars. Their magnitudes alone cannot replay a push.
 
 Drag the playhead back to 0.70 s. Tap the hand’s bar or use the
-arrow keys to move between ticks and rows. Pause just before the
-push. Light up the cells it touched at tick 84. Can you make more
-water spill by taking that push away?
+arrow keys to move between ticks and rows. Give each bar a screen
+reader label with the contact, tick, time and impulse. On a phone,
+expand a cluster to pick a single bar. Light the cells it touched.
+Can you make more water spill by taking that push away?
 
-Press **Remove**, then **Play**. Keep the original film and outline
-the missing bar on the edited run. Recompute from the last saved
-state before the edit, applying every later impulse in its original
-place and order. Label the recorded hand and hoop as the sources of
-those impulses. Draw each run's white strokes from its own transported
-tips. **Restore** puts the push back. Allow one removal at a time.
+### The instant after Remove
+
+Press **Remove**. Outline the missing bar. Stop **before** the
+first action that depends on the visitor’s choice, even if it comes
+later in the same tick. Leave the future blank. Here the hoop has
+already acted at tick 84. Skip the hand, advance the water and show
+the next choice in the film.
+
+> **0.708333 s · Tick 85 · The hoop is about to push**
+>
+> Water out so far · **Kept** 90.616 mL · **Removed** 89.222 mL
+>
+> Both trials drive the hoop at π/3 rad/s. Which push comes next?
+>
+> Torque per unit density · **Recorded** 14.333394 · **Responding to this water** 14.347752
+>
+> **Repeat the old pushes** · **Let them respond** · **Take both out**
+
+The two [hoop loads](examples/freeboard/toys.md#controls-and-units) preview the
+alternatives for **Removed**. Apply the visitor’s choice to both
+**Kept** and **Removed**.
+
+* **Repeat the old pushes** plays the original additions in order.
+  Only **Removed** skips the selected bars.
+* **Let them respond** shows a separately prepared [Motion pair](#what-if-we-repeat-the-motion).
+  The gesture and motor commands are prescribed. The hand and hoop
+  each feel their own water. Verify that each run reproduces its
+  column’s five fields and exits up to this choice. Without matching
+  runs, omit the live preview and button. A film cannot supply the
+  missing hand reserve or rotor history.
+* **Take both out** detaches hand and hoop immediately in both runs.
+
+**Whole stroke** previews exactly which bars will go. Use it only
+when the recording identifies them unambiguously. Keep single bars
+selectable. The second stroke spans 30 hand pushes, ticks 84 through
+113. The hoop acts throughout the omission. Ask at **tick 85**
+whether to repeat the old pushes or let the contacts respond.
+If only the recording is available, ask the visitor to confirm
+that choice or restore the stroke. At tick 114 ask whether to
+continue that way or take both out. Keep both decisions with the
+result.
+
+Before **Play**, predict whether removing one push will spill more
+or less by 1.50 s, and by how much. Plot **Removed minus Kept**
+in millilitres against time, with a zero line. For the single bar
+at tick 84, both the recorded and responding comparisons still show
+a saving at 0.75 s. By 1.50 s both show a loss. Try the other
+choices against the same prediction.
+Keep the chosen continuation beside every curve and total.
+**Restore** returns to the intact original film. Allow one edit at a time.
 
 Keep the camera, playhead and scale fixed when switching runs.
 Step one physics tick at a time even if the display skipped a frame.
-On a phone, expand a cluster of bars to pick a single tick. Test
-that scrubbing in either direction finds the same water as playing
-from the start. Stop at the last computed state if a run fails.
+Draw each run's white strokes from its own transported tips. Seek
+from a saved state before the edit. Test that scrubbing in either
+direction finds the same water as playing from the start. Stop at
+the last computed state if a run fails.
 
 ### Two histories, two futures, one push
 
@@ -405,6 +485,44 @@ water, rotor and commands ahead. Do those data determine whether
 more than 3.25 L will escape by 1.50 s? The two answers differ.
 Record the hand's two counters as well and ask again on that pair.
 Compare the fraction of a common earlier dose that escapes in each run.
+
+### How long does the match last?
+
+At `c6e7f7b` we ran the [six trials](WATERWORKS-PLAN.md#one-instant-three-futures)
+from rest at 120 Hz. Use the ordinary moving trial and its recording.
+Keep the hand push at tick 84 in one column and omit it in the other.
+For Motion, skip the corresponding piece of the path as above. For
+release, stop applying impulses in both columns just before tick 85.
+Unedited impulse replay agreed with Motion in all five fields and
+cumulative spill at each of 600 ticks. The two edited preparations
+agree up to the start of tick 85. The table gives **removed minus
+kept** in millilitres, with a positive sign for extra loss.
+
+| Time (s) | Both out | Recorded pushes | Responding contacts |
+| ---: | ---: | ---: | ---: |
+| 0.708333 | −1.394 | −1.394 | −1.394 |
+| 0.750000 | +27.523 | −4.260 | −3.770 |
+| 0.758333 | +56.156 | +7.072 | +5.418 |
+| 1.500000 | +1438.948 | +666.119 | +294.885 |
+
+The six cumulative volumes stayed fixed through 5 s. The effect of
+the edit depends on both the continuation and the observation date.
+
+Extend the omission to ticks 84 and 85. In Motion rejoin the path
+two thirtieths of the way along the stroke. At tick 85, compare
+the [recorded and responding hoop](#the-instant-after-remove) before
+either hand returns. The two loads differ even though the motor
+still sets the speed. The two sets of additions differ in 531 cells
+in each momentum field. By tick 86 the greatest depth difference is
+0.0763 mm. By 1.50 s the edited film has lost 4.270 L and the live
+skip 3.535 L.
+
+Finally omit the entire second stroke, ticks 84 through 113, with
+no other change to the motor or the first stroke. All 29 hoop pushes
+from 85 through 113 differ. At the start of tick 114 the edited
+film has lost 10.198928 L and Motion 10.194870 L. The largest depth
+difference over the grid is 20.309 mm. A release here would start
+from different water in the two trials.
 
 ### Which clock matters?
 
@@ -584,7 +702,9 @@ available for every comparison.
 
 Give these inputs distinct OCaml types. Record the solver revision,
 grid, bed, units, clocks, branch point, doses and boundary decisions
-with each trial.
+with each trial. At the branch point name the next operation, down
+to which contact acts next. Save a full tick boundary and replay the
+intervening operations in order to reach a cut inside a tick.
 
 * **Release.** Save the tick, next sweep, rim and inventory with
   `h`, `mx`, `my`, `sx`, `sy` in row order. Use little-endian binary64
@@ -598,6 +718,14 @@ with each trial.
   Feed each point when it became available. A queued future point
   can change interpolation. Replay the prefix to restore live hand
   and rotor state. The five water fields alone cannot do that.
+
+For each [boundary](#change-the-listener), keep the rule and its
+memory separately from its dated settings. When replaying settings,
+specify when each takes effect and how long it holds. A changed run
+may subdivide a tick differently. Test the settings at the new
+accepted dates and compute discharge on the arriving water. When
+running the rule live, restore its memory at the cut and let it
+decide again. Record any new choices it makes.
 
 ### What did the instrument settle?
 

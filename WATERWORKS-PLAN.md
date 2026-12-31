@@ -1,0 +1,258 @@
+# Waterworks
+
+[Freeboard](https://protonk.github.io/a-pulso/freeboard/) begins with a
+gesture a player can feel. Waterworks begins with an experiment someone
+else can repeat. Give them the water at a particular instant. What else
+must they keep to answer the question?
+
+This is a design for three tanks that share Freeboard's two-layer model.
+The [experiment notebook](FREEBOARD-PLAN.md) records local trials and
+proposed calculations. The tanks are still to be built.
+
+| Tank | What does the experimenter keep? | Where to work |
+| --- | --- | --- |
+| [Excursion](FREEBOARD-PLAN.md#excursions) | The water at release | Choose a rim, listen for a crossing and trace a spill from OCaml. |
+| [Impulse](FREEBOARD-PLAN.md#history) | A film's dated pushes | Scrub, remove a push and compare runs in a JavaScript player. |
+| [Motion](FREEBOARD-PLAN.md#rules) | A gesture and motor commands | Change a rule in OCaml and find the first contact that responds differently. |
+
+At every cut ask **what can still respond to the water?** Try the
+same question about the hand, the hoop and a gate that can see dye.
+
+## One instant, three futures
+
+Freeze the [moving hand and hoop](FREEBOARD-PLAN.md#what-if-we-repeat-the-motion)
+at the start of tick 85, before either contact acts. The clock runs
+at 120 ticks per second.
+**If we take both away now, will more water spill by 1.50 s or less?**
+Let a person predict, then run both futures from the unedited film.
+Letting go spills 9.471 L. Continuing the gesture spills 2.811 L.
+
+Now go back to tick 84 at 0.70 s. Keep the hoop's push and remove
+the hand's. In a separate Motion trial skip that piece of the gesture
+and rejoin the path on schedule. At the start of tick 85 the two edited
+runs agree in all five water fields and in the 89.22 mL already out.
+
+Cover the answers. **With the push gone, will the total exceed
+3.25 litres?** Read across a row to find the effect of the edit.
+Read down a column to find the effect of changing what happens next.
+
+| What happens from tick 85 | Kept | Removed | Removed minus kept |
+| --- | ---: | ---: | ---: |
+| Excursion · detach both contacts | 9.471 L | 10.910 L | +1.439 L |
+| Impulse · play the original remaining pushes | 2.811 L | 3.477 L | +0.666 L |
+| Motion · run the gesture and motor commands | 2.811 L | 3.105 L | +0.295 L |
+
+These are [local checks](FREEBOARD-PLAN.md#how-long-does-the-match-last)
+at `c6e7f7b` on the ordinary grid. We measured cumulative volumes at
+1.50 s and rounded after subtraction. Of the 10.910 L in the edited
+release, 10.821 L left after the cut. All six totals held through 5 s
+in this trial. At 0.75 s the edit already increases loss on release,
+but still saves water in the other two rows.
+
+**Try to break the match.** Omit two hand pushes, ticks 84 and 85,
+then rejoin the path. At 85 the motor still prescribes the same speed.
+The recorded hoop push was a response to the original water. The live
+hoop responds to the edited water. Their pushes differ before the hand
+returns. By tick 86 the largest depth difference is already 0.0763 mm.
+Releasing both at this point would start from different water. Run
+them on instead. At 1.50 s the film edit spills 4.270 L and the live
+skip spills 3.535 L.
+
+## What happens when I press Remove?
+
+Put a strip of pushes, the **historygram**, below a single film.
+Scrub to one bar and see which cells that hand or hoop touched.
+Leave a gap where the bar was. Advance only to the first action
+whose value depends on the choice of continuation. **Stop before
+applying it.** In this example the hoop moves first at tick 85.
+
+> The hand's push is gone. The hoop is about to push.
+>
+> Water out so far · **Kept** 90.616 mL · **Removed** 89.222 mL
+>
+> **Repeat the old pushes** · **Let them respond** · **Take both out**
+
+[Preview the two hoop loads](FREEBOARD-PLAN.md#the-instant-after-remove)
+on the edited water. The first comes from the recording. The second
+requires a separate live run that got here by skipping that piece of
+the gesture. Offer the live choice only when both columns have matching
+preparations. For an arbitrary film edit we may have no such pair.
+
+Let someone select the whole second stroke too. It spans 30 hand
+pushes. Waiting for the end silently chooses 29 intervening hoop
+pushes. At 0.95 s the two edited pools differ by only 4.06 mL in
+total spill, yet by as much as 20.3 mm in local depth. Ask at tick
+85 how the hoop should act during the gap. Offer to take both
+contacts out at the end, from the water each choice actually made.
+
+Keep the original film. Pair **Kept** and **Removed** under the same
+choice. Plot **Removed minus Kept** over time. Keep the continuation
+and deadline beside the result. Let the visitor try the other
+continuations against the same prediction. For a harder test
+give [two histories and two futures](FREEBOARD-PLAN.md#two-histories-two-futures-one-push)
+equal space. See if a prediction survives all four combinations.
+
+### How to test the design
+
+Our first draft had only the three edited totals. Opus 5.6 asked
+for the kept runs and predicted where a longer omission would break
+the match. We ran both tests and brought back the screen after
+**Remove**. Opus spotted a risk in waiting until the end of the
+stroke. A visitor could think the experiment was over and mistake
+the remaining choices for playback controls.
+
+Try the earlier choice with a new visitor. Let them make one edit.
+Ask how much water the push kept in.
+Listen for them to ask what the hoop did next and how long we waited.
+Try the same test with a whole stroke. Keep the choice explicit even
+when a responding run is available. We want to learn which experiment
+the person meant to ask for.
+
+## Which water gets out first?
+
+Start with [tick 72](FREEBOARD-PLAN.md#try-tick-72). Lift the hand
+and hoop at 0.60 s. Seal the pool and run to 1.50 s at 120 Hz.
+Give the search only a bell. It rings if any wall cell exceeds
+the chosen height at an accepted outlet test. Check 1.460 and
+1.650 m, then bisect until the gap is under one millimetre.
+A run cut short without a ring settles neither end. Eight midpoint
+answers put the hidden peak of 1.635221 m in (1.63515625, 1.6358984375] m.
+Now vary where and when the bell listens. [Make the rim respond](FREEBOARD-PLAN.md#change-the-listener)
+to a crossing. Before bisecting again, check that lowering the
+setting always preserves a yes.
+
+Open the ordinary 1.460 m rim from the same release. Check the
+first spill against the sealed crossing. At 0.650 s the right wall
+sends 0.807149 mL through lanes 64–66 together. **Did any come
+from where the hand stopped?**
+
+Trace those three sends [back to release](FREEBOARD-PLAN.md#which-water-supplied-this-spill).
+Predict the recovered dye, then replay twice. Each time put 1 mg
+in a disk of radius 1 cm centred on an upper cell. Try the last hand
+cell (182, 86), then the wall cell (191, 65), counting from zero.
+The proposed donor calculation gives zero, then about 0.235 micrograms.
+The six ticks contain eight accepted pairs of sweeps. Water can
+cross at most eight columns. The hand cell is nine away.
+
+Weight the source fractions by the original layer volumes. Their sum
+must give the spill. Forward and backward checks use the same transfers,
+so agreement tests the accounting. Use the [exact translation and mixing
+checks](FREEBOARD-PLAN.md#what-would-persuade-us) and refine the grid
+before interpreting how much dye the model spreads.
+
+### Who filled the cup and which push mattered?
+
+Give [two adjacent rows](FREEBOARD-PLAN.md#which-water-went-over)
+one prescribed push each. Removing a push leaves the row's water in
+place. Ask for two predictions before revealing either answer.
+Where would you put dye to recover the most in a cup at the far wall?
+Which push would you remove to save the most water?
+
+The second row supplies no water to that cup. Removing its push
+saves all 30.688 mL. Removing the first row's push spills another
+111.39 mL. Now predict what removing both does. The cup stays dry.
+Shares of a fixed spill must add up. Here the effects of the edits
+do not. This is a constructed example. Can we find the same separation
+with ordinary gestures further apart?
+
+### Can a drop release clear water?
+
+Give [every tank a bottle](FREEBOARD-PLAN.md#a-bottle-of-contrast-dye).
+Specify time, position, footprint, layer and mass. With fixed gate
+settings, check that adding dye changes no water field, contact,
+step or exit. A drop becomes an intervention if a rule can read it
+and act on the reading.
+
+In a pool at rest, let dye at lane 85 open the rim on the next tick.
+Catch water five lanes away. The open setting sends 30.760 mL
+into the cup. Expect no trigger dye there. Check the source with
+a second colour invisible to the gate. At 1 mg/L in the upper
+water at the cup, expect 0.030760 mg back.
+
+Now remove the trigger dose. Stop at the first gate decision.
+A recording still opens the rim. A gate looking for this colour
+stays shut. Recompute source fractions if the transfers change.
+
+## What can an observer find out?
+
+Use [Dovetail's finite checks](FREEBOARD-PLAN.md#what-did-the-instrument-settle).
+List the possible trials and what the observer may read. A new reading
+can use the same run. A changed intervention takes a fresh run. For
+each question, give a checked answer for every listed case or exhibit
+two with the same readings and different answers.
+
+Try to identify three hidden gates from an opening bell. One always
+replays **open**. Two read the same upper cell at rest and open at
+0.5 and 1 mg/L respectively. Before the first test, give the clear
+cell two doses, each raising its concentration by 0.6 mg/L. All
+three gates open. Even the complete water and dye records agree.
+Which trials should we ask for next?
+
+Withhold one dose. Only the 1 mg/L gate stays shut. Withhold both.
+Only the recording opens. These trials identify the three candidates.
+Add a gate set at 0.1 mg/L. It agrees with the 0.5 gate on every
+trial so far. Try a single dose giving 0.25 mg/L.
+
+## What travels with the water?
+
+Use [native OCaml](FREEBOARD-PLAN.md#one-model-three-tanks) for
+Excursion and Motion. Both must work without graphics. Keep the
+Impulse film in browser JavaScript so it can run on its own. Have
+OCaml send batches to a local Deno process running that same solver.
+Send live gate rules up front so they can act before discharge.
+
+Save the [exact point in the update](FREEBOARD-PLAN.md#what-crosses-between-tanks)
+as well as the clock time. The hoop can already have acted at 0.70 s
+while the hand still has to push. Keep the revision, grid, bed, clocks, sweep
+order, fields, tracer and inventories. Store an earlier reproducible
+start for any part of the film we let someone revisit.
+
+For each hand, rotor, gate and experiment program, state what it will
+do next. A program that moves the rim after hearing a bell belongs
+on this list too.
+
+| Choice | What to save | What happens after an edit |
+| --- | --- | --- |
+| Detach | When it stops acting | Cancel its pending actions |
+| Follow a recording | Source run and ordered, dated actions | Apply the same commands or impulses to the new water, stating which |
+| Respond | Rule, memory and the inputs fixed from outside | Read the changed water and compute new actions |
+
+Keep the distinction at every level. In Motion, the hand responds to
+the current while the person's path is prescribed. The path says
+nothing about how that person would react to seeing a different wave.
+For a recorded gate, preserve the opening settings. Compute the actual
+discharge from the water that arrives.
+
+Never merge trials simply because their water fields match. If the
+live state cannot be restored or reproduced, leave that continuation
+unavailable. A new hand with a new reserve is a new intervention.
+Record the parent run, edit, continuation and requested horizon.
+Record the last time actually reached. If the preparation stopped
+short, there is no water at the requested cut to experiment on.
+If a continuation stopped short, report what was seen up to that
+point and leave its final total unknown.
+
+## What to build first
+
+1. **Excursion.** Reproduce the [two bells](FREEBOARD-PLAN.md#what-did-the-instrument-settle)
+   from a saved release. Then try the [interior curtain](FREEBOARD-PLAN.md#can-you-ring-the-inside-while-the-outside-stays-silent)
+   and trace the first spill. Balance the dye inventory through a
+   corner. Run the two rows and the remote gate with and without dye.
+2. **Impulse.** Reproduce the tick 84 edit in the film. Verify all
+   eight runs in the four corners against playback from the start,
+   including a backward seek. Check the sign change. Try a film
+   without a live preparation and a second hand acting in the same
+   tick. No disputed push should play before the choice.
+3. **Motion.** Run the same gesture under [two outlet rules](FREEBOARD-PLAN.md#rules).
+   Check the first changed discharge, the next push and the final
+   totals. Pass the new impulses to the film and the released water
+   to Excursion. Reproduce all six opening runs and the whole stroke
+   from saved inputs.
+
+Measure the cost of repeated branches. Vary the [contact and water
+clocks](FREEBOARD-PLAN.md#which-clock-matters) separately, then the
+grid and sweep order. Try [sharpening peaks](FREEBOARD-PLAN.md#does-a-peak-sharpen-after-the-lift)
+in the pool. Study the moving annulus and global regularity with the
+[periodic equations](FREEBOARD-PLAN.md#further-experiments-with-the-periodic-equations).
+A bell in a two-layer simulation cannot settle regularity for a
+three-dimensional solution.

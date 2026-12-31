@@ -18,7 +18,7 @@ Can two strokes spill water if neither would do it alone? [Try it in the pool](h
 
 The [JavaScript toys](examples/freeboard/toys.md) let you repeat a stroke at a different time, read the current at one place or release a hoop into the moving water.
 
-[Waterworks](FREEBOARD-PLAN.md) is a plan for three experiments with the same water. Find the source of a spill by moving a boundary. Remove one push from a film. Replay a gesture under a different rule. Each tank has a bottle of contrast dye.
+The [Waterworks plan](WATERWORKS-PLAN.md) starts with the same water in three experiments. Let go, replay the remaining pushes or repeat the gesture. The [experiment notebook](FREEBOARD-PLAN.md) gives the preparations, boundary tests and proposed contrast dye model.
 
 ## The library
 
