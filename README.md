@@ -12,6 +12,8 @@ We give conditions for reaching the chosen time and bounds on how much an earlie
 
 In §1.42 [deal the fourteenth card](https://protonk.github.io/a-pulso/ace/). Walk a missing rank from four to jack and decide where to move the ace. Then ask which Fourier rows have to change roles together. [Four exercises](paper/onboarding/ace.md) lead into the argument. [Three dates for the same rows](docs/three-dates.md) asks how long the agreement could last under two additional hypotheses.
 
+Follow the [footnotes](connections/) from two proposed traces on [p. 428](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=428) to the price of using the same answer for both. The notes lead back to the paper and to short proofs in Rocq.
+
 ## Freeboard
 
 Can two strokes spill water if neither would do it alone? [Try it in the pool](https://protonk.github.io/a-pulso/freeboard/). The [simulation](examples/freeboard/README.md) uses a short [unforced motion](examples/Water/README.md) to update the currents near the surface and the bottom.

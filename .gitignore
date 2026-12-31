@@ -3,3 +3,10 @@ __pycache__/
 .DS_Store
 /paper/onboarding/local/
 /waterworks/_build/
+/connections/*.glob
+/connections/*.vo
+/connections/*.vos
+/connections/*.vok
+/connections/.*.aux
+/connections/.lia.cache
+/connections/.nra.cache

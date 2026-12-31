@@ -56,6 +56,8 @@ def numbered_pages(blocks):
         if block["t"] == "Header":
             level, attrs, words = block["c"]
             number = words[0].get("c", "")
+            if current == (1, 6, 3):
+                laid_out.append({"t": "RawBlock", "c": ["latex", r"\par\endgroup"]})
             if not re.fullmatch(r"(?:\d+\.){1,3}", number) or len(words) < 3:
                 raise ValueError(f"Expected a numbered heading, got {number!r}")
             key = number[:-1]
@@ -90,6 +92,10 @@ def numbered_pages(blocks):
             labels[key] = len(pages)
             block["c"][0] = level - 1
             attrs[0] = "s-" + key.replace(".", "-")
+            # Keep the midpoint rule, its note and the first use on one page.
+            if key == "1.6.2":
+                laid_out.append({"t": "RawBlock", "c": [
+                    "latex", r"\begingroup\setlength{\parskip}{0.24em}"]})
         laid_out.append(block)
         # Give the proof map closer paragraph spacing on its own page.
         if block["t"] == "Header" and key == "1":

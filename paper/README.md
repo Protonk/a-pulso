@@ -26,6 +26,15 @@ or title. For instance, §1.9.18 leads to the speed bounds for the two
 lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
+In a footnote the blue section numbers lead to other questions.
+Try starting on [p. 454](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=454)
+with two launches that give the same answer at every destination.
+What changes when the cut takes in one more row?
+Each **Proof** link opens an entry in [Connections](../connections/),
+with a Rocq calculation and the inputs it needs from the article.
+The main argument stands on its own. The [reader trials](../connections/readings.md)
+describe four walks and what happened when the readers changed a premise.
+
 The [reading workshop](onboarding/) has independent entrances at
 [the two clocks](onboarding/clocks.md), [the fourteenth card](onboarding/ace.md)
 and [the pool](onboarding/pool.md).

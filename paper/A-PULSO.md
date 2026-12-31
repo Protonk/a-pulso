@@ -878,7 +878,9 @@ positive, $T^f_{s,t}1(a)>0$ is equivalent to attainment.
 By the positivity law for $G$, $T^f_{s,t}G(a)>0$ is equivalent
 to attainment with a global unforced future from that endpoint.
 On attainment the fresh reading is
-$T^f_{s,t}G(a)/T^f_{s,t}1(a)$.
+$T^f_{s,t}G(a)/T^f_{s,t}1(a)$.[^switch_off]
+
+[^switch_off]: Try the kicks of §1.5.1. On arrival $R(d)=q_z(s,t)G(z(t)+d)$. On a miss use $R(d)=0$ for every $d$ here, keeping the failure tag. Thus $\max R=T^f_{s,t}1(a)$ by cancellation, whereas $R(0)=T^f_{s,t}G(a)$. Which of these must be positive under the bound in §1.42.17? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#switch_off)
 
 The resulting tests satisfy
 $$
@@ -1105,7 +1107,9 @@ continuation answers exactly when it is constant at fixed $(u,A)$.
 Necessity follows by applying the same reader to equal data. For
 sufficiency assign the common answer to each realized record. The
 answer itself may be a function of a question named later. We impose
-no computational restriction on the reader.
+no computational restriction on the reader.[^peak_recovery]
+
+[^peak_recovery]: Try both cancelling kicks. Agreement there makes each maximum at least the other. Uniqueness then identifies the kicks. Who chooses the two questions in §1.39.3? Try allowing error in §1.6.9. Or fix the questions first. Can the kicks $\pm U_i$ distinguish the two starts $\pm U_j$ of unit weight on disjoint directions of §1.5.3? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#peak_recovery)
 
 #### 1.5.2. Ask one question after erasing the instructions
 
@@ -1210,7 +1214,9 @@ A_u(0,2h)=\frac{1-\delta^2}{256}.
 $$
 All scalar rows and the signed net impulse match. Equality of the
 endpoint pair gives all continuation answers by §1.5.1.
-We are free to choose $h$ and $M$ together at the end.
+We are free to choose $h$ and $M$ together at the end.[^edited_price]
+
+[^edited_price]: Take $\delta=1/2$. Just after the middle kick add $-R U_j$, $0<R\le1/24$. The waves are independent of $y$ and move along $y$, so both halve by heat alone. The second coast costs $3(1/16\mp R)^2/8$ by integration, with subtraction on a match and addition on disjoint supports. The last kick leaves $-R U_j/2$ either way. Thus fresh $G$ agrees but the two values of $-\log Q$ differ by $3R/32$. For this question the best shared error in $-\log Q$ is $3R/64$ (§1.6.2). What changes for $Q$ itself? Try the same cancelling kick in §1.5.1. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#edited_price)
 
 #### 1.5.4. Select one direction with a kick
 
@@ -1443,7 +1449,9 @@ reply.
 Consequently, to force two histories with the same public data
 to take different words, we need only one late question on which
 their answers differ by more than $2\varepsilon$. The question can
-depend on the pair.
+depend on the pair.[^one_word]
+
+[^one_word]: Two possible real answers cost half their gap by the midpoint rule. Try §1.39.3, §1.41.1 or §1.5.3. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#one_word)
 
 #### 1.6.3. Defeat every finite width at one tolerance
 
@@ -1676,7 +1684,9 @@ $|p-q|\le E$. Taking $g=0$ now gives
 $$
 m|G(x)-G(y)|\le E+|p-q|G(y)\le2E.
 $$
-The second weight $q$ may include a further factor.
+The second weight $q$ may include a further factor.[^zero_kick]
+
+[^zero_kick]: The two kicks in §1.5.1 control the peak heights. Why ask a third question? On the wave of §1.5.3 take unit weights and amplitudes $7/8,9/8$. Both discrepancies are $E=1-e^{-1/32}<1/32$. At zero the gap is $e^{-81/128}(e^{1/4}-1)>1/8$ since $e^{-81/128}>(1-81/512)^4>1/2$. Even with $m=1/2$ this defeats the desired bound from the first two questions alone. What is special about the two losses in §1.39.3? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#zero_kick)
 
 Apply the suffix bound of §1.2.6 to two allowed kicks at the same
 time. It gives
@@ -6214,7 +6224,9 @@ $$
 Each shear key has zero work and gain $-256$. Hence
 $Y'=4(-256+g_0+2g_1+5g_2)$ is $108$ and $352$ respectively.
 The squared slope rises in both launches. It rises faster
-at $h=2$ even though the recipient's gain $g_2=108$ is unchanged.
+at $h=2$ even though the recipient's gain $g_2=108$ is unchanged.[^two_edges]
+
+[^two_edges]: Call the transfers $a,b$. The three works are $-a,a-b,b$. Weight by $1,2,5$ and count conjugates to get $2a+6b$. The one-sign cuts in §1.41.1 give $-2b,-2a$. Can you price a deletion in §1.20.2 from just these two cuts? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#two_edges)
 
 In both launches $D_{2,1}(u)=128$. At $h=1$ the helper
 gives up $64$ in total. At $h=2$ it receives exactly as much
@@ -9777,7 +9789,9 @@ Now delete that pair. The neighbours have only diffusion
 left at launch, giving rates $-100$ and $-500$. Keeping the
 pair adds $-1000\sigma$ and $1000\sigma$ respectively.
 These changes cancel. With weights $1$ and $5$ and counting
-conjugates, they give $2(-1000+5000)\sigma=8000\sigma$.
+conjugates, they give $2(-1000+5000)\sigma=8000\sigma$.[^middle_price]
+
+[^middle_price]: Give only the launch sizes and the middle gain. They agree, so zero is the best shared prediction for this effect, with error $8000$ (§1.6.2). In the notation of §1.16.1 both transfers here are $1000\sigma$. The original one-sign cut in §1.41.1 would read $-2000\sigma$ and give away the sign. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#middle_price)
 
 For any attained state $u$ put $\lambda_k=|k|^2$. Let $u^{\setminus k}$
 denote the state with the pair $\{k,-k\}$ removed. Use the
@@ -18645,12 +18659,14 @@ $$
 Every squared distance has the same addition $D$.
 Two runs agree on all these questions exactly when
 their traces and limiting energies agree. For **a
-given pair** it suffices to try their two traces.
+given pair** it suffices to try their two traces.[^trace_price]
 Indeed if these are $a,b$, equality at $a$ and $b$
 requires
 $$
  D_a=D_b+\|a-b\|_0^2,\qquad D_b=D_a+\|a-b\|_0^2 .
 $$
+
+[^trace_price]: The differences are $D_a-D_b\pm\|a-b\|_0^2$. The larger absolute difference is $|D_a-D_b|+\|a-b\|_0^2$. For these two candidates and just these two questions, halve it for the best shared error with a free real reply per question (§1.6.2). What if the reply must be one of the two readings? Find both defects again in §1.42.4. In §1.5.1 how far does each table fall from its peak at the other table’s cancelling kick? Must the drops agree? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#trace_price)
 
 Put $e_F(t)=\sum_{k\notin F}|u_k(t)|^2$. Subtract
 the finite sum on $F$ from $E(t)$. We find
@@ -18689,7 +18705,9 @@ at $T$. Take just **one** such date after $T-\delta$.
 Glue the new piece there. Uniqueness gives agreement
 with the old motion on every closed prefix, even
 after the chosen date. The first line now identifies
-the endpoint.
+the endpoint.[^join_endpoint]
+
+[^join_endpoint]: Try arriving by §1.3.18. Any full arc from the same start under the same force agrees with this motion by uniqueness on every closed prefix. Hence attainment is exactly joining. The recurring bound supplies the arc. Can the work test in §1.42.17 replace it? What would be missing with just $D=0$ in §1.39.3? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#join_endpoint)
 
 Consequently on failure to join, for every fixed finite $F$,
 $$
@@ -19700,7 +19718,9 @@ $$
 We needed the work at row $1$, including what it
 received from row $0$. The two launches agree on
 every transfer across the original cut. Enlarging
-the cut asks for a transfer entirely outside it.
+the cut asks for a transfer entirely outside it.[^helper_price]
+
+[^helper_price]: For the launches of §1.16.1 keep the old cut and all landings. Predict the new cut. Half the gap (§1.6.2) gives error $64$, attained at $-192$. Add $h=0$. Does the old cut hide the sign in §1.20.2? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#helper_price)
 
 #### 1.41.2. A quantity we can recover
 
@@ -20488,7 +20508,9 @@ $$
 $$
 The second equality adds the lines of (146). It also follows
 by replacing each $2[z]_+$ in $2\Delta_r(t)$ by $|z|+z$.
-The signed terms cancel at each row.
+The signed terms cancel at each row.[^same_rows]
+
+[^same_rows]: Try separate dates as in §1.42.4. On any common finite list, each discrepancy of totals is bounded by the sum of absolute row errors. Can we take different lists of equal size? Put a unit at $n+1$ and compare $1,\ldots,n$ with $1,\ldots,n-1,n+1$. Both eventually include each fixed row. Can the dates themselves mislead us in §1.42.6? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#same_rows)
 
 #### 1.42.4. Which total reaches the end?
 
@@ -20531,7 +20553,9 @@ $$
 $$
 Passing the limit through this sum is equivalent
 to $D=0$. Passing it through any **finite** sum
-was free all along.
+was free all along.[^work_price]
+
+[^work_price]: Subtract the two totals to get $D$. Do so on each of two runs. The absolute difference of the gaps plus the squared distance of the traces is twice the best shared error in §1.39.3. If we remove finitely many rows from both sums, does the gap change? Try the lists in §1.42.3 or ask for a join in §1.39.4. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#work_price)
 
 There is a third operation worth trying. Set the middle
 date equal to $T$. Since $W_p(T,T)=0$, the extra score
@@ -20691,7 +20715,9 @@ $1/2$, the works from zero and to one, the squares
 and both rates agree row by row with a single cut
 at $3/8$. Yet the two strips now have **opposite**
 values of $Z$. No date on this motion gives the
-assembled field.
+assembled field.[^different_dates]
+
+[^different_dates]: On either strip the second coefficient determines $Z$. A single date would require the same nonzero number to equal its negative. The row comparisons of §1.42.3 can all be exact. Compare the unrestricted questions in §1.5.1. What extra agreement does §1.42.17 require of the dates? [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#different_dates)
 
 Move the second strip instead to $5/12$. Now $C=3/2$.
 The works in that strip change, but still cancel in pairs.
@@ -21250,7 +21276,9 @@ sizes of products alone.
 We have yet to prove that every motion passes (156),
 even when $D=0$. A join would give us the velocity
 at $T$. Whether the coast from it lasts forever is a
-second question.
+second question.[^matched_peak]
+
+[^matched_peak]: For the same start and force, §1.39.4 identifies joining with attainment. Thus the late bound holds exactly when the kick table in §1.3.18 has positive maximum. A join gives $D=0$ in §1.39.3. The converse is open. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#matched_peak)
 
 ## 2. Freeboard
 
