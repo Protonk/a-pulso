@@ -21,7 +21,7 @@ function read(name, length = columns * n) {
 }
 
 const basis = read('basis', n * n), clocks = read('clock', columns), factors = read('factor');
-const local = Float64Array.from(factors, (_, i) => {
+const local = Float64Array.from({ length: columns * n }, (_, i) => {
   const w = 2 * (i % n) + 1;
   return Math.exp(-w * w * clocks[Math.floor(i / n)]);
 });
@@ -56,9 +56,10 @@ function report(label, slot, reference, actual) {
     if (a[i] === b[i]) {
       continue;
     }
-    if (count++ === 0) {
+    if (count === 0) {
       first = i;
     }
+    count++;
     for (let mask = a[i] ^ b[i]; mask; mask &= mask - 1n) {
       bits++;
     }
@@ -84,12 +85,20 @@ function report(label, slot, reference, actual) {
       example('Largest difference', worst);
     }
   }
+  return count;
 }
 
+console.log('Deno', Deno.version.deno, 'V8', Deno.version.v8, Deno.build.target);
 console.log('Captured basis, zero-based cell, mode and slab indices. All comparisons use OCaml output.');
 report('Math.exp factors', 'mode', factors, local);
+let remaining = 0;
 for (const field of ['u', 'v']) {
   const input = read(field + '-in'), output = read(field + '-out');
   report(field + ' with Math.exp', 'slab', output, replay(input, local));
-  report(field + ' with captured factors', 'slab', output, replay(input, factors));
+  remaining += report(field + ' with captured factors', 'slab', output, replay(input, factors));
+}
+if (remaining) {
+  console.log('Differences persist with captured factors. Check product and dot rounding on both backends.');
+} else {
+  console.log('Captured factors reproduce both OCaml velocity fields bit for bit on this run.');
 }

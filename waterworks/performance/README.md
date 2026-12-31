@@ -45,17 +45,44 @@ new backend. Timing logs are meant to differ. The repository keeps
 the generator, schema, digests, environment and readings. The
 roughly 14 MiB of working buffers stay in the run directory.
 
+### Record the second set
+
+~~~sh
+sh waterworks/performance/live.sh /tmp/waterworks-live
+sh waterworks/performance/queries.sh /tmp/waterworks-queries
+~~~
+
+Run these one at a time. The [live trials](live.sh) take several
+minutes. The recorder checks the 480 and 960 Hz trials through
+180 contacts in lockstep before measuring the two implementations
+in separate processes. Supply `480` or `960` after the directory to
+repeat just one clock. The live checks include first-spill replays.
+See [the contact protocol](../CONTEST.md#hold-the-contact-dates).
+
+The [query recorder](queries.sh) includes the original binary cases,
+the crossing sweep, a second release and a synthetic pass through
+18,432 eight-slab columns. It saves checksums and raw batches.
+Its [Deno replay](damping.js) reports numerical differences between
+backends, including the first mismatching bits. Read that report
+even on success. It deliberately keeps the measurements available
+when another math library rounds differently.
+
 ## Run one experiment
 
 ~~~sh
 deno run waterworks/performance/time.js fold
 deno run waterworks/performance/time.js spill
+deno run waterworks/performance/placement.js
+deno run waterworks/performance/reuse.js
 deno run waterworks/performance/path.js
 deno test waterworks/performance
 lake build Water.Cube
+lake build Water.Damping
 cd waterworks
 dune exec ./performance/cube.exe -- --time
 dune exec ./performance/native_fold.exe -- /tmp/waterworks-first/buffers --time
+dune exec ./performance/native_fold.exe -- /tmp/waterworks-queries/buffers --sweep --time
+dune exec ./performance/damping.exe
 ~~~
 
 Fold timings begin with an intact sample line. The ordinary
