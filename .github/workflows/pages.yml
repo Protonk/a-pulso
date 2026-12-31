@@ -42,8 +42,12 @@ jobs:
           node examples/freeboard/sealed.mjs
           node examples/freeboard/strip-run.mjs
           node examples/freeboard/strip-harmonic.mjs
+          node examples/freeboard/wall.mjs
+          node examples/freeboard/opening.mjs
+          node examples/freeboard/telegraph.mjs
           node examples/freeboard/certify-strip.mjs
           python3 examples/freeboard/rim.py
+          python3 examples/freeboard/wall-volume.py
           node examples/freeboard/expiry.mjs
           node examples/freeboard/fifth.mjs
           node examples/freeboard/traces.mjs
