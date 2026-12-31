@@ -99,3 +99,17 @@
  (alias runtest)
  (deps (universe))
  (action (run %{exe:contrast.exe})))
+
+(executable
+ (name ordering)
+ (modules ordering)
+ (libraries waterworks))
+
+(executable
+ (name pushes)
+ (modules pushes)
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (action (progn (run %{exe:ordering.exe}) (run %{exe:pushes.exe}))))
