@@ -408,6 +408,7 @@ import APulso.SquareSensitivity
 import APulso.SquareShell
 import APulso.SquareShort
 import APulso.SquareTail
+import APulso.SmoothArc
 import APulso.SquareVariation
 import APulso.SquareWeights
 import APulso.SquareWindow
