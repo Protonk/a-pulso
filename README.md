@@ -18,6 +18,8 @@ Can two strokes spill water if neither would do it alone? [Try it in the pool](h
 
 The [JavaScript toys](examples/freeboard/toys.md) let you repeat a stroke at a different time, read the current at one place or release a hoop into the moving water.
 
+[Closing the Freeboard gap](FREEBOARD-PLAN.md) asks how high the water will reach at the wall if we let go now.
+
 ## The library
 
 The Lean package builds on Toromi’s unforced flow. Use `import APulso` to work with prescribed forces, changes to earlier kicks and the unforced motion after release. To inspect a result, find its section number in [the formal statements](paper/Check.lean) and follow the theorem name to its proof.
