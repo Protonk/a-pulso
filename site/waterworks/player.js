@@ -1,7 +1,7 @@
 import { HZ, LAST, LIFT, SECOND } from './edit.js';
 import { historygram } from './history.js';
 import { picture } from './picture.js';
-import { bottle } from './bottle.js';
+import { bottle, mass } from './bottle.js';
 
 const el = (id) => document.getElementById(id);
 const show = (id, yes) => el(id).hidden = !yes;
@@ -22,7 +22,8 @@ let pending = false, queued, loading, playing = false, animation;
 const ink = bottle(el, redraw, (next) => {
   doses = next;
   write('stock', 'Replaying the dye to this tick…');
-  select(frame.tick, 'dye');
+  pause();
+  request(frame.tick);
 });
 
 function choice() {
@@ -70,6 +71,9 @@ function readout() {
   for (const [i, id] of ['kept', 'removed'].entries()) {
     pressed(el(id), i === column);
     el(id).querySelector('span').textContent = volumes[i].toFixed(3) + ' mL';
+    const dye = el(id).querySelector('small');
+    dye.hidden = !doses.length;
+    dye.textContent = 'Dye out · ' + mass(frame.recovered[i]);
   }
   write(
     'difference',

@@ -5,8 +5,9 @@ import { DYE_LIMIT } from './picture.js';
 const centre = (i) => (i + 0.5) * DX;
 const clamp = (v, max) => Math.min(max, Math.max(0, v));
 const pourTicks = 12;
+const corner = { x: 9.85, y: 4.85 };
 
-function mass(mg) {
+export function mass(mg) {
   if (mg > 0 && mg < 0.000001) {
     return '<0.001 µg';
   }
@@ -21,7 +22,8 @@ export function bottle(el, redraw, onChange) {
   const drop = el('drop'), pour = el('pour'), undo = el('undo'), clear = el('clear');
   const position = el('position'), desk = el('desk');
   const hint = panel.querySelector('p'), directions = hint.textContent;
-  let x = centre(191), y = centre(65), doses = [], tick = LAST, waiting = false;
+  let { x, y } = corner;
+  let doses = [], tick = LAST, waiting = false;
   position.setAttribute('aria-live', 'polite');
   el('count').title = 'Doses scheduled across the film';
 
@@ -60,6 +62,10 @@ export function bottle(el, redraw, onChange) {
   });
   layer.addEventListener('change', aim);
   radius.addEventListener('input', aim);
+  el('corner').addEventListener('click', () => {
+    ({ x, y } = corner);
+    aim();
+  });
   el('center').addEventListener('click', () => {
     x = centre(191);
     y = centre(65);

@@ -67,6 +67,7 @@ self.onmessage = ({ data }) => {
       column,
       delta,
       volumes: runs.map((r) => r.pool.escaped * 1e6),
+      recovered: runs.map((r) => r.balance.escaped),
       picture: run.picture(),
       pushes: row(run.plan, tick),
     });

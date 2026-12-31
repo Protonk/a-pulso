@@ -30,6 +30,14 @@ disk outside the pool stays in the bottle. Try dosing before the cut,
 then after it. Doses stay on the strip through edits and restores.
 **Undo dose** removes the last addition. **Clear dye** removes all.
 
+For a first comparison, drop 1 mg into the upper layer at tick 84
+using **Corner** and the default 6 cm radius. Remove the hand push,
+repeat the old pushes and run to 1.50 s. The two columns show
+0.429 µg and 0.718 µg over the rim. The disk is centred at
+(9.85, 4.85) m. **Wall cell** aims at the cell from the earlier
+[tick 72 release](#follow-a-drop). These amounts describe the
+ordinary grid and clock.
+
 The [player](../site/waterworks/) makes the recording locally with
 Freeboard's ordinary JavaScript solver. Each visit starts fresh. For a
 local run, serve the site from the repository root with

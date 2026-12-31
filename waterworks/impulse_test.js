@@ -185,6 +185,23 @@ test('a drop on either side of the edit is delivered once in both columns after 
   assert.ok(!isDeepStrictEqual(kept.dye, removed.dye));
 });
 
+test('the opening corner dose distinguishes the recorded pair at the deadline', () => {
+  const doses = [{ tick: 84, x: 9.85, y: 4.85, radius: 0.06, layer: 'upper', mg: 1 }];
+  const { plans } = branches(film, { ...edit, future: 'record' });
+  const original = new Replay(branches(film).plans[0]).seek(180);
+  for (const [i, plan] of plans.entries()) {
+    const run = new Replay(plan, doses, original).seek(84);
+    assert.equal(run.picture().balance.delivered, 1);
+    const { balance } = run.seek(180).picture();
+    near(balance.escaped * 1000, i ? 0.717528 : 0.429243, 1e-6);
+    near(balance.remaining + balance.escaped, 1, 1e-12);
+    near(run.pool.escaped * 1e6, i ? 3476.633 : 2810.514);
+    if (!i) {
+      sameFields(run.pool, original.pool);
+    }
+  }
+});
+
 // The second hand shares a tick with the selected hand. Before a
 // continuation is chosen the pool must contain exactly the prefix that
 // would run before hand2, including any omissions from history A.

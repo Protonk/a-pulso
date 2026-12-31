@@ -124,6 +124,7 @@ aside p, #corners p { margin: 10px 0; line-height: 1.5; }
 .columns button { text-align: left; padding: 9px; color: var(--quiet); font-size: 13px; }
 .columns [aria-pressed=true] { border-color: var(--sea); background: #e1eee6; color: var(--sea); }
 .columns span { display: block; font-size: 15px; margin-top: 3px; }
+.columns small { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; }
 #difference { margin-bottom: 0; font-weight: 600; color: var(--sea); }
 #difference.loss { color: var(--amber); }
 #measure { margin: 12px 0; }
@@ -218,6 +219,7 @@ dialog p { margin-top: 8px; font-size: 15px; }
   #deadline { display: none; }
   #pair button { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; }
   #pair button span { font-size: 14px; }
+  #pair button:has(small:not([hidden])) { display: block; }
   #cover { font-size: 12px; }
   #amount, .fields :is(input,select) { font-size: 16px; }
 }
