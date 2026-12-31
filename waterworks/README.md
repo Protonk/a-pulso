@@ -80,6 +80,25 @@ Scales 1, 3 and 5 keep lengths in metres. Without an experiment
 name the original tick 72 release still runs. The experimental
 solvers and limited slope tracer stay outside the player and worker.
 
+## Which way does the disk start?
+
+Try the [four-cell riddle](RIDDLE.md) and [work through the two
+releases](TURN.md). Both preparations have the same cell momenta
+and first moments. A small disk wholly inside one cell distinguishes
+them. Run the [OCaml experiment](mirror.ml) and the separate
+Freeboard wall checks from the repository root.
+
+```sh
+(cd waterworks && dune exec ./mirror.exe)
+deno run waterworks/compare.js wall
+deno run waterworks/compare.js adjustment
+```
+
+For either wall check, use `node waterworks/refine.js 3 wall` or
+`node waterworks/refine.js 3 adjustment` with scales 1, 3 or 5.
+The [Lean proofs and formula checks](../examples/Water/README.md#how-much-did-the-four-faces-turn-the-water)
+tie the standalone OCaml calculation and JavaScript experiments together.
+
 ## Listen to a release
 
 **How high can we set the rim and still hear a spill?** Take the water

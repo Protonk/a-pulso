@@ -293,9 +293,9 @@ $10^{-9}$ m³ at each accepted step. Raising water frequency from
 120 to 480 Hz with fixed contacts reverses the spill ranking there
 too. This checks those inputs for a finite time.
 
-**Next try to break the fitted trial.** Move a smooth strain to a
-mirror, refine its wall torque and compare the first acceleration
-again. Keep contact cadence fixed while refining both grid and water
-steps, then vary contacts alone. Require the crossing count, width,
-exchanged mass and spill to answer separately. Leave the ordinary
-solver and source bottle in place while those tests remain open.
+**Follow the fitted trial to the mirror.** The [wall tests](TURN.md)
+separate the external force from the internal moment and repeat
+the first acceleration with a shared corner stress. A pair of smooth
+releases now asks [which additional measurement](RIDDLE.md) can
+predict the direction of transfer. The ordinary solver and source
+bottle remain in place.

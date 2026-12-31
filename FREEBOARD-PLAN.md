@@ -703,7 +703,10 @@ in each half. The [experimental pool](waterworks/joint.js) combines
 the faces before moving water, momentum and dye between halves.
 Test its [first acceleration](waterworks/rotation_test.js) as well as
 its dye. Two choices of stress can both agree across angles while
-disagreeing on the amount transferred.
+disagreeing on the amount transferred. At a mirror, [measure the wall
+reaction separately](waterworks/TURN.md#what-happens-at-the-actual-pool-wall).
+The [four-cell experiment](waterworks/mirror.ml) distinguishes
+motion of a disk inside a single cell from the mass in that cell.
 
 ### What would persuade us?
 

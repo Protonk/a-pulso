@@ -201,10 +201,19 @@ Use the bottle to test Motion too. A prescribed strain exposes a
 false vertical transfer when the two sweeps restore equal halves
 separately. [Combining all four faces](waterworks/DEFORMATION.md#can-rotating-the-water-change-layers)
 removes it. A second angle effect in freely evolving water points
-to the transverse momentum flux. Test the fitted stress near a wall
-and repeat the contact and spill comparisons under refinement before
-changing Freeboard. Keep the trials alongside the existing JavaScript
-solver while deciding what to port.
+to the transverse momentum flux. The [mirror trials](waterworks/TURN.md)
+separate the wall reaction from internal transfers. Sharing a corner
+stress cancels the fitted correction's contribution to the moment
+of the cell averages. Enforcing that cancellation on the entire
+transport can lose a real signal.
+
+Next ask [which information should persist](waterworks/RIDDLE.md)
+when the preparation is gone. Two smooth releases have the same
+first moments and cell stresses yet transfer opposite momentum
+through the same cut. A disk inside one cell distinguishes them.
+Keep the [Lean calculation](examples/Water/Unseen.lean) and its
+[OCaml experiment](waterworks/mirror.ml) together. Preserve the
+JavaScript water as a control while deciding what to port.
 
 ## What can an observer find out?
 
