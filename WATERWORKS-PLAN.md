@@ -9,8 +9,9 @@ Three tanks share Freeboard's two-layer model. [Run Excursion](waterworks/)
 to save a release, search by ear and test the crossing against a real
 outlet. [Follow a drop](waterworks/README.md#follow-a-drop) through
 the two layers to the rim. [Open Impulse](https://protonk.github.io/a-pulso/waterworks/)
-to remove a push from the film. Motion remains a plan for a callable
-experiment. The [experiment notebook](FREEBOARD-PLAN.md)
+to remove a push from the film. [Motion](waterworks/CONTEST.md)
+can now drive different pools with the same commands from code.
+The [experiment notebook](FREEBOARD-PLAN.md)
 records preparations, measurements and proposed calculations.
 
 | Tank | What does the experimenter keep? | Where to work |
@@ -352,9 +353,24 @@ to replay the preparation. Ordinary Freeboard reads 0.009946 rad/s.
 With eight slabs the same half averages give 0.009754 rad/s when
 each half starts uniform and 0.009968 rad/s when the first and
 third cosines supply the initial profile. The difference survives
-sixteen slabs on this grid. Next give each pool a common history
-from rest and compare the first changed transfer before asking
-which hoop turns faster.
+sixteen slabs on this grid.
+
+**Can the first measurement mislead us?** [Two matched pushes](waterworks/ORDERING.md)
+leave different currents behind the same first contact. Cancelling
+the first discrete mass imbalance still leaves a delayed hoop gap.
+At a particular [donor crossing](waterworks/LABELS.md), compare
+every positive piece with an integer calculation. Follow two labels
+through a prescribed second deformation. One direction of stretch
+can hide the entire effect of forgetting order.
+
+**Now start from rest.** In the [live contest](waterworks/CONTEST.md)
+keep the hand and hoop at 120 Hz. Try 480 and 960 Hz water. At
+eight slabs, repeatedly restoring the first and third cosines
+increases spill at both clocks. The fit itself adds kinetic energy.
+To isolate order, [exchange two velocities](waterworks/CONTEST.md#change-the-order-without-paying-for-a-fit)
+in each half once. The contact inputs agree exactly. By 1.50 s
+the exchange reduces dye below the midpoint by about 2.22 µg
+on both clocks. The change in first faces disappears on refinement.
 
 **When should Freeboard change?** Leave a difference open if
 refinement moves it as much as changing the rule. A finer calculation
@@ -440,9 +456,10 @@ point and leave its final total unknown.
    [four corners](FREEBOARD-PLAN.md#two-histories-two-futures-one-push)
    with the bottle. Ask a visitor to find the first change of sign
    before revealing the final totals.
-3. **Motion.** Run the same gesture under [two outlet rules](FREEBOARD-PLAN.md#rules).
-   Check the first changed discharge, the next push and the final
-   totals. Pass the new impulses to the film and the released water
+3. **Motion.** The [live trial](waterworks/CONTEST.md) compares two
+   withdrawals, two edits and several water rules. Next isolate the
+   first changed discharge and the next push. Pass the new impulses
+   to the film and the released water
    to Excursion. Reproduce all six opening runs and the whole stroke
    from saved inputs.
 
@@ -453,3 +470,60 @@ in the pool. Study the moving annulus and global regularity with the
 [periodic equations](FREEBOARD-PLAN.md#further-experiments-with-the-periodic-equations).
 A bell in a two-layer simulation cannot settle regularity for a
 three-dimensional solution.
+
+## What can we do faster without changing a reading?
+
+Freeze each named solver, preparation and clock separately.
+Use 480 Hz for the main [live comparison](waterworks/CONTEST.md)
+and 960 Hz for a second clock, always with 120 Hz contacts. Keep
+the ordinary player as its own control. Compare the same binary
+inputs, decisions, order of arithmetic and outputs. Count the cost
+of building and updating an index as well as using it. Report the
+water step, contact worker, observers and whole run separately.
+
+The [reference calculations](waterworks/addresses.js) still do
+the full searches. [Test them](waterworks/addresses_test.js) with
+`deno test waterworks/addresses_test.js`. The counts below describe
+the work available to investigate. No speed gain has been measured.
+
+1. **Start with the fold.** Pin the 191 vertical cuts to their
+   integer face numbers. At tick 180 the 513 surface samples in
+   [launch order](waterworks/DEFORMATION.md#can-the-hoop-fold-a-line)
+   give 17 strict crossings with the hoop and 12 without it. Try
+   descending through cut indices for each successive pair of
+   labels and emitting the events in the original order. Compare
+   with each actual cut coordinate, including exact touches and
+   its two floating neighbours. A missing sample invalidates the
+   line. An alternating wall-to-wall zigzag requires all 97,792
+   events. Preserve each face, both labels and the direction.
+2. **Walk back from an outlet.** On the separate fixed release
+   from tick 72, the first sends on faces 256–258 at 0.65 s
+   have nonzero response at 89 upper and 88 lower addresses out
+   of 36,864. Try walking the recorded, directed transfers back
+   through 16 sweeps. Check every weight, including every zero,
+   against the full reverse calculation. A final zero alone gives
+   no permission to skip intermediate work. Keep all water steps,
+   stability decisions and live contacts. A changed gate or path
+   needs a fresh history.
+3. **Then try the water itself.** The two velocity components of
+   one column use the same odd mode indices and local damping time.
+   First ask what can share an identical calculation at that very
+   address. Keep the operation order and every term in each sum.
+   The worn tile at (17, 1) damps 10% faster than its reflected
+   partner. The [hairline](site/freeboard/shaders.js) changes only
+   the picture. A symmetry of the rectangle cannot license copying
+   a solution.
+
+Allow integer identities and geometric bounds on **where** to look.
+Do not summarize, average, quantize, snap, prune by tolerance or
+assign one reading to a region of the flow to gain speed. The
+existing solver's own measurements and the deliberately destructive
+refit remain fixed experimental inputs.
+
+Before timing a changed water step, replay the first overtopping
+step from identical water and pending clock state. Compare accepted
+duration, pre-discharge heads, all sends, ordered donor pieces and
+the next contact. Keep the [integer ruler](waterworks/LABELS.md)
+beside that test. Matching a floating-point mistake reproduces a
+particular implementation. Correcting that mistake changes the
+experiment and deserves its own comparison.
