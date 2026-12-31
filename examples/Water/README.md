@@ -430,13 +430,48 @@ relation, `recover` carries it through the mixing step.
 [Transit.lean](Transit.lean) proves `late_sign` for this smaller record.
 The clocks of emission and arrival appear separately in the examples.
 
+## How much did the four faces turn the water?
+
+Use [Torque](Torque.lean) for the angular moment of the transverse
+forces about any origin. An x face transfers y momentum, a y face
+transfers x momentum. `faces` sums the two impulses per internal
+face. `edge_defect` gives the residual for arithmetic averages on
+square cells, and `corner_balance` proves cancellation when each
+pair of crossing directions shares one value at a vertex. Add the
+normal wall reactions separately.
+
+[Remap](Remap.lean) tests a different demand. On four unit cells,
+can arbitrary transverse fluxes cancel the internal turn while each
+isolated pair spends at most its initial tangential kinetic energy?
+`obstruction` gives a counterexample for every transfer duration
+strictly between zero and one. This is a pairwise test, with no
+assertion about the energy change of the entire water step.
+
+[Unseen](Unseen.lean) gives two smooth preparations at unit depth.
+They agree on cell means, first moments, pointwise kinetic energy,
+cell stresses and normal velocities along each face. The horizontal
+cut carries opposite signed transverse impulses per unit time.
+`resolved` evaluates both by the same `Torque.faces` identity.
+The angular moment represented at cell centres can change while
+the total angular moment stays fixed.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs
 the variables are real numbers. [EmitWater.lean](../EmitWater.lean)
-substitutes JavaScript expressions into those same definitions. This small
-printer, the floating-point operations and the surrounding time steppers
+substitutes JavaScript and OCaml expressions into the same definitions.
+The printer, floating-point operations and surrounding time steppers
 are outside the Lean proof.
+
+The same command checks [torque.js](../../waterworks/torque.js)
+and [torque.ml](../../waterworks/torque.ml). The [OCaml client](../../waterworks/torque_test.ml)
+recounts impulses, changes the origin, checks every signed grid up to
+3 × 3 and compares the energy calculation with a separate expansion.
+It runs on its own with `cd waterworks && dune exec ./torque_test.exe`.
+Use `Waterworks.Torque.Double` for floating-point calculations or supply
+arithmetic to `Waterworks.Torque.Make`. Its `tangent_flux` takes twice
+the layer discharge. The `cost` of moving water between two unit masses
+takes the actual signed rate and requires positive final masses.
 
 From the repository root, with Elan and Node 22.7 or later, the following
 builds the proofs, checks the committed JavaScript against the output

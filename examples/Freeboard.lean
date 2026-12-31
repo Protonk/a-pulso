@@ -7,6 +7,7 @@ import Water.Face
 import Water.Fifth
 import Water.Mirror
 import Water.Reading
+import Water.Remap
 import Water.Spill
 import Water.Station
 import Water.Stress
@@ -18,8 +19,10 @@ import Water.StripSpeed
 import Water.Surface
 import Water.Sweep
 import Water.Touch
+import Water.Torque
 import Water.Transit
 import Water.Travel
+import Water.Unseen
 import Water.Wall
 import Water.WallCutoff
 import Water.WallOpening

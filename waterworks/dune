@@ -1,7 +1,12 @@
 (library
  (name waterworks)
- (modules instrument trial bottle)
+ (modules instrument trial bottle torque)
  (libraries unix))
+
+(test
+ (name torque_test)
+ (modules torque_test)
+ (libraries waterworks))
 
 (test
  (name instrument_test)
