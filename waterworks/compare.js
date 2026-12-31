@@ -6,6 +6,7 @@ import { moving } from './experiment.js';
 import { FittedPool, JointPool, JointSlabs } from './joint.js';
 import { rotation } from './rotation.js';
 import { witness } from './witness.js';
+import { compareWalls } from './wall.js';
 
 const scale = NX / 192;
 const disks = {
@@ -44,7 +45,9 @@ function report(name, result) {
 }
 
 export function compare(name) {
-  if (name === 'rotation') {
+  if (name === 'wall') {
+    compareWalls();
+  } else if (name === 'rotation') {
     const hz = 240 * scale;
     for (const prescribed of [true, false]) {
       const waters = prescribed ? [Pool, JointPool] : [Pool, JointPool, JointSlabs, FittedPool];
@@ -94,7 +97,7 @@ export function compare(name) {
       }
     }
   } else {
-    throw new Error('Choose rotation, fold, hoop, cut, corner, overlap or paths');
+    throw new Error('Choose wall, rotation, fold, hoop, cut, corner, overlap or paths');
   }
 }
 
