@@ -23,7 +23,7 @@ srcDir = "examples"
 [[lean_lib]]
 name = "Water"
 srcDir = "examples"
-roots = ["Water", "Water.Face", "Water.Arrival", "Water.Crossing", "Water.Station", "Water.Touch", "Water.Mirror", "Water.Spill", "Water.Transit", "Water.Surface", "Water.Fifth", "Water.Sweep", "Water.Travel", "Water.Stress", "Water.Collision", "Water.StripDepth", "Water.Strip", "Water.StripContact", "Water.StripSpeed"]
+roots = ["Water", "Water.Face", "Water.Arrival", "Water.Crossing", "Water.Station", "Water.Touch", "Water.Mirror", "Water.Spill", "Water.Transit", "Water.Surface", "Water.Fifth", "Water.Sweep", "Water.Travel", "Water.Stress", "Water.Collision", "Water.StripDepth", "Water.Strip", "Water.StripContact", "Water.StripSpeed", "Water.StripRim"]
 
 [[lean_lib]]
 name = "Freeboard"

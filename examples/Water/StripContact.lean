@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Water.Strip
+import APulso.SignedOverlap
 
 /-! A dated exchange with a fixed receiver. The receiver determines both
 the velocity reading used for work and the angular impulse the water takes.
@@ -156,6 +157,25 @@ theorem mode_rotor {H I γ : ℝ} (hH : 0 < H) (hI : 0 < I) (strength : γ ∈ S
   · linarith only [net, loss_nonneg hI G strength B Ω (v.2 i)]
 
 end Mode
+
+private theorem twice_positive (x : ℝ) : 2 * max x 0 = |x| + x := by
+  rcases le_total 0 x with h | h
+  · rw [max_eq_left h, abs_of_nonneg h]; ring
+  · rw [max_eq_right h, abs_of_nonpos h]; ring
+
+/-- A second kick before any intervening motion. Replacing both by the
+net change preserves the signed work. The lost positive work is exactly
+the signed overlap of the first work with the negative of the second. -/
+theorem paired_work (H U J K : ℝ) :
+    let a := kickWork H U J
+    let b := kickWork H (U + J) K
+    let c := kickWork H U (J + K)
+    a + b = c ∧ max a 0 + max b 0 - max c 0 = APulso.SignedOverlap.term a (-b) := by
+  intro a b c
+  have eq : a + b = c := by unfold a b c kickWork; ring
+  have cost := APulso.SignedOverlap.abs_sub_eq a (-b)
+  rw [sub_neg_eq_add, abs_neg, eq] at cost
+  exact ⟨eq, by linarith only [eq, cost, twice_positive a, twice_positive b, twice_positive c]⟩
 
 section Path
 open Real Set

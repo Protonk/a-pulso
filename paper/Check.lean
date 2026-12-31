@@ -4118,3 +4118,38 @@ Each check prints the statement including its hypotheses. -/
 #check Water.Travel.integrated
 #check Water.Travel.sample
 #check Water.Surface.along
+
+-- §2.9. Can a push speed up the surface and take energy out?
+-- The browser sign test is independently enclosed by certify-strip.mjs.
+#check Water.StripDepth.average
+#check Water.StripDepth.odd_weight
+#check Water.StripDepth.odd_nonzero
+#check Water.Strip.flow_deriv
+#check Water.Strip.flow_add
+#check Water.Strip.unique
+#check Water.Strip.energy_deriv
+#check Water.Strip.energy_le
+#check Water.Strip.positive_depth
+#check Water.Strip.normalized_flow
+#check Water.Strip.evaluator_error
+#check Water.Strip.truncation
+#check Water.StripContact.kick_work
+#check Water.StripContact.paired_work
+#check Water.StripContact.reciprocal
+#check Water.StripContact.mode_rotor
+#check Water.StripContact.position_log
+#check Water.StripContact.position_add
+#check Water.StripContact.flow_path
+
+-- §2.10. Did we ever reach the rim?
+-- The rational time enclosures and between-sample checks are in rim.py.
+#check Water.StripRim.same_kick
+#check Water.StripRim.height_derivatives
+#check Water.StripDepth.third_tail
+#check Water.StripDepth.fourth_tail
+#check Water.StripSpeed.odd_coupling
+#check Water.StripSpeed.odd_speed
+#check Water.StripSpeed.omitted_speeds
+#check Water.StripSpeed.feedback_bound
+#check Water.StripSpeed.retained_error
+#check Water.StripSpeed.elevation_error

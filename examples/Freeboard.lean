@@ -13,6 +13,7 @@ import Water.Stress
 import Water.Strip
 import Water.StripContact
 import Water.StripDepth
+import Water.StripRim
 import Water.StripSpeed
 import Water.Surface
 import Water.Sweep

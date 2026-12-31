@@ -304,6 +304,8 @@ export function stripRun(options = {}) {
     velocity: initial.velocity,
     travel: 0,
     radius: sqrt(2 * initial.energy),
+    supplied: 0,
+    removed: 0,
   }];
   let cached = starts[0];
 
@@ -337,6 +339,8 @@ export function stripRun(options = {}) {
       tip: (x) => sinePath(x, travel),
       last: start.event,
       count: i,
+      supplied: start.supplied,
+      removed: start.removed,
     };
   }
 
@@ -349,7 +353,11 @@ export function stripRun(options = {}) {
     const next = sealedStrip({ height, velocity, modes });
     const event = Object.freeze({ time, change, work: result.work });
     const radius = starts[before.count].radius + velocityScale * Math.abs(change);
-    const start = { time, height, velocity, travel: before.travel, event, radius };
+    // Keep the cost even when the next push undoes this one at the
+    // same date. See Water.StripContact.paired_work.
+    const supplied = before.supplied + Math.max(result.work, 0);
+    const removed = before.removed + Math.max(-result.work, 0);
+    const start = { time, height, velocity, travel: before.travel, event, radius, supplied, removed };
     starts.length = before.count + 1;
     starts.push(start);
     solution = next;

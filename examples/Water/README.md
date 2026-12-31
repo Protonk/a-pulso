@@ -5,6 +5,27 @@ calculation. Lean runs when we prepare [motion.js](../../site/motion.js)
 and [reading.js](../../site/freeboard/reading.js). The browser evaluates
 ordinary JavaScript.
 
+## A sealed strip
+
+In [the standing wave](https://protonk.github.io/a-pulso/freeboard/?strip)
+the browser reads a whole linear evolution from its launch. Use
+`import Freeboard` and the following entry points alongside
+[the equations and experiments](../freeboard/sealed.md).
+
+| Operation | Lean |
+|---|---|
+| Read or restart the strip | [`Water.Strip.flow`, `flow_add`, `normalized_flow`](Strip.lean) |
+| Control the error of a proposed trajectory | [`Water.Strip.evaluator_error`](Strip.lean) |
+| Integrate a depth mode over either the upper half or the whole column | [`Water.StripDepth.average`](StripDepth.lean) |
+| Extend a list with initially still modes | [`Water.StripSpeed.omitted_speeds`, `retained_error`, `elevation_error`](StripSpeed.lean) |
+| Change a mode, pair two kicks or follow a white tip | [`Water.StripContact.kick_work`, `paired_work`, `flow_path`](StripContact.lean) |
+| Compare the two launches in §2.10 | [`Water.StripRim.same_kick`, `height_derivatives`](StripRim.lean) |
+
+The browser uses the same pressure and damping coefficients at every
+date. The generated expressions cover depth weights, coupling, decay
+and contact arithmetic. The eigenvector calculation, rounding checks
+and the search for a first encounter with a level live outside Lean.
+
 ## Start from the red bead
 
 Use [`import Freeboard`](../Freeboard.lean) for the pool proofs.

@@ -27,6 +27,8 @@ function push(run, time, change) {
   near(event.time, time);
   near(event.change, change);
   near(event.work, after.energy - before.energy);
+  near(after.supplied, before.supplied + Math.max(0, event.work));
+  near(after.removed, before.removed + Math.max(0, -event.work));
   near(event.work, REST * change * (before.velocity[0] + change / 2) / 2);
   near(after.height, before.height);
   near(after.travel, before.travel);
@@ -50,6 +52,12 @@ near(push(run, target, -0.01), -brake);
 near(push(other, target, 0.01), -supply);
 same(run.at(target), initial);
 same(run.at(2.5), other.at(2.5));
+near(run.at(target).supplied, -brake);
+near(other.at(target).supplied, supply);
+near(run.at(target).removed, -brake);
+near(other.at(target).removed, supply);
+assert.ok(other.at(target).supplied > run.at(target).supplied);
+near(run.at(target - 0.01).supplied, 0);
 console.log('At 1.63 s, work for +10 and −10 mm/s from the same start', brake, supply);
 
 // Seeking leaves the future alone. A rejected edit must also leave it
@@ -83,6 +91,8 @@ assert.equal(run.events().length, 4);
 for (const time of [4, 0.3, 1.9, 1.74, target, 0, 2.3]) {
   const p = run.at(time), q = longer.at(time);
   same(p, replay.at(time));
+  near(p.supplied, replay.at(time).supplied);
+  near(p.removed, replay.at(time).removed);
   near(p.height, q.height, p.tail.height + 2e-12);
   near(p.surface, q.surface, p.tail.surface + 2e-12);
   near(p.travel, q.travel, p.tail.travel + 2e-12);

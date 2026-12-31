@@ -748,6 +748,19 @@ In §2.8 [follow a white stroke](../examples/freeboard/traces.mjs).
 and the sampling rule. The gap between a third point and the
 midpoint of the tips is a measurement from the numerical replay.
 
+In §§2.9–10 [visit a sealed wave](../examples/freeboard/sealed.md)
+without intermediate ticks. [Strip](../examples/Water/Strip.lean)
+proves the finite evolution, composition, energy identity and estimates
+for truncation and residuals. [StripContact](../examples/Water/StripContact.lean)
+checks the work of each impulse, the lost positive work on combining
+two impulses and the moving tip. [StripDepth](../examples/Water/StripDepth.lean)
+and [StripSpeed](../examples/Water/StripSpeed.lean) bound the feedback
+of initially still modes. [StripRim](../examples/Water/StripRim.lean)
+checks both preparations and locates the first difference in their
+elevation derivatives. [The integer sign test](../examples/freeboard/certify-strip.mjs)
+and [the rational time brackets](../examples/freeboard/rim.py) are
+separate calculations. The wall stays sealed through both tests.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the

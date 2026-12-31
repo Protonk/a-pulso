@@ -29,6 +29,26 @@ console.log(event.work, b.energy - a.energy)
 console.log(run.at(4).tip(2.5), run.at(0.5).tip(2.5), run.events())
 ~~~
 
+Undo that push at the very same date. Then try the two pushes in
+the other order.
+
+~~~js
+run.kick(1.63, -0.01)
+const reversed = stripRun()
+reversed.kick(1.63, -0.01)
+reversed.kick(1.63, 0.01)
+console.table([run,reversed].map(r => {
+  const {energy,supplied,removed} = r.at(1.63)
+  return {energy,supplied,removed}
+}))
+~~~
+
+Both restore the wave. The work records distinguish the two
+histories. For signed works $a,b$ the positive work lost in recording
+their sum is exactly the [signed overlap](../../APulso/SignedOverlap.lean)
+of $a$ with $-b$. See `Water.StripContact.paired_work`. The totals
+record interventions only. They leave viscous decay out.
+
 The two launches below start with the same height, energy, surface speed,
 half-depth averages and work for the same change to the first mode.
 Give them the same wall. Does it matter which one was launched?

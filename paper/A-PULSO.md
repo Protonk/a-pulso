@@ -21740,6 +21740,153 @@ samples around the floating ring drive its lift, drift and turn.
 The ring exerts no force on the film. In the pool the beads fixed
 to the hoop of §2.2 exchange impulses with the water.
 
+### 2.9. Can a push speed up the surface and take energy out?
+
+Open [the sealed strip](https://protonk.github.io/a-pulso/freeboard/?strip).
+The water started at rest, eight centimetres high at the ladder
+wall and eight low at the opposite wall. We have asked for the
+wave at $1.63$ seconds. The surface halfway across is moving
+away from the ladder wall at about $11.16$ mm/s.
+
+**Give it another ten.** Press **+10**. The surface speed
+increases to $21.16$ mm/s. What happened to the energy reading?
+Return to the original $1.63$ seconds and try **−10** instead.
+
+This push acts through depth like the first cosine in §2.3.
+At the surface we feel every cosine. At the instant we chose,
+the first alone contributes $-12.51$ mm/s. Can the wave have
+made the other currents for itself?
+
+**One wave across the width.** Write $x$ for distance across
+the strip and $z$ for depth below the resting surface. Put
+$W=5$, $H=1.12$ metres and $k=\pi/W$. Use the linear hydrostatic
+equations with vertical viscosity alone. The bed holds the
+water still and the surface has zero shear. Take the rise and
+horizontal speed to be
+$$
+ \eta=A\cos(kx),\qquad
+ u=\sin(kx)\sum_{j=1,3,\ldots,2n-1}U_j\cos(j\pi z/(2H)).
+$$
+Neither wall passes water. The depth mean of cosine $j$ is
+$b_j=2\sin(j\pi/2)/(j\pi)$ and its mean square is $1/2$.
+The pressure acceleration $-g\eta_x$ is constant through depth.
+Project it onto the cosines. **Every odd mode receives a share.**
+With $g=9.81$ and the resting slow rate $r=0.09$, conservation
+of water and the projected velocity equation give
+$$
+ A'=-Hk\sum_j b_jU_j,\qquad U_j'=2gk b_j A-rj^2U_j.
+$$
+
+For this wave use twice the horizontally averaged energy per
+unit density, $E=gA^2/2+H\sum_j U_j^2/4$. The terms coupling
+the rise to the current cancel in its derivative. It falls at rate
+$Hr\sum_j j^2U_j^2/2$. A push changing $U_1$ by $J$ changes
+$E$ by $(H/2)J(U_1+J/2)$. Our positive push brakes the first mode.
+
+**Undo it before letting go.** Reset to $1.63$ seconds. Press
+**+10**, then **−10**, without letting time advance. Reset to
+the same date and reverse their order. Both pairs restore the
+wave. Add only the positive
+work. The first order costs about $0.000042$ and the second
+$0.000098$. For signed works $a,b$ the cost we lose by
+recording only $a+b$ is $(|a|+|b|-|a+b|)/2$, the overlap
+of $a$ and $-b$ in §4.5.
+
+**Move the slider.** The strip evaluates the matrix exponential
+from the last intervention with all 64 retained speeds. Between
+pushes each white tip satisfies
+$(\log\tan(kx/2))'=k\sum_j U_j$ in the interior. We can ask
+where it went without visiting any intervening dates.
+
+**Can further modes reverse the answer?** In the equations above
+$k b_j=2(-1)^{(j-1)/2}/(Wj)$. The factors of $\pi$ have gone.
+[An integer check](https://github.com/Protonk/a-pulso/blob/a99ddb3d5db77ed332c175e29ccb793ca59eded4/examples/freeboard/certify-strip.mjs)
+encloses the exponential at $1.63$ seconds with $A(0)=0.08$
+and all velocities initially zero. At mid-pool the 64-mode
+surface speed exceeds $11.15$ mm/s and $U_1$ is below
+$-12.51$ mm/s. For every longer list the
+[error estimates](https://github.com/Protonk/a-pulso/blob/a99ddb3d5db77ed332c175e29ccb793ca59eded4/examples/freeboard/sealed.md)
+give a surface speed above $6.78$ mm/s and $U_1$ below
+$-11.97$ mm/s. The push still takes energy out.
+
+This strip has a uniform bed and keeps one horizontal frequency.
+The layer exchange and nonlinear transport of §2.8 are absent.
+The periodic solution of §2.3 supplies the decay rates. It
+does not supply the full motion in the walled pool.
+
+### 2.10. Did we ever reach the rim?
+
+At one second both waves below are short of the rim. Both
+started level. Use the sealed strip of §2.9. Draw a line on
+each end wall $34$ cm above the resting surface. We want to
+know whether either wave has touched a line.
+
+**Hide a current.** Take the speeds of the first five odd modes
+in m/s from either row and put all remaining modes at rest.
+$$
+\begin{array}{c|rrrrr}
+ &1&3&5&7&9\\ \hline
+ +&0&0.6&1&-0.7&-0.9\\
+ -&0&-0.6&-1&0.7&0.9
+\end{array}
+$$
+Read the surface speed, then the two half-depth averages.
+All three are zero in both rows. For the whole depth weight
+the columns in proportion to $1,-1/3,1/5,-1/7,1/9$. For the
+upper half use $1,1/3,-1/5,-1/7,1/9$. The energies agree too.
+
+Now give both the same push, changing $U_1$ to $1.56$.
+The work agrees. All four readings still agree. Even $A'$ and
+$A''$ agree just after the push. To check this, subtract the
+minus row from the plus row. While the elevation differences
+vanish, each differentiation multiplies the speed differences
+by $-rj^2$. Weight these differences by $-Hk b_j$ and add.
+With zero, one and two such multiplications the answers are
+$0,0,2.22953472$. The last is $A_+'''-A_-'''$ at launch.
+
+**Try both.** In [the ordinary console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
+ask the sealed strip for its first encounter with the line.
+
+~~~
+for (const s of [1,-1]) {
+  const wave = freeboard.toys.sealedStrip({
+    height: 0, velocity: [1.56, 0.6*s, s, -0.7*s, -0.9*s]
+  })
+  console.log(wave.firstRim(1), wave.at(1).height)
+}
+~~~
+
+The minus row reaches the line between $0.66$ and $0.68$
+seconds. The plus row stays below $33.3$ cm throughout the
+second. This holds for every finite list of at least eight modes.
+
+**How much did we leave out?** Write $R=\sqrt{2E(0)/g}$.
+Then $|A|\le R$. Integrating the equation for each extra
+speed from zero gives $|U_j|\le 4gR/(Wrj^3)$. Its contribution
+to $A'$ is at most $8HgR/(W^2rj^4)$. The odd tail of $j^{-4}$
+after $n$ modes is at most $1/(6(2n)^3)$ by integrating over
+intervals of radius one.
+
+Subtract the short calculation from the retained part of the
+long one. The extra rows supply a term $F$ in the elevation
+equation. For the energy $D$ of the differences the pressure
+terms cancel again, giving $D'\le g|\Delta A|\,|F|$.
+Since $g|\Delta A|^2\le 2D$, integrate the bound on the
+derivative of $\sqrt{2D/g+\varepsilon}$ and let
+$\varepsilon$ decrease to zero. Thus
+$$
+ |\Delta A(t)|\le\int_0^t |F(s)|\,ds
+ \le \frac{8HgRt}{6W^2r(2n)^3}.
+$$
+For eight modes this costs less than a millimetre through one second.
+
+[The rational check](https://github.com/Protonk/a-pulso/blob/a99ddb3d5db77ed332c175e29ccb793ca59eded4/examples/freeboard/rim.py)
+encloses the eight-mode exponential and uses
+$|A'|^2\le 4HE(0)\sum_j(kb_j)^2$ between readings.
+Scale the speeds and the line height down together and the
+answer persists. The walls stayed sealed. How much water
+would leave through an open weir is a further question.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -21827,6 +21974,8 @@ connects the printed steps to the source files.
 [solver](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/site/freeboard)
 and the [experiments](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/examples/freeboard)
 supply the numerical examples in §§2.1–8.
+The [sealed strip and independent checks](https://github.com/Protonk/a-pulso/blob/a99ddb3d5db77ed332c175e29ccb793ca59eded4/examples/freeboard/sealed.md)
+give the separate linear experiments in §§2.9–10.
 
 **Epigraph.** Bill Watterson, [*Calvin and Hobbes*, October 7, 1986](https://www.gocomics.com/calvinandhobbes/1986/10/07).
 
