@@ -36,6 +36,11 @@ This run uses sample numbers. Compare `wall.at(190)` with
 `wall.station(5)(190)` for the same outlet at 19/24 s. At sample
 916 the release has stopped. Look at `returnDrop`.
 
+To try the immediate drop at the varying depth of each wet face,
+use `new toys.OutletPool()` alongside `new toys.Pool()`.
+Both take hand strokes and couple to a moving hoop.
+[Repeat the same corner throw](outlet.md) and compare the litres.
+
 ## Two parcels over the same edge
 
 At the right wall, send out two litres twice. Reverse the velocity

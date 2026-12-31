@@ -503,15 +503,15 @@ export class Pool {
       this.out(side, lane, volume, u, v, head);
     }
   }
-  overtop(dt) {
+  overtop(dt, outletHead) {
     const { h, mx, my, sx, sy, crest } = this;
     for (let side = 0; side < 4; side++) {
       const end = isEndWall(side), sign = outward(side);
       const step = end ? NX : 1, n = lengthOf(side);
       let k = rimCell(side, 0);
       for (let lane = 0; lane < n; lane++, k += step) {
-        const head = h[k] - crest;
-        if (head <= 0) {
+        const excess = h[k] - crest;
+        if (excess <= 0) {
           continue;
         }
         // Process both faces of a corner at once, using the same head.
@@ -519,8 +519,11 @@ export class Pool {
         if (corner && end) {
           continue;
         }
+        // An outlet experiment can change the critical flow. The water
+        // available to both faces still belongs to the reflected column.
+        const head = outletHead ? outletHead(excess, h[k]) : excess;
         const u = sqrt(2 * G * head / 3);
-        const available = min(head, h[k] / 2);
+        const available = min(excess, h[k] / 2);
         const dh = min(corner ? available / 2 : available, dt / DX * (2 / 3) * head * u);
         // Only the upper layer spills. Refill half its loss from the
         // lower layer, carrying that water's actual momentum with it.

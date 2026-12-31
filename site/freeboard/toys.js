@@ -18,6 +18,7 @@ export { exterior } from './exterior.js';
 export { flightAt, flightInventory, release } from './flight.js';
 export { sealedStrip, stripRun } from './sealed.js';
 export { openStrip } from './wall.js';
+export { OutletPool } from './outlet.js';
 export { modeKick, modeRotorContact, sinePath } from './strip-contact.js';
 
 export const strokes = Object.freeze({

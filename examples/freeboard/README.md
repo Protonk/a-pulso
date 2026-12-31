@@ -14,6 +14,11 @@ In the console [open one end of the strip](wall.md). Compare the water
 released by two waves with matching launch readings. Then measure how
 much a release still lowers the surface after the outlet closes.
 
+[Throw water into a corner](outlet.md) to try the immediate part of
+that response on the two-layer grid. The two pools use the same hand
+and hoop commands. Compare the effect of the outlet with the effect
+of halving the time step.
+
 To play locally, run `python3 -m http.server --directory site` from the
 repository root and open [the pool](http://localhost:8000/freeboard/) in
 a browser with WebGL 2. The [page](../../site/freeboard/) uses [motion.js](../../site/motion.js)

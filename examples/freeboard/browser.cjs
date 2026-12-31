@@ -28,7 +28,7 @@ async function check() {
       if (url.origin !== origin.slice(0, -1)) {
         return route.abort();
       }
-      if (url.pathname === '/freeboard/wall.js') {
+      if (url.pathname === '/freeboard/wall.js' || url.pathname === '/freeboard/outlet.js') {
         wallRequests++;
       }
       const name = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
@@ -141,6 +141,13 @@ async function check() {
       const wall = strip.at(240).volume > 0.000188 && strip.at(190).q > 0.00136 &&
         Math.abs(outlet(190).flux - strip.at(190).q) < 1e-12 && strip.at(0).volume === 0 &&
         t.current === h && state() === parked;
+      const [ordinary, corrected] = [t.Pool, t.OutletPool].map((Model) => {
+        const pool = new Model();
+        pool.h[0] = pool.crest + 0.2;
+        pool.overtop(t.DT);
+        return pool.escaped;
+      });
+      const corner = corrected > 0 && corrected < ordinary && t.current === h && state() === parked;
       const [one, two] = [t.crossing(), t.crossing(0.19)];
       const crossing = t.crossing.predict(one.speeds) < 0 && t.crossing.predict(two.speeds) > 0 &&
         t.current === h && state() === parked;
@@ -199,6 +206,7 @@ async function check() {
         drifting,
         arrival,
         wall,
+        corner,
         crossing,
         stress,
         inert,

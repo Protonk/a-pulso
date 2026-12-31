@@ -117,7 +117,9 @@ function past(weights, release, i) {
   return sum;
 }
 
-function solve(head, weight) {
+// q = outfall(G, [head − weight q]₊). Only the coefficient of the
+// current discharge enters here. The caller supplies the available head.
+export function solveDischarge(head, weight) {
   if (head <= 0) {
     return 0;
   }
@@ -177,7 +179,7 @@ export function openStrip({
     const returnDrop = past(returns, release, i);
     const old = past(local, release, i);
     const before = sealed - old - returnDrop;
-    const q = solve(before - rim, local[0]);
+    const q = solveDischarge(before - rim, local[0]);
     release[i] = q;
     if (i > 0) {
       volume += step * (release[i - 1] + q) / 2;

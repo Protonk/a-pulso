@@ -46,6 +46,7 @@ jobs:
           node examples/freeboard/opening.mjs
           node examples/freeboard/telegraph.mjs
           node examples/freeboard/signed-work.mjs
+          node examples/freeboard/outlet.mjs
           node examples/freeboard/certify-strip.mjs
           python3 examples/freeboard/rim.py
           python3 examples/freeboard/wall-volume.py
