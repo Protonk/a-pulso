@@ -36,6 +36,9 @@ module Make (S : Scalar) = struct
     ((r - l) * (a + b))
   let cost t q l r f =
     ((((((l - (t * f)) * (l - (t * f))) / (one - (t * q))) + (((r + (t * f)) * (r + (t * f))) / (one + (t * q)))) - ((l * l) + (r * r))) / two)
+  let release sin cos pi s x y =
+    (((s * ((sin ((two * pi) * x)) - (two * (sin (((two + two) * pi) * x))))) * (one - ((two + one) * ((cos ((pi / two) * y)) * (cos ((pi / two) * y)))))),
+     ((two * (cos ((pi / two) * x))) * (sin ((pi / two) * y))))
 end
 
 module Double = Make (struct

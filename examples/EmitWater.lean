@@ -8,6 +8,7 @@ import Water.StripContact
 import Water.Wall
 import Water.Remap
 import Water.Torque
+import Water.Unseen
 
 /-! Run with `lake env lean --run examples/EmitWater.lean` to compare the
 checked-in modules with the formulas. Pass --write to regenerate them.
@@ -147,6 +148,8 @@ structure ML where
 
 instance : OfNat ML 1 := ⟨⟨"one"⟩⟩
 instance : OfNat ML 2 := ⟨⟨"two"⟩⟩
+instance : OfNat ML 3 := ⟨⟨"(two + one)"⟩⟩
+instance : OfNat ML 4 := ⟨⟨"(two + two)"⟩⟩
 instance : Add ML := ⟨fun x y => ⟨s!"({x.code} + {y.code})"⟩⟩
 instance : Sub ML := ⟨fun x y => ⟨s!"({x.code} - {y.code})"⟩⟩
 instance : Mul ML := ⟨fun x y => ⟨s!"({x.code} * {y.code})"⟩⟩
@@ -157,6 +160,8 @@ def choose (q a b : ML) : ML := ⟨s!"(if positive {q.code} then {a.code} else {
 def binding (name : String) (expr : ML) : String := s!"  let {name} =\n    {expr.code}"
 
 def ocaml : String :=
+  let trig := fun (op : String) (z : ML) => (⟨s!"({op} {z.code})"⟩ : ML)
+  let vel := Unseen.release (trig "sin") (trig "cos") ⟨"pi"⟩ ⟨"s"⟩ ⟨"x"⟩ ⟨"y"⟩
   let a : ML := ⟨"a"⟩
   let b : ML := ⟨"b"⟩
   let c : ML := ⟨"c"⟩
@@ -191,6 +196,9 @@ def ocaml : String :=
     binding "twist a b c d" (Remap.twist a b c d),
     binding "power l r a b" (Remap.power ⟨"l"⟩ ⟨"r"⟩ a b),
     binding "cost t q l r f" (Remap.cost ⟨"t"⟩ ⟨"q"⟩ ⟨"l"⟩ ⟨"r"⟩ ⟨"f"⟩),
+    "  let release sin cos pi s x y =",
+    s!"    ({vel.1.code},",
+    s!"     {vel.2.code})",
     "end",
     "",
     "module Double = Make (struct",

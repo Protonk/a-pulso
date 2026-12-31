@@ -102,6 +102,32 @@ private theorem ends (n : ℕ) (q : ℕ → ℝ) (hq : q 0 = 0 ∧ q (n+1) = 0) 
   rw [pairs, sum_range_succ q (n+1), sum_range_succ' q n]
   simp [middle, hq.1, hq.2]
 
+/-- Apply each transfer where it crosses the face. Its extra lever
+arm relative to the cell centre is half a grid spacing. -/
+theorem at_faces (x y l r t b : ℝ) :
+    turn x y l r t b + edge l r t b =
+      (x-1/2)*l - (x+1/2)*r - ((y-1/2)*t - (y+1/2)*b) := by
+  unfold turn edge middle
+  ring
+
+/-- Keeping the moment about each cell centre cancels the resolved
+change for arbitrary transverse transfers through internal faces. -/
+theorem with_offsets (n m : ℕ) (x y : ℝ) (X Y : Grid)
+    (hx : ∀ j, X 0 j = 0 ∧ X (n+1) j = 0)
+    (hy : ∀ i, Y i 0 = 0 ∧ Y i (m+1) = 0) :
+    moment n m x y X Y + (∑ i ∈ range (n+1), ∑ j ∈ range (m+1),
+      edge (X i j) (X (i+1) j) (Y i j) (Y i (j+1))) = 0 := by
+  have ex : (∑ i ∈ range (n+1), ∑ j ∈ range (m+1), middle (X i j) (X (i+1) j)) =
+      ∑ j ∈ range (m+1), ∑ i ∈ range n, X (i+1) j := by
+    rw [sum_comm]
+    exact sum_congr rfl fun j _ => ends n (fun i => X i j) (hx j)
+  have ey : (∑ i ∈ range (n+1), ∑ j ∈ range (m+1), middle (Y i j) (Y i (j+1))) =
+      ∑ i ∈ range (n+1), ∑ j ∈ range m, Y i (j+1) :=
+    sum_congr rfl fun i _ => ends m (Y i) (hy i)
+  rw [faces n m x y X Y hx hy]
+  simp only [edge, sum_sub_distrib, ex, ey]
+  ring
+
 /-- One corner value supplies the two x faces and the two y faces
 that meet there. Each internal corner therefore enters each total
 exactly once. The corner values need not arise from a smooth field. -/

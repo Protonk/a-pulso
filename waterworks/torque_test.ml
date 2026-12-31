@@ -13,9 +13,12 @@ let grid width height q =
     let cells = sum height (fun j -> sum width (fun i ->
       turn (float i -. 1.5) (float j +. 2.5)
         (x i j) (x (i+1) j) (y i j) (y i (j+1)))) in
+    let offsets = sum height (fun j -> sum width (fun i ->
+      edge (x i j) (x (i+1) j) (y i j) (y i (j+1)))) in
     let across = sum height (fun j -> sum (width-1) (fun i -> x (i+1) j)) in
     let down = sum width (fun i -> sum (height-1) (fun j -> y i (j+1))) in
     assert (cells = across -. down);
+    assert (cells +. offsets = 0.);
     cells
   in
   let column i = sum height (q i) in
@@ -170,6 +173,16 @@ let () =
   ) [0.;1.];
   List.iter (fun s ->
     let u x = s *. (sin (2. *. pi *. x) -. 2. *. sin (4. *. pi *. x)) in
+    (* The client writes the release with a double-angle identity
+       independently of the generated cosine-square expression. *)
+    for i = 0 to 32 do
+      for j = 0 to 32 do
+        let x = float i /. 16. and y = float j /. 16. in
+        let a,b = release Float.sin Float.cos pi s x y in
+        near a (u x *. g y);
+        near b (v x y)
+      done
+    done;
     let transfer i =
       near (u i) 0.;
       near (u (i +. 0.5)) 0.;

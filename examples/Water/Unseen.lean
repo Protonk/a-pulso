@@ -1,12 +1,22 @@
 import Water.Torque
 
-/-! Two smooth preparations on the square [0,2]². The signed horizontal
-velocity is invisible to cell means, first moments, averaged stresses and
-the normal face velocities. The interior horizontal cut still carries
-opposite amounts of horizontal momentum. This is an instantaneous
-test at unit depth, before specifying any time evolution. -/
+/-! Two smooth preparations on the square [0,2]². Reversing the
+horizontal velocity preserves the cell means, first moments, averaged
+stresses and normal face velocities. The interior horizontal cut still
+carries opposite amounts of horizontal momentum. This is an
+instantaneous test at unit depth, before any time evolution. -/
 
 namespace Water.Unseen
+
+/-- Arithmetic for the OCaml release. The client supplies sine and
+cosine, just as the water formulas take a scalar implementation. -/
+def release {R : Type} [Sub R] [Mul R] [Div R] [OfNat R 1]
+    [OfNat R 2] [OfNat R 3] [OfNat R 4]
+    (sine cosine : R → R) (p s x y : R) : R × R :=
+  let h := cosine (p/2*y)
+  (s * (sine (2*p*x) - 2*sine (4*p*x)) * (1 - 3*(h*h)),
+    2*cosine (p/2*x)*sine (p/2*y))
+
 open Real
 noncomputable section
 
@@ -17,6 +27,13 @@ def v (x y : ℝ) := 2*cos (π/2*x)*sin (π/2*y)
 and cancels the cross stress in each entire row. -/
 def g (y : ℝ) := 1 - 3*cos (π/2*y)^2
 def w (s x y : ℝ) := u s x * g y
+
+theorem release_eq (s x y : ℝ) : release sin cos π s x y = (w s x y, v x y) := by
+  simp only [release, w, g, u, v, pow_two]
+
+theorem factor (y : ℝ) : g y = -(1 + 3*cos (π*y))/2 := by
+  rw [g, show π*y = 2*(π/2*y) by ring, cos_two_mul]
+  ring
 
 theorem face_value (s x : ℝ) : w s x 1 = u s x := by
   simp [w, g]
@@ -200,6 +217,67 @@ theorem obstruction (x y : ℝ) :
   rw [resolved, resolved]
   have : 0 < 32 / (315*π) := by positivity
   linarith
+
+/-- Inside this open rectangle the two preparations move a marker
+in opposite horizontal directions at release. -/
+theorem signs {x y : ℝ} (hx : x ∈ Set.Ioo (1/4) (1/2)) (hy : y ∈ Set.Ioo (2/3) 1) :
+    0 < w 1 x y ∧ w (-1) x y < 0 := by
+  have lo := mul_lt_mul_of_pos_left hx.1 pi_pos
+  have hi := mul_lt_mul_of_pos_left hx.2 pi_pos
+  have first : 0 < sin (2*π*x) :=
+    sin_pos_of_pos_of_lt_pi (by linarith [pi_pos]) (by linarith)
+  have second : sin (4*π*x) < 0 := by
+    rw [show 4*π*x = (4*π*x-π)+π by ring, sin_add_pi, neg_lt_zero]
+    exact sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have pos : 0 < g y := by
+    have cmp : cos (π*y) < cos (π-π/3) := by
+      apply cos_lt_cos_of_nonneg_of_le_pi
+      · linarith [pi_pos]
+      · linarith [mul_lt_mul_of_pos_left hy.2 pi_pos]
+      · linarith [mul_lt_mul_of_pos_left hy.1 pi_pos]
+    rw [cos_pi_sub, cos_pi_div_three] at cmp
+    rw [factor]
+    linarith
+  exact ⟨mul_pos (by unfold u; linarith) pos, mul_neg_of_neg_of_pos (by unfold u; linarith) pos⟩
+
+/-- A closed disk of radius 1/16 about (3/8,7/8) lies in that rectangle.
+Every point of the disk gives the same sign test. -/
+theorem disk {x y : ℝ} (h : (x-3/8)^2 + (y-7/8)^2 ≤ (1/16)^2) :
+    0 < w 1 x y ∧ w (-1) x y < 0 := by
+  have hx := abs_le_of_sq_le_sq' (le_trans (le_add_of_nonneg_right (sq_nonneg _)) h) (by norm_num)
+  have hy := abs_le_of_sq_le_sq' (le_trans (le_add_of_nonneg_left (sq_nonneg _)) h) (by norm_num)
+  exact signs ⟨by linarith [hx.1], by linarith [hx.2]⟩ ⟨by linarith [hy.1], by linarith [hy.2]⟩
+
+open MeasureTheory
+
+/-- The mean horizontal velocity of any unit dose supported on the
+disk distinguishes the two preparations at release. -/
+theorem dose (μ : Measure (ℝ × ℝ)) [IsProbabilityMeasure μ]
+    (h : ∀ᵐ z ∂μ, (z.1-3/8)^2 + (z.2-7/8)^2 ≤ (1/16)^2) :
+    0 < (∫ z, w 1 z.1 z.2 ∂μ) ∧ (∫ z, w (-1) z.1 z.2 ∂μ) < 0 := by
+  let f := fun z : ℝ × ℝ => w 1 z.1 z.2
+  have pos : ∀ᵐ z ∂μ, 0 < f z := h.mono fun _ hz => (disk hz).1
+  have nonneg : 0 ≤ᵐ[μ] f := pos.mono fun _ hz => hz.le
+  have ok : Integrable f μ := by
+    apply Integrable.of_bound (smooth 1).1.continuous.aestronglyMeasurable 6
+    refine ae_of_all _ fun z => ?_
+    rw [Real.norm_eq_abs, w, abs_mul]
+    apply le_trans (b := 3 * 2) _ (by norm_num)
+    apply mul_le_mul _ _ (abs_nonneg _) (by norm_num)
+    · unfold u
+      rw [one_mul, abs_le]
+      constructor <;> linarith [abs_le.mp (abs_sin_le_one (2*π*z.1)),
+        abs_le.mp (abs_sin_le_one (4*π*z.1))]
+    · rw [factor, abs_le]
+      constructor <;> linarith [abs_le.mp (abs_cos_le_one (π*z.2))]
+  have p : 0 < ∫ z, f z ∂μ := by
+    apply lt_of_le_of_ne (integral_nonneg_of_ae nonneg)
+    intro he
+    have zero := (integral_eq_zero_iff_of_nonneg_ae nonneg ok).mp he.symm
+    obtain ⟨z, hz, hzero⟩ := (pos.and zero).exists
+    exact hz.ne' hzero
+  have reverse (z : ℝ × ℝ) : w (-1) z.1 z.2 = -f z := by unfold f w u; ring
+  exact ⟨p, by simp only [reverse, integral_neg, neg_lt_zero]; exact p⟩
 
 end
 end Water.Unseen

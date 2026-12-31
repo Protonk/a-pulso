@@ -8,6 +8,15 @@
  (modules torque_test)
  (libraries waterworks))
 
+(executable
+ (name mirror)
+ (modules mirror)
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:mirror.exe})))
+
 (test
  (name instrument_test)
  (modules instrument_test)
