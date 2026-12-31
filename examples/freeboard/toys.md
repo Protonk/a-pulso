@@ -31,6 +31,11 @@ wave or `toys.stripRun()` to add dated first-mode impulses. These
 private runs share the equations of [the visible strip](https://protonk.github.io/a-pulso/freeboard/?strip).
 [Try the signed push and the first encounter with a rim](sealed.md).
 
+For [one open end](wall.md), try `const wall = toys.openStrip();`.
+This run uses sample numbers. Compare `wall.at(190)` with
+`wall.station(5)(190)` for the same outlet at 19/24 s. At sample
+916 the release has stopped. Look at `returnDrop`.
+
 ## Two parcels over the same edge
 
 At the right wall, send out two litres twice. Reverse the velocity

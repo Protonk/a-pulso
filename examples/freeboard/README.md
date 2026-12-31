@@ -10,6 +10,10 @@ the energy reading. [The calculation and checks](sealed.md) use a linear
 standing wave in the same pool scene. The ordinary game below uses
 numerical sweeps and can spill.
 
+In the console [open one end of the strip](wall.md). Compare the water
+released by two waves with matching launch readings. Then measure how
+much a release still lowers the surface after the outlet closes.
+
 To play locally, run `python3 -m http.server --directory site` from the
 repository root and open [the pool](http://localhost:8000/freeboard/) in
 a browser with WebGL 2. The [page](../../site/freeboard/) uses [motion.js](../../site/motion.js)

@@ -4185,8 +4185,15 @@ Each check prints the statement including its hypotheses. -/
 #check Water.WallOpening.Launch.diagnostic_rate
 #check Water.WallOpening.Launch.cubic
 
--- The positive measure and its estimates are by hand.
+-- §2.13. When does a release come back?
+-- The positive measure and its estimates are by hand in examples/freeboard/wall.md.
+
 -- §2.14. Count the water twice
 #check Water.WallVolume.transport_deriv
 #check Water.WallVolume.pair_volume
 #check Water.WallVolume.volume
+
+-- §2.15. What if the release changes sign?
+-- The work bound is derived by hand in examples/freeboard/signed-work.md.
+#check Water.WallWork.compare
+#check Water.WallWork.stability

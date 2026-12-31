@@ -24,6 +24,7 @@ import Water.Wall
 import Water.WallCutoff
 import Water.WallOpening
 import Water.WallVolume
+import Water.WallWork
 
 /-! The Freeboard column, station, faces and experiments in §2.
 
@@ -41,6 +42,8 @@ characteristic and the scalar equation at the discharging end.
 `Water.WallCutoff` compares the limiting responses of two formulas.
 `Water.WallOpening` reads the difference on approach to first discharge.
 `Water.WallVolume` counts the release across reflected paths.
+`Water.WallWork` converts a signed work bound into a comparison of two
+discharge histories under the same nondecreasing outlet law.
 
 These are exact real identities for parts of the update. Spill volumes,
 hoop motion and the paths of the two stroke tips are pool measurements. -/

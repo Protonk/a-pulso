@@ -28,6 +28,10 @@ and the search for a first encounter with a level live outside Lean.
 
 ## One open end
 
+Try [the outlet and its independent checks](../freeboard/wall.md).
+The guide derives the response to a release and supplies the
+coefficient identity used by `Water.WallVolume`.
+
 Read [Water.Wall](Wall.lean) with `import Freeboard`. For a finite
 list of depth modes, `characteristic` and `arrival_eq` carry
 $P=Q+c\eta$ up to the right wall along a regular segment. Once
@@ -63,6 +67,14 @@ drop and the primitive's distance derivative, `volume` adds the
 reflected paths and recovers the released volume. These results
 apply to exact arithmetic. They leave the coefficient construction,
 time approximation and floating-point calculations to be checked.
+
+[Water.WallWork](WallWork.lean) compares two runs with a common linear
+drop operator and a common nondecreasing outlet law. `compare` bounds
+the work of the signed discharge difference by the work against the
+change in the sealed input. Given a quadratic lower bound on that work,
+`stability` controls both the squared differences and the square of
+their sum. [The bound for this strip](../freeboard/signed-work.md)
+is derived by hand.
 
 ## Start from the red bead
 
