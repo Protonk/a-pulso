@@ -24,6 +24,13 @@ h.power(Math.PI / 3)
 h.close()
 ~~~
 
+## Visit the wave out of order
+
+Use `toys.sealedStrip().at(1.63)` for the uninterrupted linear
+wave or `toys.stripRun()` to add dated first-mode impulses. These
+private runs share the equations of [the visible strip](https://protonk.github.io/a-pulso/freeboard/?strip).
+[Try the signed push and the first encounter with a rim](sealed.md).
+
 ## Two parcels over the same edge
 
 At the right wall, send out two litres twice. Reverse the velocity

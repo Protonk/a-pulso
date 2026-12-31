@@ -4,6 +4,12 @@
 with a returning wave. The surface and the water below it can carry
 different currents. The solver advances both, even after the last touch.
 
+In [the sealed strip](https://protonk.github.io/a-pulso/freeboard/?strip),
+ask for the wave at any date. At 1.63 seconds push it forward and watch
+the energy reading. [The calculation and checks](sealed.md) use a linear
+standing wave in the same pool scene. The ordinary game below uses
+numerical sweeps and can spill.
+
 To play locally, run `python3 -m http.server --directory site` from the
 repository root and open [the pool](http://localhost:8000/freeboard/) in
 a browser with WebGL 2. The [page](../../site/freeboard/) uses [motion.js](../../site/motion.js)

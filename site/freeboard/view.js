@@ -121,8 +121,13 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
     for (const p of points) {
       const { x, y } = p;
       const depth = sim.height(x, y);
-      p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
-      p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
+      if (sim.readSurface) {
+        // The strip supplies the sum of every retained cosine.
+        sim.readSurface(x, y, p);
+      } else {
+        p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
+        p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
+      }
       // Measure the rise above neighbours on the solver grid. There is no
       // white cap on a high flat surface. Keep the wall vertices exact.
       const span = 2 * DX;

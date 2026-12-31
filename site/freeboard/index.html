@@ -59,6 +59,7 @@ button svg {transition:transform .15s}
 </header>
 <aside id="about" popover aria-label="About Freeboard">
   <p>Two strokes that leave the deck dry on their own can spill water together if the second catches the returning wave.</p>
+  <a href="?strip">Try the sealed strip</a>
   <nav>
     <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">How it works</a>
     <a href="https://github.com/Protonk/a-pulso">GitHub</a>
@@ -74,8 +75,10 @@ button svg {transition:transform .15s}
   "../motion.js":"../motion.js?v=5",
   "./fluid.js":"./fluid.js?v=11",
   "./runoff.js":"./runoff.js?v=8",
-  "./flight.js":"./flight.js?v=1",
-  "./toys.js":"./toys.js?v=6",
+  "./flight.js":"./flight.js?v=2",
+  "./toys.js":"./toys.js?v=7",
+  "./sealed.js":"./sealed.js?v=1",
+  "./strip-contact.js":"./strip-contact.js?v=1",
   "./decision.js":"./decision.js?v=1",
   "./arrival.js":"./arrival.js?v=2",
   "./bends.js":"./bends.js?v=1",
@@ -95,11 +98,17 @@ button svg {transition:transform .15s}
   "./sheets.js":"./sheets.js?v=4",
   "./model.js":"./model.js?v=3",
   "./dimensions.js":"./dimensions.js?v=3",
-  "./view.js":"./view.js?v=11",
-  "./traces.js":"./traces.js?v=3",
+  "./view.js":"./view.js?v=12",
+  "./traces.js":"./traces.js?v=4",
   "./contact.js":"./contact.js?v=4",
   "./shaders.js":"./shaders.js?v=5"
 }}
 </script>
-<script type="module" src="./play.js?v=12"></script>
+<script type="module">
+if (new URLSearchParams(location.search).has('strip')) {
+  await import('./strip-screen.js?v=1');
+} else {
+  await import('./play.js?v=12');
+}
+</script>
 </html>

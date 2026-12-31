@@ -125,8 +125,8 @@ export class Traces {
   paint() {
     const data = this.data;
     data.fill(0);
-    for (const { a, b, age, life, width, light } of this.marks) {
-      const fade = min(1, age * 18) * (1 - age / life);
+    for (const { a, b, age, life, width, light, persistent } of this.marks) {
+      const fade = persistent ? 1 : min(1, age * 18) * (1 - age / life);
       const x = pixels * 0.5 * (a.x + b.x), y = pixels * 0.5 * (a.y + b.y);
       const dx = pixels * 0.5 * (b.x - a.x), dy = pixels * 0.5 * (b.y - a.y);
       const r = pixels * width;
