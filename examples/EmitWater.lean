@@ -4,6 +4,7 @@ import Water.Sweep
 import Water.Travel
 import Water.Collision
 import Water.StripDepth
+import Water.StripContact
 
 /-! Run with `lake env lean --run examples/EmitWater.lean` to compare the
 checked-in modules with the formulas. Pass --write to regenerate them.
@@ -83,6 +84,17 @@ def stationText : String :=
     emit "stripCoupling" "g, h, k, b"
       (StripDepth.coupling (call "sqrt") ⟨"g"⟩ ⟨"h"⟩ ⟨"k"⟩ ⟨"b"⟩),
     emit "stripDecay" "r, j" (StripDepth.resistance ⟨"r"⟩ ⟨"j"⟩),
+    emit "kickWork" "h, u, change" (StripContact.kickWork ⟨"h"⟩ ⟨"u"⟩ ⟨"change"⟩),
+    emit "modeSlip" "lever, omega, u" (StripContact.slip ⟨"lever"⟩ ⟨"omega"⟩ ⟨"u"⟩),
+    emit "modeResponse" "inertia, lever, gain"
+      (StripContact.response ⟨"inertia"⟩ ⟨"lever"⟩ ⟨"gain"⟩),
+    emit "modeImpulse" "strength, slip, response"
+      (StripContact.impulse ⟨"strength"⟩ ⟨"slip"⟩ ⟨"response"⟩),
+    emit "velocityChange" "h, impulse" (StripContact.velocityChange ⟨"h"⟩ ⟨"impulse"⟩),
+    emit "rotorSpeed" "inertia, lever, omega, impulse"
+      (StripContact.rotorSpeed ⟨"inertia"⟩ ⟨"lever"⟩ ⟨"omega"⟩ ⟨"impulse"⟩),
+    emit "contactLoss" "impulse, slip, strength"
+      (StripContact.contactLoss ⟨"impulse"⟩ ⟨"slip"⟩ ⟨"strength"⟩),
     emit "contrastSquare" "a, b" (Stress.contrastSquare ⟨"Math.PI"⟩ ⟨"a"⟩ ⟨"b"⟩),
     emit "collisionShift" "left, right" (Collision.shift ⟨"left"⟩ ⟨"right"⟩),
     emit "contrastPrice" "error" (Station.contrastPrice (call "abs") ⟨"Math.PI"⟩ ⟨"Math.SQRT2"⟩ ⟨"error"⟩),

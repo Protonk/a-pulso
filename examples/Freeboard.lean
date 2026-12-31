@@ -10,6 +10,8 @@ import Water.Reading
 import Water.Spill
 import Water.Station
 import Water.Stress
+import Water.Strip
+import Water.StripContact
 import Water.StripDepth
 import Water.Surface
 import Water.Sweep
@@ -24,6 +26,10 @@ Start with an isolated station reading p = (red.m, red.s) in m/s.
 `Freeboard.evolve` and `Freeboard.surface` use the local column clock.
 For a list of interventions `Freeboard.play` returns the two velocities.
 `Water.Station.discounted` gives the corresponding discounted reading.
+
+For the sealed strip use `Water.Strip.flow` and `Water.Strip.flow_add`.
+`Water.StripContact.kick_work` and `Water.StripContact.flow_path` use this
+same state. This linear experiment has no numerical sweeps or weir.
 
 These are exact real identities for parts of the update. Spill volumes,
 hoop motion and the paths of the two stroke tips are pool measurements. -/
