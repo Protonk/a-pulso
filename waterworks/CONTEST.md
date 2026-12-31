@@ -34,6 +34,24 @@ change even when the commands agree.
   **all** faces on that step. Far, right, near and left start at
   addresses 0, 192, 288 and 480 respectively.
 
+For the OCaml basin, `--paired` shares each odd-mode decay factor
+between the two velocities in the same column after discharge.
+The default still computes them separately. `--check-paired` drives
+both versions with the same ordered impacts. It checks the bytes
+offered to the contact worker, each accepted step report, the order
+and amounts of all exits and each depth, slab velocity and dye mass.
+On the first spill it also replays the step from two copies of the
+entering state at the same remaining time. It compares the pre-spill
+depths and every donor piece in remap order.
+
+Run `--profile` on either single version for elapsed seconds in the
+water step, contacts and observers. Contacts include preparation of
+the fields, the worker round trip and application of the impacts.
+Observers include the per-step inventories and conservation checks.
+The [live recorder](performance/live.sh) measures the entire process
+as well, including the worker starting and stopping. It runs the
+bitwise comparison separately before measuring either path.
+
 The [OCaml basin](contest.ml) sends its current depth, two mean
 momenta and two half differences to the JavaScript controls.
 They return every addition to momentum in order, including repeated
