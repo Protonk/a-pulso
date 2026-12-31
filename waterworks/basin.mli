@@ -59,15 +59,19 @@ type spill = { side : int; lane : int; volume_out : float; mg_out : float }
     after remap and before damping and refit. [send] records m³ and
     mg per actual exit face. Both faces share a corner's donor.
     [mixing i j] defaults to 0.09 times 1.12 squared. Return zero
-    to disable damping. The observer receives each internal face
+    to disable damping. [paired] shares each damping factor between
+    the two velocities in that cell. It defaults to false.
+    The observer receives each internal face
     once per slab, including zero transfers. It must not mutate the water.
     [overlap] receives the actual pieces in remap order, including
-    unchanged slabs. [speed] can prescribe a single face speed in m/s
+    unchanged slabs. [surface i j h] sees the remapped depth in metres
+    before any discharge. [speed] can prescribe a single face speed in m/s
     for both axes, checked against the entering water on every step.
     The calls are provisional until [step] returns. If the step raises,
     discard its readings. The water stays at the previous instant. *)
 val step :
   ?speed:float -> ?overlap:(slice -> unit) ->
+  ?surface:(int -> int -> float -> unit) ->
   ?crest:float -> ?withdrawal:withdrawal -> ?send:(spill -> unit) ->
-  ?mixing:(int -> int -> float) -> ?refit:bool -> ?observe:(transfer -> unit) ->
+  ?mixing:(int -> int -> float) -> ?paired:bool -> ?refit:bool -> ?observe:(transfer -> unit) ->
   limit:float -> t -> report

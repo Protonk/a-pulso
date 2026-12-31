@@ -9,3 +9,8 @@
 (executable
  (name native_fold)
  (modules native_fold))
+
+(executable
+ (name damping)
+ (modules damping)
+ (libraries waterworks))

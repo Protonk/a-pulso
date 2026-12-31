@@ -22,6 +22,10 @@ val energy : t -> float array -> float
     damping time, i.e. mixing coefficient times seconds / depth squared. *)
 val damp : t -> time:float -> float array -> unit
 
+(** Damp the two distinct velocity arrays of one column in place.
+    Each odd mode shares its decay factor at this local time. *)
+val damp_pair : t -> time:float -> float array -> float array -> unit
+
 (** Reconstruct from the two halves in place. Return the signed change
     in kinetic energy per unit mass from that operation alone. *)
 val refit : t -> float array -> float

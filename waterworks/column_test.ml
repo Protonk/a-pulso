@@ -140,6 +140,67 @@ let () =
 let invalid f =
   match f () with exception Invalid_argument _ -> () | _ -> assert false
 
+let same x y = assert (Int64.bits_of_float x = Int64.bits_of_float y)
+let same_array = Array.iter2 same
+
+(* Compare both signed zeros, subnormal inputs, and exponential tails
+   on both sides of underflow, including the highest retained mode. *)
+let () =
+  let tiny = Int64.float_of_bits 1L in
+  List.iter (fun n ->
+    let c = make n and w = float (2*n-1) in
+    let check_pair time u v =
+      let x = Array.copy u and y = Array.copy v in
+      damp c ~time x;
+      damp c ~time y;
+      damp_pair c ~time u v;
+      same_array u x;
+      same_array v y
+    in
+    List.iter (fun time ->
+      let u = prepare c [1,0.75; 3,-0.625; 2*n-1,0.5] in
+      let v = Array.init n (fun j -> (float j +. 0.125) /. float n -. 0.5) in
+      check_pair time u v;
+      check_pair time (Array.init n (fun j -> if j mod 2 = 0 then -0. else 0.))
+        (Array.init n (fun j -> if j mod 2 = 0 then tiny else -.tiny))
+    ) [0.; -0.; tiny; hold; 710. /. (w *. w); 750. /. (w *. w); 710.; 750.];
+    let u = Array.make n 1. and v = Array.make n (-1.) in
+    check_pair 710. u v;
+    assert (Array.exists (fun x -> classify_float x = FP_subnormal) u)
+  ) [2;4;6;8;16;32;128]
+
+(* The two interior cells have identical incoming water on step one.
+   Only (17,1) has worn glaze. Subsequent steps have different depths. *)
+let () =
+  let module B = Waterworks.Basin in
+  let nx = 19 and ny = 3 and layers = 8 in
+  let mixing i j =
+    let rate = 0.09 *. 1.12 *. 1.12 in
+    if i = 17 && j = 1 then 1.1 *. rate else rate
+  in
+  let ordinary = B.make ~nx ~ny ~layers ~dx:(10. /. 192.) (fun _ _ ->
+    {h = 1.12; u = Array.init layers (fun j -> float (j-4) /. 8.);
+     v = Array.init layers (fun j -> float (j+1) /. 16.); dye = Array.make layers 0.}) in
+  let paired = B.copy ordinary in
+  for k = 1 to 4 do
+    let limit = 1. /. 480. and refit = k = 3 in
+    let a = B.step ~limit ~mixing ~refit ordinary in
+    let b = B.step ~limit ~mixing ~refit ~paired:true paired in
+    same a.dt b.dt;
+    same a.mix_energy b.mix_energy;
+    same a.refit_energy b.refit_energy;
+    for i = 0 to nx-1 do
+      for j = 0 to ny-1 do
+        let a = B.cell ordinary i j and b = B.cell paired i j in
+        same a.h b.h;
+        same_array a.u b.u;
+        same_array a.v b.v;
+        same_array a.dye b.dye
+      done
+    done;
+    if k = 1 then assert ((B.cell paired 16 1).u <> (B.cell paired 17 1).u)
+  done
+
 let () =
   List.iter (fun n -> invalid (fun () -> make n)) [-2;0;1;3];
   let c = make 2 and u = [|1.;2.|] in
@@ -148,6 +209,12 @@ let () =
   invalid (fun () -> refit c [|1.|]);
   invalid (fun () -> read c Cosine [|0.;infinity|]);
   invalid (fun () -> push c Halves ~change:nan u);
-  List.iter (fun time -> invalid (fun () -> damp c ~time u)) [-1.;nan;infinity];
+  List.iter (fun time ->
+    invalid (fun () -> damp c ~time u);
+    invalid (fun () -> damp_pair c ~time u (Array.copy u))
+  ) [-1.;nan;infinity];
+  invalid (fun () -> damp_pair c ~time:hold u u);
+  invalid (fun () -> damp_pair c ~time:hold u [|nan;1.|]);
+  invalid (fun () -> damp_pair c ~time:hold [|1.|] u);
   damp c ~time:0. u;
   assert (u = [|1.;2.|])

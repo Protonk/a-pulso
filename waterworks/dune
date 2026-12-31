@@ -132,5 +132,5 @@
  (alias runtest)
  (deps (universe))
  (action (progn
-   (run %{exe:contest.exe} --ticks 91)
-   (run %{exe:contest.exe} --ticks 74 --layers 4 --near-dose --exchange))))
+   (run %{exe:contest.exe} --ticks 91 --check-paired)
+   (run %{exe:contest.exe} --ticks 74 --layers 4 --near-dose --exchange --check-paired))))

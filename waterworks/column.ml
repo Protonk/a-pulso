@@ -73,6 +73,27 @@ let damp c ~time u =
     for j = 0 to c.n - 1 do u.(j) <- dot c.basis.(j) modes done
   end
 
+(* Both components of this column have the same clock. Share only
+   the decay factor. Each transform keeps damp's dot and product order. *)
+let damp_pair c ~time u v =
+  check c u;
+  check c v;
+  if u == v then invalid_arg "Expected separate velocity components";
+  if time < 0. || not (Float.is_finite time) then invalid_arg "Invalid damping time";
+  if time > 0. then begin
+    let x = Array.make c.n 0. and y = Array.make c.n 0. in
+    for k = 0 to c.n - 1 do
+      let basis = c.basis.(k) and w = float (2*k+1) in
+      let decay = exp (-.w *. w *. time) in
+      x.(k) <- 2. /. float c.n *. dot basis u *. decay;
+      y.(k) <- 2. /. float c.n *. dot basis v *. decay
+    done;
+    for j = 0 to c.n - 1 do
+      u.(j) <- dot c.basis.(j) x;
+      v.(j) <- dot c.basis.(j) y
+    done
+  end
+
 let refit c u =
   let m,s = moments c u in
   if c.n = 2 then 0. else

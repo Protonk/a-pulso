@@ -514,6 +514,14 @@ arithmetic to `Waterworks.Torque.Make`. Its `tangent_flux` takes twice
 the layer discharge. The `cost` of moving water between two unit masses
 takes the actual signed rate and requires positive final masses.
 
+[Water.Damping](Damping.lean) follows [the column transform](../../waterworks/column.ml).
+`orthogonal` isolates each retained odd mode. `components` checks that one
+factor per mode serves both velocity components. `share` gives the converse
+for arbitrary inputs at the same positive duration. Two columns with mixing
+rates $r,s$ and depths $h,g>0$ have the same real damping operator exactly
+when $r g^2=s h^2$. The [live checks](../../waterworks/performance/live.sh)
+separately test the binary64 calculation within each column.
+
 From the repository root, with Elan and Node 22.7 or later, the following
 builds the proofs, checks the committed JavaScript against the output
 and exercises the pool solver.

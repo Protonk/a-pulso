@@ -241,8 +241,8 @@ let remap p ratio overlap k =
   end;
   { dst with h }
 
-let step ?speed ?overlap ?(crest=infinity) ?(withdrawal=Surface) ?send
-    ?(mixing=ordinary) ?(refit=false) ?observe ~limit p =
+let step ?speed ?overlap ?surface ?(crest=infinity) ?(withdrawal=Surface) ?send
+    ?(mixing=ordinary) ?(paired=false) ?(refit=false) ?observe ~limit p =
   if not (crest >= 0.) || (crest < infinity && (p.nx < 2 || p.ny < 2)) then
     invalid_arg "An open basin needs at least two cells on each axis and nonnegative crest";
   let dt = interval p limit speed and d = p.change in
@@ -255,6 +255,7 @@ let step ?speed ?overlap ?(crest=infinity) ?(withdrawal=Surface) ?send
   for k = 0 to Array.length p.cells-1 do
     let c = remap p ratio overlap k in
     let i = k mod p.nx and j = k / p.nx in
+    (match surface with Some read -> read i j c.h | None -> ());
     let c = if c.h <= crest then c else
       let h = Outlet.discharge ~withdrawal ~send ~dx:p.dx ~dt ~crest
         ~nx:p.nx ~ny:p.ny ~i ~j ~h:c.h ~u:c.u ~v:c.v ~dye:c.dye in
@@ -265,8 +266,11 @@ let step ?speed ?overlap ?(crest=infinity) ?(withdrawal=Surface) ?send
     let volume = area *. c.h in
     if rate > 0. then begin
       let time = T.clock rate dt c.h and before = energy p.column c in
-      Column.damp p.column ~time c.u;
-      Column.damp p.column ~time c.v;
+      if paired then Column.damp_pair p.column ~time c.u c.v
+      else begin
+        Column.damp p.column ~time c.u;
+        Column.damp p.column ~time c.v
+      end;
       mix_energy := !mix_energy +. volume *. (energy p.column c -. before)
     end;
     if refit then begin
