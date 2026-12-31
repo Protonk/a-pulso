@@ -96,6 +96,22 @@ private theorem partial_step (h : Run u g s T) (st : s ≤ t) (tb : t < b) (bt :
   rw [← work_split h ⟨st,tb.trans bt⟩ ⟨tb.le,bt⟩ p]
   exact abs_add_le _ _
 
+/-- One fixed tolerance suffices in the finite maximum argument.
+The closing date may depend on the starting date. -/
+theorem totalAbs_of_score_drop (h : Run u g s T) {η : ℝ} (pos : 0 < η)
+    (test : ∀ᶠ t in 𝓝[<] T, ∃ b ∈ Ioo t T,
+      2 * score u t b ≤ η/2 * (Real.sqrt (T-t) - Real.sqrt (T-b))) :
+    ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ η * Real.sqrt (T-t) := by
+  obtain ⟨a,aT,good⟩ := mem_nhdsLT_iff_exists_Ico_subset.mp test
+  filter_upwards [Ico_mem_nhdsLT h.lt, Ico_mem_nhdsLT aT] with t st ht
+  apply Real.tsum_le_of_sum_le (fun _ => abs_nonneg _)
+  intro F
+  refine step_max (Y := partialAbs u T F) ht.2 pos (partial_cont h st F)
+    (by simp [partialAbs]) ?_
+  intro x hx
+  obtain ⟨b,hb,cheap⟩ := good (show x ∈ Ico a T from ⟨ht.1.trans hx.1,hx.2⟩)
+  exact ⟨b,hb,(partial_step h (st.1.trans hx.1) hb.1 hb.2 F).trans (add_le_add cheap le_rfl)⟩
+
 /-- The linear shortfall is small compared with the decrease of the
 square root, uniformly in the chosen step. -/
 theorem small_of_root_drop (h : Run u g s T) (hr : r ∈ Ico s T) (hK : 0 ≤ K)
@@ -106,25 +122,18 @@ theorem small_of_root_drop (h : Run u g s T) (hr : r ∈ Ico s T) (hK : 0 ≤ K)
   have lim : Tendsto (fun t => 2*K * Real.sqrt (T-t)) (𝓝[<] T) (𝓝 0) := by
     have idt : Tendsto (fun t => t) (𝓝[<] T) (𝓝 T) := nhdsWithin_le_nhds
     simpa using (idt.const_sub T).sqrt.const_mul (2*K)
-  obtain ⟨a,aT,good⟩ := mem_nhdsLT_iff_exists_Ico_subset.mp
-    (inter_mem (Ioo_mem_nhdsLT hr.2) ((test _ small).and
-      (lim.eventually (gt_mem_nhds small))))
-  filter_upwards [Ico_mem_nhdsLT aT] with t ht
-  have st : t ∈ Ico s T := ⟨hr.1.trans (good ht).1.1.le,ht.2⟩
-  apply Real.tsum_le_of_sum_le (fun _ => abs_nonneg _)
-  intro F
-  refine step_max (Y := partialAbs u T F) ht.2 pos (partial_cont h st F)
-    (by simp [partialAbs]) ?_
-  intro x hx
-  obtain ⟨rx,⟨b,hb,cheap⟩,lin⟩ := good (show x ∈ Ico a T from ⟨ht.1.trans hx.1,hx.2⟩)
+  apply totalAbs_of_score_drop h pos
+  filter_upwards [Ioo_mem_nhdsLT hr.2, test _ small, lim.eventually (gt_mem_nhds small)]
+    with x hx choice lin
+  obtain ⟨b,hb,cheap⟩ := choice
   have drop := Real.sqrt_le_sqrt (sub_le_sub_left hb.1.le T)
   have bound : K*(Real.sqrt (T-x)+Real.sqrt (T-b)) ≤ ε/8 := by
     linarith only [le_of_lt lin,mul_le_mul_of_nonneg_left drop hK]
   have fee := mul_le_mul_of_nonneg_right bound (sub_nonneg.mpr drop)
   rw [mul_assoc K, ← sq_sub_sq, Real.sq_sqrt (sub_nonneg.mpr hx.2.le),
     Real.sq_sqrt (sub_nonneg.mpr hb.2.le), sub_sub_sub_cancel_left] at fee
-  refine ⟨b,hb,(partial_step h (st.1.trans hx.1) hb.1 hb.2 F).trans ?_⟩
-  linarith only [upper x b rx.1 hb.1 hb.2,cheap,fee]
+  refine ⟨b,hb,?_⟩
+  linarith only [upper x b hx.1 hb.1 hb.2,cheap,fee]
 
 /-- A reading that misses at most a linear part of the attained score
 can be checked on just one sufficiently long interval at each late start.

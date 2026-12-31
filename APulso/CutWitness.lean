@@ -14,19 +14,23 @@ noncomputable section
 
 variable {u g : ℝ → State} {s T r : ℝ}
 
-private theorem missed_score (h : Run u g s T) (miss : ¬ Joins u g s T) :
-    ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ t in 𝓝[<] T, ∀ b, t < b → b < T →
-      ε * (Real.sqrt (T-t) - Real.sqrt (T-b)) < score u t b := by
-  have no : ¬ RootDrop T (score u) := by
-    intro test
-    apply miss
-    exact joins_of_small h (small_of_root_drop h ⟨le_rfl,h.lt⟩ (le_refl (0 : ℝ))
-      (fun _ _ _ _ _ => by simp) test)
-  unfold RootDrop at no
-  obtain ⟨ε,neg⟩ := not_forall.mp no
-  obtain ⟨pos,bad⟩ := Classical.not_imp.mp neg
-  refine ⟨ε,pos,(not_eventually.mp bad).mono fun t ht b tb bt => ?_⟩
-  exact lt_of_not_ge fun cheap => ht ⟨b,⟨tb,bt⟩,cheap⟩
+/-- The absolute coefficient α retained after the deletions in (154). -/
+def peakThreshold : ℝ := workThreshold / 16
+
+theorem peakThreshold_pos : 0 < peakThreshold := div_pos workThreshold_pos (by norm_num)
+
+/-- Failure forces a fixed lower bound on the score at arbitrarily
+late starts, simultaneously for every later attained date. -/
+theorem missed_score_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∃ᶠ t in 𝓝[<] T, ∀ b, t < b → b < T →
+      4 * peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < score u t b := by
+  have bad : ¬ ∀ᶠ t in 𝓝[<] T, ∃ b ∈ Ioo t T,
+      2 * score u t b ≤ workThreshold/2 * (Real.sqrt (T-t) - Real.sqrt (T-b)) :=
+    fun test => miss (joins_of_totalAbs_bound h (totalAbs_of_score_drop h workThreshold_pos test))
+  refine (not_eventually.mp bad).mono fun t ht b tb bt => lt_of_not_ge fun cheap => ?_
+  refine ht ⟨b,⟨tb,bt⟩,?_⟩
+  unfold peakThreshold at cheap
+  linarith only [cheap]
 
 /-- At a fixed middle date the cost of discarding the tail is linear
 in the duration, uniformly in the later date. Additional deletions
@@ -54,37 +58,44 @@ private theorem away_bound (h : Run u g s T) (hr : r ∈ Ico s T) {δ : ℝ} (po
 /-- The same positive threshold works independently of the first date
 and of the multiple of the reciprocal square root allowed for deletions.
 The finite set is chosen before both the last date and the deletions. -/
-theorem missed_witness_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,
+theorem missed_witness_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∀ r ∈ Ico s T, ∀ R : ℝ,
       ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
         ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R → ∀ b, t < b → b < T →
-          ε * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p := by
-  obtain ⟨ε,pos,often⟩ := missed_score h miss
-  refine ⟨ε/2,by positivity,fun r hr R => ?_⟩
-  let δ := (ε/8) / (|R|+1)
+          peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p := by
+  intro r hr R
+  have pos := peakThreshold_pos
+  let δ := peakThreshold / (|R|+1)
   have hd : 0 < δ := by unfold δ; positivity
   obtain ⟨K,hK,approx⟩ := away_bound h hr hd
   have lim : Tendsto (fun t => 2*K * Real.sqrt (T-t)) (𝓝[<] T) (𝓝 0) := by
     have idt : Tendsto (fun t => t) (𝓝[<] T) (𝓝 T) := nhdsWithin_le_nhds
     simpa using (idt.const_sub T).sqrt.const_mul (2*K)
-  have small := lim.eventually (gt_mem_nhds (show 0 < ε/4 by positivity))
+  have small := lim.eventually (gt_mem_nhds pos)
   have late : ∀ᶠ t in 𝓝[<] T, t ∈ Ioo r T := Ioo_mem_nhdsLT hr.2
-  refine (often.and_eventually (late.and small)).mono ?_
+  refine ((missed_score_bound h miss).and_eventually (late.and small)).mono ?_
   rintro t ⟨bad,ht,lin⟩
   obtain ⟨F,cap⟩ := approx t ht.1 ht.2
   refine ⟨ht.1,ht.2,F,fun H budget b tb bt => ?_⟩
-  have pay : δ * (H.card * Real.sqrt (T-t)) ≤ ε/8 := by
+  have pay : δ * (H.card * Real.sqrt (T-t)) ≤ peakThreshold := by
     refine (mul_le_mul_of_nonneg_left
       (budget.trans ((le_abs_self _).trans (le_add_of_nonneg_right zero_le_one))) hd.le).trans_eq ?_
     exact div_mul_cancel₀ _ (by positivity : |R|+1 ≠ 0)
   have drop := Real.sqrt_le_sqrt (sub_le_sub_left tb.le T)
-  have bound : (K + δ * H.card) * (Real.sqrt (T-t) + Real.sqrt (T-b)) ≤ ε/2 := by
+  have bound : (K + δ * H.card) * (Real.sqrt (T-t) + Real.sqrt (T-b)) ≤ 3 * peakThreshold := by
     linarith only [le_of_lt lin,pay,mul_le_mul_of_nonneg_left drop
       (by positivity : 0 ≤ K + δ * H.card)]
   have fee := mul_le_mul_of_nonneg_right bound (sub_nonneg.mpr drop)
   rw [mul_assoc (K + δ * H.card), ← sq_sub_sq, Real.sq_sqrt (sub_nonneg.mpr ht.2.le),
     Real.sq_sqrt (sub_nonneg.mpr bt.le), sub_sub_sub_cancel_left] at fee
   linarith only [bad b tb bt,cap H b tb bt,fee]
+
+theorem missed_witness_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,
+      ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
+        ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R → ∀ b, t < b → b < T →
+          ε * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p :=
+  ⟨peakThreshold, peakThreshold_pos, missed_witness_bound h miss⟩
 
 theorem missed_witness_count (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ N : ℕ,

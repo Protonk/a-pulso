@@ -154,8 +154,8 @@ private theorem join_of_cube (h : Run u g s T) (ht : t ∈ Ico s T) (hn : 0 < N)
 
 /-- On failure to join, the full squared slope has at least the reciprocal
 square-root rate at every sufficiently late attained date. -/
-theorem missed_slope (h : Run u g s T) (miss : ¬ Joins u g s T) :
-    ∃ c : ℝ, 0 < c ∧ ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * slopeSize (u t) := by
+theorem missed_slope_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∀ᶠ t in 𝓝[<] T, 1/8192 ≤ Real.sqrt (T-t) * slopeSize (u t) := by
   have cf : ContinuousOn (fun q => minusOne (g q).val) (Icc s T) :=
     (path_masses h.force3 (fun q _ => (g q).property.1.1) (fun _ _ _ => rfl)).1
   obtain ⟨F,upper⟩ := isCompact_Icc.bddAbove_image cf
@@ -165,7 +165,6 @@ theorem missed_slope (h : Run u g s T) (miss : ¬ Joins u g s T) :
   have lim : Tendsto (fun t => (T-t)*F) (𝓝[<] T) (𝓝 0) := by
     have idt : Tendsto (fun t => t) (𝓝[<] T) (𝓝 T) := nhdsWithin_le_nhds
     simpa using (idt.const_sub T).mul_const F
-  refine ⟨1/8192, by norm_num, ?_⟩
   filter_upwards [Ico_mem_nhdsLT h.lt, Ioo_mem_nhdsLT (show T-1/4 < T by linarith),
     lim.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/24))] with t ht near cheap
   let x := Real.sqrt (T-t)
@@ -187,6 +186,10 @@ theorem missed_slope (h : Run u g s T) (miss : ¬ Joins u g s T) :
     lt_of_not_ge fun small => miss (join_of_cube h ht hn small short hF force cheap.le)
   change 1/8192 ≤ x * slopeSize (u t)
   linarith only [mul_le_mul_of_nonneg_left high.le xp.le,large]
+
+theorem missed_slope (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * slopeSize (u t) :=
+  ⟨1/8192, by norm_num, missed_slope_bound h miss⟩
 
 end
 end APulso.CutFlow

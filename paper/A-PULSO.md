@@ -2,7 +2,9 @@
 
 Adam (adam@adampunk.com)
 
-**Abstract.** We prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Section 1 contains the statement of the problem and its proof. Section 2 introduces our mathematical library and experimental apparatus. Section 3 describes our methods and gives instructions for replicating the work. Section 4 discusses OpenAI’s September 2026 announcement of finite-time blow-up with forcing, Alpöge and Buckmaster’s November 2026 announcement of blow-up without forcing, and related work.
+**Abstract.** Our aim is to prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Suppose the force is prescribed on $[s,T]$ and the motion exists on $[s,T)$. Does it reach $T$? If so, can it continue forever with the force switched off there?
+
+Fix an earlier date. At time $t$ consider the Fourier rows that have since received net nonlinear work and are now giving, with squared amplitudes above their earlier values and falling. At each such row take the smaller of the rate of giving and the rate of decrease of its square. The motion reaches $T$ exactly when the sum of these readings times $\sqrt{T-t}$ tends to zero. We have yet to prove that every motion passes this test. Both global questions remain open here.
 
 > “Back and forth. Back and forth. Tidal wave!”\
 > \- Calvin, experimenting on boundary conditions.\
@@ -14011,9 +14013,235 @@ $$
 Every other term contributes zero to this derivative,
 even if it becomes active immediately afterwards. The two
 orders of one pair would have the same rate. Where can we
-find two different ones? In §4.3 we use the classification
-of Kishimoto and Yoneda to supply such a key.
+find two different ones? The following family supplies
+such a key. Can a coast lead to the field at which we
+found it?
 
+#### 1.28.11. Can this be the middle of a coast?
+
+At launch the two terms of §1.28.10 can occur. A row
+starting quadratically could have approached zero
+quadratically as well. Follow **all** the rows on an edge
+and the answer changes.
+
+Take a plane through zero with unit normal $n$ and put
+$Jx=n\times x$. Let $\psi$ be a real trigonometric polynomial
+whose keys span this plane and have one length $\lambda>0$.
+For a real polynomial $F$ of degree $d\ge2$ set
+$$
+ u(0)=J\nabla\psi+W(0)n,\qquad
+ W(0)=F(\psi)-\langle F(\psi)\rangle .
+$$
+Brackets denote the mean. Try $\psi=\cos x+\cos y$,
+$n=(0,0,1)$ and $F(z)=z^2$.
+
+Every nonlinear output vanishes. Indeed $W(0)n$
+transports nothing and $J\nabla\psi$ transports $W(0)$
+at rate zero. The field $v=J\nabla\psi$ has curl
+$-\lambda^2\psi n$. Hence $(v\cdot\nabla)v$ is the gradient
+of $(|v|^2+\lambda^2\psi^2)/2$ and projection kills it.
+
+**Claim.** No unforced motion of positive duration
+can end at this field. Suppose we have such a past.
+Continue from zero by local existence.
+
+**What does the past have to share?** Two coasts meeting
+at an interior date agree on their common interval. They
+agree just afterwards by uniqueness, hence throughout by
+§1.20.15 at each row and continuity at launch. For any
+real $h$ translate our coast by $hn$. Translation commutes
+with the equation and fixes the field at zero. Thus it
+fixes the whole coast. Only keys perpendicular to $n$
+can occur at any date.
+
+Its component in the plane solves the unforced equation
+alone. Indeed $Wn$ transports nothing, and at planar keys
+projection leaves the normal component alone. The planar
+component agrees at zero with the coast
+$\theta(t)J\nabla\psi$, $\theta(t)=e^{-\lambda^2t}$.
+The planar nonlinearity still vanishes by scaling.
+Thus the two agree on both sides. The normal component obeys
+$$
+ W'=\Delta W+\theta(t)MW,\qquad M=-J\nabla\psi\cdot\nabla .
+$$
+We know $MW(0)=0$. The polynomial relation was
+given only at zero. Differentiating that relation in
+time would assume the very agreement we are testing.
+
+#### 1.28.12. Which rows can appear first?
+
+Draw the polygon of the frequencies of $\psi$. Take any
+edge $p,q$ and a linear functional $\ell$ equal to one
+there and at most one on the polygon. This normalization
+works since antipodal symmetry puts zero in the interior.
+Only $p,q$ on the frequency circle attain one. Put
+$$
+ P=\psi_p e^{ip\cdot\xi},\qquad Q=\psi_q e^{iq\cdot\xi},
+ \qquad S=P+Q,\qquad c=Jp\cdot q\ne0 .
+$$
+The endpoints are independent. Thus different monomials
+in $P,Q$ have different keys. The level of $P^a Q^b$,
+meaning $\ell(ap+bq)$, is $a+b$.
+
+On polynomials in $P,Q$ the part of $M$ raising the level
+by one is
+$$
+             A=cPQ(\partial_Q-\partial_P).
+$$
+Indeed the shift by $p$ multiplies the monomial by $bcP$,
+and the shift by $q$ multiplies it by $-acQ$. In particular
+$AS=0$. On homogeneous polynomials of degree $N$,
+$$
+ \Delta=-\lambda^2 N^2+|p-q|^2 PQ\,\partial_P\partial_Q ,
+$$
+by expanding $|ap+bq|^2$.
+
+Write $F_d$ for the leading coefficient of $F$. The highest
+level of $W(0)$ is $d$ with part $F_d S^d$. The first
+derivative is $\Delta W(0)$ since $MW(0)=0$. Thus the
+first derivative still reaches only $d$.
+
+For $j\ge1$ every derivative through order $j$ vanishes
+at level $d+j$. At order $j+1$ the part at that level is
+$$
+          K S^{d-2} A^j(PQ),\qquad K=d(d-1)|p-q|^2 F_d\ne0 .
+$$
+Indeed each further differentiation can raise the level
+by at most one. Only $M W^{(j)}(0)$ can reach $d+j$,
+since a derivative on $\theta$ leaves fewer on $W$
+and $MW(0)=0$. So apply $A$ to the level $d$ part of
+$\Delta W(0)$ successively. The first application kills the
+multiple of $S^d$ and the rest follows from $AS=0$. This induction
+uses only finite sums at each order, since $\psi$ has
+finite support and the initial list is finite.
+
+#### 1.28.13. Why follow the whole edge?
+
+Try just the keys $(d+j-1)p+q$. In $A^j(PQ)$ the term
+with one $Q$ has coefficient $c^j$. At each step only
+$cPQ\partial_Q$ can keep exactly one $Q$. At $j=1$ this
+recovers the empty row of §1.28.10. Only $p,q$ can
+transport to level $d+1$ at launch. At $dp+q$ the
+shift by $p$ acts on $dF_d P^{d-1}Q$ and that by $q$
+on $F_d P^d$. The two terms are $cdF_d P^dQ$ and its
+negative. For the cosine example $p=(1,0,0)$ and
+$q=(0,1,0)$ give $W''_{2p+q}(0)=1/2$.
+
+But in a Taylor coefficient we divide by $(j+1)!$.
+Does that factorial occur anywhere upstairs?
+
+Keep every term. In the formal polynomials put $P=1$,
+$Q=X$, and write $H_j(X)$ for $A^j(PQ)$ so evaluated.
+The homogeneous degree before evaluation is $j+2$.
+Thus $P\partial_P+Q\partial_Q$ multiplies it by $j+2$ and
+$$
+ H_0=X,\qquad H_{j+1}
+ =cX\big((1+X)H_j'-(j+2)H_j\big).
+$$
+Try $X=-1$. The derivative drops out. We get
+$$
+                  H_j(-1)=-c^j(j+1)! .
+$$
+These substitutions read coefficients. They need not
+come from a point $\xi$ on the torus.
+
+**What about the factor that vanishes there?** Put
+$m=d-2$, $N=d+j$ and
+$$
+        L(X)=(1+X)^m H_j(X)=\sum_{i=0}^N L_i X^i .
+$$
+Read the coefficient of $z^m$ in $L(z-1)$. It is
+$H_j(-1)$, so
+$$
+ |c|^j(j+1)!
+ \le\sum_{i=m}^N\binom{i}{m}|L_i|
+ \le 2^N\sum_{i=0}^N |L_i| .
+$$
+
+Restore the Fourier coefficients. At $k_i=(N-i)p+iq$
+we have $W^{(j+1)}_{k_i}(0)=K L_i\psi_p^{N-i}\psi_q^i$.
+With $\mu=\min(|\psi_p|,|\psi_q|)>0$ this gives
+$$
+ \sum_{i=0}^{N}\frac{|W^{(j+1)}_{k_i}(0)|}{(j+1)!}
+       \ \ge\ |K|\, |c|^j(\mu/2)^{d+j}.
+$$
+The $j$th root of this lower bound stays away from zero.
+We have used the edge of the polygon only at the one
+date under consideration.
+
+#### 1.28.14. What a past would cost
+
+Here is where we use both sides of zero. By §§1.20.13–15
+the rows $W_k$ are holomorphic on a common time disc
+about zero and uniformly bounded by some $U$ on a
+smaller closed disc $|z|\le R$. We also have
+$$
+ W_k'(z)+|k|^2W_k(z)=
+   \theta(z)\sum_{p'}(k\cdot Jp')\psi_{p'} W_{k-p'}(z).
+$$
+Indeed the sum has only the finitely many shifts of
+$\psi$. The real equation extends by the identity theorem.
+Each shift costs at most one level.
+
+Take $j=2h$ for a positive integer $h$. Use $h+1$ discs,
+$$
+ R_i=R/2+iR/(2h),\qquad
+ U_i=\sup\{|W_k(z)|: |z|\le R_i,\ \ell(k)\ge d+2h-i\},
+ \quad 0\le i\le h.
+$$
+We have $U_h\le U$. At every row and date in the test for
+$U_i$, $i<h$, Cauchy's estimate on a circle of radius
+$R/(2h)$ bounds the derivative by $2h U_{i+1}/R$.
+All the shifted rows also have length at most $U_{i+1}$.
+Consequently
+$$
+ |k|^2|W_k(z)|\le(2h/R+C|k|)U_{i+1},
+ \qquad C=e^{\lambda^2 R}\sum_{p'}|p'||\psi_{p'}|.
+$$
+Write $H=\|\ell\|$. Since $|k|\ge h/H$, we obtain
+$$
+ U_i\le \frac{L}{h}U_{i+1},\qquad
+ L=2H^2/R+CH,\qquad U_0\le U(L/h)^h .
+$$
+
+At the centre apply Cauchy's estimate again, now at
+order $2h+1$ on the disc of radius $R/2$. The sum in
+§1.28.13 is at most
+$$
+         (d+2h+1)(2/R)^{2h+1} U(L/h)^h .
+$$
+Its $2h$th root tends to zero. This contradicts the lower
+bound. The launch of §1.28.11 has no unforced past of
+positive length.
+
+If instead $F$ has degree at most one, every occupied
+key has the same heat rate. The entire field can be
+multiplied by $e^{-\lambda^2t}$ even for negative $t$.
+With an extra classification, §4.3 gives a consequence
+for **all** finite supports.
+
+Can every nonlinear output vanish at an interior date
+with an active pair and **infinite** support? We would
+then have no highest level from which to begin.
+
+**Try $F(z)=e^z$.** The same normal equation would
+hold. Its upper bound used only the finite shifts of
+$\psi$. In fact take any unit vector $v$ and repeat the
+disc estimate with $\ell(k)=v\cdot k/\lambda$, using
+$2h-i$ in place of $d+2h-i$. The shifts still cost at
+most one and $H=1/\lambda$. Take $v=k/|k|$ and
+$h=\lfloor|k|/(2\lambda)\rfloor$ for large keys. The
+bound $U(L/h)^h$ forces $\sum_k e^{s|k|}|W_k(0)|<\infty$
+for every $s>0$.
+
+The example passes. The weighted absolute sum is
+submultiplicative by the triangle inequality on keys.
+Apply the exponential series to the finite sum for $\psi$.
+With $\psi=\cos x+\cos y$ every multiple of $p=(1,0,0)$
+except zero occurs since the series adds nonnegative
+coefficients. The key $q=(0,1,0)$ transports the normal
+row at $2p$, which cannot transport back. This pair
+is active. Can this particular launch have a past?
 
 ### 1.29. Can a product return without its inputs?
 
@@ -20310,6 +20538,27 @@ date equal to $T$. Since $W_p(T,T)=0$, the extra score
 $\Delta_r(T)$ is zero. Formula (147) concerns the limit
 from below. It gives the value at $T$ only when $D=0$.
 
+**Let each row choose its own middle date** $y_p\in[t,T)$.
+Keep $r$ fixed. Sum the row scores at those dates to get
+$\widehat\Delta$. Put $X=\sum_p d_p(y_p)$ and $\widehat E=\sum_p e_p(y_p)$.
+The score at $p$ differs from $d_p(y_p)$ by
+$2h_p(y_p)-\Omega_p(r,y_p)$. And $d_p(y_p)$ differs
+from $e_p(y_p)-e_p(T)$ by the integral above.
+
+Both lists of errors tend to zero in absolute sum, uniformly
+in the choices as $t\uparrow T$.
+Indeed the bounds above still work at separate dates.
+Use $[e_p(T)-e_p(y_p)]_+\le e_p(T)$ and
+$\Omega_p(r,y_p)\le|d_p(r)|$. Bound the absolute integrals by
+$\int_t^T(E+\|g\|_0^2+2Y)$. Thus the three sums are
+finite together. When finite for all sufficiently late $t$,
+$$
+      \widehat\Delta\to D\quad\Longleftrightarrow\quad X\to D
+           \quad\Longleftrightarrow\quad \widehat E\to E_* .
+$$
+Here $E_*=\|a\|_0^2+D$ by §1.39. Common dates give
+$\widehat E=E(t)$, so the last limit is automatic.
+
 #### 1.42.5. How fast can an old loss change?
 
 Omit the zero row, which vanishes. Put
@@ -20372,6 +20621,14 @@ $$
 Since $d_p(y)\to0$, every sufficiently late choice changes
 the total. Even if $D=0$, one nonzero row suffices.
 
+Move **two**. If at some $t<y<T$ the list differs from
+the one at $t$, equal sums require both a rise and
+a fall. For any small
+$\eta>0$, continuity lets us move those two entries by
+$+\eta,-\eta$ at dates in $(t,y]$. Keep the rest at $t$.
+The total is exactly $D$. Move the conjugates along
+with them to keep the field real.
+
 #### 1.42.6. Four tests at one row
 
 A gain could have gone into heat. Make the
@@ -20410,6 +20667,36 @@ Finally if $U>0$, (148) gives
 $U\le e_p(t)-e_p(b)+\int_t^b|g_p|^2$ since
 $\lambda_p\ge1$. Take the minimum to obtain (149).
 All arguments at $b=T$ use only limits at this row.
+
+**Could we pass all four tests at the wrong dates?**
+On $[0,1]$ put $C=2-\cos(4\pi t)$, $A=C'/2$ and
+$Z=C e^{2\pi i t}$. Take horizontal velocity $(2A\cos y,0)$.
+Give the vertical component the coefficients $iZ,Z$
+at $(a,0,0),(a,1,0)$ for each $a=1,2$, with conjugates
+at the opposite keys and zero elsewhere. Prescribe the
+smooth force $g=u'-\Delta u-B(u,u)$.
+
+Only the horizontal component transports. At the two
+keys in each strip $a$ it gives $-iaAZ,aAZ$, so the work
+rates are $2aAC^2(-1,1)$. At the second key
+$W_p(0,t)=a(C^3-1)/3$.
+
+Read the horizontal velocity and strip one at $3/8$,
+strip two at $7/8$, taking conjugates along. In both
+cases $C=2$ and $C'=-4\pi$. At the second key
+the four tests with endpoints $0,1$ give $7a/3,7a/3,3,3$.
+The work rate there is $-16\pi a$ and the square is
+falling at rate $16\pi$. Since $C$ and $A$ have period
+$1/2$, the works from zero and to one, the squares
+and both rates agree row by row with a single cut
+at $3/8$. Yet the two strips now have **opposite**
+values of $Z$. No date on this motion gives the
+assembled field.
+
+Move the second strip instead to $5/12$. Now $C=3/2$.
+The works in that strip change, but still cancel in pairs.
+The signed total remains $D=0$. The two strips now
+disagree even about the length of $Z$.
 
 #### 1.42.7. Which start can we move?
 
@@ -20468,6 +20755,22 @@ uniformly in $b$. By choosing a new $r$ for each
 $t$ we can make either reading smaller than any
 prescribed positive function of $t$.
 
+**How far can the separate dates of §1.42.4 move $X$?**
+Put $J(t)=\sum_p\sup_{t\le y<T}\ell_p(y)$. If finite
+once, it tends to zero by domination. Then $X\to0$
+uniformly, so $D=0$ by taking common dates.
+
+Otherwise at **any** $t<T$ every positive finite value
+$z$ is possible by changing finitely many dates. Start
+at $X=D$. For $z<D$ take a finite list with sum greater
+than $D-z$ and move it together towards $T$. Its sum
+tends to zero. For $z>D$ choose finitely many rows
+and dates with sum greater than $z+A(t)$, possible
+since $J(t)=\infty$. Their old sum was at most $D+A(t)$.
+In either case vary the dates continuously from $t$
+to reach $z$. Taking every positive maximum even gives
+$X=+\infty$, since the negative parts are summable.
+
 #### 1.42.8. A rate when the gap is zero
 
 Write $\rho(t)=\sqrt{T-t}$ and
@@ -20503,18 +20806,35 @@ $$
 is bounded throughout by continuity in $H^3$
 and the shell estimate. Hence on every subinterval
 $[x,y]$ the sum $\sum_p |W_p(x,y)|$ is at most a
-constant times $y-x$. This proves necessity.
+constant times $y-x$. This proves necessity. It also
+gives $J(t)\le\sum_p\int_t^T|w_p|=O(T-t)$ in §1.42.7.
 
-Why might the rate suffice? Squaring a coefficient
+**How many dates can we change and still recover $D$?**
+Return to §1.40.4. Give the rows in a set $F$ satisfying
+(108) their own
+dates in $[t,T)$. Keep all other rows at $t$. Then
+$\widehat E-E(t)\to0$ even if $F$ changes with $t$,
+provided the same $C$ works in (108). Indeed by (109)
+the rows of $F$ at or above $2^N$ contribute at
+most $C\sum_{n\ge N}d_n$ to either energy. Choose $N$
+first. On the remaining finite set both squares tend
+to the same limit at each row. Apply §1.42.4.
+
+**Why might the rate suffice?** Squaring a coefficient
 gives an equation with a term of unknown sign.
 But we have its **primitive at that very row**.
 In fact
 $$
       (e_p-d_p)'=-2\lambda_p e_p+f_p .
 $$
-To take advantage of this equality we have to
-make one choice for all the rows. First find out
-what a missed date would require of them.
+Put $d_p(y_p(t))$ in its place. Even with differentiable
+choices, we now have an extra term
+$$
+                w_p(t)-y'_p(t)w_p(y_p(t)).
+$$
+A correct signed total need not cancel it at each row.
+We keep the primitive at $t$ itself. First find out
+what a missed date would require of the rows.
 
 #### 1.42.9. Leave room for the force
 
@@ -20631,6 +20951,39 @@ This proves (151). The list can change when we
 choose a shorter interval. We never differentiated
 a sum over the whole lattice.
 
+**How often must a miss show itself?** The argument
+already rules out $V\le\varepsilon\rho$ on a final interval
+for this **one** $\varepsilon=c/1000$. Drop that assumption
+and keep the same finite list. On failure, for any fixed
+late $x$ and every sufficiently small $h$,
+$$
+ V(T-h)+2h\int_x^{T-h}\frac{V(y)}{(T-y)^2}\,dy
+                    \ge \frac c{50}\sqrt h .
+$$
+Indeed use $|R_\tau|\le 2h/\tau^2$ in $Q'$ and
+$Q(T-h)\ge-V(T-h)$. The term $Q(x)$ costs at most
+$O(h)$ and the force term $O(h\log((T-x)/h))$, since
+$E+\|g\|_0^2$ is bounded. Both fit in the difference
+between $c/48$ and $c/50$ after division by $\sqrt h$.
+Here $V$ is continuous on closed prefixes by (139).
+
+Fix any $B>0$. Some $\tau\in[h,B\sqrt h]$ must give
+$V(T-\tau)\ge c\sqrt\tau/400$. For $D>0$ take $\tau=h$.
+Otherwise take $x$ so late that $V\le cB/400$ thereafter.
+If the assertion fails, change variables to $\tau=T-y$.
+The two parts of the integral, including its factor $2h$,
+cost at most
+$$
+ \frac{2hc}{400}\int_h^{B\sqrt h}\tau^{-3/2}\,d\tau
+      \le\frac{4c\sqrt h}{400},\qquad
+ \frac{2hcB}{400}\int_{B\sqrt h}^\infty\tau^{-2}\,d\tau
+      =\frac{2c\sqrt h}{400}.
+$$
+Add $c\sqrt h/400$ for $V(T-h)$. The total still falls
+short of $c\sqrt h/50$. So even one sequence $h\downarrow0$
+with $V(T-\tau)<c\sqrt\tau/400$ throughout those
+windows would give a join.
+
 #### 1.42.12. How far must the next date be?
 
 Can we dispense with **all** terminal readings
@@ -20696,6 +21049,11 @@ interval. Thus $Z(x)\le0$. Exhaust the lattice
 **at $x$**. We have $V(x)\le\eta\rho(x)$ for
 every sufficiently late $x$. Now apply (151).
 
+We can also stop at $\eta=c/1000$. If each sufficiently
+late $t$ has one successor satisfying the displayed bound
+on $2S$ for this one $\eta$, we have $V\le\eta\rho$
+eventually. Section 1.42.11 already gives a join.
+
 In particular the following tests are equivalent
 to joining. Both use only attained dates.
 $$
@@ -20713,8 +21071,8 @@ The drop in $\rho$ is at least $(1-1/\sqrt2)\rho(t)$.
 
 #### 1.42.14. Let the last date be chosen last
 
-Suppose the motion fails to join. We claim there
-is a number $\alpha>0$ with the following property.
+Suppose the motion fails to join. Take
+$\alpha=(c/1000)/16=1/131072000$ with $c$ from (152).
 
 Fix **any** attained $r$ and **any** $L>0$.
 Arbitrarily late there is a $t>r$ and a finite
@@ -20728,10 +21086,10 @@ for **every** $t<b<T$ and **every** deletion $H$
 with $\#H\le L/\rho(t)$. We could even choose
 which rows to strike out after seeing $b$.
 
-First negate the test (153) with $S$ in place of
-$P_r$. This gives some $4\alpha>0$ and arbitrarily
-late $t$ at which $S(t,b)>4\alpha(\rho(t)-\rho(b))$
-for **all** $t<b<T$. Neither $r$ nor $L$ has
+Indeed take $\eta=c/1000$ in §1.42.13. On failure there
+must be arbitrarily late $t$ at which
+$S(t,b)>4\alpha(\rho(t)-\rho(b))$ for **all** $t<b<T$,
+since $\eta/4=4\alpha$. Neither $r$ nor $L$ has
 entered. Fix them now.
 
 Pay $K_r(b-t)$ in (150). This costs at most
@@ -20746,6 +21104,11 @@ with $2\rho(t)\sum_{p\notin F}c_p(t)\le\alpha$.
 The very same list works however close we take
 $b$ to either $t$ or $T$. We have twice the
 claimed amount left. Can a few rows carry it all?
+
+Here the order of choice itself forces the common
+middle date. Try to replace it by $y_p\ge t$ on our
+list before seeing $b$. To keep every $y_p<b$ for
+every $b>t$, we must take $y_p=t$ throughout.
 
 #### 1.42.15. Take out the largest readings
 
@@ -20841,6 +21204,20 @@ bounds the latter uniformly. On failure (155)
 already rules out the limit zero on finite lists
 chosen at arbitrarily late dates.
 
+**One number suffices.** Take $H$ empty in (155).
+We have a second test for joining. It is necessary
+and sufficient that
+$$
+       \rho(t)\sum_p m_p(r,t)<\frac{\alpha}{2}
+            =\frac{1}{262144000}
+       \qquad\text{for every sufficiently late }t .
+$$
+A join gives the strict inequality by (156). On failure
+(155) gives at least this much arbitrarily late. Thus
+we can equally ask for the upper limit to be strictly
+below the same constant. We have made no attempt
+to find the largest possible threshold.
+
 Try the hand of §1.42.2 once more. We could make
 the ace move without being able to name the step
 at which it must move. Here we have found a
@@ -20857,10 +21234,23 @@ together**? Could the receipt at each have
 occurred over a different interval, however
 many rows we require to give at once?
 
-This question remains even when $D=0$. We have
-yet to prove that the rate in (156) must hold.
-The question about an infinite coast after
-switching off at $T$ still requires a join there.
+Letting $b\uparrow T$ in (154) and $b\downarrow t$
+to get (155) uses the same finite list. Different members
+can supply the two lower bounds. A proof about earlier
+receipts would have to keep track of the rows that
+supply the **second** one.
+
+**What do the sizes leave out?** In the example of
+§1.42.6 even the four tests and both rates let us
+change the relative phase of two strips. The companion
+calculation in §4.6 asks how much of (156) could be
+settled with the work balances and bounds on the
+sizes of products alone.
+
+We have yet to prove that every motion passes (156),
+even when $D=0$. A join would give us the velocity
+at $T$. Whether the coast from it lasts forever is a
+second question.
 
 ## 2. Freeboard
 
@@ -21638,7 +22028,7 @@ Compare their [closed chain in the proof of Proposition 4.4](https://arxiv.org/p
 with our two routes to an antipode. We need the opposite
 key occupied. Its phase does no work here.
 
-**An extra input for the last question of §1.28.10.**
+**From one family to all finite supports.**
 For solutions supported on a fixed finite set over an open
 interval, [their Theorem 1.4](https://arxiv.org/pdf/2110.08039v1#page=6)
 proves stationarity for Euler and classifies the fields.
@@ -21651,18 +22041,17 @@ at the first step along a dilated edge. In
 they use unequal heat rates to exclude a higher power of
 the vorticity over the interval.
 
-At a **single** date of unforced motion suppose the support
-is finite, all nonlinear outputs vanish and a pair is active.
-Holding the field fixed gives an Euler solution. Apply
-Theorem 1.4 to it. The support is planar and the normal
-velocity is a polynomial of degree $d\ge2$ in the scalar
-vorticity. Take an edge $p,q$ of the vorticity polygon.
-At the empty $k=dp+q$ let $X$ be the term transported by $p$.
-Restore viscosity. We get
-$u_k=u'_k=0$ and $u''_k=B'_k=(d-1)|p-q|^2X\ne0$.
-Whether such a date can be interior remains open here. See
-[An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/53452f015733b7d3a7086bdd81aff6a1f4704bd1/docs/finite-silence.md).
-The descent of §1.26.8 works even with infinite support.
+At **one** unforced date suppose the support is finite,
+all nonlinear outputs vanish and a pair is active.
+Apply Theorem 1.4 to the frozen Euler field. Part (ii)(b)
+gives the family of §1.28.11 after the other cases are
+excluded in the note *An empty row after a cancellation*.
+At launch the empty $k=dp+q$ of §1.28.10 has
+$u''_k=(d-1)|p-q|^2X\ne0$ for the term transported by $p$.
+By §1.28.14 this date cannot be interior. Thus at a
+finite interior cancellation every pair is quiet and
+the entire coast follows heat. The descent of §1.26.8
+works even with infinite support.
 
 ### 4.4. Averages, trees and planes
 
@@ -21887,3 +22276,20 @@ showed how to repeat the split for $D>0$ and asked how long
 the old losses can overlap the new ones. Adam suggested
 following the hole. We walk a second vacancy in §1.42.2
 and take up the question about the rate in §§1.42.5–8.
+
+Three Opus 5.6 readers helped us test these arguments.
+One found the compensation and the energy criterion for
+separate dates in §§1.42.4–5 and the range of totals in
+§1.42.7. We keep all but finitely many dates fixed for
+each finite target. A second showed how to recover a
+factorial on a whole edge in §1.28.13 and use it to
+exclude a past. We use shrinking time discs in §1.28.14.
+
+The third pointed out the recurrence in §1.42.11 and
+the existence of an absolute threshold in §1.42.17.
+We carried the original allowance $c/1000$ through
+the argument to obtain the printed value. This reader
+also proposed a moving annulus.
+It meets the work balance and convolution size bound
+with $D=0$ and fails the rate in (156). Its row inputs
+cannot be the projected products of its velocity.

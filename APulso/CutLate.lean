@@ -38,13 +38,16 @@ theorem loss_late (h : Run u g s T) (p : Lattice) :
     Tendsto (fun t => loss u t T p) (𝓝[<] T) (𝓝 0) := by
   simpa only [loss, max_self] using (row_late h p).max (tendsto_const_nhds (x := (0:ℝ)))
 
-private def payment (v w : State) (p : Lattice) : ℝ :=
+/-- Heat dissipation plus the absolute work of the force at one row. -/
+def payment (v w : State) (p : Lattice) : ℝ :=
   2 * profile 1 v.val p ^ 2 + 2 * |inner ℝ (v.val p) (w.val p)|
 
-private theorem payment_nn (v w : State) (p : Lattice) : 0 ≤ payment v w p :=
+/-- Each row contributes a nonnegative payment. -/
+theorem payment_nn (v w : State) (p : Lattice) : 0 ≤ payment v w p :=
   add_nonneg (mul_nonneg zero_le_two (sq_nonneg _)) (mul_nonneg zero_le_two (abs_nonneg _))
 
-private theorem payment_integrable (h : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
+/-- The heat and force payment is integrable up to the terminal date. -/
+theorem payment_integrable (h : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
     IntervalIntegrable (fun q => payment (u q) (g q) p) volume r T := by
   have heat := heat_integrable h hr {p}
   have force := force_integrable h hr {p}
@@ -67,7 +70,8 @@ private theorem payment_sum (v w : State) (F : Finset Lattice) :
   linarith only [abs_real_inner_le_norm (v.val p) (w.val p),
     sq_nonneg (‖v.val p‖ - ‖w.val p‖)]
 
-private theorem paid (h : Run u g s T) :
+/-- The payments on the full interval give a fixed summable list. -/
+theorem paid (h : Run u g s T) :
     Summable (fun p => ∫ q in s..T, payment (u q) (g q) p) := by
   have int := LineWork.allowance_integrable h 0
   simp only [add_zero] at int
@@ -82,24 +86,33 @@ private theorem paid (h : Run u g s T) :
   exact (intervalIntegral.integral_finsetSum each).symm.le.trans
     (intervalIntegral.integral_mono_on h.lt.le all int (fun _ _ => payment_sum ..))
 
-private theorem gain_le (h : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
-    gain u r T p ≤ ‖trace u T p‖ ^ 2 + ∫ q in s..T, payment (u q) (g q) p := by
-  have whole := payment_integrable h ⟨le_rfl,h.lt⟩ p
-  have part := intervalIntegral.integral_mono_interval hr.1 hr.2.le le_rfl
-    (Eventually.of_forall fun _ => payment_nn ..) whole
-  refine max_le ?_ (add_nonneg (sq_nonneg _)
-    (intervalIntegral.integral_nonneg h.lt.le fun _ _ => payment_nn ..))
+/-- The full payment bounds the difference between signed outward
+work and the decrease in the row's energy, for every attained start. -/
+theorem balance_error_le (h : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
+    |(∫ q in r..T, out (u q) {p}) - (‖(u r).val p‖^2 - ‖trace u T p‖^2)| ≤
+      ∫ q in s..T, payment (u q) (g q) p := by
+  refine le_trans ?_ (intervalIntegral.integral_mono_interval hr.1 hr.2.le le_rfl
+    (Eventually.of_forall fun _ => payment_nn ..) (payment_integrable h ⟨le_rfl,h.lt⟩ p))
   have heat := heat_integrable h hr {p}
   have force := force_integrable h hr {p}
   rw [balance h hr {p}]
-  simp only [Finset.sum_singleton] at heat force ⊢
-  have le := intervalIntegral.integral_mono_on hr.2.le
-    ((heat.const_mul 2).sub (force.const_mul 2)) (payment_integrable h hr p) (fun q _ => by
-      unfold payment
-      linarith only [neg_le_abs (inner ℝ ((u q).val p) ((g q).val p))])
-  rw [intervalIntegral.integral_sub (heat.const_mul 2) (force.const_mul 2),
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at le
-  linarith only [le.trans part, sq_nonneg ‖(u r).val p‖]
+  simp only [Finset.sum_singleton, payment] at heat force ⊢
+  rw [sub_right_comm, add_sub_cancel_left,
+    intervalIntegral.integral_add (heat.const_mul 2) (force.abs.const_mul 2),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+  apply (abs_sub _ _).trans
+  rw [abs_mul, abs_of_nonneg zero_le_two, abs_of_nonneg (mul_nonneg zero_le_two
+    (intervalIntegral.integral_nonneg hr.2.le fun _ _ => sq_nonneg _)), add_comm]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
+    (intervalIntegral.abs_integral_le_integral_abs hr.2.le) zero_le_two)
+
+/-- One trace square and the full payment bound this row's gain
+for every attained start. -/
+theorem gain_le (h : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
+    gain u r T p ≤ ‖trace u T p‖ ^ 2 + ∫ q in s..T, payment (u q) (g q) p := by
+  refine max_le ?_ (add_nonneg (sq_nonneg _)
+    (intervalIntegral.integral_nonneg h.lt.le fun _ _ => payment_nn ..))
+  linarith only [(abs_le.mp (balance_error_le h hr p)).1, sq_nonneg ‖(u r).val p‖]
 
 /-- The sum of gains vanishes even if the limiting energy
 exceeds the mass of the trace. -/

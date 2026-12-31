@@ -2461,6 +2461,33 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.EmptyEdge.rate_lt
 #check APulso.EmptyEdge.second_derivative
 
+-- §1.28.11. Can this be the middle of a coast?
+-- The reduction to the normal equation is by hand. The classification
+-- for the further consequence in §4.3 is external.
+
+-- §1.28.12. Which rows can appear first?
+-- Identifying the derivatives with this recurrence is by hand.
+#check APulso.EdgeIteration.step_monomial
+#check APulso.EdgeIteration.step_factor
+#check APulso.EdgeIteration.lifted_step
+
+-- §1.28.13. Why follow the whole edge?
+#check APulso.EdgeIteration.lifted_first
+#check APulso.EdgeIteration.iter_eval
+#check APulso.EdgeIteration.alternating_sum
+#check APulso.EdgeIteration.factorial_bound
+#check APulso.EdgeIteration.two_pow_bound
+#check APulso.EdgeIteration.restored_bound
+
+-- §1.28.14. What a past would cost
+-- Supply the common complex disc, height and finite shifts by hand.
+#check APulso.EdgeDisc.Control
+#check APulso.EdgeDisc.row_of_equation
+#check APulso.EdgeDisc.Control.bound_half
+#check APulso.EdgeDisc.Control.taylor_bound
+#check APulso.EdgeDisc.Control.no_geometric_lower
+#check APulso.EdgeDisc.Control.no_edge
+
 -- §1.29.1. Hold the output fixed
 #check APulso.MirrorAddress.dot_mirror
 #check APulso.MirrorAddress.area_mirror
@@ -3879,6 +3906,20 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.attained_score_limit
 #check APulso.CutFlow.attained_totalAbs_limit
 #check APulso.CutFlow.attained_totalAbs_cont_iff
+#check APulso.CutFlow.balance_error_le
+#check APulso.CutFlow.selectedExtra
+#check APulso.CutFlow.selectedExtra_common
+#check APulso.CutFlow.selected_gain_uniform
+#check APulso.CutFlow.selected_gain_limit
+#check APulso.CutFlow.selectedExtra_error_limit
+#check APulso.CutFlow.selectedExtra_summable_iff
+#check APulso.CutFlow.selectedExtra_limit_iff
+#check APulso.CutFlow.selected_summable_iff
+#check APulso.CutFlow.selected_error_limit
+#check APulso.CutFlow.selected_energy_limit_iff
+#check APulso.CutFlow.selected_dates
+#check APulso.CutFlow.selectedExtra_summable_iff_energy
+#check APulso.CutFlow.selectedExtra_iff_energy
 
 -- §1.42.5. How fast can an old loss change?
 #check APulso.CutFlow.lossBudget
@@ -3892,10 +3933,13 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.workOverlap_uniform
 #check APulso.CutFlow.workOverlap_abs_bound
 #check APulso.CutFlow.score_sub_workOverlap_bound
+#check APulso.BalancedDates.compensate
+#check APulso.CutFlow.outWork_compensate
 
 -- §1.42.6. Four tests at one row
 #check APulso.CutFlow.peakRow
 #check APulso.CutFlow.peakRow_bound
+-- The two strips of a forced motion are computed by hand.
 
 -- §1.42.7. Which start can we move?
 #check APulso.CutFlow.peak
@@ -3909,6 +3953,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.extra_peak_bound
 #check APulso.CutFlow.peak_limit
 #check APulso.CutFlow.extra_moving_start
+-- The range of totals with separate dates is a hand argument.
 
 -- §1.42.8. A rate when the gap is zero
 #check APulso.CutFlow.Small
@@ -3922,6 +3967,7 @@ Each check prints the statement including its hypotheses. -/
 
 -- §1.42.9. Leave room for the force
 #check APulso.CutFlow.missed_slope
+#check APulso.CutFlow.missed_slope_bound
 
 -- §1.42.10. Make the unknown term disappear
 #check APulso.CutFlow.watch
@@ -3936,10 +3982,13 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.watchSum_continuous
 #check APulso.CutFlow.watchSum_rate
 #check APulso.CutFlow.clock_impossible
+#check APulso.CutFlow.workThreshold
+#check APulso.CutFlow.joins_of_totalAbs_bound
 #check APulso.CutFlow.joins_of_small
 #check APulso.CutFlow.totalAbs_criterion
 #check APulso.CutFlow.extra_criterion
 #check APulso.CutFlow.endpoint_test
+-- The recurrence on short intervals is a hand argument.
 
 -- §1.42.12. How far must the next date be?
 #check APulso.CutFlow.short_step
@@ -3949,6 +3998,7 @@ Each check prints the statement including its hypotheses. -/
 -- §1.42.13. Try to take one step
 #check APulso.CutFlow.Short
 #check APulso.CutFlow.AfterHalf
+#check APulso.CutFlow.totalAbs_of_score_drop
 #check APulso.CutFlow.small_of_root_drop
 #check APulso.CutFlow.attained_test
 #check APulso.CutFlow.midpoint_test
@@ -3957,10 +4007,13 @@ Each check prints the statement including its hypotheses. -/
 -- §1.42.14. Let the last date be chosen last
 #check APulso.CutFlow.peakRow_speed
 #check APulso.CutFlow.peak_approx
+#check APulso.CutFlow.peakThreshold
+#check APulso.CutFlow.missed_score_bound
 
 -- §1.42.15. Take out the largest readings
 #check APulso.CutFlow.out_small
 #check APulso.CutFlow.peak_card_small
+#check APulso.CutFlow.missed_witness_bound
 #check APulso.CutFlow.missed_witness_scale
 
 -- §1.42.16. At the middle date itself
@@ -3969,6 +4022,7 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.matched_pos
 #check APulso.CutFlow.peakRow_right
 #check APulso.CutFlow.matched_sum_lower
+#check APulso.CutFlow.missed_joint_bound
 #check APulso.CutFlow.missed_joint_scale
 #check APulso.CutFlow.missed_many
 
@@ -3976,6 +4030,10 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.matched_summable
 #check APulso.CutFlow.matchedRate
 #check APulso.CutFlow.matched_criterion
+#check APulso.CutFlow.matchedThreshold_eq
+#check APulso.CutFlow.missed_matched_bound
+#check APulso.CutFlow.matched_threshold_criterion
+#check APulso.CutFlow.matched_limsup_criterion
 
 -- §2.1. Catch the return
 -- The stroke and spill are measured in examples/freeboard/check.mjs.

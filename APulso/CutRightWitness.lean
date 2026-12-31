@@ -22,18 +22,26 @@ theorem missed_matched (h : Run u g s T) (hr : r ∈ Ico s T) (miss : ¬ Joins u
 
 /-- After each allowed deletion the same finite set works both for
 every later date and for the right slope at the middle date. -/
+theorem missed_joint_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∀ r ∈ Ico s T, ∀ R : ℝ,
+      ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
+        ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R →
+          (∀ b, t < b → b < T →
+            peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p) ∧
+          peakThreshold / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p := by
+  refine fun r hr R => (missed_witness_bound h miss r hr R).mono ?_
+  rintro t ⟨rt,lt,F,all⟩
+  exact ⟨rt,lt,F,fun H budget => ⟨all H budget,
+    matched_sum_lower h ⟨hr.1.trans rt.le,lt⟩ _ (all H budget)⟩⟩
+
 theorem missed_joint_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,
       ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
         ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R →
           (∀ b, t < b → b < T →
             ε * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p) ∧
-          ε / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p := by
-  obtain ⟨ε,pos,often⟩ := missed_witness_scale h miss
-  refine ⟨ε,pos,fun r hr R => (often r hr R).mono ?_⟩
-  rintro t ⟨rt,lt,F,all⟩
-  exact ⟨rt,lt,F,fun H budget => ⟨all H budget,
-    matched_sum_lower h ⟨hr.1.trans rt.le,lt⟩ _ (all H budget)⟩⟩
+          ε / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p :=
+  ⟨peakThreshold, peakThreshold_pos, missed_joint_bound h miss⟩
 
 theorem missed_matched_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,

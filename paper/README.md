@@ -8,8 +8,9 @@ Start at §1 for the proofs about switching off a force, §2 for the
 or §3 for practical verification and replication. The sources
 are in §4. Toromi supplies the external theory used in §1.
 Sections 4.1–6 give precedents, comparisons and credits for the
-experiments. The [finite-support consequence](../docs/finite-silence.md)
-uses an additional classification and stands separately.
+experiments. Sections 1.28.11–14 exclude an unforced past for a
+particular family of fields. The [extension to all finite supports](../docs/finite-silence.md)
+in §4.3 uses an additional classification by Kishimoto and Yoneda.
 
 The abstract sets the target for the paper. The current proofs give
 conditions for continuation and necessary conditions for a finite
@@ -73,8 +74,14 @@ operation twice. In §1.28.9 each row may choose its own point of the
 short restart. In §1.42.5 each row may choose its own date between $t$
 and $T$ when we bound the error in replacing the late gain by the overlap.
 Move just one nonzero entry of the signed list to a sufficiently late
-date and the total changes. The last example returns to one common
-date to recover the factor $1/2$.
+date and the total changes. Two changes can compensate exactly.
+The fourth example uses a common date to recover the factor $1/2$.
+The last recovers the limit of the separate scores from the energy
+of the assembled rows. A common velocity need never have existed
+with those coefficients. Run `python3 -B examples/separate_dates.py`
+to [compare the two strips](../examples/separate_dates.py) in §1.42.6.
+The script sums the projected products again on the assembled
+field. Even its nonlinear work agrees with the original cut.
 
 | Import just this module | Start with this result |
 | --- | --- |
@@ -83,6 +90,8 @@ date to recover the factor $1/2$.
 | [`APulso.SpatialCoast`](../APulso/SpatialCoast.lean) | `TimeContinuation.weighted_restart` gives both orders of summation and supremum. For just the endpoint use `coast_exponential` with a positive attained date. |
 | [`APulso.CutRemainder`](../APulso/CutRemainder.lean) | `CutFlow.extra_eq_totalAbs_sub_overlap` gives the score. Use `extra_limit_of_totalAbs h hr (totalAbs_limit h)` for (147). |
 | [`APulso.CutOverlapRate`](../APulso/CutOverlapRate.lean) | `CutFlow.workOverlap_uniform` keeps the earlier start fixed and proves a linear bound on the sum of the separate supremum errors. |
+| [`APulso.BalancedDates`](../APulso/BalancedDates.lean) | `BalancedDates.compensate` takes continuous rows and equal totals at two dates. It needs no equation for the motion. |
+| [`APulso.CutSelection`](../APulso/CutSelection.lean) | `CutFlow.outWork_compensate` applies this to a run. `CutFlow.selectedExtra_iff_energy` allows a separate choice in each row and takes eventual summability of the squares. |
 
 The first two modules import only Mathlib. The worked examples use the
 two applications. Run `lake env lean -DwarningAsError=true paper/onboarding/SeparateDates.lean`
@@ -377,6 +386,18 @@ the transporters are $p,q$, so the indices at output $k$ are $k-p,k-q$.
 The distinction matters when deciding which term has the larger rate.
 All nonlinear outputs must vanish together at the chosen date.
 The individual products may be nonzero.
+
+In §§1.28.11–14 fix the two ends $p,q$ of a polygon edge and read the
+first possible derivative along the whole next level. Try comparing
+`EdgeIteration.lifted_first` with `EdgeIteration.iter_eval`. The first
+sees one key. The second finds a factorial in a signed sum. Use
+`EdgeIteration.alternating_sum` when there is a vanishing factor to
+restore. The [disc estimate](../APulso/EdgeDisc.lean) takes any index
+type and a bound on the shifts in one equation. The contradiction
+[Control.no_edge](../APulso/EdgeObstruction.lean) needs only the even
+levels. The initial polynomial, the actual derivatives and the common
+complex disc enter as hypotheses. The last question about the
+exponential in place of the polynomial is open here.
 
 In §1.29.2 reflect one pair through its output. Each reflected
 input can fail to be periodic while their product returns.
@@ -675,6 +696,15 @@ needs only the earlier work and the rates at the split.
 It gives an equivalence for joining the prescribed motion.
 Whether the limit must vanish remains open.
 
+For a test with one fixed number use
+[`CutFlow.matched_threshold_criterion`](../APulso/CutThreshold.lean).
+After choosing the starting date, the scaled sum must eventually
+stay strictly below $1/262144000$. The same module gives the
+extended-real upper limit test. The [annulus example](../docs/annulus.md)
+checks why the scalar balances and even the convolution size bound
+leave room for larger readings. Its inputs cannot be the projected
+nonlinearity of its field.
+
 [Three dates for the same rows](../docs/three-dates.md) gives
 two further calculations by hand. With a positive gap the
 four tests exceed their limiting total on most late dates.
@@ -763,6 +793,10 @@ Run `python3 -B examples/triads.py` from the root for the
 [two transfer assignments](../docs/transfer-conventions.md) and
 the finite example beside §1.28.10. The [script](../examples/triads.py)
 uses only the standard library.
+Run `python3 -B examples/edge_derivatives.py` to [compare the whole edge](../examples/edge_derivatives.py)
+with the differentiated equations of motion through order sixteen
+in the cosine example. It also checks three directed edges on a
+shell with twelve keys.
 
 ## Read the formal statements
 
@@ -942,6 +976,7 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.28.6–8 A bound on the common order | [Square roots](../APulso/RateSpacing.lean) · [Weighted sum](../APulso/RateAverage.lean) | Lean checks the frequency gaps, averaging weights, isolation error and obstruction to a geometric bound at all orders. The strip estimate, integral formula and explicit order bound are by hand. |
 | §1.28.9 One restart | [Heat](../APulso/SpatialHeat.lean) · [Iteration](../APulso/SpatialIteration.lean) · [Actual motion](../APulso/SpatialCoast.lean) | `weighted_envelope` passes the bound through the unweighted Picard limit. `no_coast_past` takes failure of every exponential weight as input. That failure for the circular state is proved by hand. |
 | §1.28.10 An empty key | [Full input](../APulso/ZeroInput.lean) · [Actual derivatives](../APulso/ZeroInputCoast.lean) · [Geometry](../APulso/EmptyEdge.lean) · [Application](../APulso/EmptyRow.lean) | `Brocot.two_inputs_deriv` needs isolation only at the chosen date. `EmptyEdge.second_derivative` takes the supporting functional, support bounds and one active product as inputs. The external classification in §4.3, the dimension count and the uniform order bound are outside Lean. |
+| §1.28.11–14 A past for the launch | [Transport](../APulso/EdgeIteration.lean) · [Cauchy estimates](../APulso/EdgeDisc.lean) · [Contradiction](../APulso/EdgeObstruction.lean) | `EdgeDisc.Control.no_edge` excludes the sequence of derivative norms from the given disc. The planar reduction, identifying those derivatives and applying the common disc to the normal component are by hand. |
 | §1.29.1–3 Reflected inputs | [Addresses and periods](../APulso/MirrorAddress.lean) | Lean checks both choices at fixed lengths, the period arithmetic, the index of the cover and the five-sheet example. |
 | §1.29.4–7 Missing reflections | [Signs](../APulso/SignMoments.lean) | Lean checks the two signs in every tail under the moment hypotheses. The dilation and simultaneous conclusions for the motion are in the text. |
 | §1.29.8–10 Rates and signs | [Traces](../APulso/MirrorTrace.lean) · [Mixed moments](../APulso/SignMoments.lean) | Lean checks the trace recurrence, its denominator, the count by exits and polynomial reweighting. The smooth exceptional profile is constructed by hand. |
@@ -1015,12 +1050,14 @@ in §1.13.3, `APulso.Interference.Relay.launch` in §1.16.1 and
 | §1.41.17–18 A positive gap | [Transfer](../APulso/CutRadialFlow.lean) · [Lower bound](../APulso/CutLower.lean) | `CutFlow.radial_excess` and `CutFlow.half_moment` hold for the original motion. `CutLeak.subcritical` with base two tests the table. |
 | §1.42.1–2 Two vacancies | [One suit](../APulso/Ace.lean) · [Run scanner](../site/ace/deck.js) | `Ace.one_hole` uses the whole suit. `Ace.vacancies` removes an ordinary card. `Ace.both` locates the six allowed holes. |
 | §1.42.3–4 Two orders of limits | [Late gains](../APulso/CutLate.lean) · [Split](../APulso/CutSplit.lean) · [Both overlaps](../APulso/CutRemainder.lean) · [Absolute sums](../APulso/CutShort.lean) | `CutFlow.totalAbs_split` keeps the exact error. Compare `CutFlow.extra_limit` with `CutFlow.attained_totalAbs_cont_iff`. |
+| §1.42.4–7 Separate dates | [Two moves](../APulso/BalancedDates.lean) · [Score](../APulso/CutSelectedScore.lean) · [Squares](../APulso/CutSelectedEnergy.lean) · [Full test](../APulso/CutSelection.lean) | `CutFlow.selectedExtra_summable_iff_energy` gives finiteness. `selectedExtra_limit_iff` and `selected_energy_limit_iff` allow rowwise convergence of dates. The two strips and the full range of separate totals are by hand. |
 | §1.42.5–7 The same row | [Overlap](../APulso/CutOverlap.lean) · [Return to the earlier bound](../APulso/CutPeak.lean) · [Sum](../APulso/CutPeakSum.lean) · [Both scores](../APulso/CutScoreCompare.lean) | `CutFlow.peakRow_bound` gives (149). `CutFlow.peak_sandwich` and `CutFlow.peak_end_sandwich` distinguish the two lines of (150). `extra_peak_bound` adds the extra score to both lines. |
 | §1.42.8–9 The rate on a miss | [Scores](../APulso/CutScoreRate.lean) · [Held cube](../APulso/CutSlope.lean) · [Fixed start](../APulso/CutScoreCompare.lean) | `CutFlow.extra_peak_rate` compares both scores with $(V+D)/2$ at a fixed start. `CutFlow.extra_moving_start` varies the earlier date. `CutFlow.missed_slope` includes the prescribed force. |
-| §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_small` applies the bound on one closed prefix. |
+| §1.42.10–11 Use a finite list | [Weight](../APulso/CutWeight.lean) · [Derivative](../APulso/CutWeightRow.lean) · [Sum](../APulso/CutWeightSum.lean) · [Band](../APulso/CutBand.lean) · [Integration](../APulso/CutClock.lean) · [Join](../APulso/CutRate.lean) | `CutFlow.joins_of_totalAbs_bound` uses one tolerance. `joins_of_small` follows. The recurrence in §1.42.11 is by hand. |
 | §1.42.12–13 The next date | [One step](../APulso/CutHalf.lean) · [Criteria](../APulso/CutThree.lean) | Compare `CutFlow.short_step`, `CutFlow.midpoint_test` and `CutFlow.drop_test`. |
-| §1.42.14–15 Remove rows | [Finite approximation](../APulso/CutPeakTail.lean) · [Band bound](../APulso/CutPeakCount.lean) · [Quantifiers](../APulso/CutWitness.lean) | `CutFlow.missed_witness_scale` gives (154) for all later attained dates. |
+| §1.42.14–15 Remove rows | [Finite approximation](../APulso/CutPeakTail.lean) · [Band bound](../APulso/CutPeakCount.lean) · [Quantifiers](../APulso/CutWitness.lean) | `CutFlow.missed_witness_bound` keeps the constant in (154) for all later attained dates. |
 | §1.42.16–17 Giving together | [Rates](../APulso/CutRight.lean) · [Count](../APulso/CutRightWitness.lean) · [Two dates](../APulso/CutMatched.lean) | `CutFlow.missed_joint_scale` combines (154) and (155). `CutFlow.matched_criterion` gives (156). |
+| §1.42.17 A fixed bound | [One threshold](../APulso/CutThreshold.lean) | `CutFlow.missed_matched_bound` finds arbitrarily late dates at or above the threshold. `matched_threshold_criterion` and `matched_limsup_criterion` give both tests. |
 
 The project also studies feedback forces, general eventual signs and
 other experiments. They are outside the argument of this draft. In

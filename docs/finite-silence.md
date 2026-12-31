@@ -2,14 +2,16 @@
 
 Can **every** output of the nonlinearity vanish at a date
 of unforced motion, even though some input pair contributes?
-[Section 1.28.10](../paper/A-PULSO.md#12810-what-survives-truncation)
-asks about an interior date. Here we bound the duration of
-the agreement when the velocity has finite Fourier support
-at the date itself.
+Yes at launch. At a positive attained date the answer is **no**
+if only finitely many rows are occupied at that one date. In fact
+finite support and vanishing of every nonlinear output there
+force heat evolution on the whole coast, including its past.
 
-This separate argument uses an external
-classification. The proof in §1 of the paper does not depend
-on it. The research note *Where the Transfer Goes* suggested
+[Section 1.28.10](../paper/A-PULSO.md#12810-what-survives-truncation)
+looks for an empty row at launch. Sections 1.28.11–14 exclude
+a past for a particular family of launches. To pass from that
+family to all finite supports we use an external classification.
+The research note *Where the Transfer Goes* suggested
 looking at Kishimoto and Yoneda's results on an open interval.
 Suppose a fixed finite set of keys suffices for a real,
 mean-zero field throughout that interval.
@@ -184,8 +186,56 @@ The velocity there starts at $h^2e_3/4+o(h^2)$.
 Run `python3 examples/triads.py` to
 [compute the full convolution](../examples/triads.py) and check
 the two contributions for all eight directed edges. This gives a launch.
-Whether such a cancellation can occur **inside** a coast
-remains open here.
+The quadratic start alone would allow an analytic double zero
+inside the coast. We need more than the two products at this key.
+
+## A single interior date
+
+Suppose the three conditions above hold at a positive attained date.
+Apply Theorem 1.4 to the frozen Euler field as above. We have obtained
+precisely the family excluded by
+[§§1.28.11–14](../paper/A-PULSO.md#12811-can-this-be-the-middle-of-a-coast).
+The coast up to this date would supply the forbidden past.
+
+Here is what turns the single empty row into a contradiction. An
+Opus 5.6 reader proposed following **all** the keys on one edge to
+arbitrary derivative order. Remove the common multiplier $K$
+of §1.28.12 and the powers of the two endpoint amplitudes from
+each term at level $d+j$. Divide the resulting polynomial by
+$(1+X)^{d-2}$. At order $j+1$ the quotient takes the value
+$-(Jp\cdot q)^j(j+1)!$ at $X=-1$. Reading the coefficient of
+$z^{d-2}$ after $X=z-1$ keeps the estimate even when the removed
+factor vanishes at that point. The factorial pays for the Taylor
+denominator. Following only $(d+j-1)p+q$ would miss it.
+
+For the opposite bound we can work directly on the common time
+disc of §1.20. Each shift in the normal equation lowers the
+required level by at most one. Shrink the radius in equal steps
+and use Cauchy's derivative estimate each time. This gives the
+factor $(L/h)^h$ in §1.28.14, smaller than every geometric rate.
+We use finiteness at the chosen date to obtain the polynomial.
+The rows of the normal velocity on either side may be infinite
+in number.
+
+Thus every pair at a finite interior cancellation is quiet.
+Multiplying each occupied coefficient by $e^{-(t-a)|k|^2}$
+scales the two orders of each pair equally. The sum is finite
+even backwards, so it gives a heat solution of the unforced
+equation for every real $t$. It agrees with the original coast
+at $a$ and just afterwards by uniqueness. Analyticity of each
+row on the common interior and continuity at launch give
+agreement throughout. The same conclusion holds for the zero field.
+
+The [polynomial calculation](../APulso/EdgeIteration.lean) includes
+the alternating sum with its vanishing factor restored. The
+[disc estimate](../APulso/EdgeDisc.lean) allows any set of row
+indices. [Control.no_edge](../APulso/EdgeObstruction.lean) proves
+the two bounds incompatible. The reduction to the scalar equation,
+the common disc for its solutions and the identification of the
+actual derivatives with the polynomial coefficients are supplied
+by hand. Run `python3 -B examples/edge_derivatives.py` for an
+[exact check](../examples/edge_derivatives.py) against the differentiated
+row equations, including a shell with twelve keys.
 
 ## What the interval theorem buys
 

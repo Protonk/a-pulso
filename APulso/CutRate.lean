@@ -57,7 +57,13 @@ private theorem price {x y τ : ℝ} (hp : 0 < τ) (hh : 0 < h)
   ring
 
 
-private theorem late_bounds (run : Run u g s T) (small : Small T (totalAbs u T))
+/-- The allowance ε = c/1000 used in the weighted sum of §1.42.11. -/
+def workThreshold : ℝ := 1 / 8192 / 1000
+
+theorem workThreshold_pos : 0 < workThreshold := by norm_num [workThreshold]
+
+private theorem late_bounds (run : Run u g s T)
+    (small : ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ ε * Real.sqrt (T-t))
     (high : ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t)) (he : 0 < ε) :
     ∃ r ∈ Ico s T, ∀ t ∈ Ico r T,
       c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t) ∧
@@ -69,7 +75,7 @@ private theorem late_bounds (run : Run u g s T) (small : Small T (totalAbs u T))
     have idt : Tendsto (fun t => t) (𝓝[<] T) (𝓝 T) := nhdsWithin_le_nhds
     simpa using (idt.const_sub T).sqrt.mul_const M
   obtain ⟨r,hr,good⟩ := mem_nhdsLT_iff_exists_Ico_subset.mp
-    (inter_mem (Ico_mem_nhdsLT run.lt) (high.and ((small ε he).and
+    (inter_mem (Ico_mem_nhdsLT run.lt) (high.and (small.and
       (lim.eventually (gt_mem_nhds he)))))
   refine ⟨r,(good (left_mem_Ico.mpr hr)).1,fun t ht => ?_⟩
   obtain ⟨hy,hi,lo,force⟩ := good ht
@@ -77,15 +83,16 @@ private theorem late_bounds (run : Run u g s T) (small : Small T (totalAbs u T))
     (add_le_add (run.energy_le hy) ?_) (Real.sqrt_nonneg _)) (le_of_lt force)⟩
   exact hG (mem_image_of_mem _ (Ico_subset_Icc_self hy))
 
-/-- The square root rate on the signed work integrals suffices to join the
-prescribed run. The argument never differentiates an infinite sum. -/
-theorem joins_of_small (run : Run u g s T) (small : Small T (totalAbs u T)) :
+/-- A single absolute allowance for the work integrals suffices.
+The starting date for the estimate can depend on the run. -/
+theorem joins_of_totalAbs_bound (run : Run u g s T)
+    (small : ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ workThreshold * Real.sqrt (T-t)) :
     Joins u g s T := by
   by_contra miss
-  obtain ⟨c,hc,high⟩ := missed_slope run miss
-  let ε := c/1000
-  have he : 0 < ε := by unfold ε; positivity
-  obtain ⟨r,hr,good⟩ := late_bounds run small high he
+  let c : ℝ := 1/8192
+  have hc : 0 < c := by norm_num [c]
+  have he := workThreshold_pos
+  obtain ⟨r,hr,good⟩ := late_bounds run small (missed_slope_bound run miss) he
   let A := energy (u r) + totalAbs u T r
   have lim : Tendsto (fun h => Real.sqrt h / (T-r) * A) (𝓝[>] 0) (𝓝 0) := by
     have idt : Tendsto (fun h : ℝ => h) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
@@ -97,7 +104,7 @@ theorem joins_of_small (run : Run u g s T) (small : Small T (totalAbs u T)) :
   have right : T-h ∈ Ico r T := ⟨by linarith,by linarith⟩
   obtain ⟨F,band⟩ := finite_slope run hc hh (hr.1.trans left)
     (fun t ht => (good t ⟨left.trans ht.1,ht.2.trans_lt right.2⟩).1)
-  refine clock_impossible (Q := fun y => watchSum u T h y F) hc hh (ε := ε) rfl left
+  refine clock_impossible (Q := fun y => watchSum u T h y F) hc hh (ε := workThreshold) rfl left
     (watchSum_continuous run hr.1 hh (by linarith) F) ?_ ?_ ?_
   · refine (watch_ends run hr hh (by linarith) F).2.trans ?_
     have v := mul_le_mul_of_nonneg_right (le_of_lt slim) (Real.sqrt_nonneg h)
@@ -120,6 +127,12 @@ theorem joins_of_small (run : Run u g s T) (small : Small T (totalAbs u T)) :
       exact mul_le_mul_of_nonneg_left l (by norm_num)
     · exact le_rfl
 
+
+/-- The square root rate on the signed work integrals suffices to join the
+prescribed run. The argument never differentiates an infinite sum. -/
+theorem joins_of_small (run : Run u g s T) (small : Small T (totalAbs u T)) :
+    Joins u g s T :=
+  joins_of_totalAbs_bound run (small _ workThreshold_pos)
 
 theorem totalAbs_criterion (run : Run u g s T) :
     Joins u g s T ↔ Small T (totalAbs u T) :=

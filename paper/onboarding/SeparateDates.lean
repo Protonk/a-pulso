@@ -1,9 +1,10 @@
 import APulso.SpatialCoast
 import APulso.CutOverlapRate
+import APulso.CutSelection
 
 /-! Choose a date at each row in §§1.28.9 and 1.42.5.
 Both applications use the same operation on a summable envelope.
-The last two examples test the common middle date in (146). -/
+The remaining examples test the common middle date in (146). -/
 
 open Toromi Toromi.Sobolev Toromi.PeriodicStability Toromi.SuccessorProcedure
 open Toromi.Lifetime APulso APulso.CutFlow APulso.TerminalRows Set Filter
@@ -50,3 +51,14 @@ example (h : Run u g s T) (hr : r ∈ Ico s T) (ht : t ∈ Ico r T) :
   rw [extra_eq_totalAbs_sub_overlap h hr closed, totalAbs_eq h ⟨hr.1.trans ht.1,ht.2⟩]
   convert score_sub_workOverlap_bound h hr closed using 2
   ring
+
+-- With separate middle dates the score has the same limit if the
+-- assembled energy closes correctly. No common state is supplied.
+example (h : Run u g s T) (hr : r ∈ Ico s T) (date : ℝ → Lattice → ℝ)
+    (late : ∀ᶠ t in 𝓝[<] T, ∀ p, date t p ∈ Ico t T)
+    (finite : ∀ᶠ t in 𝓝[<] T, Summable (fun p => ‖(u (date t p)).val p‖^2))
+    (energy : Tendsto (fun t => ∑' p, ‖(u (date t p)).val p‖^2) (𝓝[<] T)
+      (𝓝 (TerminalMass.closing u g s T))) :
+    Tendsto (fun t => ∑' p, selectedExtra u r T (date t) p) (𝓝[<] T)
+      (𝓝 (TerminalMass.gap u g s T)) :=
+  (selectedExtra_iff_energy h hr late finite).mpr energy
