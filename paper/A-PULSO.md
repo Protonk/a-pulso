@@ -21887,6 +21887,368 @@ Scale the speeds and the line height down together and the
 answer persists. The walls stayed sealed. How much water
 would leave through an open weir is a further question.
 
+### 2.11. How much leaves now?
+
+Cut a weir at the $34$ cm line on the **right** wall. Keep
+the left wall sealed. Repeat both pushes of §2.10 in
+[the console workshop](https://protonk.github.io/a-pulso/freeboard/?toys).
+The default launch is the minus row. Here `at` takes a sample
+number, with $240$ samples per second after launch.
+
+~~~
+const weir = freeboard.toys.openStrip;
+const minusWave = weir();
+const plusWave = weir({ velocity: [1.56, 0.6, 1, -0.7, -0.9] });
+console.log(1e6 * plusWave.at(240).volume, 1e6 * minusWave.at(240).volume);
+console.table([minusWave.at(190), minusWave.at(240)]);
+~~~
+
+By one second we have collected $0$ and $188.22$ millilitres
+per metre of outlet. In both runs the weir is dry at that reading.
+Go back to sample $190$, at $19/24$ seconds. The minus row
+is discharging about $0.001367$ m²/s. Its surface is $0.424$ mm
+below the level we would have found with the wall sealed.
+How much of this difference comes from what is leaving **now**?
+
+**Follow the incoming wave.** Keep the $64$ odd depth modes
+of §2.9. Once water can leave, one horizontal sine will no
+longer do. It would give zero velocity at the weir. Let each
+speed $U_j$ depend on position and time. With the same depth
+averages $b_j$, write $Q=H\sum_j b_j U_j$ for rightward flux.
+In the linear interior
+$$
+ \eta_t=-Q_x,\qquad (U_j)_t=-2g b_j\eta_x-rj^2U_j.
+$$
+Move to the right at speed $c=\sqrt{2gH\sum_j b_j^2}$,
+about $3.31$ m/s. On a smooth stretch the spatial derivatives
+cancel in the change of $P=Q+c\eta$ along this path. Its rate
+of change is $-H\sum_j b_j rj^2U_j$. Follow it up to the wall.
+
+**Hold the arrival fixed.** There $Q=q$, the outward discharge.
+The surface stands at $(P-q)/c$ above rest and the wave sent
+back carries $c\eta-Q=P-2q$. For crest height $h$ above rest
+we use the free outfall law
+$$
+ q=\kappa\left[\frac{P-q}{c}-h\right]_+^{3/2},\qquad
+ \kappa=\sqrt g\,(2/3)^{3/2},\qquad [v]_+=\max(v,0).
+$$
+As we increase a trial $q$ from zero the right side falls
+or stays fixed. There is one answer, positive just when
+$P>ch$. At sample $190$ the present drop $q/c$ accounts
+for $0.413$ mm. Leave it out with the same `incoming` value
+and `withoutPresent` gives $0.001466$ m²/s, over $7\%$ too much.
+
+Lean checks the arrival on a regular path and the scalar
+solve at a given arrival. We still need the arriving values
+throughout the run. What must we keep to compute them?
+
+### 2.12. What did every finite list miss?
+
+Put the crest $12$ cm above rest. Start the water level
+there at the right end, hence $12$ cm low at the left.
+Give the first depth mode a push and keep only this mode.
+How much does the surface drop per unit discharge in the
+first ten microseconds?
+
+~~~
+const onset = freeboard.toys.openStrip({
+  height: -0.12, rim: 0.12, velocity: [0.9], modes: 1,
+  step: 1e-5, steps: 1
+});
+console.log(onset.at(0).dropPerFlux, onset.at(1).dropPerFlux);
+~~~
+
+At zero discharge we get `null`. One step later we read
+$0.33509$ s/m, close to $1/c$ for this depth mode.
+[Repeat the calculation](https://github.com/Protonk/a-pulso/blob/39af071b3055c7d08c318fa8e137ed20301d8334/examples/freeboard/opening.mjs)
+with the mean and $512$ horizontal cosines for the response
+to discharge. The reading falls to $0.00082$ s/m.
+
+**Which limit comes first?** Prescribe a release and measure
+the drop from the sealed level at the weir. In a Laplace
+transform, weighting time $t$ by $e^{-st}$ with $s>0$, the
+transformed drop is the transformed discharge times a factor
+$Z$. For any finite number of odd depth modes as in §2.9 put
+$$
+ D(s)=2gH\sum_j\frac{b_j^2}{s+rj^2},\qquad B(s)=1/\sqrt{sD(s)}.
+$$
+[Solving across the strip](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/wall.md)
+gives the first factor below. Stopping at horizontal cosine
+$L$ gives the second.
+$$
+ Z=B\coth(WsB),\qquad
+ Z_L=\frac1{Ws}+\frac2W\sum_{m=1}^L
+ \frac1{s+D(s)(m\pi/W)^2}.
+$$
+As $s$ decreases to zero both factors multiplied by $Ws$
+tend to one. At each fixed $s$, $Z_L$ tends to $Z$ as we
+lengthen the list. But let $s$ grow first. Each fixed list
+gives zero in the limit, while $sD(s)\to c^2$ gives $Z\to1/c$.
+
+**Read it at first opening.** In continuous time suppose the sealed excess
+$S$ above the crest satisfies $S(t)/t\to\alpha>0$ as $t\downarrow0$.
+Write the drop as $a q+J$, with $a=1/c$ for all horizontal
+waves and $a=0$ for each fixed list. The remaining density
+is continuous with positive value at zero. With no earlier release,
+$q\le\kappa S^{3/2}$ there, giving $J=O(t^{5/2})$ by integration.
+Thus $q\sim\kappa(\alpha t)^{3/2}$ and
+$$
+ \frac{S-(q/\kappa)^{2/3}}{q}=a+J/q\longrightarrow a.
+$$
+The shortfall from $\kappa S^{3/2}$ is quadratic in $t$ for
+all waves and cubic for a fixed list. Use the actual sealed
+excess here. Its curvature can hide the cubic term.
+At a reopening an old release can still lower the surface.
+The same quotient then exceeded $500$ s/m in the linked test.
+
+### 2.13. When does a release come back?
+
+At sample $190$ in §2.11 we still have about $0.011$ mm of
+drop to explain. Could a signal from the first release
+have reached the opposite wall and returned?
+
+~~~
+const echo = freeboard.toys.openStrip();
+console.log(echo.roundTrip);
+console.table([190, 240, 916].map((i) => echo.at(i)));
+~~~
+
+The journey takes at least $2W/c$, about $3.022$ seconds.
+We are less than a second from launch. Look at `memoryDrop`.
+Even with a strip extending indefinitely to the left, the
+past discharge would still affect the level here. Currents
+through the depth lose speed at different rates.
+
+**Separate the paths.** Expand the factor in §2.12 as
+$$
+ Z=B+2\sum_{m\ge1} B e^{-2mWsB}.
+$$
+The first term describes what happens without a return.
+In time it gives $q/c$ and a weighted integral of earlier
+discharges. Each further term adds the effect of travelling
+$2mW$ metres. Both parts lower the surface for outward
+discharge. [The calculation](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/wall.md)
+gives positive weights and no contribution from a path of
+length $\ell$ before the delay $\ell/c$.
+
+By sample $916$ the weir is dry. The local memory accounts
+for only $0.0029$ mm. The `returnDrop` is $0.359$ mm.
+The water that left has stayed out. What came back is the
+disturbance that its departure sent across the strip.
+
+**How sharp is the return?** Remove the delay factor
+$e^{-2Ws/c}$ from the first return. At large $s$ only
+weight at the leading edge survives. Since
+$s(B-1/c)\to M=gH\sum_j b_j^2rj^2/c^3$, we get
+$(2/c)e^{-2WM}$ multiplying $q(t-2W/c)$. The rest samples
+older releases. Compare the two coefficients below.
+
+~~~
+console.log(echo.front, echo.gridFront);
+~~~
+
+We get $0.00051$ s/m in the continuous model and $0.01990$
+in the time approximation before interpolation.
+With $256$ depth modes the continuous coefficient is below
+$10^{-12}$ s/m. The [sampled return](https://github.com/Protonk/a-pulso/blob/b8239e55ca7b8f219c4cdf94590e0c4bc6a0faa3/examples/freeboard/wall.mjs)
+still lowers the surface by over $0.4$ mm at its peak.
+
+**Omit the trip.** In [a one-mode trial](https://github.com/Protonk/a-pulso/blob/39af071b3055c7d08c318fa8e137ed20301d8334/examples/freeboard/telegraph.mjs)
+start with a level surface, $U_1=0.9$ m/s and $h=0.12$ m.
+At $4.2$ seconds we read $0.01052$ m²/s. Omit only the
+reflected signal and the discharge rises to $0.01967$ m²/s.
+
+### 2.14. Count the water twice
+
+Collect the discharge for five seconds. Now measure how far
+the surface has fallen below the sealed wave across the
+whole strip. Do the two amounts agree even after reflection?
+
+**Take a coarse clock.** Repeat the minus launch of §2.11
+at $20$ samples per second. Read the drop at the centres
+of five equal intervals. Then use fifty.
+
+~~~
+const tank = freeboard.toys.openStrip({ step: 0.05, steps: 100 });
+function missing(n) {
+  const dx = 5 / n;
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    sum += dx * tank.station((i + 0.5) * dx)(100).drop;
+  }
+  return 1e6 * sum;
+}
+console.log(missing(5), missing(50), 1e6 * tank.at(100).volume);
+~~~
+
+We estimate $174.30$ and $187.89$ millilitres per metre.
+The outlet records $187.90$. It joins the discharge samples
+by straight segments and adds the areas of the trapezoids.
+Call the accumulated amount $V(t)$, zero up to launch.
+
+**Where did we put each release?** The toy keeps the dated
+discharges. It reconstructs a station when asked. At fixed
+time $t$ transport copies of $V$ along a path of length
+$\ell$, with weights $P_k(\ell)$ for extra delays of $k$
+steps of length $\Delta$. Write
+$$
+ T(\ell)=\sum_{k\ge0}P_k(\ell)V(t-\ell/c-k\Delta).
+$$
+At zero distance we have $T(0)=V(t)$. The path contributes
+$-T'(\ell)$ to the surface drop. Moving the date gives
+the discharge divided by $c$. Changing the weights brings
+in the **mean** discharge over the preceding step.
+[The weight rule](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/wall.md)
+supplies the derivative relation used in the Lean check.
+
+At position $x$ the first two distances are $W-x$ and
+$W+x$. As we cross the strip these cover $[0,2W]$ once.
+Integrating the two drops gives $T(0)-T(2W)$. The next pair
+gives $T(2W)-T(4W)$. Go on until the travel time reaches
+$t$, where $T$ vanishes. In exact arithmetic the integral
+counts $V(t)$ exactly once.
+
+**Did we get the right volume?** At $20$ Hz even perfect
+agreement would give too little. For this launch and the
+$34$ cm weir, [a separate enclosure](https://github.com/Protonk/a-pulso/blob/39af071b3055c7d08c318fa8e137ed20301d8334/examples/freeboard/wall-volume.py)
+puts the volume in the continuous model between $188.07$ and $188.34$
+millilitres per metre. This uses the positive response of
+§2.13 and holds for every finite list of at least $64$ depth
+modes with the additional speeds initially zero.
+
+**Could both counts miss water?** Raise the crest to
+$0.34903$ m. At $60$ Hz every sample in the first second
+is dry. Halfway between samples $47$ and $48$ the sealed
+right surface is $24$ micrometres above the crest.
+At $240$ Hz three samples discharge. At $960$ Hz twelve do.
+
+### 2.15. What if the release changes sign?
+
+The weir only lets water out. Run two waves past it.
+Which one discharges faster? The answer can change from
+one sample to the next. To compare the two runs we need
+the response to a **signed** difference in discharge.
+
+**Keep six samples.** Put $+1,-1,+1,-1,+1,-1$ a round trip
+apart, zero elsewhere. Use one depth mode and forty steps
+per trip. In the [console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
+ask how much a unit sample lowers the surface at the weir
+after each possible delay. The array `weights` starts at
+delay zero. It depends on the strip and the clock alone.
+
+~~~
+const response = freeboard.toys.openStrip;
+const oneDepth = { modes: 1, velocity: [], steps: 240 };
+const tripStep = response(oneDepth).roundTrip / 40;
+const weights = response({ ...oneDepth, step: tripStep }).weights();
+let signedWork = 0;
+for (let j = 0; j < 6; j++) {
+  signedWork += (6 - j) * (-1) ** j * weights[40 * j];
+  console.log(j, signedWork);
+}
+~~~
+
+Multiply each signed sample by the drop at its date and
+add. Six samples contribute at delay zero. Five pairs
+are one trip apart and have opposite signs. Four are two
+trips apart and have the same sign. Read the running sum.
+If we discard the history from two trips back and earlier,
+we get $-0.880$. Keep it all and we get $+0.248$.
+
+**How far can two runs separate?** For a list $e$ write $Ke$
+for the drops obtained with all the weights. Use the first
+$n$ odd modes and the linear interpolation of §2.14. For
+every fixed step $\Delta>0$ the
+[work estimate](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/signed-work.md)
+gives, for every nonzero finite list starting after launch,
+$$
+ \sum_i e_i(Ke)_i-\frac{\Delta}{2W}\left(\sum_i e_i\right)^2>0.
+$$
+For $r\Delta\le1/4$ the difference is at least
+$$
+ \sigma\sum_i e_i^2,\qquad
+ \sigma=\frac{1}{c\pi^2}\min\left(1,\frac{Wr}{c\pi}\right).
+$$
+Take $e$ to be the difference of discharges and $s$ the
+difference of sealed elevations. The actual levels differ
+by $s-Ke$. Higher water at the same crest cannot give less
+discharge. Thus $e_i(s_i-(Ke)_i)\ge0$ at every date.
+Sum and apply Cauchy–Schwarz. The root mean square discharge
+difference is at most the root mean square sealed difference
+divided by $\sigma$.
+
+Lean checks the comparison given the work bound. The bound
+itself concerns the sampled drops in exact arithmetic.
+The linked calculation also tries a drive that changes direction
+between samples. Integrating its product with the drop can give
+negative work even when the sampled work is positive. The physical
+power leaving the strip uses the actual level.
+
+### 2.16. What can we carry back to the pool?
+
+Aim a stroke at a corner. Run it in two pools from rest. Both
+advance the two currents of §2.1. Give one of them the immediate
+drop from the strip. Which changes the spill more, changing the
+outlet or halving the tick?
+
+In [the console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
+count the litres over all four walls by $1.5$ seconds.
+
+~~~
+for (const hz of [120, 240]) {
+  const { Pool, OutletPool } = freeboard.toys;
+  for (const Model of [Pool, OutletPool]) {
+    const p = new Model(undefined, 1 / hz);
+    p.hand.feed(0, 6.8, 1.8, true);
+    p.hand.feed(0.45, 9.5, 4.5);
+    for (let i = 0; i < 1.5 * hz; i++) {
+      p.step();
+    }
+    console.log(hz, Model.name, 1000 * p.escaped);
+  }
+}
+~~~
+
+**Change one reading.** The ordinary pool reflects the wave in
+two sweeps. At a wet face let $d$ be the depth after those sweeps
+and $e=d-1.46>0$ the excess in metres. The ordinary outlet uses
+this entire excess. In `OutletPool` freeze the local speed at
+$c=\sqrt{gd}$ and solve for the discharge per metre $q$ using
+$$
+ e_*=e-q/c,\qquad q=\sqrt{8g/27}\,e_*^{3/2}.
+$$
+We use the reflected depth as an estimate of what the sealed
+wall would see. The sweeps already carry the earlier releases.
+
+At a corner both faces use the same head and share the available
+water. Each takes its own outward speed $\sqrt{2ge_*/3}$ and the
+upper current along its wall. Limit their combined loss of depth
+$l$ to $\min(e,d/2)$.
+
+**Who replaces the lost water?** Write $A,B$ for the upper and
+lower momenta per unit area in one direction, taking density
+one. Let $p$ be the momentum carried away through both faces.
+The lower current supplies half the lost depth at speed $2B/d$.
+Lean checks the refill calculation in each direction,
+$$
+ A'=A-p+Bl/d,\qquad B'=B-Bl/d.
+$$
+
+At 120 ticks per second the two readings are $15.939$ and $13.768$
+litres. At 240 they are $11.780$ and $10.312$. The change with the
+clock is larger than the difference between outlets.
+
+**Let the water answer back.** In [the moving contact test](https://github.com/Protonk/a-pulso/blob/0fa4ad38bbbde8fbf81b3a4108b34f251178b7ce/examples/freeboard/outlet.mjs)
+couple the powered hoop of §2.2 at $(7.9,2.9)$ from $0.5$ seconds
+and free its axle at $0.75$. From $0.70$ to $0.95$ sweep from
+$(9.5,4.5)$ to $(8.1,4.7)$. At 120 ticks per second the pools
+lose $2.811$ and $2.532$ litres. Even the final angular speeds
+differ slightly. The same hand path and motor commands now meet
+different water. Try the same test with `--refine`. At 960 ticks
+per second the losses are $0.801$ and $0.736$ litres.
+These trials leave open how accurately the one-dimensional wall
+law describes a corner.
+
 ## 3. Methodology and replication
 
 **Methodology.** TBD
@@ -21930,7 +22292,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
 WebGL 2. The first command below checks the browser formulas
 against the library. With Node 24, the others repeat the
-stroke, hoop, worn tile, two taps, current and probe measurements.
+stroke, hoop, worn tile, taps, current, probe and outlet measurements.
 
 ~~~
 lake env lean --run examples/EmitWater.lean
@@ -21940,6 +22302,9 @@ node examples/freeboard/scuff.mjs
 node examples/freeboard/decision.mjs
 node examples/freeboard/arrival.mjs
 node examples/freeboard/crossing.mjs
+node examples/freeboard/wall.mjs
+node examples/freeboard/signed-work.mjs
+node examples/freeboard/outlet.mjs
 ~~~
 
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
@@ -21968,7 +22333,7 @@ and [enstrophy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea17
 identities.
 
 **Companion materials.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
-The [statement guide](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/paper/README.md)
+The [statement guide](https://github.com/Protonk/a-pulso/blob/0fa4ad38bbbde8fbf81b3a4108b34f251178b7ce/paper/README.md)
 connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
 [solver](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/site/freeboard)
@@ -21976,6 +22341,11 @@ and the [experiments](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f4728
 supply the numerical examples in §§2.1–8.
 The [sealed strip and independent checks](https://github.com/Protonk/a-pulso/blob/a99ddb3d5db77ed332c175e29ccb793ca59eded4/examples/freeboard/sealed.md)
 give the separate linear experiments in §§2.9–10.
+For §§2.11–16 see the [open wall](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/wall.md),
+the [signed comparison](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/signed-work.md)
+and the [corner trial](https://github.com/Protonk/a-pulso/blob/0fa4ad38bbbde8fbf81b3a4108b34f251178b7ce/examples/freeboard/outlet.md).
+Opus 5.6 suggested the first-opening test and the frequency
+comparison for signed work.
 
 **Epigraph.** Bill Watterson, [*Calvin and Hobbes*, October 7, 1986](https://www.gocomics.com/calvinandhobbes/1986/10/07).
 
