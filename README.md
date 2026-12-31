@@ -26,6 +26,8 @@ The [JavaScript toys](examples/freeboard/toys.md) let you repeat a stroke at a d
 
 In [Waterworks](waterworks/), lift the hand and remove the hoop, then find the dividing rim height with a bell. [Use contrast dye](waterworks/README.md#follow-a-drop) to ask which water went over. The [plan](WATERWORKS-PLAN.md) and [experiment notebook](FREEBOARD-PLAN.md) describe the three tanks and the tests behind them.
 
+The [maintenance proposal](docs/retirement.md) lists which experiments we could retire and how to reproduce them from an earlier edition. All current players are still available.
+
 ## The library
 
 The Lean package builds on Toromi’s unforced flow. Use `import APulso` to work with prescribed forces, changes to earlier kicks and the unforced motion after release. To inspect a result, find its section number in [the formal statements](paper/Check.lean) and follow the theorem name to its proof.
