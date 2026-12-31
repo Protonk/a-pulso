@@ -130,3 +130,37 @@ once after the first interval reduces the damped gap to +5.01 µrad/s.
 Changing the clock can silently change the experiment. An edit after
 one step happens twice as early at 480 Hz. Hold its date fixed to
 ask about the effect of smaller steps alone.
+
+## Start without the first crossing
+
+The original kick has zero continuous divergence. The mass flux uses
+centred differences. On a grid of $N$ columns and $N/2$ rows the
+two sine waves pick up factors $2\sin(\pi/N)$ and $\sin(2\pi/N)$.
+Multiply the $x$ velocity alone by $\cos(\pi/N)$ and they cancel.
+[Launch](../examples/Water/Launch.lean) proves this for each slab on
+the first flat step, including the walls. It also predicts the signed
+midpoint displacement of the original kick. Check both at every cell.
+
+~~~sh
+cd waterworks
+dune exec ./pushes.exe -- --balanced
+dune exec ./pushes.exe -- --balanced 96 8 240
+~~~
+
+Keep all eight slabs and use 4 m/s on every face at 240 Hz. On the
+48 × 24 grid the greatest measured first displacement falls from
+$1.6\times10^{-7}$ m to zero. The two signs now agree in both upper
+momentum components to within $6\times10^{-17}$ m²/s before damping.
+
+| Corrected kick | First free reading, damping off | After 0.25 s, off | After 0.25 s, on |
+| --- | ---: | ---: | ---: |
+| 48 × 24 | 0 | −0.14620 | +74.15632 |
+| 96 × 48 | $<10^{-10}$ | −0.14511 | +71.80498 |
+
+Entries are gaps in µrad/s. The first reading follows one water
+step. The later gap survives removing the initial crossing, even
+without damping. Damping changes its sign and greatly increases
+its size. Only the two signs **within** a kick are matched. On the
+48 × 24 grid the correction reduces initial work per density from
+0.66722 to 0.66493 m⁵/s² and angular impulse per density from
+18.04474 to 18.02543 m⁵/s.
