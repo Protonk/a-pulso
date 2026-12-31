@@ -14,6 +14,12 @@ Only one positive reading requires a global unforced future.
 in the periodic problem. The [inspection record](inspections.md) gives
 the questions that sent readers to other headings.
 
+Try **Smooth** next. The redirect to **Smoothness** gives separate
+entries for Clay’s condition at zero, the hypothesis on the force
+and the conclusion on an attained interval. The [shear in §1.28.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-which-derivatives-belong-to-coast)
+is also accessible from **Fourier modes**. Why does differentiating
+one mode at a time miss the difficulty at the initial date?
+
 ## Follow a claim in either direction
 
 Run these commands from the repository root with Python 3.
@@ -68,6 +74,16 @@ all 543 proof steps and 16 Freeboard experiments.
   name. Changing a reason reopens both ends of the link. Changing a
   question reopens the answer and every rival. These checks flag edits.
   Reading the mathematics is how we decide whether an entry is true.
+
+**Pressure** and **Smoothness** have an additional check. Each occurrence
+of *pressure* or *pressures* and each word beginning with *smooth* in
+the manuscript body must have exactly one decision under its audited
+heading. The check counts positions within a passage, ignoring case
+when searching. Truncating *smoothness* to *smooth* in an anchor fails.
+A heading containing the term needs evidence in the body of that same
+passage. For example, *heat-smoothed* describes an operation. Its
+[exclusion](cells/smooth.psv) keeps it out of the list of regularity
+claims. Try `python3 -B index/catalogue.py --trace integrate-smoothed-product`.
 
 ~~~sh
 python3 -B index/catalogue.py --draft

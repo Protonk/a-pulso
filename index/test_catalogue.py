@@ -17,18 +17,39 @@ class Catalogue(unittest.TestCase):
     def setUp(self):
         self.index = Index()
 
-    def test_wrong_caption_in_the_same_step(self):
+    def check_swapped_captions(self, first, second):
         self.index.check()
-        peak = self.index.cells["clocks-peak"]
-        zero = self.index.cells["problem-zero"]
-        self.assertEqual((peak.key, peak.heading), (zero.key, zero.heading))
+        a, b = self.index.cells[first], self.index.cells[second]
+        self.assertEqual((a.key, a.heading), (b.key, b.heading))
         # Exchange just the captions. Both locators still lead to the right step.
-        entries = self.index.heads[peak.heading]
-        for cell, other in ((peak, zero), (zero, peak)):
+        entries = self.index.heads[a.heading]
+        for cell, other in ((a, b), (b, a)):
             changed = replace(cell, sense=other.sense)
             entries[entries.index(cell)] = self.index.cells[cell.id] = changed
-        with self.assertRaisesRegex(ValueError, "expected clocks-peak alone.*problem-zero"):
+        with self.assertRaisesRegex(ValueError, f"expected {first} alone.*{second}"):
             self.index.check_questions()
+
+    def test_wrong_caption_in_the_same_step(self):
+        self.check_swapped_captions("clocks-peak", "problem-zero")
+
+    def test_smooth_force_and_smooth_pair_in_the_same_step(self):
+        self.check_swapped_captions("smooth-pair", "smooth-input")
+
+    def test_first_headings_for_smoothness(self):
+        for term, answer, original in [
+            ("Initial data", "smooth-datum", "smooth-clay"),
+            ("Fourier modes", "smooth-modes", "smooth-sum"),
+            ("Pressure", "smooth-periodic", "smooth-periodic"),
+            ("Regularity", "smooth-result", "smooth-pair"),
+        ]:
+            with self.subTest(term=term):
+                self.assertIn(term, self.index.names)
+                head = self.index.alias.get(term, term)
+                cell = self.index.cells[answer]
+                self.assertIn(cell, self.index.heads[head])
+                self.assertEqual(cell.key, self.index.cells[original].key)
+                self.assertTrue(any(q[0] == head and q[2] == answer
+                                    for _, q in self.index.questions))
 
     def test_anchor_must_occur_once_in_the_body(self):
         cell = self.index.cells["clocks-peak"]
@@ -45,6 +66,33 @@ class Catalogue(unittest.TestCase):
         step = self.index.steps[self.index.cells["problem-gradient"].key]
         self.index.steps[step.key] = replace(step, text=step.text + " The pressures balance.")
         with self.assertRaisesRegex(ValueError, "review pressure"):
+            self.index.check()
+
+    def test_new_smoothness_claim_in_a_covered_passage(self):
+        step = self.index.steps[self.index.cells["smooth-pair"].key]
+        for word in ("Smoothness", "smoothing", "SMOOTH"):
+            with self.subTest(word=word):
+                self.index.steps[step.key] = replace(step, text=step.text + f" {word}.")
+                with self.assertRaisesRegex(ValueError, "review smoothness"):
+                    self.index.check()
+
+    def test_partial_word_cannot_stand_for_a_claim(self):
+        cell = self.index.cells["smooth-clay"]
+        self.index.cells[cell.id] = replace(cell, fragment="requires joint smooth")
+        with self.assertRaisesRegex(ValueError, "review smoothness"):
+            self.index.check()
+
+    def test_same_occurrence_cannot_count_twice(self):
+        cell = self.index.cells["smooth-clay"]
+        self.index.cells["extra"] = replace(cell, id="extra", sense="at launch",
+                                             fragment="joint smoothness of velocity")
+        with self.assertRaisesRegex(ValueError, "double count for Smoothness"):
+            self.index.check()
+
+    def test_smooth_title_needs_evidence_in_the_body(self):
+        step = self.index.steps["attainment"]
+        self.index.steps[step.key] = replace(step, title="A smooth arrival")
+        with self.assertRaisesRegex(ValueError, "review smoothness titles"):
             self.index.check()
 
     def test_question_reopens_target_and_both_rivals_only(self):

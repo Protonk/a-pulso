@@ -94,9 +94,12 @@ piece is smooth up to the join. In the translated coordinates the right
 velocity derivative minus the left there is $-f(H)$, using the force
 just before the cut. Switch off $F=\nabla\sin x_1$ from rest and the
 velocity stays zero while the pressure difference above jumps from one
-to zero. If the full force and all its time derivatives vanish at the
-cut, extension by zero is smooth and the argument applies across the
-join for as long as the continuation exists.
+to zero. Switch off a spatially constant force $F=e_1$ from rest and
+the projected motion is again zero. This time the pressure can stay
+zero while the laboratory velocity $\min(t,H)e_1$ has a corner.
+If the full force and all its time derivatives vanish at the cut,
+extension by zero is smooth and the argument applies across the join
+for as long as the continuation exists.
 
 ## Which infinite-time question?
 
@@ -138,10 +141,25 @@ $a(t)=e^{-t}\sin(e^t)$. Its $W_{-1}$ size is at most $e^{-t}$.
 Yet $a'=\cos(e^t)-a$ equals one at $t=\log(2\pi n)$ for every
 positive integer $n$. This force fails (9). From rest it gives a
 global smooth shear with amplitude
-$e^{-t}\int_0^t\sin(e^s)\,ds$ and zero pressure. Multiply this force
-by a smooth cutoff equal to one through $H$ and zero from $H+1$.
-The new input satisfies (9). Both give exactly the same motion
-through $H$.
+$e^{-t}\int_0^t\sin(e^s)\,ds$ and zero pressure.
+
+**Can checking more derivatives fix the test?** Pick any integer
+$m\ge1$ and use $a_m(t)=e^{-mt}\sin(e^t)$. Its $k$th derivative
+is a sum of constant multiples of
+$$
+ e^{(j-m)t}\sin^{(j)}(e^t),\qquad 0\le j\le k.
+$$
+The coefficient at $j=k$ is one. Indeed differentiating the sine
+factor is the only way to raise $j$. Through order $m-1$ every term
+decays exponentially. At order $m$ the derivative is
+$\sin(e^t+m\pi/2)$ up to an exponentially small error. Taking
+$e^t=2\pi n+(1-m)\pi/2$ as $n\to\infty$ makes the derivative
+tend to one. We can put the first
+failure of (9) one order beyond any finite list of tests.
+
+Now multiply the force by a smooth cutoff equal to one through $H$
+and zero from $H+1$. The new input satisfies (9). Both give exactly
+the same motion through $H$.
 
 This cutoff works for **any** smooth projected force prescribed on
 $[0,H]$. First extend past $H$ by the endpoint construction above,
@@ -152,7 +170,7 @@ force would already suffice for D. This observation produces no miss.
 A kick or a drive that is only continuous needs separate analysis.
 
 The [Lean exercise](../paper/onboarding/Smooth.lean) checks smoothness
-and the decay failure of the scalar coefficient. It also proves that
+and the decay failure of the scalar coefficient for $m=1$. It also proves that
 agreement of two prescribed forces on $[s,H)$ preserves the forced
 endpoint, including its absence. The cutoff construction and the
 reconstruction of physical fields above are hand arguments.

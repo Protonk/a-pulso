@@ -127,3 +127,43 @@ index leaf and the two kick captions at §1.3.18. One alteration
 preserves the page and the other even preserves the note. The PDF
 check rejects the first. The question about the maximum rejects
 the second.
+
+## Putting smooth to the test
+
+We audited the [periodic conditions](clay.md) against the manuscript
+and ran a smaller trial on a draft with 1,366 locators. Two fresh
+readers worked independently with no inherited conversation. One
+received two questions and the other received two passages without
+addresses. We saved first terms before showing the matching headings,
+then saved the first selections before allowing a search of the
+whole index and a check against the chosen passages.
+
+| Card | First term | First selection | Whole index | Intended decision |
+| --- | --- | --- | --- | --- |
+| Whose derivatives count at time zero in the periodic problem, and in which variables? | Initial data | Pass, with `problem-initial` closest | `smooth-clay-rule` | `smooth-clay` |
+| Could each frequency take every time derivative while the motion fails that test at launch? | Fourier modes | Heading absent | `smooth-sum` | `smooth-sum` |
+| From the choice of zero pressure mean to the equation with convection restored | Pressure | `smooth-periodic` | `smooth-periodic` | `smooth-periodic` |
+| From the gain of one spatial order by the multiplier to the conclusion assuming arrival | Regularity | `smooth-series` | `smooth-pair` | `smooth-pair` |
+
+All four searches of the whole index recovered the intended passage.
+Three matched the keyed distinction. The first reader found the
+Clay condition under **Clay problem**, supplied both fields and the
+variables, and mentioned the keyed entry as an alternative. The
+inverse reader’s first choice under **Regularity** was the estimate
+just before the desired conclusion. Both entries lead to §1.28.3.
+
+In the [repaired edition](https://github.com/Protonk/a-pulso/tree/16e6de9086e9df78044b93cfab8ca869820f2233/index)
+we named the fields in the conclusion, spelled out *Fourier modes*
+and added entries under **Initial data**, **Fourier rows** and
+**Regularity**. [The replay](test_catalogue.py) checks all four first
+terms against the corresponding passages and [questions](questions/smooth.psv).
+It also swaps just the captions for the hypothesis on the force and
+the conclusion about the pair. This preserves the heading, step and
+link while failing the question. The replay tests the edited routes.
+We did not ask the same readers to guess again.
+
+The manuscript now has 33 occurrences of *smooth* and four of
+*smoothness* across 23 passage bodies. We excluded two occurrences
+of *smoothed* and one of *smoother*. Four titles use the same stem.
+The regular and reflowed copies both passed readback of all 1,369
+locators, including the 37 under **Smoothness**.
