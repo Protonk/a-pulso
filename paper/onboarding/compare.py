@@ -3,6 +3,7 @@
 import argparse
 from hashlib import sha256
 import subprocess
+import re
 
 import step
 
@@ -134,6 +135,8 @@ def packets(size):
             revised = (slot + index) % 2
             reader = f"{2*index + slot + 1:02d}"
             texts = [item[revised] if isinstance(item, tuple) else item for item in messages]
+            # Preserve the visible text without revealing a route out of the packet.
+            texts = [re.sub(r"\[([^\]]+)\]\(https?://[^\s)]+\)", r"\1", t) for t in texts]
             texts[0] = OPEN + "\n\n" + texts[0]
             yield reader, route, ("comparison", "revision")[revised], texts
 

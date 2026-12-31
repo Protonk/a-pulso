@@ -9,7 +9,7 @@ sample from the second experiment for the third.
 Before seeing the litres, say what is varied and what you would
 measure. Make a prediction and give one reason it might fail.
 
-[Read page 489](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=489)
+[Read §2.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-catch-return)
 
 ### Two dry decks
 
@@ -25,7 +25,7 @@ Before seeing the result, predict the direction of the hoop or
 explain what you still need to know. Specify a measurement, its
 time and a control. Sketch what the two averages describe.
 
-[Read page 490](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=490)
+[Read §2.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-starts-hoop)
 
 ### When does the hoop move?
 
@@ -44,7 +44,7 @@ Before seeing the three readings, predict the sign of the surface
 speed after two seconds, if you can. What is evolving during those
 two seconds?
 
-[Read page 491](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=491)
+[Read §2.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-surface-turn-around-on-its-own)
 
 ### A second column
 
@@ -68,7 +68,7 @@ them? What changes if the reading has a fixed tolerance?
 Before running the stroke, predict which of the two sums will be
 zero. What would you change in a control run?
 
-[Read page 492](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=492)
+[Read §2.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-one-worn-tile)
 
 ### Two ordinary tiles
 
@@ -83,7 +83,7 @@ Can you tell that the first sweep will start the water moving
 without knowing which way? What pair of entries in the two lists
 of possible pushes would defeat that prediction?
 
-[Read page 493](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=493)
+[Read §2.5](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-will-resting-cell-move)
 
 ### A still surface
 
@@ -99,7 +99,7 @@ on tick twelve. If the solver took twice as many ticks each second,
 which would you expect to stay the same, the tick number or the
 elapsed time? Give a reason before you open the table.
 
-[Read page 494](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=494)
+[Read §2.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-current-one-cell-away)
 
 ### Two arrival times
 
@@ -114,7 +114,7 @@ it averages the velocities of two currents. Can you give two pairs
 of signed velocities with the same average, one pair running together
 and the other running in opposite directions?
 
-[Read page 495](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=495)
+[Read §2.7](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-currents-run-together)
 
 ### Who chooses the sign?
 
@@ -129,7 +129,7 @@ Give your prediction before the replay. Choose the coordinates
 to save at each of the two ticks and say what you will compare.
 What will count as still halfway?
 
-[Read page 496](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=496)
+[Read §2.8](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-middle-white-stroke-travel-with-water)
 
 ### A third path
 
@@ -149,7 +149,7 @@ Before pressing either button, predict the signs of the changes
 in surface speed and energy for **+10** and **−10**. Start each
 trial at the same date. Which current would you need to know?
 
-[Read page 497](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=497)
+[Read §2.9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-push-speed-up-surface-and-take-energy-out)
 
 ### A stronger push
 
@@ -164,7 +164,7 @@ After the common push, predict which rows, if any, touch the
 line in the first second. What observation would settle a touch?
 What would it take to establish a miss?
 
-[Read page 498](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=498)
+[Read §2.10](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-did-ever-reach-rim)
 
 ### Half the speed
 
@@ -179,7 +179,7 @@ For each row predict the flow at one second and the amount in
 the collecting vessel by then. Choose an earlier sample that
 could help you check the story.
 
-[Read page 499](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=499)
+[Read §2.11](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-how-much-leaves-now)
 
 ### Close the outlet for one reading
 
@@ -195,7 +195,7 @@ Keep one depth mode in both. In one trial stop at $512$
 horizontal cosines. Will the two readings be close after ten
 microseconds? What should the instrument show at launch?
 
-[Read page 500](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=500)
+[Read §2.12](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-did-every-finite-list-miss)
 
 ### Open it again
 
@@ -210,7 +210,7 @@ Predict the earliest possible return from a discharge at sample
 $190$. Use the width and wave speed from the strip. Could any
 release since launch have returned by that sample?
 
-[Read page 501](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=501)
+[Read §2.13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-when-release-come-back)
 
 ### A date on the echo
 
@@ -224,7 +224,7 @@ Predict what will happen to the difference between the two counts
 as you add stations. Say which clock you will keep fixed. Would
 agreement convince you that you have caught every spill?
 
-[Read page 502](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=502)
+[Read §2.14](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-count-water-twice)
 
 ### Keep only the first two paths
 
@@ -241,7 +241,7 @@ drop at its date. Give one prediction keeping only delays
 shorter than two trips and another keeping the whole history.
 How many pairs are one trip apart?
 
-[Read page 503](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=503)
+[Read §2.15](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-release-changes-sign)
 
 ### Exchange the runs
 
@@ -255,7 +255,7 @@ Predict which change will move the litre reading further.
 Draw a table for the two outlets at $120$ and $240$ ticks
 per second. Choose the pairs to compare before seeing the runs.
 
-[Read page 504](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=504)
+[Read §2.16](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-carry-back-to-pool)
 
 ### Follow the refill
 

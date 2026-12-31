@@ -6,10 +6,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
-SOURCE = Path(__file__).with_name("A-PULSO.md")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import addresses
+
+SOURCE = addresses.SOURCE
 EPOCH = "1798243200"
 
 # Each of these steps continues the preceding step on the same page.
@@ -44,8 +48,8 @@ def run(*cmd, data=None, **kwargs):
     return result.stdout
 
 
-def numbered_pages(blocks):
-    """The printed number is also the link target. Group titles sit with step one."""
+def numbered_pages(blocks, book):
+    """Use permanent destinations even when the display numbers change. Group titles sit with step one."""
     laid_out, pages, labels = [], [], {}
     next_number = {(): 0}
     group = None
@@ -92,6 +96,8 @@ def numbered_pages(blocks):
             labels[key] = len(pages)
             block["c"][0] = level - 1
             attrs[0] = "s-" + key.replace(".", "-")
+            words.insert(0, {"t": "RawInline", "c": ["latex",
+                r"\texorpdfstring{\protect\hypertarget{ap-" + book[key].key + "}{}}{}"]})
             # Keep the midpoint rule, its note and the first use on one page.
             if key == "1.6.2":
                 laid_out.append({"t": "RawBlock", "c": [
@@ -109,12 +115,12 @@ def numbered_pages(blocks):
     return laid_out, pages, labels
 
 
-def references(blocks, labels):
+def references(blocks, labels, book):
     """Link prose references without interpreting mathematical or program text."""
     def link(target):
         if target not in labels:
             raise ValueError(f"Missing reference to §{target}")
-        return r"\hyperref[s-" + target.replace(".", "-") + r"]{\S" + target + "}"
+        return r"\hyperlink{ap-" + book[target].key + r"}{\S" + target + "}"
 
     def visit(item):
         if isinstance(item, list):
@@ -139,8 +145,8 @@ def references(blocks, labels):
             entry = re.fullmatch(r"§(\d+(?:\.\d+)?)", block["c"][0]["c"])
             if entry:
                 block["c"].append({"t": "RawInline", "c": [
-                    "latex", r"\nobreak\dotfill\hyperref[s-" + entry[1].replace(".", "-")
-                    + "]{" + str(labels[entry[1]]) + "}"]})
+                    "latex", r"\nobreak\dotfill\hyperlink{ap-" + book[entry[1]].key
+                    + "}{" + str(labels[entry[1]]) + "}"]})
         visit(block)
 
 
@@ -148,6 +154,12 @@ def check_pages(pdf, pages):
     """Check the printed folios and proof numbers before replacing the PDF."""
     actual = run("pdftotext", "-layout", "-", "-", data=pdf).decode().rstrip().split("\f")
     errors = []
+    book = addresses.read()
+    expected = {book[t[:-1]].key: n for n, row in enumerate(pages, 1) for t in row}
+    dest = run("pdfinfo", "-dests", "-", data=pdf).decode()
+    found = re.findall(r'^\s*(\d+) .* "ap-([^"]+)"$', dest, re.M)
+    if len(found) != len(expected) or {key: int(n) for n, key in found} != expected:
+        errors.append("Check named passage destinations")
     for n, (titles, text) in enumerate(zip(pages, actual), 1):
         if not text.strip() or text.strip().splitlines()[-1].strip() != str(n):
             errors.append(f"Missing folio {n}")
@@ -180,8 +192,9 @@ def manuscript():
         *words[split + 2:], {"t": "RawInline", "c": ["latex", "}"]},
     ]}
     doc["meta"]["title"] = {"t": "MetaInlines", "c": words[:split + 1]}
-    doc["blocks"], pages, labels = numbered_pages(doc["blocks"])
-    references(doc["blocks"], labels)
+    book = addresses.read()
+    doc["blocks"], pages, labels = numbered_pages(doc["blocks"], book)
+    references(doc["blocks"], labels, book)
     return json.dumps(doc).encode(), title, pages
 
 

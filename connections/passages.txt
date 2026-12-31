@@ -1,15 +1,15 @@
-# Step      Rocq declaration                Other steps, in the order printed
-1.3.18      Return.switch_off               1.5.1 1.42.17
-1.5.1       Questions.peak_recovery         1.39.3 1.6.9 1.5.3
-1.5.3       Edits.edited_price              1.6.2 1.5.1
-1.6.2       Questions.one_word              1.39.3 1.41.1 1.5.3
-1.6.9       Questions.zero_kick             1.5.1 1.5.3 1.39.3
-1.16.1      Shear.two_edges                 1.41.1 1.20.2
-1.20.2      Shear.middle_price              1.6.2 1.16.1 1.41.1
-1.39.3      Questions.trace_price           1.6.2 1.42.4 1.5.1
-1.39.4      Return.join_endpoint            1.3.18 1.42.17 1.39.3
-1.41.1      Shear.helper_price              1.16.1 1.6.2 1.20.2
-1.42.3      Rows.same_rows                  1.42.4 1.42.6
-1.42.4      Questions.work_price            1.39.3 1.42.3 1.39.4
-1.42.6      Rows.different_dates            1.42.3 1.5.1 1.42.17
-1.42.17     Return.matched_peak             1.39.4 1.3.18 1.39.3
+# Passage ID, Rocq declaration, other passage IDs in printed order
+attainment Return.switch_off cancelling-kicks matched-threshold
+cancelling-kicks Questions.peak_recovery trace-tests remove-discount give-many-directions-same-record
+give-many-directions-same-record Edits.edited_price shared-word cancelling-kicks
+shared-word Questions.one_word trace-tests add-helper give-many-directions-same-record
+remove-discount Questions.zero_kick cancelling-kicks give-many-directions-same-record trace-tests
+helper Shear.two_edges add-helper measure-effect-one-deletion
+measure-effect-one-deletion Shear.middle_price shared-word helper add-helper
+trace-tests Questions.trace_price shared-word work-gap cancelling-kicks
+join-at-trace Return.join_endpoint attainment matched-threshold trace-tests
+add-helper Shear.helper_price helper shared-word measure-effect-one-deletion
+give-every-row-same-middle-date Rows.same_rows work-gap four-tests-at-one-row
+work-gap Questions.work_price trace-tests give-every-row-same-middle-date join-at-trace
+four-tests-at-one-row Rows.different_dates give-every-row-same-middle-date cancelling-kicks matched-threshold
+matched-threshold Return.matched_peak join-at-trace attainment trace-tests

@@ -2,7 +2,7 @@
 
 ## §1.1.1
 
-[Read page 3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=3)
+[Read §1.1.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-state)
 
 ### A replay with one change
 
@@ -17,7 +17,7 @@ about the replay at $H$?
 
 ## §1.1.2
 
-[Read page 4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=4)
+[Read §1.1.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-fresh-clock)
 
 ### An invoice arrives with the photograph
 

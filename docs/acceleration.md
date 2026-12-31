@@ -1,6 +1,6 @@
 # How much does the freedom in the pressure buy?
 
-[§1.12](../paper/A-PULSO.pdf#page=113) is a theorem about regular
+[§1.12](../paper/A-PULSO.pdf#nameddest=ap-unforced-reading-from-forced-runs) is a theorem about regular
 periodic Fourier arcs. This note compares its hypotheses and conclusions
 with the smooth periodic problem. It also records the provenance of the
 accelerating frame.

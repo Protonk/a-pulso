@@ -16,7 +16,7 @@ all sufficiently large accelerations give forced and unforced
 replies differing by strictly less than $r$, simultaneously for
 every starting state, date and stable test.
 
-[Read page 119](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=119)
+[Read §1.12.7](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-test-distance-to-answer)
 
 ### What would you ask?
 
@@ -43,7 +43,7 @@ For §1.12.6 you may use that a global unforced run has forced
 discount at least $G(a)/2$ at every date for all sufficiently
 large accelerations, with arrival at every such date.
 
-[Read page 120](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=120)
+[Read §1.12.8](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-recover-lifetime-reading)
 
 ### Which promise did you spend?
 

@@ -27,7 +27,7 @@ lights. Where a single formal proof spans several steps, comments point
 to the relevant parts of the proof.
 
 In a footnote the blue section numbers lead to other questions.
-Try starting on [p. 454](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=454)
+Try starting on [§1.41.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-add-helper)
 with two launches that give the same answer at every destination.
 What changes when the cut takes in one more row?
 Each **Proof** link opens an entry in [Connections](../connections/),
@@ -44,6 +44,27 @@ and make a prediction. Later exercises ask you to
 [change which tests are available](onboarding/centre.md) or
 [erase a Fourier pair](onboarding/removal.md).
 For a sitting with fresh readers see [the host's guide](onboarding/workshop.md).
+
+## Give a class a different order
+
+[The map](steps.psv) names passages independently of their printed numbers.
+From the repository root try
+
+~~~sh
+python3 -B paper/addresses.py --read trace_price one_word helper_price two_edges middle_price one_word
+python3 -B paper/addresses.py --lean shared-word 1.6.3
+~~~
+
+The first walk returns to the question of a shared answer after a shear
+experiment. The second shows the Lean inputs for two consecutive steps.
+Each stop accepts a permanent name, a note name or a current section number.
+With no stops the command lists the whole book. A teaching order can reuse a
+step without saying that one result depends on another. A step without a
+listed Lean input can still contain a calculation for the reader.
+
+Keep a passage's ID when editing its title in both the map and manuscript.
+Decide which claim retains the address before splitting a step. A PDF viewer
+that ignores named destinations can still use the visible section number.
 
 ## Use the library
 

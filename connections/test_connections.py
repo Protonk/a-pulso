@@ -17,8 +17,8 @@ class Connections(unittest.TestCase):
     def test_no_isolated_circuit(self):
         # Every target exists and every step can be reached from somewhere.
         with self.assertRaisesRegex(ValueError, "cannot reach"):
-            check.routes("1.1.1 Questions.a 1.1.2\n1.1.2 Questions.b 1.1.1\n"
-                         "1.2.1 Questions.c 1.2.2\n1.2.2 Questions.d 1.2.1")
+            check.routes("state Questions.a fresh-clock\nfresh-clock Questions.b state\n"
+                         "keep-signed-changes Questions.c guarantee-before-first-instruction\nguarantee-before-first-instruction Questions.d keep-signed-changes")
 
     def test_step_on_same_page(self):
         # The destination folio alone would let this change through.

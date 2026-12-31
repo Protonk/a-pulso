@@ -13,7 +13,7 @@ with identical public records. A single question can separate
 both members of a pair. Its choice may depend on the pair.
 The two coasts of length $h$ fit under any positive time ceiling.
 
-[Read page 39](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=39)
+[Read §1.6.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-fix-finishing-time-before-width)
 
 ### Two meanings of the same cut
 
@@ -28,7 +28,7 @@ The wait estimate concerns the edited motion. The unedited
 velocity at the finish is $b$. Adding the new kick $d$ at the
 same instant as an old kick has no effect on the order of addition.
 
-[Read page 39](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=39)
+[Read §1.6.5](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-fix-both-edit-and-finish)
 
 ### Which question defeats the reader?
 

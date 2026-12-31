@@ -10,7 +10,7 @@ $E'=-2Y$. The estimate in this step says that a state with
 $Y\le N/16384$ lasts for more than $N^{-2}$, for every integer
 $N\ge1$.
 
-[Read page 127](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=127)
+[Read §1.13.7](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-slope-bound-for-reaching-horizon)
 
 ### What must be large?
 
@@ -32,7 +32,7 @@ a finite limit as $t\uparrow H$. Use the lower bound on $Y$ from
 §1.13.7. For any fixed $C>0$, take
 $b=H-1/(2N)$ and $t=H-1/N^2$.
 
-[Read page 127](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=127)
+[Read §1.13.8](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-find-rapid-rise-strictly-before-last-test)
 
 ### Find the rise before the last test
 
@@ -56,7 +56,7 @@ $Y=\|u\|_1^2$, and $g_k=\operatorname{Re}(\overline{u_k}B_k)-
 |k|^2|u_k|^2$. Then $P-D=\sum_k |k|^2g_k$. The step bounds
 $|k|^2g_k\le EY$ for every row.
 
-[Read page 128](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=128)
+[Read §1.13.9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-bound-contribution-one-growing-row)
 
 ### How many rows must help?
 

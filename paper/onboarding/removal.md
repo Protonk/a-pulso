@@ -20,7 +20,7 @@ Here the horizontal shear has coefficients $a_p$ at $(0,p,0)$.
 The vertical coefficient $c_j$ at $(1,j,0)$ gets input
 $-i\sum_n a_{j-n}c_n$. Include the conjugate at the opposite key.
 
-[Read page 218](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=218)
+[Read §1.20.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-reverse-middle-row)
 
 ### A recorder that adds two readings
 
@@ -37,7 +37,7 @@ Exactly which weights hide the sign? Check $a=1$, $b=5$.
 
 ## §1.20.2
 
-[Read page 219](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=219)
+[Read §1.20.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-measure-effect-one-deletion)
 
 ### Two meters on the same deletion
 
@@ -49,7 +49,7 @@ you the two deleted amplitudes and their squared frequencies?
 
 ## §1.20.3
 
-[Read page 220](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=220)
+[Read §1.20.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-sum-separate-experiments)
 
 ### A technician erases the launch
 
@@ -66,7 +66,7 @@ insufficient to justify that step?
 
 ## §1.20.4
 
-[Read page 221](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=221)
+[Read §1.20.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-when-must-squared-frequencies-equally-spaced)
 
 ### Shut down one outer reading
 
@@ -79,7 +79,7 @@ with $(c_1,c_2,c_3)=(i,1,-i)$ and suitable shear coefficients.
 
 ## §1.20.5
 
-[Read page 222](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=222)
+[Read §1.20.5](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-all-redistribution-on-shrinking-rows)
 
 ### A rapid rise with a shrinking contributor
 

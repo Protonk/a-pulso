@@ -12,7 +12,7 @@ In the four-unit replay, §1.7.7 gives
 $z_{-m}=z_m=(-1)^m\overline{z_m}$. The Fourier coefficients are
 absolutely summable.
 
-[Read page 84](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=84)
+[Read §1.9.9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-thread-miss-field)
 
 ### Two windows of the same length
 
@@ -58,7 +58,7 @@ Section 1.7.7 gives $c_{-m}=c_m=(-1)^m\overline{c_m}$, including
 at zero kick. For a kick of four, the coefficient of the excess
 over the unedited wave at this key is $4z_m(H)$.
 
-[Read page 85](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=85)
+[Read §1.9.10](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-three-tests-for-return-to-shear)
 
 ### What did the observer actually learn?
 

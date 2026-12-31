@@ -6,7 +6,7 @@ Take a deck or [use this one](https://protonk.github.io/a-pulso/ace/).
 Only complete plays count. Use one suit. The two ace positions on
 the table ask for the same physical card.
 
-[Read page 472](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=472)
+[Read §1.42.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-four-worth-eighteen)
 
 ### Keep both ends open
 
@@ -16,7 +16,7 @@ its own? Which gives the better hand? Now add both.
 
 ## §1.42.2
 
-[Read page 473](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=473)
+[Read §1.42.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-walk-hole-round)
 
 ### Where did it have to happen?
 
@@ -38,7 +38,7 @@ Positive means received. These are exercises in addition.
 | B | 0 | 0 | −5 |
 | C | −5 | 5 | 5 |
 
-[Read page 474](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=474)
+[Read §1.42.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-give-every-row-same-middle-date)
 
 ### The same totals
 
@@ -53,7 +53,7 @@ Keep the start fixed. For an attained closing date the signed
 works sum to zero. Their row limits at the horizon sum to
 $-D$. The sum of the positive parts of those limits is $A$.
 
-[Read page 475](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=475)
+[Read §1.42.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-work-gap)
 
 ### Carry one hand to the end
 

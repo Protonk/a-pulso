@@ -11,7 +11,7 @@ Its time derivative is the vertical speed $U_r(t)$. Both are continuous
 in the label. A movie records all clocks from the push at $s=1/2$
 through a fixed $T>s$.
 
-[Read page 86](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=86)
+[Read §1.9.11](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-recover-one-half-moving-thread-from-other)
 
 ### What does half mean?
 
@@ -26,7 +26,7 @@ through a fixed $T>s$.
 
 ## §1.10.1
 
-[Read page 99](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=99)
+[Read §1.10.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-which-labels-suffice-by-reflection)
 
 ### A different instrument
 
@@ -44,7 +44,7 @@ heights for the moment. Their values never enter the speed law.
 
 ## §1.10.2
 
-[Read page 100](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=100)
+[Read §1.10.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-opposite-speeds-leave-free)
 
 ### The actual prehistory
 
@@ -69,7 +69,7 @@ of height and have the symmetry in §1.9.11.
 
 ## §1.10.3
 
-[Read page 101](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=101)
+[Read §1.10.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-single-unknown-in-blue-movie)
 
 ### How much can the drive hide?
 
@@ -86,7 +86,7 @@ In §1.9.1 the function $P$ is $-\tfrac85\sin^4(\pi t)$ on
 $[0,1]$ and zero elsewhere. Its first two derivatives vanish
 at both endpoints.
 
-[Read page 101](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=101)
+[Read §1.10.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-change-past-and-keep-replay)
 
 ### An instrument with no turn count
 
@@ -99,7 +99,7 @@ modulo $2\pi$? An example must be a pair of actual profiles.
 
 ## §1.10.5
 
-[Read page 102](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=102)
+[Read §1.10.5](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-one-lifted-height-at-any-clock)
 
 ### Choose a second label
 
@@ -114,7 +114,7 @@ distinguish exact recovery from stability if you can.
 
 ## §1.10.6
 
-[Read page 103](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=103)
+[Read §1.10.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-two-positions-without-turn-count)
 
 ### Ninety-nine turns
 
@@ -132,7 +132,7 @@ Does the claim conflict with the uniqueness in §1.10.6?
 
 ## §1.10.7
 
-[Read page 103](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=103)
+[Read §1.10.7](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-how-close-two-different-records)
 
 ### Set the marker before the replay
 

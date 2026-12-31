@@ -534,7 +534,7 @@ $\pi<x\le3\pi/2$, we have $d=2\pi-x\ge\pi/2$ and $x\le3d$.
 A marker with $\cos q=2/3$ improves the factor to $3/2$.
 
 See [the optimal placement](../../APulso/ThreadRange.lean) and
-[§§1.10.8–9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=104).
+[§§1.10.8–9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-fit-possible-readings-into-semicircle).
 
 ## §1.12.7
 

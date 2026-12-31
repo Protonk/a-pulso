@@ -14,7 +14,7 @@ derivatives of $D$ at zero, starting with its value. Use
 $L_{n,\mu,j}$ for derivative $n$ of $e^{\mu t}c_j(t)$ at zero.
 Only $c_{-1},c_0,c_1$ may start nonzero.
 
-[Read page 180](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=180)
+[Read §1.19.15](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-five-observations-on-three-launch-rows)
 
 ### One more row
 
@@ -29,7 +29,7 @@ Keep the matrix and definitions on the previous step. Suppose
 the first four readings are zero. What information do you still
 need to decide whether the recipient can move?
 
-[Read page 180](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=180)
+[Read §1.19.16](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-when-first-four-readings-vanish)
 
 ### A positive reading
 

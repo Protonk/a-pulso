@@ -28,7 +28,7 @@ $$
  \le 3x(0)+3\int_0^t p(v)r(v)\,dv.
 $$
 
-[Read page 12](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=12)
+[Read §1.2.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-ensure-that-coast-reaches-its-end)
 
 ### Price a proposed coast
 
@@ -44,7 +44,7 @@ $$
   when $T_a=\infty$. On an attained coast $G(a)=q(t)G(S_t a)$.
   Also $|G(a)-G(b)|\le3W_{-1}(a-b)$.
 
-[Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
+[Read §1.2.5](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-test-far-end-even-arrival-uncertain)
 
 ### Interpret a zero
 
@@ -60,7 +60,7 @@ $$
 
 A kick $d$ adds $d$ at the current clock and leaves the action unchanged.
 
-[Read page 13](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=13)
+[Read §1.2.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-carry-test-backwards-through-list)
 
 ### Change a kick, then run the same list
 

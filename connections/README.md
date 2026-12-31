@@ -1,9 +1,9 @@
 # Connections
 
-Open the [reading copy](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=428) at p. 428.
+Open the [reading copy](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-trace-tests) at §1.39.3.
 Take two proposed traces. What would you have to pay in error to give both
 runs the same answer? Follow the blue section numbers in the footnote.
-The word **Proof** brings you back here. Each entry links to the printed page,
+The word **Proof** brings you back here. Each entry links to the printed step,
 a Rocq statement and the relevant part of the Lean reading guide.
 
 The paper supplies the equations, conventions and analytic results. These
@@ -57,7 +57,7 @@ The design follows the [connections in Dovetail](https://github.com/Protonk/Dove
 
 ## switch_off
 
-[§1.3.18 · p. 25](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=25) · [Rocq](Return.v#L152) · [Lean inputs](../paper/Check.lean#L162)
+[§1.3.18](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-attainment) · [Rocq](Return.v#L152) · [Lean inputs](../paper/Check.lean#L162)
 
 At an attained cut the constant-one test reads the positive discount.
 The maximum over kicks has this value because a kick can bring the
@@ -82,7 +82,7 @@ The fallback question assigns no state to an absence.
 
 ## peak_recovery
 
-[§1.5.1 · p. 31](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=31) · [Rocq](Questions.v#L42) · [Lean inputs](../paper/Check.lean#L202)
+[§1.5.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-cancelling-kicks) · [Rocq](Questions.v#L42) · [Lean inputs](../paper/Check.lean#L202)
 
 Give the two tables their own maximizing questions $x,y$. At $x$ the
 first table is at its peak, at $y$ the second is at its peak. Agreement
@@ -99,7 +99,7 @@ giving $1$ and $e^{-2}$. This tests the choice of questions.
 
 ## edited_price
 
-[§1.5.3 · p. 33](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=33) · [Rocq](Edits.v#L31) · [Lean inputs](../paper/Check.lean#L212)
+[§1.5.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-give-many-directions-same-record) · [Rocq](Edits.v#L31) · [Lean inputs](../paper/Check.lean#L212)
 
 For a fixed question $j$, give a matching schedule and a disjoint one
 the same word. The proof uses the half-life update, the integral of the
@@ -117,7 +117,7 @@ two discounts, with the same ratio but a different gap.
 
 ## one_word
 
-[§1.6.2 · p. 38](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=38) · [Rocq](Questions.v#L10) · [Lean inputs](../paper/Check.lean#L238)
+[§1.6.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-shared-word) · [Rocq](Questions.v#L10) · [Lean inputs](../paper/Check.lean#L238)
 
 Fix one record, one word and one question. Two possible real answers
 $a,b$ admit a common prediction to error $e$ exactly when $|a-b|\le 2e$.
@@ -131,7 +131,7 @@ without assuming equality of the entire public histories in §1.6.1.
 
 ## zero_kick
 
-[§1.6.9 · p. 43](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=43) · [Rocq](Questions.v#L58) · [Lean inputs](../paper/Check.lean#L277)
+[§1.6.9](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-remove-discount) · [Rocq](Questions.v#L58) · [Lean inputs](../paper/Check.lean#L277)
 
 The [peak comparison](#peak_recovery) at tolerance $E$ gives
 $|p-q|\le E$. Now use a third reading $pu,qv$ at the same question
@@ -146,7 +146,7 @@ The changed case uses the one-wave formula in §1.1.8.
 
 ## two_edges
 
-[§1.16.1 · p. 145](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=145) · [Rocq](Shear.v#L55) · [Lean inputs](../paper/Check.lean#L1063)
+[§1.16.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-helper) · [Rocq](Shear.v#L55) · [Lean inputs](../paper/Check.lean#L1063)
 
 Take a real horizontal shear and only the three indicated vertical rows,
 with their conjugates. The signed transfers $a,b$ run from row 0 to 1
@@ -163,7 +163,7 @@ both the launch and what the reader sees.
 
 ## middle_price
 
-[§1.20.2 · p. 219](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=219) · [Rocq](Shear.v#L144) · [Lean inputs](../paper/Check.lean#L1778)
+[§1.20.2](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-measure-effect-one-deletion) · [Rocq](Shear.v#L144) · [Lean inputs](../paper/Check.lean#L1778)
 
 Use [two_edges](#two_edges) with $a=b=1000\sigma$. The public record
 contains the launch sizes and the middle gain. The equal records force
@@ -177,7 +177,7 @@ launch. Following the motion supplies additional information.
 
 ## trace_price
 
-[§1.39.3 · p. 428](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=428) · [Rocq](Questions.v#L93) · [Lean inputs](../paper/Check.lean#L3481)
+[§1.39.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-trace-tests) · [Rocq](Questions.v#L93) · [Lean inputs](../paper/Check.lean#L3481)
 
 Take $s=\|a-b\|_0^2$. Formula (92) gives two rows of replies,
 $(D_a,D_a+s)$ and $(D_b+s,D_b)$. Reverse the preferred questions
@@ -195,7 +195,7 @@ Try the reader's [restriction on which answers are allowed](readings.md).
 
 ## join_endpoint
 
-[§1.39.4 · p. 429](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=429) · [Rocq](Return.v#L50) · [Lean inputs](../paper/Check.lean#L3493)
+[§1.39.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-join-at-trace) · [Rocq](Return.v#L50) · [Lean inputs](../paper/Check.lean#L3493)
 
 Use one motion on $[s,T)$, with $s<T$, and the same initial state and
 force throughout. Restrict any full arc to each closed prefix. Forward
@@ -213,7 +213,7 @@ The implication from that fact alone to a join remains open.
 
 ## helper_price
 
-[§1.41.1 · p. 454](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=454) · [Rocq](Shear.v#L109) · [Lean inputs](../paper/Check.lean#L3696)
+[§1.41.1](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-add-helper) · [Rocq](Shear.v#L109) · [Lean inputs](../paper/Check.lean#L3696)
 
 In the two launches [the transfers](#two_edges) are $64h,128$.
 For $h=1,2$ the singleton cut gives $-256$ at its only nonzero
@@ -228,7 +228,7 @@ now has to serve three possible answers.
 
 ## same_rows
 
-[§1.42.3 · p. 474](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=474) · [Rocq](Rows.v#L12) · [Lean inputs](../paper/Check.lean#L3881)
+[§1.42.3](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-give-every-row-same-middle-date) · [Rocq](Rows.v#L12) · [Lean inputs](../paper/Check.lean#L3881)
 
 Use one finite list in both totals, with the same date for each occurrence
 of a row on the two sides. The triangle inequality bounds the discrepancy
@@ -250,7 +250,7 @@ one at every stage. This is a test of the summation rule.
 
 ## work_price
 
-[§1.42.4 · p. 475](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=475) · [Rocq](Questions.v#L110) · [Lean inputs](../paper/Check.lean#L3896)
+[§1.42.4](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-work-gap) · [Rocq](Questions.v#L110) · [Lean inputs](../paper/Check.lean#L3896)
 
 For each run fix an earlier date. Let $M$ be the limit of the sum of
 absolute works, $N$ the sum after taking the row limits. The two
@@ -280,7 +280,7 @@ from the price.
 
 ## different_dates
 
-[§1.42.6 · p. 477](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=477) · [Rocq](Rows.v#L144) · [Lean inputs](../paper/Check.lean#L3939)
+[§1.42.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-four-tests-at-one-row) · [Rocq](Rows.v#L144) · [Lean inputs](../paper/Check.lean#L3939)
 
 The two dates are $3/8$ and $7/8$. Supply the agreement of the recorded
 row readings there, the common coefficient of the two strips at every
@@ -295,7 +295,7 @@ field occurred. The [late bound](#matched_peak) uses one common time $t$.
 
 ## matched_peak
 
-[§1.42.17 · p. 488](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page=488) · [Rocq](Return.v#L139) · [Lean inputs](../paper/Check.lean#L4029)
+[§1.42.17](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-matched-threshold) · [Rocq](Return.v#L139) · [Lean inputs](../paper/Check.lean#L4029)
 
 Choose one attained $r$ and keep it fixed. The bound is strict and must
 hold at all sufficiently late times. A sequence tending to $T$ on which

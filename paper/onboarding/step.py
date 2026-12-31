@@ -10,6 +10,10 @@ import sys
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import addresses
+
+BOOK = addresses.read()
 SEQUENCES = {
     "clocks.md": ("1.1.1", "1.1.2"),
     "coasts.md": ("1.2.4", "1.2.5", "1.2.6"),
@@ -79,6 +83,7 @@ def hint(step):
 
 
 def exercise(step, questions=None):
+    historical = questions is not None
     if questions is None:
         questions = (HERE / GUIDE[step]).read_text(encoding="utf-8")
     sections = re.findall(rf"^## §{re.escape(step)}\n(.*?)(?=^## |\Z)", questions, re.M | re.S)
@@ -86,9 +91,11 @@ def exercise(step, questions=None):
         raise ValueError(f"Expected one exercise for §{step}")
     pdf = "https://protonk.github.io/a-pulso/paper/A-PULSO.pdf"
     link = rf"^\[Read page (\d+)\]\({re.escape(pdf)}#page=\1\)$"
+    if not historical:
+        link = rf"^\[Read §({re.escape(step)})\]\({re.escape(BOOK[step].url)}\)$"
     parts = re.split(link, sections[0], flags=re.M)
     if len(parts) != 3 or not parts[2].strip():
-        raise ValueError(f"Expected one page link followed by a question for §{step}")
+        raise ValueError(f"Expected one reading link followed by a question for §{step}")
     return parts
 
 
@@ -121,7 +128,7 @@ def passage(step, view="all", pages=None):
         if view == "reveal":
             return page[start:].strip()
         page = page[:start]
-    parts = (f"## Page {number}", before, page)
+    parts = (f"## §{number}", before, page)
     if view == "all":
         parts += (after,)
     return "\n\n".join(part.strip() for part in parts if part.strip())
@@ -210,9 +217,7 @@ def check(pages):
         for step in steps:
             if step not in pages:
                 raise ValueError(f"No §{step} for {name}")
-            page = numbers[step]
-            if exercise(step)[1] != str(page):
-                raise ValueError(f"Check page {page} for §{step} in {name}")
+            exercise(step)
             hint(step)
             if step in REVEAL:
                 passage(step, "pause", pages)

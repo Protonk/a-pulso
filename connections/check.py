@@ -11,9 +11,12 @@ HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent / "paper"
 sys.path.insert(0, str(PAPER))
 import build
+import addresses
+
+BOOK = addresses.read()
+NUMBERS = {p.key: p.number for p in BOOK.values()}
 
 GUIDE = "https://github.com/Protonk/a-pulso/blob/main/connections/README.md#"
-PDF = "https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#page="
 PINS = HERE / "pins.json"
 MODULES = ("Questions", "Edits", "Shear", "Rows", "Return")
 NOTE = re.compile(r"^\[\^(\w+)\]: (.+)$", re.M)
@@ -25,7 +28,9 @@ def routes(text):
     for line in text.splitlines():
         if not line or line.startswith("#"):
             continue
-        step, theorem, *exits = line.split()
+        key, theorem, *targets = line.split()
+        step = NUMBERS[key]
+        exits = [NUMBERS[k] for k in targets]
         module, name = theorem.split(".")
         if step in result or module not in MODULES or any(name == row[1] for row in result.values()):
             raise ValueError(f"duplicate or unknown passage {line}")
@@ -97,7 +102,7 @@ def printed(records, layout, pdf):
         expected = [(str(pages[k]), k) for k in record["exits"]]
         if not proof or links[-len(expected):] != expected:
             raise ValueError(f"check printed destinations for {name}: {links[-len(expected):]}")
-        record["page"] = int(page)
+        record["address"] = BOOK[record["step"]].key
 
 
 def line_at(text, offset):
@@ -111,8 +116,7 @@ def guide_links(name, record, source, lean):
         raise ValueError(f"missing declaration or Lean reading for {name}")
     line = line_at(source, proof.start())
     ref = line_at(lean, reference.start())
-    page = record["page"]
-    return (f'[§{record["step"]} · p. {page}]({PDF}{page}) · '
+    return (f'[§{record["step"]}]({BOOK[record["step"]].url}) · '
             f'[Rocq]({record["module"]}.v#L{line}) · '
             f'[Lean inputs](../paper/Check.lean#L{ref})')
 
@@ -126,7 +130,7 @@ def guide(records, sources, text, lean):
         links = guide_links(name, record, sources[record["module"]], lean)
         if not section.startswith(links + "\n\n"):
             raise ValueError(f"check the guide for {name}, expected\n{links}")
-        record["guide"] = section
+        record["guide"] = section[len(links)+2:]
 
 
 def compare(actual, pinned, complete=True):
