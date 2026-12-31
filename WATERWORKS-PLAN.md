@@ -489,36 +489,50 @@ Range search wins on the transported lines and loses to a full
 scan on the zigzag. Sparse spill queries repay the cost of copying
 one capture when asking about all three outlets separately.
 
+The [second performance record](waterworks/performance/records/2026-12-31-m5-second/)
+includes both clocks, two implementation languages and a separate
+test of their exponentials. Keep the current player and the separate
+native damping calls as controls. The [next three experiments](waterworks/performance/README.md#what-to-try-next)
+change the write stride, the number of simultaneous outlet questions
+and the number of exponential calls in an otherwise identical loop.
+
 The [stretch cube](waterworks/performance/CUBE.md) supplies a
 different exact exclusion. After sixteen decisions, every
 interaction of orders one through five vanishes. The sixth and
 sixteenth both survive. The [spill polynomial](waterworks/performance/SPILL.md)
 uses another variable. It terminates after twelve changes of half
-on the recorded release, even though sixteen are possible on a control.
+at the first spill, even though sixteen are possible on a control.
 
-1. **Start with the fold.** Pin the 191 vertical cuts to their
+1. **Fold.** Pin the 191 vertical cuts to their
    integer face numbers. At tick 180 the 513 surface samples in
    [launch order](waterworks/DEFORMATION.md#can-the-hoop-fold-a-line)
-   give 17 strict crossings with the hoop and 12 without it. Try
-   descending through cut indices for each successive pair of
-   labels and emitting the events in the original order. Compare
-   with each actual cut coordinate, including exact touches and
-   its two floating neighbours. A missing sample invalidates the
-   line. An alternating wall-to-wall zigzag requires all 97,792
-   events. Preserve each face, both labels and the direction.
+   give 17 strict crossings with the hoop and 12 without it. Range
+   search still wins on those two lines. Direct placement counts
+   the exact intervals, reserves one contiguous range per cut and
+   writes the original labels and directions in launch order. Its
+   scratch buffers take 2,562 bytes even on the 97,792-event zigzag.
+   With just 382 events, spreading them over 191 cuts or placing
+   them all on one changes the winner in native OCaml.
+   Keep checking exact touches and both floating neighbours against
+   the actual cuts. A missing sample invalidates the line.
 2. **Walk back from an outlet.** On the separate fixed release
    from tick 72, the first sends on faces 256–258 at 0.65 s
    have nonzero response at 89 upper and 88 lower addresses out
-   of 36,864. Try walking the recorded, directed transfers back
-   through 16 sweeps. Check every weight, including every zero,
-   against the full reverse calculation. A final zero alone gives
-   no permission to skip intermediate work. Keep all water steps,
-   stability decisions and live contacts. A changed gate or path
+   of 36,864. Owning the signed transfers from capture avoids a
+   second copy. Check every scalar bit, including every zero, against
+   the full reverse. For a later reading at 0.70 s retain all six
+   earlier discharges. Omitting them changes 974 weights. Track
+   even orders in the upper half and odd orders in the lower.
+   Order 36 survives at 0.775 s. A final zero alone gives no
+   permission to skip intermediate work. A changed gate or path
    needs a fresh history.
-3. **Then try the water itself.** The two velocity components of
+3. **Water step.** The two velocity components of
    one column use the same odd mode indices and local damping time.
-   First ask what can share an identical calculation at that very
-   address. Keep the operation order and every term in each sum.
+   Sharing one exponential per mode at that address preserved every
+   slab and accepted duration on both live clocks. The [real proof](examples/Water/Damping.lean)
+   distinguishes different local clocks even when eight rounded
+   factors coincide. Keep the operation order and every term in
+   each sum.
    The worn tile at (17, 1) damps 10% faster than its reflected
    partner. The [hairline](site/freeboard/shaders.js) changes only
    the picture. A symmetry of the rectangle cannot license copying
@@ -530,8 +544,9 @@ assign one reading to a region of the flow to gain speed. The
 existing solver's own measurements and the deliberately destructive
 refit remain fixed experimental inputs.
 
-Before timing a changed water step, replay the first overtopping
-step from identical water and pending clock state. Compare accepted
+Before timing a changed water step, [replay](waterworks/CONTEST.md#hold-the-contact-dates)
+the first overtopping step from identical water and pending clock
+state. Compare accepted
 duration, pre-discharge heads, all sends, ordered donor pieces and
 the next contact. Keep the [integer ruler](waterworks/LABELS.md)
 beside that test. Matching a floating-point mistake reproduces a

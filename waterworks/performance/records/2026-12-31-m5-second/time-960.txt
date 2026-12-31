@@ -1,0 +1,20 @@
+separate
+seconds  step 38.904446  contacts 0.228269  observers 4.079996
+real 43.23
+user 43.07
+sys 0.16
+paired
+seconds  step 38.238150  contacts 0.234783  observers 4.110381
+real 42.60
+user 42.44
+sys 0.16
+paired
+seconds  step 37.837362  contacts 0.228561  observers 4.069119
+real 42.15
+user 41.99
+sys 0.16
+separate
+seconds  step 38.717544  contacts 0.228799  observers 4.041424
+real 43.01
+user 42.85
+sys 0.15

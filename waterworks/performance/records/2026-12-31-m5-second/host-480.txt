@@ -1,0 +1,8 @@
+revision c86ef8e01a7ecfd69e7cb522542b6d1b1cc66bcc
+2026-12-31T20:58:59Z
+Darwin arm64
+deno 2.9.10 (stable, release, aarch64-apple-darwin)
+v8 15.8.62.23-rusty
+typescript 6.0.3
+OCaml 5.5.2
+Dune 3.25.0

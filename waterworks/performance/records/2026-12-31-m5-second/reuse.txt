@@ -1,0 +1,79 @@
+
+Tick 78 sweeps 16 discharges 1 array bytes 7077888
+Checked together and separately 12479 12671 12863
+Supported addresses by order 89 88 89 84 85 80 81 76 74 55 52 35 8 0 0 0 0
+
+Tick 84 sweeps 28 discharges 7 array bytes 12386304
+Checked together and separately 13055 13247 13439 13631 13823 18409 18410 18411 18412 18413 18414 18415 18416
+Supported addresses by order 585 566 577 557 568 544 555 542 553 538 545 515 518 485 485 446 430 369 347 186 148 124 59 41 8 0 0 0 0 0 0 0 0 0 0
+Omitting earlier exits changes 974 weights and 807 order masks
+Largest absolute change at address 13247 from 0.0007729785874588845 to 0.0007756108336577258
+Task, median us per call or set, calls per batch, seven raw wall times in ms
+
+Tick 78 one cell 12671 set size 3
+
+Acquisition, including water from rest except copy alone
+capture only            72390.375      1 78.882 72.390 68.019 65.586 72.123 76.691 77.553
+capture and copy        71841.500      1 75.068 80.010 70.447 67.758 71.841 69.295 73.610
+private capture         68503.000      1 66.456 75.352 68.503 80.495 65.105 64.238 72.669
+checked copy alone       2395.240     16 37.309 41.003 38.513 38.324 37.711 38.776 37.840
+
+One scalar query on an existing history
+full reverse             1187.733     32 37.949 38.626 38.007 37.667 39.178 37.976 39.291
+copy and read            2438.023     16 37.233 37.081 39.008 38.908 40.100 39.327 39.866
+prepared copy              33.192   1024 33.320 34.098 33.989 34.749 33.973 33.725 35.841
+private capture            32.082   1024 32.684 32.608 32.674 33.070 32.852 33.107 34.776
+
+Every cell separately, per set on an existing history
+full reverse             3566.240      8 28.622 28.553 28.626 27.339 27.646 28.530 27.645
+copy once and read       2481.479      8 20.026 19.852 20.532 19.475 19.895 19.826 19.148
+prepared copy              98.339    256 25.509 25.132 25.397 24.407 25.462 24.519 25.175
+private capture            98.310    256 25.082 24.700 26.355 25.118 25.222 25.272 25.167
+
+Joint reading, all final outlets on one prepared history
+full reverse             1191.320     32 37.402 37.188 38.203 37.993 38.125 38.122 39.450
+sparse reverse             39.146    512 20.471 19.152 19.954 20.117 20.547 20.043 19.803
+full support             2942.245      8 22.940 23.193 24.011 23.263 24.122 23.538 24.753
+parity support             49.166    512 29.603 24.930 25.016 24.852 25.262 25.173 26.799
+coefficient fields        113.855    256 27.346 29.274 28.915 27.094 29.636 29.147 30.585
+
+One query and a separate set of queries, each starting from rest
+full one                68908.333      1 68.749 68.604 70.870 70.991 71.633 68.908 65.920
+checked one             70293.958      1 71.253 75.822 72.344 69.916 70.294 69.654 66.915
+private one             68153.667      1 69.176 76.440 68.154 65.791 68.154 64.870 63.041
+checked set             70620.667      1 70.621 73.236 71.236 70.941 70.352 68.327 69.554
+private set             68281.875      1 68.282 70.534 66.264 68.392 69.339 64.897 65.153
+
+Tick 84 one cell 13055 set size 13
+
+Acquisition, including water from rest except copy alone
+capture only            78586.708      1 76.869 78.587 81.689 94.693 76.480 87.755 74.988
+capture and copy        80620.250      1 80.620 99.728 87.233 81.640 80.611 76.763 77.610
+private capture         75417.209      1 74.932 81.201 76.362 75.782 74.073 71.854 75.417
+checked copy alone       4319.370      8 33.984 36.352 34.974 36.408 33.927 34.555 33.721
+
+One scalar query on an existing history
+full reverse             2100.867     16 34.691 33.497 33.607 32.822 33.614 36.155 34.581
+copy and read            4448.969      8 34.943 35.696 34.551 33.029 35.592 39.503 35.630
+prepared copy             140.352    256 35.692 35.930 34.739 33.280 37.895 39.383 36.953
+private capture           138.845    256 35.544 35.392 34.338 34.259 37.548 37.031 37.070
+
+Every cell separately, per set on an existing history
+full reverse            26519.041      1 28.248 26.458 26.516 26.328 26.528 26.519 27.022
+copy once and read       6776.521      4 27.720 27.811 27.121 25.179 26.355 26.538 27.106
+prepared copy            2424.375      8 20.679 19.954 19.333 19.462 19.340 19.395 19.021
+private capture          2386.070     16 39.537 39.280 38.195 38.126 38.135 37.549 38.177
+
+Joint reading, all final outlets on one prepared history
+full reverse             2167.828     16 32.977 34.797 34.685 34.338 33.187 34.714 35.451
+sparse reverse            511.324     64 31.534 33.785 31.849 32.725 32.234 32.834 32.978
+full support             5398.073      4 20.966 21.592 21.433 21.580 22.643 21.806 21.623
+parity support            578.055     64 44.070 36.028 35.527 35.915 36.996 37.281 39.037
+coefficient fields       1196.506     32 39.048 36.998 37.356 38.288 37.008 39.342 40.161
+
+One query and a separate set of queries, each starting from rest
+full one                78295.416      1 83.356 78.295 78.016 79.512 81.767 77.240 76.689
+checked one             81252.416      1 84.139 84.256 80.607 80.578 81.772 78.222 81.252
+private one             77326.291      1 77.326 79.729 78.637 77.364 76.078 74.512 75.615
+checked set             84531.625      1 84.532 85.781 83.565 85.806 84.737 83.131 82.819
+private set             79603.875      1 79.650 79.279 80.003 82.621 77.567 79.604 78.678

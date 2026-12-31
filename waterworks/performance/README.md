@@ -3,6 +3,10 @@
 **Which arithmetic can we avoid while keeping the same answer?**
 The first [measurement record](records/2026-12-31-m5/) covers
 three experiments and the cases where a faster traversal loses.
+The [second record](records/2026-12-31-m5-second/) follows the
+cost of writing each crossing in order, reading one captured
+history many ways, and sharing one damping calculation inside a
+water column. It includes a numerical discrepancy between backends.
 The player and its water equations are unchanged.
 
 | Question | Calculation | Check |
@@ -10,6 +14,7 @@ The player and its water equations are unchanged.
 | Where does a folded line cross the grid? | [Range search and bit masks](fold.js) over 191 exact cuts | Compare every ordered event with [the exhaustive scan](../addresses.js) and [native OCaml](native_fold.ml). |
 | How often did material change half before going over the rim? | [Finite transfer series](SPILL.md) on a fixed history | Check integer order masks, every coefficient against exact fractions, and scalar replay against [source.js](../source.js). |
 | How many earlier decisions must change together before a reading moves? | [Boolean stretch cube](CUBE.md) with integer interfaces | Prove the threshold in [Lean](../../examples/Water/Cube.lean) and check all 65,536 sixteen-step histories by explicit splitting. |
+| Which calculation can two velocities share? | [Odd-mode damping](../column.ml) on a single post-spill clock | [Prove the real identity](../../examples/Water/Damping.lean), [replay live contacts](live.sh) and [compare two math libraries](damping.js). |
 
 The fold is a measurement of transported point samples. Only those
 points have trajectories. The spill series describes a fixed release.
@@ -67,6 +72,13 @@ backends, including the first mismatching bits. Read that report
 even on success. It deliberately keeps the measurements available
 when another math library rounds differently.
 
+Compare the roughly 43 MiB of buffers with the second record.
+
+~~~sh
+sums="$PWD/waterworks/performance/records/2026-12-31-m5-second/SHA256SUMS"
+(cd /tmp/waterworks-queries/buffers && shasum -a 256 -c "$sums")
+~~~
+
 ## Run one experiment
 
 ~~~sh
@@ -94,25 +106,26 @@ times table construction separately from lookups.
 
 ## What to try next
 
-1. **Give each crossing its final address.** Compare the current
-   range traversal and stable scatter with a two-pass count and
-   direct write. Use the exact cut intervals and handle a departure
-   from a neutral run separately. Sweep from the attached line to
-   the full zigzag. Keep both launch labels, face order and sign.
-   Measure temporary bytes and the cost of the second pass.
-2. **Reuse one history for many outlet questions.** Try a capture
-   that transfers ownership of its arrays to the reader. Compare
-   with today's checked copy. Time one cell, all three separately
-   and a longer release with an earlier discharge. An unselected
-   exit still changes what survives. Require the same scalar bits
-   and the same supported orders before measuring repeated reads.
-3. **Move one calculation inside the water step.** Both velocity
-   components in [one column](../column.ml) use the same local
-   clock and the same odd frequencies. Try forming each exponential
-   once for both components while keeping the dot products and
-   their order intact. Compare every slab and accepted duration on
-   the [480 and 960 Hz live trials](../CONTEST.md), including the
-   worn tile and the first spill. Then measure the whole run.
+1. **Change the write stride by one record.** At 512 full passes
+   a launch writes 191 events with an 8,192-byte stride between cuts.
+   Try 509 through 515 passes at a common launch count. Then hold
+   the line fixed and change the distance between cut buffers by
+   one record. Include packing back to the ordered array. Keep the
+   one-cut reversals and the actual transported lines as controls.
+2. **Ask about thirteen exits in one walk.** At tick 84 put a bit
+   for each selected outlet at an address. Use the union only to
+   decide which independent calculations to visit. Keep a separate
+   weight for each question and the same face order. Check against
+   thirteen individual reads, including a fully spent donor's
+   subtraction residue. Repeat with 26 outlets at tick 93. Measure
+   the cost of building and storing the index, even for one query.
+3. **Separate the factor from the loop.** Put two exponential calls
+   into the same explicit two-component loop as the paired kernel.
+   Compare that control with one call and the current separate
+   transforms. Check equal bits before timing. Alternate which runs
+   first at consecutive identical input steps, retain timing by step,
+   then repeat the independent whole runs at both clocks. This will
+   help distinguish allocation, arithmetic and run-to-run variation.
 
 Keep integer addresses and exact geometric exclusions available
 to every implementation. No averaging, quantization, tolerance

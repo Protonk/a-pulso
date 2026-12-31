@@ -1,0 +1,13 @@
+Deno 2.9.10 V8 15.8.62.23-rusty aarch64-apple-darwin
+Captured basis, zero-based cell, mode and slab indices. All comparisons use OCaml output.
+Math.exp factors  290/147456 entries differ, 290 flipped bits, max absolute error 1.1102230246251565e-16.
+  First difference at cell 111, mode 7. OCaml 0.9618794788705348 (0x3feec7b7790e28b7), Deno 0.9618794788705347 (0x3feec7b7790e28b6).
+u with Math.exp  725/147456 entries differ, 1415 flipped bits, max absolute error 2.220446049250313e-16.
+  First difference at cell 111, slab 4. OCaml -0.0006498698501875844 (0xbf454b80e0694100), Deno -0.0006498698501876121 (0xbf454b80e0694200).
+  Largest difference at cell 375, slab 0. OCaml -0.7475650425395892 (0xbfe7ec0d862ae46e), Deno -0.747565042539589 (0xbfe7ec0d862ae46c).
+u with captured factors  0/147456 entries differ, 0 flipped bits, max absolute error 0.
+v with Math.exp  250/147456 entries differ, 590 flipped bits, max absolute error 1.1102230246251565e-16.
+  First difference at cell 111, slab 0. OCaml 0.00016485579716590815 (0x3f259ba483c7c800), Deno 0.00016485579716590858 (0x3f259ba483c7c810).
+  Largest difference at cell 1264, slab 2. OCaml 0.31222957285280867 (0x3fd3fb91bf0fcc99), Deno 0.3122295728528088 (0x3fd3fb91bf0fcc9b).
+v with captured factors  0/147456 entries differ, 0 flipped bits, max absolute error 0.
+Captured factors reproduce both OCaml velocity fields bit for bit on this run.

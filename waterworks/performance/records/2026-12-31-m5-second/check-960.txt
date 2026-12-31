@@ -1,0 +1,7 @@
+Step 707 replayed with 18432 pre-discharge depths and 264945 ordered remap pieces.
+Basin 8 keep surface, 180 contacts, 960 Hz water, 1440 steps
+Tick 72 upper dose 1 mg beside near face 460.
+First spill 0.736458333 s at faces 473,474. 0.182070463 L, 0.000428089875 µg out, 273.694164385 µg below, 0.976862771 m minimum.
+Work per density (m^5/s^2) hand +2.520194264, hoop +1.768468581. Hoop 0.277696499 rad/s.
+Energy changes per density (m^5/s^2) damping -0.825073812, refit +0.000000000.
+Paired damping matched every accepted report, ordered exit, depth and slab bit for bit.

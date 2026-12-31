@@ -1,0 +1,141 @@
+attached   17 ordered events checked, output 272 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 2048 B plus discarded 0 B
+detached   12 ordered events checked, output 192 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 2048 B plus discarded 0 B
+zigzag   97792 ordered events checked, output 1564672 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 2098688 B plus discarded 2096640 B
+touch   206 ordered events checked, output 3296 B, direct scratch 1664 B (plan 896, cursor 768), range scratch 5632 B plus discarded 3584 B
+span0   0 ordered events checked, output 0 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 2048 B plus discarded 0 B
+span1   191 ordered events checked, output 3056 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 5632 B plus discarded 3584 B
+span2   382 ordered events checked, output 6112 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 9728 B plus discarded 7680 B
+span4   764 ordered events checked, output 12224 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 17920 B plus discarded 15872 B
+span8   1528 ordered events checked, output 24448 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 34304 B plus discarded 32256 B
+span16   3056 ordered events checked, output 48896 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 67072 B plus discarded 65024 B
+span32   6112 ordered events checked, output 97792 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 132608 B plus discarded 130560 B
+span64   12224 ordered events checked, output 195584 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 263680 B plus discarded 261632 B
+span128   24448 ordered events checked, output 391168 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 525824 B plus discarded 523776 B
+span192   36672 ordered events checked, output 586752 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 1050112 B plus discarded 1048064 B
+span256   48896 ordered events checked, output 782336 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 1050112 B plus discarded 1048064 B
+span384   73344 ordered events checked, output 1173504 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 2098688 B plus discarded 2096640 B
+narrow   382 ordered events checked, output 6112 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 9728 B plus discarded 7680 B
+neutral   382 ordered events checked, output 6112 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 9728 B plus discarded 7680 B
+boundary512   512 ordered events checked, output 8192 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 9728 B plus discarded 7680 B
+boundary513   513 ordered events checked, output 8208 B, direct scratch 2562 B (plan 1794, cursor 768), range scratch 17920 B plus discarded 15872 B
+Median CPU time, seven raw batches. Count builds a plan, emit reuses it, direct does both.
+attached
+exhaustive     79.635 us/line    512 iterations   CPU s 0.040753 0.041904 0.042199 0.040773 0.040477 0.039912 0.043474
+range           4.900 us/line   8192 iterations   CPU s 0.040252 0.039990 0.040141 0.040131 0.039460 0.040396 0.041007
+direct          6.850 us/line   4096 iterations   CPU s 0.028299 0.027805 0.029197 0.028059 0.027955 0.027457 0.033675
+count           5.440 us/line   4096 iterations   CPU s 0.022702 0.021649 0.022468 0.021940 0.022282 0.021702 0.023811
+emit            1.359 us/line  16384 iterations   CPU s 0.022071 0.022272 0.023159 0.022525 0.021385 0.021495 0.022791
+detached
+exhaustive     78.902 us/line    256 iterations   CPU s 0.020694 0.020199 0.021426 0.019893 0.019756 0.019665 0.020759
+range           4.765 us/line   4096 iterations   CPU s 0.020327 0.019835 0.019236 0.019500 0.019329 0.019926 0.019518
+direct          6.665 us/line   4096 iterations   CPU s 0.027823 0.027763 0.026950 0.026897 0.027374 0.027301 0.026600
+count           5.260 us/line   4096 iterations   CPU s 0.022367 0.022302 0.021395 0.021543 0.021581 0.021366 0.021320
+emit            1.213 us/line  32768 iterations   CPU s 0.042648 0.041341 0.038966 0.039361 0.040154 0.039759 0.038905
+zigzag
+exhaustive    508.938 us/line     64 iterations   CPU s 0.033402 0.031687 0.031561 0.034273 0.032757 0.032572 0.031979
+range         886.344 us/line     32 iterations   CPU s 0.029333 0.028363 0.027840 0.029489 0.027714 0.027613 0.028817
+direct        551.781 us/line     64 iterations   CPU s 0.035846 0.035314 0.035070 0.037872 0.033832 0.032673 0.035672
+count           9.488 us/line   4096 iterations   CPU s 0.039152 0.039117 0.038372 0.038569 0.038861 0.038748 0.039093
+emit          514.422 us/line     64 iterations   CPU s 0.035362 0.033735 0.031418 0.032165 0.033694 0.031516 0.032923
+touch
+exhaustive     12.174 us/line   2048 iterations   CPU s 0.025254 0.024926 0.024932 0.024694 0.024985 0.024075 0.025184
+range           2.865 us/line   8192 iterations   CPU s 0.023474 0.023703 0.023104 0.023423 0.023494 0.023613 0.022602
+direct          2.731 us/line   8192 iterations   CPU s 0.022065 0.022318 0.022199 0.022693 0.022491 0.022373 0.022689
+count           1.377 us/line  16384 iterations   CPU s 0.022123 0.022808 0.022534 0.021641 0.022566 0.022739 0.022651
+emit            1.281 us/line  16384 iterations   CPU s 0.022001 0.020690 0.020888 0.021410 0.020989 0.020583 0.021318
+span0
+exhaustive     78.246 us/line    256 iterations   CPU s 0.020031 0.019507 0.020344 0.020015 0.021098 0.020079 0.019874
+range           5.681 us/line   4096 iterations   CPU s 0.023268 0.023328 0.023264 0.023217 0.024932 0.023162 0.023316
+direct          6.688 us/line   4096 iterations   CPU s 0.026666 0.027395 0.027219 0.027638 0.028762 0.027198 0.027415
+count           5.708 us/line   4096 iterations   CPU s 0.022309 0.023481 0.023379 0.023433 0.023596 0.023077 0.022617
+emit            0.974 us/line  32768 iterations   CPU s 0.031917 0.030896 0.031460 0.033141 0.031943 0.031494 0.032912
+span1
+exhaustive     86.840 us/line    256 iterations   CPU s 0.022123 0.022153 0.023324 0.022231 0.022696 0.022744 0.021990
+range           7.960 us/line   4096 iterations   CPU s 0.030492 0.032300 0.034928 0.033116 0.033462 0.032603 0.032068
+direct          7.537 us/line   4096 iterations   CPU s 0.030720 0.030593 0.031162 0.032105 0.030870 0.031216 0.030397
+count           5.791 us/line   4096 iterations   CPU s 0.023972 0.023701 0.023391 0.025568 0.025080 0.023720 0.023194
+emit            1.672 us/line  16384 iterations   CPU s 0.025870 0.027425 0.030542 0.027679 0.027387 0.025805 0.025455
+span2
+exhaustive     88.250 us/line    256 iterations   CPU s 0.023091 0.021842 0.021588 0.022592 0.022952 0.022536 0.022649
+range           8.567 us/line   4096 iterations   CPU s 0.034946 0.035092 0.034236 0.035770 0.034827 0.035346 0.035686
+direct          7.235 us/line   4096 iterations   CPU s 0.029741 0.028680 0.030000 0.029324 0.029634 0.028834 0.029781
+count           5.010 us/line   8192 iterations   CPU s 0.041039 0.039498 0.041386 0.039866 0.041546 0.039831 0.041545
+emit            2.199 us/line  16384 iterations   CPU s 0.036578 0.035506 0.036031 0.035671 0.035554 0.037077 0.036719
+span4
+exhaustive     93.625 us/line    256 iterations   CPU s 0.023961 0.023763 0.023684 0.024089 0.023999 0.024232 0.023968
+range          12.348 us/line   2048 iterations   CPU s 0.026044 0.025429 0.024750 0.025858 0.024725 0.025288 0.024831
+direct          8.417 us/line   4096 iterations   CPU s 0.034127 0.034912 0.034476 0.035267 0.033884 0.033731 0.035871
+count           4.959 us/line   8192 iterations   CPU s 0.041333 0.040707 0.040527 0.040136 0.040624 0.039040 0.041735
+emit            3.357 us/line   8192 iterations   CPU s 0.027834 0.028524 0.027500 0.027242 0.027586 0.026924 0.027037
+span8
+exhaustive    103.066 us/line    256 iterations   CPU s 0.026146 0.025898 0.026280 0.027299 0.027052 0.027777 0.026385
+range          20.078 us/line   1024 iterations   CPU s 0.020506 0.020093 0.019934 0.020819 0.020615 0.020748 0.020560
+direct         11.071 us/line   2048 iterations   CPU s 0.022778 0.022152 0.022136 0.022915 0.022204 0.022859 0.022674
+count           5.088 us/line   4096 iterations   CPU s 0.020768 0.020840 0.020688 0.020793 0.020905 0.021403 0.021168
+emit            5.800 us/line   4096 iterations   CPU s 0.023756 0.022711 0.023174 0.024298 0.023905 0.023809 0.023357
+span16
+exhaustive     94.438 us/line    256 iterations   CPU s 0.023390 0.024245 0.023807 0.024176 0.024172 0.024238 0.024518
+range          34.477 us/line   1024 iterations   CPU s 0.034368 0.035110 0.035785 0.035525 0.035304 0.035549 0.034784
+direct         16.100 us/line   2048 iterations   CPU s 0.032879 0.032481 0.033259 0.033136 0.032384 0.032972 0.033154
+count           5.298 us/line   4096 iterations   CPU s 0.021700 0.021620 0.022010 0.020900 0.021574 0.021758 0.022278
+emit           10.771 us/line   2048 iterations   CPU s 0.021678 0.021394 0.022148 0.022798 0.021592 0.022060 0.022131
+span32
+exhaustive    107.434 us/line    256 iterations   CPU s 0.027250 0.027503 0.028005 0.027282 0.026844 0.030907 0.028687
+range          63.350 us/line    512 iterations   CPU s 0.032426 0.032151 0.032503 0.032435 0.032284 0.036878 0.035882
+direct         25.362 us/line   1024 iterations   CPU s 0.026730 0.024613 0.025780 0.025971 0.025565 0.029808 0.028485
+count           5.640 us/line   4096 iterations   CPU s 0.022937 0.022262 0.023153 0.022838 0.023100 0.024749 0.025705
+emit           19.766 us/line   2048 iterations   CPU s 0.039899 0.040920 0.040480 0.039587 0.040173 0.043554 0.042811
+span64
+exhaustive    136.891 us/line    256 iterations   CPU s 0.035044 0.034948 0.036022 0.034834 0.035220 0.036145 0.034808
+range         120.531 us/line    256 iterations   CPU s 0.030757 0.030806 0.031239 0.030706 0.031329 0.031104 0.030856
+direct         44.541 us/line    512 iterations   CPU s 0.022852 0.023083 0.022541 0.022466 0.022768 0.023064 0.022805
+count           5.800 us/line   4096 iterations   CPU s 0.023758 0.023998 0.023514 0.024999 0.023058 0.023880 0.023457
+emit           38.432 us/line    512 iterations   CPU s 0.018941 0.019520 0.019834 0.019677 0.019341 0.019802 0.020118
+span128
+exhaustive    192.844 us/line    128 iterations   CPU s 0.024219 0.024789 0.024684 0.025048 0.024640 0.025471 0.024396
+range         231.461 us/line    128 iterations   CPU s 0.029363 0.030026 0.029957 0.029491 0.030477 0.029627 0.029429
+direct         80.516 us/line    256 iterations   CPU s 0.020632 0.020578 0.021058 0.020356 0.021633 0.020435 0.020612
+count           6.155 us/line   4096 iterations   CPU s 0.025315 0.024979 0.025336 0.025212 0.026242 0.024774 0.025190
+emit           74.070 us/line    512 iterations   CPU s 0.037924 0.037335 0.038242 0.038167 0.037588 0.037277 0.038422
+span192
+exhaustive    255.078 us/line    128 iterations   CPU s 0.031334 0.032553 0.032650 0.033093 0.034165 0.033206 0.032011
+range         357.828 us/line     64 iterations   CPU s 0.021293 0.021810 0.022530 0.023660 0.023926 0.023364 0.022901
+direct        123.285 us/line    256 iterations   CPU s 0.031306 0.029727 0.031774 0.032567 0.031388 0.032191 0.031561
+count           7.580 us/line   4096 iterations   CPU s 0.030354 0.029328 0.031519 0.031047 0.031919 0.031548 0.030661
+emit          113.258 us/line    256 iterations   CPU s 0.028156 0.028994 0.029080 0.028623 0.030451 0.029195 0.028410
+span256
+exhaustive    298.977 us/line    128 iterations   CPU s 0.037769 0.038269 0.038570 0.037796 0.038200 0.039835 0.038590
+range         453.359 us/line     64 iterations   CPU s 0.028494 0.029015 0.028997 0.029873 0.029201 0.028485 0.029218
+direct        156.520 us/line    256 iterations   CPU s 0.040677 0.039355 0.041535 0.039903 0.039621 0.040069 0.040140
+count           7.390 us/line   4096 iterations   CPU s 0.030689 0.030040 0.031272 0.030012 0.028797 0.030269 0.030492
+emit          147.098 us/line    256 iterations   CPU s 0.037656 0.038026 0.037718 0.037657 0.037646 0.037645 0.037711
+span384
+exhaustive    406.250 us/line     64 iterations   CPU s 0.026052 0.027096 0.025748 0.025639 0.026002 0.025841 0.026000
+range         669.281 us/line     32 iterations   CPU s 0.021162 0.021063 0.021488 0.021417 0.020990 0.021652 0.022215
+direct        226.992 us/line    128 iterations   CPU s 0.029055 0.028996 0.029996 0.028916 0.029632 0.028301 0.029526
+count           8.672 us/line   4096 iterations   CPU s 0.035520 0.035981 0.036784 0.034899 0.035339 0.036357 0.035145
+emit          218.391 us/line    128 iterations   CPU s 0.027883 0.029245 0.027954 0.027891 0.028052 0.028738 0.027806
+narrow
+exhaustive     85.527 us/line    256 iterations   CPU s 0.022154 0.021644 0.022238 0.021895 0.022047 0.021809 0.021554
+range           8.173 us/line   4096 iterations   CPU s 0.033477 0.032528 0.034040 0.033201 0.033795 0.033010 0.033814
+direct         13.743 us/line   2048 iterations   CPU s 0.027877 0.028145 0.028187 0.028105 0.028809 0.027604 0.028520
+count           8.393 us/line   4096 iterations   CPU s 0.034345 0.035065 0.034379 0.033946 0.034390 0.032918 0.034473
+emit            5.293 us/line   4096 iterations   CPU s 0.021653 0.022176 0.021567 0.021759 0.021679 0.022490 0.021586
+neutral
+exhaustive     85.191 us/line    256 iterations   CPU s 0.021830 0.022138 0.021672 0.021780 0.021649 0.022100 0.021809
+range           7.926 us/line   4096 iterations   CPU s 0.033062 0.034596 0.032641 0.032466 0.032024 0.032394 0.032450
+direct         15.846 us/line   2048 iterations   CPU s 0.033429 0.034246 0.032452 0.031946 0.031059 0.032107 0.032457
+count           9.316 us/line   2048 iterations   CPU s 0.020474 0.020459 0.019004 0.019079 0.019060 0.019073 0.019213
+emit            6.617 us/line   4096 iterations   CPU s 0.027711 0.028200 0.026433 0.026371 0.026693 0.027103 0.027239
+boundary512
+exhaustive     82.195 us/line    256 iterations   CPU s 0.020900 0.020663 0.021990 0.022042 0.021664 0.021042 0.020827
+range           9.102 us/line   4096 iterations   CPU s 0.037280 0.038041 0.038790 0.036832 0.038319 0.036665 0.037203
+direct         16.422 us/line   2048 iterations   CPU s 0.034023 0.033633 0.032683 0.033774 0.033359 0.033163 0.033667
+count           9.532 us/line   4096 iterations   CPU s 0.039260 0.038882 0.040571 0.040478 0.039043 0.038268 0.039005
+emit            6.777 us/line   4096 iterations   CPU s 0.026850 0.027323 0.028627 0.028551 0.028145 0.027759 0.027531
+boundary513
+exhaustive     81.687 us/line    256 iterations   CPU s 0.021209 0.020869 0.020927 0.020912 0.021564 0.020868 0.020890
+range           9.353 us/line   4096 iterations   CPU s 0.038573 0.037839 0.038313 0.037986 0.038858 0.038308 0.038193
+direct         15.922 us/line   2048 iterations   CPU s 0.033540 0.034389 0.032202 0.034368 0.032443 0.032547 0.032609
+count           9.209 us/line   4096 iterations   CPU s 0.039345 0.039100 0.037722 0.037126 0.037395 0.037813 0.037291
+emit            6.610 us/line   4096 iterations   CPU s 0.027516 0.028272 0.026846 0.027075 0.027922 0.026714 0.027002

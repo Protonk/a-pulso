@@ -1,0 +1,9 @@
+Modes 1 and 15 at 480 Hz. Differences against the first row, binary64 bits.
+h = 1.12, r, clock 3f289374bc6a7efa, changed factors 0/8, changed outputs 0/8
+ 3ff0e9137e8facc6 3fe88c8c57158466 3ff2f8d0cafbec46 3fd7145b7333ac3a 3ff225261e1f1692 bfb9cf80cd32cac0 3fed1c99cc28be9b bfe18050163ba089
+next depth, r, clock 3f289374bc6a7ef7, changed factors 0/8, changed outputs 0/8
+ 3ff0e9137e8facc6 3fe88c8c57158466 3ff2f8d0cafbec46 3fd7145b7333ac3a 3ff225261e1f1692 bfb9cf80cd32cac0 3fed1c99cc28be9b bfe18050163ba089
+2h, 4r, clock 3f289374bc6a7efa, changed factors 0/8, changed outputs 0/8
+ 3ff0e9137e8facc6 3fe88c8c57158466 3ff2f8d0cafbec46 3fd7145b7333ac3a 3ff225261e1f1692 bfb9cf80cd32cac0 3fed1c99cc28be9b bfe18050163ba089
+h, 1.1r, clock 3f2b089a02752546, changed factors 8/8, changed outputs 8/8
+ 3ff0e7e7a3a4d849 3fe892e32e08d908 3ff2f37b5021ec43 3fd730781a9bd6ee 3ff21c76e51c68b8 bfb93270c9e0e7f4 3fed072ccc2850ec bfe16a1792e1cbaf
