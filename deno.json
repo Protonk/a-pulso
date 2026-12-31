@@ -5,7 +5,8 @@
       "site/freeboard/*.js",
       "site/waterworks/*.js",
       "examples/freeboard/*js",
-      "waterworks/*.js"
+      "waterworks/*.js",
+      "waterworks/performance/*.js"
     ],
     "exclude": [
       "site/freeboard/reading.js"
@@ -17,7 +18,8 @@
     "include": [
       "site/**/*.js",
       "examples/freeboard/*js",
-      "waterworks/*.js"
+      "waterworks/*.js",
+      "waterworks/performance/*.js"
     ],
     "rules": {
       "include": [
