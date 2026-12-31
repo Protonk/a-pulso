@@ -2013,7 +2013,7 @@ together with the reserve, give one.
 An intervention may produce a Fourier coefficient, carry its effect
 elsewhere, then leave that coefficient exactly zero. We first isolate
 a geometry in which we can follow the transfer. The shear
-of Bardos, Titi and Wiedemann (§4.2) is the basic example.
+used by Bardos, Titi and Wiedemann (§4.2) is the basic example.
 
 Call a field **planar** if it is independent of $z$ and horizontal,
 and **vertical** if it is independent of $z$ and points along $e_z$.
@@ -4488,6 +4488,7 @@ $$
  J(v)=\|v\|_1^2-4\|v\|_0^2
      =\sum_k(d_k-4)|\widehat v(k)|^2 .
 $$
+For this balance and the choice of rate compare §4.2.
 The entire shell of the shear has weight zero. In the lattice
 $(m,2j)$ the only nonzero keys below that shell are $\pm K$.
 The number $1$ is their squared length. Use it to remove the
@@ -4744,7 +4745,7 @@ integer row. Set
 $$
  b(t)=\lambda t^2e,\qquad g_\lambda(t,x)=g(t,x+b(t)).
 $$
-This is Tao's quadratic translation (§4.1). The frame
+This is the quadratic translation used by Tao (§4.1). The frame
 starts at rest. Its acceleration is constant.
 The force has exactly its old size $X(g(t))$ at every date.
 In §1.12.9 we return to the original force pattern by allowing
@@ -7382,8 +7383,8 @@ derivative estimate would miss this conclusion.
 
 #### 1.19.6. No first motion after infinite-order silence
 
-Foiaș, Hoang and Nicolaenko used the half-plane argument
-below for helicity at late times (§4.2). Our change of
+We adapt a half-plane argument used by Foiaș, Hoang and
+Nicolaenko for helicity at late times (§4.2). Our change of
 clock sends the date $a$ to infinity. Use it now in the
 complex plane.
 For $\Re z\ge0$ put
@@ -8208,7 +8209,7 @@ and likewise for negative. This proves necessity.
 Choose $D$ to cancel the entire lower square after the
 subtraction. Reducing $E$ by row and column operations
 leaves precisely those $s$ pairs and zeros. We have
-attained both minima at once.
+attained both minima at once. See §4.3 for Tian's formulas.
 
 #### 1.19.26. How can a difference disappear in the limit?
 
@@ -13741,7 +13742,7 @@ forced motion? We can arrange for all the nonlinear rows to
 vanish throughout the past and for the prescribed force to
 vanish to every order at the joining date.
 
-Use the shrinking cutoffs of Borel's lemma (§4.4).
+Use the shrinking cutoffs in a proof of Borel's lemma (§4.4).
 Take a smooth cutoff $\chi$ supported inside $(-1,1)$ and
 equal to one near zero. On $[-1,0]$ put
 $$
@@ -13913,6 +13914,15 @@ $2e^{1/4}m_0$. It also bounds the unweighted iterates and
 the given motion. The unweighted comparison of §1.20.15
 identifies the row limits. At $x=T$ this gives the desired
 estimate with $s=\sqrt T$ and $A=2e^{1/4}m_0$.
+
+**Which sum did we need?** Put $b_k(x)=e^{\sqrt x|k|}|u_k(t-T+x)|$.
+On $0\le x\le T$ we have bounded both sides of
+$$
+             \sup_x\sum_k b_k(x)\le\sum_k\sup_x b_k(x).
+$$
+For §1.28.6 a finite bound on the left suffices. We could
+take it from Biswas, Jolly, Martinez and Titi (§4.4).
+The common envelope above gives the explicit bound on the right.
 
 Consequently the circular state of §1.28.1 has no positive
 length of unforced history ending there. Section 1.28.5
@@ -14419,8 +14429,8 @@ For any subgroup $H$ of Fourier keys let $P$ keep its
 rows. Put $V=PU$, $Z=U-PU$. At any $k\in H$ the
 two inputs of one split either both belong to $H$ or
 both lie outside. Their classes modulo $H$ are opposites.
-There are no mixed terms at this output. This is the
-averaging rule behind Germano's stress (§4.4). Consequently
+The absence of mixed terms here simplifies the filtered
+stress in §4.4. It holds at each rate separately. Thus
 $$
  G_{k,\rho}(U)-G_{k,\rho}(V)=G_{k,\rho}(Z).
 $$
@@ -15624,7 +15634,7 @@ $$
 Indeed the two sums of weights are $\sum_{0<|k|\le R}|k|^{-3}$
 and $\sum_{|k|>R}|k|^{-6}$. Use dyadic shells. The
 last term in the display is bounded. For this logarithmic
-split compare Brézis and Gallouët (§4.4). Thus
+split and the critical order see §4.4. Thus
 $$
            \int_s^b\frac{W(h)^2}{1+I}
                  \le C\left(1+\int_s^b\|h\|_{3/2}^2\right).   \tag{49}
@@ -21327,258 +21337,438 @@ Navier–Stokes lifetime observable*](https://github.com/Protonk/toromi/blob/214
 Toromi, revision
 `21497d2c5f175259ac7baea1776362e619e45592`.
 
-The first four sections of that paper give the reading on attained
-times, the criterion for positivity, the price of a residual and the
-charge at a join. The unforced inputs to this paper are stated in
-§1.1. The comparison with a reference uses its discount even when
-the unknown solution might fail to reach the end of the reference.
+Toromi's first four sections give the reading at attained
+times, its positivity criterion, the residual price and the
+charge at a join (§1.1). We use the reference discount even
+when the solution might miss the end of the reference.
 
 The [formal library at the same revision](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592/formal)
 supplies the periodic state and maximal flow, the restart laws and
 the comparison estimates. Its [lifetime interface](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/Lifetime.lean)
-gives the public statements. The local construction in §1.3 uses
-the heat equation and [restart estimates](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/MildRestart.lean)
-from that library. The planar argument in §1.11 uses its
-[energy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean)
+gives the statements. §1.3 uses its heat equation and
+[restart estimates](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/MildRestart.lean).
+§1.11 uses its [energy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean)
 and [enstrophy](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlStretch.lean)
 identities.
 
-**Materials accompanying this paper.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
-The [statement guide](https://github.com/Protonk/a-pulso/blob/main/paper/README.md)
+**Companion materials.** Adam, [*A pulso*](https://github.com/Protonk/a-pulso).
+The [statement guide](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/paper/README.md)
 connects the printed steps to the source files.
 [*Freeboard*](https://protonk.github.io/a-pulso/), its
-[solver](https://github.com/Protonk/a-pulso/tree/main/site/freeboard)
-and the [experiments](https://github.com/Protonk/a-pulso/tree/main/examples/freeboard)
+[solver](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/site/freeboard)
+and the [experiments](https://github.com/Protonk/a-pulso/tree/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/examples/freeboard)
 supply the numerical examples in §§2.1–8.
 
-**Epigraph.** Bill Watterson, *Calvin and Hobbes*, October 7, 1986.
+**Epigraph.** Bill Watterson, [*Calvin and Hobbes*, October 7, 1986](https://www.gocomics.com/calvinandhobbes/1986/10/07).
 
-The following pages identify constructions, comparisons and the
-questions that led us to them. The proofs in §1 use the unforced
-theory above. They give the other arguments on the page.
+Beyond Toromi, §1 gives its own arguments. Here we
+distinguish proofs we followed from later comparisons
+and show which results the reader can take directly.
 
 ### 4.1. A reading, a message and a moving frame
 
-**The reading.** Toromi's discussion of related work points to
-[Lei and Lin](https://arxiv.org/pdf/1203.2699#page=4) for the
-inverse-frequency norm and the absorption of the quadratic term
-by dissipation. For the periodic problem see
-[Ambrose, Lopes Filho and Nussenzveig Lopes](https://arxiv.org/pdf/2205.12383#page=4).
-Their [square-root weight](https://arxiv.org/pdf/2205.12383#page=10)
-also appears in §1.28.9. There we restart for a short time from
-an attained state, with no smallness assumption on the launch.
+**The reading.** Toromi points to [Lei and Lin](https://arxiv.org/pdf/1203.2699v3#page=4)
+for the inverse-frequency norm and absorption by dissipation.
+For small data [Bae (Theorem 1.3)](https://doi.org/10.1090/S0002-9939-2015-12266-6)
+on $\mathbb R^3$ and [Ambrose, Lopes Filho and Nussenzveig Lopes
+(Theorem 2)](https://arxiv.org/pdf/2205.12383v1#page=9) on the torus
+use the square-root weight, following Lemarié-Rieusset.
+The periodic result also gives a linear lower bound on
+the radius of analyticity. For the short restart from
+data of arbitrary size in §1.28.9 see the proof of
+[Theorem 3 of Biswas, Jolly, Martinez and Titi](https://arxiv.org/pdf/1310.3496v1#page=17)
+and §4.4.
 
-For a relative of the restart identity in §1.1.2 see
-[Meng, Zhou and Liu, Proposition 24](https://arxiv.org/pdf/2311.15119#page=7)
-on the Zubov–Koopman operator. Evolve, read at the new state
-and multiply by a discount for the intervening motion. In §1.3
-we have to keep a separate test of whether we got there at all.
+For a relative of §1.1.2 see [Meng, Zhou and Liu,
+(24)–(25)](https://arxiv.org/pdf/2311.15119v2#page=6)
+and the [fixed-point identity in Proposition 24](https://arxiv.org/pdf/2311.15119v2#page=7).
+Their Zubov–Koopman operator reads at the evolved state
+and discounts for the intervening motion. They assume
+global trajectories. In §1.3 we must also test for arrival.
 
 **The message.** For two high frequencies making a fixed low
-one in §1.5.4 compare [Bourgain and Pavlović, Section 3](https://arxiv.org/pdf/0807.0882#page=6)
-and the [two-wave calculation of Cheskidov and Dai](https://arxiv.org/pdf/1212.3801#page=6).
-Here which kick brings out the low frequency identifies a return.
+one in §1.5.4 compare [Bourgain and Pavlović, Section 3](https://arxiv.org/pdf/0807.0882v1#page=6)
+and the [two-wave calculation of Cheskidov and Dai](https://arxiv.org/pdf/1212.3801v3#page=6).
+Here the kick that brings out the low frequency identifies a return.
 
-The finite table in §1.6.3 is the one-way Equality problem.
-Compare [Roughgarden, Lecture 3, Theorem 1.1](https://theory.stanford.edu/~tim/w15/l/l3.pdf#page=2).
-Give each of the five returns an independent public color
-among four, uniformly. Write its color in two bits. Answer $e^{-x}$ if
-the probe has that color and $1$ otherwise. For each return
-and probe fixed before coloring, the chance of a correct answer
-within tolerance is at least $3/4$. Yet **every** coloring
-makes some pair of returns indistinguishable. In §1.6.3 one
-word has to serve all the probes.
+The table in §1.6.3 encodes one-way Equality.
+[Roughgarden, Lecture 3, Theorem 1.1](https://theory.stanford.edu/~tim/w15/l/l3.pdf#page=2)
+credits the public-coin bound to Yao. Label the five
+returns by coordinate vectors. Two random inner products
+modulo two as in that proof give independent uniform
+two-bit colors. Send the return's color. Answer $e^{-x}$
+for a match with the probe and $1$ otherwise.
+For a fixed unequal pair success has probability $3/4$.
+Equal pairs always succeed. For **all five probes** on one fixed return its color
+must be unique. The probability drops to $(3/4)^4$.
+Require accuracy on every return at once as in §1.6.3
+and every coloring fails.
 
-**The frame.** In §1.12 we follow [Terence Tao's proof of
-Proposition 1.7](https://arxiv.org/pdf/1108.1165#page=38).
-[Remark 6.2](https://arxiv.org/pdf/1108.1165#page=40) distinguishes
-a solution for each horizon from one solution for the half-line.
-Our integrable force tail lets one sufficiently large constant
-acceleration serve all dates in the discounted comparison.
-The acceleration of the mean requires the pressure freedom
-specified in §1.12.9.
+**The frame.** In §1.12 we follow [Tao's proof of Proposition 1.7](https://arxiv.org/pdf/1108.1165v4#page=38).
+Assuming his unforced Conjecture 1.4, he obtains a smooth
+solution for each horizon by choosing a linear frame velocity.
+[Remark 6.2](https://arxiv.org/pdf/1108.1165v4#page=40)
+explains, omitting details, how a rapidly growing nonlinear
+velocity would give a single smooth solution on the half-line.
+The target solutions allow nonperiodic pressure (§1.12.9).
+With $g$ continuous in $H^5$ and $W_{-1}(g)$ integrable,
+one constant acceleration per tolerance suffices for our
+discounted comparison at all states, dates and stable tests.
 
 ### 4.2. Follow a coefficient
 
-**A shear and its recording.** [Bardos, Titi and Wiedemann,
-proof of Theorem 5](https://arxiv.org/pdf/1208.2352#page=4)
-give the geometry of §1.7.1. A horizontal shear follows
-heat and transports a vertical field that cannot act back.
-Independence of height matters. Add $e_z\cos y$ to $e_x\cos z$
-instead. The new term immediately contributes $e_x\cos y\sin z$
+**A shear and its recording.** In [(2.1) on p. 674](https://doi.org/10.1007/BF01214424)
+DiPerna and Majda extend a planar flow by a passive vertical velocity.
+[Bardos, Titi and Wiedemann (proof of Theorem 5)](https://arxiv.org/pdf/1208.2352v1#page=4)
+take the planar flow to be a shear evolving by heat.
+In §1.7.1 we can also change the vertical force
+without disturbing the planar flow. Independence of
+height matters. Add $e_z\cos y$ to $e_x\cos z$ instead.
+The new term immediately contributes $e_x\cos y\sin z$
 to the horizontal equation. Projection leaves it alone.
 
-For §1.11 compare [Vasudevan's reduction to Fourier classes](https://arxiv.org/pdf/2011.02244#page=4)
-and [Theorem 2.9](https://arxiv.org/pdf/2011.02244#page=15)
-on Kolmogorov flow. The class $(1,2j)$ has one key strictly
-inside the shear circle. The weights $|k|^2-4$ in §1.11.6 are
-$-3,1,13,\ldots$ there. The instability theorem concerns a
-maintained shear and the linearized equation. Our shear decays
-and we use the nonlinear balance on the whole even lattice.
+**Which shell sets the rate?** The rows $(1,2j)$ of §1.11
+form one [Fourier class in Li, Definition 1](https://arxiv.org/pdf/math/0010240v2#page=11),
+for shear key $(0,2)$. Compare the Euler analysis of
+[Dullin, Latushkin, Marangell, Vasudevan and Worthington](https://arxiv.org/pdf/1901.01367v3#page=4)
+and the [viscous reduction in Vasudevan](https://arxiv.org/pdf/2011.02244v1#page=4).
+Only $(1,0)$ lies strictly inside the shear circle in this
+class. For this geometry
+[Vasudevan's Theorem 2.9](https://arxiv.org/pdf/2011.02244v1#page=15)
+gives linear instability of his normalized, maintained shear
+at sufficiently small positive viscosity.
 
-**Who sends what?** With the receiving key negated,
-[Dar, Verma and Eswaran, (2.7) and (2.11)](https://arxiv.org/pdf/nlin/0109004#page=3)
-give the ordered work in §1.16.2. [Plunian, Stepanov and Verma,
-(3.11) and (3.15)](https://arxiv.org/pdf/2004.10107#page=8)
-give a family of assignments with the same combined work.
-Our ordered product corresponds to their parameter zero.
-See [the two assignments on the same eight rows](https://github.com/Protonk/a-pulso/blob/main/docs/transfer-conventions.md)
-for the change in gross work and the cost of truncating (125).
+In [(II.9), (III.1) and Lemma III.1](https://arxiv.org/pdf/math/0010240v2#page=14)
+Li uses the weight $|k|^{-2}-1/4$ on squared vorticity and
+proves conservation on each class for linearized Euler.
+Since $|\widehat\omega(k)|^2=|k|^2|\widehat u(k)|^2$,
+multiplication by $-4$ gives just the weights $|k|^2-4$
+on squared velocity in §1.11.6. On our class these begin
+$-3,1,13,\ldots$.
+
+In [(27)–(31)](https://arxiv.org/pdf/nlin/0201002v2#page=17)
+Tran and Shepherd give the **nonlinear** balance for $J$. In (29) take
+ordinary viscosity one and $\lambda_s=4$. Even a steady
+force on $|k|^2=4$ cancels in the subtraction. Write
+$d_k=|k|^2$. Their balance gives, for any $b$,
+$$
+ \frac12\frac{d}{dt}\big(e^{2bt}J\big)=
+ -e^{2bt}\sum_k(d_k-b)(d_k-4)|\widehat u(k)|^2 .
+$$
+Their (30)–(31) take $b=4$, giving a square. Even the
+wave at $(1,0)$ by itself would give strict loss.
+
+In §1.11.6 the shear is free to decay. We take $b=1$.
+On the lattice $(m,2j)$ there
+is no squared length strictly between one and four.
+The weight remains nonnegative and now vanishes on
+**both** original shells. Strict loss detects a visit to
+a higher shell. Admit $(1,1)$ and its weight would be negative.
+
+**Who sends what?** [Kraichnan (pp. 514–515)](https://courses.physics.ucsd.edu/2017/Winter/physics216/Kraichnan-First%20DIA_W17.pdf#page=18)
+distinguishes the ambiguity of a transfer between two modes
+from the definite mean transport across a wavenumber cutoff.
+For the triad $(-q,p,q-p)$ the [formulas
+(2.7) and (2.11) of Dar, Verma and Eswaran](https://arxiv.org/pdf/nlin/0109004v1#page=3)
+give the ordered work $A_{qp}$ in §1.16.2. These authors already
+allow a circulation around the triad. In [(3.11) and (3.15)](https://arxiv.org/pdf/2004.10107v1#page=8)
+Plunian, Stepanov and Verma give an explicit family with the
+same combined work. We use their $\alpha_E^u=0$. In §1.41.1 we count
+$J_{pq}=2A_{qp}$, sender first. Compare
+[two assignments on the same eight rows](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/transfer-conventions.md).
+Their gross totals in §1.16.2 units are $512$ and $2048$.
+Even the amount sent across a cut to a specified row can
+change. The full signed cut (125) and the scores in §1.42
+depend only on the row balances and stay fixed.
 
 **An infinite wait at launch.** We first used the half-plane
 argument of [Foiaș, Hoang and Nicolaenko](https://doi.org/10.1112/plms/pdl003)
-for a question about eventual sign. See the
-[account by Foiaș, Hoang and Saut, p. 744](https://www.jaac-online.com/data/article/jaac/preview/pdf/20180306.pdf#page=18)
-of its use for helicity. Sections 1.19.5–6 send the launch
-to their end of the clock. Mere flatness would allow
-$e^{-1/(t-a)}$ on the right of $a$. After our substitution
-it becomes $e^{-(1+z)}$, bounded on the half-plane but
-beating only the slower exponentials.
+for a [question about eventual sign](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/late-sign.md#why-one-fixed-reading-settles).
+In their account of the helicity proof [Foiaș, Hoang and Saut
+(p. 744)](https://www.jaac-online.com/data/article/jaac/preview/pdf/20180306.pdf#page=18)
+cite Proposition C.1 of that paper for the Phragmén–Lindelöf
+step. The version we prove in §1.19.6 takes a bounded continuous
+function on the closed right half-plane, holomorphic inside it.
+If it decays faster than every exponential along the positive
+real axis, it vanishes. Our [formal proof](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/APulso/LateSign.lean#L93-L116)
+uses [Yury Kudryashov's more general result in Mathlib](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Complex/PhragmenLindelof.lean#L749-L763),
+which permits growth in the interior.
+
+Sections 1.19.5–6 send any $a\ge0$, even the **launch**,
+to infinity by setting $t=a+1/(1+z)$. Mere flatness would allow $e^{-1/(t-a)}$
+on the right of $a$. It becomes $e^{-(1+z)}$, bounded
+on the half-plane but beating only the slower exponentials.
 
 ### 4.3. Which products can occur together?
 
-**The missing square.** Compare [Evans and Lai, Theorems 2.1,
-2.3 and 2.5](https://arxiv.org/pdf/1709.08836#page=5) on
-conjugate phase retrieval by real vectors. A complex list gives
-a real Gram matrix by taking the real parts of its products.
-Two lists give a difference of rank at most four.
-In §1.19.18 cover the square of products of two left entries.
-The visible rows are precisely our table.
+**The missing square.** Compare [Evans and Lai, Theorems 2.1
+and 2.3](https://arxiv.org/pdf/1709.08836v4#page=5) on
+conjugate phase retrieval by real vectors. A complex list $x$
+gives a real Gram matrix $G_{ij}=\Re(x_i\overline{x_j})$.
+A real vector $v$ reads $|v^{\mathsf T}x|^2=v^{\mathsf T}Gv$.
+Differences of two such matrices have rank at most four.
 
-For $M\ge4$ their sufficient count for generic real
-measurements is $4M-6$. At length $M=2m+1$ this gives
-$8m-2$. Those measurements can involve the covered square.
-Our readings are successive derivatives of one effect. The
-question in §1.19.29 remains even after accounting for every
-difference of tables. For the rank and sign calculations in
-§1.19.25 compare [Tian, Lemmas 2.8 and 2.9](https://files.ele-math.com/articles/jmi-08-01.pdf#page=8).
+For $M\ge4$, [their Theorem 2.5](https://arxiv.org/pdf/1709.08836v4#page=6)
+gives $4M-6$ generic real frame vectors as a sufficient count.
+At length $M=2m+1$ this gives $8m-2$. Now cover the square
+of products of two left entries. What remains, up to symmetry,
+is our table in §1.19.18. Their measurements can use the covered
+square. Our prescribed derivatives of one effect see only
+the table. For $m\ge4$ we still ask whether $8m-2$ readings
+give the uniform bound in §1.19.29.
+
+**What does filling the square cost?** [Theorem 2.1 of Tian,
+(2.3) and (2.5)](https://arxiv.org/pdf/1301.4238v1#page=7)
+gives the minima in §1.19.25 for Hermitian completions.
+Set $P=0$ in his formulas and take the matrix equation to be
+$[I\ 0]X=K=[A\mid B]$. Let $p,q$ count positive and negative
+eigenvalues of $A$ and put $s=\operatorname{rank}K-\operatorname{rank}A$.
+The least counts for $X$ are
+$\operatorname{rank}K-q=p+s$ and $\operatorname{rank}K-p=q+s$.
+They add to the least rank, $2\operatorname{rank}K-\operatorname{rank}A$,
+so any rank minimizer attains both.
+
+Take the missing square to be $D=B^{\mathsf T}A^\dagger B$,
+using the inverse on the range and zero on the kernel.
+This is the real choice in §1.19.25. See the [block formulas
+in Tian, (2.27), (2.33) and (2.34)](https://files.ele-math.com/articles/jmi-08-01.pdf#page=8).
+The first, which he [credits to Marsaglia and Styan](https://files.ele-math.com/articles/jmi-08-01.pdf#page=53),
+gives $s=\operatorname{rank}((I-AA^\dagger)B)$.
+The other two then add $s$ signs each way.
+
+Each launch supplies two real squares. Thus an actual difference
+requires both minima to be at most two. A limit can escape this
+test. At $m=3$ take $A=0$ and $B$ of rank three.
+Both minima are three, yet the table passes the closure test of §1.19.26.
 
 **Two ways to perturb.** The midpoint shift of §1.22.6
 puts the small and large indices on opposite sides of zero.
-For this exponential dichotomy see [Zelik, (2.20)–(2.23)](https://arxiv.org/pdf/1303.4457#page=7).
+For this exponential dichotomy see [Zelik, (2.20)–(2.23)](https://arxiv.org/pdf/1303.4457v1#page=7).
 We use the two decay directions on a finite interval.
 
-The ratio multiplying the relative allowance in §1.23.5
-is the condition number for summing $B$ and $-PA$ under
-componentwise perturbations. Compare
+When $B\ne PA$ the ratio multiplying the relative allowance
+in §1.23.5 is the condition number for summing $B$ and $-PA$
+under componentwise relative perturbations. Compare
 [Higham, Section 2, p. 785](https://nhigham.com/wp-content/uploads/2023/10/high93s.pdf#page=3).
 Changing $A$ here costs a change of the earlier rows as well.
 
-**A pair and a circuit.** [Kishimoto and Yoneda, Proposition 2.2
-and Remark 2.4](https://arxiv.org/pdf/2110.08039#page=9)
+**A pair and a circuit.** [Proposition 2.2 and Remark 2.4
+of Kishimoto and Yoneda](https://arxiv.org/pdf/2110.08039v1#page=9)
 give the quiet-pair criterion in §1.25.12 and §§1.26.3–6.
-Compare their [closed chain in the proof of Proposition 4.4](https://arxiv.org/pdf/2110.08039#page=18)
+Compare their [closed chain in the proof of Proposition 4.4](https://arxiv.org/pdf/2110.08039v1#page=18)
 with our two routes to an antipode. We need the opposite
 key occupied. Its phase does no work here.
 
 **An extra input for the last question of §1.28.10.**
-Their stationary Euler classification gives an answer for an
-unforced motion with finite support at a **single** date.
-If some pair is active but every nonlinear output vanishes,
-the first derivative of the nonlinearity is nonzero at some
-empty key. Its velocity begins quadratically. See the separate
-argument in [An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/main/docs/finite-silence.md).
+For solutions supported on a fixed finite set over an open
+interval, [their Theorem 1.4](https://arxiv.org/pdf/2110.08039v1#page=6)
+proves stationarity for Euler and classifies the fields.
+[Theorem 5.1](https://arxiv.org/pdf/2110.08039v1#page=22)
+gives heat evolution at positive viscosity and zero rotation.
+In [Case A at (5.8)](https://arxiv.org/pdf/2110.08039v1#page=25)
+they already use unequal heat rates to exclude a higher
+power of the vorticity over the interval.
+
+At a **single** date of unforced motion suppose the support
+is finite, all nonlinear outputs vanish and a pair is active.
+Holding the field fixed gives an Euler solution. Apply
+Theorem 1.4 to it, then restore viscosity. Some empty key
+has $u_k=u'_k=0$ and $u''_k=B'_k\ne0$ at that date. Its
+velocity starts quadratically. Whether such a date can be
+interior remains open here. See the separate argument in
+[An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/finite-silence.md).
 The descent of §1.26.8 works even with infinite support.
 
 ### 4.4. Averages, trees and planes
 
-**All the derivatives.** The shrinking cutoffs of §1.28.5
-are the construction in Borel's lemma. See
-[Casselman's proof, pp. 2–3](https://personal.math.ubc.ca/~cass/research/pdf/Emile.pdf#page=2).
-We also increase the number of spatial derivatives under control.
+**All the derivatives.** For the shrinking cutoffs of §1.28.5
+see [Casselman's proof of Borel's lemma, pp. 2–3](https://personal.math.ubc.ca/~cass/research/pdf/Emile.pdf#page=2).
+We increase the spatial order too. In §1.28.6 compare
+Hardy's condition in [Lin, Theorem 2](https://arxiv.org/pdf/1703.01027v3#page=6).
+For a probability measure on the half-line, an exponential
+moment of the square root suffices for determinacy by its
+moments. For a real component with vanishing
+moments apply this to its positive and negative parts
+after dividing by their common mass if nonzero.
 
-For the opposite outcome in §1.28.6 compare Hardy's condition
-in [Lin, Theorem 2](https://arxiv.org/pdf/1703.01027#page=6).
-An exponential moment of the square root suffices to determine
-a measure on the half-line from its moments. For a real
-component with all moments zero, its positive and negative
-parts would have the same moments, including their mass.
-Sections 1.28.7–8 ask how many derivatives we have to take.
+**The short restart.** In [Biswas et al., proof of Theorem 3](https://arxiv.org/pdf/1310.3496v1#page=18)
+take $\nu=\kappa_0=1$, $f=0$, $q=2$, $\sigma=\beta=0$.
+For $M=W_0(v(0))$ and $\sqrt T M$ small, their
+[(2.11)](https://arxiv.org/pdf/1310.3496v1#page=4)
+and [(4.4)](https://arxiv.org/pdf/1310.3496v1#page=12) give
+$\sup_{0\le x\le T}\sum_k e^{\sqrt x|k|}|v_k(x)|\le CM$.
+Restart at $t-T$ with $M\le m_0$ as in §1.28.9.
+Compare [their (2.24)](https://arxiv.org/pdf/1310.3496v1#page=5)
+with the coast as in §1.20.15. From equal data with $W_0$
+bounds $M_1,M_2$ the supremum $d$ of the row differences over
+an interval of length $h$ satisfies $d\le\sqrt h(M_1+M_2)d$
+since
+$|k|\int_0^h e^{-s|k|^2}ds\le\sqrt h$.
+Short successive pieces give equality.
 
-**The missing term.** [Germano, (21) and (24)](https://www.ams.jhu.edu/~eyink/Turbulence/classics/Germano92.pdf#page=4)
-writes the stress of a filtered velocity as the difference
-between the filtered product and the product of the filtered
-velocities. In §1.29.12 the subgroup gives the Reynolds rules
-for averaging. The stress reduces to $P(Z\otimes Z)$.
-Section 1.29.13 tests what remains if we choose the rows to keep
-by some other rule.
+**The missing term.** In [(21) and (24)](https://www.ams.jhu.edu/~eyink/Turbulence/classics/Germano92.pdf#page=4)
+Germano uses the stress $P(U\otimes U)-PU\otimes PU$ for filters
+that need not obey the Reynolds rules. In §1.29.12 put
+$V=PU$ and $Z=U-V$. The subgroup keeps $V\otimes V$
+and drops both mixed products, leaving $P(Z\otimes Z)$.
+Section 1.29.13 needs only vanishing mixed **transports**
+at retained outputs. On one line transversality suffices.
 
-**Both children.** The two alternatives in (45) count the
-Horton–Strahler number of a binary tree. See
-[Hackl, Heuberger and Prodinger, p. 4](https://arxiv.org/pdf/1602.06200#page=4).
-Start a leaf at zero. Keep the larger of two different
-numbers and add one if they agree. The tree tells us where
-to branch. The additional heat integral asks how much
-eligible work the motion supplies.
+**Both children.** Equation (45) counts the Horton–Strahler
+number. See [Hackl, Heuberger and Prodinger, p. 4](https://arxiv.org/pdf/1602.06200v2#page=4).
+Start leaves at zero. Keep the larger number, adding
+one for a tie. The heat integral still has to measure
+the eligible work.
 
-For the logarithm in §1.32.9 compare the Fourier split in
-[Brézis and Gallouët, Lemma 2](https://sites.math.rutgers.edu/~brezis/PUBlications/84-journal.pdf#page=1).
-Here the critical order is $3/2$ in three dimensions.
+**The logarithm.** For the Fourier split of §1.32.9 compare
+[Brézis and Gallouët, proof of Lemma 2 in two dimensions](https://sites.math.rutgers.edu/~brezis/PUBlications/84-journal.pdf#page=2).
+[Theorem 1 of Brézis and Wainger](https://sites.math.rutgers.edu/~brezis/PUBlications/87_journal.pdf#page=3)
+gives the static bound on $\mathbb R^3$. Take $0\le h\le x$
+of finite support, $A=\|h\|_{3/2}>0$ and $H=\|u\|_3$.
+Then $f(\xi)=\sum h_k\cos(k\cdot\xi)$ has $f(0)=W(h)$.
+Multiply by a fixed smooth compactly supported cutoff equal
+to one near zero. The product rule and interpolation bound
+its $H^{3/2}$ and $H^3$ norms by $CA$ and $CH$ since
+$h_0=0$. Divide by $CA$ and take $p=q=2$ with orders
+$3/2$ and $3$. This gives
+$$
+ W(h)\le C'A\big(1+\sqrt{\log(1+H/A)}\big).
+$$
+On the torus use [Biswas et al., proof of Proposition 25](https://arxiv.org/pdf/1310.3496v1#page=23)
+with $\sigma=-3/2+\delta$, $0<\delta\le1/2$. In their
+sum $\sum |k|^\sigma v_k$ set $v_k=|k|^{3/2-\delta}h_k$.
+This gives $W(h)$ exactly. Their $\ell^2$ norms of $v_k$
+and $|k|v_k$ are bounded by $A,H$. Keeping an absolute
+lattice constant gives $W(h)\le C A^{1-\delta}H^\delta/\sqrt\delta$.
+Take $\delta=1/(2+\log(H/A))$ to get the display.
 
-**The same divisor twice.** [Gressman, Sohinger and Staffilani,
-Lemmas 3.7 and 3.10](https://warwick.ac.uk/fac/sci/maths/people/staff/vedran_sohinger/3dtorusgrosspitaevskii.pdf#page=17)
-give the two estimates behind §§1.34.3–4. Count points on
-one plane using the primitive normal. Then sum the reciprocal
-primitive lengths over the original differences, multiples
-included. Our residue count uses $P\le r$ to absorb the
-linear term in the plane estimate.
+For $R\ge2$ use $1+H/A\le R^{3/2}(1+R^{-3/2}H/A)$
+and $\sqrt{\log(1+y)}\le1+y$. This recovers the split,
+then monotone convergence removes the truncation. We still
+have to choose $R$ and integrate using §1.30.5 and (48).
+
+**The same divisor twice.** For a primitive normal $n$ in
+§1.34.3, [McMullen's theorem](https://doi.org/10.1112/blms/16.3.275)
+equates the integer spacing $|n|$ on its line with the
+area of a lattice cell in the perpendicular plane.
+
+[Gressman, Sohinger and Staffilani, Lemmas 3.9–10](https://warwick.ac.uk/fac/sci/maths/people/staff/vedran_sohinger/3dtorusgrosspitaevskii.pdf#page=18)
+use this determinant and give a count of at most
+$C(r+r^2/|n|)$ on each parallel plane in our ball of radius
+$2r$. Here $|n|\le |p-p'|\le4P\le4r$ absorbs the first term.
+Our residue count gives the same bound with $|n|_\infty$.
+For fixed $p$ the distinct nonzero differences $p-p'$ have
+diameter at most $4P$. Their [Lemma 3.7](https://warwick.ac.uk/fac/sci/maths/people/staff/vedran_sohinger/3dtorusgrosspitaevskii.pdf#page=17)
+bounds the sum of $1/|n|$ by $CP^2$, counting the normal
+once for each difference, multiples included. This gives
+the off-diagonal row sum of §1.34.4.
 
 ### 4.5. At the last date
 
 **One test for many dates.** For the gliding hump in
-§§1.39.7–10 compare [Sokal's proof of uniform boundedness](https://arxiv.org/pdf/1005.1585#page=2).
-A small change answers a large functional. Arrange that
-all subsequent changes together cannot undo the answer.
-Here we choose the pairs of dates before settling their order
-and still require the final test to cancel against the trace.
+§§1.39.7–10 compare [Sokal's proof of uniform boundedness](https://arxiv.org/pdf/1005.1585v2#page=2).
+He recalls how Hahn and Banach used this method to prove
+the principle in 1922. A small change answers a large functional.
+Arrange that all subsequent changes together cannot undo the
+answer. Here we choose the pairs of dates before settling their
+order and still require the final test to cancel against the trace.
 
-**Runs.** Equation (116) is the discrete Wirtinger inequality of
-[Fan, Taussky and Todd, Theorem 9](https://doi.org/10.1007/BF01302991).
-Put zeros just beyond the two ends of a path. Expand the sum
-of the squares of consecutive differences. The continued
+**Runs.** [Theorem 9 of Fan, Taussky and Todd](https://doi.org/10.1007/BF01302991)
+gives both the discrete Wirtinger bound and its equality
+vectors. Put zeros just beyond the two ends of a path of
+$n$ vertices. Expand the sum of squared differences. Their
+constant $4\sin^2(\pi/(2n+2))$ gives the multiplier
+$\cos(\pi/(n+1))$ on the sum of squares. Apply this on
+each path, with $n\le h$, to get (116). The continued
 fraction in (115) supplies ratios of consecutive entries
-of the sine vector giving equality.
+of the sine vector for $n=h$.
 
-**The jump.** For the weak trace and the flux on a fixed
-final interval compare [Cheskidov and Luo, Lemma 2.6](https://arxiv.org/pdf/1910.04204#page=6)
-and their [equation (3.7) and Lemma 4.3](https://arxiv.org/pdf/1910.04204#page=9).
-Their change of energy is $-D/2$ in our units. They keep a
-possible error in the work of the force. In (127) the force
-term passes to the limit by domination for arbitrary finite
-sets increasing to the lattice. See [Which time weights can
-we use?](https://github.com/Protonk/a-pulso/blob/main/docs/transfer-conventions.md#which-time-weights-can-we-use)
-for a qualification about the mode of convergence.
+**The jump.** In [Lemma 2.6](https://arxiv.org/pdf/1910.04204v2#page=7)
+Cheskidov and Luo obtain weak traces at both ends. In their [equation (3.7)](https://arxiv.org/pdf/1910.04204v2#page=9)
+the jump is $-D/2$ in our units. They subtract the limiting
+half-energy from the half-energy of the trace. The result
+is the limit of a sum on a fixed final interval, a nonlinear
+flux plus a possible error in the work of the force.
+
+In [their solution class](https://arxiv.org/pdf/1910.04204v2#page=6),
+[Lemma 4.3](https://arxiv.org/pdf/1910.04204v2#page=10)
+rules out this error for $f\in L^p_t H^{-2+2/p}$, $1\le p\le2$.
+They use dyadic filters and assume smooth velocity and
+force in the interior. Our force meets the $L^1_t L^2_x$
+bound at $p=1$ without that smoothness assumption (§1.39.1).
+In (127) domination works for all finite sets ordered by
+inclusion. This lets us sum the **absolute values** of
+the integrated row transfers in §1.41.3. See
+[Which time weights can we use?](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/transfer-conventions.md#which-time-weights-can-we-use)
+for a limitation.
 
 **A score on each half.** Compare [Brezis and Lieb, Theorem 1,
 Remark (ii)](https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf#page=3)
 at exponent one. The list $W(r,t)$ tends row by row to
-$W(r,T)$. Subtracting that limit leaves $d(t)$.
-Their splitting of the sum of absolute values recovers (147)
-once we know $V(t)\to D$. Keeping the two signs in (146)
-also lets us compare the scores at the scale of (151).
+$W(r,T)$. Subtracting this limit leaves $d(t)$ with
+$\|d(t)\|_{\ell^1}=V(t)$. Their splitting gives
+$$
+ \|W(r,t)\|_{\ell^1}=\|W(r,T)\|_{\ell^1}+V(t)+o(1).
+$$
+Indeed $|W_p(r,t)|-|d_p(t)|$ is bounded in absolute value
+by the summable $|W_p(r,T)|$. Use $2[z]_+=|z|+z$.
+The signed terms cancel in $2\Delta_r(t)$, leaving
+$2V(t)+o(1)$. This proves (147) once we know $V(t)\to D$.
 
-**The rate of the slope.** Square the gradient norm in
-[Leray, Section 21, after (3.19)](https://warwick.ac.uk/fac/sci/maths/people/staff/james_robinson/lf/leray.pdf#page=70)
-to see the exponent of (152). Leray treats the unforced
-problem in space. Here we hold a cube still and compare
+What exactly did the $o(1)$ discard? Let $\Omega$ be the
+sum of the two overlaps subtracted in (146). At each row,
+$|a|+|b|-|a-b|$ counts twice the smaller length for like
+signs and zero for opposite signs. Put $a=d_p(r)$,
+$b=d_p(t)$. The error in the displayed splitting is exactly
+$-2\Omega$. Thus $\Delta_r(t)=V(t)-\Omega$.
+Since $V(t)=D+2A(t)$, the estimate needed in §1.42.8 is
+$$
+ \Delta_r(t)-(V(t)+D)/2=A(t)-\Omega=O_r(T-t).
+$$
+This is the change from $T$ back to $t$ in the sum of the
+old losses $[-W_p(r,\cdot)]_+$. Section 1.42.5 bounds it.
+Even exact splitting would give no such rate. Try just
+two numbers with $d(r)=0$ and $d(t)=(T-t)^{1/4}(1,-1)$
+near $T$. Then $\Omega=D=0$ and $A(t)=(T-t)^{1/4}$.
+The losses fail the Lipschitz test.
+
+**The rate of the slope.** In [Section 21, after (3.19)](https://warwick.ac.uk/fac/sci/maths/people/staff/james_robinson/lf/leray.pdf#page=70),
+Leray bounds the gradient norm from below by a constant times
+$(T-t)^{-1/4}$ on approach to an irregularity. Squaring
+gives the exponent of (152). Leray treats the unforced
+problem in space. Here we freeze a Fourier cube and compare
 twice to allow for the force on the torus.
 
 ### 4.6. Freeboard and the games
 
-**The two layers.** The exchange of mass in §2.8 follows
+**The two layers.** For the fixed layer fractions in §2.8 see
 [Audusse, Bristeau, Perthame and Sainte-Marie,
-(2.27)–(2.29)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=6).
-At the end of each directional sweep the thicker layer sends
-its surplus to the thinner one at the velocity of the donor.
-This restores the two equal thicknesses. At a face the normal
-flux uses [Rusanov dissipation](https://www.sciencedirect.com/science/article/abs/pii/0041555362900629).
+(2.27)–(2.30)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=6)
+with $l=1/2$. Which velocity travels with the mass?
+By [(2.11)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=4),
+$G_{\alpha+1/2}>0$ adds mass to layer $\alpha$ from
+layer $\alpha+1$. In this case [equation (2.23)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=5)
+prints $u_\alpha$, the receiver's velocity.
+[Equation (5.108) and the display after (5.110)](https://numdam.org/item/10.1051/m2an/2010036.pdf#page=23)
+use the same sign for the discrete mass transfer. The display
+refers back to (2.23) but selects $u^n_{\alpha+1,i}$ for
+positive transfer, the donor's velocity. For negative transfer
+the prescriptions still select receiver and donor respectively.
+At zero the exchanged momentum vanishes either way.
+
+Freeboard uses the donor at a different stage. We take the
+velocity of the thicker layer **after** each directional
+sweep and send its surplus at that velocity to restore
+equal thicknesses. At a face the normal flux uses
+[Rusanov-type dissipation](https://doi.org/10.1016/0041-5553(62)90062-9).
 Each layer carries its tangential velocity from the upwind side.
 
 We follow the ANUGA team's distinction between
 [reflection at a wall](https://anuga.readthedocs.io/en/latest/setup_anuga_script/boundaries.html)
 and [flow over a weir](https://anuga.readthedocs.io/en/develop/setup_anuga_script/riverwalls.html).
-The pool assumes a free outfall. Water on the deck cannot
-reduce the discharge. We use the periodic solution in §2.3
+ANUGA accounts for submergence. The pool assumes a free
+outfall. Water on the deck cannot reduce the discharge.
+We use the periodic solution in §2.3
 for the isolated mixing step. Stability of the whole pool
 does not follow from that solution or from the estimates
 for the other numerical schemes.
@@ -21586,20 +21776,30 @@ for the other numerical schemes.
 **Questions that changed a calculation.** The common age
 in §1.31.4 comes from [*One Bit Is All You Need, And You
 Ain't Got It*, Step 5](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md#5-what-date-have-we-found).
-A discussion with Opus 5.6 suggested testing growth of the
-squared half-derivative norm in §1.32.10.
-[*The Master's Tools*, “Which dollar?”](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d1-which-dollar)
-suggested keeping two counts at the same payment in §1.33.3.
+A [discussion with Opus 5.6](https://github.com/Protonk/a-pulso/blob/b03b01ce3f118f47283dd5b4494c51d6e696e8d4/docs/who-supplies-both.md#the-two-questions-put-to-opus)
+suggested testing growth of the squared half-derivative norm
+in §1.32.10. In [*the master's tools?*, “Which dollar?”](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d1-which-dollar)
+Adam credits Fable with two head counts at the last payment.
+Count those seated as the proprietor pays, then those still
+seated after one gets up. At any earlier payment both counts
+are too high by exactly the same amount. That suggested the
+subtraction in §1.33.3. We keep the second calculation going
+even at keys where the first one has stopped.
 
 What can we pay for just once when each summand gets
 its own choice? The common terminals and the change of
 summation order after (6.1) in [OpenAI, *Paths, trees and
-grids separate Valiant's hierarchy*](https://mathcommunity.github.io/oai-math-revised/papers/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf#page=15)
-suggested that question in §§1.33.13–15. No tensor theorem
-enters the estimate.
+grids separate Valiant's hierarchy*](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L185-L222)
+(24 November 2026) suggested that question in §§1.33.13–15.
+No tensor theorem enters the estimate.
 
-The seven hearts and the calculation of the gain at a
-common date in §§1.42.1–4 came from the research note
-*The Fourteenth Card*, supplied by a web agent. For the two
-scores of an ace see [500 Rummy](https://www.pagat.com/rummy/500rum.html).
-We added the walk of the second hole in §1.42.2.
+**One ace, two places.** For the two scores and the ban on
+K–A–2 see [Pagat's 500 Rummy](https://www.pagat.com/rummy/500rum.html).
+Our puzzle leaves out the jokers and requires complete runs.
+A web agent supplied the note *The fourteenth card*.
+It gave the seven hearts, the fourteen places and the proof
+of (147) for one common split with a fixed start. It also
+showed how to repeat the split for $D>0$ and asked how long
+the old losses can overlap the new ones. Adam suggested
+following the hole. We walk a second vacancy in §1.42.2
+and take up the question about the rate in §§1.42.5–8.
