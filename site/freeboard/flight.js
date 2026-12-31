@@ -38,7 +38,24 @@ export function release({ time, side, along, volume, normal, tangent }) {
   ) {
     throw new RangeError('Unresolved travel time, position or momentum');
   }
-  return Object.freeze({ time, side, along, volume, normal, tangent, exit, lip, airborne, arrival });
+  // As in the player, the ramp is continued straight. Mark the first
+  // departure from the source face instead of claiming a corner law.
+  const length = isEndWall(side) ? W : L;
+  const edge = tangent < 0 ? -along / tangent : tangent > 0 ? (length - along) / tangent : Infinity;
+  const leavesFace = edge < lip ? time + edge : null;
+  return Object.freeze({
+    time,
+    side,
+    along,
+    volume,
+    normal,
+    tangent,
+    exit,
+    lip,
+    airborne,
+    arrival,
+    leavesFace,
+  });
 }
 
 // Horizontal momentum per unit density. From arrival onwards the return
@@ -52,7 +69,8 @@ export function flightAt(packet, time) {
   }
   const { side, along, volume, normal, tangent, exit, lip, airborne, arrival } = packet;
   function read(stage, date, z, { x, y, vx, vy }) {
-    return { stage, time: date, x, y, z, volume, px: volume * vx, py: volume * vy };
+    const extrapolated = packet.leavesFace !== null && date > packet.leavesFace;
+    return { stage, time: date, x, y, z, volume, px: volume * vx, py: volume * vy, extrapolated };
   }
   if (time >= arrival) {
     return read('delivered', arrival, 0, impact(side, along, tangent, exit, lip));

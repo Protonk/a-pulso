@@ -47,6 +47,9 @@ left, with distance measured from the low-coordinate end. A reading
 before release is `null`. From landing onward the reading is the
 receipt at impact. The inventory includes the horizontal impulse of
 the coping. It stops accounting for momentum at delivery to the deck.
+If the parcel reaches the end of its wall before it takes flight,
+`leavesFace` gives that date and later readings flag `extrapolated`.
+The ramp law continues straight through a corner in this model.
 [Replay the checks](flight.mjs).
 
 ## Putting it down
