@@ -10,6 +10,7 @@ import Water.Reading
 import Water.Spill
 import Water.Station
 import Water.Stress
+import Water.StripDepth
 import Water.Surface
 import Water.Sweep
 import Water.Touch
