@@ -22045,7 +22045,7 @@ At **one** unforced date suppose the support is finite,
 all nonlinear outputs vanish and a pair is active.
 Apply Theorem 1.4 to the frozen Euler field. Part (ii)(b)
 gives the family of §1.28.11 after the other cases are
-excluded in the note *An empty row after a cancellation*.
+excluded in [An empty row after a cancellation](https://github.com/Protonk/a-pulso/blob/a65d567a549cc91e83c4b85232554a6ae52c6a2e/docs/finite-silence.md).
 At launch the empty $k=dp+q$ of §1.28.10 has
 $u''_k=(d-1)|p-q|^2X\ne0$ for the term transported by $p$.
 By §1.28.14 this date cannot be interior. Thus at a
@@ -22289,7 +22289,7 @@ The third pointed out the recurrence in §1.42.11 and
 the existence of an absolute threshold in §1.42.17.
 We carried the original allowance $c/1000$ through
 the argument to obtain the printed value. This reader
-also proposed a moving annulus.
+also proposed [a moving annulus](https://github.com/Protonk/a-pulso/blob/a65d567a549cc91e83c4b85232554a6ae52c6a2e/docs/annulus.md).
 It meets the work balance and convolution size bound
 with $D=0$ and fails the rate in (156). Its row inputs
 cannot be the projected products of its velocity.
