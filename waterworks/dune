@@ -1,6 +1,6 @@
 (library
  (name waterworks)
- (modules instrument trial)
+ (modules instrument trial bottle)
  (libraries unix))
 
 (test
@@ -19,3 +19,19 @@
  (name excursion)
  (modules excursion)
  (libraries waterworks unix))
+
+(executable
+ (name contrast)
+ (modules contrast)
+ (libraries waterworks))
+
+(test
+ (name bottle_test)
+ (modules bottle_test)
+ (deps (universe))
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (deps (universe))
+ (action (run %{exe:contrast.exe})))

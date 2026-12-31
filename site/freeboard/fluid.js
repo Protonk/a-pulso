@@ -277,7 +277,7 @@ export class Hand {
 
 // Each sweep uses coordinates along and across a row. The normal and
 // tangential momenta have matching half-differences between the layers.
-function sweep(from, to, alongX, ratio, normalStress) {
+function sweep(from, to, alongX, ratio, normalStress, record) {
   const lineLength = alongX ? NX : NY, lines = alongX ? NY : NX;
   const stride = alongX ? 1 : NX, lineStride = alongX ? NX : 1;
   const normal = alongX ? from.mx : from.my;
@@ -342,6 +342,13 @@ function sweep(from, to, alongX, ratio, normalStress) {
       const excess = transport(0, ratio, prevContrast, contrast);
       if (!(depth > abs(excess))) {
         throw new Error('Invalid layer depth');
+      }
+      if (record) {
+        record.h[k] = h;
+        record.depth[k] = depth;
+        record.mass[k] = mass;
+        record.contrast[k] = contrast;
+        record.excess[k] = excess;
       }
       if (from.extra) {
         const extraFlux = mass * from.extra[mass > 0 ? k : next];
@@ -443,6 +450,7 @@ export class Pool {
   }
   step(observer) {
     const alongX = this.tick % 2 === 1;
+    const sweeps = observer?.sweeps;
     this.hand.apply(this, this.time + this.tickSeconds);
     observer?.afterHand?.(this);
     this.flux = 0;
@@ -456,7 +464,7 @@ export class Pool {
       // The first sweep can accelerate the second. Its scratch output
       // can safely be discarded before committing either flux or spill.
       for (;;) {
-        sweep(this, this.stage, alongX, dt / DX, this.constructor.normalStress);
+        sweep(this, this.stage, alongX, dt / DX, this.constructor.normalStress, sweeps?.first);
         across = maxSpeed(this.stage, !alongX);
         if (dt * across <= 0.76 * DX) {
           break;
@@ -466,9 +474,10 @@ export class Pool {
       this.dt = dt;
       this.speed = max(speed, across);
       this.cfl = max(this.cfl, dt / DX * this.speed);
-      sweep(this.stage, this, !alongX, dt / DX, this.constructor.normalStress);
-      // Only accepted pairs of sweeps reach the recorder. A rejected
-      // trial changes the scratch array alone and earns no clock time.
+      sweep(this.stage, this, !alongX, dt / DX, this.constructor.normalStress, sweeps?.second);
+      // Retries overwrite the first sweep's scratch record. Only the
+      // accepted pair reaches the observer, before either corner send.
+      sweeps?.accepted(alongX, dt);
       observer?.afterTransport?.(this, dt);
       this.overtop(dt);
       observer?.afterSpill?.(this, dt);

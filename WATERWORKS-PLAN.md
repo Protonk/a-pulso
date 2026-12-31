@@ -5,10 +5,11 @@ gesture a player can feel. Waterworks begins with an experiment someone
 else can repeat. Give them the water at a particular instant. What else
 must they keep to answer the question?
 
-Three tanks share Freeboard's two-layer model. [Run the first
-Excursion experiment](waterworks/) to save a release, search by ear
-and test the crossing against a real outlet. Impulse, Motion and
-the bottle remain plans. The [experiment notebook](FREEBOARD-PLAN.md)
+Three tanks share Freeboard's two-layer model. [Run Excursion](waterworks/)
+to save a release, search by ear and test the crossing against a real
+outlet. [Follow a drop](waterworks/README.md#follow-a-drop) through
+the two layers to the rim. Impulse and Motion remain plans.
+The [experiment notebook](FREEBOARD-PLAN.md)
 records preparations, measurements and proposed calculations.
 
 | Tank | What does the experimenter keep? | Where to work |
@@ -132,15 +133,17 @@ Trace those three sends [back to release](FREEBOARD-PLAN.md#which-water-supplied
 Predict the recovered dye, then replay twice. Each time put 1 mg
 in a disk of radius 1 cm centred on an upper cell. Try the last hand
 cell (182, 86), then the wall cell (191, 65), counting from zero.
-The proposed donor calculation gives zero, then about 0.235 micrograms.
+The [checked experiment](waterworks/contrast.ml) gives zero, then 0.234655 micrograms.
 The six ticks contain eight accepted pairs of sweeps. Water can
 cross at most eight columns. The hand cell is nine away.
 
 Weight the source fractions by the original layer volumes. Their sum
 must give the spill. Forward and backward checks use the same transfers,
 so agreement tests the accounting. Use the [exact translation and mixing
-checks](FREEBOARD-PLAN.md#what-would-persuade-us) and refine the grid
-before interpreting how much dye the model spreads.
+checks](FREEBOARD-PLAN.md#what-would-persuade-us) to measure numerical
+spreading. The [grid comparison](FREEBOARD-PLAN.md#does-the-same-drop-reach-the-cup)
+leaves the amount recovered unresolved. Even at a common release
+rate, a finer grid can send more water and less dye.
 
 ### Who filled the cup and which push mattered?
 
@@ -154,8 +157,10 @@ The second row supplies no water to that cup. Removing its push
 saves all 30.688 mL. Removing the first row's push spills another
 111.39 mL. Now predict what removing both does. The cup stays dry.
 Shares of a fixed spill must add up. Here the effects of the edits
-do not. This is a constructed example. Can we find the same separation
-with ordinary gestures further apart?
+do not. Try [two ordinary strokes](FREEBOARD-PLAN.md#two-strokes-at-the-ordinary-rim)
+on separate paths. At 120 Hz both are needed to fill the cup.
+Mark the water at the start of the first stroke and none of that
+mark arrives in time.
 
 ### Can a drop release clear water?
 
@@ -167,9 +172,9 @@ and act on the reading.
 
 In a pool at rest, let dye at lane 85 open the rim on the next tick.
 Catch water five lanes away. The open setting sends 30.760 mL
-into the cup. Expect no trigger dye there. Check the source with
-a second colour invisible to the gate. At 1 mg/L in the upper
-water at the cup, expect 0.030760 mg back.
+into the cup, with zero trigger dye. Check the source with a second
+colour by replaying the recorded openings. At 1 mg/L in the upper
+water at the cup, the experiment recovers 0.030760 mg.
 
 Now remove the trigger dose. Stop at the first gate decision.
 A recording still opens the rim. A gate looking for this colour
@@ -236,11 +241,13 @@ point and leave its final total unknown.
 
 ## What to build first
 
-1. **Excursion.** The [first experiment](waterworks/) reproduces the
-   [two bells](FREEBOARD-PLAN.md#what-did-the-instrument-settle) from
-   a saved release. Next try the [interior curtain](FREEBOARD-PLAN.md#can-you-ring-the-inside-while-the-outside-stays-silent)
-   and trace the first spill. Balance the dye inventory through a
-   corner. Run the two rows and the remote gate with and without dye.
+1. **Excursion.** [Two experiments](waterworks/) reproduce the
+   [two bells](FREEBOARD-PLAN.md#what-did-the-instrument-settle),
+   [interior curtain](FREEBOARD-PLAN.md#can-you-ring-the-inside-while-the-outside-stays-silent),
+   first spill and remote gate. The tests cover the corner, the two
+   rows and the two strokes. Keep the tested releases, dates, doses and
+   exits as comparisons for a later solver port. For now run the same
+   JavaScript water in the browser and the local worker.
 2. **Impulse.** Reproduce the tick 84 edit in the film. Verify all
    eight runs in the four corners against playback from the start,
    including a backward seek. Check the sign change. Try a film

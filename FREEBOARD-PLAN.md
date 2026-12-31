@@ -10,9 +10,9 @@ In **Waterworks** we start with an experiment. What can we change?
 What may the observer learn? Which two histories would make the
 instrument give the same reading when the answers differ?
 
-[Run the first Excursion experiment](waterworks/) outside ordinary
-play. Keep the ordinary pool as a control. The readings below are
-from local trials.
+[Run Excursion](waterworks/) and [follow a drop](waterworks/README.md#follow-a-drop)
+outside ordinary play. Keep the ordinary pool as a control. The readings
+below are from local trials.
 
 | Tank | What stays fixed? | How do we use it? |
 | --- | --- | --- |
@@ -199,9 +199,38 @@ cell where the hand stopped, column 182, row 86. Repeat at (191, 65).
 The [donor rule](#what-moves-the-dye) predicts zero and 0.234655
 micrograms recovered. The six ticks contain eight accepted sweep
 pairs. Each moves dye at most one column. The first dose is nine
-columns away. Forward and backward calculations agree on these
-transfers. This checks the accounting. Repeat at 1.620 m and
-on finer grids to see how the inferred sources change.
+columns away. [Forward and backward calculations](waterworks/contrast.ml)
+agree on these transfers. This checks the accounting.
+
+#### Does the same drop reach the cup?
+
+Run `node waterworks/refine.js 1`, then repeat with `3` and `5`
+using Node 24. [This check](waterworks/refine.js) changes the grid
+in memory. Prepare the gesture and hoop again on each grid, keeping
+their clock at 120 Hz and allowing the water to subdivide each tick.
+At 0.60 s detach both, keep the first sweep along the short side and
+vary the release clock. Use the 1.460 m rim throughout. Fix the
+1 mg upper disk at the original wall cell centre with a 1 cm radius.
+Collect the same physical span of wall, three original cells wide.
+
+| Grid | Release Hz | Water by 0.650 s (mL) | Dye by 0.650 s (µg) | Water by 0.700 s (mL) | Dye by 0.700 s (µg) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 192 × 96 | 120 | 0.807149 | 0.234655 | 8.074340 | 1.486743 |
+| 192 × 96 | 240 | 0 | 0 | 0.904494 | 0.107830 |
+| 192 × 96 | 1200 | 0 | 0 | 0 | 0 |
+| 576 × 288 | 360 | 20.868955 | 1.196033 | 85.951841 | 6.874611 |
+| 576 × 288 | 720 | 15.966496 | 0.886950 | 68.956770 | 5.387468 |
+| 576 × 288 | 1200 | 14.223082 | 0.779414 | 62.962497 | 4.877731 |
+| 960 × 480 | 600 | 28.176325 | 0.537107 | 113.314536 | 3.821158 |
+| 960 × 480 | 1200 | 24.056382 | 0.445194 | 99.002944 | 3.235570 |
+
+At 1200 Hz the finest grid sends **more water and less dye** than
+the middle grid by both deadlines. The coarsest misses the cup.
+Changing the grid changes the preparation, flow, discharge and
+numerical mixing together. The recovered mass remains unresolved.
+Use the [uniform sweep](#what-would-persuade-us) to isolate spreading.
+
+#### Two rows with prescribed pushes
 
 **Which push would you leave out?** Start with `new Pool(1.09)`
 at 120 Hz. Set `my` to 0.5 across the far row (row 0). Give row 0
@@ -222,14 +251,41 @@ of water from row 0 enough to cause the spill. Removing the other
 push loses an extra 111.39 mL. The two savings do not add.
 This tests prescribed impulses on adjacent rows in one sweep pair.
 
-**Can a drop release clear water?** Start at rest at 1.12 m.
+#### Two strokes at the ordinary rim
+
+We searched for [two strokes](waterworks/gestures_test.js) that fill
+one cup together and leave it dry separately. Start at rest with
+the 1.460 m rim and no hoop. At $x=5$ m move the first hand from
+$y=2.25$ to $1.05$ m over 0–0.15 s and the second from $0.85$ to
+$0.08$ m over 0.15–0.25 s. The paths come within 20 cm. Their force
+footprints can overlap. Mark a 6 cm radius upper disk with 1 mg
+at time zero, first at the starting point and separately beside the
+rim at $(5,0.08)$. Collect far lanes 93–98 through one third of a second.
+
+| Hz | Both strokes (mL) | Either alone (mL) | First mark (mg) | Rim mark (mg) |
+| ---: | ---: | ---: | ---: | ---: |
+| 120 | 87.319 | 0 | 0 | 0.00303501 |
+| 240 | 67.144 | 0 | 4.29 × 10⁻³¹ | 0.00233681 |
+| 480 | 56.145 | 0 | 1.84 × 10⁻²⁸ | 0.00195864 |
+
+At 120 Hz the nearest marked row is 42. In 40 accepted pairs that
+water cannot reach row 0. The faster clocks permit a tiny tail.
+This statement covers only the marked disk. Replay all the recorded
+pushes in order and the five fields and escaped volume agree exactly.
+Remove the first stroke while replaying the second's original pushes
+and the cup stays dry at all three rates. Letting the second hand
+respond to the changed water also leaves it dry.
+
+#### Can a drop release clear water?
+
+Start at rest at 1.12 m.
 Mark the upper water at far lane 85. Seal the first tick. If that
 lane reads positive dye, set the whole rim to 1.00 m for tick two.
 Otherwise keep it sealed.
 Collect only lane 90. At 120 Hz the open setting sent 30.760 mL
-there. The rule predicts zero trigger dye in the cup. A second
-colour invisible to the gate at 1 mg/L in the upper half of lane 90
-should return 0.030760 mg. Withhold the first drop. A live gate
+there, with zero trigger dye in the cup. Mark the upper half of
+lane 90 at 1 mg/L on the recorded openings and recover 0.030760 mg.
+Withhold the first drop. A live gate
 stays closed. Replaying its recorded setting still fills the cup.
 
 **Try to fool the dye bell.** Start at rest at 1.12 m with a 1.00 m
@@ -264,7 +320,11 @@ signs on the same face in the same accepted sweep.
 For a one-tick check use `const p = new Pool(); p.sy.fill(0.192);`
 and span columns 84 through 107 at $y=2.5$ m. On the first sweep
 one litre crosses each way in opposing layers. Set the curtain
-to half a litre. The net volume is zero and the rim stays dry.
+to half a litre. Both [bells](waterworks/trial.mli) ring. The net
+volume is zero and the rim stays dry. Centre a 1 mg disk of radius
+1 cm on the line in column 96. Half starts on each side. In the
+upper layer 13.714286 µg crosses toward increasing $y$. Try the lower
+layer alone and the same amount crosses the other way.
 
 ### What should count as a blowup warning?
 
@@ -550,6 +610,10 @@ with the same dye dose.
 
 ## A bottle of contrast dye
 
+The [first bottle](waterworks/README.md#follow-a-drop) follows a dose
+in the bare pool up to its exit. The film controls and the journey
+after the rim remain to be built.
+
 In every tank try a drop above two opposing currents. The upper half
 can carry dye to the right while the lower half carries it to the
 left. The net flow can be zero.
@@ -639,7 +703,10 @@ Velocity damping alone moves no dye.
   $\sum_i v_i(c_i-c)^2$ from that sum. Report losses separately for
   sweeps and vertical exchange. Test the sweep alone in a uniform
   periodic current. Compare a smooth patch's centre, width and
-  contrast with an exact shift.
+  contrast with an exact shift. In the [compact patch test](waterworks/dye_test.js)
+  the two ends stay clear, so one sweep agrees with a periodic row.
+  The centre moves exactly a quarter cell. The variance grows by
+  $3/16$ cell² where exact translation would leave it unchanged.
   Repeat the hard and quiet trials with fixed physical footprints on
   finer grids and clocks. Report how much the recovered mass changes.
   Mark a difference between branches as unresolved if refinement
@@ -691,8 +758,8 @@ coefficient to $7/128$ even though the mass budget still closes.
 ## One model, three tanks
 
 Use **native OCaml** for the Excursion and Motion experiments.
-The [first library](waterworks/) exposes [preparations and releases](waterworks/trial.mli)
-and [instruments and finite checks](waterworks/instrument.mli).
+The [first library](waterworks/) exposes [preparations and releases](waterworks/trial.mli),
+[instruments and finite checks](waterworks/instrument.mli) and [the bottle](waterworks/bottle.mli).
 The command line experiment is one client. Keep the Impulse film in
 JavaScript and let it run independently of the native tools.
 
@@ -971,9 +1038,10 @@ In general, reaching the forced horizon leaves the global future open.
 ## What to build first
 
 1. **Excursion.** [Tick 72, the two bells and the first sends](waterworks/excursion.ml)
-   now run from a saved preparation. Check the counterflow curtain
-   next. Close the dye budget at a corner. Predict
-   a selected spill's dye mass from earlier doses and check it forward.
+   run from a saved preparation. [Contrast](waterworks/contrast.ml)
+   checks the curtain, predicts the first spill's dye mass and
+   replays the gate. Try the [two strokes](#two-strokes-at-the-ordinary-rim)
+   on finer grids, keeping the same physical cup and disks.
 2. **Impulse.** Put the tick 84 edit in a playable film. Test seeking,
    removal and restoration in all four corners against sequential replay.
    Include the early reversal and a dose on either side of the edit.

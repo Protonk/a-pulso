@@ -6,7 +6,7 @@ middle of a gesture. Lift the hand and remove the hoop. A bell can hear
 the water at the wall. Give the experiment only yes or no answers and
 see how closely it can find the dividing height.
 
-This is the first [Excursion experiment](../WATERWORKS-PLAN.md#which-water-gets-out-first).
+The second experiment asks [which water went over](#follow-a-drop).
 OCaml asks the questions. A local Deno process runs the
 [ordinary Freeboard solver](../site/freeboard/fluid.js). No browser,
 third-party OCaml library or second checkout is needed.
@@ -66,8 +66,8 @@ sampled model on a 192 × 96 grid.
 
 ## Ask a different question
 
-Use the wrapped Dune library `waterworks` in this project. The two public
-interfaces are [Trial](trial.mli) and [Instrument](instrument.mli).
+Use the wrapped Dune library `waterworks` in this project. Start with
+[Trial](trial.mli) and [Instrument](instrument.mli).
 This function asks if the three right-wall lanes can hear the wave
 by 0.65 s, then measures the loss over the whole rim through 1.50 s.
 
@@ -105,6 +105,81 @@ let listen () =
   sums the sends during the requested interval in cubic metres.
   `Trial.escaped` includes earlier losses.
 
+## Follow a drop
+
+From the repository root run
+
+```sh
+dune exec --root waterworks ./contrast.exe
+```
+
+The [experiment](contrast.ml) makes three predictions and checks them
+against the water and dye actually collected.
+
+* **Can the water move both ways at once?** Hang a curtain at $y=2.5$ m
+  across columns 84–107. One litre crosses each way on the same sweep.
+  Both half-litre bells ring. Net flow is zero. A 1 mg drop straddling
+  the curtain sends 13.714286 µg across in the direction of its layer.
+* **Did the first spill come from where the hand stopped?** From tick
+  72 to 78, trace the three opening sends back to the release. A 1 mg
+  drop at the hand contributes zero. The same dose beside the wall
+  contributes 0.234655 µg. Repeat both forwards. The [refinement
+  trials](../FREEBOARD-PLAN.md#does-the-same-drop-reach-the-cup) show how
+  strongly the amounts depend on the grid and clock.
+* **Can a drop release clear water?** A sensor at lane 85 opens the
+  rim. Lane 90 sends 30.760048 mL, containing zero trigger dye.
+  Withhold the dose and compare the live gate with the recording.
+  On the recorded openings mark the water at lane 90 instead.
+
+Here is the wall dose with a [bottle](bottle.mli) and a collection
+window. The report holds the plan and readings for the reached prefix.
+The selected fractions concern the water at launch.
+
+```ocaml
+open Waterworks
+
+let wall_drop water =
+  let dx = 10. /. 192. in
+  let open Bottle in
+  let disk = { x = 191.5 *. dx; y = 65.5 *. dx; radius = 0.01; layer = Upper } in
+  let doses = [Drop { disk; tick = 72; mg = 1. }] in
+  let trace = { faces = [256; 257; 258]; after = 0.60; until = 0.65 } in
+  let bottle = plan ~doses ~trace () in
+  let job = Trial.release ~bottle ~until:78 (Trial.Rim 1.46) in
+  match Trial.batch water [job] with
+  | [{ dye = Some result; _ }] -> result
+  | _ -> failwith "Missing bottle report"
+```
+
+* A disk is uniform in area. Each receiving cell mixes its share
+  through the selected half-column. The part outside stays in the
+  bottle. A `Pour` gives mg/s over absolute seconds. Each tick takes
+  its overlap once at the start, even when the solver subdivides it.
+* The [tracer](dye.js) uses the solver's **accepted** transfers in
+  each layer. It includes the exchange that restores equal depths,
+  both exits of a corner and a single refill. It has no explicit
+  diffusion. The report measures the loss of $\sum V c^2$ in mg²/L
+  during horizontal mixing, layer exchange and refill. We stop at the rim.
+* `Trial.masses` returns the final mg in row order, upper grid then
+  lower. `readings.(i).recovered` gives mg in the order of
+  `trace.steps.(i).sends`. A curtain's line is the first column or row
+  on the positive side of the chosen axis. Lanes run from `start`
+  inclusive to `stop` exclusive. `Trial.curtain_bell` sums one layer
+  and direction in litres over the listening window.
+* A live gate reads the upper mg/L just before discharge. A reading
+  strictly above its threshold selects the open height for the **next
+  accepted test**. Otherwise the release boundary applies. Use
+  `~settings:(Bottle.settings result)` to repeat its actual settings,
+  holding each from its date until the next change. Water arriving at
+  the rim determines the new discharge.
+* `~trace` requests [source fractions](source.js) for the given
+  faces and dates in (after, until]. An incomplete window yields
+  `None`. We replay water forwards in blocks of up to eight ticks
+  and apply the transfers backwards to weights. The entry at
+  `65 * 192 + 191` predicts the share of a launch dose in that
+  upper cell. For a later dose start from the cut at its date.
+  New gate decisions or pushes call for a fresh calculation.
+
 ## Check a release
 
 From the repository root run
@@ -124,6 +199,12 @@ restore the correct next sweep and require byte-identical final water.
 They also try a rim at the exact sealed peak and at the next lower
 representable height.
 
+The [bottle tests](bottle_test.ml) save a pending gate decision and
+resume a pour. The [two-stroke experiment](gestures_test.js) removes
+a gesture while keeping either the second path or its recorded pushes.
+Run the optional [grid comparison](refine.js) under Node 24 from the root
+with `for scale in 1 3 5; do node waterworks/refine.js "$scale"; done`.
+
 To bring your own ordinary pool from a Deno program, call
 [`capture(pool)`](pool.js) **between ticks**. For a file that OCaml
 can load, write the result of `await releaseBytes(pool)` from
@@ -132,13 +213,25 @@ directory and the Freeboard sources. The original pool can keep playing.
 This copy supports detached water only. The new boundary is an explicit
 input to each trial.
 
-A snapshot takes 737,376 bytes. Its 96-byte header gives the format,
+A water snapshot takes 737,376 bytes. Its 96-byte header gives the format,
 a digest of the solver and adapter sources, the grid, tick, rate,
 next sweep and cumulative volume out. Five little-endian binary64
 fields follow in row order. The worker checks the revision before
-replay. Run it from the same sources or prepare fresh water. A program
+replay. Prepare fresh water for snapshots from before the bottle was
+added, including revision `955869b`. A program
 running elsewhere can set `WATERWORKS_WORKER` to the absolute path
 of `worker.js` in its checkout.
+
+A marked snapshot takes 1,032,328 bytes. It also holds two grids
+of dye masses and the live gate's rule and pending setting. Resume
+with a bottle plan, supplying the original absolute dose schedule
+and any recording again. Keep the same rule and boundary to resume
+a live gate, or supply dated settings to replace it explicitly.
+Use `Bottle.plan ()` for a passive continuation with no further
+doses. Each report starts with the saved mass still in the pool.
+Keep the earlier report for dye already recovered. `Trial.same_water`
+compares the revision, grid, clock, water fields and volume out
+independently of the dye and gate.
 
 Each batch uses one local Deno process. The OCaml caller keeps all
 results in memory. Wall heights alone cost 4,608 bytes per accepted
