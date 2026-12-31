@@ -118,7 +118,7 @@ def numbered_pages(blocks, book):
     return laid_out, pages, labels
 
 
-def references(blocks, labels, book):
+def references(blocks, labels, book, index_start):
     """Link prose references without interpreting mathematical or program text."""
     def link(target):
         if target not in labels:
@@ -154,7 +154,8 @@ def references(blocks, labels, book):
         visit(block)
         if opening and block["t"] == "Para" and entry and entry[1] == "4":
             block["c"].append({"t": "RawInline", "c": [
-                "latex", r"\par\hyperlink{subject-index}{Subject index}"]})
+                "latex", r"\par\hyperlink{subject-index}{Subject index}\nobreak\dotfill"
+                r"\hyperlink{subject-index}{" + str(index_start) + "}"]})
 
 
 def check_pages(pdf, pages):
@@ -200,8 +201,9 @@ def manuscript():
     ]}
     doc["meta"]["title"] = {"t": "MetaInlines", "c": words[:split + 1]}
     book = addresses.read()
+    addresses.lean_guide(book)
     doc["blocks"], pages, labels = numbered_pages(doc["blocks"], book)
-    references(doc["blocks"], labels, book)
+    references(doc["blocks"], labels, book, len(pages) + 1)
     data = Index(book)
     data.verify()
     subjects = print_index.layout(data)

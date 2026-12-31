@@ -75,6 +75,16 @@ class Index:
         return sorted({self.cells[b].heading for _, (a, _, b, show, _) in self.links
                        if show == "yes" and self.cells[a].heading == heading}, key=alphabet)
 
+    def heading(self, term):
+        names = {s.casefold(): s for s in self.names}
+        word = term.casefold()
+        if word in names:
+            return names[word]
+        # A plural can be a heading in its own right. Prefer the printed form.
+        if word.endswith("s"):
+            return names.get(word[:-1])
+        return names.get(word + "s")
+
     def check(self):
         seen, covered, pressure = set(), set(), set()
         for c in self.cells.values():
@@ -151,7 +161,7 @@ class Index:
                     decisions[c.key].append(f"See|{cue}|{head}")
         for loc, row in self.links + self.questions:
             a, _, b, d, _ = row
-            ids = [a, b] if loc.startswith("links/") else [b, *d.split(",")]
+            ids = [a, b] if Path(loc).parts[0] == "links" else [b, *d.split(",")]
             cells = [self.cells[id] for id in ids]
             record = "|".join(row + [entry(c) for c in cells])
             for key in {c.key for c in cells}:
@@ -169,13 +179,21 @@ class Index:
             raise ValueError("reopen reviews for " + " ".join(changed))
 
     def trace(self, term):
-        title = next((s for s in self.names if term.casefold() == s.casefold()), None)
+        title = self.heading(term)
+        if term in self.steps:
+            title = None
         if title in self.alias:
             print(title, "→", self.alias[title])
             title = self.alias[title]
         key = term.lstrip("§")
         if key in self.book:
             key = self.book[key].key
+        if key in self.steps and not any(c.key == key for c in self.cells.values()):
+            prefix = self.steps[key].number + "."
+            for p in self.steps.values():
+                if p.number.startswith(prefix):
+                    print(f"§{p.number}  {p.title} [{p.key}]")
+            return
         ids = [c.id for c in self.cells.values() if c.heading == title or c.id == term
                or c.key == key and title is None]
         if not ids:
@@ -192,7 +210,9 @@ class Index:
                 print(f"  MISSING {c.key}")
             print(" ", c.fragment)
             for loc, row in self.links + self.questions:
-                if id in (row[0], row[2], *row[3].split(",")):
+                left, _, right, rivals, _ = row
+                ends = [left, right] if Path(loc).parts[0] == "links" else [right, *rivals.split(",")]
+                if id in ends:
                     print(" ", loc, " · ".join(row))
 
 

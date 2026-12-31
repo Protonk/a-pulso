@@ -1,6 +1,6 @@
 # A pulso
 
-[Read the paper](A-PULSO.pdf) · [Edit the manuscript](A-PULSO.md) · [Inspect the statements](Check.lean)
+[Read the paper](A-PULSO.pdf) · [Subject index](../index/) · [Edit the manuscript](A-PULSO.md) · [Inspect the statements](Check.lean)
 
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the proofs about switching off a force, §2 for the
@@ -834,8 +834,8 @@ python3 paper/build.py
 Use Python 3.9 or later, Pandoc, XeLaTeX and Poppler. The checked build used
 Pandoc 3.12.1 and TeX Live 2026 with the standard Pandoc packages,
 `float`, Latin Modern and the regular, bold, oblique and bold oblique
-DejaVu Sans Mono TrueType faces. Put `pandoc`, `xelatex` and
-`pdftotext` on `PATH`.
+DejaVu Sans Mono TrueType faces. Put `pandoc`, `xelatex`,
+`pdftotext` and `pdfinfo` on `PATH`.
 If XeLaTeX cannot find the faces by filename, set `TTFONTS` to their
 directory followed by the path separator, for example
 `export TTFONTS="/path/to/fonts:"` on Unix.
@@ -846,8 +846,9 @@ immediately with its first step. Give each step a title, the inputs it
 uses and its conclusion. Split a long argument at a mathematical
 transition. Keep the headings in `Check.lean` in step with the manuscript.
 To keep a step on the page of its immediate predecessor, add its
-number to `CONTINUATIONS` in [the builder](build.py). Check the
-[exercise links](onboarding/) against the new page numbers.
+number to `CONTINUATIONS` in [the builder](build.py). Check the [exercise links](onboarding/) with
+`python3 -B paper/onboarding/step.py --check`. Follow the
+[index review](../index/) for changed passages.
 
 The builder links references such as §1.9.18, fills in both opening
 maps and checks the number of each step against the final printed page.

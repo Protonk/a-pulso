@@ -1,0 +1,10 @@
+Mean velocity|How can the mean change when the mean force vanishes?|lookup-mean|lookup-fixed,lookup-allow|zero mean force
+Pressure|What is the general part of the pressure chosen for a prescribed uniform force?|problem-cover|problem-acceleration,problem-periodic|on the cover
+Kick|Can an entire table of last pushes tell whether the run arrived?|lookup-kick|clocks-cancel,problem-zero|maximum over final
+Attainment|Which statistic of all endpoint displacements does the constant test recover?|lookup-arrival|clocks-one,terminal-peak|maximizing
+Squared distance|Can two comparisons establish agreement against every reference state?|lookup-join|lookup-cost,terminal-defect|both proposed traces
+Work|How do the two absolute sums of row work differ when I move the limit?|lookup-work|terminal-split,terminal-retained,terminal-brezis|absolute totals
+Cancellation|Where can I see why cancellation before the endpoint leaves a gap in the limit?|lookup-cancel|terminal-limits,terminal-net|prefix balance
+Absolute convergence|Does finiteness of both series let me take the limit through the sum of absolute values?|lookup-interchange|lookup-finite|exchanging the limit
+Energy defect|How can the defect be read from the limit of magnitudes and the magnitudes of limits?|lookup-defect|terminal-net,terminal-limits|two absolute work
+Stroke|Which marks follow the flow and which do we reconstruct after transport?|lookup-stroke|lookup-speck|tips move

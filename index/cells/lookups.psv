@@ -1,0 +1,16 @@
+lookup-allow|keep-force-and-change-motion-past|Mean velocity|allowance in recovering the force pattern|a spatial mean velocity and an affine part
+lookup-mean|return-to-laboratory|Mean velocity|acceleration at zero mean force on the cover|the acceleration comes entirely from that pressure gradient
+lookup-fixed|reading-message-and-moving-frame|Mean velocity|acceleration prescribed in the Clay problem|fixing the mean acceleration by the mean force
+lookup-kick|attainment|Kick|maximum over final kicks tests arrival alone|by cancellation, whereas $R(0)=T^f_{s,t}G(a)$
+lookup-arrival|attainment|Attainment|recovering the constant test by maximizing over kicks|$\max R=T^f_{s,t}1(a)$
+lookup-join|trace-tests|Squared distance|testing both proposed traces suffices for agreement|it suffices to try their two traces
+lookup-cost|trace-tests|Squared distance|best shared error on the two trace questions|The larger absolute difference is
+lookup-uniform|thread-miss-field|Absolute convergence|uniform control of the series by the order zero sum|The series converges absolutely and uniformly
+lookup-weight|sum-separate-experiments|Absolute convergence|observer weight in the deletion sum|thus converges absolutely too
+lookup-finite|give-every-row-same-middle-date|Absolute convergence|integrated row work up to the missing date|Hence all our sums are finite
+lookup-interchange|work-gap|Absolute convergence|defect in exchanging the limit and absolute work sum|Passing the limit through this sum
+lookup-work|work-gap|Work|absolute totals before and after row limits|Subtract the two totals to get $D$
+lookup-defect|work-gap|Energy defect|difference between two absolute work totals|Passing the limit through this sum
+lookup-cancel|work-gap|Cancellation|prefix balance and the gap in absolute work|by cancellation on a closed prefix
+lookup-stroke|middle-white-stroke-travel-with-water|Stroke|tips move separately and the centre is redrawn|The renderer joins the two tips afresh
+lookup-speck|middle-white-stroke-travel-with-water|Stroke|speck and midpoint after sixteen ticks|from the new midpoint in pool coordinates

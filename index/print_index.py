@@ -68,7 +68,7 @@ def columns(data, capacity):
         if col:
             col.append(Row("", "space"))
         col.append(Row(heading, "heading"))
-        for i, group in enumerate(items):
+        for group in items:
             if len(col) + len(group) > capacity:
                 col = [Row(heading, "continued")]
                 cols.append(col)
@@ -135,10 +135,15 @@ def render(pages):
         first = left[0].text
         last = next(row.text for row in reversed(right or left)
                     if row.kind in {"heading", "continued"})
+        # A single word is enough on leaves devoted to one long heading.
+        start, end = first.split()[0], last.split()[0]
+        running = start if start == end else start + " – " + end
+        if len(running) > 27:
+            running = first[:5] + " – " + last[:5]
         title = (r"\hyperlink{subject-index}{Subject index}" if i else "Subject index")
         out += [r"\noindent\hbox to\linewidth{\large\bfseries " + title +
                 r"\hfill\normalfont\footnotesize " + nav + r"\hfill\small " +
-                escape(first[0]) + " – " + escape(last[0]) + r"}\par",
+                escape(running) + r"}\par",
                 r"\vskip 4pt\hrule\vskip 8pt",
                 r"\noindent\hbox to\linewidth{\fontsize{9.4}{11.8}\selectfont",
                 column(left) + r"\hfill" + column(right) + r"}\par"]

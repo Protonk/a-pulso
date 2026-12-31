@@ -1,0 +1,38 @@
+# Version zero e91fd82c8fdcda4059444ed2405471aaf08233e5
+# sitting|card|first term|restricted choice|alternative|whole choice|alternative
+F1|problem-acceleration|mean velocity|-|-|problem-acceleration|problem-cover
+F1|clocks-peak|final kick|-|-|clocks-peak|clocks-one
+F1|clocks-diameter|encoding|-|-|clocks-diameter|clocks-midpoint
+F1|terminal-distance|limiting squared distance|-|-|terminal-distance|terminal-shared
+F1|terminal-absolute|work|clocks-splitting|clocks-flux|terminal-absolute|terminal-brezis
+F1|terminal-tips|white stroke|-|-|terminal-tips|terminal-deck
+F2|terminal-distance|squared distance|-|-|terminal-distance|terminal-shared
+F2|terminal-absolute|work|clocks-splitting|clocks-flux|terminal-absolute|terminal-brezis
+F2|terminal-tips|stroke|-|-|terminal-tips|terminal-deck
+F2|problem-acceleration|mean velocity|-|-|problem-acceleration|problem-clay
+F2|clocks-peak|kick|clocks-cancel|clocks-overcharge|clocks-peak|clocks-one
+F2|clocks-diameter|encoding|-|-|clocks-diameter|clocks-midpoint
+F3|terminal-tips|stroke|-|-|terminal-tips|paths-overhead
+F3|clocks-diameter|decoder|-|-|clocks-diameter|clocks-midpoint
+F3|terminal-absolute|absolute convergence|-|-|terminal-absolute|terminal-net
+F3|clocks-peak|attainment|terminal-peak|clocks-one|clocks-peak|clocks-cancel
+F3|terminal-distance|squared distance|-|-|terminal-distance|terminal-shared
+F3|problem-acceleration|mean velocity|-|-|problem-acceleration|problem-cover
+I1|problem-acceleration|pressure|problem-cover|problem-acceleration|problem-cover|problem-acceleration
+I1|clocks-peak|arrival|terminal-peak|clocks-tag|clocks-peak|problem-zero
+I1|clocks-diameter|reader|-|-|clocks-diameter|clocks-midpoint
+I1|terminal-distance|distance|-|-|terminal-distance|terminal-defect
+I1|terminal-absolute|cancellation|terminal-overlap|-|terminal-absolute|terminal-brezis
+I1|terminal-tips|tips|-|-|terminal-tips|-
+I2|terminal-distance|distance|-|-|terminal-distance|terminal-defect
+I2|terminal-absolute|work|terminal-retained|clocks-splitting|terminal-absolute|terminal-brezis
+I2|terminal-tips|tips|-|-|terminal-tips|-
+I2|problem-acceleration|pressure|problem-cover|problem-acceleration|problem-cover|problem-acceleration
+I2|clocks-peak|attainment|terminal-peak|clocks-one|clocks-peak|problem-zero
+I2|clocks-diameter|bits|-|-|clocks-diameter|clocks-midpoint
+I3|terminal-tips|tips|-|-|terminal-tips|terminal-probe
+I3|clocks-diameter|reader|-|-|clocks-diameter|clocks-midpoint
+I3|terminal-absolute|defect|terminal-three-limits|terminal-majorant|terminal-absolute|terminal-net
+I3|clocks-peak|arrival|clocks-one|clocks-tag|clocks-peak|problem-zero
+I3|terminal-distance|squared distances|-|-|terminal-distance|terminal-shared
+I3|problem-acceleration|pressure|problem-cover|problem-acceleration|problem-cover|problem-acceleration

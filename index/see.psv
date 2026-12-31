@@ -1,28 +1,37 @@
 Acceleration|Accelerating frame
 Arrival|Attainment
+Bits|Messages
 Breakdown|Blowup time
+Decoder|Messages
+Defect|Energy defect
+Distance|Squared distance
 Divergence free|Incompressibility
+Encoding|Messages
 External force|Force
-G|Fresh reading
+Final kick|Terminal tests
+Forest depth|Branching
 Global regularity|Regularity
+G|Fresh reading
 Horizon|Forced endpoint
 Inertia|Gram matrices
 Initial conditions|Initial data
+Limiting squared distance|Squared distance
 Markers|Tracers
+Masks|Filtering
+Matched work|Matched rate
 Mode-to-mode transfer|Transfers
+Multiplicity|Row zeros
+Outlet|Weir
 Periodic solutions|Periodicity
 Q|Discounted reading
+Reader|Messages
+Release|Early release
 Singularity|Blowup time
 Smallness|Small data
 Time of existence|Unforced lifetime
+Tips|Stroke
 Torus|Periodicity
+Trace|Terminal trace
 Turnover|Gross work
 Velocity field|State
-Defect|Energy defect
-Forest depth|Branching
-Masks|Filtering
-Matched work|Matched rate
-Outlet|Weir
-Trace|Terminal trace
-Release|Early release
-Multiplicity|Row zeros
+White stroke|Stroke

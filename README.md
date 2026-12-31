@@ -2,13 +2,15 @@
 
 A pulso is a paper and a Lean proof library about the forced three-dimensional Navier–Stokes equation on the periodic torus. At any instant during a forced motion, what would happen if we turned the force off? If we changed one earlier push, how much of the history would we need to answer the question again?
 
-[Read the paper (PDF)](paper/A-PULSO.pdf) · [A pulso](https://protonk.github.io/a-pulso/) · [Freeboard](https://protonk.github.io/a-pulso/freeboard/) · [Lean library](APulso/)
+[Read the paper (PDF)](paper/A-PULSO.pdf) · [Subject index](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=subject-index) · [A pulso](https://protonk.github.io/a-pulso/) · [Freeboard](https://protonk.github.io/a-pulso/freeboard/) · [Lean library](APulso/)
 
 ## The paper
 
 *A pulso: What if we turned the force off?* first asks whether the forced motion reaches the chosen time. If it does, the velocity there starts a new, unforced motion. [Toromi](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592) assigns that velocity a number $G$ between zero and one. It is positive exactly when the unforced strong solution lasts forever.
 
 We give conditions for reaching the chosen time and bounds on how much an earlier push can change $G$. Two flows can have identical velocities from switch-off onward and leave a marked particle at different heights. In §1.12 we recover $G$ from [forced runs alone](docs/acceleration.md) by varying a spatially uniform acceleration. [Editable manuscript](paper/A-PULSO.md) · [Guide to the proof](paper/README.md)
+
+[Look up a term](index/) or [start from the Clay problem](index/clay.md). The frame calculation permits an affine pressure on the cover. The corrected periodic problem fixes mean acceleration through the applied force.
 
 In §1.42 [deal the fourteenth card](https://protonk.github.io/a-pulso/ace/). Walk a missing rank from four to jack and decide where to move the ace. Then ask which Fourier rows have to change roles together. [Four exercises](paper/onboarding/ace.md) lead into the argument. [Three dates for the same rows](docs/three-dates.md) asks how long the agreement could last under two additional hypotheses.
 

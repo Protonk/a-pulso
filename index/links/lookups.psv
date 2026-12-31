@@ -1,0 +1,11 @@
+lookup-mean|uses|problem-acceleration|yes|The affine slope accounts for the acceleration in the mean equation.
+lookup-fixed|comparison|problem-clay|yes|The periodicity condition removes the free slope on the cover.
+lookup-kick|contrast|clocks-cancel|no|The prescribed arc can fail before a final kick can be made.
+lookup-arrival|uses|clocks-peak|yes|Cancellation reads the value of the constant test from the table.
+lookup-join|comparison|terminal-distance|yes|The two reference states depend on the pair being compared.
+lookup-cost|uses|clocks-midpoint|yes|Each question permits a separate real reply between two answers.
+lookup-interchange|contrast|lookup-finite|no|Both absolute sums can be finite even when they differ.
+lookup-cancel|contrast|terminal-absolute|yes|Cancellation before the endpoint leaves open the comparison with row limits.
+lookup-work|comparison|terminal-absolute|yes|Moving the limit changes the total by the defect.
+lookup-defect|comparison|terminal-absolute|yes|The same defect can be recovered from either energy or work.
+lookup-stroke|comparison|terminal-tips|yes|The centre is reconstructed from two advected tips at each tick.
