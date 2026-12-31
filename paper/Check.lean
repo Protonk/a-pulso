@@ -4176,6 +4176,14 @@ Each check prints the statement including its hypotheses. -/
 #check Water.WallCutoff.cutoff_bound
 #check Water.WallCutoff.full_low
 #check Water.WallCutoff.cutoff_low
+#check Water.WallOpening.wall_iff
+#check Water.WallOpening.diagnostic
+#check Water.WallOpening.Launch.leading
+#check Water.WallOpening.Launch.diagnostic_limit
+#check Water.WallOpening.Launch.contrast_limit
+#check Water.WallOpening.Launch.quadratic
+#check Water.WallOpening.Launch.diagnostic_rate
+#check Water.WallOpening.Launch.cubic
 
 -- The positive measure and its estimates are by hand.
 -- §2.14. Count the water twice

@@ -47,6 +47,14 @@ formulas. Compare `full_high` and `cutoff_high`, then `full_low`
 and `cutoff_low`. The derivation of the transforms and their
 inversion are by hand.
 
+[Water.WallOpening](WallOpening.lean) takes the local law, a transverse
+opening and a smaller past debit as inputs. `Launch.diagnostic_limit`
+recovers the coefficient of the current discharge. In
+`Launch.contrast_limit` compare with discharge at the actual sealed
+level. `Launch.quadratic` includes the extra premise needed to use
+the tangent there. The corresponding first-opening calculation
+does not apply at a reopening with an earlier debit.
+
 [Water.WallVolume](WallVolume.lean) treats a reconstruction from
 dated releases. Given the distance derivative rule for the propagation
 coefficients and a primitive of the discharge, `transport_deriv`

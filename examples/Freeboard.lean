@@ -22,6 +22,7 @@ import Water.Transit
 import Water.Travel
 import Water.Wall
 import Water.WallCutoff
+import Water.WallOpening
 import Water.WallVolume
 
 /-! The Freeboard column, station, faces and experiments in §2.
@@ -38,6 +39,7 @@ same state. This linear experiment has no numerical sweeps or weir.
 For the strip with an outlet, `Water.Wall` treats a regular incoming
 characteristic and the scalar equation at the discharging end.
 `Water.WallCutoff` compares the limiting responses of two formulas.
+`Water.WallOpening` reads the difference on approach to first discharge.
 `Water.WallVolume` counts the release across reflected paths.
 
 These are exact real identities for parts of the update. Spill volumes,
