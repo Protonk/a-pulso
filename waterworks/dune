@@ -113,3 +113,12 @@
 (rule
  (alias runtest)
  (action (progn (run %{exe:ordering.exe}) (run %{exe:pushes.exe}))))
+
+(executable
+ (name labels)
+ (modules labels)
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:labels.exe})))
