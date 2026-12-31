@@ -1,5 +1,49 @@
 # Waterworks
 
+## Play Impulse
+
+[Open the film](https://protonk.github.io/a-pulso/waterworks/). It
+starts at tick 84, on the first hand push of the second stroke.
+**Will removing it spill more water by 1.50 s?** Try a prediction.
+
+1. Press **Remove push**. The hoop has already acted. Both films
+   stop before it acts again. Choose **Repeat the old pushes**,
+   **Let them respond** or **Take both out**.
+2. Press **Play** or step one tick at a time. Switch between **Kept**
+   and **Removed** without moving the playhead. Watch the sign of
+   Removed minus Kept. Change the continuation and try the same
+   prediction again.
+3. **Restore** the original, then try **Whole second stroke**. Choose
+   how the hoop acts during the gap at tick 85 and whether to release
+   both at tick 114. Scrub the strip to try another single push.
+   The responding option needs a [verified preparation](record_test.js).
+   This film has one for the tick 84 hand edit and the whole stroke.
+4. In **Four corners**, try the same hand push with two histories and
+   two futures. Each cell uncovers its own difference at the deadline.
+   Cover them again to try a new prediction.
+
+To mark both runs, pause, open **Contrast dye** and tap the pool or
+focus it and aim with the arrow keys. Choose the layer, radius in cm
+and mass in mg. A drop acts once before the selected tick. A pour
+delivers the entered mass over 12 ticks, starting here. The part of the
+disk outside the pool stays in the bottle. Try dosing before the cut,
+then after it. Doses stay on the strip through edits and restores.
+**Undo dose** removes the last addition. **Clear dye** removes all.
+
+The [player](../site/waterworks/) makes the recording locally with
+Freeboard's ordinary JavaScript solver. Each visit starts fresh. For a
+local run, serve the site from the repository root with
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Then visit `http://127.0.0.1:8000/waterworks/`. The film needs a
+browser with module workers. The two experiments below use OCaml
+and Deno independently of the player.
+
+## Listen to a release
+
 **How high can we set the rim and still hear a spill?** Take the water
 from [Freeboard](https://protonk.github.io/a-pulso/freeboard/) in the
 middle of a gesture. Lift the hand and remove the hoop. A bell can hear
@@ -155,7 +199,7 @@ let wall_drop water =
   through the selected half-column. The part outside stays in the
   bottle. A `Pour` gives mg/s over absolute seconds. Each tick takes
   its overlap once at the start, even when the solver subdivides it.
-* The [tracer](dye.js) uses the solver's **accepted** transfers in
+* The [tracer](../site/waterworks/dye.js) uses the solver's **accepted** transfers in
   each layer. It includes the exchange that restores equal depths,
   both exits of a corner and a single refill. It has no explicit
   diffusion. The report measures the loss of $\sum V c^2$ in mg²/L
@@ -202,6 +246,10 @@ representable height.
 The [bottle tests](bottle_test.ml) save a pending gate decision and
 resume a pour. The [two-stroke experiment](gestures_test.js) removes
 a gesture while keeping either the second path or its recorded pushes.
+The [Impulse checks](impulse_test.js) compare all eight runs, every
+tick and the transported tips against uninterrupted playback. To run
+just the film tests with Node 24, use
+`node --test waterworks/record_test.js waterworks/impulse_test.js`.
 Run the optional [grid comparison](refine.js) under Node 24 from the root
 with `for scale in 1 3 5; do node waterworks/refine.js "$scale"; done`.
 
@@ -217,8 +265,9 @@ A water snapshot takes 737,376 bytes. Its 96-byte header gives the format,
 a digest of the solver and adapter sources, the grid, tick, rate,
 next sweep and cumulative volume out. Five little-endian binary64
 fields follow in row order. The worker checks the revision before
-replay. Prepare fresh water for snapshots from before the bottle was
-added, including revision `955869b`. A program
+replay. The hoop now records individual additions and the tracer lives
+in the site. Prepare fresh water for releases saved before Impulse,
+including revisions `955869b` and `867d659`. A program
 running elsewhere can set `WATERWORKS_WORKER` to the absolute path
 of `worker.js` in its checkout.
 

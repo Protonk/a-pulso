@@ -10,14 +10,15 @@ In **Waterworks** we start with an experiment. What can we change?
 What may the observer learn? Which two histories would make the
 instrument give the same reading when the answers differ?
 
-[Run Excursion](waterworks/) and [follow a drop](waterworks/README.md#follow-a-drop)
-outside ordinary play. Keep the ordinary pool as a control. The readings
-below are from local trials.
+[Run Excursion](waterworks/), [follow a drop](waterworks/README.md#follow-a-drop)
+or [open Impulse](https://protonk.github.io/a-pulso/waterworks/) outside
+ordinary play. Keep the ordinary pool as a control. The readings below
+are from local trials.
 
 | Tank | What stays fixed? | How do we use it? |
 | --- | --- | --- |
 | [Excursion](#excursions) | The water at release, with all contacts detached | Set a boundary, listen for a spill and trace its sources. A program can run the whole search without a picture. |
-| [Impulse](#history) | The other recorded pushes in the chosen history and future | Scrub a film and remove a push. The visual experiment in browser JavaScript is essential. |
+| [Impulse](#history) | The other recorded pushes in the chosen history and future | Scrub the [film](site/waterworks/) and remove a push. |
 | [Motion](#rules) | The gesture and motor commands | Change one rule and compare the resulting forces. Run it from code. |
 
 Share a way to [record and check experiments](#one-model-three-tanks)
@@ -377,55 +378,46 @@ alongside it. These are tests of a two-layer numerical model.
 
 **Can removing one push make more water spill?**
 
-The **Impulse tank** is the visual experiment. Give it its own
-JavaScript page outside Freeboard. A person must be able to see,
-choose and remove one push, then follow its consequences from
-the same viewpoint. The page can run on its own with a prepared
-recording and the ordinary browser solver.
+[Open Impulse](https://protonk.github.io/a-pulso/waterworks/) at the
+start of the second stroke. The [browser recorder](site/waterworks/record.js)
+runs the moving trial from rest. It keeps the additions to `mx`, `my`,
+`sx` and `sy` by tick, contact and cell, including repeated visits
+in their original order. The [replay](site/waterworks/replay.js)
+disconnects the contacts and applies those additions to the ordinary
+pool. When both act at the start of a 120 Hz tick the hoop goes
+first, then the hand. A subdivision adds no new impulse.
 
-Record the actual additions to `mx`, `my`, `sx` and `sy` by cell,
-date, contact and order. Start with the same grid. Use the
-[hand experiment](site/freeboard/exterior.js) as a precedent.
-Disconnect the live contacts. Apply the recorded additions once
-at each original date and recompute their work on the receiving
-currents.
-
-Test impulse replay in the moving trial from rest. At the start
-of each 120 Hz tick, apply the hoop's additions first, then the
-hand's. A subdivision adds no new impulse. Check all five water fields and cumulative
-spill at every tick. In a local replay at f21c336 these matched
-exactly. Omitting just the hand's additions at tick 84 (0.70 s)
-and keeping every later addition changed the volume at 1.50 s
-from 2.811 to 3.477 L. The recorded hoop impulses act as external
-inputs on the edited branch. A live free rotor could respond differently.
+In the [intact replay](waterworks/record_test.js) all five water fields
+and cumulative spill match the moving trial exactly at every tick.
+Omitting just the hand's additions at tick 84 (0.70 s) and keeping
+every later addition changes the total at 1.50 s from 2.811 to
+3.477 L. The recorded hoop impulses act as external inputs on the
+edited branch. A live free rotor could respond differently.
 
 ### The time traveller
 
-Open with a short film of the moving trial. Put a
-**historygram** immediately beneath the film. Let anyone scrub,
-remove a push and choose how to continue without the console.
+In the [historygram](site/waterworks/history.js) beneath the film,
+one bar is one push, the whole bundle of impulses a contact delivered
+in one tick. Its height is the sum of the lengths of the horizontal
+momentum increments times cell area. The hand and hoop share a scale.
+Each bar's label gives the contact, tick, time and impulse. Quiet
+intervals are blank. The magnitudes alone cannot replay a push.
 
-Give each hand and the hoop a row. One bar is one push, the whole
-bundle of impulses that contact delivered in one physics tick.
-Time runs left to right. For the height of the bar, sum the lengths
-of the horizontal momentum increments over the cells and multiply
-by cell area. Use one scale for the whole film.
-Leave quiet intervals blank. Keep the ordered additions to both
-layers behind the bars. Their magnitudes alone cannot replay a push.
-
-Drag the playhead back to 0.70 s. Tap the hand’s bar or use the
-arrow keys to move between ticks and rows. Give each bar a screen
-reader label with the contact, tick, time and impulse. On a phone,
-expand a cluster to pick a single bar. Light the cells it touched.
-Can you make more water spill by taking that push away?
+Tap a bar or use the arrow keys to move between ticks and rows.
+Use **Zoom** to pick a single bar on a phone. In the
+[picture](site/waterworks/picture.js), gold marks hand cells and mint
+marks hoop cells. The outline picks out the selection. Thin contours
+mark each 25 mm of rise or fall from rest. The white strokes join
+that run's own [transported tips](site/freeboard/traces.js).
+Return to 0.70 s and select the hand.
 
 ### The instant after Remove
 
-Press **Remove**. Outline the missing bar. Stop **before** the
-first action that depends on the visitor’s choice, even if it comes
-later in the same tick. Leave the future blank. Here the hoop has
-already acted at tick 84. Skip the hand, advance the water and show
-the next choice in the film.
+Press **Remove push**. The strip outlines the missing bar and leaves
+the future blank. The [edit](site/waterworks/edit.js) stops **before**
+the first action that depends on the choice, even if it comes later
+in the same tick. Here the hoop has already acted at tick 84. Skip
+the hand and advance the water to the next tick.
 
 > **0.708333 s · Tick 85 · The hoop is about to push**
 >
@@ -437,55 +429,61 @@ the next choice in the film.
 >
 > **Repeat the old pushes** · **Let them respond** · **Take both out**
 
-The two [hoop loads](examples/freeboard/toys.md#controls-and-units) preview the
-alternatives for **Removed**. Apply the visitor’s choice to both
-**Kept** and **Removed**.
+The two [hoop loads](examples/freeboard/toys.md#controls-and-units) preview
+alternatives for **Removed**. The first is the torque of the original
+push. The second was measured on the edited water. The choice applies
+to both **Kept** and **Removed**.
 
 * **Repeat the old pushes** plays the original additions in order.
   Only **Removed** skips the selected bars.
-* **Let them respond** shows a separately prepared [Motion pair](#what-if-we-repeat-the-motion).
-  The gesture and motor commands are prescribed. The hand and hoop
-  each feel their own water. Verify that each run reproduces its
-  column’s five fields and exits up to this choice. Without matching
-  runs, omit the live preview and button. A film cannot supply the
-  missing hand reserve or rotor history.
+* **Let them respond** plays a separately prepared [pair](#what-if-we-repeat-the-motion).
+  In one run the hand follows the original gesture. In the other it
+  skips the selected part. Each run computes its own pushes from
+  its water, reserve and rotor. The [worker](site/waterworks/projector.js)
+  checks each column's ordered additions and exits up to the choice
+  and all five water fields at that instant. With the original history
+  it has a pair for the first push of the second stroke or that whole
+  stroke. For another edit the film alone cannot supply the missing
+  hand reserve or rotor history.
 * **Take both out** detaches hand and hoop immediately in both runs.
 
-**Whole stroke** previews exactly which bars will go. Use it only
-when the recording identifies them unambiguously. Keep single bars
-selectable. The second stroke spans 30 hand pushes, ticks 84 through
-113. The hoop acts throughout the omission. Ask at **tick 85**
-whether to repeat the old pushes or let the contacts respond.
-If only the recording is available, ask the visitor to confirm
-that choice or restore the stroke. At tick 114 ask whether to
-continue that way or take both out. Keep both decisions with the
-result.
+Try **Whole second stroke** at the same hand bar. This removes 30
+hand pushes, ticks 84 through 113. The hoop acts throughout the gap.
+At **tick 85** choose whether to repeat the old pushes or let the
+contacts respond. At tick 114 choose whether to continue that way
+or take both out.
 
 Before **Play**, predict whether removing one push will spill more
-or less by 1.50 s, and by how much. Plot **Removed minus Kept**
-in millilitres against time, with a zero line. For the single bar
+or less by 1.50 s, and by how much. Follow **Removed minus Kept**
+in millilitres against time. Watch the zero line. For the single bar
 at tick 84, both the recorded and responding comparisons still show
 a saving at 0.75 s. By 1.50 s both show a loss. Try the other
 choices against the same prediction.
-Keep the chosen continuation beside every curve and total.
-**Restore** returns to the intact original film. Allow one edit at a time.
+**Restore** returns to the intact original film. The player allows
+one edit at a time. A failed run leaves the last complete picture.
 
-Keep the camera, playhead and scale fixed when switching runs.
-Step one physics tick at a time even if the display skipped a frame.
-Draw each run's white strokes from its own transported tips. Seek
-from a saved state before the edit. Test that scrubbing in either
-direction finds the same water as playing from the start. Stop at
-the last computed state if a run fails.
+**Does a recorded push do the same work?** At tick 85 sum the
+moments of the hoop's horizontal momentum increments about (7.9, 2.9) m,
+multiply by cell area and divide by the tick length. Repeating the
+push preserves its torque. Its signed work on the water depends on
+the arriving currents. After advancing a replay to tick 86, compare
+the original `film.frames[85][0].work` with `run.work[85][0]`,
+recomputed on the receiving cells. These are local readings per
+unit density.
+
+| Hoop at tick 85 | Torque (m⁵/s²) | Work on water (m⁵/s²) |
+| --- | ---: | ---: |
+| Kept | 14.333394 | 0.054393 |
+| Removed · recorded | 14.333394 | 0.054314 |
+| Removed · responding | 14.347752 | 0.054367 |
 
 ### Two histories, two futures, one push
 
-Borrow [Knell’s fourth corner](https://protonk.github.io/knell/paper/square/)
+Try **Four corners**, borrowing [Knell’s fourth corner](https://protonk.github.io/knell/paper/square/)
 and its [paired controls](https://github.com/Protonk/knell/blob/1e325f324f05231b490c1f8a292dc36099031957/site/paper/square/index.html).
-Put four equal choices beside one large film. Stack them above it on
-a narrow screen. Within **each** corner switch between **Kept** and
-**Removed**. That gives eight runs with one question about the same
-push. Cover one answer, invite a prediction and let the player reveal it.
-Show both volumes at the playhead and the difference in millilitres.
+Within **each** corner switch between **Kept** and **Removed** at
+the same playhead and scale. That gives eight runs with one question
+about the same push. Cover the totals and make a prediction.
 
 Use the tick 84 hand push from the original recording in all four
 corners. Start both rows with the first hand stroke. In A omit the
@@ -508,10 +506,17 @@ the push has saved 1.39 mL. When does the edited run first lose
 more water? It happens at the end of tick 90, about 0.758 s.
 Let the player find that date before showing the final difference.
 
-Give the bottle its own row of dated drops. Label the same water
-before the split and compare what becomes of it with and without
-the push. Then try pouring at the same place **after** the split.
-The two drops can now meet different water.
+**Can we get back to the same water?** The [replay tests](waterworks/impulse_test.js)
+compare all eight runs with uninterrupted playback at every tick.
+In a separate check of all eight we put 1 mg in the upper layer at
+tick 78 and poured 1 mg into the lower layer over 12 ticks starting
+at 86. Both disks had radius 6 cm at (9.5, 4.5) m. The second dose
+can meet different water.
+
+Seek back from tick 180 to 78 and advance again. At ticks 78, 84, 85,
+90, 91, 114 and 180 all five fields, spill, dye and transported tips
+matched sequential playback exactly. The replay saves every 15 ticks
+and steps through the intervening ticks even if the display skips a frame.
 
 ## Rules
 
@@ -610,9 +615,11 @@ with the same dye dose.
 
 ## A bottle of contrast dye
 
-The [first bottle](waterworks/README.md#follow-a-drop) follows a dose
-in the bare pool up to its exit. The film controls and the journey
-after the rim remain to be built.
+The [Excursion bottle](waterworks/README.md#follow-a-drop) and the
+[film](site/waterworks/) share the [dose](site/waterworks/dose.js)
+and [transport](site/waterworks/dye.js) calculations. Both follow
+dye through a bare pool up to its exit. The journey after the rim
+remains to be built.
 
 In every tank try a drop above two opposing currents. The upper half
 can carry dye to the right while the lower half carries it to the
@@ -621,10 +628,12 @@ left. The net flow can be zero.
 Add a dose to any experiment by date, position, radius in metres,
 layer and mass in milligrams. A sustained pour specifies a rate and
 a time interval. Integrate it over each tick. Apply each installment
-once before contacts. In the Impulse tank put **Drop** beside the
-playhead. Pause, aim and preview the footprint. Tap to dose or hold
-to pour. Seeking restores the dye with the water and replays only
-doses due since the checkpoint.
+once before contacts. In Impulse, pause, open [**Contrast dye**](site/waterworks/bottle.js)
+and tap the pool to aim. Choose **Drop** or **Pour over 12 ticks**.
+The pour spreads the entered mass over 0.10 s. Start it by tick 168
+to finish by the end of the film. The dye row shows mass offered
+each tick. Seeking restores dye with the water and replays only doses
+due since the checkpoint.
 
 Start with a uniform disk. For dose $M$ give each wet cell
 $M$ times its overlap area divided by disk area. Leave any remainder
@@ -647,10 +656,10 @@ recompute the decisions and the water together.
 
 Record upper and lower concentrations and the delivered and recovered
 masses separately. A bell can use these without revealing them.
-In the film use a common colour scale with units, mark values beyond
-it and label any column average. Keep a mass total beside the film.
-The [texture called `dye`](site/freeboard/view.js) already paints
-white strokes. Give the measured concentrations their own texture.
+The [film](site/waterworks/picture.js) shows the selected layer on
+a common scale from 0 to 0.020 mg/L. A dark dot marks each cell
+above the limit. The concentration uses that half-column's actual
+volume. The white strokes carry no dye.
 
 ### What moves the dye?
 
@@ -760,8 +769,8 @@ coefficient to $7/128$ even though the mass budget still closes.
 Use **native OCaml** for the Excursion and Motion experiments.
 The [first library](waterworks/) exposes [preparations and releases](waterworks/trial.mli),
 [instruments and finite checks](waterworks/instrument.mli) and [the bottle](waterworks/bottle.mli).
-The command line experiment is one client. Keep the Impulse film in
-JavaScript and let it run independently of the native tools.
+The command line experiment is one client. The [Impulse film](site/waterworks/)
+runs independently in browser JavaScript.
 
 For the first version, have OCaml send a batch of trials to a local
 Deno process running [Freeboard's solver](site/freeboard/fluid.js).
@@ -1042,9 +1051,11 @@ In general, reaching the forced horizon leaves the global future open.
    checks the curtain, predicts the first spill's dye mass and
    replays the gate. Try the [two strokes](#two-strokes-at-the-ordinary-rim)
    on finer grids, keeping the same physical cup and disks.
-2. **Impulse.** Put the tick 84 edit in a playable film. Test seeking,
-   removal and restoration in all four corners against sequential replay.
-   Include the early reversal and a dose on either side of the edit.
+2. **Impulse.** [Play the tick 84 edit](https://protonk.github.io/a-pulso/waterworks/)
+   and try [all four corners](#two-histories-two-futures-one-push).
+   Check the early reversal. After a restore, check the water, dye
+   and tips against playback from the start. Try an edit with no
+   matching live preparation and stop before its next disputed push.
 3. **Motion.** Run the outlet comparison and the reserve intervention
    from OCaml. Verify that a later delivery leaves the earlier prefix
    unchanged. Pass the resulting impulses to the film and the released

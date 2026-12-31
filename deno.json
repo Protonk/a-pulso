@@ -3,6 +3,7 @@
     "include": [
       "site/ace/*.js",
       "site/freeboard/*.js",
+      "site/waterworks/*.js",
       "examples/freeboard/*js",
       "waterworks/*.js"
     ],

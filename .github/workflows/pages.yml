@@ -6,6 +6,8 @@ on:
     paths:
       - 'site/**'
       - 'examples/freeboard/**'
+      - 'waterworks/record_test.js'
+      - 'waterworks/impulse_test.js'
       - 'paper/A-PULSO.pdf'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -30,6 +32,8 @@ jobs:
         run: node examples/freeboard/check.mjs
       - name: Check the two-layer motion and replay the release
         run: node examples/freeboard/layers.mjs
+      - name: Check the Impulse recording, edits and backward seeks
+        run: node --test waterworks/record_test.js waterworks/impulse_test.js
       - name: Reproduce the station experiments and their controls
         run: |
           node examples/freeboard/station.mjs

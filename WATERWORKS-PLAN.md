@@ -8,14 +8,15 @@ must they keep to answer the question?
 Three tanks share Freeboard's two-layer model. [Run Excursion](waterworks/)
 to save a release, search by ear and test the crossing against a real
 outlet. [Follow a drop](waterworks/README.md#follow-a-drop) through
-the two layers to the rim. Impulse and Motion remain plans.
-The [experiment notebook](FREEBOARD-PLAN.md)
+the two layers to the rim. [Open Impulse](https://protonk.github.io/a-pulso/waterworks/)
+to remove a push from the film. Motion remains a plan for a callable
+experiment. The [experiment notebook](FREEBOARD-PLAN.md)
 records preparations, measurements and proposed calculations.
 
 | Tank | What does the experimenter keep? | Where to work |
 | --- | --- | --- |
 | [Excursion](FREEBOARD-PLAN.md#excursions) | The water at release | Choose a rim, listen for a crossing and trace a spill from OCaml. |
-| [Impulse](FREEBOARD-PLAN.md#history) | A film's dated pushes | Scrub, remove a push and compare runs in a JavaScript player. |
+| [Impulse](FREEBOARD-PLAN.md#history) | A film's dated pushes | Scrub, remove a push and compare runs in the [browser player](site/waterworks/). |
 | [Motion](FREEBOARD-PLAN.md#rules) | A gesture and motor commands | Change a rule in OCaml and find the first contact that responds differently. |
 
 At every cut ask **what can still respond to the water?** Try the
@@ -63,11 +64,11 @@ skip spills 3.535 L.
 
 ## What happens when I press Remove?
 
-Put a strip of pushes, the **historygram**, below a single film.
-Scrub to one bar and see which cells that hand or hoop touched.
-Leave a gap where the bar was. Advance only to the first action
-whose value depends on the choice of continuation. **Stop before
-applying it.** In this example the hoop moves first at tick 85.
+The [historygram](site/waterworks/history.js) below the film has one
+bar per push. Scrub to a bar to light the cells that hand or hoop
+touched. Remove the hand push at tick 84. The strip outlines the
+missing bar and the film **stops before the next choice**. Here the
+hoop moves first at tick 85.
 
 > The hand's push is gone. The hoop is about to push.
 >
@@ -75,18 +76,19 @@ applying it.** In this example the hoop moves first at tick 85.
 >
 > **Repeat the old pushes** · **Let them respond** · **Take both out**
 
-[Preview the two hoop loads](FREEBOARD-PLAN.md#the-instant-after-remove)
-on the edited water. The first comes from the recording. The second
-requires a separate live run that got here by skipping that piece of
-the gesture. Offer the live choice only when both columns have matching
-preparations. For an arbitrary film edit we may have no such pair.
+[Compare the two hoop loads](FREEBOARD-PLAN.md#the-instant-after-remove).
+The first comes from the original run. The second comes from a run
+that skipped that piece of the gesture. The [worker](site/waterworks/projector.js)
+offers **Let them respond** only when the two prepared runs reproduce
+their respective columns up to the choice. Try removing just the hand
+push at tick 86 instead. We have no responding pair for that edit.
 
-Let someone select the whole second stroke too. It spans 30 hand
+At tick 84 try **Whole second stroke** too. It spans 30 hand
 pushes. Waiting for the end silently chooses 29 intervening hoop
 pushes. At 0.95 s the two edited pools differ by only 4.06 mL in
-total spill, yet by as much as 20.3 mm in local depth. Ask at tick
-85 how the hoop should act during the gap. Offer to take both
-contacts out at the end, from the water each choice actually made.
+total spill, yet by as much as 20.3 mm in local depth. Choose at tick
+85 how the hoop should act during the gap. At tick 114 decide whether
+to take both contacts out, from the water each choice actually made.
 
 Keep the original film. Pair **Kept** and **Removed** under the same
 choice. Plot **Removed minus Kept** over time. Keep the continuation
@@ -248,11 +250,14 @@ point and leave its final total unknown.
    rows and the two strokes. Keep the tested releases, dates, doses and
    exits as comparisons for a later solver port. For now run the same
    JavaScript water in the browser and the local worker.
-2. **Impulse.** Reproduce the tick 84 edit in the film. Verify all
-   eight runs in the four corners against playback from the start,
-   including a backward seek. Check the sign change. Try a film
-   without a live preparation and a second hand acting in the same
-   tick. No disputed push should play before the choice.
+2. **Impulse.** The [film](site/waterworks/) plays the tick 84 edit.
+   The [recorder tests](waterworks/record_test.js) check the intact
+   replay, the match at tick 85 and the order of two hands in one
+   tick. The [replay tests](waterworks/impulse_test.js) compare all
+   eight runs with and without a backward seek. Try the
+   [four corners](FREEBOARD-PLAN.md#two-histories-two-futures-one-push)
+   with the bottle. Ask a visitor to find the first change of sign
+   before revealing the final totals.
 3. **Motion.** Run the same gesture under [two outlet rules](FREEBOARD-PLAN.md#rules).
    Check the first changed discharge, the next push and the final
    totals. Pass the new impulses to the film and the released water

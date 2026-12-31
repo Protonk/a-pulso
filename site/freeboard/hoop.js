@@ -103,7 +103,7 @@ export function makeHoop({
   // A cell at offset (a,b) sees rigid velocity omega*T, T=(-b,a).
   // Its impulse dotted with T gives the moment about the axle.
   const cells = [];
-  function couple(pool) {
+  function couple(pool, record) {
     const { tickSeconds: dt, h, mx, my, sx, sy } = pool;
     let coupledInertia = 0, coupledMomentum = 0, count = 0;
     for (const bead of place(rotation + 0.5 * omega * dt)) {
@@ -144,6 +144,8 @@ export function makeHoop({
       const du = strokeChange(gain, tx * omega, u, norm);
       const dv = strokeChange(gain, ty * omega, v, norm);
       const ix = h[k] * du, iy = h[k] * dv;
+      // A film needs the ordered additions before they round into the fields.
+      record?.(k, ix, iy, tilt * ix, tilt * iy);
       mx[k] += ix;
       my[k] += iy;
       sx[k] += tilt * ix;
