@@ -127,6 +127,19 @@ let () =
   near 1e-15 (coarse Sine) 0.;
   near 1e-15 (coarse Visible) (0.98 *. 2. /. Float.pi)
 
+(* Keep R, the grid and the clock fixed. Check each tick through the
+   first return to positive values, including both exact zeros. *)
+let () =
+  for ticks = 0 to 356 do
+    let exact = (reference (Bumps R) ~hz:180 ~ticks).a in
+    let moved = (donor ~divisions:81 (Bumps R) ~hz:180 ~ticks).a in
+    let check first last a =
+      if first <= ticks && ticks <= last then assert (a < 0.) else assert (a > 0.) in
+    if ticks = 250 || ticks = 350 then near 1e-15 exact 0. else check 251 349 exact;
+    check 261 355 moved;
+    if ticks = 255 then (near 5e-7 exact (-0.002768); near 5e-7 moved 0.000954)
+  done
+
 let reject f =
   match f () with
   | exception Invalid_argument _ -> ()

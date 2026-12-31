@@ -206,6 +206,13 @@ these tests use $F(t)=1/(1+\exp(1/t-1/(1-t)))$ for $0<t<1$.
 The exact table of half-strip counts requires only symmetry and
 the unit area.
 
+**Move only the reading time.** Keep R, 81 cells per row and 180 Hz.
+At tick 300 ($5/3$ s) both readings are negative. At tick 255
+($17/12$ s) translation gives $A=-0.002768$ and the donor gives
+$+0.000954$. Translation reaches zero at ticks 250 and 350 and
+is negative on ticks 251–349. The donor first goes negative at
+tick 261 and stays negative through tick 355.
+
 The [tests](stripe_test.ml) move all eighteen half-strips through
 two circuits independently. Between the cuts of a compressed record
 the reading is unavailable. The [finite observer](instrument.mli)
