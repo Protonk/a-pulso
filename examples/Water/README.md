@@ -470,6 +470,15 @@ A smooth contact with the same two half weights remains silent.
 The [column trial](../../waterworks/DEPTH.md) independently advances
 the slab averages and measures the effect of refitting them.
 
+[Basin](Basin.lean) bounds gross departures through all four faces
+of a slab. Under the joint speed bound, `budget` leaves at least
+6/25 of the original depth before counting arrivals. The `remap`
+theorem sums the shares of any payload over a covering partition.
+The [sealed pool](../../waterworks/BASIN.md) uses this accounting
+for both horizontal momenta and dye, then damps the depth modes.
+Its [comparison](../../waterworks/basin_reference_test.ml) checks
+two slabs against JavaScript and eight against the strip.
+
 ## Reuse the formulas
 
 [Water.lean](../Water.lean) defines the arithmetic once. For the proofs

@@ -118,6 +118,21 @@ a column. Wait 0.25 seconds and ask which way the hoop would feel
 the water moving. Compare keeping eight slabs with refitting from
 the two half averages just once.
 
+## Compare two pools
+
+Give the [sealed basin](BASIN.md) the same hidden current in a
+10 × 5 m pool. Count the litres going each way across a line and
+weigh the dye on the far side. Next try a current every grid sees.
+Let the water move for a quarter second. Compare one free contact
+and one powered contact with Freeboard's. The second command also
+uses Deno.
+
+```sh
+cd waterworks
+dune exec ./layers.exe
+dune exec ./basin_reference_test.exe -- --layers
+```
+
 ## Listen to a release
 
 **How high can we set the rim and still hear a spill?** Take the water

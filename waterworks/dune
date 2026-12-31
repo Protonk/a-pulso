@@ -1,6 +1,6 @@
 (library
  (name waterworks)
- (modules instrument trial bottle torque stripe column)
+ (modules instrument trial bottle torque stripe column basin rotor)
  (libraries unix))
 
 (test
@@ -36,6 +36,31 @@
  (name column_test)
  (modules column_test)
  (libraries waterworks))
+
+(test
+ (name basin_reference_test)
+ (modules basin_reference_test)
+ (deps (universe))
+ (libraries waterworks unix))
+
+(test
+ (name basin_test)
+ (modules basin_test)
+ (libraries waterworks))
+
+(test
+ (name rotor_test)
+ (modules rotor_test)
+ (libraries waterworks))
+
+(executable
+ (name layers)
+ (modules layers)
+ (libraries waterworks))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:layers.exe})))
 
 (rule
  (alias runtest)

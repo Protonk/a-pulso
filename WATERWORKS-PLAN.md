@@ -279,16 +279,22 @@ used to apply the impulse.
 
 ### How should we compare pools?
 
-Build a small comparison pool in OCaml. Extend the equations of the
+The [sealed comparison pool](waterworks/BASIN.md) extends the
 [many-layer strip](examples/freeboard/stress.md#keep-more-of-the-initial-current)
-to both horizontal directions. Combine [all four faces](waterworks/joint.js)
+to both horizontal directions in OCaml. Combine [all four faces](waterworks/joint.js)
 under hydrostatic pressure, then restore equal layers by overlap,
-carrying each donor's momentum and dye. Start sealed. Measure the
-wall forces separately. Check two uniform layers against `JointSlabs`
-and a flow constant across the width against the strip. Keep the
-same initial velocities, speed bounds and damping for these checks.
-Keep motion in two horizontal directions in every layer. The model
-still assumes hydrostatic pressure. It cannot test that assumption.
+carrying each donor's momentum and dye. Measure the wall forces
+separately. The [checks](waterworks/basin_reference_test.ml) match two
+slabs to `JointSlabs` and a flow constant across the width to the
+strip. The [proof](examples/Water/Basin.lean) bounds how much each
+slab can send and sums the shares after remapping. The model still
+assumes hydrostatic pressure. It cannot test that assumption.
+
+Try the column's hidden current in a circulation. After a quarter
+second on a 48 × 24 grid at 120 Hz, eight slabs put 6.386 µg of a
+1 mg dose east of the line. Refit the velocities from their two
+half averages after the first step and just 0.417 µg gets there.
+Leaving the dye rule alone makes this a test of the water.
 
 Run today's pool alongside the new one with two, four and eight layers.
 Give each run the same detailed preparation. A five-field snapshot
@@ -336,9 +342,19 @@ one free contact from rest, lasting 1/120 s. Read its angular speed.
 
 At `a645de0` all six trials took 360 accepted steps at 1440 Hz.
 Even with the same water clock, which rule spins the hoop faster
-depends on the grid. Repeat with the current reversed and compare
-the two work readings from a powered hoop, at the shaft and in the
-water. The motor can supply work while the water loses energy.
+depends on the grid.
+
+The [matched trial](waterworks/BASIN.md#start-with-a-current-every-grid-sees)
+uses 60 accepted steps at 240 Hz on 192 × 96 cells. It reverses
+the current and checks both work readings. The motor can supply
+work while the water loses energy. The free hoop gives a reason
+to replay the preparation. Ordinary Freeboard reads 0.009946 rad/s.
+With eight slabs the same half averages give 0.009754 rad/s when
+each half starts uniform and 0.009968 rad/s when the first and
+third cosines supply the initial profile. The difference survives
+sixteen slabs on this grid. Next give each pool a common history
+from rest and compare the first changed transfer before asking
+which hoop turns faster.
 
 **When should Freeboard change?** Leave a difference open if
 refinement moves it as much as changing the rule. A finer calculation
