@@ -22,6 +22,11 @@ records preparations, measurements and proposed calculations.
 At every cut ask **what can still respond to the water?** Try the
 same question about the hand, the hoop and a gate that can see dye.
 
+Next, [test what a square should remember](#what-should-a-square-remember).
+Start with two experiments we can solve by hand, one across the
+water and one through its depth. Then [compare pools](#how-should-we-compare-pools)
+on the same questions as we resolve more of the motion.
+
 ## One instant, three futures
 
 Freeze the [moving hand and hoop](FREEBOARD-PLAN.md#what-if-we-repeat-the-motion)
@@ -207,13 +212,142 @@ stress cancels the fitted correction's contribution to the moment
 of the cell averages. Enforcing that cancellation on the entire
 transport can lose a real signal.
 
-Next ask [which information should persist](waterworks/RIDDLE.md)
-when the preparation is gone. Two smooth releases have the same
-first moments and cell stresses yet transfer opposite momentum
-through the same cut. A disk inside one cell distinguishes them.
-Keep the [Lean calculation](examples/Water/Unseen.lean) and its
-[OCaml experiment](waterworks/mirror.ml) together. Preserve the
-JavaScript water as a control while deciding what to port.
+## What should a square remember?
+
+In the [four-cell riddle](waterworks/RIDDLE.md) the same first
+moments and cell stresses hide opposite transfers through a cut.
+The [proof](examples/Water/Unseen.lean) and [experiment](waterworks/mirror.ml)
+give a check at release. Opus 5.6 suggested following each parcel
+to the first face it reaches. Record the mass and sideways momentum
+due through each face by each date. Straight paths give the initial
+rates. Once the surface tilts, pressure can turn the water before it
+arrives. Use that record to check a calculation at release.
+
+On a second visit Opus proposed [the stripe experiment](waterworks/STRIPES.md).
+Start with eight periodic rows. We know the whole motion by translation.
+Carry a slope or rebuild it from nearby averages. Try both with the
+same flux and clock, then change the flux. Read finer runs over the
+original eight rows. In the nine-strip test even dividing each row
+in three leaves P and Q identical in every velocity average. Check
+what survives initialization. Give the observer only the readings
+at 2.50 and 7.50 s. Try to predict the reading at $10/9$ s.
+
+Opus offered three parcel totals that answer all three questions.
+We added R. It has the same three totals as P. At $5/3$ s even the
+**sign** differs. Keep some times, positions and preparations out
+of the choice of what to remember. A recording for a particular
+question can be cheaper than water that can take another push.
+
+Build this comparison first. Prove the balance in Lean and run the
+exact counts and numerical alternatives from OCaml. Keep the
+[shared arithmetic](examples/Water/README.md#reuse-the-formulas).
+Compare the ordinary JavaScript fluxes on the same rows. Keep the
+periodic boundary in the experiment. The player has walls.
+
+### Would the hoop feel the difference?
+
+First isolate one column at the resting depth of 1.12 m. Leave out
+horizontal transport. In the [strip's depth coordinate](site/freeboard/strip.js)
+$0\le z\le\pi/2$, give it the horizontal velocity
+
+$$
+u(z)=0.05(7\cos(7z)+9\cos(9z))\ \mathrm{m/s}.
+$$
+
+Every quarter has zero average. At quarter boundaries the two sines
+in the integral cancel. Use the strip's ordinary damping for 0.25 s.
+The ninth mode decays faster than the seventh. Read the velocity
+the [hoop](site/freeboard/hoop.js) would sample, without pushing.
+It weights the top and bottom halves by $1+b$ and $1-b$, with
+$b=\sqrt{2}-1$. With $T=0.09\times0.25$ the exact reading for this
+column is $0.1(1+b^2)(e^{-81T}-e^{-49T})/\pi$ m/s.
+
+| Velocity seen by the hoop | After 30 waits of 1/120 s |
+| --- | ---: |
+| Keep two or four layers | 0 m/s |
+| Keep eight or sixteen layers | −0.006355 m/s |
+| Evolve eight layers and refit from the two half averages after each wait | −0.000834 m/s |
+
+These are local checks of the strip mixer and refit at `a645de0`.
+Repeat with the current reversed. Keep the contact weights fixed
+for both sensing and pushing. As a separate experiment give the
+contact a smooth weight $(\pi/2)\cos z$. Its two half averages
+agree with the hoop weights. It reads zero throughout the exact
+motion because the first cosine is absent. Changing what the hoop
+can feel is a separate choice from resolving more of the water.
+If the hoop pushes too, compute its work with the same weights
+used to apply the impulse.
+
+### How should we compare pools?
+
+Build a small comparison pool in OCaml. Extend the equations of the
+[many-layer strip](examples/freeboard/stress.md#keep-more-of-the-initial-current)
+to both horizontal directions. Combine [all four faces](waterworks/joint.js)
+under hydrostatic pressure, then restore equal layers by overlap,
+carrying each donor's momentum and dye. Start sealed. Measure the
+wall forces separately. Check two uniform layers against `JointSlabs`
+and a flow constant across the width against the strip. Keep the
+same initial velocities, speed bounds and damping for these checks.
+Keep motion in two horizontal directions in every layer. The model
+still assumes hydrostatic pressure. It cannot test that assumption.
+
+Run today's pool alongside the new one with two, four and eight layers.
+Give each run the same detailed preparation. A five-field snapshot
+cannot recover a missing depth profile. For a developed wave, replay
+the preparation from the earlier common start.
+
+1. **Compare the same water.** Sum fine volumes, momenta and dye
+   masses over the original footprints and half depths before
+   forming velocities or concentrations. Sum actual transfers across
+   each physical cut over the same time window. Keep the two
+   directions separate. Record accepted steps and the time reached.
+   Save each question with its preparation, rule, measurement and
+   deadline so that the next model can answer the same question.
+2. **Find the first loss.** Check the initial averages, advance one
+   common interval and compare again. Then let each solver run freely.
+   On the fine grid refit the velocity profile once from the two half
+   averages. Repeat with a refit after every step. Measure the energy
+   change at each refit separately from the work of contact.
+3. **Vary one thing at a time.** Change the horizontal grid, water
+   clock and number of layers independently. Keep both the prescribed
+   strain and the released [rotation test](waterworks/DEFORMATION.md#can-rotating-the-water-change-layers).
+   Only the prescribed flow has a known zero lower dose. Follow the
+   wall reaction, the fold and the dose recovered at the rim.
+
+Return to the hoop. First integrate one prescribed push over each
+grid's cells and layers. Then repeat the same gesture and motor
+commands at [120 Hz](waterworks/contact_clock.js), letting each
+contact feel its own water. Compare hoop load and work on the
+water. Open the same rim and measure the first exit and cumulative
+spill at the same dates. Trace each dye dose on that run's transfers.
+
+**Try a contact before a whole gesture.** In a sealed pool one
+metre deep put opposite currents in the two halves. Relative to
+the centre, give the upper half velocity $(-y,x)/4$ in m/s,
+reversed below. At cell centres multiply by one out to radius 2 m,
+then by $\cos^2(\pi(r-2)/0.8)$ out to 2.4 m, then by zero. Run
+uncoupled with ordinary damping for 0.25 s. Give the default hoop
+one free contact from rest, lasting 1/120 s. Read its angular speed.
+
+| Grid | Ordinary (rad/s) | Four faces with fitted stress (rad/s) |
+| --- | ---: | ---: |
+| 192 × 96 | 0.0099398 | 0.0100735 |
+| 576 × 288 | 0.0101215 | 0.0101254 |
+| 960 × 480 | 0.0101586 | 0.0101285 |
+
+At `a645de0` all six trials took 360 accepted steps at 1440 Hz.
+Even with the same water clock, which rule spins the hoop faster
+depends on the grid. Repeat with the current reversed and compare
+the two work readings from a powered hoop, at the shaft and in the
+water. The motor can supply work while the water loses energy.
+
+**When should Freeboard change?** Leave a difference open if
+refinement moves it as much as changing the rule. A finer calculation
+still depends on the chosen equations. Take the cheapest improvement
+that survives new gestures and readings back to a playable trial.
+Check depth, volume, signed work and sustained frame cost. Let a
+player try the change beside the original. Keep the ordinary pool,
+browser film and bottle unchanged during this investigation.
 
 ## What can an observer find out?
 
