@@ -1,0 +1,11 @@
+(executable
+ (name cube)
+ (modules cube))
+
+(rule
+ (alias runtest)
+ (action (run %{exe:cube.exe})))
+
+(executable
+ (name native_fold)
+ (modules native_fold))
