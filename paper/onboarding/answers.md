@@ -1297,3 +1297,144 @@ the midpoint. A speck displacement of $4$ breaks the agreement.
 Skipping the drawing leaves the two simulated tip positions intact
 as long as the mark survives. The renderer reconstructs the join
 from them. No third trajectory was present until we added one.
+
+## §2.9
+
+**Hint.** At the surface add all the speeds. In the energy,
+which square changes when you push?
+
+From $11.16$ mm/s we get $21.16$ with **+10** and $1.16$ with
+**−10**. The first mode starts at about $-12.51$ mm/s. Its
+magnitude falls in the first trial and grows in the second.
+Energy falls with **+10** and rises with **−10**.
+
+For a nonzero push, $(U_1+J)^2=U_1^2$ gives $J=-2U_1$, about
+$25.02$ mm/s. With **+30** the first speed ends at about
+$17.49$ mm/s, so energy grows. The [longer lists](../../examples/freeboard/sealed.md)
+have $U_1<-11.97$ mm/s. This leaves both sides of $-15$ mm/s
+possible on that evidence alone. At $-15$ the push of $30$
+would break even.
+
+## §2.10
+
+**Hint.** How does the entire solution of a linear homogeneous
+system change when you halve its initial data? Bound the largest
+possible rise by putting all the initial energy into elevation.
+
+A reading with $|A|\ge0.34$ m witnesses a touch or a crossing.
+A dry last reading leaves the earlier dates open. The
+[enclosure](../../examples/freeboard/rim.py) bounds the motion
+between readings too. For at least eight modes the minus row
+reaches the line between $0.66$ and $0.68$ seconds. The plus
+row stays below it through one second.
+
+With half speeds, $A(0)=0$ and
+$$
+ |A(t)|\le\sqrt{2E(0)/g}
+ =\sqrt{\frac{1.12}{8(9.81)}
+ (1.56^2+0.6^2+1+0.7^2+0.9^2)}<0.270\ {\rm m}.
+$$
+Both miss the original lines. With the lines lowered too,
+$A(t)$ and the target heights have all halved. The first
+encounter time for the minus row and the miss for the plus
+row carry over.
+
+## §2.11
+
+**Hint.** Compare $(P-q)/c$ with $P/c$. Does closing the
+outlet now undo the releases before sample $190$?
+
+At sample $240$ both flows vanish. The plus row has collected
+nothing and the minus row about $188.22$ ml per metre. At
+sample $190$ the [minus trial](../../examples/freeboard/wall.mjs)
+still gives about $0.001367$ m²/s.
+
+Closing the outlet at the same arrival raises the level by
+$q/c$, about $0.413$ mm. The sealed wave stands $0.424$ mm
+above the open one. About $0.011$ mm remains unexplained by
+the present flow. At $P=ch$ any $q\ge0$ leaves the surface
+at or below the crest, so the outfall law gives zero.
+
+## §2.12
+
+**Hint.** Convert the old drop to metres before dividing.
+Which term in the quotient contains that drop?
+
+At launch the discharge vanishes and the quotient is undefined.
+The toy prints null. At ten microseconds the [two readings](../../examples/freeboard/opening.mjs)
+are about $0.33509$ and $0.00082$ s/m. At first opening
+the limit for all horizontal waves is $1/c$. For each fixed
+horizontal list the limit is zero.
+
+The old release adds $10^{-4}/10^{-6}=100$ s/m by itself.
+At first opening the integral of earlier releases starts from
+zero and is $O(t^{5/2})$. Resetting the clock at a reopening
+leaves a history that can already lower the surface there.
+
+## §2.13
+
+**Hint.** Express $2W/c$ in sample intervals. Subtract the
+release sample number from the observation sample number.
+
+The trip takes about $3.022$ seconds, or $725.2$ intervals.
+By sample $190$ even a signal sent at launch could not have
+returned. A signal sent at $190$ can first return at about
+$190+725.2=915.2$ sample intervals after launch, between
+samples $915$ and $916$.
+
+By $916$ there have been $726$ intervals since $190$ and only
+$724$ since $192$. The first release can contribute by this
+route. The second is too recent. The weir is dry at $916$
+while the returning disturbance lowers the surface by about
+$0.359$ mm. The discharged water stays outside.
+
+## §2.14
+
+**Hint.** Put the two distances end to end. Where does the
+second one finish, and how old must the release be to get there?
+
+At $20$ Hz, moving from five stations to fifty brings the
+estimate from $174.30$ to $187.89$ ml per metre, close to
+the outlet's $187.90$. Both use the same dated releases.
+
+The two paths cover $[0,2W]$. Integrating $-T'$ gives
+$V(t)-T(2W)$, leaving $T(2W)$ uncounted. For $t\le2W/c$
+all the dates used in $T(2W)$ are at or before launch,
+so the missing amount is zero. Even in the first second the
+[raised crest trial](../../examples/freeboard/wall.mjs) at
+$60$ Hz gives two zero counts. The surface clears the crest
+between samples $47$ and $48$.
+
+## §2.15
+
+**Hint.** The response is linear. What does exchanging the
+runs do to each factor of $e_i(Ke)_i$?
+
+Six squares and five opposite pairs give $6w_0-5w_{40}$
+for weights $w$ at the indicated delays. The [short sum](../../examples/freeboard/wall.mjs)
+is about $-0.880$. Adding the four pairs at two trips, then
+three, two and one at longer delays brings it to $+0.248$.
+
+Both $e$ and its drop change sign. Each product stays the same.
+The two root mean squares in the comparison are unchanged too.
+The alternating list sums to zero, so the term involving the
+square of that sum vanishes. The short sum still fails strict
+positivity. The estimate uses the whole history.
+
+## §2.16
+
+**Hint.** Compare outlets within each row and clocks down each
+column. In the refill, add the two new momenta before substituting.
+
+At $120$ and $240$ Hz the differences between outlets are
+$15.939-13.768=2.171$ and $11.780-10.312=1.468$ litres.
+Halving the tick reduces the ordinary spill by $4.159$ litres
+and the other spill by $3.456$. Both changes exceed either
+outlet difference in this trial. These four readings leave
+the accuracy of the corner law open.
+
+The lower half supplies $Bl/d=0.01$ m²/s. This replaces
+exactly what left the upper half, so $A'=0.20$ and $B'=0.49$.
+Their sum has fallen from $0.70$ to $0.69$ m²/s. In general
+$A'+B'=A+B-p$, which lets us check the loss even when the
+upper reading stays fixed.

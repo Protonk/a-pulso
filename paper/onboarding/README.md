@@ -22,7 +22,7 @@ proof.
 | [A date with no accidental zeros](zeros.md) | 1.20.16–17 | Test what isolated zeros say about an interval. Let an observer see the tolerance before excluding rows. |
 | [A supply of work before the visit](recent.md) | 1.20.18–20 | Locate work on one row and test what would let you shorten the window. |
 | [The fourteenth card](ace.md) | 1.42.1–4 | Move a hole round a suit, score the same rows twice and try taking a limit in two orders. |
-| [At the pool](pool.md) | 2.1–8 | Try a return stroke, a hoop, a surface reversal, a worn tile, two taps, a current, a moving probe and a white stroke. |
+| [At the pool](pool.md) | 2.1–16 | Try a stroke, a hoop and a moving probe. Follow a wave to the rim, open a weir and take the outlet back to the pool. |
 
 ## Take one step
 
@@ -70,6 +70,11 @@ verdict on that prediction before opening the question. Continue with
 releasing the hoop. In §2.4 start a new return stroke. The toys in
 §§2.5–7 use separate pools. For §2.8 the host can replay the collision
 with `node examples/freeboard/traces.mjs` after the prediction.
+
+For §2.9 use [the sealed strip](https://protonk.github.io/a-pulso/freeboard/?strip).
+Reset the wave between trials. Return to the console with toys
+for §§2.10–16. The sealed strip takes dates in seconds. The open
+strip takes sample numbers. Record the clock with each reading.
 
 ## After a first attempt
 

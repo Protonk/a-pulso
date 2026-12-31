@@ -29,7 +29,10 @@ SEQUENCES = {
     "zeros.md": ("1.20.16", "1.20.17"),
     "recent.md": ("1.20.18", "1.20.19", "1.20.20"),
     "ace.md": ("1.42.1", "1.42.2", "1.42.3", "1.42.4"),
-    "pool.md": ("2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"),
+    "pool.md": (
+        "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8",
+        "2.9", "2.10", "2.11", "2.12", "2.13", "2.14", "2.15", "2.16",
+    ),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
@@ -43,6 +46,14 @@ REVEAL = {
     "2.6": "~~~\nconsole.table(arrival.clocks())",
     "2.7": "~~~\n[p.product, q.product]",
     "2.8": "**What travels.**",
+    "2.9": "**Give it another ten.**",
+    "2.10": "**Try both.**",
+    "2.11": "~~~\nconst weir =",
+    "2.12": "~~~\nconst onset =",
+    "2.13": "~~~\nconst echo =",
+    "2.14": "~~~\nconst tank =",
+    "2.15": "~~~\nconst response =",
+    "2.16": "~~~\nfor (const hz of",
 }
 
 

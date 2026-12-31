@@ -160,7 +160,7 @@ informative as the one below.
 
 ### A separate route through the pool
 
-For §§2.1–8 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
+For §§2.1–16 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
 Keep the initial surface speed and the depth. Could both contributions
 shrink while the magnitude of their sum grows? Ask for a profile.
 For the two taps, ask when the prediction first applies and what
@@ -169,6 +169,15 @@ of arrival. For the probe, ask who chooses the sign and how often. For the white
 stroke, record a prediction before giving the three displacements.
 Save the verdict before asking about the two tolerances. Keep
 coordinates in the pool separate from screen pixels.
+
+At the strip, save both predictions before pressing either button.
+For the rim, ask which readings could establish a first encounter.
+Once the weir opens, keep separate columns for discharge now and
+volume so far. Ask how soon a return could change the reading.
+In §2.14 let the reader change the number of stations with the
+clock fixed before changing the clock. In §2.15 ask for both
+signs before giving either sum. Back at the corner, ask which
+pairs of runs change just one thing.
 
 ### Across the two sections
 
