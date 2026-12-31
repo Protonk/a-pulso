@@ -414,8 +414,17 @@ of its neighbour move transversely, both transverse momenta stay zero
 after exchange and mixing exactly when neither layer flows in.
 
 Ordinary play uses `refill` and `landing` from [Spill.lean](Spill.lean).
-`after_spill` relates the surviving layer contrast to the departing
-water. `recover` carries that relation through the mixing step.
+`refill_momenta` tracks each component of both layers. For depth
+$h>0$ and loss $0\le\ell\le h/2$, the lower layer transfers a fraction
+$\ell/h$ of its momentum to the upper layer. At a corner sum the
+losses and outgoing momenta of both faces first. [The outlet test](../freeboard/outlet.mjs)
+checks both components before mixing, including a corner at the cap.
+
+For one face `after_spill` uses the packet's tangential velocity $v$.
+The outgoing momentum along that wall is $\ell v$. At a corner
+the other face also carries normal momentum in this direction,
+so one packet's $v$ no longer suffices. Given the single-face
+relation, `recover` carries it through the mixing step.
 `certificate` propagates the measurement errors. The observer in
 [spill.js](../../site/freeboard/spill.js) can discard both depths.
 [Transit.lean](Transit.lean) proves `late_sign` for this smaller record.

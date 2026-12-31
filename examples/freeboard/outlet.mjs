@@ -1,4 +1,4 @@
-// node examples/freeboard/outlet.mjs
+// node examples/freeboard/outlet.mjs   (add --refine for 480 and 960 Hz)
 // Compare live two-layer pools. Only the head used at a wet face changes.
 import assert from 'node:assert/strict';
 import { DT, makeHoop, OutletPool, Pool } from '../../site/freeboard/toys.js';
@@ -212,7 +212,8 @@ function run(Model, dt, moving) {
 }
 
 const rows = [];
-for (const dt of [DT, DT / 2]) {
+const ticks = process.argv.includes('--refine') ? [DT, DT / 2, DT / 4, DT / 8] : [DT, DT / 2];
+for (const dt of ticks) {
   for (const moving of [false, true]) {
     const direct = run(Pool, dt, moving), corrected = run(OutletPool, dt, moving);
     assert.ok(corrected.litres > 0 && corrected.litres < direct.litres);

@@ -4197,3 +4197,9 @@ Each check prints the statement including its hypotheses. -/
 -- The work bound is derived by hand in examples/freeboard/signed-work.md.
 #check Water.WallWork.compare
 #check Water.WallWork.stability
+
+-- §2.16. What can we carry back to the pool?
+-- The scalar solve and both momentum identities apply at given inputs.
+-- The choice of incident level and the moving trials are numerical.
+#check Water.Wall.wall_solve
+#check Water.Spill.refill_momenta

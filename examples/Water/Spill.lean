@@ -57,6 +57,20 @@ theorem flight {start travel v x t dx dt : ℝ}
   rw [abs_mul]
   exact mul_le_mul_of_nonneg_left time (abs_nonneg _)
 
+/-- Track one component through a refill. At a corner, sum the lost
+depth and the outgoing momentum over both faces before applying this
+identity. The lower layer gives the upper layer half the lost depth
+at its own velocity, even when the entire upper half spills. -/
+theorem refill_momenta (h M S lost away : ℝ) :
+    let upper := (M+S)/2
+    let lower := (M-S)/2
+    let transfer := lower * lost / h
+    let M' := M - away
+    let S' := refill h M S lost away
+    (M'+S')/2 = upper - away + transfer ∧ (M'-S')/2 = lower - transfer := by
+  dsimp [refill]
+  constructor <;> ring
+
 /-- M and S are momenta before the release, v is the packet's speed
 parallel to the rim. The exported momentum in this direction is l*v.
 Divide the remaining momenta by b before using the mixing law. -/

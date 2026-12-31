@@ -61,7 +61,9 @@ refill it once with depth $d/2$ at the lower half's velocity.
 
 ## Move the contacts while the wall is wet
 
-Run `node examples/freeboard/outlet.mjs`. In the second trial the hand
+Run `node examples/freeboard/outlet.mjs` for 120 and 240 Hz. Add
+`--refine` for 480 and 960 Hz on the same spatial grid.
+In the second trial the hand
 moves again from $(9.5,4.5)$ to $(8.1,4.7)$ between 0.70 and 0.95 s.
 Couple a [hoop](../../site/freeboard/hoop.js) centred at $(7.9,2.9)$
 with the default drive before each tick starting at 0.50 s. Free its
@@ -71,11 +73,17 @@ shaft at 0.75 s. Both the driven and free phases see discharge.
 | --- | ---: | ---: | ---: |
 | Hands off | 120 | 15.939 | 13.768 |
 | Hands off | 240 | 11.780 | 10.312 |
+| Hands off | 480 | 10.090 | 8.885 |
+| Hands off | 960 | 9.325 | 8.235 |
 | Hand and hoop | 120 | 2.811 | 2.532 |
 | Hand and hoop | 240 | 1.413 | 1.288 |
+| Hand and hoop | 480 | 0.974 | 0.893 |
+| Hand and hoop | 960 | 0.801 | 0.736 |
 
-The order survives halving the tick. The change with tick length
-exceeds the difference between outlets. On the 120 Hz moving trial,
+The corrected pool spills less at each rate. In the moving trial even
+the change from 480 to 960 Hz exceeds the difference between outlets.
+With hands off the ordering of these two effects reverses at that
+last refinement. On the 120 Hz moving trial,
 104 ticks subdivide to respect the Courant limit. The same commands
 act on different currents. By 1.5 s the free angular speeds differ by
 about $0.000024$ rad/s.

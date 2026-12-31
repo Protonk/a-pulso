@@ -761,6 +761,31 @@ elevation derivatives. [The integer sign test](../examples/freeboard/certify-str
 and [the rational time brackets](../examples/freeboard/rim.py) are
 separate calculations. The wall stays sealed through both tests.
 
+In §§2.11–14 [open the right wall](../examples/freeboard/wall.md).
+[Wall](../examples/Water/Wall.lean) follows the arriving wave and solves
+for discharge. [WallCutoff](../examples/Water/WallCutoff.lean) checks the
+two frequency limits. [WallOpening](../examples/Water/WallOpening.lean)
+gives the first-opening test under the stated launch and memory
+hypotheses. [Try it again after a closure](../examples/freeboard/opening.mjs).
+What does a release from the first opening contribute now?
+The guide derives the positive response and the rule for transporting
+the dated releases. [WallVolume](../examples/Water/WallVolume.lean) uses
+the derivative rule to count the volume across all reflected paths.
+The [one-mode control](../examples/freeboard/telegraph.mjs) and the
+[continuous volume enclosure](../examples/freeboard/wall-volume.py)
+are independent calculations.
+
+In §2.15 take the difference of two discharge histories. The
+[work estimate](../examples/freeboard/signed-work.md) is a proof by hand
+for exact weights at the sample times. [WallWork](../examples/Water/WallWork.lean)
+proves the comparison given this estimate and a common monotone outlet law.
+In §2.16 [throw water into a corner](../examples/freeboard/outlet.md).
+The trial uses the immediate drop at the local depth.
+[Spill](../examples/Water/Spill.lean) checks how the two layer momenta
+change given the total loss through both faces. Compare the effect of
+changing the clock with the hand and hoop in motion. The strip argument
+does not justify this choice of incident level.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
