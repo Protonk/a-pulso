@@ -1,17 +1,25 @@
 # Waterworks
 
-Waterworks will be a separate interface for three Freeboard pools.
-Bring the same moment of play into each, pause it, change one thing
-and step forward. Keep [ordinary Freeboard](https://protonk.github.io/a-pulso/freeboard/)
-as the control. The pool readings below come from local experiments.
-The interface and the [bottle of contrast dye](#a-bottle-of-contrast-dye)
-are proposals.
+In [Freeboard](https://protonk.github.io/a-pulso/freeboard/) we start
+with what a player can feel and do. The model governs what happens.
+In **Waterworks** we start with an experiment. What can we change?
+What may the observer learn? Which two histories would make the
+instrument give the same reading when the answers differ?
 
-| Pool | What can I change? | What do we keep? |
+These are plans for three tanks outside ordinary play. Keep the
+ordinary pool as a control. The readings below are from local trials.
+
+| Tank | What stays fixed? | How do we use it? |
 | --- | --- | --- |
-| [Excursions](#excursions) | Lift my hands here. How high will the water go? | The water at release, with every contact detached |
-| [History](#history) | Take one push out of the film. What happens next? | The other recorded impulses in the chosen history and future |
-| [Rules](#rules) | Change how the hand meets the water. What does the same gesture do? | The path, contact dates and motor commands |
+| [Excursion](#excursions) | The water at release, with all contacts detached | Set a boundary, listen for a spill and trace its sources. A program can run the whole search without a picture. |
+| [Impulse](#history) | The other recorded pushes in the chosen history and future | Scrub a film and remove a push. The visual experiment in browser JavaScript is essential. |
+| [Motion](#rules) | The gesture and motor commands | Change one rule and compare the resulting forces. Run it from code. |
+
+Share a way to [record and check experiments](#one-model-three-tanks)
+and a [bottle of contrast dye](#a-bottle-of-contrast-dye). Only the
+Impulse tank needs a player interface. Start with the
+[two bells](#what-did-the-instrument-settle) and the
+[first checks for each tank](#what-to-build-first).
 
 The [paper](PAPER-PLAN.md#the-question-that-holds-the-paper-together)
 asks what becomes of a state when we turn the force off. First check
@@ -19,26 +27,37 @@ that the forced run reached the requested tick. If it stopped short,
 show where it stopped. There is no state at the requested date from
 which to start the experiment.
 
-Park the player with everything needed to resume. Save the recording,
-solver revision, grid, clocks, contacts and branch point. Line up the
-views by simulated time. Keep one camera, one scale and the last date
-actually reached by each run. Let a player carry a branch into another
-pool and see which inputs will travel with it.
+When a preparation comes from play, park the game with everything
+needed to resume. Also accept preparations made entirely in code.
+Compare branches by simulated time. Record the requested horizon and
+the last date actually reached independently of any bell or spill.
 
 Try one question across all three. **Did the water under my hand go
 over the rim, or did the wave send other water out ahead of it?**
-Select a spill, [find its sources](#which-water-supplied-this-spill)
-and test the answer with dye. For experiments on global regularity
-and the moving annulus, see the [periodic equations](#further-experiments-with-the-periodic-equations).
+Find a spill in Excursion. Go back before the stroke and label a patch
+of water. In Impulse remove the push. In Motion repeat the gesture
+with a different rule. Compare the fraction of that dose recovered at
+the same outlets by the same date. Keep [where the water came from](#which-water-supplied-this-spill)
+separate from which earlier action changed the spill.
+
+For global regularity and the moving annulus, see the
+[periodic equations](#further-experiments-with-the-periodic-equations).
 
 ## Excursions
 
 **What is the highest rim over which this water will spill if we leave it alone?**
 
+Release the water in the middle of a stroke. Give the **Excursion
+tank** a height and one second to run. A bell is a yes or no
+observation. The experiment can withhold even the time it rang.
+How closely can we bracket the answer by replaying that second
+without a single height reading? Now give the water a way out.
+**Which water went over?**
+
 ### Start from a tick in ordinary play
 
-Use the [workshop](site/freeboard/workshop.js) to copy the water into
-the [ordinary solver](site/freeboard/fluid.js). Keep the depth and
+Take a saved state from code or the [workshop](site/freeboard/workshop.js).
+Copy it into the [ordinary solver](site/freeboard/fluid.js). Keep the depth and
 all four momentum fields in every cell, the bed, the clock and which
 way the next sweep goes. Lift both hands, cancel pending strokes and
 detach the hoop. A hoop left to turn freely would still push the water.
@@ -49,14 +68,22 @@ happen over the next second if we let go. Can a player raise the
 surface under a hand while lowering the greatest height the wave
 will reach at the wall?
 
-### Choose the rim after seeing the wave
+### Search by ear
 
-Pick a positive number of ticks. Seal all four walls. After each accepted
-pair of sweeps read every wall cell where the outlet would be tested.
-In `afterTransport` add the accepted step length to the running
-time. Keep the greatest depth $M$, its place and its date. Measure
-the launch separately. The first outlet test comes **after** the
-first pair of sweeps.
+Seal all four walls. Listen on every face for one or more ticks.
+Ring at the first eligible sample strictly above the setting.
+Return **yes** on a ring, **no** on completed silence and **unknown**
+if the record runs out first. Try a higher setting after yes, a lower
+one after no. Halve the gap between a yes and a no. Unknown moves
+neither end. A bell changes no water.
+
+For the check, read the wall cells in `afterTransport` after each
+accepted pair of sweeps, just before the outlet acts. Date the test
+by adding the accepted step lengths so far to the start of the tick.
+Count ties together.
+Keep the greatest depth $M$, its places and dates behind the test.
+Measure the launch separately. A wall cell already above the setting
+can fall below it before the **first** test.
 
 Choose a uniform rim height $C$ above the floor. Restart the saved
 water with the ordinary outlet. The rim enters only in the spill
@@ -66,6 +93,51 @@ spill. For positive depths and steps in exact arithmetic the test
 is $C < M$. At $C = M$ the water touches the rim and none leaves.
 There is a dividing height and no highest spilling rim. Test
 equality with the unrounded peak from that clock.
+
+Ringing at $L$ and silence at $U$ put $M$ in $(L,U]$. Each answered
+midpoint query halves that interval. A finite bracket alone cannot
+tell us where the peak occurred or how many faces tied.
+
+Walk the rim up through the same history. At a low setting the
+first crossing might come from the hand. At a higher one a later
+reflection might be first. With a fixed, continuously armed rim,
+the first crossing can occur only at a new record height. To find
+a smaller wave behind a larger one, change when or where we listen.
+Narrow the time window and the stretch of wall separately. Then
+replay from the chosen earlier tick with a real outlet. Repeat
+after changing one earlier push and saving the new release state.
+
+### Change the listener
+
+* **Fixed.** Keep one height. **Armed.** Listen only after a chosen
+  date. Count the first eligible excess even if the rise began earlier.
+* **Floating.** Follow a slow local level plus a margin. Start the
+  level at launch depth. Test first, then move it towards the sampled
+  depth by the fraction $1-e^{-\Delta t/\tau}$ with $\tau>0$.
+* **Refractory.** Go deaf for a chosen time after each ring.
+  **Pursuing.** Raise the setting by a fixed increment after each
+  excursion and wait for another. Count a stretch above the setting
+  once, rearming after a sample at or below it.
+* **Dye selective.** Require both excess depth and a chosen minimum
+  upper concentration on the same face at the same test.
+
+Give every rule two uses. It can report a crossing without moving
+water, or it can operate a gate. Muting a bell on an open outlet
+still lets water out. A closed gate holds it back. Moving the rim
+changes only the discharge setting. The wall stays put.
+A sealed search predicts the first release only while the two
+histories agree and the test covers every possible release. After
+that, measure the open run. Only bisect a family whose yes answers
+persist as the setting falls.
+
+**How high can I put the rim and still hear from this water?**
+Mark a patch before the split. Keep every outlet shut until a
+face meets both the concentration test and the height test.
+With a fixed concentration threshold, the samples passing the dye
+test in the sealed record are independent of rim height. Search them
+by height, then verify the first opening in the live run. This
+question about a first opening differs from asking how much of
+the original dose will eventually escape.
 
 The test concerns the sampled dates. [A short spill](examples/freeboard/wall.md#did-we-miss-a-spill)
 can fit between samples. If a run stops early,
@@ -95,9 +167,57 @@ We chose 1.620 m after seeing the sealed peaks. Between 240 and
 Repeat with the other sweep order. Check the first wet date against
 the sealed record and measure volume in the open run itself.
 
-Drop dye under the departing hand. Compare the first spill, the
-date of the sealed peak and the dye mass recovered by face and date
-in the open run.
+### Which water went over?
+
+At 120 Hz the ordinary rim first spills at 0.650 s. Three right-wall
+lanes, 64 through 66 counting from zero, release 0.807 mL together.
+The sealed peak comes later, at 0.875 s on both faces of the near
+right corner. Select each corner face separately in the open run.
+Record each `send` before packet merging. The two faces share
+one upper layer and refill once.
+
+Choose one release or a stretch of wall and a time window. Go back
+to the lift. Did water under the hand supply it, or did the wave
+push other water out ahead? Use the [backward calculation](#which-water-supplied-this-spill)
+on that open run. Put a dose in the earlier water, predict the mass
+that will leave through the selection and replay forward. Go only
+as far back as the accepted transfers can be reproduced. A final
+snapshot cannot tell us the earlier shares. Repeat at 1.620 m and
+compare the contributing cells and layers at the two first spills.
+
+**Try to fool the dye bell.** Start at rest at 1.12 m with a 1.00 m
+rim, clear water above and 1 mg/L below. Listen at far lane 85 for
+at least 0.005 mg/L in the upper layer. A sealed run stays silent.
+At 120 Hz the open pool spills clear water at the first test.
+Refilling from below brings dye up. The second test should ring.
+
+Reverse the colours. Listen only on test two for a spill carrying
+at least 0.995 mg/L. At rims of 1.00, 1.10 and 1.12 m the
+[transfer rule](#what-moves-the-dye) predicts 0.98907 mg/L,
+0.99929 mg/L and no spill. The lowest rim dilutes the second spill
+enough to silence the bell. Bisection fails here.
+
+**Let the rim move.** Record the rule, its initial state and each
+dated setting. After an edit either replay the settings or run the
+rule on the new water. Test this with an initial 1.00 m rim. At
+each test use the depth at lane 85 before discharge to set the rim
+for the **next** test. Compare this live rule with replaying the
+settings from the sealed run, holding each until the next recorded date.
+Both open runs spill at the first test. At the third, only the
+live rule spills at lane 85.
+
+### Can you ring the inside while the outside stays silent?
+
+Hang a vertical curtain along interior cell faces. During a short
+window sum the [water crossing](#what-moves-the-dye) in each
+direction separately in each layer. Ring when one total exceeds
+the chosen volume. For simultaneous counterflow require opposite
+signs on the same face in the same accepted sweep.
+
+For a one-tick check use `const p = new Pool(); p.sy.fill(0.192);`
+and span columns 84 through 107 at $y=2.5$ m. On the first sweep
+one litre crosses each way in opposing layers. Set the curtain
+to half a litre. The net volume is zero and the rim stays dry.
 
 ### What should count as a blowup warning?
 
@@ -150,6 +270,12 @@ alongside it. These are tests of a two-layer numerical model.
 
 **Can removing one push make more water spill?**
 
+The **Impulse tank** is the visual experiment. Give it its own
+JavaScript page outside Freeboard. A person must be able to see,
+choose and remove one push, then follow its consequences from
+the same viewpoint. The page can run on its own with a prepared
+recording and the ordinary browser solver.
+
 Record the actual additions to `mx`, `my`, `sx` and `sy` by cell,
 date, contact and order. Start with the same grid. Use the
 [hand experiment](site/freeboard/exterior.js) as a precedent.
@@ -168,7 +294,7 @@ inputs on the edited branch. A live free rotor could respond differently.
 
 ### The time traveller
 
-Open History with a short film of the moving trial. Put a
+Open with a short film of the moving trial. Put a
 **historygram** immediately beneath the film. Let anyone scrub,
 remove a push and play forward without the console.
 
@@ -238,38 +364,47 @@ The two drops can now meet different water.
 
 **What does the same motion do under a different rule?**
 
-Draw a hand path and set the motor schedule. Play both against the
-ordinary pool and a copy with one rule changed. Start with the same
-water, hand reserve and rotor state. Leave the contacts live. Show
-the actual impulse, signed work, positive work charged, remaining
-reserve and free rotor speed alongside the two films. A different
-current changes what a moving hand can deliver.
+Make the **Motion tank** a callable experiment. Supply a preparation,
+a hand path, motor commands, two versions of a rule and a stopping
+date. Start both trials with the same water, hand reserve and rotor.
+Leave the contacts live. Return the first difference, the impulse and
+signed work at each contact, positive work charged, remaining reserve,
+free rotor speed and spill by face. A run needs no canvas or pointer.
+
+For a first comparison use the [moving trial](examples/freeboard/outlet.mjs).
+Select `Pool` and `OutletPool`. Only the head used for discharge
+changes. Check for agreement through the transport preceding the first
+spill. Locate the first different send, then follow the changed water
+into the next contact. At 120 Hz the two runs lost 2.811 and 2.532 L
+respectively by 1.50 s.
 
 ### What if we repeat the motion?
 
-Take History's edit back to the moving trial. Skip the hand motion at
+Take the Impulse edit back to the moving trial. Skip the hand motion at
 tick 84. Join the original path one tick into the second stroke,
 one thirtieth of the way along it, and finish on schedule. Keep the
 same motor commands and free the axle at 0.75 s. Recompute each
 push from the arriving water and the hand's remaining reserve.
-The historygram now belongs to the new run.
+Save the resulting impulses as a new recording. The Impulse tank
+can play it later.
 
 Pause just before tick 85. In a third live run, give the edited hand
 the unedited hand's `impulse` and `supplied` counters at that instant.
 Leave the edited water alone. Resume ordinary recovery and charging.
-Step once and compare the bars under the same hand.
+Step once and compare what the same hand delivered.
 
 | Moving trial at 120 Hz | Absolute hand impulse per unit density at tick 85 | Spill by 1.50 s |
 | --- | ---: | ---: |
 | Original motion | 0.05960 | 2.811 L |
 | Skip tick 84, resume the path | 0.06555 | 3.105 L |
 | Also restore the two counters once | 0.06054 | 3.413 L |
-| Skip that push, replay later impulses in History | 0.05960 | 3.477 L |
+| Omit that push in the Impulse tank | 0.05960 | 3.477 L |
 
-The hand remembers the omission even before it feels the new current.
-The one-time change to its reserve tests that memory. It leaves the
-other live responses free to change. Compare the fraction of a common
-earlier dose that escapes in each run.
+At the start of tick 85 the two edited live runs have identical
+water, rotor and commands ahead. Do those data determine whether
+more than 3.25 L will escape by 1.50 s? The two answers differ.
+Record the hand's two counters as well and ask again on that pair.
+Compare the fraction of a common earlier dose that escapes in each run.
 
 ### Which clock matters?
 
@@ -284,16 +419,17 @@ with the same dye dose.
 
 ## A bottle of contrast dye
 
-In **Excursions**, **History** and **Rules**, try a drop above
-two opposing currents. The upper half can carry dye to the right
-while the lower half carries it to the left. The net flow can be zero.
+In every tank try a drop above two opposing currents. The upper half
+can carry dye to the right while the lower half carries it to the
+left. The net flow can be zero.
 
-Put a **Drop** control beside the playhead in every pool. Pause, aim
-and preview the footprint. A tap gives one dose in milligrams. Holding
-delivers a stated mass per simulated second. Record the time, position,
-radius in metres, layer and mass. Apply once at the named tick before
-contacts. Integrate a held pour over each tick. Seeking restores the
-dye with the water and replays only doses due since the checkpoint.
+Add a dose to any experiment by date, position, radius in metres,
+layer and mass in milligrams. A sustained pour specifies a rate and
+a time interval. Integrate it over each tick. Apply each installment
+once before contacts. In the Impulse tank put **Drop** beside the
+playhead. Pause, aim and preview the footprint. Tap to dose or hold
+to pour. Seeking restores the dye with the water and replays only
+doses due since the checkpoint.
 
 Start with a uniform disk. For dose $M$ give each wet cell
 $M$ times its overlap area divided by disk area. Leave any remainder
@@ -305,17 +441,21 @@ as a separate control. Label it as such.
 Store dye mass separately in each half of each cell. Divide by its
 water volume in litres to read mg/L. Assume a dilute passive tracer
 with negligible volume, buoyancy and momentum. It cannot change the
-clock or the hand's reserve. Sinkage, buoyant plumes and the stirring
-caused by a real jet lie outside this first model.
+clock or the hand's reserve directly. Settling, buoyant plumes and
+stirring by a real jet lie outside this first model.
 
-The existing [texture called `dye`](site/freeboard/view.js) paints
+**A gate can make a passive tracer matter to the water.** If a gate
+reads the dye, changing a dose can change an opening, hence the
+subsequent flow. For a source check, hold the gate actions fixed
+or use a second tracer invisible to the gate. For a live intervention,
+recompute the decisions and the water together.
+
+Record upper and lower concentrations and the delivered and recovered
+masses separately. A bell can use these without revealing them.
+In the film use a common colour scale with units, mark values beyond
+it and label any column average. Keep a mass total beside the film.
+The [texture called `dye`](site/freeboard/view.js) already paints
 white strokes. Give the measured concentrations their own texture.
-
-Show upper and lower concentrations separately on a common scale,
-with units and a reading under the pointer. Label a column average.
-Give the same dye state the same reading at any display frame rate.
-Mark values beyond the colour scale. A bright pixel cannot tell us
-how much dye left the pool. Keep a mass total beside the film.
 
 ### What moves the dye?
 
@@ -358,8 +498,8 @@ Velocity damping alone moves no dye.
 * Check a motionless patch in level water, uniform concentration on moving water,
   counterflow, a split tick, a rejected step and a corner emptying the
   entire upper half. With no new source, mixtures stay within the
-  range of their donors. Compare all five water fields, steps, contacts
-  and spill tick for tick with the undyed run.
+  range of their donors. With the same gate actions, compare all five
+  water fields, steps, contacts and spill tick for tick with the undyed run.
 * Balance the delivered mass against pool, coping, air and ground, or
   against pool and cumulative exits in a bare pool. Report residuals
   and any negative mass. Never count an exit again as a packet.
@@ -376,10 +516,12 @@ Velocity damping alone moves no dye.
 
 ### Which water supplied this spill?
 
-Select a stretch of rim and a time interval. Scrub back to an earlier
-stroke. Shade each half-cell by the fraction of its water that will
-leave there during that interval on this run. Drop dye on a bright
-spot, then on a dim one. Predict the recovered mass before pressing Play.
+Select a stretch of rim and a time interval. Return to an earlier
+stroke. For each cell and layer compute the fraction of its water that
+will leave there during that interval on this run. Try equal doses
+at two sites with very different fractions. Predict both recovered
+masses before replaying. The resulting table can also colour a frame
+of the Impulse film.
 
 On a fixed water history with zero explicit diffusion, write each
 accepted transfer as $d'=P d$ on dye masses. Column $j$ distributes one
@@ -394,7 +536,7 @@ ones on wet donors. Multiply the weights by the earlier water volumes
 and sum to recover the selected spill volume. Dot each dose with the
 weights at its own date and sum to match a forward dye measurement.
 This describes the numerical mixture. It gives no individual paths.
-Recompute the weights if a push changes.
+Recompute the weights if a push, outlet or gate decision changes.
 
 <details>
 <summary>A check that catches a drop applied one step early</summary>
@@ -415,9 +557,98 @@ coefficient to $7/128$ even though the mass budget still closes.
 
 </details>
 
+## One model, three tanks
+
+Use **native OCaml** for the Excursion and Motion experiments.
+Start a small Dune library with a public interface for preparing
+trials, defining instruments, varying inputs and checking results.
+Make a batch of experiments callable from another program. A command
+line driver can be one client. Keep the Impulse film in JavaScript
+and let it run independently of the native tools.
+
+For the first version, have OCaml send a batch of trials to a local
+Deno process running [Freeboard's solver](site/freeboard/fluid.js).
+Keep the water steps, hand, rotor and discharge in one place. A
+passive listener can read accepted samples afterwards. A live gate
+must act inside the step before discharge. Send its rule and parameters
+up front and save the decisions. Test the rule against an independent
+OCaml reading of the same inputs. Measure the cost of recording and
+replay before deciding how much to move into native code.
+
+The [Lean generator](examples/EmitWater.lean) supplies arithmetic.
+Generating those expressions for OCaml would still leave the clocks,
+sweeps, contacts and rounding to check. Keep the ordinary solver
+available for every comparison.
+
+### What crosses between tanks?
+
+Give these inputs distinct OCaml types. Record the solver revision,
+grid, bed, units, clocks, branch point, doses and boundary decisions
+with each trial.
+
+* **Release.** Save the tick, next sweep, rim and inventory with
+  `h`, `mx`, `my`, `sx`, `sy` in row order. Use little-endian binary64
+  blocks so a rounded depth cannot move a bell. Include dye and
+  listener state when resuming an experiment.
+* **Impulses.** Save ordered additions by tick, contact and cell.
+  A film made from a Motion run can replay those additions. It
+  cannot infer the original gestures from them.
+* **Motion.** Save the motor schedule and each [input](site/freeboard/play.js)
+  with its delivery tick, event time, order, contact slot and action.
+  Feed each point when it became available. A queued future point
+  can change interpolation. Replay the prefix to restore live hand
+  and rotor state. The five water fields alone cannot do that.
+
+### What did the instrument settle?
+
+Follow [Dovetail's recordings](https://github.com/Protonk/Dovetail/blob/f915f209e3144a0ea5b924e7c0bfb554734bf44d/ocaml/RECORDINGS.md).
+List the intended histories independently. Save one column of
+readings per instrument, even before choosing a question. Give
+the observer only the chosen columns. Keep full samples separately
+for checking. Declare what counts as equality, for example the same
+bell bit or the same time bin. Check for missing jobs and conflicting
+retries before comparing distinct histories.
+
+For a finite list, return a checked table from readings to answers
+or two histories with the same readings and different answers.
+[Ask for another reading](https://github.com/Protonk/Dovetail/blob/f915f209e3144a0ea5b924e7c0bfb554734bf44d/ocaml/PARTIAL.md)
+only on unresolved cases. A bigger list can break a successful table.
+Try Dovetail's OCaml library for these finite checks. Keep the file
+format independent of any particular checkout.
+
+**Can two bells tell time?** On the [tick 72 releases](#try-tick-72)
+classify the first ring at 1.620 m as early (by 0.85 s), late
+(after 0.85 s through 1.50 s) or absent. Initially reveal only whether it rang
+at all. The 120 and 240 Hz trials agree on that bit. Give those
+two trials a second bell at 1.630 m, chosen after seeing the peaks.
+
+| Release | 1.620 m | 1.630 m | First 1.620 m crossing, kept for checking |
+| --- | --- | --- | --- |
+| 120 Hz | Yes | Yes | 0.841667 s |
+| 240 Hz | Yes | No | 0.854167 s |
+| 480 and 960 Hz | No | Unneeded | None through 1.50 s |
+| Same 120 Hz water launched two ticks later | Yes | Yes | 0.858333 s |
+
+On the original four runs the pair settles the question. Add the
+last run by launching the identical saved fields at tick 74 with
+the same next sweep and the same absolute deadline. The water takes
+no steps during the delay. Both bells still ring, yet the
+answer changes. Even the sealed maxima agree. No collection of fixed
+heights reporting only whether they were ever exceeded can tell this
+pair apart. A 1.620 m bell that stops listening at 0.85 s can.
+
+In a local check at `0188591`, Dovetail's two OCaml solvers and checker
+agreed on the table and the conflict. The five fields made a round trip
+through OCaml unchanged in all 737,280 bytes. On each of the five runs,
+OCaml read the sealed samples. Its first crossing step and all tied
+faces matched a separate open JavaScript replay at 1.460, 1.620 and
+1.630 m and at the exact peak, including silence at equality. This
+checks the exchange and a fixed listener. The OCaml interface for
+live rules and the cost of long runs still need testing.
+
 ## Further experiments with the periodic equations
 
-Keep these as candidates alongside the three pools. Give each a model
+Keep these as candidates alongside the three tanks. Give each a model
 label and its own state. The two-layer pool cannot supply a periodic
 three-dimensional velocity. The paper gives us exact controls for
 what the displays can reveal or miss. The dye tests below are proposals
@@ -597,17 +828,21 @@ It lies below both thresholds. The [stationary solution](examples/RestoreShear.l
 independently settles arrival here, and this shear can coast forever.
 In general, reaching the forced horizon leaves the global future open.
 
-## When can someone try it?
+## What to build first
 
-First reproduce tick 72 in the [console workshop](examples/freeboard/toys.md)
-and close the dye budget through one corner spill. Then give the three
-pools one shared Waterworks interface outside Freeboard.
-Let a person pin a date in their own run, choose the duration,
-move a rim against the sealed record and request an open replay.
-Mark where the wall was read and which branch supplied the reading.
-A future computed from a saved tick belongs to that branch alone.
+1. **Excursion.** Reproduce tick 72 and the two bells from a saved
+   preparation without opening a browser. Check the first send and
+   the counterflow curtain. Close the dye budget at a corner. Predict
+   a selected spill's dye mass from earlier doses and check it forward.
+2. **Impulse.** Put the tick 84 edit in a playable film. Test seeking,
+   removal and restoration in all four corners against sequential replay.
+   Include the early reversal and a dose on either side of the edit.
+3. **Motion.** Run the outlet comparison and the reserve intervention
+   from OCaml. Verify that a later delivery leaves the earlier prefix
+   unchanged. Pass the resulting impulses to the film and the released
+   water to the boundary experiments.
 
-Check that closing the experiment returns the parked game unaltered.
-Measure time and memory for repeated branches during sustained play.
-Keep long runs off the animation loop. Compare any change to ordinary
-play with the current pool on both the quiet and the hard trials.
+For every branch, check accepted step lengths, field values and exits
+against a direct run with the same inputs. Measure time and memory on
+the quiet and hard trials. Keep long runs off the animation loop and
+verify that returning to a parked game leaves ordinary play unchanged.
