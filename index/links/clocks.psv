@@ -1,0 +1,25 @@
+clocks-time-tests|uses|clocks-global|yes|After a forced arrival the positive discount preserves the sign of the fresh reading.
+clocks-one|contrast|clocks-two|yes|Testing with one asks only whether the prescribed run reached the date. The second test adds an infinite unforced future.
+clocks-zero|contrast|clocks-finite|yes|A missing run contributes zero by convention. An attained state of finite unforced lifetime would itself have reading zero.
+clocks-ratio|uses|clocks-one|yes|The test with one supplies the denominator and tells us when division is valid.
+clocks-photo|uses|clocks-cosine|yes|The wave formula gives both fresh readings while the coast contributes its own action.
+clocks-global|source|clocks-toromi|yes|Toromi supplies the equivalence between a positive reading and infinite unforced lifetime.
+clocks-coast|uses|clocks-contact|yes|At first contact the price would already cover the reference discount.
+clocks-back|uses|clocks-unconditional|yes|The coast estimate covers missing arrivals when the test is carried backwards.
+clocks-original|uses|clocks-extend|yes|The reserve supplies the same positive discount floor at every attained end.
+clocks-original-discount|uses|clocks-nearby|no|Comparison on each edited prefix yields a common discount floor for continuation.
+clocks-compose-test|uses|clocks-boundary|yes|Matching pieces would give a full arc, so absence forces failure of at least one piece.
+clocks-carry|extends|clocks-correct|no|The reference after insertion still uses the left endpoint of the original cell.
+clocks-three-limits|uses|clocks-compose|yes|The two pieces of the split cell charge its width just once.
+clocks-cancel|uses|clocks-rest|yes|An unrestricted kick can send the velocity to the unique state with reading one.
+clocks-trio|uses|clocks-continuations|yes|A common endpoint and action make every continuation agree across the different directions.
+clocks-shared|uses|clocks-midpoint|yes|The log price gap is twice the least error possible with a shared prediction.
+clocks-no-width|contrast|clocks-bit|no|The earlier bit answers a probe already tried. Here the word must serve all probes.
+clocks-no-width|uses|clocks-diameter|no|The probe of either return separates two returns sharing a word by more than the allowed diameter.
+clocks-waits|uses|clocks-persist|yes|Padding after the return requires a bound that survives the remaining wait.
+clocks-universal|uses|clocks-quadratic|yes|Every edited field in these returns ends close enough to rest for the quadratic bound.
+clocks-time|contrast|clocks-modulus|yes|Zero action of the original allows arbitrarily rapid decay of the kick itself.
+clocks-third|uses|clocks-weights|yes|The estimate at zero uses the weight gap obtained by testing the two cancellations.
+clocks-recur|uses|clocks-three-limits|yes|Once the word recurs, convergence for each fixed edit suffices.
+clocks-trace|contrast|clocks-unseen|yes|The full time trace supplies the derivative lost when only the last two driven coefficients are kept.
+clocks-height|comparison|clocks-passive|no|The passive extension also works when the vertical force changes.

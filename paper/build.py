@@ -12,6 +12,9 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import addresses
+sys.path.insert(0, str(addresses.HERE.parent / "index"))
+from catalogue import Index
+import print_index
 
 SOURCE = addresses.SOURCE
 EPOCH = "1798243200"
@@ -141,6 +144,7 @@ def references(blocks, labels, book):
         if block["t"] == "Header":
             opening = block["c"][1][0] in {"s-0", "s-1"}
         # A directory entry in the introduction or the proof map starts with §.
+        entry = None
         if opening and block["t"] == "Para" and block["c"][0]["t"] == "Str":
             entry = re.fullmatch(r"§(\d+(?:\.\d+)?)", block["c"][0]["c"])
             if entry:
@@ -148,6 +152,9 @@ def references(blocks, labels, book):
                     "latex", r"\nobreak\dotfill\hyperlink{ap-" + book[entry[1]].key
                     + "}{" + str(labels[entry[1]]) + "}"]})
         visit(block)
+        if opening and block["t"] == "Para" and entry and entry[1] == "4":
+            block["c"].append({"t": "RawInline", "c": [
+                "latex", r"\par\hyperlink{subject-index}{Subject index}"]})
 
 
 def check_pages(pdf, pages):
@@ -195,6 +202,11 @@ def manuscript():
     book = addresses.read()
     doc["blocks"], pages, labels = numbered_pages(doc["blocks"], book)
     references(doc["blocks"], labels, book)
+    data = Index(book)
+    data.verify()
+    subjects = print_index.layout(data)
+    doc["blocks"].append({"t": "RawBlock", "c": ["latex", print_index.render(subjects)]})
+    pages.extend([] for _ in subjects)
     return json.dumps(doc).encode(), title, pages
 
 

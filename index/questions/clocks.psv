@@ -1,0 +1,18 @@
+Clocks|Which time starts over when I turn the force off twice on the same film?|clocks-elapsed|clocks-film,clocks-wind|elapsed time reset
+Clocks|Which clock can I calculate from the horizontal kick before solving the row equations?|clocks-wind|clocks-elapsed,clocks-sum|wind integral
+Attainment|How do I test whether the run reached the requested date if I do not care what happens afterwards?|clocks-one|clocks-two,clocks-pushback|constant-one
+Switch-off|Which positive terminal result also certifies an infinite future after I remove the force?|clocks-two|clocks-one,clocks-original-discount|arrival and global coast
+Forced endpoint|Does assigning zero on a failed run tell me the speed at the missing date?|clocks-zero|clocks-finite,clocks-option|missing velocity
+Fresh reading|When can I divide two forced test values to recover what happens after switch-off?|clocks-ratio|clocks-one,clocks-third|ratio of terminal tests
+Discounted reading|Can I restore the old velocity and still get a lower value than at the start?|clocks-photo|clocks-matched,clocks-q|restoring the original
+Terminal tests|Where does a bound survive moving the test back through a prescribed continuous force?|clocks-pushback|clocks-compose-test,clocks-back|transport by a prescribed force
+Attainment|I have an original run through the horizon. How small a kick guarantees arrival without any assumption on its unforced future?|clocks-original-discount|clocks-reserve,clocks-extend|original suffix
+Impulse|Which part of a cell’s force do I subtract immediately after an edit inside the cell?|clocks-carry|clocks-due,clocks-split|both sides
+Continuation answers|What can replies to every finite list of future instructions recover about an attained cut?|clocks-continuations|clocks-public,clocks-erasure|velocity and accumulated action
+Messages|How far apart may the answers be if all histories in a class receive the same word?|clocks-diameter|clocks-midpoint,clocks-uncertain|diameter criterion
+Messages|What lower bound survives when both the interior insertion time and the finishing time are specified in advance?|clocks-waits|clocks-pad,clocks-last|fixed interior
+Messages|How much must I store if the kick is made at the exact final instant?|clocks-last|clocks-waits,clocks-short|edit at the finish
+Plane waves|Why can two approximate comparisons at the cancelling kicks be insufficient for the fresh answer?|clocks-insufficient|clocks-weights,clocks-third|gap at zero
+Signed observation|Where can the two actual driven coefficients both vanish although a neighboring row still carries a signal?|clocks-designed|clocks-survives,clocks-direct|both driven rows
+Signed observation|If I keep one small nonzero kick fixed and observe throughout the replay, what can I recover about the profile?|clocks-trace|clocks-amplitudes,clocks-open|one time trace
+Freeboard|At what stage does the solver choose the velocity of the layer giving up mass?|clocks-layers|clocks-printed|donor velocity

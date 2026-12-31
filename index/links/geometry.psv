@@ -1,0 +1,25 @@
+geometry-flat|uses|geometry-first|yes|At every order the earlier nonlinear derivatives vanish together, so the heat moments determine the next ones.
+geometry-count|uses|geometry-half|yes|The recovered coefficient gives a lower bound to compare with the strip estimate.
+geometry-no-disc|uses|geometry-weight|yes|A positive length of coast would supply exactly the spatial weight incompatible with all the cancellations.
+geometry-empty|contrast|geometry-first|no|The empty row sees an input born at a different output. Agreement of orders needs simultaneous vanishing.
+geometry-degree|uses|geometry-factorial|yes|The edge sum has positive lower growth after division by the factorial, contradicting the estimate on nested discs.
+geometry-exp|contrast|geometry-degree|yes|The normal exponential has no top degree from which to start the edge argument.
+geometry-chain|uses|geometry-triples|yes|The maximum sheet count gives the denominator whose powers limit each rotation chain.
+geometry-ring|contrast|geometry-dilate|no|The tuned profile realizes a cancellation excluded by a generic dilation.
+geometry-lines|extends|geometry-signs|no|A polynomial in the two squared lengths excludes finitely many transverse distances before testing the signs.
+geometry-separate|uses|geometry-leading-orders|yes|At one fixed date the leading orders force different nonlinear inputs at the retained key.
+geometry-negative|uses|geometry-omitted|yes|The two mixed terms vanish on the subgroup, leaving only pairs of omitted rows to cancel the quadratic term.
+geometry-stretch|extends|geometry-quiet|yes|Each cycle may choose any open part of the coast for its comparison.
+geometry-delete|uses|geometry-primitive|no|The preassigned divisor absorbs the whole cost of the allowed rate and label deletions.
+geometry-cycle|uses|geometry-label|no|After truncation a single rational translation distinguishes the retained list of input classes.
+geometry-fixed|uses|geometry-part|yes|There are only finitely many deletion sums. Their isolated zeros can be avoided at one common date.
+geometry-launch|uses|geometry-restart|yes|The instantaneous lower bound at each release also bounds the invariant count from below.
+geometry-independence|uses|geometry-squares|yes|Invertibility rules out a linear relation among the phase pairs by the matrix of derivatives at release.
+geometry-shear-limit|contrast|geometry-many|yes|The shear can survive the deletions while falling short of the strict size inequality required on a miss.
+geometry-induct|uses|geometry-shorter|yes|The convolution estimate bounds the mixed source involving two successive failed depths.
+geometry-thirty-two|uses|geometry-dual|yes|The dual bound pays for the first iterate with energy even without a fourth power estimate for the whole velocity.
+geometry-distinct-forest|extends|geometry-forest|no|The weighted allowance now pays for the unused input at each relay as well.
+geometry-late|uses|geometry-assign|yes|The integral controlling reassigned inputs becomes small on a sufficiently late interval.
+geometry-pack|uses|geometry-fixed-edges|yes|The edge set retains the local share bounds needed to control the uncovered work after deletions.
+geometry-any|extends|geometry-three-launches|yes|An additional vertical row changes the derivatives of the partners while fixing all four readings and their coefficients.
+geometry-radius|uses|geometry-inf|yes|A common third moment bound controls the tail distance, so the fourth root estimate leaves the fresh reading positive.

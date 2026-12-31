@@ -1,0 +1,12 @@
+Donors|Where does a rising slope leave every growing row beyond direct help?|transfers-no-help|transfers-rising,transfers-conditional|slope rises
+Helpers|What is the sum over signed input keys when I hold the recipient fixed?|transfers-four|transfers-helper,transfers-mark|four times
+Gross work|Can the same row balances come from assignments with different total amounts sent?|transfers-circulation|transfers-orders,transfers-relay|assignment
+Erasure|Can deleting the pair still shorten the input at the instant help disappears?|transfers-alternate|transfers-empty,transfers-gap|shorter input
+Sign changes|Where can I choose the date of the unique early crossing?|transfers-crossing|transfers-no-return,transfers-words|only crossing
+Launch stock|Why can many crossings still fit a fixed allowance if I vary the central amplitude?|transfers-shrink|transfers-largest,transfers-overspend|shrinking centre
+Central row|When does a test for zero at launch suffice to recover the full starting magnitude?|transfers-unit|transfers-cancel,transfers-unbounded-centre|detecting emptiness
+Product tables|What extra promise allows recovery on three rows with four readings?|transfers-collinear|transfers-five,transfers-lower|collinear centre
+Rank|Where is the parameter count recovered without an invertible square?|transfers-singular|transfers-invert,transfers-count|singularity
+Stability|For the chosen linear measurement what error exponent is sharp on bounded lists?|transfers-root|transfers-closure,transfers-minors|square root
+Private kicks|How do I test privacy at just one date for an arbitrary seed phase?|transfers-date-private|transfers-real,transfers-private|single date
+Right derivatives|Can I set the opening rates of the horizontal wave and the comparison independently?|transfers-prescribe|transfers-second,transfers-phase-rule|independent wave

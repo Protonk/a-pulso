@@ -1,0 +1,256 @@
+clocks-film|state|Clocks|physical date shared by both forced runs|Our prescription for the force uses the clock
+clocks-arrival|state|Attainment|reaching the chosen horizon before switch-off|did it reach $H$?
+clocks-sizes|state|Switch-off|different readings on two global futures|both unforced flows last forever
+clocks-state|state|State|regularity and constraints on the torus|real, mean-zero, divergence-free velocity of class
+clocks-keys|state|Fourier rows|both members of a conjugate pair counted|Count both members of each pair
+clocks-wiener|state|Wiener norm|weighted sum of Fourier coefficient lengths|W_j(u)=\sum_{k\ne0}|k|^j|\widehat u(k)|
+clocks-scale|state|Scaling|invariance of the order minus one sum|both keys and coefficients scale by $n$
+clocks-arc|state|Arc|right derivatives required before the endpoint|by right derivatives on $[s,t)$
+clocks-elapsed|fresh-clock|Clocks|elapsed time reset at each switch-off|This second clock starts at zero
+clocks-sum|fresh-clock|Action|integral of the squared order zero Wiener norm|A_u(s,t)&=\int_s^t W_0(u(r))^2\,dr
+clocks-integral|fresh-clock|Action|scale invariance of the time integral|cancels the change of time
+clocks-discount|fresh-clock|Discount|multiplication across successive pieces|Actions add across successive pieces and discounts multiply
+clocks-inf|fresh-clock|Fresh reading|infimum over attained unforced durations|G(a)&=\inf_{0\leq h<T_a}
+clocks-q|fresh-clock|Discounted reading|action counted from time zero|Q(t)=q_u(0,t)G(u(t))
+clocks-jump|fresh-clock|Fresh reading|two values at a jump|keep the two fresh readings at a jump separate
+clocks-finite|fresh-clock|Unforced lifetime|zero reading for any finite maximal lifetime|Then $G(a)=0$ whatever the duration
+clocks-blowup|fresh-clock|Unforced lifetime|bounded action excludes finite breakdown|Bounded action excludes finite breakdown
+clocks-global|fresh-clock|Switch-off|positive fresh reading exactly for global flow|G(a)>0\ \Longleftrightarrow\ T_a=\infty
+clocks-restart|fresh-clock|Restart|unforced lifetime and addition of elapsed times|exactly when $h+s<T_a$
+clocks-log|fresh-clock|Action|negative log of a positive fresh reading|entire remaining unforced action
+clocks-rest|fresh-clock|Rest|unique state with fresh reading one|its reading is strictly below one
+clocks-residual|price-residual|Residual|bound includes rows absent from the reference|must cover even frequencies missing
+clocks-reference|price-residual|Comparison|arrival required only of the reference|Only the reference needs to reach
+clocks-three|price-residual|Fresh reading|three times the distance bounds the change||G(a)-G(b)|&\le 3W_{-1}(a-b)
+clocks-join|price-residual|Kick|price weighted by the discount at the join|charges for the change at the join
+clocks-lattice|pair-two-transport-terms|Lattice sums|two extra derivatives bound the weighted sum|W_j(u)\le5\|u\|_{j+2}
+clocks-interpolate|pair-two-transport-terms|Wiener norm|interpolation between orders minus one and one|W_0^2\le W_{-1}W_1
+clocks-heat|pair-two-transport-terms|Heat flow|one derivative gained at positive times|gains one Sobolev derivative
+clocks-pair|pair-two-transport-terms|Transport|pairing both orders halves the self term|a factor of one half for the self-interaction
+clocks-zeros|integrate-difference-two-arcs|Fourier rows|right derivative of length at a zero|At a zero of the coefficient
+clocks-difference|integrate-difference-two-arcs|Comparison|common part of two forces drops out|Their forces may share any common part
+clocks-primitive|integrate-difference-two-arcs|Right derivatives|integral bound by subtracting a small slope|an arbitrarily small positive linear slope
+clocks-contact|stop-at-first-contact|Comparison|discount and field through first contact at 1/3|including the clock of first contact
+clocks-small|small-initial-norm-guarantees-global-coast|Small data|global flow up to size 1/3 in order minus one|The smallness condition is $W_{-1}(a)\le1/3$
+clocks-large|small-initial-norm-guarantees-global-coast|Small data|arbitrarily large coefficient sum at order zero|It allows arbitrarily large
+clocks-quadratic|small-initial-norm-guarantees-global-coast|Fresh reading|quadratic loss near rest|1-G(a)\le 1-e^{-2b^2}\le 2b^2
+clocks-wave|calibrate-reading-on-one-wave|Plane waves|pure heat decay of one opposite pair|Every product in $(b\cdot\nabla)b$ therefore vanishes
+clocks-cosine|calibrate-reading-on-one-wave|Fresh reading|exact formula for a single frequency pair|G(b)=e^{-W_{-1}(b)^2/2}
+clocks-cuts|keep-signed-changes|Cut|several positions at one physical time|even if several instructions share a clock
+clocks-instructions|keep-signed-changes|History|instructions that actually ran|A history is a list that has actually run
+clocks-coast-rule|keep-signed-changes|Coast|duration strictly below the unforced lifetime|check $h<T_u$
+clocks-kick-rule|keep-signed-changes|Kick|instantaneous addition leaves action unchanged|add it to $u$ at the current clock
+clocks-telescope|keep-signed-changes|Discounted reading|constant on coasts, signed changes at kicks|Thus $Q$ stays constant there
+clocks-inverse|keep-signed-changes|Kick|inverse pair cancels with both prices charged|The price charges for both
+clocks-list|guarantee-before-first-instruction|Attainment|advance guarantee for any coast lengths|For any nonnegative coast lengths
+clocks-surplus|guarantee-before-first-instruction|Action|positive margin budgets all future waiting|A+I_b(\sigma)\le-\log m
+clocks-photo|restore-photograph|Discounted reading|loss on restoring the original velocity|the photograph and its fresh reading. It lowers
+clocks-halving|restore-photograph|Plane waves|half-amplitude coast spends 3/8 in action|Its action is $(1-1/4)/2=3/8$
+clocks-overcharge|restore-photograph|Kick|global future despite price above initial reading|the price exceeds the entire initial reading
+clocks-coast|ensure-that-coast-reaches-its-end|Attainment|coast price below retained reference discount|If the total price is less than the discount
+clocks-stable|test-far-end-even-arrival-uncertain|Terminal tests|range and Lipschitz bound for stability|Call a test $\phi$ **stable**
+clocks-estimate|test-far-end-even-arrival-uncertain|Terminal tests|discounted on arrival, zero on failure|assign zero on failure
+clocks-unconditional|test-far-end-even-arrival-uncertain|Residual|coast test estimate for any size of price|with no smallness condition on the price
+clocks-coast-miss|test-far-end-even-arrival-uncertain|Attainment|missing coast below the contact threshold|The coast contributes zero by convention
+clocks-back|carry-test-backwards-through-list|Terminal tests|stability through any remaining instructions|a coast applies $K_h$ to the current test
+clocks-suffix|carry-test-backwards-through-list|Comparison|one bound independent of later list length|just three times the original discrepancy
+clocks-replay|prescribe-force-and-choose-edit|Force|same prescribed values after a velocity edit|It receives $f(r)$ at date $r$
+clocks-boundary|prescribe-force-and-choose-edit|Arc|right piece supplies the derivative at a join|the piece on the right supplies the derivative
+clocks-paid|prescribe-force-and-choose-edit|Discounted reading|prefix retained when the suffix is replayed|q_u(0,\tau)q_v(\tau,H)G(v(H))
+clocks-price|price-part-already-travelled|Force|discounted price on an attained prefix|The residual is $f(s+h)$
+clocks-after|price-part-already-travelled|Switch-off|global coast when the prefix leaves a margin|The unforced solution from $u(t)$ is global
+clocks-budget|reserve-kick-before-choosing|Force budget|reserve for one kick before proving arrival|The term $3R$ will be available
+clocks-equation|recover-equation-for-disturbance|Disturbance|replay by addition to the original path|adding the equation for $u$
+clocks-reverse|recover-equation-for-disturbance|Disturbance|reversal changes the mixed terms only|reversing $w$ reverses both mixed terms
+clocks-common|compare-two-paths-under-same-force|Uniqueness|common force and equal initial states|this proves uniqueness on the common interval
+clocks-nearby|compare-two-paths-under-same-force|Comparison|two attained paths under the same force|Whenever $3X(w(s))<p(t)$
+clocks-step|local-time-from-bounds-at-order-three|Local existence|step length from order three bounds alone|including when the norm of order five
+clocks-constant|local-time-from-bounds-at-order-three|Force|constant extension for the local construction|extend $f$ constantly beyond $H$
+clocks-smooth|integrate-smoothed-product|Heat flow|product estimate integrable at zero lag|Cutting off small lags
+clocks-ball|construct-local-solution-at-order-three|Local existence|contraction by one half on a ball of paths|Lipschitz constant at most $2c_\delta J=1/2$
+clocks-coefficient|construct-local-solution-at-order-three|Fourier rows|undoing heat on one coefficient at fixed lag|undoing that fixed multiplier
+clocks-translate|restart-from-every-point-local-solution|Local existence|second translation differences give order five|Taking a second difference gives
+clocks-compose|join-two-comparison-estimates|Comparison|add allowances across a common reference state|cancels the intermediate distance
+clocks-replace|change-target-discount-for-one-coast|Discount|two costs of changing the target on a coast|replacing it in the field term
+clocks-due|measure-impulse-held-for-cell|Impulse|force primitive controls the amount already due|the part of that impulse already due
+clocks-correct|subtract-impulse-still-due|Impulse|subtraction preserves the original target discount|with **the discount of $z$**
+clocks-density|subtract-impulse-still-due|Residual|one mesh bound also covers action density error|Both errors are bounded by
+clocks-mesh|approximate-attained-arc-by-schedule|Schedules|approximating any attained forced arc|We have made no assumption on its unforced future
+clocks-mode|bound-strong-norm-at-attained-endpoint|Strong norm|finite row limits pass an order three bound|Restrict the squared estimate to any finite set
+clocks-power|bound-strong-norm-at-attained-endpoint|Discount|power 32 controls the endpoint norm|its discount raised to power $32$
+clocks-extend|continue-under-uniform-lower-bound|Attainment|positive discount floor on every attained prefix|extend by the same positive
+clocks-original|continue-under-uniform-lower-bound|Force budget|construction of the original through the horizon|give a unique original arc
+clocks-original-discount|reach-horizon-from-original-arc|Attainment|edit certified by the original suffix discount|Only the original action after the edit
+clocks-option|attainment|Forced endpoint|discount and velocity on arrival, absence recorded|when the arc exists, and as absent otherwise
+clocks-zero|attainment|Forced endpoint|zero extension assigns no missing velocity|This convention assigns no velocity
+clocks-one|attainment|Attainment|constant-one test positive exactly on arrival|$T^f_{s,t}1(a)>0$ is equivalent to attainment
+clocks-two|attainment|Switch-off|positive G test detects arrival and global coast|to attainment with a global unforced future
+clocks-time-tests|attainment|Clocks|forced arrival and subsequent unforced lifetime|By the positivity law for $G$
+clocks-ratio|attainment|Fresh reading|ratio of terminal tests on arrival|$T^f_{s,t}G(a)/T^f_{s,t}1(a)$
+clocks-peak|attainment|Terminal tests|maximum over kicks detects arrival|$\max R=T^f_{s,t}1(a)$ by cancellation
+clocks-compose-test|attainment|Restart|composition of forced tests even on failure|In either case both sides vanish
+clocks-pushback|transport-stable-test-under-force|Terminal tests|stability under transport by a prescribed force|The transported test $T^f_{s,t}\phi$ is stable too
+clocks-range|transport-stable-test-under-force|Comparison|small discount within the error allowance|its whole answer is at most this allowance
+clocks-reserve|reserve-one-edit-at-any-date|Force budget|one original serves every allowed date and kick|before the date or the increment is chosen
+clocks-edit-price|reserve-one-edit-at-any-date|Terminal tests|edit cost weighted by the prefix discount|at most $3T^f_{0,\tau}1(x)X(d)$
+clocks-fresh-price|reserve-one-edit-at-any-date|Fresh reading|suffix discount weights the effect of an edit|q_u(\tau,H)|G(v(H))-G(u(H))|
+clocks-split|insert-edit-into-partition|Schedules|exact edit time inside a mesh cell|Insert the edit at its prescribed time
+clocks-two-arcs|insert-edit-into-partition|Replay|only the prefix and edited suffix required|plays no part in this hypothesis
+clocks-end-edit|insert-edit-into-partition|Kick|commuting additions at a partition node|the last two additions at that date commute
+clocks-carry|carry-unpaid-impulse-through-edit|Impulse|same unpaid amount on both sides of the edit|Subtract it on **both** sides
+clocks-fine|convergence-fresh-reading|Attainment|fine mesh threshold may depend on the edit|the threshold for the mesh size may depend
+clocks-three-limits|convergence-fresh-reading|Schedules|field, action and fresh reading converge|The argument includes the case $G(v(H))=0$
+clocks-fixed|read-action-inside-cell|Action|prefix limit inside an unfinished coast|including the elapsed part of any unfinished coast
+clocks-coarse|run-every-partition-under-budget|Force budget|arrival guaranteed even on the coarsest mesh|arrival even on the coarsest partition
+clocks-continuations|cancelling-kicks|Continuation answers|exact recovery of velocity and accumulated action|The continuation answers determine exactly
+clocks-cancel|cancelling-kicks|Kick|unique maximum at cancellation of the velocity|its maximum $e^{-A}$ uniquely
+clocks-tag|cancelling-kicks|Attainment|failure symbol separate from a zero reply|Give a separate failure symbol
+clocks-past|cancelling-kicks|History|past answers fixed by velocity and action|an answer about the past can be recovered
+clocks-public|ask-one-question-after-erasing-instructions|Public record|scalar rows, net impulse and all future replies|signed sum of all kicks and every continuation answer
+clocks-erasure|ask-one-question-after-erasing-instructions|Erasure|signed instructions hidden before naming the kick|remove the signed instructions
+clocks-probe|ask-one-question-after-erasing-instructions|Fresh reading|one return singled out by a matching kick|separates history $i$ from every other history
+clocks-bit|ask-one-question-after-erasing-instructions|Messages|one bit after the probe serves all wait times|A negative answer can leave many directions possible
+clocks-shell|give-many-directions-same-record|Plane waves|separated integer directions at one heat rate|have common length $N=MD$
+clocks-circle|give-many-directions-same-record|Lattice points|five directions on a circle of radius five|At radius five take
+clocks-trio|give-many-directions-same-record|Public record|three kicks return to rest with zero net impulse|The successive outgoing coefficients are
+clocks-matched|give-many-directions-same-record|Discounted reading|same edited endpoint with different log prices|The last kick leaves $-R U_j/2$ either way
+clocks-shared|give-many-directions-same-record|Messages|sharp log price error for two half-life edits|best shared error in $-\log Q$
+clocks-low|select-one-direction-with-kick|Frequency transfer|matching shifted probe creates a slow sine|the difference frequency is $\ell$
+clocks-eighth|select-one-direction-with-kick|Kick|margin of one eighth for every allowed probe|its final $Q$ is at least $1/8$
+clocks-finite-rows|control-residual-on-entire-second-coast|Residual|finite reference controls every row of a coast|The bound covers every row
+clocks-closing|bound-price-uniformly-over-continuations|Continuation answers|one error bound after the closing kick|No part of $\rho$ depends on
+clocks-wait|recover-fresh-answer-after-any-wait|Discount|elimination after any unforced wait|Maximizing over the last kick
+clocks-persist|recover-fresh-answer-after-any-wait|Action|short burst, separation after a fixed finite wait|while the separation at a chosen finite wait persists
+clocks-reader|reserve-edit-before-writing-message|Messages|one word before choosing both date and kick|Only now choose $\tau\in[0,H]$
+clocks-exact|reserve-edit-before-writing-message|Public record|exact initial state, duration and final field|The reader knows $u_0,H,b$
+clocks-live|reserve-edit-before-writing-message|Schedules|reserve secures global coasts after all edits|the edited discounted value is at least
+clocks-diameter|shared-word|Messages|diameter criterion within each class and question|have diameter at most $2\varepsilon$
+clocks-midpoint|shared-word|Midpoint rule|half the gap for two real answers|Two possible real answers cost half their gap
+clocks-pair-choice|shared-word|Erasure|separating question may depend on the pair|The question can depend on the pair
+clocks-no-width|defeat-every-finite-width-at-one-tolerance|Messages|no finite width at fixed error for three kicks|At error $R^2/100000$ **no finite width suffices**
+clocks-uncertain|defeat-every-finite-width-at-one-tolerance|Error bounds|sharp count of narrow intervals on matching probes|Each such return needs a word to itself
+clocks-five|defeat-every-finite-width-at-one-tolerance|Public record|two bits leave a pair of five returns ambiguous|The other two must share the fourth
+clocks-pad|fix-finishing-time-before-width|Clocks|initial rest fixes the finish, cut date can move|Its physical time $H-h$ can still depend
+clocks-waits|fix-both-edit-and-finish|Messages|failure at fixed interior date and fixed finish|prescribe $0<\tau<H$ before choosing
+clocks-last|fix-both-edit-and-finish|Messages|zero bits for an edit at the finish|When $\tau=H$ the reader knows
+clocks-universal|answer-at-coarser-tolerance-with-one-constant|Messages|one coarse answer for all returns to rest|the constant $1-16R^2$ suffices
+clocks-concentration|answer-at-coarser-tolerance-with-one-constant|Action|frequency dilation concentrates a fixed amount|by dilating the frequencies
+clocks-modulus|bound-action-on-every-short-interval|Action modulus|one short scale suffices at a given tolerance|a scale for each positive tolerance
+clocks-necessity|bound-action-on-every-short-interval|Messages|failure forces concentration on short intervals|if every finite width fails
+clocks-time|keep-exact-time-intervention|Clocks|date rounding fails uniformly even from rest|there is no uniform continuity in time
+clocks-fast|keep-exact-time-intervention|Plane waves|rapid halving at fixed kick size|lose half its velocity amplitude
+clocks-weights|remove-discount|Discount|two cancelling kicks bound the weight difference|$|p-q|\le E$
+clocks-third|remove-discount|Fresh reading|zero kick and discount floor give an error bound|m|G(x)-G(y)|\le E+|p-q|G(y)\le2E
+clocks-insufficient|remove-discount|Plane waves|two peak comparisons miss the gap at zero|At zero the gap is
+clocks-same-date|remove-discount|Kick|replacement at fixed time under a margin|a comparison at one date
+clocks-move|move-fixed-kick-through-schedule|Kick|moving an insertion costs time and original action|c_\lambda(e)(t-s)+\tfrac52\lambda A_u(s,t)
+clocks-isolate|let-kick-evolve-by-itself|Clocks|separate coast for the inserted kick|Start the unforced solution $z$ at $d$ on its own elapsed clock
+clocks-mixed|let-kick-evolve-by-itself|Residual|mixed interaction omitted on separate coasts|the two omitted mixed terms
+clocks-copy|let-kick-evolve-by-itself|Discount|keeping the cost of the kick’s own evolution|action the kick can spend
+clocks-delay|choose-time-from-kick-alone|Kick|smoothing time chosen without the history|For each $d$ fix in advance an elapsed time
+clocks-short|decide-message-must-supply|Messages|short wait answered from endpoint and lone kick|This costs no message
+clocks-long|decide-message-must-supply|Kick|long wait permits a smoother replacement|The message has half the error allowance left
+clocks-box|make-finite-catalogue-kicks|Kick|one actual evolved field per occupied box|Pick one family member per occupied box
+clocks-bin|encode-marked-cuts-in-one-finite-word|Messages|bounded bin count for arbitrarily many cuts|one answer per occupied bin
+clocks-mid-bin|encode-marked-cuts-in-one-finite-word|Midpoint rule|rounding the extremes’ midpoint in each bin|The midpoint and its rounding
+clocks-all-times|use-same-reader-at-all-physical-times|Clocks|one refinement tests every candidate word|select a violating question for each word
+clocks-grid|transfer-action-bound-to-fine-schedules|Action modulus|outward rounding on a finite grid of dates|rounding outwards
+clocks-pass|transfer-action-bound-to-fine-schedules|Force|finite message for originals with a common modulus|chosen from $H,R,m,\varepsilon,\omega$
+clocks-recur|choose-message-before-taking-limit|Messages|recurrent word chosen before taking edit limits|some word recurs infinitely often
+clocks-continuity|choose-message-before-taking-limit|Forced endpoint|endpoint limits with a Lipschitz reader|answer converges by its Lipschitz dependence
+clocks-linear|supply-common-modulus-from-force-budget|Force budget|order three bounds give a linear action modulus|Here the common bounds on the initial field and force
+clocks-fixed-reader|supply-common-modulus-from-force-budget|Messages|width chosen before the initial field|before choosing even the initial field
+clocks-plane|keep-difference-vertical|Planar flow|planar force preserves the horizontal subspace|planar force give a planar velocity
+clocks-height|keep-difference-vertical|Vertical velocity|invariance for a height-independent base flow|If a reference velocity is independent of $z$
+clocks-rescale|scale-only-vertical-input|Vertical velocity|arbitrary forcing over a global planar coast|Add **any** admissible vertical field
+clocks-margin|scale-only-vertical-input|Force budget|rescaling proves existence, margin can be lost|without transferring the numerical margin
+clocks-orthogonal|compare-fresh-readings-by-orthogonality|Fresh reading|strict loss from any nonzero vertical addition|positive excess action
+clocks-vertical-test|compare-fresh-readings-by-orthogonality|Vertical velocity|one surviving row gives strict ordering|just one surviving Fourier coefficient
+clocks-orient|replay-one-push-in-two-orientations|Replay|one horizontal kick across two wave orientations|Insert the same kick
+clocks-every|replay-one-push-in-two-orientations|Attainment|both orientations at arbitrary kick amplitude|positive terminal readings at every amplitude
+clocks-parallel|identify-two-driven-rows|Shear|parallel waves evolve without mutual transport|neither field transports the other
+clocks-theta|identify-two-driven-rows|Signed observation|spatial mean selects the two driven rows|normalized spatial mean of $v^X_z\sin x\cos y$
+clocks-band|identify-two-driven-rows|Fourier rows|nearest neighbours coupled by a decaying wind|multiplication by $\cos y$ averages the neighbors
+clocks-wind|uniqueness-in-whole-band-rows|Clocks|wind integral known before the replay|This clock is known before the replay
+clocks-unique-band|uniqueness-in-whole-band-rows|Uniqueness|bounded infinite band at any kick size|Uniqueness requires no restriction on the size
+clocks-superpose|uniqueness-in-whole-band-rows|Vertical velocity|linear response in the profile at fixed kick|Superposition in $a$
+clocks-equal|recover-two-complex-coefficients-from-one-real-number|Signed observation|one real value recovers two complex coefficients|w_1=w_{-1}=-i\Theta_a
+clocks-symmetry|recover-two-complex-coefficients-from-one-real-number|Reflection|row symmetry and alternating conjugation signs|adjacent rows have opposite parity
+clocks-direct|bound-difference-from-direct-heat-response|Signed observation|direct heat response in the small kick limit|this error tends to zero with
+clocks-integrated|read-transferred-signal-in-rows-zero-and-two|Signed observation|row zero records the time integral exactly|uses just the equation in row zero
+clocks-neighbours|read-transferred-signal-in-rows-zero-and-two|Frequency transfer|different time weights in rows zero and two|The row at $m=2$ has heat rate five
+clocks-pulse|cancel-direct-response-while-retaining-transfer|Pulse construction|zero impulse and vanishing direct response|Each force has zero signed impulse
+clocks-survives|cancel-direct-response-while-retaining-transfer|Frequency transfer|fixed profile leaves row zero for either kick sign|sufficiently small nonzero kick of either sign
+clocks-determinant|cancel-direct-response-while-retaining-transfer|Pulse construction|receiving rows give a positive determinant|strictly positive determinant
+clocks-designed|cancel-both-actual-driven-rows-at-prescribed-kick|Signed observation|both driven rows cancelled at a chosen kick|choose the profile **after** the kick
+clocks-split-read|cancel-both-actual-driven-rows-at-prescribed-kick|Fresh reading|strict ordering after both driven rows vanish|The determinant forces a nonzero real part
+clocks-unseen|shared-observations-cannot-determine|Erasure|full scalar records and final driven rows agree|all three new entries agree
+clocks-trace|recover-profile-from-signed-trace|Signed observation|one time trace recovers profile for a small kick|What the whole trace supplies is the derivative
+clocks-amplitudes|read-coefficients-by-varying-kick|Signed observation|kicks tending to zero determine all coefficients|along nonzero amplitudes accumulating at zero
+clocks-walk|read-coefficients-by-varying-kick|Dyck paths|earlier excursions can take either sign|each earlier one can take either sign
+clocks-odd|read-coefficients-by-varying-kick|Frequency transfer|row parity gives an odd series in kick size|vanishes unless $m+j$ is odd
+clocks-evade|defeat-finite-list-terminal-experiments|Pulse construction|one more pulse than terminal constraints|$n+1$ nonzero $C^1$ pulses
+clocks-finite-list|defeat-finite-list-terminal-experiments|Signed observation|finite terminal list admits a nonzero profile|profile is chosen after the finite list
+clocks-factorial|bound-later-crossing-undo|Clocks|factorial bound for later transfers|V_n(u,t)=C(u,t)^n/n!
+clocks-earlier|preserve-sign-earlier-signal-at-high-orders|Sign changes|early ordering fixes the sign at high orders|This is eventually positive by the choice of $M$
+clocks-tent|preserve-sign-earlier-signal-at-high-orders|Frequency transfer|tent weights give a lower bound despite heat loss|at least $\rho w_m$
+clocks-open|preserve-sign-earlier-signal-at-high-orders|Signed observation|open recovery problem for the terminal series|identify every $C^1$ transverse profile remains open
+clocks-check|replication|Lean|printed claims checked against formal hypotheses|Comparing their hypotheses and conclusions
+clocks-axioms|replication|Lean|inspecting the axioms used by a proof|replace `#check` by `#print axioms`
+clocks-client|replication|Attainment|checking whether a tracer bound assumes a replay|The first takes a replay as input
+clocks-replicate|replication|Freeboard|checking formulas and repeating measurements|checks the browser formulas against the library
+clocks-typeset|replication|Replication|tools required to rebuild the paper|with Pandoc, XeLaTeX and Poppler
+clocks-toromi|sources|Toromi|unforced lifetime, restart and comparison laws|supplies the periodic state and maximal flow
+clocks-strong|sources|Toromi|heat and restart estimates for forced arcs|§1.3 uses its heat equation
+clocks-energy|sources|Toromi|energy and enstrophy identities for the shear|§1.11 uses its
+clocks-versions|sources|Freeboard|versions of the solver and strip experiments|give the separate linear experiments
+clocks-epigraph|sources|Watterson, Bill|date of the Calvin and Hobbes strip|October 7, 1986
+clocks-lei|reading-message-and-moving-frame|Wiener norm|inverse frequency and dissipation in Lei and Lin|for the inverse-frequency norm and absorption
+clocks-analytic|reading-message-and-moving-frame|Analyticity|linear radius bound for small periodic data|a linear lower bound on the radius of analyticity
+clocks-zubov|reading-message-and-moving-frame|Discount|global paths assumed by Meng, Zhou and Liu|They assume global trajectories
+clocks-bourgain|reading-message-and-moving-frame|Frequency transfer|high to low in Bourgain and Pavlović|two high frequencies making a fixed low
+clocks-equality|reading-message-and-moving-frame|Messages|public coins for a fixed pair or all five probes|For **all five probes** on one fixed return
+clocks-yao|reading-message-and-moving-frame|Equality problem|two bits with shared random colors|For a fixed unequal pair success has probability
+clocks-frame|reading-message-and-moving-frame|Accelerating frame|one acceleration for all stable tests|one constant acceleration per tolerance suffices
+clocks-tao|reading-message-and-moving-frame|Tao|linear frame velocity chosen for each horizon|by choosing a linear frame velocity
+clocks-passive|follow-coefficient|Vertical velocity|passive extension of a planar flow|DiPerna and Majda extend a planar flow
+clocks-height-fails|follow-coefficient|Shear|height dependence allows horizontal feedback|to the horizontal equation. Projection leaves it alone
+clocks-unstable|follow-coefficient|Shear|instability of a maintained shear at low viscosity|linear instability of his normalized, maintained shear
+clocks-li|follow-coefficient|Fourier rows|converting Li’s vorticity weights to velocity|multiplication by $-4$ gives just the weights
+clocks-shear-decay|follow-coefficient|Shear|two original shells exempt from strict loss|now vanishes on **both** original shells
+clocks-circuit|follow-coefficient|Work|circulation ambiguity in ordered transfers|allow a circulation around the triad
+clocks-sender|follow-coefficient|Transfers|sender first when counting rates of squares|$J_{pq}=2A_{qp}$, sender first
+clocks-cut|follow-coefficient|Gross work|two totals with the same full signed cut|gross totals in §1.16.2 units
+clocks-half-plane|follow-coefficient|Phragmén–Lindelöf principle|superexponential decay in a half-plane|decays faster than every exponential
+clocks-flat|follow-coefficient|Sign changes|why mere flatness at launch falls short|Mere flatness would allow
+clocks-phase|which-products-occur-together|Gram matrices|generic real probes can use the covered square|Their measurements can use the covered square
+clocks-complete|which-products-occur-together|Rank|simultaneous minima for both eigenvalue signs|any rank minimizer attains both
+clocks-closure|which-products-occur-together|Product tables|rank three block passes only the closure test|Both minima are three
+clocks-zelik|which-products-occur-together|Exponential dichotomy|midpoint shift separates two decay directions|We use the two decay directions on a finite interval
+clocks-cost|which-products-occur-together|Condition number|relative errors in subtraction|relative allowance in §1.23.5
+clocks-kishimoto|which-products-occur-together|Kishimoto and Yoneda|quiet pairs and the route to an antipode|two routes to an antipode
+clocks-finite-support|which-products-occur-together|Finite support|classification on an open time interval|proves stationarity for Euler
+clocks-interior|which-products-occur-together|Cancellation|pure heat at a finite interior cancellation|at a finite interior cancellation every pair is quiet
+clocks-borel|averages-trees-and-planes|Borel’s lemma|shrinking cutoffs with increasing spatial order|We increase the spatial order too
+clocks-hardy|averages-trees-and-planes|Exponential moments|square root suffices for moment determinacy|an exponential moment of the square root
+clocks-biswas|averages-trees-and-planes|Analyticity|short restart with an exponential Fourier weight|Restart at $t-T$
+clocks-filter|averages-trees-and-planes|Filtering|mixed products vanish under subgroup averaging|drops both mixed products
+clocks-tree|averages-trees-and-planes|Horton–Strahler number|ties at a branch raise the count|adding one for a tie
+clocks-logarithm|averages-trees-and-planes|Wiener norm|logarithmic bound by a Fourier split|This recovers the split
+clocks-normal|averages-trees-and-planes|Lattice points|primitive normal length gives plane cell area|area of a lattice cell in the perpendicular plane
+clocks-multiples|averages-trees-and-planes|Lattice points|multiples counted in the reciprocal normal sum|once for each difference, multiples included
+clocks-hump|at-last-date|Uniform boundedness|gliding hump with cancellation against the trace|the final test to cancel against the trace
+clocks-sine|at-last-date|Wirtinger inequality|equality vectors on a finite path|ratios of consecutive entries of the sine vector
+clocks-jump-sign|at-last-date|Terminal trace|sign and factor of two in the energy jump|They subtract the limiting half-energy
+clocks-flux|at-last-date|Work|absolute summation of integrated row transfers|sum the **absolute values** of the integrated row transfers
+clocks-splitting|at-last-date|Work|splitting the absolute sum by Brezis and Lieb|with counting measure
+clocks-rates|at-last-date|Terminal trace|exact splitting alone gives no linear rate|This list fails the Lipschitz test
+clocks-leray|at-last-date|Squared slope|exponent from Leray’s gradient lower bound|Squaring gives the exponent of (152)
+clocks-layers|freeboard-and-games|Freeboard|donor velocity taken after each directional sweep|velocity of the thicker layer **after** each directional sweep
+clocks-printed|freeboard-and-games|Layer exchange|receiver and donor in two published formulas|the receiver's velocity
+clocks-discharge|freeboard-and-games|Freeboard|discharge unaffected by water on the deck|Water on the deck cannot reduce the discharge
+clocks-limits|freeboard-and-games|Stability|scope of the isolated mixing calculation|Stability of the whole pool does not follow
+clocks-two-counts|freeboard-and-games|Cancellation|two early head counts with the same error|both counts are too high by exactly the same amount
+clocks-terminals|freeboard-and-games|Summation order|common terminals and individual choices|The common terminals and the change of summation order
+clocks-card|freeboard-and-games|Rummy|two ace scores and a second vacancy|We walk a second vacancy
+clocks-annulus|freeboard-and-games|Work|moving annulus fails the projected product test|cannot be the projected products of its velocity

@@ -1,0 +1,25 @@
+paths-slab-delay|uses|paths-nearest|yes|The shortest two paths from the occupied rows give the first derivative that survives.
+paths-input|uses|paths-count|yes|A repeated date supplies zeros in successive fits, allowing the count to reach the last occupied row.
+paths-save|uses|paths-far-zero|no|Equal limits make the difference vanish at infinity and supply one more gap for the first fit.
+paths-power|uses|paths-rank|yes|A surviving column of the scaled inverse gives the upper bound on any common scale.
+paths-arbitrary|contrast|paths-input|no|A profile with infinitely many occupied rows need have no last nonzero coefficient.
+paths-strict|uses|paths-clamp|yes|The curvature estimate forces a nonzero central coefficient for the short replay with the stated sign.
+paths-tests|uses|paths-amplitude|yes|Two phases recover both components away from exceptional labels and continuity covers those labels.
+paths-integral|uses|paths-tails|yes|The impulse estimate pays for the error across the entire chain of transverse frequencies.
+paths-complement|comparison|paths-pair|no|Allowing arbitrary initial heights leaves each reflected pair sum fixed at its initial value.
+paths-moments|uses|paths-all|yes|Uniform convergence permits integration of the corrections term by term.
+paths-scale|uses|paths-rates|yes|The early correction costs less in order of magnitude than the late contributions to both heights.
+paths-late-fresh|contrast|paths-scale|yes|The same velocity from release onward allows any prescribed positive gap between lifted heights.
+paths-offset|uses|paths-dense|yes|Continuity and reflection fill in the missing speeds before integration.
+paths-irrational|uses|paths-shift|no|Changing the earlier drive realizes the ambiguity of a single wrapped trace.
+paths-optimal|uses|paths-shift|yes|Two actual drives realize the extreme displacements with the same replay velocity.
+paths-outlasts|uses|paths-balance|yes|The weighted loss and the phase constraint force the kick to stay strictly larger in magnitude.
+paths-amplify|contrast|paths-small-shear|yes|Beating playback holds for both shear sizes. Exceeding the initial size requires a stronger shear.
+paths-global|uses|paths-floor|yes|A positive lower bound on the fresh reading supplies the margin required at every finite date.
+paths-centre|uses|paths-one|yes|The constant test first ensures that the forced endpoint used as centre exists.
+paths-common|uses|paths-infimum|yes|Uniform recovery turns one positive floor along arbitrarily large accelerations into a global coast.
+paths-fluctuation|comparison|paths-fixed|yes|Translation preserves row lengths. The velocity estimate compares states in the moving frame.
+paths-infinite|contrast|paths-not-growth|yes|A positive transfer at every link leaves the loss to diffusion to be checked separately.
+paths-production|contrast|paths-list-size|no|The production estimate counts erased keys. The observation estimate also charges their lengths.
+paths-help|contrast|paths-mask|yes|Matching every deletion gain still allows a reversal in the effect of the perpendicular component.
+paths-key-first|contrast|paths-list-first|no|In the motion test the observer sees the chosen recipient before selecting the list.

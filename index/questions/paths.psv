@@ -1,0 +1,12 @@
+Slab averages|How many derivatives at release can miss a reversal of the vertical input?|paths-slab-delay|paths-signal-linear,paths-late-sign|first visible derivative
+Limiting amplitude|What does knowing the limit save when all measurements use one positive clock?|paths-save|paths-limit,paths-far-zero|saving one derivative
+Tracer heights|Can we prescribe the final distance after fixing both pulses in time?|paths-scale|paths-early,paths-impulse|vertical scaling
+Reflection|Which sets of labels suffice for every continuous record with opposite reflected values?|paths-dense|paths-complement,paths-amplitude|density after reflection
+Turn count|How bad can the reconstructed height error be when the second position is only approximate?|paths-near|paths-irrational,paths-semicircle|positive tolerance
+Playback|Where does the kick actually grow beyond its starting size?|paths-amplify|paths-outlasts,paths-early-help|ten percent gain
+Terminal tests|How can the observer choose a test using the very velocity being compared?|paths-centre|paths-threshold,paths-one|distance test
+Discount|What part of the laboratory velocity goes into the action?|paths-fluctuation|paths-restore,paths-track|fluctuation alone
+Unforced lifetime|What has to be uniform across the accelerated runs for them to establish a global coast?|paths-common|paths-global,paths-one-run|discount floor
+Transfers|Does the wait for a positive transfer have to grow as the chain gets longer?|paths-infinite|paths-finite,paths-not-growth|infinitely many links
+Erasure|Where does the length of an observed key enter the cost of testing all pair removals?|paths-list-size|paths-production,paths-erase|one observer across all removals
+Recipients|When can the observer choose a list after finding out which growing pair will be moved?|paths-key-first|paths-list-first,paths-one-time|after naming the key

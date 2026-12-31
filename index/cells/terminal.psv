@@ -1,0 +1,239 @@
+terminal-completion|keep-almost-whole-sum|Completions|quadratic radius for square log rates on a miss|Comparing any two such completions directly
+terminal-radius|keep-almost-whole-sum|Fourier rows|one retained edge sets the whole graph’s radius|contain **every key of the whole graph**
+terminal-length|which-lengths-carry-sum|Split lengths|discarding short edges using bounded energy|This costs at most $r^2 x_p E$
+terminal-eighth|leave-eighth-on-shorter-input|Split lengths|an eighth on the short input controls long edges|With no eighth to spare
+terminal-spread|leave-eighth-on-shorter-input|Lattice sums|the shell exponent that avoids a harmonic sum|Count the cube shells
+terminal-fourth|pay-for-all-divisions-together|Log rates|discarding edges with unstable division|Remove every edge on which this upper bound
+terminal-pairs|pay-for-all-divisions-together|Lattice sums|three pairs of roles cost at most 234 times energy|Each pair of roles costs $78 E$
+terminal-repair|put-comparison-back-in-order|Deletions|repairing local shares after four cuts|at most a tenth of its original sum
+terminal-order|put-comparison-back-in-order|Deletions|fixing the repaired graph before varying the list|Only now allow the list to vary
+terminal-log|has-to-paid-on-way-out|Action|logarithmic price of arrival after truncation|Even this finite preparation must either miss
+terminal-polynomial|has-to-paid-on-way-out|Completions|zeroing the tail meets the third moment test|since $Z$ can only decrease
+terminal-shell|change-sign-at-distance|Sign changes|a tail reversal affects only a finite band|Only pairs with
+terminal-superpose|change-sign-at-distance|Log rates|additive changes from spaced tail reversals|Each pair sees **at most one**
+terminal-joint|same-allowance-spent-at-every-gap|Completions|one bound on all spaced reversals together|The allowance in (80)
+terminal-sign|same-allowance-spent-at-every-gap|Log rates|polynomial test for excluding opposite signs|finite test for ruling out a change
+terminal-open|same-allowance-spent-at-every-gap|Sign changes|opposite square rates on a large share, open|squares carrying almost the whole sum
+terminal-carry|move-one-place|Residue classes|the two input digits determine the outgoing carry|The carry goes with us
+terminal-parity|move-one-place|Parity|five binary children realize both subset parities|Each parity occurs just four times
+terminal-paths|count-paths-that-have-few-choices|Branching|few crowded levels in one of finitely many bases|different failing bases at different keys
+terminal-strict|count-paths-that-have-few-choices|Residue classes|a modulus strictly above the ball diameter|The strict inequality matters
+terminal-share|turn-count-into-share|Split lengths|quadratic counts per output limit total share|at most $Cr^2$ shorter inputs
+terminal-cutoff|turn-count-into-share|Lattice sums|a moving cutoff for the two reciprocal powers|The cutoff moved with $X$
+terminal-five|which-splits-have-company|Branching|repeated groups of five along one binary path|five occupied children as often as prescribed
+terminal-subset|which-splits-have-company|Residue classes|testing all bases inside a subset chosen last|We can choose $J$ last
+terminal-once|use-shorter-input-only-once|Shorter inputs|one first moment pays for all uses of a key|counting each signed key once
+terminal-linear|count-at-earlier-output|Shorter inputs|linear counts restart at each earlier output|The count starts over at each output
+terminal-heat|count-at-earlier-output|Heat integrals|summing selected orders across all outputs|each pair $(a,h)$ occurs at most twice
+terminal-paste|let-each-row-choose-for-itself|Receipts|combining separate choices of orders at each row|We have kept each $W_p$ exactly
+terminal-except|let-each-row-choose-for-itself|Shorter inputs|uniformly small selections outside an exception|**every** selection with this count
+terminal-tied|put-back-signs|Receipts|keep both orders if either passes on a tie|On a tie one may pass
+terminal-three|put-back-signs|Branching|signed receipts from paths with three children|keep almost the full receipt
+terminal-five-three|which-choices-make-together|Branching|five current choices with separate earlier dates|The five receipts may use different dates
+terminal-stronger|would-cost-to-keep-five|Branching|five earlier children with a stronger bound|with the stronger earlier test whenever
+terminal-threshold|stop-before-adding-outputs|Receipts|a pointwise threshold at every passing date|At **every** passing date
+terminal-recur|next-choice-available|Branching|decreasing depth or stage renews the choice|depth stays put and stage decreases
+terminal-longer|next-choice-available|Shorter inputs|the longer partner may carry the relay|even when it was the shorter one
+terminal-two|two-different-splits-at-same-date|Residue classes|three children distinguish two unordered splits|Set aside both residues of the chosen pair
+terminal-same-date|two-different-splits-at-same-date|Observation dates|two splits share a date at each choice|Both answers at a given question
+terminal-depth|set-thresholds-before-depth|Branching|on a miss, one threshold for any finite depth|The same $M$ works all the way back
+terminal-groups|set-thresholds-before-depth|Receipts|a fixed share for each of two groups, open|each group carrying at least
+terminal-first|find-first-missing-date|Forced endpoint|first miss at or before a missed horizon|Hence $0<T\le H$ and the run misses
+terminal-compatible|find-first-missing-date|Uniqueness|assembling one motion on all attained prefixes|makes these choices agree with **one** motion
+terminal-join|find-first-missing-date|Joining|a full arc agreeing on every earlier prefix|Say it **joins** at
+terminal-rate|supply-every-row|Fourier rows|a Lipschitz estimate for each fixed key|The row is Lipschitz
+terminal-weak|supply-every-row|Terminal trace|weak convergence against a fixed test array|tends weakly to $a$
+terminal-limit|supply-every-row|Joining|every join has the limiting Fourier rows|Any join has precisely these rows
+terminal-defect|trace-tests|Energy defect|limiting energy minus the energy of the trace|before gives $D=E_*-\|a\|_0^2\ge0$
+terminal-distance|trace-tests|Terminal trace|two candidate traces test every squared distance|it suffices to try their two traces
+terminal-shared|trace-tests|Midpoint rule|optimal shared error on the two trace questions|halve it for the best shared error
+terminal-limits|trace-tests|Summation order|energy outside finite sets has two iterated limits|where $F$ increases through finite sets
+terminal-strong|trace-tests|Energy defect|zero exactly at strong convergence in mean square|Equivalently, for each $\varepsilon>0$ some fixed
+terminal-tight|trace-tests|Energy defect|a fixed cutoff with small tail arbitrarily late|leaves $e_F<\varepsilon$ arbitrarily late
+terminal-zero|trace-tests|Joining|vanishing defect is necessary, sufficiency open|We have yet to infer a join
+terminal-recurring|join-at-trace|Joining|one recurring third order norm bound suffices|the second line alone gives a join
+terminal-identify|join-at-trace|Terminal trace|the rows identify the endpoint after continuation|The first line now identifies the endpoint
+terminal-attained|join-at-trace|Attainment|joining for the same start and force|attainment is exactly joining
+terminal-escape|join-at-trace|Strong norm|escape outside every fixed finite set on failure|norm past each bound
+terminal-unsolved|join-at-trace|Terminal trace|whether a state as trace alone forces a join, open|the first line in (93) can then hold
+terminal-head|head-to-tail|Continued fractions|equal heads separate with the same appended digit|Append the same digit 2
+terminal-minkowski|head-to-tail|Minkowski’s question mark|vector series with alternating geometric weights|Use $y\mapsto z/2-y/4$
+terminal-second|put-both-derivatives-on-fixed-partner|Joining|uniformly bounded Laplacian as a criterion|a bound $B$ on $\|X(t)\|_0
+terminal-dual|put-both-derivatives-on-fixed-partner|Terminal trace|moving two derivatives to the fixed test vector|Move the factor $|k|^2$
+terminal-hump|choose-dates-before-cancellations|Gliding hump|pairs of dates chosen before any cancellations|We have yet to use a single value
+terminal-either|choose-dates-before-cancellations|Observation dates|near orthogonality works in either order|Both directions have norm one
+terminal-stable|later-choice-undo-this-one|Gliding hump|the remaining tail cannot reverse a chosen sign|The $1/6$ pays for **all** remaining places
+terminal-unbounded|later-choice-undo-this-one|Sign changes|one test vector gives unbounded readings both ways|same vector $P$ gives both signs
+terminal-head-zero|ask-trace-for-zero|Summation order|vanishing finite heads with divergent final test|The second line has no limit
+terminal-glide|ask-trace-for-zero|Joining|passing zero limits to every completed comparison|Whenever every individual comparison tends to zero
+terminal-hindsight|ask-trace-for-zero|Terminal trace|choosing the multipliers with hindsight|we chose their multipliers with hindsight
+terminal-clockless|must-know-how-far-from-end|Gliding hump|testing a new date without knowing the end time|Nothing about the trace has entered (102)
+terminal-forced-dates|must-know-how-far-from-end|Observation dates|success at successive places forces convergence|even without requiring them to be in order
+terminal-line|ask-other-input|Input lines|the full output vector serves as the step|keeping the step $k$
+terminal-fixed-line|ask-other-input|Terminal trace|every fixed input line gives its predicted limit|Every fixed line gives the right answer
+terminal-row-square|ask-other-input|Fourier rows|squared row equation with a separate end date|choose $t$ separately for every $p$
+terminal-band|how-often-one-input-pay|Dyadic bands|charging one input across all eligible radii|The geometric series ends
+terminal-one|how-often-one-input-pay|Nonlinear input|common bound for individual rows across a band|a common bound for every row in the band
+terminal-sup|different-dates-in-every-band|Dyadic bands|summable suprema with separate peak dates|the **suprema**
+terminal-array|different-dates-in-every-band|Observation dates|choosing each row from a date or the trace|opposite keys to come from the same date
+terminal-sparse|selection-that-change-with-every-use|Dyadic bands|uniform tail cutoff under a quadratic key count|We may choose $F$ and **all** the dates
+terminal-change-line|selection-that-change-with-every-use|Input lines|choosing fresh lines in each band|At the next radius the lines may all change
+terminal-line-count|few-keys-on-every-line|Input lines|combining whole lines with a few keys on the rest|every remaining line in each band
+terminal-line-step|few-keys-on-every-line|Lattice points|a box forces dependence on the step length|The dependence on the step is necessary
+terminal-all|change-output-too|Terminal trace|sparse input errors uniform in scaled output|simultaneously for **all** $k$
+terminal-partner|change-output-too|Nonlinear input|a second cutoff for the moving partner|Choose this second cutoff
+terminal-half|pay-with-different-parts-same-row|Energy defect|limiting error per length at most half the defect|D/2+\varepsilon
+terminal-polar|pay-with-different-parts-same-row|Nonlinear input|orthogonal components split the energy cost|The sum of the two squares
+terminal-settle|pay-with-different-parts-same-row|Terminal trace|zero defect settles each fixed nonlinear output|every fixed output settles
+terminal-direction|keep-sign-discrepancy|Deletions|a signed discrepancy survives sparse removal|Even after deleting **any** selection
+terminal-many|many-times-on-many-lines-at-once|Input lines|a late discrepancy forces many uses in one band|more than $L R$ different lines
+terminal-links|let-neighbors-exchange-jobs|Input lines|combining both orders into a link|Group the two orders
+terminal-alternating|let-neighbors-exchange-jobs|Nonlinear input|near half energy with no adjacent transporters|without consecutive transporting rows
+terminal-reciprocal|continued-fraction-for-how-far-back|Continued fractions|a reciprocal recurrence budgets neighboring links|Reserve $r_j$ times the square
+terminal-cosine|which-vertices-have-to-pay|Wirtinger inequality|cosine bound from excluding long runs of links|We need only the vertices actually touched
+terminal-equality|which-vertices-have-to-pay|Wirtinger inequality|sine weights approach equality on separate states|equality weights for the discrete
+terminal-mark|which-vertices-have-to-pay|Input lines|marking the ends of all overlapping runs|Overlapping runs cause no problem
+terminal-price-links|threshold-for-consecutive-uses|Energy defect|cosine threshold for a run of consecutive links|the strict inequality (117)
+terminal-switch|threshold-for-consecutive-uses|Input lines|the order passing the test may change at each step|Which order can change at each step
+terminal-consecutive|mark-a-return|Input lines|adjacent links above a quarter of scaled defect|forces consecutive pairs there
+terminal-common|mark-a-return|Dyadic bands|a common band for the ends of long runs|The **ends** are in the common band
+terminal-three-limits|loss-on-every-sufficiently-large-finite-set|Energy defect|three ordered limits of loss on the same rows|We compare the **same** rows
+terminal-both|both-signs-at-same-date|Work|positive defect forces both signs large together|simultaneous row comparisons
+terminal-double|both-signs-at-same-date|Work|nonlinear rate of the full squared amplitude|nonlinear contribution to the derivative
+terminal-bounds|outputs-and-their-own-inputs|Work|bounding sparse outputs and selected input lines|Each output can make its own selection
+terminal-resistant|positive-gap-would-require|Deletions|retaining over 99 percent of signed row work|Each retained row on both sides
+terminal-two-bands|positive-gap-would-require|Energy defect|crowded bands of both signs at one late date|The bands can differ
+terminal-relay|positive-gap-would-require|Helpers|can weaker rows relay nearly all the work?|relay almost everything
+terminal-cross|add-helper|Cut|signed outflow after internal cancellation|Every transfer internal
+terminal-ordering|add-helper|Transfers|sender first and twice the ordered work|indices in the order
+terminal-helper|add-helper|Helpers|identical landings hide the enlarged cut|Enlarging the cut asks
+terminal-midpoint|add-helper|Midpoint rule|error 64 for predicting the enlarged cut|Half the gap
+terminal-integrate|quantity-recover|Energy defect|integrated cuts recover it from every fixed start|take $r$ arbitrarily close
+terminal-jump|quantity-recover|Energy|sign and factor of two in the terminal jump|the final value comes first
+terminal-interchange|where-to-take-absolute-value|Summation order|summing first gives zero at each date|What if we add first?
+terminal-majorant|where-to-take-absolute-value|Energy defect|positive gap rules out a common integrable bound|no integrable majorant
+terminal-late-start|where-to-take-absolute-value|Cut|a late start chosen per cube can erase the limit|choose the start on each cube
+terminal-sources|length-destination|Transfers|a separate source list at each destination|a different list at every
+terminal-radius-cut|how-far-to-go|Cut|finite enlargement by the square root of the count|the smallest allowed enlargement
+terminal-recover|how-far-to-go|Energy defect|finite destinations suffice for a fixed start|Only the new rows are needed
+terminal-layers|change-both-ends|Transfers|disjoint successive layers on the same interval|The layers are pairwise disjoint
+terminal-chronology|change-both-ends|Receipts|integrated comparisons leave time order undecided|a row receives before it sends
+terminal-third|where-third-row|Transfers|half the radius keeps the transporting row nearby|**All three rows** lie
+terminal-repeat|where-third-row|Fourier rows|excluding triple reuse even up to conjugacy|roles permuted
+terminal-middle|did-same-rows-send-on|Transfers|internal transfer covers mismatched amounts|transfer **inside** the middle layer
+terminal-retained|stays-at-row|Work|gain and loss after cancellation over time|a net nonlinear loss
+terminal-weight|stays-at-row|Joining|finite first moment of net gains suffices|a row losing on balance contributes nothing
+terminal-loss|use-sign-before-discarding|Work|a second moment bound for net losses|Drop the trace and heat
+terminal-signed|use-sign-before-discarding|Heat integrals|net gains bound a shorter heat integral|shorten the heat integral
+terminal-five-weight|single-interval-suffices|Joining|equivalent work tests from first to fifth power|weights between
+terminal-action|single-interval-suffices|Action|bounding action by an integrated third moment|I$ stays bounded
+terminal-integer|move-cut-twice-as-far|Cut|doubling every integer radius tests joining|the difference is exactly
+terminal-telescope|move-cut-twice-as-far|Summation order|dyadic radii telescope and lose the test|signed sum telescope
+terminal-table|unit-through-every-cut|Transfer tables|one unit through every finite cut around the root|finite set containing the root
+terminal-opposite|unit-through-every-cut|Summation order|opposite totals in an antisymmetric table|The joint sum fails
+terminal-price|how-much-did-each-repetition-cost|Transfer tables|finite total price for infinitely many passages|the upper bound works also at the root
+terminal-tweak|let-layers-keep-little|Transfer tables|length weighting leaves three per layer|**three per layer**
+terminal-multiplicity|let-layers-keep-little|Cut|overlapping comparisons count layers repeatedly|This adds $3/2$
+terminal-heat-tail|who-supplies-price|Heat integrals|cut excess bounds the heat in the tail|Discard the trace
+terminal-supply|who-supplies-price|Nonlinear input|the same tail funds a more distant cut|the very coefficients in (142)
+terminal-sqrt|how-fast-excess-disappear|Energy defect|inverse square root lower bound on cut excess|the cuts must approach their limit from above
+terminal-half-gain|how-fast-excess-disappear|Work|infinite half moment of gains at positive defect|even a **half power**
+terminal-fail|try-table-again|Transfer tables|divergent cut series can fail the excess bound|This table fails
+terminal-sharp|try-table-again|Cut|inverse root upper bound at all large radii, open|the integrated heat
+terminal-four|four-worth-eighteen|Rummy|the four frees the ace to gain fourteen more|The four itself scores four
+terminal-ace|walk-hole-round|Rummy|a forced change with seven possible transitions|Choose any one of the seven transitions
+terminal-lift|walk-hole-round|Rummy|one ace at two ends of a lifted log scale|The two places over the cut
+terminal-score|give-every-row-same-middle-date|Work|the extra gain from splitting at one common date|Integrate **before** taking the positive part
+terminal-overlap|give-every-row-same-middle-date|Cancellation|subtracting overlap of like signs in row losses|For like signs
+terminal-mask|give-every-row-same-middle-date|Summation order|equal size lists can miss a moving unit|Both eventually include each fixed row
+terminal-net|work-gap|Energy defect|receiving then giving recovers the entire gap|The first contribution alone tends to
+terminal-absolute|work-gap|Summation order|absolute work gap equals the energy defect|Passing the limit through this sum
+terminal-cross-price|work-gap|Midpoint rule|two absolute work gaps price the trace questions|the best shared error in §1.39.3
+terminal-split|work-gap|Work|zero score at the endpoint despite a possible gap|Formula (147) concerns the limit from below
+terminal-dates|work-gap|Observation dates|separate row dates link three summable totals|the three sums are finite together
+terminal-brezis|work-gap|Brezis and Lieb|splitting absolute sums by vanishing overlap|general splitting argument
+terminal-lipschitz|how-fast-old-loss-change|Work|summable Lipschitz constants for old losses|We can add these constants
+terminal-offset|how-fast-old-loss-change|Observation dates|two shifts can offset a changed signed total|equal sums require both a rise and a fall
+terminal-tests|four-tests-at-one-row|Work|four tests combine work signs with a rise and fall|Each positive reading passes all four tests
+terminal-phase|four-tests-at-one-row|Phase|four tests agree on strips from incompatible dates|No date on this motion gives the assembled field
+terminal-altered|four-tests-at-one-row|Observation dates|paired work can cancel with unequal amplitudes|disagree even about the length
+terminal-fixed|which-start-move|Energy defect|four tests at each late date recover the gap|every sufficiently late** $t$ gives
+terminal-move|which-start-move|Observation dates|moving the start can shrink either reading at will|bring $r$ up to it
+terminal-range|which-start-move|Observation dates|arbitrary positive totals if peak losses diverge|every positive finite value
+terminal-rates|rate-when-gap-zero|Joining|three equivalent rates on the square root scale|the equivalence of the three rates
+terminal-restricted|rate-when-gap-zero|Dyadic bands|changing dates on sparse sets preserves the defect|even if $F$ changes
+terminal-primitive|rate-when-gap-zero|Work|row cancellation needs the primitive at that date|we now have an extra term
+terminal-leray|leave-room-for-force|Squared slope|on failure, an inverse square root lower bound|Hence $Y(y)>N/4096$
+terminal-force|leave-room-for-force|Residual|two comparisons allow room for the remaining force|actual arc as reference
+terminal-rational|make-unknown-term-disappear|Work|a rational weight cancels the unknown rate per row|There is no $w_p$ left
+terminal-cover|keep-list-through-interval|Joining|one finite list throughout a short interval|finite subcover
+terminal-window|keep-list-through-interval|Work|small work on a sequence of windows forces a join|throughout those windows would give a join
+terminal-trivial|how-far-must-next-date|Observation dates|one step priced by its square root always passes|We can always take a sufficiently short step
+terminal-drop|how-far-must-next-date|Joining|one successor priced by the difference of roots|subtracted **after** taking the roots
+terminal-successor|try-to-take-one-step|Joining|a finite maximum argument avoids iterating steps|If it has a positive maximum
+terminal-midway|try-to-take-one-step|Observation dates|one successor at or beyond halfway suffices|The drop in
+terminal-final|let-last-date-chosen-last|Observation dates|one finite list works for all later closing dates|The very same list works
+terminal-strike|let-last-date-chosen-last|Deletions|choosing rows to strike after the closing date|after seeing $b$
+terminal-largest|take-out-largest-readings|Deletions|bounding the cost of erasing the largest readings|outside a fixed finite set
+terminal-common-tests|take-out-largest-readings|Work|many rows pass four tests for each closing date|even the rows that pass may change
+terminal-matched|at-middle-date-itself|Matched rate|right derivative with two strict earlier tests|If either earlier inequality fails
+terminal-strict-roles|at-middle-date-itself|Sign changes|on failure, many rows give and shrink at once|Each is now giving and getting smaller
+terminal-threshold-test|matched-threshold|Matched rate|strict late bound of one over 262144000|for every sufficiently late
+terminal-limsup|matched-threshold|Matched rate|equivalent test by a strict upper limit|upper limit to be strictly
+terminal-equivalence|matched-threshold|Joining|vanishing scaled matched rate for a fixed start|For every fixed attained
+terminal-peak|matched-threshold|Attainment|late bound equivalent to a positive kick maximum|the kick table in
+terminal-earlier|matched-threshold|Receipts|simultaneous earlier receipt remains open|**receive together**
+terminal-future|matched-threshold|Switch-off|the free lifetime question after a successful join|Whether the coast from it lasts forever
+terminal-return|catch-return|Freeboard|timing a second stroke to meet a returning wave|when the second stroke starts
+terminal-spill|catch-return|Spill|litres over four walls depend on the tick rate|At twice as many ticks
+terminal-brake|starts-hoop|Hoop|forward turn after a half second under brake|brake stopped the hoop
+terminal-contact|starts-hoop|Hoop|drag from eight patches amid a local reversal|water throughout all eight patches
+terminal-back|starts-hoop|Surface velocity|a backward reading above two forward layer means|Both halves are moving forward
+terminal-fit|surface-turn-around-on-its-own|Layer averages|two cosines fitted to the saved column|these determine the fitted curve
+terminal-turn|surface-turn-around-on-its-own|Viscosity|ninefold damping rate explains the surface turn|Viscosity damps it at nine times
+terminal-hidden|surface-turn-around-on-its-own|Surface velocity|matching means and energy can hide a reversal|The choice of two cosines mattered
+terminal-faces|surface-turn-around-on-its-own|Layer averages|face momentum uses a mean square|opposing currents average to zero
+terminal-worn|one-worn-tile|Freeboard|faster mixing over one tile spoils reflection|both tiles are ordinary
+terminal-twin|one-worn-tile|Viscosity|two waits recover the starting cosine amplitudes|the exact sums at one and two seconds
+terminal-neighbor|will-resting-cell-move|Freeboard|shifting either tap gives the same unsigned record|The two tables agree
+terminal-first-sweep|will-resting-cell-move|Directional sweeps|all neighbour sign choices force initial motion|Among the 32 choices
+terminal-after|will-resting-cell-move|Surface velocity|rotating one current changes the final sign|After the second sweep and mixing
+terminal-strip|current-one-cell-away|Directional sweeps|a change from the end travels one column per tick|reach one column farther in
+terminal-order-sweeps|current-one-cell-away|Directional sweeps|depth loss with zero transverse speed|sends out its own water
+terminal-visible|current-one-cell-away|Clocks|first motion and a one millimetre per second test|at least 1 mm/s
+terminal-probe|currents-run-together|Surface velocity|one probe path hides whether currents oppose|first probe mixes them
+terminal-seven|currents-run-together|Probe paths|seven unsigned readings recover a signed product|Seven values fix it
+terminal-path|currents-run-together|Probe paths|changing the route between fixed endpoints|closer to the first row in between
+terminal-tips|middle-white-stroke-travel-with-water|Tracers|two moving tips and a freshly drawn midpoint|renderer joins the two tips afresh
+terminal-step|middle-white-stroke-travel-with-water|Layer exchange|the thicker layer sends its surplus each sweep|restore equal depths
+terminal-hands|middle-white-stroke-travel-with-water|Freeboard|two fingers share impulse and positive work|shared allowances for impulse
+terminal-deck|middle-white-stroke-travel-with-water|Spill|packets land on a film that drives a passive ring|ring exerts no force
+terminal-sealed|push-speed-up-surface-and-take-energy-out|Sealed strip|one horizontal wave drives every odd depth mode|Every odd mode receives a share
+terminal-braking|push-speed-up-surface-and-take-energy-out|Energy|a faster surface while a push brakes the slow mode|Our positive push brakes
+terminal-undo|push-speed-up-surface-and-take-energy-out|Work|push order changes total positive work|Add only the positive
+terminal-longer-list|push-speed-up-surface-and-take-energy-out|Sealed strip|bounds preserving the energy sign beyond 64 modes|For every longer list
+terminal-hidden-rim|did-ever-reach-rim|Sealed strip|hidden currents decide whether the rim is reached|The minus row reaches the line
+terminal-paired|did-ever-reach-rim|Weir|a line on a sealed wall records contact alone|The walls stayed sealed
+terminal-derivatives|did-ever-reach-rim|Layer averages|equal launch readings hide a third derivative|The last is
+terminal-rim-tail|did-ever-reach-rim|Error bounds|eight depth modes suffice to decide rim contact|For eight modes this costs less
+terminal-weir|how-much-leaves-now|Weir|a unique discharge at a fixed incoming wave|There is one answer
+terminal-incoming|how-much-leaves-now|Open strip|tracking the incoming wave along a characteristic|the spatial derivatives cancel
+terminal-instant|how-much-leaves-now|Weir|omitting the present drop overstates outflow|over $7\%$ too much
+terminal-dry|how-much-leaves-now|Spill|a dry reading after earlier discharge|the weir is dry at that reading
+terminal-limit-order|did-every-finite-list-miss|Summation order|finite horizontal lists miss the immediate drop|Each fixed list gives zero
+terminal-opening|did-every-finite-list-miss|Weir|quadratic or cubic shortfall at first opening|The shortfall from
+terminal-reopening|did-every-finite-list-miss|Open strip|a prior release alters the reopening quotient|At a reopening an old release
+terminal-memory|when-release-come-back|Open strip|local memory acts before the first reflection|without a return
+terminal-echo|when-release-come-back|Reflection|a release disturbs the weir after a round trip|no contribution from a path
+terminal-front|when-release-come-back|Reflection|leading weight in continuous and sampled returns|before interpolation
+terminal-omit|when-release-come-back|Weir|the outflow change on omitting the reflected wave|Omit only the reflected signal
+terminal-volume|count-water-twice|Open strip|integrated drop counts the released volume once|the integral counts
+terminal-volume-error|count-water-twice|Error bounds|matching volume counts can both underestimate|even perfect agreement would give too little
+terminal-miss|count-water-twice|Weir|a crest crossing between dry samples|every sample in the first second is dry
+terminal-signed-work|release-changes-sign|Work|truncating reflected history can reverse the sign|discard the history from two trips
+terminal-rms|release-changes-sign|Open strip|sampled work bound controls discharge differences|root mean square discharge
+terminal-between|release-changes-sign|Work|a reversal between samples can hide negative work|when the sampled work is positive
+terminal-corner|carry-back-to-pool|Weir|two corner faces share one available depth|both faces use the same head
+terminal-replace|carry-back-to-pool|Layer exchange|the lower current replaces half the lost depth|supplies half the lost depth
+terminal-tick|carry-back-to-pool|Spill|halving the tick matters more in the corner trial|larger than the difference between outlets
+terminal-moving|carry-back-to-pool|Hoop|changing the outlet feeds back on the axle speed|Even the final angular speeds

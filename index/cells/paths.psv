@@ -1,0 +1,183 @@
+paths-slab-mean|slabs-measure|Slab averages|all cuts recover the transverse mean|Taking averages on shrinking intervals
+paths-slab-price|slabs-measure|Kick budget|uniform cost bound for distant vertical rows|independent of $N$
+paths-nearest|slabs-measure|Fourier rows|nearest neighbours carry the signal into the mean|its rows $z_j(t)=\widehat u_z(1,j,0;t)$
+paths-slab-delay|delay-first-visible-derivative|Slab averages|order of first visible derivative set by row distance|must take the upper neighbor at every step
+paths-slab-action|delay-first-visible-derivative|Fresh reading|opposite inputs split the means at equal action|$W_0$, the action and the fresh $G$ agree at all elapsed times
+paths-wind-odd|fix-wind-before-choosing-input-modes|Shear|fixed sine wind with freely chosen odd input modes|Fix an integer $m\ge1$
+paths-dates-rule|fix-wind-before-choosing-input-modes|Observation dates|successive derivatives at a repeated positive date|A block of $p$ copies
+paths-signed|fix-wind-before-choosing-input-modes|Signed observation|sine projection vanishes at every launch|Every release starts with $S(0)=0$
+paths-limit|prove-that-limiting-amplitude-exists|Limiting amplitude|integrable derivative after removing heat decay|This bound is integrable
+paths-row-bound|prove-that-limiting-amplitude-exists|Shear|all generated rows bounded after rescaling|There is no truncation
+paths-signal-linear|write-observations-as-linear-functions-input|Slab averages|linearity of the signal, its derivatives and its limit|are linear in $b$
+paths-column|write-observations-as-linear-functions-input|Reflection|imaginary rows reduced to a half-line|the rows stay imaginary with this reflection law
+paths-block|invert-every-leading-square-block|Fitted coefficients|invertibility from opposite integration directions|integrating the first group backwards
+paths-stationary|turn-stationary-fitted-coefficient-into-zero|Fitted coefficients|stationary last coefficient forces a zero one row up|Appending zero solves the next fit
+paths-endpoints|read-zeros-supplied-by-endpoints|Fitted coefficients|extra zero from each even fit at release|each even fit starts at zero
+paths-far-zero|read-zeros-supplied-by-endpoints|Limiting amplitude|vanishing limit supplies a gap after the last date|one more gap, from $T$ to infinity
+paths-count|carry-repeated-date-through-fits|Fitted coefficients|one derivative spent per row at a repeated zero|consumes one derivative
+paths-input|count-zeros-and-recover-input|Observation dates|recovery using the last occupied odd row|Its last coefficient is a nonzero constant
+paths-save|count-zeros-and-recover-input|Limiting amplitude|saving one derivative at a single positive date|stop one derivative earlier
+paths-kernel|fit-nonzero-invisible-input-inside-budget|Kick budget|invisible input meeting both price and action bounds|Scale it into the cube
+paths-short|fit-nonzero-invisible-input-inside-budget|Observation dates|one fewer preassigned derivative can lose uniqueness|any $m$ preassigned derivatives
+paths-cube|choose-one-scale-for-every-target-at-fixed-dates|Observation dates|one scale for all targets at fixed distinct dates|these inputs have a common bound
+paths-late-sign|choose-one-scale-for-every-target-at-fixed-dates|Slab averages|arbitrarily late sign change by varying the input|choosing the input after the dates
+paths-taylor|turn-nearby-dates-into-derivatives|Observation dates|recovering Taylor data at shrinking date spacings|the transformed measurement matrix tends to $J$
+paths-rank|find-surviving-direction-in-inverse|Observation dates|rank-one limit of the scaled inverse|The limiting map has rank one
+paths-curvature|find-surviving-direction-in-inverse|Slab averages|three symmetric dates select a second difference|the quadratic coefficient
+paths-power|prove-sharp-power-spacing|Kick budget|sharp power of the date spacing for the target cube|some entry of $P_h$ has magnitude bounded below
+paths-arbitrary|prove-sharp-power-spacing|Slab averages|counting argument needs a last occupied row|the counting proof used the last occupied row
+paths-diagonal|two-drives-give-same-labeled-motion|Tracers|identical diagonal paths under distinct vertical drives|the same identity at $1$ brings every tracer home
+paths-drive-rest|two-drives-give-same-labeled-motion|Force|nonzero drive at the instant of complete rest|The distinction between a velocity and a drive
+paths-overhead|integrating-paths-after-push|Tracers|common horizontal projection throughout the replay|the projection $(x_r,y_r)$ agrees
+paths-gold|integrating-paths-after-push|Tracer heights|parallel push preserves the gold height history|Each height follows its unedited history
+paths-early|cutting-both-drives-at-push|Tracer heights|cutting both drives freezes heights at the push|both heights stay at
+paths-clocks|cutting-both-drives-at-push|Fresh reading|early cut measured again at the old finish|just after the push and
+paths-central-curvature|equation-for-central-coefficient|Central row|signed contribution of the second row to curvature|the term $2R_2$, which can have either sign
+paths-prefix|removing-unknown-slope|Central row|slope cancellation gives a bound on every prefix|The unknown $I_1$ has canceled exactly
+paths-chord|how-far-away-negative-peak-must|Curvature bound|minimum distance to a negative peak by a tangent|the distance bound
+paths-right|how-far-away-negative-peak-must|Right derivatives|monotonicity from a nonnegative right derivative|Add a strictly positive slope
+paths-clamp|clamped-start-forces-positive-finish-or-silence|Curvature bound|clamped start and nonpositive finish force silence|the only way to finish nonpositive
+paths-drop|one-coefficient-orders-two-fresh-readings|Central row|a drop alone leaves possible cancellation at release|fallen exactly to zero
+paths-strict|one-coefficient-orders-two-fresh-readings|Fresh reading|strict loss for a short nonnegative pulse ending at zero|Gold is the bare shear
+paths-orthogonal|one-coefficient-orders-two-fresh-readings|Vertical velocity|strict comparison from a nonzero field at release|the orthogonality argument
+paths-amplitude|thread-miss-field|Reflection|recovering a complex amplitude from two labels|the two vanishing real parts force
+paths-rise-fall|thread-miss-field|Tracer speeds|rise and fall somewhere on the diagonal|the thread itself must rise somewhere
+paths-tests|three-tests-for-return-to-shear|Shear|return detected by vanishing vertical speeds|Every label on the transported diagonal has zero vertical speed
+paths-equal|three-tests-for-return-to-shear|Fresh reading|shear value detects a vanishing vertical field|Any surviving vertical field strictly lowers the reading
+paths-complement|recover-one-half-moving-thread-from-other|Reflection|opposite heights throughout the pushed motion|the heights on $[-\pi/2,\pi/2]$ determine those
+paths-phase|locating-two-lights-in-phase|Tracers|trough phase within 0.004 radians of a quarter turn|within $0.004$ of $\pi/2$
+paths-phase-error|error-seen-from-trough|Tracer speeds|even row errors suppressed by the trough phase|suppressed by the small cosine
+paths-cost|moving-observation-weights-back-through-rows|Observation weights|charging both neighbours backward in time|Both neighbours have the other weight
+paths-modulus|moving-observation-weights-back-through-rows|Right derivatives|speed of the modulus at a zero of a row error|At a zero of $E_m$
+paths-tails|summing-without-boundary-term|Observation weights|nonpositive boundary term from bounded convex tails|A positive difference would persist
+paths-quartic|two-polynomial-weights|Observation weights|rational quartics checked on a nonnegative basis|Both are positive by grouping
+paths-integral|evaluating-weighted-impulse|Tracer speeds|weighted impulse bound for the trough light|It suffices to get $0.42$
+paths-through|signs-persist-through-switch-off|Tracer speeds|opposite signs and magnitude above one across release|an open interval about $1$
+paths-gold-view|signs-persist-through-switch-off|Tracers|gold appears still viewed along the push|Look along the push
+paths-separate|one-velocity-and-two-permanent-heights|Tracer heights|prescribing a permanent gap at a fixed late release|Fix any sufficiently large $H$
+paths-descent|one-velocity-and-two-permanent-heights|Pulse construction|infinite row recurrence toward row zero|A last occupied row would immediately excite its neighbor
+paths-factorial|weights-for-infinite-descent|Pulse construction|a lower row pays for another time derivative|one decrease in row index
+paths-contraction|paying-for-time-derivative|Pulse construction|halving derivative bounds at fixed time support|with $B$ halved, by telescoping
+paths-bump|starting-with-one-smooth-pulse|Smoothness|flat pulse with factorial squared derivative bounds|Cauchy's estimate gives
+paths-all|solving-all-row-equations-at-once|Pulse construction|uniform convergence of every derivative series|we can differentiate the series term by term
+paths-moments|moments-survive-every-correction|Exponential moments|positive integrals for rows allowed to change sign|nonnegative integrals for all rows
+paths-residue|original-wave-left-by-single-pulse|Pulse construction|residual wave fixes the early pulse multiplier|subtract $J_d/J_0$ times the early pulse
+paths-identify|identifying-constructed-rows-with-fluid|Shear|bounded row uniqueness identifies the pulse replay|Subtract the two systems. The source cancels
+paths-once|identifying-constructed-rows-with-fluid|Pulse construction|one horizontal wind for a sum of vertical inputs|The common push is applied just once
+paths-impulse|gold-retains|Tracer heights|gold records the impulse when the wave closes|the combined impulse will be precisely the gold height
+paths-rates|gold-retains|Exponential moments|slower decay of impulse than of the closing weight|retains a term of size
+paths-band|blue-retains|Tracer heights|late pulse lowers blue after a change of band|a band with the opposite sign
+paths-both|closing-both-velocities-with-same-two-pulses|Pulse construction|two pulses leave the bare shear in both orientations|In blue every vertical row after $H$
+paths-late-fresh|closing-both-velocities-with-same-two-pulses|Fresh reading|common value throughout the coast after two pulses|with common fresh reading
+paths-sign|fix-dates-before-prescribing-distance|Pulse construction|closure with opposite heights uses a sign change|Its integral up to release is the positive gold height
+paths-scale|fix-dates-before-prescribing-distance|Tracer heights|vertical scaling fixes the gap with the kick held fixed|the prescribed separation with the same push
+paths-dense|which-labels-suffice-by-reflection|Reflection|density after reflection for continuous records|agree on its reflection
+paths-tent|which-labels-suffice-by-reflection|Reflection|tent in a gap tests continuous records alone|no claim that such a tent occurs in a fluid
+paths-free|opposite-speeds-leave-free|Tracer heights|free placement at the push defeats one height test|At the tip of the tent the height difference stays
+paths-pair|opposite-speeds-leave-free|Tracer speeds|opposite speeds preserve the initial sum of heights|supplying the initial sum for each pair
+paths-offset|single-unknown-in-blue-movie|Tracer heights|one unknown displacement from the original drive|The same number serves every label and every time
+paths-label|single-unknown-in-blue-movie|Tracers|continuity of height increments in the label|Dominated convergence on $[s,T]$
+paths-shift|change-past-and-keep-replay|Force|changing prior displacement at fixed replay velocity|Between zero and the push we allow the force to change
+paths-lift|one-lifted-height-at-any-clock|Tracer heights|one lifted reading suffices at a nonzero cosine|determined exactly when
+paths-error|one-lifted-height-at-any-clock|Tracer heights|error magnification independent of measurement time|Its largest absolute value in **every** frame
+paths-irrational|two-positions-without-turn-count|Turn count|label zero paired with an irrational cosine|is irrational, $n=0$
+paths-single|two-positions-without-turn-count|Turn count|one whole position trace can miss a torus difference|a difference visible on the torus
+paths-near|how-close-two-different-records|Turn count|unbounded lift error at any positive tolerance|without a common bound on the earlier displacement
+paths-semicircle|fit-possible-readings-into-semicircle|Turn count|known displacement bound fits readings in a semicircle|Take the representative
+paths-arc|fit-possible-readings-into-semicircle|Tracer heights|shorter arc gives the exact largest difference|Label zero attains the maximum
+paths-optimal|no-single-marker-better|Turn count|sharp cost for one marker from two extreme profiles|two actual profiles at the ends of the permitted range
+paths-play|replace-participant-by-its-recording|Playback|kick starts with the same amplitude and slope|the same derivative
+paths-planar|every-planar-coast-lasts-forever|Planar flow|enstrophy decay gives global continuation|The bound is independent of the prefix
+paths-stretch|every-planar-coast-lasts-forever|Squared slope|stretching vanishes pointwise in the plane|The horizontal block squares to
+paths-no-order|every-planar-coast-lasts-forever|Fresh reading|single wave comparison gives no ordering|concerns a single velocity component
+paths-split|two-parts-one-fluid|Playback|prescribing the odd part removes its response|Playback replaces the second equation
+paths-parity|two-parts-one-fluid|Planar flow|splitting the even lattice by parity after halving|keeping the rows with $j$ even
+paths-side|kick-makes-in-other-part|Shear|kick excites two neighbouring rows at first order|the two orders in $B$ give
+paths-product|measure-contribution-that-comes-back|Right derivatives|product rule at a fixed output after row selection|deleting any pairs preserves summability
+paths-return|measure-contribution-that-comes-back|Playback|return visible in the second derivative of the kick|Adding diffusion gives
+paths-early-help|measure-contribution-that-comes-back|Transfers|feedback helps the kick while its amplitude falls|already helping the kick
+paths-balance|later-transfer-erase-advantage|Planar flow|weighted loss records even a brief visit to a higher shell|The row may vanish again
+paths-phase-lock|read-loss-in-original-wave|Reflection|conjugation symmetry keeps the kick coefficient real|At $K$ the symmetry makes the coefficient real
+paths-outlasts|read-loss-in-original-wave|Playback|live wave larger at all positive times for nonzero waves|the comparison is strict
+paths-neighbours|follow-two-neighbouring-rows|Transfers|exact coupling to neighbours and frequency four|the numerator is $-3$
+paths-small-shear|how-large-disturbance-grow|Shear|amplitude at most one keeps kick below launch size|the exponent is strictly negative
+paths-disturbance|how-large-disturbance-grow|Disturbance|mixed work reduced to one shear coefficient|reduces the mixed terms to a single Fourier coefficient
+paths-remainder|bound-remaining-interactions|Disturbance|quadratic interaction error over all input frequencies|No cutoff on the incoming frequencies
+paths-amplify|above-starting-amplitude|Playback|over ten percent gain for shear twenty and a small kick|the original wave has gained more than ten percent
+paths-energy|above-starting-amplitude|Energy|total falls during amplification of the kicked wave|while the sum of squares
+paths-frame|keep-force-and-change-motion-past|Accelerating frame|quadratic translation starts at rest|This is the quadratic translation used by Tao
+paths-frame-data|keep-force-and-change-motion-past|Accelerating frame|force regularity and integrability for the comparison|continuous in $H^5$
+paths-forcing|keep-force-and-change-motion-past|Force|integrable weighted size unchanged by translation|exactly its old size
+paths-threshold|keep-force-and-change-motion-past|Terminal tests|one acceleration for all states, dates and stable tests|We can even choose the test after seeing one of them
+paths-still|keep-force-and-change-motion-past|Accelerating frame|resonant shear force unchanged by translation|unchanged by every such translation
+paths-direction|integrate-one-row-before-taking-its-size|Accelerating frame|choosing a direction by countably many exclusions|at most two real numbers
+paths-primitive|integrate-one-row-before-taking-its-size|Impulse|uniform cancellation on a finite interval by row|P_k$ tends to zero uniformly
+paths-frequencies|integrate-one-row-before-taking-its-size|Wiener norm|summable tail avoids a uniform frequency gap|Discard a common small tail
+paths-correct|subtract-accumulated-impulse|Residual|subtracting the impulse removes the explicit force|Expand about $Y$
+paths-paid|subtract-accumulated-impulse|Discount|corrected path pays for its own large norm|the discount of the corrected path
+paths-restore|restore-discount|Discount|restoring the actual weight by a two-sided estimate|the same argument with the roles exchanged
+paths-window|restore-discount|Accelerating frame|uniform comparison up to a fixed attained horizon|every **attained** prefix through
+paths-tail|choose-one-cut-for-every-later-observation|Force|one tail cut controls every later attained date|Choose $H$ from the force alone
+paths-wait|choose-one-cut-for-every-later-observation|Terminal tests|absorbing an arbitrarily long unforced wait|The potentially long wait cost us nothing
+paths-floor|forced-path-stops-early|Attainment|positive margin in the unforced reply forces arrival|the common lower bound required
+paths-global|forced-path-stops-early|Accelerating frame|one global forced path with a global coast at every cut|a global unforced future available at every release
+paths-one|test-distance-to-answer|Attainment|constant test secures the endpoint before comparison|Test with one
+paths-centre|test-distance-to-answer|Terminal tests|distance test chosen after locating the forced endpoint|the test vanishes there
+paths-track|test-distance-to-answer|Discount|velocity tracking needs a floor only up to the date|The discount bound is required only
+paths-continuations|test-distance-to-answer|Discounted reading|all later kick programs with the original discount|all such continuations at once
+paths-infimum|recover-lifetime-reading|Fresh reading|uniform recovery from infima over forced runs|then take infima
+paths-missing|recover-lifetime-reading|Forced endpoint|missing date contributes zero to the infimum|An unattained date contributes zero
+paths-half-line|recover-lifetime-reading|Discount|all dates used in the recovery experiment|whole half-line of observations
+paths-common|recover-lifetime-reading|Unforced lifetime|one discount floor at arbitrarily large accelerations|The floor may depend on
+paths-one-run|recover-lifetime-reading|Accelerating frame|zero fresh reading leaves an individual run undecided|a particular accelerated run lasts forever
+paths-lab|return-to-laboratory|Laboratory frame|mean transport restores the original force pattern|The force loses its phase
+paths-fluctuation|return-to-laboratory|Discount|frame invariance for the fluctuation alone|The spatial mean is excluded
+paths-moving|return-to-laboratory|Accelerating frame|velocity estimate in translated coordinates|concerns $u$ in the moving frame
+paths-fixed|return-to-laboratory|Laboratory frame|no convergence claim at fixed spatial points|convergence at fixed laboratory points
+paths-joint|return-to-laboratory|Smoothness|joint laboratory smoothness left unproved|joint smoothness of a reconstructed velocity
+paths-regularity|return-to-laboratory|Laboratory frame|continuity in the third-order norm for the fluctuation|continuous in $H^3$
+paths-work|changes-remove-recipient|Work|a row can receive positive work and shrink|A row can receive positive work and still shrink
+paths-gain|changes-remove-recipient|Gain|actual rate of half the squared amplitude|The actual rate of change
+paths-erase|changes-remove-recipient|Erasure|total gain change on survivors equals removed work|The sum of these changes is **exactly**
+paths-wait-effect|changes-remove-recipient|Recipients|removing a receiving pair soon enlarges a survivor|every sufficiently short positive wait
+paths-empty|empty-row-report|Gain|empty row hides a change in velocity derivative|the rate of its squared amplitude says nothing
+paths-sole|empty-row-report|Donors|only the supplying pair reacts in gain to deletion|No other surviving rate changes
+paths-finite|receiving-and-passing-on|Transfers|simultaneous growth along each finite chain|Intersect the finitely many intervals
+paths-directed|receiving-and-passing-on|Work|opposite contributions on each shear link|the reverse contribution is
+paths-rotation|keep-phases-fixed|Shear|phase rotation makes the transfer a real product|keeps every row real without imposing a last row
+paths-order|keep-rows-in-order|Heat decay|iterated lower bound orders the rotated amplitudes|This halves $R$
+paths-infinite|keep-rows-in-order|Transfers|one positive time interval for infinitely many links|No link has a positive waiting interval
+paths-not-growth|keep-rows-in-order|Gain|growth after losses established for finite lists|growth after all losses
+paths-list-first|how-much-list-rows-see|Recipients|observer chooses a list before the growing pair|we can change $k$ with the list
+paths-no-terminal|how-much-list-rows-see|Unforced lifetime|list test strictly before a hypothetical finite stop|We make no observation at $H$
+paths-shell|slope-bound-for-reaching-horizon|Lattice points|cube shell count for a stationary restart test|The [cube shell, A010014]
+paths-restart|slope-bound-for-reaching-horizon|Squared slope|restart forces a strict lower bound before a stop|Otherwise restarting there would attain
+paths-sec|find-rapid-rise-strictly-before-last-test|Right derivatives|secant comparison strictly before the last test|at least the positive secant slope
+paths-rise|find-rapid-rise-strictly-before-last-test|Squared slope|rapid rise between a low visit and a restart bound|There must be $r\in[b,t]$
+paths-one-gain|bound-contribution-one-growing-row|Gain|weighted row bound by energy times squared slope|Complete the square
+paths-delete-input|bound-contribution-one-growing-row|Nonlinear input|convolution over just the erased keys bounds the change|Pairing the first two terms
+paths-production|erase-whole-list|Erasure|weighted production survives any list of bounded size|even without a restriction on their lengths
+paths-ordered|erase-whole-list|Work|ordered signs leave direct transfer undecided|This orders two rows by length
+paths-no-rise|erase-whole-list|Squared slope|growth after erasing the list remains undecided|need not establish growth
+paths-list-size|fix-observer-and-vary-recipient|Erasure|one observer across all removals costs its key length|The length on the right belongs to the observer
+paths-one-time|choose-instant-before-list|Recipients|one instant defeats all allowed lists before a stop|This contradicts the choice of instant
+paths-off|choose-instant-before-list|Gain|positive signed response outside the observing list|the **signed** response off the list
+paths-increment|move-pair-by-receives|Recipients|exact linear effect of stepping a single pair|For every real step
+paths-component|move-pair-by-receives|Helpers|perpendicular motion can reverse the radial effect|The perpendicular part can still change the sign
+paths-total|move-pair-by-receives|Gain|motion of a growing pair lowers other rates in sum|A growing pair lowers the other rates in sum
+paths-shear-test|one-more-reading-in-shear|Shear|signed effect from squared input after observer deletion|a single further squared magnitude
+paths-mask|agree-at-every-row|Erasure|two launches match gains after every common deletion|deletion simply drops terms
+paths-unmasked|agree-at-every-row|Nonlinear input|matching squared inputs before any deletions|even at every empty row
+paths-help|two-possible-directions|Helpers|same benefit from presence, opposite effects of motion|The perpendicular part contributes
+paths-distinguish|two-possible-directions|Nonlinear input|deleting one observer separates the two launches|The extra reading distinguishes them
+paths-required|let-observer-know-recipient|Unforced lifetime|many growing keys required before a finite stop|with **more than $N$ growing keys**
+paths-key-first|let-observer-know-recipient|Recipients|lists chosen at any frequencies after naming the key|Both lists can be chosen **after** seeing
+paths-input-motion|let-observer-know-recipient|Recipients|input and motion may need different observers|The observer found for
+paths-many|choose-many-growing-rows-at-one-instant|Gain|many growing keys selected by a squared convolution|all the keys passing the test
+paths-constructive|use-same-sum-on-both-sides|Nonlinear input|constructive addition beyond any permitted short list|The squared length of the sum
+paths-lowered|use-same-sum-on-both-sides|Gain|some rate outside the list falls under a pair increment|some rate outside $S$ is lowered
+paths-omit|leave-observer-out-first-calculation|Erasure|restore each observer before measuring the effect|Only the first calculation uses $v$
+paths-shared-loss|leave-observer-out-first-calculation|Nonlinear input|omission error unchanged by diffusion|the diffusion at $k$ is unchanged
+paths-survive|survives-omission|Recipients|lowering survives omission with small relative error|the relative change in the effect
+paths-history|survives-omission|Erasure|omitting the observer leaves its past contributions|Earlier contributions of $q$
+paths-open|survives-omission|Helpers|whether a growing pair must help another by moving|Can motion through a growing pair be forced

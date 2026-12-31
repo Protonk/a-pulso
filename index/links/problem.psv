@@ -1,0 +1,42 @@
+problem-periodic|uses|problem-gradient|no|The projection has already absorbed this part.
+problem-cover|contrast|problem-periodic|no|The mean equation still needs a gradient on the cover.
+problem-acceleration|uses|problem-cover|no|Set the uniform force to zero in the mean balance.
+problem-constraint|contrast|problem-acceleration|no|A periodic pressure has zero mean gradient.
+problem-joint|comparison|problem-regular|yes|The row equations with right derivatives alone do not supply this regularity.
+problem-frame|source|problem-tao|no|Compare the time ranges in the cited frame argument.
+problem-cover|extends|problem-frame|no|The return to the laboratory fixes the slope.
+problem-constant|comparison|problem-shear|no|Each transport is already vertical and independent of height.
+problem-odd|contrast|problem-level|no|A surface slope accelerates the water where equal levels balance.
+problem-energy|comparison|problem-odd|no|The same mechanism cancels in the difference energy.
+problem-initial|uses|problem-incompressible|yes|A state obeys the divergence constraint.
+problem-torus|comparison|problem-constraint|yes|In the laboratory construction the velocity is periodic even with an affine pressure on the cover.
+problem-life|contrast|problem-miss|no|The two clocks each have their own endpoint.
+problem-miss|uses|clocks-extend|yes|A uniform prefix floor would allow attainment.
+problem-acceleration|extends|paths-frame|yes|The translating frame determines the uniform acceleration.
+paths-one|uses|clocks-one|no|The constant test first settles arrival.
+paths-infimum|contrast|clocks-ratio|no|An infimum over all dates needs different information from a ratio on arrival.
+paths-frame|source|clocks-tao|yes|The comparison records the change in the choice of frame.
+paths-orthogonal|uses|clocks-orthogonal|yes|Strict loss detects surviving vertical motion.
+paths-floor|uses|clocks-extend|no|The lower bound gives a continuation test.
+paths-common|comparison|clocks-inf|yes|The common floor must hold across the whole future.
+paths-help|comparison|transfers-helper|no|Holding a helper fixed separates two possible comparisons.
+problem-global|comparison|clocks-global|yes|This criterion concerns a fresh unforced run.
+problem-small|uses|clocks-small|yes|Only the negative order sum has to be small.
+problem-prefix|contrast|terminal-defect|yes|A bound on the energy of each prefix leaves the trace question open.
+problem-zero|contrast|clocks-peak|no|Vanishing at zero alone cannot separate a missing endpoint from a failed coast.
+problem-zero|uses|clocks-two|yes|The zero kick leaves the fresh question in place.
+clocks-peak|uses|clocks-one|yes|Cancellation attains the value of the constant test.
+terminal-distance|comparison|clocks-diameter|yes|Two possible replies on a shared record force a minimum error.
+terminal-absolute|comparison|terminal-defect|yes|A discrepancy in work recovers the same missing energy.
+problem-orders|comparison|modes-kill|yes|A vanishing projected sum can hide two nonzero inputs.
+terminal-peak|uses|clocks-peak|yes|The final rate test detects arrival on the kick table.
+terminal-cross|uses|transfers-ordered|yes|Antisymmetry cancels the internal edges.
+terminal-open|comparison|geometry-vanish|yes|A declining share at one date leaves the question about opposite signs on approach.
+terminal-step|comparison|clocks-layers|yes|The sweep fixes the donor velocity used at rebalance.
+geometry-pair-weight|uses|modes-least|no|Isolating a shortest active pair gives the coefficient.
+geometry-quiet|comparison|modes-bounded-gap|yes|The pair criterion can be recognized from a family of averages.
+geometry-onto|uses|modes-dichotomy|no|The split in the evolution lets the terminal band be prescribed.
+terminal-log|comparison|geometry-fourth|yes|Compare the price of a truncated launch with the ceiling near failure.
+modes-six|uses|transfers-four|yes|The fixed observer contributes four and subtracting the reverse sum adds two.
+modes-some|comparison|clocks-one|no|The earlier release is a way of testing whether the forced endpoint exists.
+problem-clay|uses|problem-errata|yes|The average of a periodic gradient over a cell vanishes.

@@ -1,0 +1,11 @@
+Pressure|What accounts for a changing mean in the absence of a uniform drive?|problem-acceleration|problem-periodic,problem-cover|zero uniform
+Pressure|Which part was already included before the mean equation?|problem-periodic|problem-cover|periodic part
+Pressure|Which extra constraint would remove the free choice of slope?|problem-constraint|problem-tao|freedom lost
+Pressure|What smoothness question remains after the return to the laboratory?|problem-joint|problem-periodic|joint smoothness
+Pressure|Which term disappears in the energy estimate comparing two pool calculations?|problem-energy|problem-level,problem-odd|pool error
+Blowup time|Where does one find the earliest failure of an imposed run?|problem-miss|problem-life|first missed
+Terminal tests|Which reading over all displacements tells whether the prescribed run arrived?|clocks-peak|problem-zero|maximum over kicks
+Terminal tests|Which kick gives the stronger test including the future?|problem-zero|clocks-peak|zero kick tests
+Regularity|What must hold continuously for the arcs on a closed interval?|problem-regular|problem-return|continuity in order three
+Tracers|Which parts of the white stroke have their own trajectories?|terminal-tips|terminal-step,terminal-deck|moving tips
+Pressure|Which constraint does the corrected problem statement actually impose?|problem-errata|problem-tao,problem-constraint|Clay errata

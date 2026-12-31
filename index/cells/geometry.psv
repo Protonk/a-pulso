@@ -1,0 +1,202 @@
+geometry-disc|cancellation-at-every-output|Circular flow|projection kills every ordered Laplacian product|even the ordered terms $B(\Delta^i a,\Delta^j a)$ vanish
+geometry-moments|cancellation-at-every-output|Product rates|all polynomial moments vanish at every output|Expand $\rho^m=(|p|^2+|q|^2)^m$ at each output
+geometry-three|coefficient-at-rate-three|Circular flow|an active pair isolated at rate three|both cosines are positive
+geometry-infinite|coefficient-at-rate-three|Product rates|vanishing moments force infinitely many compensating rates|a polynomial equal to one at three and zero on the others
+geometry-boundary|coefficient-at-rate-three|Heat flow|nonlinear row flat at launch yet active arbitrarily soon|That date corresponds to $z=1$
+geometry-first|which-derivatives-belong-to-coast|Right derivatives|first nonzero order anywhere matches the first moment to survive|at all outputs together
+geometry-smooth|which-derivatives-belong-to-coast|Smoothness|higher norms give continuity through launch|A bound one order higher makes the tails uniformly small
+geometry-flat|row-with-every-derivative-zero-at-release|Nonlinear input|flat at release on a global coast, active arbitrarily soon|There is no first nonzero Taylor coefficient
+geometry-small|row-with-every-derivative-zero-at-release|Small data|scaled row compared with its heat product|the pairing with $w$ has zero real part
+geometry-borel|give-release-smooth-past|Borel’s lemma|shrinking cutoffs match every velocity derivative|the $j$th summand and its time derivatives
+geometry-past|give-release-smooth-past|Force|flat switch-off with a silent nonlinear past|Every derivative of $g$ at zero vanishes
+geometry-strip|finite-test-from-one-surviving-rate|Product rates|square roots give a bounded cosine series in a strip|The variable $z$ is free
+geometry-pair-weight|finite-test-from-one-surviving-rate|Active pairs|shortest pair fixes a coefficient for the strip test|Take a shortest one.
+geometry-disc-map|finite-test-from-one-surviving-rate|Analyticity|two orders of vanishing per initial zero moment|the zero has order at least $2m$
+geometry-half|recover-one-coefficient-to-half-its-length|Product rates|repeated averaging to within half a coefficient’s length|Every other term has absolute value at most
+geometry-gap|recover-one-coefficient-to-half-its-length|Frequency gaps|closest other square root fixes the averaging length|the gaps between successive nonnegative square roots decrease
+geometry-count|how-long-list-zeros|Right derivatives|finite bound on simultaneous zeros from exponential decay|the first order at which **some** nonlinear output
+geometry-empty|how-long-list-zeros|Heat flow|all moments miss a new input at an empty key|Every heat moment there is zero
+geometry-weight|where-coast-supplies-bound|Analyticity|a short restart supplies exponential spatial weights|with weight $e^{\sqrt x|k|}$
+geometry-maxima|where-coast-supplies-bound|Summation order|uniformly small tails can have nonsummable row maxima|The separate maxima have infinite sum
+geometry-no-disc|where-coast-supplies-bound|Circular flow|a smooth forced past with no unforced past|No positive length of unforced history can end there
+geometry-always|survives-truncation|Active pairs|one active date forces activity at every interior date|There must be an active pair at every
+geometry-mean|survives-truncation|Right derivatives|mean order of powers depends on the cutoff for a flat row|The mean is $nd/(d+1)$
+geometry-compact|survives-truncation|Cancellation|common orders bounded on compact active intervals|A finite cover suffices
+geometry-two-rates|survives-truncation|Cancellation|opposite terms at unequal rates start a row quadratically|at different product rates
+geometry-polynomial|this-middle-coast|Planar flow|flow along the level sets of the normal polynomial|$J\nabla\psi$ transports $W(0)$ at rate zero
+geometry-persist|this-middle-coast|Uniqueness|coasts meeting inside agree back to launch|agree on their common interval
+geometry-normal|this-middle-coast|Planar flow|the normal component obeys a linear equation on both sides|The normal component obeys
+geometry-level|which-rows-appear-first|Frequency polygon|a supporting functional grades the two edge variables|Only $p,q$ on the frequency circle attain one
+geometry-leading|which-rows-appear-first|Right derivatives|highest new level reached one order late|every derivative through order $j$ vanishes at level
+geometry-cosine|why-follow-whole-edge|Cancellation|the two cosines give second derivative one half|W''_{2p+q}(0)=1/2
+geometry-factorial|why-follow-whole-edge|Frequency polygon|the whole edge recovers a factorial lost on one row|Read the coefficient of $z^m$
+geometry-past-cost|past-would-cost|Complex time|nested discs force rapid decay at high levels|All the shifted rows also have length at most
+geometry-degree|past-would-cost|Planar flow|normal polynomial of degree two or higher bars a past|This contradicts the lower bound
+geometry-linear|past-would-cost|Heat flow|a linear normal profile extends to negative times|even for negative $t$
+geometry-exp|past-would-cost|Infinite support|an exponential passes the decay test, past open|Can this particular launch have a past?
+geometry-reflect|hold-output-fixed|Reflection|across the output line reverses the radial product|the determinant changes sign
+geometry-lengths|only-other-split|Reflection|only alternative with both input lengths fixed|there are at most two choices
+geometry-axes|only-other-split|Square lattice|missing reflections off the axes and diagonals|reflection itself is a signed permutation
+geometry-fifths|only-other-split|Periodic covers|two fractional inputs give a returning product|The product returns.
+geometry-sheets|how-many-sheets|Periodic covers|least sheet count from a period congruence|Its kernel is the allowed period lattice
+geometry-triples|how-many-sheets|Square lattice|maximum sheet counts are primitive hypotenuses|any primitive triple with positive legs
+geometry-twelve|holding-just-rate|Product rates|two unpaired splits can cancel at rate twelve|Equal nonzero stream coefficients
+geometry-dilate|holding-just-rate|Circular flow|one dilation detects missing reflections at all rates|Outside a countable set of dilations
+geometry-growth|separate-products-by-their-growth|Analyticity|imaginary dilations separate equal-rate products|divide its sum by the term with the greatest limit
+geometry-signs|missing-reflections-require|Sign changes|both signs arbitrarily far out in the rates|Repeat from that $n$
+geometry-all|one-motion-for-all-those-outputs|Circular flow|off axes and diagonals, simultaneous activity on one coast|outside a countable set of positive dates
+geometry-amplitude|one-motion-for-all-those-outputs|Analyticity|a common disc of amplitudes for the quadratic test|Its quadratic coefficient is exactly (23)
+geometry-chain|every-represented-rate-loses-reflection|Reflection|rotation chains bound the fraction missing at each rate|at least $1/(v+1)$ of the splits
+geometry-sharp|every-represented-rate-loses-reflection|Square lattice|two missing among six ordered splits after parity|Here the bound is attained
+geometry-ring|circular-profile-evade-one-test|Circular flow|ring and disc tuned to cancel rate twelve|Interpolate the profiles linearly
+geometry-lines|signs-keep-using-same-inputs|Sign changes|individual pairs avoid prescribed transverse distances|avoiding **any finite list**
+geometry-five|put-one-disc-on-five-sheets|Periodic covers|one disc and five copies agree at integer keys|The average keeps precisely those keys
+geometry-order|put-one-disc-on-five-sheets|Filtering|averaging before multiplication loses the reflected pair|For $Pv$ just the integer pair remains
+geometry-omitted|term-average-must-supply|Filtering|subgroups leave only the stress from two omitted rows|Their classes modulo $H$ are opposites
+geometry-flat-average|term-average-must-supply|Periodic covers|averaged coasts agree to every order at release|identical averages to every order
+geometry-line|which-rows-may-keep|Filtering|mixed terms vanish for all states on subgroup or line masks|closure under all differences
+geometry-ball|which-rows-may-keep|Filtering|unit ball passes rate two and fails rate three|the mixed contribution is $-i e_z$
+geometry-rescale|keep-next-product-in-actual-equation|Scaling|five sheets rotated and rescaled to a square torus|Physical output $k$ becomes $K=(5,0)$
+geometry-cubic|keep-next-product-in-actual-equation|Periodic covers|cubic term after quadratic cancellation on the cover|the next term is
+geometry-six|six-ways-to-contribute-below-thirteen|Reflection|two determinant reversals make cubic weights add|six nonzero weights, all at
+geometry-eleven|nonzero-cubic-coefficient|Product rates|positive leading cubic weight at rescaled rate eleven|the average square of a coordinate is at most
+geometry-leading-orders|nonzero-cubic-coefficient|Periodic covers|one disc cubic, five copies quadratic at a fixed late date|No joint limit of time and amplitude
+geometry-separate|same-average-throughout-smooth-past|Filtering|common averaged past, retained velocities soon differ|They differ arbitrarily soon afterwards
+geometry-negative|same-average-throughout-smooth-past|Nonlinear input|omitted rows supply the whole quadratic correction|the entire negative
+geometry-label|translations-that-fix-one-output|Translation cycles|one cycle separates a finite list modulo the output|On any finite list the multipliers
+geometry-multiple|translations-that-fix-one-output|Input labels|primitive direction corrected for a common divisor|At $q=jh$ the multiplier is one
+geometry-quiet|when-every-average-follow-same-equation|Heat flow|all cycle averages commute locally exactly for quiet pairs|Every pair of $a$ is quiet
+geometry-deletion|when-every-average-follow-same-equation|Quiet pairs|heat persists after any deletion of opposite rows|after deleting any collection of opposite rows
+geometry-parallel|when-every-average-follow-same-equation|Translation cycles|averages approach a coast on parallel keys|the coasts from $P_{v_n}a$ are global
+geometry-input-line|how-much-fits-under-one-label|Input lines|a minimum rate controls every shift by the output|Choose $a$ of least
+geometry-eight|how-much-fits-under-one-label|Input labels|scaled reciprocal rates sum to at most eight per label|one label costs at most eight
+geometry-sum|how-much-fits-under-one-label|Energy|ordered convolution sums to energy times squared slope|counting each ordered pair once
+geometry-charge|several-outputs-at-same-date|Input labels|count opposites together when bounding deletion cost|Count this as one choice from now on
+geometry-shell|several-outputs-at-same-date|Lattice sums|linearly many labels cost a logarithm under the root|by dyadic shells
+geometry-log|logarithm-supplied-by-forced-motion|Wiener norm|logarithm of the cutoff controlled by nonlinear input|a constant $C\ge1$ independent of the prefix
+geometry-tail|logarithm-supplied-by-forced-motion|Nonlinear input|tail beyond squared Wiener norm costs at most one|the part of $\Gamma$ above $K$
+geometry-primitive|how-much-cost-divide-away|Attainment|diverging reciprocal integral allows a larger divisor|By the divergence hypothesis
+geometry-double-log|how-much-cost-divide-away|Nonlinear input|squared cost discounted by two successive logarithms|a further logarithm of that logarithm
+geometry-delete|allow-whole-lists-returns-to-discarded|Attainment|one bounded choice of deletions on each prefix suffices|for **some** choices on each prefix
+geometry-allow|allow-whole-lists-returns-to-discarded|Input labels|separate growth rules for rate and label deletions|the second also gains a factor
+geometry-many|must-act-together-on-missed-horizon|Missed horizon|many fixed outputs resist deletions on one interval|The strict tests persist on an interval
+geometry-choices|must-act-together-on-missed-horizon|Input labels|positive pairs with distinct rates and labels up to sign|all at different rates
+geometry-positive|must-act-together-on-missed-horizon|Deletions|surviving component along the current nonlinear row|the direction at the date in question
+geometry-cycle|one-finite-cycle-per-output|Translation cycles|on a miss, one cycle per output on a common interval|the translations depend on $k$
+geometry-stress|one-finite-cycle-per-output|Filtering|on a miss, omitted rows approximate the full output|alone must approximate
+geometry-part|keep-any-part-row|Analyticity|any fixed subset of a row through positive times|The summands have bounds
+geometry-zeros|keep-any-part-row|Cancellation|isolated interior zeros of partial rows have finite order|At each such zero a finite derivative
+geometry-stretch|average-start-working-later|Filtering|an average solving on one open stretch solves throughout|The equation is automatic
+geometry-derivative|average-start-working-later|Translation cycles|correct derivative at one date can mask failure|At an exceptional date
+geometry-restart|integer-that-survives-restart|Restart|minimum phase pair deletions for lasting cancellation|$r$ is unchanged by restarting the coast
+geometry-fixed|integer-that-survives-restart|Cancellation|varying phase deletions replaced by one fixed list|one fixed deletion of size
+geometry-countable|integer-that-survives-restart|Translation cycles|all deletion records exact outside countably many dates|all their answers are simultaneously exact
+geometry-launch|forced-run-would-have-to-pass-through|Switch-off|on a miss, high deletion counts across a launch interval|no common length for the coasts
+geometry-independent|forced-run-would-have-to-pass-through|Rank|large deletion count compatible with proportional terms|a hundred positive multiples
+geometry-reuse|supply-many-outputs-with-same-rows|Shear|shared inputs resist deletions at many outputs|the very same $2m$ rows
+geometry-pairs|supply-many-outputs-with-same-rows|Translation cycles|two equal shear contributions per occupied phase pair|each supplying exactly two contributions
+geometry-squares|equal-contributions-independent|Vandermonde determinant|squares as nodes for derivatives of phase pairs|the evaluation matrix at $1^2,\ldots,m^2$
+geometry-independence|equal-contributions-independent|Shear|equal at launch, independent on every open interval|A complex linear relation
+geometry-change|sign-change-invisible-to-all-deletions|Sign changes|signs modulo three preserve every initial deletion|each individual incoming product is unchanged
+geometry-hidden|sign-change-invisible-to-all-deletions|Shear|matching products can have different derivatives|even after summing over $j$
+geometry-delay|shear-cannot-supply|Right derivatives|arbitrary delay with one phase pair at rate three|only one shortest route
+geometry-shear-limit|shear-cannot-supply|Shear|deletion resistance can coexist with a small output|as soon as one label pair is allowed
+geometry-depth|how-to-count-branching|Branching|each path must reach the prescribed depth on a miss|giving four ends
+geometry-small-path|how-to-count-branching|Transfers|positive sum required, individual paths can be small|A single chosen path may supply very little
+geometry-threshold|allowance-at-each-output|Branching|component and absolute loss tests at one output|Let $U$ be the sum of the lengths
+geometry-distinct|allowance-at-each-output|Input labels|distinct positive choices can have equal rates|The rates may coincide
+geometry-earlier|row-receives-from-earlier-date|Heat decay|earlier input weighted at the receiving key|its contribution to the row $k$ that has to reach $t$
+geometry-direction|row-receives-from-earlier-date|Receipts|test earlier contributions against the final row direction|Use this same $e$ at each
+geometry-eligible|row-receives-from-earlier-date|Receipts|increasing eligibility passes to the union|the strict test in (43) passes at a finite stage
+geometry-strahler|finite-number-steps-to-branching|Horton–Strahler number|one input at full depth or both one level shallower|On a relay give the unused input a leaf
+geometry-stage|finite-number-steps-to-branching|Relays|decreasing stage makes each selected tree finite|At stage zero a relay cannot continue
+geometry-forbid|how-much-same-input|Input labels|forbid a key and its negative for one label pair|at most **one** pair of labels
+geometry-forest|how-much-same-input|Branching|fresh names at branchings, relays may reuse rows|At a branching add both names
+geometry-open|inequality-for-rows-left-out|Branching|open membership from lower semicontinuity of receipts|Fatou's lemma gives lower semicontinuity
+geometry-failure|inequality-for-rows-left-out|Relays|excluded splits fail at two successive depths|both inputs are outside $P_d$
+geometry-shorter|charge-shorter-input|Lattice sums|cube shells give constant 312 for the convolution|Exchange $p,q$ to cover the other half
+geometry-induct|cost-outside-every-fixed-depth|Relays|induction bounds the cost outside each fixed depth|This is the use of the relay
+geometry-critical|cost-rows-that-remain|Wiener norm|logarithmic split at critical order three halves|the two sums of weights
+geometry-intersect|cost-rows-that-remain|Missed horizon|finite intersections of depth tests retain unbounded cost|the intersection of any finite number
+geometry-both|require-both-inputs-at-first-step|Branching|both inputs pass at full depth at the current date|**both** inputs belong to $P_d$
+geometry-excess|require-both-inputs-at-first-step|Work|on a miss, unbounded weighted excess above half the loss|On a miss we claim unbounded values
+geometry-mixed|two-different-uses-mixed-product|Attainment|absorb the mixed product in the full velocity estimate|But now we are estimating **its own** differential inequality
+geometry-work-bound|two-different-uses-mixed-product|Work|bounded integral of the excess ensures arrival|A uniform bound on (50)
+geometry-counting|how-many-at-once|Missed horizon|reciprocal lengths force more distant outputs together|The farther out the outputs
+geometry-strict|how-many-at-once|Branching|a finite set beats half the loss and the count test|Strictness supplies the interval
+geometry-switch|consequence-at-switch-off|Switch-off|a fixed cycle preserves a lower bound on deletions|the integer of (38) exceeds
+geometry-finite|consequence-at-switch-off|Branching|bounds depend on depth, infinite tree left open|neither a single infinite tree
+geometry-infinite-list|list-with-infinitely-many-names|Deletions|infinitely many forbidden names of total weight one|all the keys $(2^j,0,0)$
+geometry-cap|list-with-infinitely-many-names|Relays|base eight bound includes the next branching|A move to a large one cannot extend it
+geometry-freeze|stop-each-row-separately|Relays|stop membership separately at each key|keep that answer for $k$ at every further stage
+geometry-rank|stop-each-row-separately|Branching|each input starts its own count one depth lower|At a branching each input starts
+geometry-subtract|subtract-at-same-stage|Relays|subtract an unstopped calculation at matching stages|The two terms that cancel here
+geometry-caps|subtract-at-same-stage|Error bounds|three entries show the stopped remainder is needed|The missing unit comes
+geometry-dual|run-product-estimate-other-way|Lattice sums|dual convolution estimate for the first iterate|Cancel its square root if positive
+geometry-heat|common-estimate-for-two-heat-calculations|Heat integrals|one derivative gained at any real order|applying this estimate on tails gives continuity
+geometry-interpolate|common-estimate-for-two-heat-calculations|Heat integrals|fourth power at the intermediate order|The same interpolation works
+geometry-thirty-two|pay-at-different-stage-in-each-row|Relays|powers of 32 pay for different stopping stages|since $|k|<8^{m(k)}$
+geometry-close|close-estimate-after-stopping|Branching|stopping still permits both inputs at full depth|only the bound on the omitted array and openness
+geometry-budget|which-outputs-afford-to-lose|Deletions|reciprocal output lengths budget the removable set|Opposite keys count separately in this sum
+geometry-fraction|which-outputs-afford-to-lose|Work|retain any prescribed fraction of the loss on a miss|The subset can change at every date
+geometry-ends|pay-for-keys-have-already-used|Split lengths|charging either endpoint for discarding a split|Each endpoint can be charged at most twice
+geometry-cube|pay-for-keys-have-already-used|Relays|exclude a small cube at each rank to save weight|also exclude the cube
+geometry-left|keep-contribution-as-well-as-choice|Receipts|stricter tests preserve the required share after exclusions|Integrating on just the original passing dates
+geometry-available|keep-contribution-as-well-as-choice|Work|the share belongs to all available roots|We have yet to choose the $N$ roots
+geometry-weight-list|put-both-new-names-on-list|Relays|both inputs charged, total below four up to branching|the total charge up to and including the branching
+geometry-distinct-forest|put-both-new-names-on-list|Branching|fresh names even for inputs left behind|Add both input names immediately
+geometry-diagonal|one-finite-family-for-every-list|Compactness|one finite family offers a forest clear of each list|Membership of each name is eventually constant
+geometry-move|one-finite-family-for-every-list|Branching|move the root date while fixing earlier choices|Keep all strictly earlier dates fixed
+geometry-portions|distinct-choices-carry-sum|Transfers|on a miss, each selected edge small at all three places|each place still used meets more than
+geometry-roles|distinct-choices-carry-sum|Split lengths|longest of both inputs and the output sets the scale|l_e=\max(|k|,|p|,|q|)
+geometry-once|two-other-keys-determine-third|Transfers|a split counted once across different histories|two varying keys specify the order uniquely
+geometry-budget-share|paying-at-just-one-three-places|Work|using each input once can carry arbitrarily little|even with no restriction on outputs
+geometry-place|paying-at-just-one-three-places|Split lengths|one place per edge pays the reciprocal length|Assign each edge of a selection
+geometry-backward|one-edge-account-for|Deletions|charge dominant edges backwards in any removal order|All those later charges were still present
+geometry-fixed-edges|one-set-pairs-before-any-deletions|Deletions|one edge set withstands changing forbidden lists|Keep this same set on a smaller open interval
+geometry-local|one-set-pairs-before-any-deletions|Transfers|local loss limited by two signs and two other places|at most two signs and two other places
+geometry-assign|change-assignments-at-every-date|Receipts|one output per input with assignments changing in time|that input and its output fix its partner
+geometry-source|change-assignments-at-every-date|Heat integrals|absolute lengths of both orders under reassignment|Include both orders, even those pointing the wrong way
+geometry-amount|inputs-themselves-had-to-receive|Receipts|minimum weighted mass on the surviving inputs|signed input keys, counted once each
+geometry-late|inputs-themselves-had-to-receive|Missed horizon|late start makes singly assigned receipts negligible|Start sufficiently late at an attained
+geometry-square|two-inputs-and-two-outputs|Squares|two shorter inputs meet two outputs in four splits|If all four edges occur, call them a **square**
+geometry-mark|two-inputs-and-two-outputs|Product rates|alternating sum gives an even square mark|any term depending on just the row or just the column cancels
+geometry-pack|almost-whole-sum-in-fours|Squares|on a miss, large marks cover nearly all selected work|squares sharing no edges
+geometry-instant|almost-whole-sum-in-fours|Transfers|all four sides of a square act at the same date|There is no elapsed time around a square
+geometry-plane|how-many-outputs-two-inputs-share|Lattice points|primitive direction sets the plane divisor|Each residue has $m$ preimages
+geometry-planes|how-many-outputs-two-inputs-share|Squares|bounded marks confine common columns to few planes|takes at most $2D+1$ integer values
+geometry-norm|add-common-columns|Gram matrices|common columns bound the incidence matrix norm|the off-diagonal entries
+geometry-low|add-common-columns|Split lengths|small shells charged to the original incident sums|the square root of its sum
+geometry-partners|keep-largest-partners|Shorter inputs|large shells split by the heaviest partners|Every omitted partner has
+geometry-half-scale|keep-largest-partners|Dyadic bands|below the square root scale fix the shorter input|Each key occurs at most once in either role
+geometry-overlap|why-there-no-logarithm|Dyadic bands|geometric overlap bound removes a logarithm|There was no need to choose the sets nested
+geometry-packing|why-there-no-logarithm|Squares|cutoff may vary after the packing is fixed|No cutoff entered the choice of squares
+geometry-short|which-rows-have-changed|Shorter inputs|a definite change on squares with large marks|on the same shorter inputs
+geometry-bracket|motion-with-mark|Log rates|negative mark plus three replacements per edge|All terms indexed by the output alone cancel
+geometry-stationary|motion-with-mark|Squares|stationarity requires exact payment of the mark|must supply exactly the integer
+geometry-three-launches|three-coasts-through-same-four-readings|Shear|equal square readings with three signs of the log rate|$[J/c]=-5a$
+geometry-range|three-coasts-through-same-four-readings|Log rates|two shear modes realize the open range below two|these rates fill exactly $(-\infty,2)$
+geometry-any|keep-even-participating-coefficients|Log rates|one outside row sets any rate with the square fixed|Choose $\lambda$ to be half the desired rate
+geometry-length|keep-even-participating-coefficients|Sign changes|reverse the log rate keeping all Fourier lengths|preserving the length of **every**
+geometry-common|supply-rows-in-two-instalments|Completions|one remainder changes several square rates together|The same $w$ enters every component
+geometry-band|supply-rows-in-two-instalments|Log rates|giving a band changes the effect of later rows|The terms $B(a,w)$ and $B(w,a)$
+geometry-diameter|how-much-room-left|Log rates|inverse cubic diameter bound at a fixed positive square|Both therefore exceed $R-|j|$
+geometry-distance|how-much-room-left|Completions|third moment bound gives distance inverse in radius|Use Cauchy–Schwarz once for each state
+geometry-real|this-away-from-start|Shear|opposite vertical indices on one line can differ|It imposes no relation
+geometry-isolate|this-away-from-start|Vertical velocity|vertical evolution independent across lines|uniqueness on the line even with infinitely many neighbours
+geometry-onto|specify-band-at-far-end|Exponential dichotomy|exact final band from a polynomial launch|The linear map from the initial band to the final one
+geometry-tail-band|specify-band-at-far-end|Fourier rows|uniform approximation with no launch cost bound|The initial polynomials may get very expensive
+geometry-two-additions|reading-outside-every-band|Shear|two separately silent additions change a square rate|Together the two additions
+geometry-band-exact|reading-outside-every-band|Log rates|exact band plus one extra reading at a positive date|keeping exact zeros throughout the band
+geometry-tolerance|ask-next-question-inside-interval|Completions|shrink the rate interval before choosing its sign|before knowing the other coefficients
+geometry-launches|ask-next-question-inside-interval|Small data|one global family of coasts with a common floor|every resulting initial state has $G\ge1/2$
+geometry-recover|which-choices-have-made|Fourier rows|a band fixes earlier parameters and leaves the next free|**if and only if** they agree on the first
+geometry-eventually|which-choices-have-made|Log rates|one fixed nonzero sign eventually settles|For any fixed square with a nonzero rate
+geometry-vanish|which-choices-have-made|Squares|distant squares carry a vanishing share at one date|the share of $Z$ carried by all the remaining squares
+geometry-damping|keep-damping-in-comparison|Comparison|discount damping bounds differences of fourth roots|Retain the first term
+geometry-max|where-must-larger-reading-positive|Attainment|two actual arcs needed only near the tilted maximum|Maximize $j(t)-mt$
+geometry-common-force|where-must-larger-reading-positive|Switch-off|a common prescription cancels even at the join|Its equation gives the right derivative there
+geometry-price|one-radius-for-whole-coast|Switch-off|infimum over finite coasts includes missing endpoints|including zero if the forced endpoint is absent
+geometry-inf|one-radius-for-whole-coast|Fresh reading|fourth root bound passes to the infimum over durations|Taking fourth roots commutes
+geometry-radius|one-radius-for-whole-coast|Completions|one radius secures global coasts under a moment bound|No past was required of $v$
+geometry-fourth|one-radius-for-whole-coast|Attainment|fourth power discount ceiling beside a missed horizon|Only the attainment test was used

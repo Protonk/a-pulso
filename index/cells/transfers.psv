@@ -1,0 +1,178 @@
+transfers-donor|two-ways-to-supply-row|Donors|negative work implies negative gain|if $w_k<0$. Then $g_k<0$ too
+transfers-gift|two-ways-to-supply-row|Work|total given up excludes diffusion|Diffusion contributes nothing to $F$
+transfers-helper|two-ways-to-supply-row|Helpers|keeping a pair raises a particular gain|if keeping it raises $g_q$
+transfers-rising|donor-whose-motion-helps-growing-row|Squared slope|rise with every helper of a growing row shrinking|Every helper of a growing row is shrinking
+transfers-displaced|donor-whose-motion-helps-growing-row|Donors|loss from motion falls outside the rows helped|The negative total falls elsewhere
+transfers-cube|unit-work-at-high-frequency|Wiener norm|cube size chosen from slope and dissipation|take $n=\lceil\sqrt{D/Y}\rceil$
+transfers-input|unit-work-at-high-frequency|Nonlinear input|squared derivative bound by weighted convolution|Square by Cauchy–Schwarz with weights
+transfers-log|bound-by-negative-work-alone|Squared slope|logarithmic rise charged to squared total loss|Since $Y'=2(P-D)$
+transfers-unbounded|bound-by-negative-work-alone|Unforced lifetime|squared total loss nonintegrable at a finite stop|the left side unbounded
+transfers-exempt|could-donors-have-been-shrinking-all-along|Donors|growth before loss beyond every fixed quota|No fixed number of exceptions
+transfers-lists|could-donors-have-been-shrinking-all-along|Work|one lower bound survives changing exception lists|one continuous lower bound works
+transfers-visit|choose-one-date-for-both-tests|Squared slope|first passage shortens the interval of rise|stop at the **first** time
+transfers-simultaneous|choose-one-date-for-both-tests|Helpers|prior growth of many helpers at one high loss date|a single attained $s\ge b$
+transfers-four|sum-over-helpers-one-recipient|Helpers|signed keys give four times recipient work|Both signs of a helper pair are counted
+transfers-recipient|sum-over-helpers-one-recipient|Recipients|exception lists chosen separately at each output|This list may already depend on $q$
+transfers-old|cost-earlier-velocity|Helpers|allowance for pairs bounded by earlier amplitudes|On $x_k\le R|v_k|$ with $R\ge0$
+transfers-many|who-has-already-grown|Helpers|more than the list can cover at each passing row|some helper lies outside both sets
+transfers-grew|who-has-already-grown|Gain|reversals if all helpers are now shrinking|changed from growth to decline
+transfers-relay|helper|Helpers|balanced receipt and payment leave only diffusion|It still shrinks, by diffusion alone
+transfers-no-help|helper|Donors|slope rises without direct help to a growing row|**no donor helps a growing row.**
+transfers-ordered|compare-three-totals|Transfers|reversing sender and receiver changes the sign|Reversing the transfer
+transfers-source|compare-three-totals|Transfers|ordered product of Dar, Verma and Eswaran|effective mode-to-mode transfer
+transfers-gross|compare-three-totals|Gross work|excess over net losses counts simultaneous turnover|both received and sent at the same row
+transfers-strict|compare-three-totals|Gross work|comparing gross work plus slope to twice net loss|Even $\mathcal T+Y<2F$ suffices
+transfers-equality|compare-three-totals|Donors|direct help can fail at the turnover threshold|At equality the conclusion fails
+transfers-circulation|compare-three-totals|Gross work|circulating an assignment preserves row balances|Gross work becomes $2048$
+transfers-mark|count-both-inputs-to-same-transfer|Donors|marking both input slots cancels mixed pairs|A mixed pair drops out
+transfers-orders|count-both-inputs-to-same-transfer|Transfers|donor test survives adding the two orders|the same calculation recovers $r_q$
+transfers-once|count-both-inputs-to-same-transfer|Gross work|transporter mark prevents double counting|Reversing direction preserves that mark
+transfers-empty|look-outside-occupied-rows|Recipients|erasure reducing input predicts help at an empty row|at every sufficiently small positive time
+transfers-zero-rate|look-outside-occupied-rows|Gain|launch derivative at an empty recipient|$u_q'=B$ at launch
+transfers-conditional|many-recipients-with-many-donors|Donors|weighted turnover test for many helpers near a stop|A sufficient condition using just the totals
+transfers-per-output|many-recipients-with-many-donors|Recipients|donor lists may vary at a common date|The helpers may differ from one recipient to the next
+transfers-band|test-on-finite-band|Squared slope|finite band caps the charge for a failed donor test|charge at most $2N^2$ per unit
+transfers-half|test-on-finite-band|Squared slope|half retained during a rise below the band threshold|Y_N\ge Y/2
+transfers-window|rise-inside-band|Squared slope|full rise locates the end of a band increase|The two rates need never be compared
+transfers-price|price-avoiding-direct-help|Donors|cost of avoiding direct help up to a finite stop|admits no integrable upper bound
+transfers-budget|price-avoiding-direct-help|Squared slope|band growth beats any integrable allowance|any integrable real function $f$
+transfers-erasure|two-rates-with-same-loss|Erasure|repeat at each date using the original derivative|We retain the derivative of the original motion
+transfers-damped|two-rates-with-same-loss|Gain|same damping term in gain and pair effect|g'+\lambda g &= |d|^2+[v,B']
+transfers-balance|how-much-motion-remain|Recipients|input rate bounds suffice at an occupied row|If $U,V>0$ there
+transfers-negative|how-much-motion-remain|Helpers|two negative readings can turn positive by a deadline|Even if both readings start negative
+transfers-moving|row-moving-at-zero-gain|Gain|zero at launch while the coefficient turns|moves in the direction $4i\alpha$
+transfers-gap|row-moving-at-zero-gain|Erasure|positive input gap with zero initial help|The part lost by erasure is $2i\alpha$
+transfers-circle|turn-just-outer-two-rows|Donors|turning two outer coefficients reverses direct help|On the side with imaginary part below $-9$
+transfers-left|turn-just-outer-two-rows|Recipients|left neighbour alone can give direct help at first|the left neighbour gives up work
+transfers-reflect|recipient-cannot-see|Reflection|common shear and equal sums fix the centre forever|whenever their sums $c_j+c_{-j}$ agree
+transfers-conjugate|recipient-cannot-see|Reflection|each reflected row has its own conjugate|each with its own conjugate
+transfers-first-edit|change-just-next-derivative|Right derivatives|earliest effect of two reflected edits|each differentiation of the row equation can move at most one index
+transfers-edit-cost|change-just-next-derivative|Recipients|minimum edit for a prescribed derivative change|costs at least $|\delta|/|c_0(0)|$
+transfers-jet|hold-every-initial-magnitude-fixed|Right derivatives|next derivative varies at fixed launch magnitudes|$D^{(n)}(0)$ runs continuously
+transfers-finite|hold-every-initial-magnitude-fixed|Reflection|prescribing any finite list from order two|Each choice survives all later choices
+transfers-small|cost-choosing-sign|Donors|either answer with arbitrarily small vertical data|The horizontal shear stays fixed
+transfers-vanish|cost-choosing-sign|Erasure|input gap shrinks with the recipient|the gap $\Delta=12s^2$ shrinks too
+transfers-words|one-donor-keep-changing-sides|Helpers|all sign lists of fixed length on common early dates|For each list we choose one launch
+transfers-prepare|one-donor-keep-changing-sides|Reflection|extra prepared pairs leave the centre unchanged|The effect vanishes through order $N+1$
+transfers-backwards|choose-last-date-first|Helpers|adding earlier choices preserves later signs|make both choices of sign, preserving its later readings
+transfers-persist|choose-last-date-first|Erasure|input gap persists under small turns|By compactness the three strict inequalities persist
+transfers-last|must-change-when-help-lost|Helpers|derivative bound at the last zero before hindrance|All sufficiently short right differences
+transfers-alternate|must-change-when-help-lost|Erasure|shorter input even when direct help vanishes|Erasing its pair still shortens the nonlinear input
+transfers-three|would-third-coast-have-to|Recipients|three central readings fix two reflected sums|Those three suffice here
+transfers-stock|would-third-coast-have-to|Launch stock|weighted allowance without a support cutoff|No upper index is prescribed
+transfers-decision|slope-that-must-fall|Helpers|strictly positive first derivative decides early help|some donor helps just after launch exactly when
+transfers-curvature|slope-that-must-fall|Right derivatives|stock forces negative curvature at a flat start|If $D'(0)=0$ then $D''(0)\le-1/8$
+transfers-opposite|neither-direction-excluded|Reflection|opposite answers with identical initial magnitudes|At every Fourier key the initial magnitudes agree
+transfers-near|neither-direction-excluded|Helpers|arbitrarily close launches on either side of balance|Each starting coefficient is now within $h$
+transfers-no-return|one-interval-for-all-coasts|Sign changes|no return after loss on a common initial interval|$e^{15t/2}D'(t)$ is strictly decreasing
+transfers-crossing|choose-crossing-date|Sign changes|prescribing the only crossing on an early interval|occurs as the sole crossing
+transfers-still|choose-crossing-date|Donors|work stays negative as help ends|still giving up work as it ceases to help
+transfers-overspend|two-ways-to-escape-test|Launch stock|larger allowance delays decision to order three|Row $-3$ alone costs
+transfers-lengthen|two-ways-to-escape-test|Erasure|lengthening the input defeats the second order test|$w_{-1}=-17/4$ but $\Delta=-20$
+transfers-compact|another-row-always-postpone-decision|Compactness|finite detection or a sequence with all orders zero|These sets decrease
+transfers-infinite|another-row-always-postpone-decision|Launch stock|closed conditions admit limits with infinite support|it bounds every finite partial sum
+transfers-touches|count-dates-in-whole-coast|Sign changes|common zero count includes touches and launch|even a touch that leaves the sign unchanged
+transfers-largest|count-dates-in-whole-coast|Launch stock|reference history forces large rows for many turns|the largest initial row
+transfers-entire|continue-row-computation|Complex time|interaction series for bounded launch coefficients|Each term is entire
+transfers-limit-rows|continue-row-computation|Attainment|continuation of individual rows leaves lifetime open|Continuing the rows alone makes no claim of attainment
+transfers-clock|put-complex-clock-on-real-reading|Complex time|conjugating at the reflected clock|the reflected clock when we leave the axis
+transfers-joint|put-complex-clock-on-real-reading|Right derivatives|joint continuity in launch and time at each order|joint continuity even at $t=0$
+transfers-high|how-far-derivative-reach|Right derivatives|arbitrarily small factor on the order squared|For **each** $q>0$ and all sufficiently large $n$
+transfers-any-rate|turn-launch-into-question-at-infinity|Right derivatives|superexponential decay after changing the clock|the new clock $r$
+transfers-half-plane|no-first-motion-after-infinite-order-silence|Complex time|Phragmén–Lindelöf argument at launch|The Phragmén–Lindelöf principle in each right quadrant
+transfers-silence|no-first-motion-after-infinite-order-silence|Helpers|all orders zero at one date force lasting balance|on either side of the observation
+transfers-cover|from-one-coast-to-family|Compactness|nonzero witnesses give uniform finite detection|The witness may vary with the launch
+transfers-rolle|from-one-coast-to-family|Sign changes|Rolle’s theorem bounds counts even as zeros merge|Adding the orders over the finite cover
+transfers-clock-bound|bound-all-rows-after-removing-common-decay|Heat flow|removing common decay leaves finite transport time|It never reaches two
+transfers-centre|one-reading-recipient|Central row|one reading certifies a nonzero rescaled limit|some positive margin passes exactly when
+transfers-escaping|one-reading-recipient|Compactness|closed inequalities allow dates to escape|A sequence of observation dates could itself escape
+transfers-late|why-marked-effect-must-turn-negative|Helpers|uniform late hindrance from a central margin|Every member has $D<0$ after
+transfers-margin|five-rows-retain|Reflection|five rows keep the rescaled real centre above a floor|Integrate, keep just rows zero and two
+transfers-interval|how-much-history-did-use|Central row|matching the reference on an interval bounds zeros|exact agreement, however short the interval
+transfers-rescale|how-much-history-did-use|Right derivatives|rescaling a uniform test also amplifies errors|Multiplying a small measurement
+transfers-shrink|keep-stock-and-let-recipient-shrink|Launch stock|shrinking centre permits arbitrarily many crossings|the size of the recipient
+transfers-nonzero|keep-stock-and-let-recipient-shrink|Sign changes|individual nonzero limits give no uniform count|Having a nonzero limit for each coast
+transfers-cancel|moving-recipient-have-zero-limit|Central row|motion despite a zero rescaled limit|Make this limit zero
+transfers-unmarked|moving-recipient-have-zero-limit|Reflection|opposite effects without a donor condition|We have imposed no work condition
+transfers-five|five-observations-on-three-launch-rows|Product tables|five readings recover five products on three rows|a unique value for each of the five real products
+transfers-phase|five-observations-on-three-launch-rows|Phase|common rotation invisible to five readings|A common phase of $a,b,w$
+transfers-created|five-observations-on-three-launch-rows|Right derivatives|keep rows generated after launch in the recurrence|Only the order-zero entries outside
+transfers-positive|when-first-four-readings-vanish|Central row|motion forces a positive reading among the first five|at least one of the five readings is strictly positive
+transfers-four-zero|when-first-four-readings-vanish|Right derivatives|four zeros before a positive fourth derivative|The first four agree with complete silence
+transfers-collinear|how-large-could-centre-have-been|Product tables|collinear centre and input save one reading|**Four readings recover all five products**
+transfers-unbounded-centre|how-large-could-centre-have-been|Central row|four readings alone leave initial size unbounded|**every** increase $h>0$ is possible
+transfers-product|table-supplied-by-one-launch|Product tables|reflected sums paired with sums and left entries|the products of the initial centre
+transfers-linear|table-supplied-by-one-launch|Right derivatives|phase rotation makes readings linear in products|All coefficients are real
+transfers-kernel|test-difference-two-explanations|Table differences|ambiguity requires a realizable kernel difference|kernel contains a **nonzero difference**
+transfers-minors|test-difference-two-explanations|Rank|minor test gives stable recovery from derivatives|Every five by five minor vanishes
+transfers-dates|same-opening-have-two-continuations|Product tables|equality fixes centre comparisons across two dates|Now fix $s$ and use
+transfers-reverse|same-opening-have-two-continuations|Central row|reversing every vertical row preserves all products|Every vertical row reverses
+transfers-unit|compare-empty-centre-with-unit-centre|Central row|detecting emptiness determines exact initial size|they also determine the exact size
+transfers-division|compare-empty-centre-with-unit-centre|Stability|unit and empty centres suffice with free outer rows|Division by a small $\delta$ can make them large
+transfers-zeros|zero-tell-us-without-bound|Product tables|zero tests equivalent to exact recovery|The alternatives for the two tests
+transfers-three-lists|read-one-component-from-difference|Rank|remainder of one positive and two negative squares|three real lists
+transfers-unit-closure|read-one-component-from-difference|Stability|kernel must avoid limiting directions too|The unit centre is prescribed before dividing
+transfers-invert|why-count-in-eights|Rank|invertible four-row square recovers missing entries|Thus the missing entry
+transfers-count|why-count-in-eights|Table differences|four rows store 38 entries at width five|At width five we keep 38 of the 51 entries
+transfers-pentagonal|why-count-in-eights|Product tables|pentagonal count before the rank constraint|the [pentagonal number, A000326]
+transfers-signs|fill-in-missing-square|Gram matrices|eigenvalue test for a difference of two launches|at most two eigenvalues of each sign
+transfers-extra-rank|fill-in-missing-square|Rank|extra columns charge both signs in a completion|$s$ directions of each sign
+transfers-escape|how-difference-disappear-in-limit|Table differences|unbounded left entries yield an impossible limit|The two left entries grew without bound
+transfers-closure|how-difference-disappear-in-limit|Stability|rank and inertia describe limits of differences|The closure of the differences
+transfers-root|recover-whole-table-and-lose-square-root|Stability|sharp square root for a chosen linear reading|The scaled example rules out any larger exponent
+transfers-linear-choice|recover-whole-table-and-lose-square-root|Table differences|exact recovery can lack a uniform linear bound|Even here no fixed multiple of the latter
+transfers-singular|count-without-invertible-square|Rank|eight more parameters per step even at singularity|With $C$ singular the four rows
+transfers-four-limit|count-without-invertible-square|Gram matrices|rank four can lose an invertible square in the limit|invertible squares which all become singular
+transfers-lower|how-many-readings-must-spend|Product tables|at least five readings per unit of launch width|**at least $5m$ readings**
+transfers-delay|how-many-readings-must-spend|Rank|delayed readings can miss rank three or less|some nonzero difference of rank at most three
+transfers-open-count|how-many-readings-must-spend|Stability|sufficiency of the parameter count left open|suffice for a positive uniform bound
+transfers-path|which-way-readings-part|Central row|opposite signs along a path defeat the next test|Opposite signs at the ends would force a zero
+transfers-ambiguity|how-many-tables-fit-one-record|Product tables|three tests limit a record to two tables|**Under the three tests at most two tables fit the list.**
+transfers-square|how-many-tables-fit-one-record|Stability|adding centre size under the first invisibility test|the list and $P_{00}=|S_0|^2$ together
+transfers-triple|third-table-would-require|Rank|a rank four difference excludes a third table in line|The middle factor is also invertible
+transfers-line|third-table-would-require|Table differences|collinearity after normalizing by centre differences|The coefficients add to one and neither vanishes
+transfers-prime|cycle-that-rules-out-line|Permutations|prime cycle test for excluding collinear triples|Their size divides both $|Y|$ and $p$
+transfers-degree|cycle-that-rules-out-line|Rank|degree five minors bound points on a line|a polynomial of degree at most five
+transfers-orbit|how-to-count-whole-orbit|Permutations|four lists of cycle lengths force one orbit|the only places marked on all four lists
+transfers-conditional-count|how-to-count-whole-orbit|Product tables|conditional two-table bound for 37 readings|if the stated bounds and permutations hold
+transfers-hyperplane|which-extra-readings-fail|Product tables|each possible difference rules out a hyperplane|Distinct $K$ exclude distinct hyperplanes
+transfers-extra|which-extra-readings-fail|Stability|lower bound depends on the extra reading|The bound depends on $L$
+transfers-ratio|two-comparisons-identify-direction|Permutations|when a nonconstant ratio identifies every direction|the classes of equal value have the same size
+transfers-two|two-comparisons-identify-direction|Table differences|direction from two differences across records|It requires the two differences
+transfers-complex|direction-locate-pair|Rank|complex kernel test for uniqueness up to exchange|The symmetry here uses transpose without conjugation
+transfers-pair|direction-locate-pair|Table differences|pair recovery from direction under a rank test|the ratio and record together now identify the pair
+transfers-launch|could-this-table-come-from-launch|Product tables|a vanishing square fixes whole row relations|A zero front and a single nonzero entry
+transfers-pivot|could-this-table-come-from-launch|Gram matrices|two positive pivots reconstruct a complex launch|with the imaginary part omitted if $R=0$
+transfers-segment|three-in-line-give-whole-interval|Product tables|three collinear launches fill a segment on one record|Every point of the segment is therefore a launch table
+transfers-direction|three-in-line-give-whole-interval|Rank|kernel directions of rank at most two give segments|$P_s=P_0+sG$ has constant readings
+transfers-common-table|two-comparisons-share-launch|Table differences|shared table at width five from an invertible sum|both differences together determine the common table
+transfers-reversed|two-comparisons-share-launch|Table differences|reversed comparisons possible only separately|The reversed comparisons cannot occur together
+transfers-triangle|moving-all-three-tables-together|Product tables|strict triangle failure permits a common planar move|exceeds the sum of the other two
+transfers-hyperbola|compare-them-forever|Central row|coordinate swap adds one to every centre square|Take any number of points with $y^2-x^2=1$
+transfers-continuous|compare-them-forever|Table differences|differences determine comparisons for all time|every $s,t\ge0$ and every row $j$
+transfers-mixed|one-kick-for-every-launch|Kick|mixed products test preservation of table differences|Subtracting these changes
+transfers-turn|one-kick-for-every-launch|Kick|quarter turn constraint when the front spans|If the front of $w$ spans the plane
+transfers-short|one-kick-for-every-launch|Table differences|minor test lets short comparisons certify all dates|taking successive right derivatives
+transfers-labelled|how-much-absolute-history-must-keep|Central row|later comparisons can leave initial occupancy open|Thus label zero still admits either answer
+transfers-record|how-much-absolute-history-must-keep|Right derivatives|all labelled comparisons may save no readings|the required number is unchanged
+transfers-six|one-record-for-all-six-launches|Kick|when one change must alter a record shared by three|must change the shared record
+transfers-small-rank|one-record-for-all-six-launches|Rank|low rank obstruction to keeping a shared record|Some nonzero table with symmetric front and rank
+transfers-vertical|let-another-wave-participate|Transfers|separating the vertical part of an ordered product|Horizontal and vertical components pair separately
+transfers-horizontal|let-another-wave-participate|Kick|one vertical increment across different launches|This adds the same velocity to every launch
+transfers-cosine|which-phase-discloses-kick|Phase|cosine component reveals the kick at first order|The first two terms cancel
+transfers-two-inputs|which-phase-discloses-kick|Recipients|two winds reach one empty vertical row|These are the only two inputs at launch
+transfers-sine|why-comparison-stays-silent|Reflection|two symmetries keep the mixed products zero|Both vanish at every date
+transfers-common|why-comparison-stays-silent|Private kicks|a common change in each individual reading|The comparison loses a change
+transfers-private|when-common-change-private|Private kicks|cancellation of the two mixed products suffices|Their sum can vanish by cancellation
+transfers-planar|when-common-change-private|Transfers|vertical responses add in any shared planar motion|Both factors add under addition of labels
+transfers-seed|leave-revealing-wave-out|Phase|different seed leaves the first comparison rate zero|The kick changes every rate by $-1$
+transfers-create|leave-revealing-wave-out|Nonlinear input|two horizontal modes supply the missing wave|The two ordered inputs to $A$ at launch
+transfers-new|account-for-moving-recipient|Recipients|motion cancels the transported contribution|The moving recipient cancels
+transfers-second|account-for-moving-recipient|Right derivatives|seed enters at order two through a new row alone|the newly produced row $A$
+transfers-real|read-sign-in-new-wave|Private kicks|permanent privacy exactly for real seeds|equivalent to $\Im b=0$
+transfers-phase-rule|read-sign-in-new-wave|Phase|imaginary seed component decides the early sign|we can read the sign from the horizontal motion
+transfers-date-private|change-with-date|Private kicks|single date test from two real seed readings|or $J_\rho(t)=0$
+transfers-perpendicular|change-with-date|Private kicks|perpendicular kicks at a nonzero meeting|precisely the increments perpendicular
+transfers-open|change-with-date|Phase|coincidence of later zeros remains open|Whether their later zeros must agree remains open
+transfers-prescribe|wave-grows-readings-move-apart|Right derivatives|independent wave and comparison rates at launch|For any desired rates
+transfers-reversal|wave-grows-readings-move-apart|Phase|initially occupied rows can reverse the sign rule|keeps the sign of $c$

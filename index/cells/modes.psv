@@ -1,0 +1,215 @@
+modes-neighbours|reverse-middle-row|Gain|neighbours detect the middle sign at launch|The two neighbours distinguish the launches at first order
+modes-middle|reverse-middle-row|Shear|second derivative exposes the middle sign|distinction in the middle's squared amplitude comes at second order
+modes-rise|reverse-middle-row|Squared slope|opposite trends under one sign change|rising at $3600$ in the first coast
+modes-deletion|measure-effect-one-deletion|Redistribution|production lost on erasing one conjugate pair|P(u)-P(u^{\setminus k})
+modes-weight|measure-effect-one-deletion|Work|opposite effects survive frequency weighting|With weights $1$ and $5$ and counting conjugates
+modes-price|measure-effect-one-deletion|Midpoint rule|error 8000 given row sizes and middle gain|zero is the best shared prediction for this effect
+modes-disclose|measure-effect-one-deletion|Cut|one-sided reading reveals the middle sign|would read $-2000\sigma$ and give away the sign
+modes-six|sum-separate-experiments|Redistribution|separate deletions sum to six times production|The factor counts repeated use of the same interactions
+modes-weighted-sum|sum-separate-experiments|Summation order|absolute convergence with the observer weight|The double sum with weight $\lambda_q$
+modes-gap|when-must-squared-frequencies-equally-spaced|Redistribution|three-row spacing forced by disjoint supports|Thus $d=e$
+modes-gap-premise|when-must-squared-frequencies-equally-spaced|Work|disjoint supports at positive production|while $P>0$?
+modes-triangle|when-must-squared-frequencies-equally-spaced|Transfers|three vertical rows with antisymmetric exchange|$W_{jn}=-W_{nj}$
+modes-shrink|all-redistribution-on-shrinking-rows|Redistribution|all contributions on shrinking rows at launch|every such row is shrinking
+modes-spaced|all-redistribution-on-shrinking-rows|Shear|equally spaced squares with zero middle work|The squares $1,25,49$ are equally spaced
+modes-global|all-redistribution-on-shrinking-rows|Squared slope|arbitrarily rapid relative rise on global coasts|The coast is global for every $r$
+modes-budget|how-much-chosen-set-contribute|Redistribution|amplitude budget for sets at a late rapid rise|2L A(S)<6P
+modes-list|how-much-chosen-set-contribute|Erasure|separate trials on a list chosen at the rise|The list can depend on the entire present state
+modes-baire|choose-date-away-from-every-boundary|Baire category theorem|a rise date off every work zero set boundary|By the Baire category theorem
+modes-turn|choose-date-away-from-every-boundary|Heat decay|the coefficient can still turn at zero work|can still turn the velocity
+modes-outside|which-rows-had-to-grow-earlier|Redistribution|positive effect beyond a list after growth|Some $k$ outside $S$ must have $\mathcal R_k>0$
+modes-past|which-rows-had-to-grow-earlier|Gain|earlier growth dates may vary by row|The growth date may depend on the row
+modes-aside|how-small-work|Work|excluding rows that grew before a zero interval|We would have set it aside
+modes-scales|how-small-work|Redistribution|tolerance for a chosen set and row scales|The tolerance may depend on the date, the set and the scales
+modes-history|keep-whole-history-one-row|History|same row and input, opposite deletion effects|complete history of the coefficient and its input
+modes-horizontal|keep-whole-history-one-row|Shear|horizontal pair follows heat throughout|B_h(t)=0
+modes-prefix|bound-rows-before-choosing-restart|Restart|summable row bounds uniform along a prefix|one sequence works over the entire prefix
+modes-quartic|bound-rows-before-choosing-restart|Heat flow|four inverse powers for the integrated input|64C^2/|k|^4
+modes-radius|recover-one-derivative-on-complex-disc|Complex time|tangent disc pays for the output derivative|rays approaching the imaginary axis inside the disc
+modes-opposites|recover-one-derivative-on-complex-disc|Fourier rows|opposite keys independent in complex time|no relation between opposite keys
+modes-majorant|one-summable-bound-for-all-iterates|Complex time|summable convolution bound for all iterates|the next sum is $m+\eta p^2$
+modes-radial|integrate-from-edge-disc|Complex time|radial integral from a boundary point|no need to give $G$ a value at zero
+modes-half|identify-motion-on-real-diameter|Complex time|contraction also holds on the real diameter|The argument works unchanged on the real diameter alone
+modes-interior|identify-motion-on-real-diameter|Analyticity|coast coefficients at every interior date|Restriction to the real diameter proves real analyticity
+modes-identity|when-one-zero-gives-whole-history|Analyticity|zero work on an interval extends to the coast|by the identity theorem and at zero by continuity
+modes-simultaneous|when-one-zero-gives-whole-history|Work|countable exceptional dates for all row zeros|still at most countably many on taking their union
+modes-growth|when-one-zero-gives-whole-history|Heat decay|earlier growth precludes a later heat interval|a row that grew at any date
+modes-uniform|choose-tolerance-before-list|Work|one small tolerance for every list at a date|This second bound makes no reference to $F$
+modes-present|choose-tolerance-before-list|Redistribution|positive effect leaves current work sign open|The sign of the present work remains undecided
+modes-last|how-recently-did-same-row-positive-work|Work|positive supply after the last level crossing|the last visit to the level exists
+modes-half-rate|how-recently-did-same-row-positive-work|Heat decay|half rate test for recent work on the same row|half the heat rate for squared amplitude
+modes-work-gain|how-recently-did-same-row-positive-work|Gain|recent positive work leaves growth undecided|does not settle the sign of $U'(t)$
+modes-cube|use-earlier-slope-or-earlier-energy|Lattice sums|cube split bounds rows failing the heat test|Split at the cube $|k|_\infty\le m$
+modes-either|use-earlier-slope-or-earlier-energy|Energy|choice of energy or slope at one earlier date|Both estimates use one common earlier date
+modes-windows|how-far-back-must-look|Work|one tolerance across windows, row may vary|The key can depend on the window and the list
+modes-lookback|how-far-back-must-look|Squared slope|earlier control shortens the look back for work|the window now has length at most
+modes-release|keep-date-and-move-switch|Early release|coast discount up to the original deadline|give the coast just $h=H-s$ units of time
+modes-miss|keep-date-and-move-switch|Discount|zero convention if release misses the deadline|It is zero by convention if the coast misses
+modes-beyond|keep-date-and-move-switch|Unforced lifetime|a successful release may still stop later|A positive $D_s$ still allows a stop later
+modes-quarter|follow-separation-alone|Comparison|quarter action weight on separation alone|w(t)&=\exp[-I(t)/4]
+modes-tangent|follow-separation-alone|Right derivatives|tangent estimate up to separation two|tangent to $F$ at $x(t)$
+modes-contact|must-happen-while-both-runs-exist|Early release|levels below two when only the coast arrives|**every** level $0<\theta<2$ must be reached
+modes-prefixes|must-happen-while-both-runs-exist|Attainment|uniform separation below two if coast arrives|a single bound $x\le\theta$
+modes-cost|how-much-action-must-fit-before-date|Action|logarithmic cost to coast to a missed date|I(h)\ge4\log\frac{2}{eR_s}
+modes-suffix|how-much-action-must-fit-before-date|Force|each instant weighted by subsequent coast action|Only the coast action **after** that instant
+modes-fourth|how-much-action-must-fit-before-date|Discount|fourth power bound on release at a forced miss|$D_s=e^{-I(h)}\le(eR_s/2)^4$
+modes-some|one-release-settle-arrival|Attainment|one successful strict release test suffices|any single such $s$ excludes a miss
+modes-fail|one-release-settle-arrival|Early release|failure at a single date is inconclusive|A failed test at one date is inconclusive
+modes-limit|one-release-settle-arrival|Discount|late release limit one on forced arrival|Hence $D_s\to1$
+modes-question|one-release-settle-arrival|Unforced lifetime|global at each switch with a forced miss, open|Can the coasts from successive points
+modes-delay|move-switch-along-one-motion|Early release|cost increase from the later switch date|Charge only the increase from delaying the switch
+modes-lists|move-switch-along-one-motion|Early release|every late list exceeds budget on a forced miss|**every** list ending sufficiently late
+modes-cuts|make-two-cuts-before-date|Discount|error in multiplying two release discounts|the forced motion after $r$ is absent from the proof
+modes-profile|make-two-cuts-before-date|Early release|full limits at fractional cuts multiply|full limit at the second switch date
+modes-powers|which-shapes-persist|Early release|power of time left or immediate drop to zero|There are just two possibilities
+modes-concentration|which-shapes-persist|Attainment|constant profile alone leaves a miss open|with all the loss concentrated near the very end
+modes-parity|subtract-half-turn|Half turn|odd rate depends on the even part lost|It contains none of $E$
+modes-exception|subtract-half-turn|Shear|common additions invisible to every odd rate|freedom to add a function of $y$
+modes-phase|go-out-along-even-rows|Phase|rotation giving real neighbour differences|a'_j=-q_j a_j+d(a_{j-1}-a_{j+1})+b_j
+modes-telescope|go-out-along-even-rows|Transfers|recovering an even row by summing odd rates|division of the limit by $d$ recovers $e_k$
+modes-log|one-rate-cost|Wiener norm|logarithmic price with the next even row zero|best constant in
+modes-edge|one-rate-cost|Half turn|one extra even row hides every measured rate|extend the constant part just one place
+modes-local|two-divisions-at-one-row|Cancellation|two products recovered even at zero transfer|first division recovers both products
+modes-shear-zero|two-divisions-at-one-row|Shear|zero shear blocks recovery of the common rows|At zero shear both products are determined
+modes-translate|two-divisions-at-one-row|Phase|translation rotates both incoming terms equally|Translation by $(x_0,y_0)$ multiplies both
+modes-lift|agreement-that-undoes-itself|Cancellation|second derivative from equal neighbours|determines the sign of the second
+modes-outer|agreement-that-undoes-itself|Cancellation|an outer odd row cancels the second derivative|cancel the second derivative too
+modes-prepared|agreement-that-undoes-itself|Half turn|many odd rows with zero first rate at once|as many consecutive odd levels as we please
+modes-onto|agreement-occur-inside-motion|Shear|arbitrary finite levels inside a weak shear|The linear map is injective and hence onto
+modes-dichotomy|agreement-occur-inside-motion|Exponential dichotomy|high rows forward, low rows backward|integrate backward from the zero at $t$
+modes-both|how-much-second-rate-save|Wiener norm|second rates remove the logarithmic loss|The extra rate removes the logarithm
+modes-subtract|how-much-second-rate-save|Force|common source cancels before differentiation|even for a merely continuous prescription
+modes-cos|every-odd-row-at-every-later-date|Half turn|one common cosine activates every odd level|all odd vertical levels differ from their translates
+modes-gaps|every-odd-row-at-every-later-date|Shear|positive gaps between successive rotated rows|contradicting the infimum
+modes-sign|reverse-just-one-common-sign|Half turn|one sign changes six keys to infinitely many|occupies **infinitely many** keys
+modes-same|reverse-just-one-common-sign|Force|same input for both signs and their translates|The input is unchanged by the half turn
+modes-third|comes-after-two-equal-rows|Cancellation|641 needed for the third derivative to vanish|We need $641$
+modes-common|comes-after-two-equal-rows|Right derivatives|all orders for differences with common input|The input disappears even if it has no derivatives
+modes-recurrence|each-derivative-fixes-one-more-row|Vanishing orders|each zero order at row one fixes one more row|only $d^k e'_{k+1}$ reaches $e_{k+2}$
+modes-fractions|each-derivative-fixes-one-more-row|Continued fractions|ratios when the reciprocal shear varies|each ratio $r_j=P_{j+1}/P_j$ has a finite continued fraction
+modes-leading|how-large-required-values|Vanishing orders|size of required rows from the leading power|leading coefficients, A010792
+modes-bounded|how-large-required-values|Cancellation|only the zero bounded line is flat at row one|Even just boundedness of these values
+modes-cap|which-rates-still-fit|Vanishing orders|exact next derivative range under a row cap|the **whole interval** of possible
+modes-realise|which-rates-still-fit|Shear|prescribed derivative inside an unforced motion|every rate in the interval occurs
+modes-condition|subtracting-nearly-equal-terms|Condition number|earlier rows reset to keep lower orders zero|relative condition number for adding
+modes-relative|subtracting-nearly-equal-terms|Cancellation|least relative change to buy one more order|least relative allowance is $1/1281$
+modes-higher|start-at-any-positive-row|Vanishing orders|free next sign with every lower row fixed|Either sign can follow
+modes-zero-rule|start-at-any-positive-row|Cancellation|omitting the target row in lower equations|Only the last lower equation has changed
+modes-scale|lower-rows-keep-cancelling|Vanishing orders|factorial growth removed from row predictions|Take this growth out of the predictions
+modes-matrix|lower-rows-keep-cancelling|Shear|lower rows rescaled by powers of the shear|$y_i=z_i/(-d)^i$
+modes-poly|bound-independent-distance|Polynomial bounds|doubled radius pays for differentiation|preceding bound at radii $R$ and $2R$
+modes-det|bound-independent-distance|Determinants|coefficient bounds uniform in prediction distance|a bound on $\|\Phi_k\|_R$ independent
+modes-constant|determinant-at-zero|Determinants|constant term survives a repeated rate|The repeated rate causes no loss
+modes-jet|determinant-at-zero|Polynomial bounds|derivatives at positive shear from a test at zero|We evaluated polynomials at zero
+modes-inverse|which-rows-cancel-together|Determinants|uniform inverse allowing the rows to vary|Divide the adjugate by the determinant
+modes-trace|which-rows-cancel-together|Determinants|trace correction in the row replacement rule|(\operatorname{tr} B)\det U
+modes-block|large-value-among-neighboring-predictions|Vanishing orders|a fixed block of predictions detects lower data|For $Y\ne0$ this grows without bound
+modes-distance|large-value-among-neighboring-predictions|Vanishing orders|exact order from distance when lower rows vanish|distance to the first nonzero row
+modes-backward|reversals-accumulate|Uniqueness|zero terminal line forces zero past|The whole earlier line was zero
+modes-fixed|reversals-accumulate|Row zeros|finite count per row on a nonzero bounded line|**each fixed positive row has only finitely many zeros**
+modes-left|reversals-accumulate|Row zeros|left derivatives at the terminal endpoint|At $T$ use derivatives from the left
+modes-odd|reversals-accumulate|Sign changes|interior reversal exactly at odd multiplicity|changes sign exactly for odd $m$
+modes-simple|how-many-turns-fit-in-short-interval|Sign changes|any finite count in an arbitrarily short time|**exactly** $m$ simple reversals
+modes-rolle|how-many-turns-fit-in-short-interval|Row zeros|repeated Rolle excludes multiple interior zeros|An additional zero or a multiple interior zero
+modes-forced|how-many-turns-fit-in-short-interval|Force|uncancelled source permits persistent zeros|one forced solution has nonzero vertical rows only
+modes-correct|keep-two-ends|Transfers|equal corrections to both incoming products|Add $C/(4n)$ to each product
+modes-ends|keep-two-ends|Returns to zero|endpoint transfers still enter the cost|the two values of $T$ can still enter the price
+modes-disjoint|many-returns-on-one-interval|Returns to zero|adding charges across disjoint interiors|Charging an interval as well as its two halves
+modes-area|many-returns-on-one-interval|Signed area|transfer against displacement on a return|strictly positive on every nonconstant trip
+modes-short|many-returns-on-one-interval|Returns to zero|inverse cube cost for short trips of fixed height|$8 M_i^2/\Delta_i^3$
+modes-uniform-count|when-count-follow|Row zeros|upper cost and lower peak give a uniform count|bounded **uniformly over these lines**
+modes-normalize|when-count-follow|Row zeros|one fixed row reaching a prescribed height|\max_{[s,b]} |z_{j_*}|\ge\eta
+modes-compact|when-count-follow|Compactness|fixed rows and every finite derivative converge|by repeated use of the equations on finitely many neighbours
+modes-small|keep-low-row-and-move-returns|Sign changes|vertical rescaling keeps every simple reversal|Multiplying the vertical field by any positive constant
+modes-moving|keep-low-row-and-move-returns|Row zeros|unbounded count when the returning row moves|The row making the returns has moved
+modes-full|move-both-factors-in-three-dimensions|Product rates|both factors driven by the full motion|$D=B(u,u)+g$ uses **all** the rows
+modes-two-rates|move-both-factors-in-three-dimensions|Product rates|two sums recovered from a gap and a correction|a nonzero gap suffices to recover both sums
+modes-transverse|move-both-factors-in-three-dimensions|Incompressibility|recovering a transported row after projection|adding any multiple of $k$ to $u_q$
+modes-integral|remains-at-equal-rates|Product rates|equal rates leave the summed correction|It measures the correction **after** summing
+modes-reflect|remains-at-equal-rates|Reflection|opposite vertical contributions at rate three|Reflection with a minus sign
+modes-nonzero|either-term-vanish|Cancellation|two nonzero terms cancel for all finite time|Neither contribution vanishes
+modes-beat|either-term-vanish|Heat decay|both cancelling products can beat heat at first|both $P$ and $-P$ therefore have magnitude greater
+modes-energy|allowance-on-every-attained-interval|Energy|prefix allowance from data and projected force|E(b)+\int_s^b Y\le M
+modes-cross|allowance-on-every-attained-interval|Action|cross terms beyond the squared slope budget|The cross terms in that square are the difficulty
+modes-lengths|allowance-on-every-attained-interval|Product rates|lengths counted even for zero interaction|A pair enters even if its projected vector
+modes-old|look-back-one-half-life-product|Half-life|one look back per product, clipped at the start|r=\max\{s,t-h\}
+modes-half-share|look-back-one-half-life-product|Heat decay|half the integral plus an initial allowance|translation by a fixed $h$ for this pair
+modes-lists-per-key|omit-different-partners-for-each-key|Omissions|inverse square budget per first key|A single $q$ may occur in every list
+modes-sphere|omit-different-partners-for-each-key|Product rates|one partner sphere per rate and first key|partners lie on a sphere
+modes-equal-length|omit-different-partners-for-each-key|Omissions|all equal lengths or one moving output|removal of every pair of equal lengths at once
+modes-after|one-comparison-for-arrival|Half-life|positive part taken after summing retained pairs|Take the positive part only once
+modes-criterion|one-comparison-for-arrival|Attainment|one budget over prefixes and finite key sets|There is a finite $K$ such that **on every attained prefix**
+modes-multiplier|one-comparison-for-arrival|Half-life|room to absorb omissions below multiplier two|Choose $\epsilon=(2-c)/4$
+modes-before|choose-rows-before-omissions|Missed horizon|one finite set defeats every allowed rate list|Even part of a class may be omitted
+modes-double|choose-rows-before-omissions|Half-life|multiplier two loses a steady product|Holding a single wave steady
+modes-capture|one-rate-at-each-output-take-almost-everything|Product rates|one per output captures almost all current mass|total mass $1-1/J$
+modes-blocks|one-rate-at-each-output-take-almost-everything|Lattice points|output identifies a pair from distinct blocks|Reducing $k$ modulo $d_j$
+modes-moving-lists|has-to-bounded-along-motion|Omissions|moving rates and orthogonal pairs together|any subset of this union
+modes-tensor|has-to-bounded-along-motion|Heat integrals|tensor estimate valid at zeros of either row|There is no division at a zero of either row
+modes-circle|circle-for-each-pair-heights|Lattice points|one circle per pair of heights and output|Both horizontal points lie on the same circle
+modes-shared-height|circle-for-each-pair-heights|Product rates|repeated circle fixes the shared input height|**at most one** shared input height
+modes-triples|how-often-circle-use-same-rows|Lattice points|three distinct points pay for a sixth power|three distinct points on a circle determine that circle
+modes-largest|how-often-circle-use-same-rows|Omissions|two largest weights per slice and circle|at most four pairs per triple are set aside
+modes-scaled-cubes|two-different-frequency-scales|Dyadic bands|cube partition gains a square root of the ratio|partition the second among
+modes-planes|two-different-frequency-scales|Lattice points|allowable repetitions of a partner plane|at most $O(P^2)$ first keys share any one plane
+modes-later|use-selection-at-later-date|Omissions|current list applied to the earlier integrand|those chosen at $t$
+modes-time|use-selection-at-later-date|Heat integrals|time integration pays for the larger shell|leaves the factor $2^{-|i-j|/2}$
+modes-both-orders|put-two-orders-back-together|Incompressibility|recovering a pair sum for unequal key lengths|the plane fixes exactly which multiple it removed
+modes-kill|put-two-orders-back-together|Projected pairs|equal lengths allow loss of the whole pair sum|The projection kills the whole sum
+modes-both-nonzero|put-two-orders-back-together|Omissions|nonzero sum and both orders after exclusions|Each individual ordered product is nonzero
+modes-moving-rates|one-finite-set-against-all-lists|Attainment|test survives changing rates at each output|the price exceeds any given budget on some prefix
+modes-quarter-share|one-finite-set-against-all-lists|Action|quarter share left at multiplier three halves|the guaranteed fraction approaches a quarter
+modes-witness|one-finite-set-against-all-lists|Omissions|one finite set before choosing the moving lists|This **one set** works for every allowed
+modes-direct|how-much-came-directly-from-force|Force|dropping direct input while keeping its motion|remove its direct contribution from the test
+modes-time-cost|how-much-came-directly-from-force|Half-life|uniform integrated error for direct forcing|This bound is uniform in the prefix and lists
+modes-thin|how-small-transporting-factor|Determinants|small transport puts shell partners in one plane|the integer determinant has magnitude at most $1/2$
+modes-different|how-small-transporting-factor|Dyadic bands|two distant partners defeat the plane test|Both inequalities hold, but the determinant is one
+modes-annulus|how-small-transporting-factor|Omissions|nearby lengths charged by an annulus count|unit cubes centred at such nonzero $q$
+modes-factors|how-much-pair-survives-projection|Projected pairs|weight outside transport and length exclusions|w_{pq}=\frac{128a^3 b^3}{|a-b|}
+modes-sixth|how-much-pair-survives-projection|Projected pairs|sixth power loss attained on a single pair|is of order $N^{-6}$
+modes-fixed-set|compare-projected-sums-with-their-own-past|Half-life|projected pair sums against their own past|actual projected interactions on the forced motion
+modes-frozen|compare-projected-sums-with-their-own-past|Omissions|rates fixed throughout a projected comparison|Choose it once for this prefix
+modes-weight-control|weights-alone-exhaust-budget|Projected pairs|fifth order norm controls the weighted pair sum|uniformly in $S$
+modes-two-step|weights-alone-exhaust-budget|Regularity|two steps to integrate the fifth order norm|The first step gives $\int\|u\|_4^2
+modes-lower|missed-horizon-requires-projected-sums|Missed horizon|unbounded weighted excess of projected pairs|a miss requires arbitrarily large excess
+modes-eighth|missed-horizon-requires-projected-sums|Action|weighted eighth share at multiplier three halves|the coefficient is $1/8$
+modes-moving-factors|missed-horizon-requires-projected-sums|Omissions|moving small factors only for the lower bound|We used them only to bound $D_S$ from below
+modes-reflection|whole-rate-survive|Reflection|two projected pair sums cancel at rate twelve|both at rate $12$
+modes-held|whole-rate-survive|Force|steady cancellation survives pair exclusions|Hold this polynomial field fixed
+modes-requests|three-requests-for-cancellation|Cancellation|any two requests possible, all three inconsistent|Any two of our three requests can be met
+modes-ratio|three-requests-for-cancellation|Product rates|conflicting ratios along two routes|the two routes demand $b_3=b_1/3$
+modes-active|shortest-pair|Active pairs|nonzero projected sum of both orders|Call the pair **active**
+modes-least|shortest-pair|Active pairs|shortest alone at its output and rate|the only unordered pair of occupied keys
+modes-infinite|shortest-pair|Infinite support|minimum by integer squared separation|The squared distances are nonnegative integers
+modes-count|shortest-pair|Lattice points|sphere count reduced by the parity of the output|sphere counts, A005875
+modes-diameters|shortest-pair|Product rates|pairs at fixed output lie on one sphere per rate|diameters of one sphere about $k/2$
+modes-quiet|unequal-lengths|Quiet pairs|unequal lengths in occupied pair force two zeros|**both** transporting factors vanish
+modes-match|unequal-lengths|Incompressibility|parallel velocities on a quiet unequal cross|In three dimensions this leaves one complex line
+modes-line|which-velocity-lines-quiet-together|Quiet pairs|complex velocity line test at equal lengths|lies on the complex line of $M(c,t)v_x$
+modes-independent|which-velocity-lines-quiet-together|Active pairs|independent columns on an equal length diameter|$v_x,v_{-x}$ are independent
+modes-route|two-routes-across-circle|Quiet pairs|two routes constrain the angle of the diameters|R^4(1-c^2)=4H^2\ell^2
+modes-shorter|two-routes-across-circle|Diameters|opposite key closer to both ends of the diameter|Both squared distances from $-r$
+modes-axes|opposite-key|Reflection|velocity line at the opposite key by two routes|a second reflection about $r\times q$
+modes-no-conjugate|opposite-key|Quiet pairs|two lines from squares without conjugation|These are squares, with no conjugation
+modes-opposite|did-opposite-key-supply|Active pairs|only occupancy of the opposite key matters|Even its phase was immaterial
+modes-complex|did-opposite-key-supply|Active pairs|two shortest diameters for complex data|The two diameters share the shortest active distance
+modes-three|did-opposite-key-supply|Lattice points|rationality excludes a third shortest diameter|the discriminant is $448=64\cdot7$
+modes-descent|follow-one-cancellation|Diameters|strict descent after a second occupied diameter|The positive integer squared distance decreases strictly
+modes-bounded-gap|follow-one-cancellation|Cancellation|all groups vanish exactly when every pair is quiet|restrict the right side to $|p-q|^2\le D$
+modes-redirect|follow-one-cancellation|Reflection|rate twelve survives at another output|G_{(4,2,0),12}
+modes-vector|keep-full-vector-at-each-output|Attainment|time norm of weighted full nonlinear outputs|$\mathcal N(\Gamma_F)$ has a common finite bound
+modes-output|keep-full-vector-at-each-output|Heat decay|output rate may differ from every product rate|The weight uses the heat rate of the output
+modes-overlap|overlapping-heat-integrals-cost|Heat integrals|factor two independent of rate spacing|The constant is independent of the number and spacing
+modes-source|overlapping-heat-integrals-cost|Nonlinear input|source divided by the output heat rate|$h_k=|d_k|/\mu_k$
+modes-select|how-much-must-survive-on-one-prefix|Action|finite outputs chosen by velocity mass|The finite set was chosen by the mass of the velocity
+modes-allow|how-much-must-survive-on-one-prefix|Force|prefix allowance for initial data and input|These two allowances use only the given data
+modes-sup|how-large-one-rate|Product rates|weighted maxima bounded by energy and slope|Select one rate independently
+modes-grid|how-large-one-rate|Dyadic bands|comparable inputs need at most 27 partner cubes|A cube meets at most $27$ partner cubes
+modes-rates-out|one-bound-against-all-choices|Attainment|test allows moving lists of whole rates|some measurable choice for each prefix
+modes-duration|one-bound-against-all-choices|Missed horizon|positive excess persists beyond a single date|positive excess on a set of positive duration
+modes-along|one-bound-against-all-choices|Product rates|retained component along the original output|its real component along $B_k$
+modes-together|many-rates-at-many-outputs-at-once|Missed horizon|many outputs and rates fixed on one interval|Even the outputs and the witnessing rates
+modes-direction|many-rates-at-many-outputs-at-once|Product rates|positive components along a changing output|The directions $B_k$ themselves can change
+modes-after-restart|many-rates-at-many-outputs-at-once|Restart|late witnesses after any earlier attained date|Apply the argument starting with the state there
+modes-two-dates|let-vectors-cancel-over-time-too|Omissions|rate lists may depend on both dates|The list may depend even on both dates
+modes-signed|let-vectors-cancel-over-time-too|Heat integrals|vector cancellation before taking lengths|We can first integrate their signed contributions

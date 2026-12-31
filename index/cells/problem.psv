@@ -1,0 +1,34 @@
+problem-gradient|state|Pressure|periodic gradient removed by projection|This eliminates the pressure gradient
+problem-shear|identify-two-driven-rows|Pressure|vertical transport unchanged by projection|pressure projection leaves the result unchanged
+problem-frame|keep-force-and-change-motion-past|Pressure|allowance for a spatial mean and an affine part|a spatial mean velocity and an affine part of the pressure
+problem-periodic|return-to-laboratory|Pressure|periodic part in the projected equation|already accounts for periodic pressure
+problem-cover|return-to-laboratory|Pressure|affine part on the cover for the mean balance|take the affine pressure on the cover
+problem-acceleration|return-to-laboratory|Pressure|mean acceleration with zero uniform force|the acceleration comes entirely from that pressure gradient
+problem-constraint|return-to-laboratory|Pressure|freedom lost on requiring periodicity|Requiring periodic pressure would remove the free choice
+problem-joint|return-to-laboratory|Pressure|joint smoothness of the pair left open|joint smoothness of a reconstructed velocity and pressure
+problem-orders|put-two-orders-back-together|Pressure|cancellation test for two nonzero orders|pressure projection erase their sum
+problem-constant|three-coasts-through-same-four-readings|Pressure|spatial constancy along three coasts|the pressure is constant in space
+problem-level|current-one-cell-away|Pressure|level water and balanced layers in the pool|The pressures balance
+problem-odd|push-speed-up-surface-and-take-energy-out|Pressure|depth independent acceleration feeds odd modes|The pressure acceleration
+problem-energy|did-ever-reach-rim|Pressure|cancellation in the pool error estimate|pressure terms cancel again
+problem-tao|reading-message-and-moving-frame|Pressure|nonperiodic allowance in Tao’s frame argument|allow nonperiodic pressure
+problem-torus|state|Periodicity|torus of side two pi and normalized volume|$(\mathbb R/2\pi\mathbb Z)^3$ with normalized volume
+problem-viscosity|state|Viscosity|unit coefficient for the Laplacian|normalized volume and viscosity one
+problem-incompressible|state|Incompressibility|orthogonality of each row to its key|$k\cdot\widehat u(k)=0$
+problem-initial|state|Initial data|real mean-zero velocity in order five|a real, mean-zero, divergence-free velocity
+problem-equation|state|Navier–Stokes equation|projected force and convection|With projected force $f$
+problem-force|prescribe-force-and-choose-edit|Force|prescribed through the horizon in order five|state-valued force $f$ on $[0,H]$
+problem-regular|prescribe-force-and-choose-edit|Regularity|continuity in order three and row derivatives|is continuous in $\|\cdot\|_3$ and satisfies
+problem-return|return-to-laboratory|Regularity|joint smoothness still needed after translation|joint smoothness of a reconstructed
+problem-life|fresh-clock|Blowup time|open end of a finite unforced lifetime|the maximal unforced lifetime
+problem-miss|find-first-missing-date|Blowup time|first missed date if the forced run falls short|Suppose the run misses $H$
+!problem-singularity|integrate-one-row-before-taking-its-size|Blowup time|integrable change of variable at zero|The apparent singularity costs
+problem-aim|introduction|Reading order|three independent entrances to the paper|Sections 1, 2 and 3 can be read independently
+problem-map|switch-off|Reading order|map of the proof by group|§1.42 Where can the ace play?
+problem-zero|attainment|Terminal tests|zero kick tests arrival and a global coast|$R(0)=T^f_{s,t}G(a)$
+problem-global|fresh-clock|Global existence|positivity criterion for the unforced future|Bounded action excludes finite breakdown
+problem-small|small-initial-norm-guarantees-global-coast|Global existence|smallness measured at order minus one|The smallness condition is
+problem-continuation|join-at-trace|Regularity|escape of the strong norm on failure|norm past each bound
+problem-prefix|allowance-on-every-attained-interval|Energy|bound on attained intervals of torus flow|E(b)+\int_s^b Y\le M
+problem-errata|reading-message-and-moving-frame|Pressure|periodicity required by the Clay errata|require periodic pressure, fixing the mean acceleration
+problem-clay|reading-message-and-moving-frame|Clay problem|mean acceleration fixed by the mean force|fixing the mean acceleration by the mean force

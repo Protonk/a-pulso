@@ -22426,7 +22426,9 @@ solution for each horizon by choosing a linear frame velocity.
 [Remark 6.2](https://arxiv.org/pdf/1108.1165v4#page=40)
 explains, omitting details, how a rapidly growing nonlinear
 velocity would give a single smooth solution on the half-line.
-The target solutions allow nonperiodic pressure (§1.12.9).
+These frame arguments allow nonperiodic pressure (§1.12.9).
+The [Clay errata to (8)](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+require periodic pressure, fixing the mean acceleration by the mean force.
 With $g$ continuous in $H^5$ and $W_{-1}(g)$ integrable,
 one constant acceleration per tolerance suffices for our
 discounted comparison at all states, dates and stable tests.

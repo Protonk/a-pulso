@@ -7,13 +7,18 @@ accelerating frame.
 
 ## Which pressure?
 
-In [Fefferman's statement, page 2](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf#page=2),
-(10) makes the velocity periodic. Condition (11) asks for smooth
-velocity and pressure on the cover, including the initial time.
-Periodicity of the pressure is an additional restriction. This matters
-because the gradient of an affine function is a spatially uniform force.
-Requiring periodic pressure would fix the acceleration of the spatial
-mean from the mean of the applied force.
+[Fefferman's statement and its errata](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+require **periodic pressure** in the periodic problem. Read the correction
+to (8) together with velocity periodicity in (10) and joint smoothness
+through the initial time in (11). Averaging the equation over a cell
+gives $m'=h$. The periodic gradient and the Laplacian integrate to zero.
+Incompressibility writes convection as a divergence.
+
+An affine pressure on the cover has a spatially uniform gradient.
+For example, with zero data and force, $u=ct$ and $p=-c\cdot x$
+solve the equations on the cover for any constant vector $c$.
+Periodicity of $p$ forces $c=0$. This is the difference between
+the two pressure conventions in [the index](../index/clay.md).
 
 [Tao, *Localisation and compactness properties of the Navier–Stokes
 global regularity problem*, §6](https://arxiv.org/pdf/1108.1165#page=38)
@@ -61,7 +66,15 @@ the force is $g_\lambda(t,x)=g(t,x+\lambda t^2e)$.
 
 ## What would complete the passage to the smooth problem?
 
-The following are obligations for a further theorem. They are outside
+First choose the pressure convention. In the Clay problem the mean
+trajectory is fixed by the initial mean and the mean force. The
+quadratic translation below can serve that problem only if
+$h(t)=2\lambda e$ throughout. Under (9) a constant mean force on
+the half-line must vanish. The comparison at arbitrarily large
+accelerations therefore cannot directly supply the required solution.
+For general $h$ one would need an argument with the prescribed mean.
+
+The following steps concern the broader problem on the cover. They are outside
 the conclusion of `Frame.global_lab`.
 
 1. **Enter from physical data.** Convert unit periods and arbitrary
