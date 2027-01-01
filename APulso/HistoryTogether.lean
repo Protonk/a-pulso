@@ -64,9 +64,11 @@ private theorem guarded_strips_near (run : Run u g s T) (hr : r ∈ Ico s T) (bt
 cost at most three thousandths of the scaled energy at t. -/
 private theorem guarded_net (run : Run u g s T) (hr : r ∈ Ico s T)
     (h : GuardedBand u g r a t b T σ L C K α N Z D R l F) (cost : BandError u s T R)
-    (hl : l < 1) (hp : p ∈ F) (hx : x ∈ Ioo a t) (hy : y ∈ Ioo t b)
+    (lp : 0 < l) (hl : l < 1) (hp : p ∈ F) (hx : x ∈ Ioo a t) (hy : y ∈ Ioo t b)
     (earlier : 0 < lowerStrip u g r t σ p x) (later : 0 < upperStrip u g r t σ p y) :
-    (∫ q in x..y, R p q) < gain u x y p ∧ 0 < ‖(u y).val p‖^2 - ‖(u x).val p‖^2 := by
+    (∫ q in x..y, R p q) < gain u x y p ∧ 0 < ‖(u y).val p‖^2 - ‖(u x).val p‖^2 ∧
+    99/200 * ‖(u y).val p‖^2 + rowError u g x y p + (∫ q in x..y, R p q)/l <
+      ‖(u y).val p‖^2 - ‖(u x).val p‖^2 := by
   have sa := hr.1.trans h.ra
   have xy := hx.2.trans hy.1
   have row := h.rows p hp
@@ -84,6 +86,9 @@ private theorem guarded_net (run : Run u g s T) (hr : r ∈ Ico s T)
     have save := mul_le_mul_of_nonneg_right hl.le (mul_nonneg h.margin.le
       (add_nonneg (sq_nonneg ‖(u t).val p‖) row.lost.le))
     linarith only [bill, save, mul_le_mul_of_nonneg_left height h.margin.le]
+  have scaled : (∫ q in x..y, R p q)/l ≤ 3*σ*‖(u t).val p‖^2/1000 := by
+    apply (div_le_iff₀ lp).mpr
+    linarith only [bill, mul_le_mul_of_nonneg_left height (mul_pos lp h.margin).le]
   unfold lowerStrip at earlier
   unfold upperStrip at later
   split at earlier <;> [rename_i low; exact (lt_irrefl _ earlier).elim]
@@ -91,20 +96,27 @@ private theorem guarded_net (run : Run u g s T) (hr : r ∈ Ico s T)
   have rise : σ*‖(u t).val p‖^2/2 < ‖(u y).val p‖^2 - ‖(u x).val p‖^2 := by
     linarith only [low.2,high.1]
   refine ⟨lt_max_of_lt_left ?_, (half_pos (mul_pos h.margin
-    ((half_pos row.lost).trans_le height))).trans rise⟩
-  have work := row_out_le run hr (h.ra.trans hx.1.le) xy.le (hy.2.trans h.attained) p
-  linarith only [work, rise, price, budget, sq_nonneg ‖(u r).val p‖,
-    mul_nonneg h.margin.le (sq_nonneg ‖(u t).val p‖)]
+    ((half_pos row.lost).trans_le height))).trans rise,?_⟩
+  · have work := row_out_le run hr (h.ra.trans hx.1.le) xy.le (hy.2.trans h.attained) p
+    linarith only [work, rise, price, budget, sq_nonneg ‖(u r).val p‖,
+      mul_nonneg h.margin.le (sq_nonneg ‖(u t).val p‖)]
+  · have part := rowError_part run hr (h.ra.trans hx.1.le) xy.le (hy.2.trans h.attained).le p
+    linarith only [part, budget, scaled, low.2, high.1, sq_nonneg ‖(u r).val p‖]
 
 /-- At every choice of dates in the two common intervals, each row
-in S clears both pointwise charges and the intervening total charge. -/
+in S clears both pointwise charges and the intervening total charge. Even
+after paying for the force and scaling the omission charge by 1/l,
+there is room for 99/200 of the final square. -/
 def ProtectedTogether (u g : ℝ → State) (r a t b x y : ℝ)
     (E : Lattice → ℝ) (R : Lattice → ℝ → ℝ) (l : ℝ) (S : Finset Lattice) : Prop :=
   ∃ i j i' j', x ∈ Ioo i j ∧ y ∈ Ioo i' j' ∧
     Ioo i j ⊆ Ioo a t ∧ Ioo i' j' ⊆ Ioo t b ∧
     ∀ p ∈ S, ∀ x' ∈ Ioo i j, ∀ y' ∈ Ioo i' j',
       R p x' < l * receiving u g r x' p ∧ R p y' < l * matched u g r y' p ∧
-      E p < ‖(u x').val p‖^2 ∧ (∫ q in x'..y', R p q) < gain u x' y' p ∧ 0 < ‖(u y').val p‖^2 - ‖(u x').val p‖^2
+      E p < ‖(u x').val p‖^2 ∧ (∫ q in x'..y', R p q) < gain u x' y' p ∧
+      0 < ‖(u y').val p‖^2 - ‖(u x').val p‖^2 ∧
+      99/200 * ‖(u y').val p‖^2 + rowError u g x' y' p + (∫ q in x'..y', R p q)/l <
+        ‖(u y').val p‖^2 - ‖(u x').val p‖^2
 
 theorem protected_together {E : Lattice → ℝ} (run : Run u g s T) (hr : r ∈ Ico s T)
     (h : GuardedBand u g r a t b T σ L C K α N Z D R l F) (cost : BandError u s T R)
@@ -136,7 +148,7 @@ theorem protected_together {E : Lattice → ℝ} (run : Run u g s T) (hr : r ∈
     exact (lt_irrefl _ paid).elim
   exact ⟨(protectedRate_pos lp early).trans_le (mul_le_mul_of_nonneg_left (lowerStrip_le ..) lp.le),
     (protectedRate_pos lp late).trans_le (mul_le_mul_of_nonneg_left (upperStrip_le ..) lp.le),
-    above,guarded_net run hr h cost hl (sub hp) (inside hx') (inside' hy') paid
+    above,guarded_net run hr h cost lp hl (sub hp) (inside hx') (inside' hy') paid
       (late.trans_le (protectedRate_le cost lp (upperStrip_nn ..)))⟩
 
 end

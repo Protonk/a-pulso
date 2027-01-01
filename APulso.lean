@@ -214,6 +214,7 @@ import APulso.HistoryReversal
 import APulso.HistoryScale
 import APulso.HistorySecond
 import APulso.HistorySelect
+import APulso.HistorySeparate
 import APulso.HistoryTogether
 import APulso.HistoryTransfer
 import APulso.HistoryWeighted

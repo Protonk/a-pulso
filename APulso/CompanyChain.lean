@@ -52,7 +52,7 @@ theorem CompanyReading.histories
   obtain ⟨d,e,d',e',left,right,lo,hi,shared⟩ := read.shared
   refine ⟨d,e,d',e',left,right,lo,hi,?_⟩
   intro i mem x hx y hy
-  obtain ⟨rx,ry,paid,_,growth⟩ := shared i mem x hx y hy
+  obtain ⟨rx,ry,paid,_,growth,_⟩ := shared i mem x hx y hy
   have bx := start.trans_lt (lo hx).1
   have xy := (lo hx).2.trans (hi hy).1
   have yt := (hi hy).2.trans_le stop
