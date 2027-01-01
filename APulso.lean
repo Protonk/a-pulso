@@ -61,8 +61,11 @@ import APulso.CompanyPrice
 import APulso.CompanyRates
 import APulso.CompanyRead
 import APulso.CompanyRegion
+import APulso.CompanyRelay
 import APulso.CompanyScale
 import APulso.CompanySequence
+import APulso.CompanyShare
+import APulso.CompanyShareInterval
 import APulso.CompanySmall
 import APulso.CompanyTest
 import APulso.CompanyThreshold

@@ -29,6 +29,24 @@ variable {u g : ℝ → State} {s r a t b T σ L C K α N Z D l : ℝ}
 
 variable {δ M κ : ℝ} {Ω : Set (ℝ × ℝ)} {z : ℝ × ℝ}
 
+/-- On an active row, compare each matched rate with signed work
+in the direction of the reading. -/
+theorem receiving_le_import {x : ℝ} {i : Lattice} (pos : 0 < receiving u g r x i) :
+    receiving u g r x i ≤ 1 * LineWork.work (u x) i := by
+  have nn := ((receiving_pos ..).mp pos).2.2.1.le
+  rw [one_mul,receiving]
+  split
+  · exact max_le (min_le_left ..) nn
+  · exact nn
+
+theorem matched_le_export {y : ℝ} {i : Lattice} (pos : 0 < matched u g r y i) :
+    matched u g r y i ≤ -1 * LineWork.work (u y) i := by
+  have nn := neg_nonneg.mpr ((matched_pos ..).mp pos).2.2.1.le
+  rw [neg_one_mul,matched]
+  split
+  · exact max_le (min_le_left ..) nn
+  · exact nn
+
 /-- All of these pairs of dates meet the scaled tests. Among them
 we will count only dates that also pass both whole-list thresholds
 and the headcount. -/
