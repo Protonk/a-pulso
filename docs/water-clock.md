@@ -153,7 +153,7 @@ $$
 
 A second reader can pick **any** part carrying half the certified
 sum of squares after seeing the table. The part has at least
-$c/(2K)$ in actual stock. For a question about an individual row,
+$c/(2K)$ in actual stock. To [put one name in the envelope](one-address.md),
 keep the mark and distinguish access to this frame from access to
 the archive.
 
