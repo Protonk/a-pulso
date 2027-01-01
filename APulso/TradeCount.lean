@@ -79,5 +79,66 @@ theorem suppliers (top : Orders u g s b₀ T V C A l ε k)
   have le : m p ≤ max (I.net p - D p) 0 := (bound p).trans (min_le_left ..)
   exact le_sub_iff_add_le.mp ((le_max_iff.mp le).resolve_right pos.not_ge)
 
+theorem class_cap {d : ℕ} (kp : 0 < k) (size : 2*d ≤ 9801*k) :
+    (1/100:ℝ)*√((2 * (d:ℝ))/k) ≤ 99/100 := by
+  have kp' : (0:ℝ) < k := by exact_mod_cast kp
+  have root : √((2 * (d:ℝ))/k) ≤ 99 := by
+    apply sqrt_le_iff.mpr
+    refine ⟨by norm_num,(div_le_iff₀ kp').mpr ?_⟩
+    norm_num
+    exact_mod_cast size
+  linarith only [root]
+
+theorem remainder_cap (big : 21200 ≤ k) :
+    (1/100:ℝ)*√((2 * (25450600:ℕ) : ℝ)/k) ≤ 49/100 := by
+  have kp : 0 < k := by omega
+  have kp' : (0:ℝ) < k := by exact_mod_cast kp
+  have bound : (21200:ℝ) ≤ k := by exact_mod_cast big
+  have root : √((2 * (25450600:ℕ) : ℝ)/k) ≤ 49 := by
+    refine sqrt_le_iff.mpr ⟨by norm_num,(div_le_iff₀ kp').mpr ?_⟩
+    norm_num
+    linarith only [bound]
+  linarith only [root]
+
+private theorem small_list {d : ℕ} (kp : 0 < k) (size : 2000000*d ≤ k) :
+    (1/100:ℝ)*√((2 * (d:ℝ))/k) ≤ 1/100000 := by
+  have kp' : (0:ℝ) < k := by exact_mod_cast kp
+  have root : √((2 * (d:ℝ))/k) ≤ 1/1000 := by
+    apply sqrt_le_iff.mpr
+    refine ⟨by norm_num,(div_le_iff₀ kp').mpr ?_⟩
+    have : 2000000*(d:ℝ) ≤ k := by exact_mod_cast size
+    linarith only [this]
+  linarith only [root]
+
+theorem sample (I : Trade u s T F 1) (J : Trade u s T F (-1)) {V C : Lattice → ℝ}
+    (top : Orders u g s b₀ T V C 1000000 (1/100) (1/200) k)
+    (start : b₀ < I.a) (size : F.card ≤ k)
+    (guards : ∀ q ∈ Set.Icc I.a I.b, ∀ i ∈ F,
+      historyCost C 1000000 k (u q) i < 1/100 * LineWork.work (u q) i)
+    {N : ℝ → ℝ} (share : ∀ q ∈ Set.Icc I.a I.b, ShareBound (u q) F 1 (1/100) k (N q))
+    (big : 21200 ≤ k) (cost : 2000000 * H.card ≤ k) :
+    I.Suppliers b₀ (99/100) 103890600 H 0 ∧
+      (1/2 ≤ I.overlap J ∨ I.Suppliers b₀ (49/100) 25450600 H (I.credit J)) := by
+  have kp : 0 < k := by omega
+  have sz : (1/100:ℝ)^2 * F.card ≤ k :=
+    (mul_le_of_le_one_left (Nat.cast_nonneg _) (by norm_num)).trans (Nat.cast_le.mpr size)
+  have tiny : (∑ p ∈ withReflections H, I.paid p) ≤ 1/100000 := by
+    rcases H.eq_empty_or_nonempty with h|h
+    · rw [h,I.named_paid_empty]
+      norm_num
+    exact (I.named_paid top.run share h).le.trans
+      (small_list kp ((Nat.mul_le_mul_left _ Finset.card_image_le).trans cost))
+  constructor
+  · refine I.suppliers top start sz guards share (fun _ => le_rfl) hasSum_zero H
+      (class_cap kp (by omega)) ?_
+    norm_num [price]
+    linarith only [tiny]
+  refine or_iff_not_imp_left.mpr fun low => I.suppliers top start sz guards share
+    (I.credit_nn J) (I.credit_summable J top.run).hasSum H ?_ ?_
+  · exact remainder_cap big
+  · change ¬ (1:ℝ)/2 ≤ ∑' p, I.credit J p at low
+    norm_num [price]
+    linarith only [tiny,lt_of_not_ge low]
+
 end
 end APulso.CutFlow.Trade
