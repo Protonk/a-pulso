@@ -20,6 +20,21 @@ theorem missed_matched (h : Run u g s T) (hr : r ∈ Ico s T) (miss : ¬ Joins u
   rintro t ⟨rt,lt,F,all⟩
   exact ⟨rt,lt,F,matched_sum_lower h ⟨hr.1.trans rt.le,lt⟩ F all⟩
 
+/-- The finite witness for a slope bound gives a simultaneous estimate
+on the matched rates by taking a right limit after the deletion. -/
+theorem joint_bound_of_slope (h : Run u g s T) {c : ℝ} (hc : 0 < c)
+    (high : ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t)) :
+    ∀ r ∈ Ico s T, ∀ R : ℝ,
+      ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
+        ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R →
+          (∀ b, t < b → b < T →
+            c/1000/16 * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p) ∧
+          c/1000/16 / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p := by
+  refine fun r hr R => (witness_bound_of_slope h hc high r hr R).mono ?_
+  rintro t ⟨rt,lt,F,all⟩
+  exact ⟨rt,lt,F,fun H budget => ⟨all H budget,
+    matched_sum_lower h ⟨hr.1.trans rt.le,lt⟩ _ (all H budget)⟩⟩
+
 /-- After each allowed deletion the same finite set works both for
 every later date and for the right slope at the middle date. -/
 theorem missed_joint_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
@@ -28,11 +43,8 @@ theorem missed_joint_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
         ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R →
           (∀ b, t < b → b < T →
             peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p) ∧
-          peakThreshold / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p := by
-  refine fun r hr R => (missed_witness_bound h miss r hr R).mono ?_
-  rintro t ⟨rt,lt,F,all⟩
-  exact ⟨rt,lt,F,fun H budget => ⟨all H budget,
-    matched_sum_lower h ⟨hr.1.trans rt.le,lt⟩ _ (all H budget)⟩⟩
+          peakThreshold / (2 * Real.sqrt (T-t)) ≤ ∑ p ∈ F \ H, matched u g r t p :=
+  joint_bound_of_slope h (by norm_num) (missed_slope_bound h miss)
 
 theorem missed_joint_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,

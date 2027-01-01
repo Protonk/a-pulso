@@ -83,16 +83,14 @@ private theorem late_bounds (run : Run u g s T)
     (add_le_add (run.energy_le hy) ?_) (Real.sqrt_nonneg _)) (le_of_lt force)⟩
   exact hG (mem_image_of_mem _ (Ico_subset_Icc_self hy))
 
-/-- A single absolute allowance for the work integrals suffices.
-The starting date for the estimate can depend on the run. -/
-theorem joins_of_totalAbs_bound (run : Run u g s T)
-    (small : ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ workThreshold * Real.sqrt (T-t)) :
-    Joins u g s T := by
-  by_contra miss
-  let c : ℝ := 1/8192
-  have hc : 0 < c := by norm_num [c]
-  have he := workThreshold_pos
-  obtain ⟨r,hr,good⟩ := late_bounds run small (missed_slope_bound run miss) he
+/-- The weighted comparison in §1.42.11 works with any positive
+lower bound c on the scaled squared slope throughout a final interval. -/
+theorem not_totalAbs_bound_of_slope (run : Run u g s T) (hc : 0 < c)
+    (high : ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t)) :
+    ¬ ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ c/1000 * Real.sqrt (T-t) := by
+  intro small
+  have he : 0 < c/1000 := by positivity
+  obtain ⟨r,hr,good⟩ := late_bounds run small high he
   let A := energy (u r) + totalAbs u T r
   have lim : Tendsto (fun h => Real.sqrt h / (T-r) * A) (𝓝[>] 0) (𝓝 0) := by
     have idt : Tendsto (fun h : ℝ => h) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
@@ -104,7 +102,7 @@ theorem joins_of_totalAbs_bound (run : Run u g s T)
   have right : T-h ∈ Ico r T := ⟨by linarith,by linarith⟩
   obtain ⟨F,band⟩ := finite_slope run hc hh (hr.1.trans left)
     (fun t ht => (good t ⟨left.trans ht.1,ht.2.trans_lt right.2⟩).1)
-  refine clock_impossible (Q := fun y => watchSum u T h y F) hc hh (ε := workThreshold) rfl left
+  refine clock_impossible (Q := fun y => watchSum u T h y F) hc hh (ε := c/1000) rfl left
     (watchSum_continuous run hr.1 hh (by linarith) F) ?_ ?_ ?_
   · refine (watch_ends run hr hh (by linarith) F).2.trans ?_
     have v := mul_le_mul_of_nonneg_right (le_of_lt slim) (Real.sqrt_nonneg h)
@@ -127,6 +125,13 @@ theorem joins_of_totalAbs_bound (run : Run u g s T)
       exact mul_le_mul_of_nonneg_left l (by norm_num)
     · exact le_rfl
 
+/-- A single absolute allowance for the work integrals suffices.
+The starting date for the estimate can depend on the run. -/
+theorem joins_of_totalAbs_bound (run : Run u g s T)
+    (small : ∀ᶠ t in 𝓝[<] T, totalAbs u T t ≤ workThreshold * Real.sqrt (T-t)) :
+    Joins u g s T := by
+  by_contra miss
+  exact not_totalAbs_bound_of_slope run (by norm_num) (missed_slope_bound run miss) small
 
 /-- The square root rate on the signed work integrals suffices to join the
 prescribed run. The argument never differentiates an infinite sum. -/

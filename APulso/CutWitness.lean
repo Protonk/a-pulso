@@ -12,25 +12,32 @@ open TerminalRows TerminalJoin Set Filter
 open scoped Topology
 noncomputable section
 
-variable {u g : ℝ → State} {s T r : ℝ}
+variable {u g : ℝ → State} {s T r c : ℝ}
 
 /-- The absolute coefficient α retained after the deletions in (154). -/
 def peakThreshold : ℝ := workThreshold / 16
 
 theorem peakThreshold_pos : 0 < peakThreshold := div_pos workThreshold_pos (by norm_num)
 
+/-- The score is large for every later attained date. We can find
+these middle dates before fixing a start or a deletion allowance. -/
+theorem score_bound_of_slope (h : Run u g s T) (hc : 0 < c)
+    (high : ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t)) :
+    ∃ᶠ t in 𝓝[<] T, ∀ b, t < b → b < T →
+      4 * (c/1000/16) * (Real.sqrt (T-t) - Real.sqrt (T-b)) < score u t b := by
+  have bad : ¬ ∀ᶠ t in 𝓝[<] T, ∃ b ∈ Ioo t T,
+      2 * score u t b ≤ c/1000/2 * (Real.sqrt (T-t) - Real.sqrt (T-b)) :=
+    fun test => not_totalAbs_bound_of_slope h hc high (totalAbs_of_score_drop h (by positivity) test)
+  refine (not_eventually.mp bad).mono fun t ht b tb bt => lt_of_not_ge fun cheap => ?_
+  refine ht ⟨b,⟨tb,bt⟩,?_⟩
+  linarith only [cheap]
+
 /-- Failure forces a fixed lower bound on the score at arbitrarily
 late starts, simultaneously for every later attained date. -/
 theorem missed_score_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ᶠ t in 𝓝[<] T, ∀ b, t < b → b < T →
-      4 * peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < score u t b := by
-  have bad : ¬ ∀ᶠ t in 𝓝[<] T, ∃ b ∈ Ioo t T,
-      2 * score u t b ≤ workThreshold/2 * (Real.sqrt (T-t) - Real.sqrt (T-b)) :=
-    fun test => miss (joins_of_totalAbs_bound h (totalAbs_of_score_drop h workThreshold_pos test))
-  refine (not_eventually.mp bad).mono fun t ht b tb bt => lt_of_not_ge fun cheap => ?_
-  refine ht ⟨b,⟨tb,bt⟩,?_⟩
-  unfold peakThreshold at cheap
-  linarith only [cheap]
+      4 * peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < score u t b :=
+  score_bound_of_slope h (by norm_num) (missed_slope_bound h miss)
 
 /-- At a fixed middle date the cost of discarding the tail is linear
 in the duration, uniformly in the later date. Additional deletions
@@ -55,17 +62,18 @@ private theorem away_bound (h : Run u g s T) (hr : r ∈ Ico s T) {δ : ℝ} (po
   linarith only [(cap t b rt tb bt).2,fixed H r t b (hr.1.trans rt.le) tb bt,
     approx b tb bt,split]
 
-/-- The same positive threshold works independently of the first date
-and of the multiple of the reciprocal square root allowed for deletions.
-The finite set is chosen before both the last date and the deletions. -/
-theorem missed_witness_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+/-- Keep one quarter of the score coefficient after cutting to a finite
+list and allowing deletions. The list is chosen before the closing date. -/
+theorem witness_bound_of_slope (h : Run u g s T) (hc : 0 < c)
+    (high : ∀ᶠ t in 𝓝[<] T, c ≤ Real.sqrt (T-t) * Brocot.slopeSize (u t)) :
     ∀ r ∈ Ico s T, ∀ R : ℝ,
       ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
         ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R → ∀ b, t < b → b < T →
-          peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p := by
+          c/1000/16 * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p := by
   intro r hr R
-  have pos := peakThreshold_pos
-  let δ := peakThreshold / (|R|+1)
+  let α := c/1000/16
+  have pos : 0 < α := by unfold α; positivity
+  let δ := α / (|R|+1)
   have hd : 0 < δ := by unfold δ; positivity
   obtain ⟨K,hK,approx⟩ := away_bound h hr hd
   have lim : Tendsto (fun t => 2*K * Real.sqrt (T-t)) (𝓝[<] T) (𝓝 0) := by
@@ -73,22 +81,33 @@ theorem missed_witness_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
     simpa using (idt.const_sub T).sqrt.const_mul (2*K)
   have small := lim.eventually (gt_mem_nhds pos)
   have late : ∀ᶠ t in 𝓝[<] T, t ∈ Ioo r T := Ioo_mem_nhdsLT hr.2
-  refine ((missed_score_bound h miss).and_eventually (late.and small)).mono ?_
+  refine ((score_bound_of_slope h hc high).and_eventually (late.and small)).mono ?_
   rintro t ⟨bad,ht,lin⟩
   obtain ⟨F,cap⟩ := approx t ht.1 ht.2
   refine ⟨ht.1,ht.2,F,fun H budget b tb bt => ?_⟩
-  have pay : δ * (H.card * Real.sqrt (T-t)) ≤ peakThreshold := by
+  have pay : δ * (H.card * Real.sqrt (T-t)) ≤ α := by
     refine (mul_le_mul_of_nonneg_left
       (budget.trans ((le_abs_self _).trans (le_add_of_nonneg_right zero_le_one))) hd.le).trans_eq ?_
     exact div_mul_cancel₀ _ (by positivity : |R|+1 ≠ 0)
   have drop := Real.sqrt_le_sqrt (sub_le_sub_left tb.le T)
-  have bound : (K + δ * H.card) * (Real.sqrt (T-t) + Real.sqrt (T-b)) ≤ 3 * peakThreshold := by
+  have bound : (K + δ * H.card) * (Real.sqrt (T-t) + Real.sqrt (T-b)) ≤ 3 * α := by
     linarith only [le_of_lt lin,pay,mul_le_mul_of_nonneg_left drop
       (by positivity : 0 ≤ K + δ * H.card)]
   have fee := mul_le_mul_of_nonneg_right bound (sub_nonneg.mpr drop)
   rw [mul_assoc (K + δ * H.card), ← sq_sub_sq, Real.sq_sqrt (sub_nonneg.mpr ht.2.le),
     Real.sq_sqrt (sub_nonneg.mpr bt.le), sub_sub_sub_cancel_left] at fee
+  unfold α at fee
   linarith only [bad b tb bt,cap H b tb bt,fee]
+
+/-- The same positive threshold works independently of the first date
+and of the multiple of the reciprocal square root allowed for deletions.
+The finite set is chosen before both the last date and the deletions. -/
+theorem missed_witness_bound (h : Run u g s T) (miss : ¬ Joins u g s T) :
+    ∀ r ∈ Ico s T, ∀ R : ℝ,
+      ∃ᶠ t in 𝓝[<] T, r < t ∧ t < T ∧ ∃ F : Finset Lattice,
+        ∀ H : Finset Lattice, H.card * Real.sqrt (T-t) ≤ R → ∀ b, t < b → b < T →
+          peakThreshold * (Real.sqrt (T-t) - Real.sqrt (T-b)) < ∑ p ∈ F \ H, peakRow u r t b p :=
+  witness_bound_of_slope h (by norm_num) (missed_slope_bound h miss)
 
 theorem missed_witness_scale (h : Run u g s T) (miss : ¬ Joins u g s T) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r ∈ Ico s T, ∀ R : ℝ,
