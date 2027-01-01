@@ -60,6 +60,8 @@ and make a prediction. Later exercises ask you to
 [erase a Fourier pair](onboarding/removal.md).
 For a sitting with fresh readers see [the host's guide](onboarding/workshop.md).
 
+For manuscript revisions follow the [editorial plan](PLAN.md#how-to-close-a-section).
+
 ## Give a class a different order
 
 [The map](steps.psv) names passages independently of their printed numbers.
@@ -854,6 +856,13 @@ change given the total loss through both faces. Compare the effect of
 changing the clock with the hand and hoop in motion. The strip argument
 does not justify this choice of incident level.
 
+For §§2.17–18, compare the [ordinary pool](../examples/freeboard/)
+with the [headless experiments](../waterworks/). The pool draws a line
+between two transported tips. Try tracking a third point instead.
+When removing a push from the film, specify what later contacts do.
+The [replay test](../waterworks/impulse_test.js) checks each continuation
+against a run from the start.
+
 The only external mathematical input is [Toromi at
 `21497d2c5f175259ac7baea1776362e619e45592`](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/paper/lifetime-observable.rst).
 The [dependency](../lakefile.toml) pins the
@@ -908,7 +917,8 @@ git worktree add --detach ../a-pulso-lab 30e34edad0f247e38972788f395aca36faa3fea
 cd ../a-pulso-lab
 ```
 
-Run historical commands in this directory. For the browser trials run
+Run historical commands in this directory. For the browser trials,
+stop any earlier server on port 8000. Run
 `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` here and
 visit [the toys](http://127.0.0.1:8000/freeboard/?toys),
 [the sealed strip](http://127.0.0.1:8000/freeboard/?strip) or
@@ -926,7 +936,7 @@ shell with twelve keys.
 ## Read the formal statements
 
 With the [project toolchain](../lean-toolchain) installed, run these
-commands from the root. The lattice estimate in §1.1.4 is imported
+commands from the root of the current checkout. The lattice estimate in §1.1.4 is imported
 explicitly by the client.
 
 ```sh

@@ -3,13 +3,14 @@
 We develop a-pulso in the open by default. Unless the user asks to keep
 work local, commit the work you have checked and push it to the public
 GitHub repository over HTTPS, layering commits on `main`.
+See [where to start](README.md#where-to-start) for checks and publication.
 
 ## Working in Sol/Luna pairs
 
 For sustained work, form teams of two agents, one Sol and one Luna.
 The coordinator trains the pairs, assigns the work and checks the
 result as a whole. Astra takes this role in the
-[paper plan](PAPER-PLAN.md#how-to-close-a-section).
+[paper plan](paper/PLAN.md#how-to-close-a-section).
 
 Train each pair on a question the repository already answers. Follow
 one claim from the paper to its Lean statement and proof, or reproduce
@@ -56,10 +57,10 @@ We may invent the appearance of a consequence, provided we do not thereby invent
 When a mark persists, identify what the simulation carries from one
 step to the next. For example, two transported tips can be joined by a
 stroke. Only the tips have trajectories. Keep that distinction in the
-renderer, the toys and the claims we make about them.
+renderer, the experiments and the claims we make about them.
 
 Prefer to put a better supported equation into the ordinary pool. Use
-the toys to isolate its effects and keep controls for comparison. Check
+headless Waterworks to isolate its effects and keep controls for comparison. Check
 stability and the cost of sustained play. An unfamiliar response, or
 one we can hardly see, can be worth keeping for a person to try.
 

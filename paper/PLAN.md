@@ -1,12 +1,12 @@
 # Editorial plan for the a-pulso manuscript
 
-The [reading draft](paper/A-PULSO.pdf) has three independent starting
+The [reading draft](A-PULSO.pdf) has three independent starting
 points. Keep §0 to the organization and the page rule. §1 contains
-the Navier–Stokes problem and proof, §2 a walk through Freeboard,
+the Navier–Stokes problem and proof, §2 Freeboard and headless Waterworks,
 §3 methodology and practical replication, and §4 the sources. The
-abstract states the goal. The general regularity proof, methodology
+abstract states the goal. The general regularity proof
 and discussion of recent announcements remain to be written. This plan and the
-[proof guide](paper/README.md) stay outside the article.
+[proof guide](README.md) stay outside the article.
 
 ## Where to turn the page
 
@@ -22,9 +22,9 @@ example, §§1.9.14–15 derive a bound for one row and sum that very
 bound. A change of question can justify a page turn even when both
 steps would fit.
 
-Use the same numbers and titles in [the importing client](paper/Check.lean).
+Use the same numbers and titles in [the importing client](Check.lean).
 When one formal argument covers several steps, identify the relevant
-part of the proof for each step. The [builder](paper/build.py) checks
+part of the proof for each step. The [builder](build.py) checks
 the sequence of headings and the printed pages. Keep the exercises
 separable by step when the pages change.
 
@@ -80,11 +80,11 @@ code, numerical experiments and working notes. Reconstruct arguments
 from the equations. An indispensable external result beyond the permitted
 foundation requires a self-contained proof and verification, a narrower
 claim or exclusion. Let the reader use the library through Freeboard
-and the toys in §2. Keep declaration names and source maps in the
+and the headless trials in §2. Keep declaration names and source maps in the
 guide. Give a practical example of checking a statement in §3. Keep
 the wider verification record out of the paper.
 
-## Mathematical sequence
+## Editorial questions for the first twelve groups
 
 | Group | What the group must establish |
 | --- | --- |
@@ -160,14 +160,14 @@ fixed horizon also remains open. Neither is a premise of this draft.
   Count the limiting amplitude separately when supplied. It saves
   one finite observation. The prescription problem still fixes $L=0$.
 
-The [importing client](paper/Check.lean) follows all twelve proof groups.
+The [importing client](Check.lean) follows the numbered steps.
 Maintain it alongside the proof guide when a statement or its public
 name changes.
 
 ## The companion artifacts
 
-Keep a single editable [Markdown manuscript](paper/A-PULSO.md) and use
-the [Pandoc, XeLaTeX and Poppler builder](paper/build.py). Check for missing
+Keep a single editable [Markdown manuscript](A-PULSO.md) and use
+the [Pandoc, XeLaTeX and Poppler builder](build.py). Check for missing
 symbols, clipped mathematics and unresolved references. Limit the
 article build inputs to the manuscript sources and typography. Inspect
 the rendered links as well as the source. Maintain a separate library
@@ -176,7 +176,10 @@ import the results without reconstructing the proof order.
 
 The [front page](https://protonk.github.io/a-pulso/) puts the same
 pool as [Freeboard](https://protonk.github.io/a-pulso/freeboard/) in
-the reader's hands. Start §2 with a stroke the reader can try. Use the
-[JavaScript toys](examples/freeboard/toys.md) to repeat it, change the
-intervention and inspect what the water carries forward. Identify the
-part of each numerical calculation covered by the Lean proof.
+the reader's hands. Start §2 with a stroke the reader can try. Pair the
+ordinary pool with a headless Waterworks run. Identify the measured
+state, the visible marks we supply and the inferences they cannot
+support. Distinguish replaying recorded pushes from letting a contact
+respond to the changed water. Keep the [lab instructions](README.md#older-calculations)
+with the historical measurements. Identify the part of each numerical
+calculation covered by the Lean proof.
