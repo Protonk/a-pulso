@@ -73,6 +73,7 @@ import APulso.CutLate
 import APulso.CutLeak
 import APulso.CutLimit
 import APulso.CutLoss
+import APulso.CutLowEnergy
 import APulso.CutLower
 import APulso.CutMatched
 import APulso.CutMiddle
@@ -89,6 +90,7 @@ import APulso.CutRadialInput
 import APulso.CutRadius
 import APulso.CutRate
 import APulso.CutReach
+import APulso.CutReceive
 import APulso.CutRelay
 import APulso.CutRemainder
 import APulso.CutRepeat
@@ -103,6 +105,8 @@ import APulso.CutSelection
 import APulso.CutShort
 import APulso.CutSlope
 import APulso.CutSplit
+import APulso.CutTailClock
+import APulso.CutTailEnergy
 import APulso.CutTest
 import APulso.CutThird
 import APulso.CutThree

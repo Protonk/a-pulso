@@ -4,6 +4,8 @@ By [§1.42](../paper/A-PULSO.md#142-where-can-the-ace-play)
 a failure to join would make many rows give together.
 Each received earlier. Did they ever receive together?
 
+For the zero-gap case with a bound on the scaled squared slope,
+see [Did the same rows receive together?](receipts.md).
 Here are two conditional calculations by hand. A positive gap
 forces the score of §1.42.6 to exceed its limit on most late
 dates. Add the upper bound asked about in §1.41.18, even along a
