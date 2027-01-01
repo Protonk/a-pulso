@@ -10,3 +10,6 @@ Matched rate|How small must the scaled total stay on a final interval for the mo
 Surface velocity|Can forward layer means and the total squared speed settle whether the surface turns?|terminal-hidden|terminal-back,terminal-turn|matching means and energy
 Weir|Which experiment misses an entire outflow episode by reading the water too seldom?|terminal-miss|terminal-dry,terminal-opening|between dry samples
 Open strip|Can old discharges lower the water before a wave could get back from the far end?|terminal-memory|terminal-front,terminal-volume|local memory
+Freeboard|Can the highest cell move in the opposite direction from the white mark?|pool-ridge|pool-join,terminal-tips|against the ridge
+Waterworks|Can the first place that spills agree when total loss differs fivefold?|works-refit|works-bell,works-edit|same first face
+Contrast dye|Could adding dye cause clear water to leave the pool?|works-gate|works-dye,works-gate-replay|triggering

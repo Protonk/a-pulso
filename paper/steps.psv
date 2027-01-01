@@ -164,8 +164,9 @@ forced-path-stops-early|What if the forced path stops early?
 forced-run-would-have-to-pass-through|What a forced run would have to pass through
 four-tests-at-one-row|Four tests at one row
 four-worth-eighteen|A four worth eighteen
-freeboard|Freeboard
+freeboard|Freeboard and Waterworks
 freeboard-and-games|Freeboard and the games
+freeboard-limits|What we lie about in Freeboard
 fresh-clock|Start a new clock at switch-off
 from-one-coast-to-family|From one coast to a family
 from-schedules-to-forced-experiment|From schedules to the forced experiment
@@ -193,7 +194,6 @@ how-far-cancellation-continue|How far can a cancellation continue?
 how-far-derivative-reach|How far can a derivative reach?
 how-far-must-next-date|How far must the next date be?
 how-far-to-go|How far to go
-mark-a-return|How far to mark a return
 how-far-to-mark-return|How far to mark a return?
 how-fast-excess-disappear|How fast can the excess disappear?
 how-fast-old-loss-change|How fast can an old loss change?
@@ -305,6 +305,7 @@ many-rates-at-many-outputs-at-once|Many rates at many outputs at once
 many-recipients-with-many-donors|Many recipients with many donors
 many-returns-on-one-interval|Many returns on one interval
 many-times-on-many-lines-at-once|Many times on many lines at once
+mark-a-return|How far to mark a return
 matched-threshold|How much of the hand must stay together?
 measure-contribution-that-comes-back|Measure the contribution that comes back
 measure-effect-one-deletion|Measure the effect of one deletion
@@ -424,6 +425,8 @@ removing-unknown-slope|Removing the unknown slope
 replace-participant-by-its-recording|Replace a participant by its recording
 replay-one-push-in-two-orientations|Replay one push in two orientations
 replication|Methodology and replication
+replication-proof|Check the proof and rebuild the paper
+replication-water|Run the water experiments
 require-both-inputs-at-first-step|Require both inputs at the first step
 reserve-edit-before-writing-message|Reserve an edit before writing the message
 reserve-kick-before-choosing|Reserve a kick before choosing it
@@ -554,6 +557,7 @@ use-selection-at-later-date|Use the selection at the later date
 use-shorter-input-only-once|Use the shorter input only once
 use-sign-before-discarding|Use the sign before discarding it
 walk-hole-round|Walk the hole round
+waterworks-limits|What we lie about in Waterworks
 wave-grows-readings-move-apart|If the wave grows, do the readings move apart?
 weights-alone-exhaust-budget|Can the weights alone exhaust the budget?
 weights-for-infinite-descent|Weights for the infinite descent

@@ -22,7 +22,7 @@ proof.
 | [A date with no accidental zeros](zeros.md) | 1.20.16–17 | Test what isolated zeros say about an interval. Let an observer see the tolerance before excluding rows. |
 | [A supply of work before the visit](recent.md) | 1.20.18–20 | Locate work on one row and test what would let you shorten the window. |
 | [The fourteenth card](ace.md) | 1.42.1–4 | Move a hole round a suit, score the same rows twice and try taking a limit in two orders. |
-| [At the pool](pool.md) | 2.1–16 | Try a stroke, a hoop and a moving probe. Follow a wave to the rim, open a weir and take the outlet back to the pool. |
+| [At the pool](pool.md) | 2.1–18 | Follow a wave to the rim. Compare a stroke with a ridge in Freeboard and remove a push in Waterworks. |
 
 ## Take one step
 
@@ -52,29 +52,39 @@ placement. Try the placement question before opening §§1.10.8–9.
 
 ## Make a prediction at the pool
 
-Use [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-or have a partner run the console. The paper includes the measurements,
-so a reading can also proceed without a browser. To leave time for
-a prediction, split each reading in two.
+Start with [Freeboard](https://protonk.github.io/a-pulso/freeboard/)
+in §2.17 or the [headless Waterworks trials](../../waterworks/) in
+§2.18. The paper gives the measurements, so you can also read
+without running either experiment. Split a reading in two.
 
 ~~~sh
-python3 paper/onboarding/step.py 2.1 --pause
-python3 paper/onboarding/step.py 2.1 --reveal
-python3 paper/onboarding/step.py 2.1 --question
+python3 paper/onboarding/step.py 2.17 --pause
+python3 paper/onboarding/step.py 2.17 --reveal
+python3 paper/onboarding/step.py 2.17 --question
 ~~~
 
 At the pause, say what you expect and which observation would change
-your mind. Then make the measurement or read the rest. Give your
-verdict on that prediction before opening the question. Continue with
-§2.2 and §2.3 in the same session. Save the red bead sample before
-releasing the hoop. In §2.4 start a new return stroke. The toys in
-§§2.5–7 use separate pools. For §2.8 the host can replay the collision
-with `node examples/freeboard/traces.mjs` after the prediction.
+your mind. Then measure or read the rest. Give your verdict before
+opening the question. With Node 24 in the current checkout, check
+the tracers and the edited film.
 
-For §2.9 use [the sealed strip](https://protonk.github.io/a-pulso/freeboard/?strip).
-Reset the wave between trials. Return to the console with toys
-for §§2.10–16. The sealed strip takes dates in seconds. The open
-strip takes sample numbers. Record the clock with each reading.
+~~~sh
+node examples/freeboard/traces.mjs
+node --test waterworks/impulse_test.js
+~~~
+
+To repeat §§2.1–16, serve the [lab edition](../README.md#older-calculations).
+Open [the local console pool](http://127.0.0.1:8000/freeboard/?toys)
+and use the [original recipes](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md).
+Keep the red bead sample from §2.2 for §2.3. In §2.4 start a new
+return stroke. The toys in §§2.5–7 use separate pools. For §2.8
+the host can replay the collision in the lab checkout with
+`node examples/freeboard/traces.mjs` after the prediction.
+
+For §2.9 use [the local sealed strip](http://127.0.0.1:8000/freeboard/?strip).
+Reset the wave between trials. Return to the console for §§2.10–16.
+The sealed strip takes dates in seconds. The open strip takes sample
+numbers. Record the clock with each reading.
 
 ## After a first attempt
 

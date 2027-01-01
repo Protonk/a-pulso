@@ -195,11 +195,11 @@ clocks-factorial|bound-later-crossing-undo|Clocks|factorial bound for later tran
 clocks-earlier|preserve-sign-earlier-signal-at-high-orders|Sign changes|early ordering fixes the sign at high orders|This is eventually positive by the choice of $M$
 clocks-tent|preserve-sign-earlier-signal-at-high-orders|Frequency transfer|tent weights give a lower bound despite heat loss|at least $\rho w_m$
 clocks-open|preserve-sign-earlier-signal-at-high-orders|Signed observation|open recovery problem for the terminal series|identify every $C^1$ transverse profile remains open
-clocks-check|replication|Lean|printed claims checked against formal hypotheses|Comparing their hypotheses and conclusions
-clocks-axioms|replication|Lean|inspecting the axioms used by a proof|replace `#check` by `#print axioms`
-clocks-client|replication|Attainment|checking whether a tracer bound assumes a replay|The first takes a replay as input
-clocks-replicate|replication|Freeboard|checking formulas and repeating measurements|checks the browser formulas against the library
-clocks-typeset|replication|Replication|tools required to rebuild the paper|with Pandoc, XeLaTeX and Poppler
+clocks-check|replication-proof|Lean|printed claims checked against formal hypotheses|Comparing their hypotheses and conclusions
+clocks-axioms|replication-proof|Lean|inspecting the axioms used by a proof|replace `#check` by `#print axioms`
+clocks-client|replication-proof|Attainment|checking whether a tracer bound assumes a replay|The first takes a replay as input
+clocks-replicate|replication-water|Freeboard|checking formulas and repeating measurements|checks the browser formulas against the library
+clocks-typeset|replication-proof|Replication|tools required to rebuild the paper|with Pandoc, XeLaTeX and Poppler
 clocks-toromi|sources|Toromi|unforced lifetime, restart and comparison laws|supplies the periodic state and maximal flow
 clocks-strong|sources|Toromi|heat and restart estimates for forced arcs|§1.3 uses its heat equation
 clocks-energy|sources|Toromi|energy and enstrophy identities for the shear|§1.11 uses its

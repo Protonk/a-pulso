@@ -237,3 +237,23 @@ terminal-corner|carry-back-to-pool|Weir|two corner faces share one available dep
 terminal-replace|carry-back-to-pool|Layer exchange|the lower current replaces half the lost depth|supplies half the lost depth
 terminal-tick|carry-back-to-pool|Spill|halving the tick matters more in the corner trial|larger than the difference between outlets
 terminal-moving|carry-back-to-pool|Hoop|changing the outlet feeds back on the axle speed|Even the final angular speeds
+pool-guide|freeboard|Freeboard|ordinary pool and the earlier strip trials|isolate a wave in a strip
+pool-works|freeboard|Waterworks|start with a recorded intervention|remove a push in the
+pool-ridge|freeboard-limits|Freeboard|a white tip travelling against the ridge|one tip of stroke $1100$ moves the other way
+pool-join|freeboard-limits|Tracers|surface fitted to the layers under each tip|Even a tip follows the surface we *fit*
+pool-bright|freeboard-limits|Stroke|brightness determined by age|Its brightness is no gauge
+pool-sheet|freeboard-limits|Spill|one packet per face and tick behind the visible sheet|through one face in one tick into a single packet
+pool-rim|freeboard-limits|Freeboard|outlet ignores the height on the deck|Nothing on the deck pushes back
+!pool-flux|freeboard-limits|Smoothness|horizontal numerical diffusion|Horizontal smoothing here
+works-edit|waterworks-limits|Waterworks|removing a push after the hoop has acted|the hoop acts first
+works-clock|waterworks-limits|Clocks|changing the water rate at a fixed release|From the same saved water
+works-replay|waterworks-limits|Replay|repeating recorded pushes or letting contacts respond|hold the pushes fixed or follow the commands
+works-flip|waterworks-limits|Impulse|a single edit reverses the spill difference in one tick|By tick $91$ it has spilled
+works-refit|waterworks-limits|Waterworks|same first face after a fit hides a change in litres|The first face alone hides the difference
+works-bell|waterworks-limits|Waterworks|a bell samples the depth before discharge|strictly above the crest
+works-dye|waterworks-limits|Contrast dye|uniform within a half-cell after transfer|We lose the path within the cell
+works-gate|waterworks-limits|Contrast dye|triggering a spill of unmarked water|none of the trigger dye
+works-gate-replay|waterworks-limits|Waterworks|replay of gate openings without the dose|replay the recorded openings
+works-replicate|replication-water|Waterworks|running the headless trials|run the headless trials
+pool-lab|replication-water|Replication|opening the lab edition with the historical controls|with their original controls
+replication-control|replication|Replication|holding a continuation fixed when making a prediction|State the clock, the observation and which contacts will respond

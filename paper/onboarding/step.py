@@ -35,29 +35,31 @@ SEQUENCES = {
     "ace.md": ("1.42.1", "1.42.2", "1.42.3", "1.42.4"),
     "pool.md": (
         "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8",
-        "2.9", "2.10", "2.11", "2.12", "2.13", "2.14", "2.15", "2.16",
+        "2.9", "2.10", "2.11", "2.12", "2.13", "2.14", "2.15", "2.16", "2.17", "2.18",
     ),
 }
 GUIDE = {step: name for name, steps in SEQUENCES.items() for step in steps}
 
 # Start of the passage withheld until the reader has made a prediction.
 REVEAL = {
-    "2.1": "The first replay gives",
-    "2.2": "~~~\nh.free()",
-    "2.3": "~~~\n[0, 1, 2].map",
+    "2.1": "Start the return at",
+    "2.2": "Half a second later",
+    "2.3": "The surface velocity along the circle",
     "2.4": "In the row crossing the scuff",
-    "2.5": "~~~\nMath.min(...a.candidates",
-    "2.6": "~~~\nconsole.table(arrival.clocks())",
-    "2.7": "~~~\n[p.product, q.product]",
+    "2.5": "**First the long side.**",
+    "2.6": "From 120 to 960 ticks",
+    "2.7": "The readings agree",
     "2.8": "**What travels.**",
-    "2.9": "**Give it another ten.**",
-    "2.10": "**Try both.**",
-    "2.11": "~~~\nconst weir =",
-    "2.12": "~~~\nconst onset =",
-    "2.13": "~~~\nconst echo =",
-    "2.14": "~~~\nconst tank =",
-    "2.15": "~~~\nconst response =",
-    "2.16": "~~~\nfor (const hz of",
+    "2.9": "Push through depth",
+    "2.10": "The minus row reaches the line",
+    "2.11": "By one second",
+    "2.12": "At launch the discharge",
+    "2.13": "The journey takes",
+    "2.14": "We estimate",
+    "2.15": "Multiply each signed sample",
+    "2.16": "**Change one reading.**",
+    "2.17": "**The ridge.**",
+    "2.18": "**The same future.**",
 }
 
 

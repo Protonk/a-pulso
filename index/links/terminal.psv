@@ -23,3 +23,8 @@ terminal-path|uses|terminal-fit|yes|After the slower decay is removed the two fi
 terminal-hidden-rim|contrast|terminal-instant|yes|A sealed wall records a crossing while an open weir lowers the level during discharge.
 terminal-memory|uses|terminal-limit-order|no|Expanding the full wall response separates local effects from delayed returns.
 terminal-corner|uses|terminal-weir|no|The corner test uses the same scalar discharge law with a speed fixed from the local depth.
+pool-ridge|comparison|terminal-tips|yes|A ridge, a tip and a point on the join have different reasons to move.
+works-edit|contrast|works-replay|yes|The same omission admits distinct continuations after the cut.
+works-gate|contrast|works-gate-replay|yes|The sensor changes the boundary only when its readings drive the gate.
+works-gate-replay|comparison|works-dye|yes|Transported mass and the effect of a sensor answer different questions.
+works-clock|comparison|terminal-tick|yes|The detached release isolates the water clock from contact timing in the corner.

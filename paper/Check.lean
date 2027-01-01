@@ -4050,6 +4050,8 @@ Each check prints the statement including its hypotheses. -/
 #check APulso.CutFlow.matched_limsup_criterion
 
 -- §2.1. Catch the return
+-- The numerical references in §§2.1–16 use examples/freeboard/ in
+-- the lab edition at 30e34ed. See paper/README.md, Older calculations.
 -- The stroke and spill are measured in examples/freeboard/check.mjs.
 
 -- §2.2. What starts the hoop?
@@ -4217,3 +4219,12 @@ Each check prints the statement including its hypotheses. -/
 -- The choice of incident level and the moving trials are numerical.
 #check Water.Wall.wall_solve
 #check Water.Spill.refill_momenta
+
+-- §2.17. What we lie about in Freeboard
+-- See the measured tip trajectories in examples/freeboard/traces.mjs.
+-- The connecting stroke is drawn. The solver transports its tips.
+
+-- §2.18. What we lie about in Waterworks
+-- waterworks/impulse_test.js, excursion.ml and contrast.ml compare
+-- recorded and responsive continuations, bells and transported dye.
+-- Their readings describe particular discrete trials.

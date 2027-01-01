@@ -160,7 +160,7 @@ informative as the one below.
 
 ### A separate route through the pool
 
-For §§2.1–16 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
+For §§2.1–18 follow the [prediction stops](README.md#make-a-prediction-at-the-pool).
 Keep the initial surface speed and the depth. Could both contributions
 shrink while the magnitude of their sum grows? Ask for a profile.
 For the two taps, ask when the prediction first applies and what
@@ -170,6 +170,7 @@ stroke, record a prediction before giving the three displacements.
 Save the verdict before asking about the two tolerances. Keep
 coordinates in the pool separate from screen pixels.
 
+Run the controls for §§2.1–16 in the [lab edition](../README.md#older-calculations).
 At the strip, save both predictions before pressing either button.
 For the rim, ask which readings could establish a first encounter.
 Once the weir opens, keep separate columns for discharge now and

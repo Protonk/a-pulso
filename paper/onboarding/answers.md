@@ -1076,7 +1076,8 @@ other waits have you actually observed a spill?
 The clock runs from the start of the first stroke. The two dry
 trials agree about the accumulated loss at $3.5$ seconds. Ask for
 a different reading inside the pool at the same instant. For
-example, in [Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
+example, in [the lab edition](../README.md#older-calculations)
+open [the local console pool](http://127.0.0.1:8000/freeboard/?toys) and
 run the following after the reader chooses a measurement.
 
 ~~~js
@@ -1111,7 +1112,7 @@ half a second later. A prediction about its first motion needs
 an earlier measurement.
 
 After the reader asks for times, try
-[two releases from rest](../../examples/freeboard/toys.md#two-releases-from-rest).
+[two releases from rest](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md#two-releases-from-rest).
 Times below are relative to release. Speeds are in rad/s.
 
 | Hold | Release | One tick ($1/120$ s) | $0.5$ s |
@@ -1135,7 +1136,9 @@ shrink, their sum changes sign. A second column can start at the
 same speed with a negative slow contribution and zero fast
 contribution. It stays negative at every finite time.
 
-To try this with the saved `red` from §2.2, use the same depth.
+In the [lab edition](../README.md#older-calculations), set
+`const toys = freeboard.toys` and follow the [hoop trial](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md#get-the-water-to-turn-the-hoop)
+through `const red = wheel.sample()[0]`. Use the saved depth.
 Choose the mean and half-difference so the fitted curve has just
 the slow contribution. Verify the match at time zero before using
 the later readings.
@@ -1221,7 +1224,7 @@ One row in, both tiles are ordinary. Their sum is $+0.007$ mm/s.
 The columns have exchanged water with their neighbours during the
 stroke. Repeat with ordinary glaze everywhere, keeping the stroke
 and the observation time fixed. Both sums vanish to roundoff in
-the [control](../../examples/freeboard/scuff.mjs).
+the [control](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/scuff.mjs).
 
 The live sums are from two pairs at one time. The [reconstruction](../../examples/Water/README.md#two-opposite-columns)
 uses one isolated pair at two times. We arranged opposite initial
@@ -1243,7 +1246,7 @@ yet the surface finishes within $10^{-12}$ m/s of zero. It moves
 at about $+0.00636$ m/s a tick later. Turning the current in the
 next row leaves the records unchanged. The settings $+0.25$ and
 $-0.25$ give opposite signs even at tick five. Compare the
-[three edited runs](../../examples/freeboard/decision.mjs).
+[three edited runs](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/decision.mjs).
 
 ## §2.6
 
@@ -1251,7 +1254,7 @@ $-0.25$ give opposite signs even at tick five. Compare the
 a fixed speed. Check the other component of velocity at distance eleven.
 
 At distance twelve, the tick count agrees and the elapsed time to
-the [first nonzero sample](../../examples/freeboard/arrival.mjs)
+the [first nonzero sample](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/arrival.mjs)
 falls by a factor of eight. The wait for 1 mm/s falls only from
 0.150 to 0.125 seconds. The first trace is very small on the
 finest clock. These times do not establish a physical propagation
@@ -1270,7 +1273,7 @@ absolute values of one cubic. Its square has degree at most six.
 Any two cubics fitting these data have identical squares, so one
 is the other or its negative. Zero samples never require a sign.
 A common reversal changes neither the speeds nor the final product.
-The [two pool runs](../../examples/freeboard/crossing.mjs) also
+The [two pool runs](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/crossing.mjs) also
 check the common clock assumption between the sample dates.
 
 ## §2.8
@@ -1310,7 +1313,7 @@ Energy falls with **+10** and rises with **−10**.
 
 For a nonzero push, $(U_1+J)^2=U_1^2$ gives $J=-2U_1$, about
 $25.02$ mm/s. With **+30** the first speed ends at about
-$17.49$ mm/s, so energy grows. The [longer lists](../../examples/freeboard/sealed.md)
+$17.49$ mm/s, so energy grows. The [longer lists](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/sealed.md)
 have $U_1<-11.97$ mm/s. This leaves both sides of $-15$ mm/s
 possible on that evidence alone. At $-15$ the push of $30$
 would break even.
@@ -1323,7 +1326,7 @@ possible rise by putting all the initial energy into elevation.
 
 A reading with $|A|\ge0.34$ m witnesses a touch or a crossing.
 A dry last reading leaves the earlier dates open. The
-[enclosure](../../examples/freeboard/rim.py) bounds the motion
+[enclosure](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/rim.py) bounds the motion
 between readings too. For at least eight modes the minus row
 reaches the line between $0.66$ and $0.68$ seconds. The plus
 row stays below it through one second.
@@ -1346,7 +1349,7 @@ outlet now undo the releases before sample $190$?
 
 At sample $240$ both flows vanish. The plus row has collected
 nothing and the minus row about $188.22$ ml per metre. At
-sample $190$ the [minus trial](../../examples/freeboard/wall.mjs)
+sample $190$ the [minus trial](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall.mjs)
 still gives about $0.001367$ m²/s.
 
 Closing the outlet at the same arrival raises the level by
@@ -1361,7 +1364,7 @@ at or below the crest, so the outfall law gives zero.
 Which term in the quotient contains that drop?
 
 At launch the discharge vanishes and the quotient is undefined.
-The toy prints null. At ten microseconds the [two readings](../../examples/freeboard/opening.mjs)
+The lab console prints null. At ten microseconds the [two readings](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/opening.mjs)
 are about $0.33509$ and $0.00082$ s/m. At first opening
 the limit for all horizontal waves is $1/c$. For each fixed
 horizontal list the limit is zero.
@@ -1401,7 +1404,7 @@ The two paths cover $[0,2W]$. Integrating $-T'$ gives
 $V(t)-T(2W)$, leaving $T(2W)$ uncounted. For $t\le2W/c$
 all the dates used in $T(2W)$ are at or before launch,
 so the missing amount is zero. Even in the first second the
-[raised crest trial](../../examples/freeboard/wall.mjs) at
+[raised crest trial](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall.mjs) at
 $60$ Hz gives two zero counts. The surface clears the crest
 between samples $47$ and $48$.
 
@@ -1411,7 +1414,7 @@ between samples $47$ and $48$.
 runs do to each factor of $e_i(Ke)_i$?
 
 Six squares and five opposite pairs give $6w_0-5w_{40}$
-for weights $w$ at the indicated delays. The [short sum](../../examples/freeboard/wall.mjs)
+for weights $w$ at the indicated delays. The [short sum](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall.mjs)
 is about $-0.880$. Adding the four pairs at two trips, then
 three, two and one at longer delays brings it to $+0.248$.
 
@@ -1438,3 +1441,37 @@ exactly what left the upper half, so $A'=0.20$ and $B'=0.49$.
 Their sum has fallen from $0.70$ to $0.69$ m²/s. In general
 $A'+B'=A+B-p$, which lets us check the loss even when the
 upper reading stays fixed.
+
+## §2.17
+
+**Hint.** Track the height at the tip as well as its position.
+For the packet, multiply each velocity by the volume it carries.
+
+At ticks $67$ and $83$ record the tip's $y$ coordinate and its
+height above rest. Locate the highest cell along the far half of
+column $93$ at each tick. In [the collision](../../examples/freeboard/traces.mjs)
+the tip moves away from the far wall while the maximum in column
+$93$ moves towards it. The rise at the tip falls from about $96$
+to $2$ mm. The tip can leave a ridge and stay bright.
+
+The [packet](../../site/freeboard/runoff.js) keeps $4$ mL and
+a sideways velocity of $(-3+3)/4=0$ m/s. Two releases with
+zero sideways velocity give the same result. Keep the outward
+speeds and heads unchanged. The packet alone cannot distinguish
+the two histories.
+
+## §2.18
+
+**Hint.** The hoop acts first. For the gate distinguish what the
+sensor reports from what the experiment orders the rim to do.
+
+Keep the hoop push at tick $84$. In [the recorded continuation](../../waterworks/impulse_test.js)
+the edited spill is $4.260$ mL smaller at tick $90$, then
+$7.072$ mL larger at tick $91$. The excess reaches $666.119$ mL
+at tick $180$. A prediction needs a deadline.
+
+Without the dose let the sensor at lane $85$ control the gate.
+It stays closed. Now impose the original openings without dye.
+The [same discharge](../../waterworks/contrast.ml) returns at
+lane $90$. In this trial the dose triggered the opening even
+though none of the trigger dye appeared in that discharge.

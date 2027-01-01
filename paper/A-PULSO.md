@@ -13,13 +13,13 @@ Fix an earlier date. At time $t$ consider the Fourier rows that have since recei
 ## 0. Introduction
 
 Sections 1, 2 and 3 can be read independently. Begin with the
-proofs about switching off a force, the pool in Freeboard, or the
-instructions for reproducing the work. To try the game of
+proofs about switching off a force, Freeboard and its water experiments,
+or the instructions for reproducing the work. To try the game of
 §1.42, [deal the cards](https://protonk.github.io/a-pulso/ace/).
 
 §1 Switching off the force in Navier–Stokes flow
 
-§2 Freeboard
+§2 Freeboard and Waterworks
 
 §3 Methodology and replication
 
@@ -21325,60 +21325,36 @@ second question.[^matched_peak]
 
 [^matched_peak]: For the same start and force, §1.39.4 identifies joining with attainment. Thus the late bound holds exactly when the kick table in §1.3.18 has positive maximum. A join gives $D=0$ in §1.39.3. The converse is open. [Proof](https://github.com/Protonk/a-pulso/blob/main/connections/README.md#matched_peak)
 
-## 2. Freeboard
+## 2. Freeboard and Waterworks
+
+For today's experiments go straight to **§2.17** to follow a
+white stroke in [*Freeboard*](https://protonk.github.io/a-pulso/freeboard/)
+or **§2.18** to remove a push in the
+[headless Waterworks experiments](https://github.com/Protonk/a-pulso/tree/main/waterworks).
+What can we trust about a mark we see, or a past we replay?
+
+The trials in §§2.1–2.16 use the
+[lab at `30e34ed`](https://github.com/Protonk/a-pulso/tree/30e34edad0f247e38972788f395aca36faa3fea9).
+See §3 to repeat them. We start with the pool, isolate a wave
+in a strip in §2.9 and bring its outlet back to the pool in §2.16.
 
 ### 2.1. Catch the return
 
-In [*Freeboard*](https://protonk.github.io/a-pulso/freeboard/), drag
-across the short width of the pool and lift your finger. Watch the
-wave reach the far wall. On the way back, give it a push in the
-direction it is already going.
+Push across the short side of the pool and lift your finger.
+When the wave comes back, push with it. Can two strokes put
+water over the rim when either alone leaves the deck dry?
 
-Can two strokes put water over the rim when either stroke alone
-leaves the deck dry? Try the second stroke a little earlier or
-later. **Reset** gives you still water for each attempt.
+**Keep the strokes and change the wait.** In a pool ten metres
+long and five across, move from $(5,4)$ to $(5,1)$ in $0.32$
+seconds. Lift and retrace the path at the same speed. Measure
+when the second stroke starts on a clock begun with the first.
+Add up the water crossing all four walls by $3.5$ seconds.
 
-Near the ladder a hairline crack marks the glaze of the far wall.
-The wall stays sealed. A scuff on the floor below it changes the
-local mixing in every trial (§2.4).
-
-**Keep the strokes and change the wait.** Open
-[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-and use the browser console. This replay starts from rest.
-
-~~~
-freeboard.toys.returnStroke(1.35)
-~~~
-
-The hand travels three metres across the pool at its midpoint
-in $0.32$ seconds. It lifts out, then retraces its path. The number
-$1.35$ tells us when the second stroke starts, in seconds from the
-start of the first. Watch the rim on the side where the hand began.
-
-Try the other two waits, one at a time. Let each wave come back.
-
-~~~
-freeboard.toys.returnStroke(0.75)
-~~~
-
-~~~
-freeboard.toys.returnStroke(1.75)
-~~~
-
-How much went over? Run the same trial again with a second
-argument to stop at $3.5$ seconds on the pool clock. The pool adds
-up the volume that crosses the rim on all four sides, in cubic
-metres. Multiply by $1000$ to read it in litres.
-
-~~~
-1000 * freeboard.toys.returnStroke(1.35, 3.5).pool.escaped
-~~~
-
-The first replay gives about $8.6$ litres by then. With $0.75$ or
-$1.75$ in place of $1.35$ the reading is zero. Either stroke
-on its own also leaves the deck dry. The volume depends on the
-size of the time step. At twice as many ticks per second the
-same return spills about $3.5$ litres.
+Start the return at $1.35$ seconds and about $8.6$ litres go
+over. At $0.75$ or $1.75$ seconds the reading is zero. Either
+stroke alone also leaves the deck dry. At twice as many ticks
+per second, $240$ instead of $120$, the $1.35$ second return
+spills about $3.5$ litres.
 
 The hand made the same return stroke three times. What changed
 was the water it met. Can the water give back a push even when
@@ -21386,59 +21362,27 @@ the thing that stirred it has come to a stop?
 
 ### 2.2. What starts the hoop?
 
-A motor turns a hoop of eight beads through still water. After
-one turn we brake the hoop and hold it still for half a second.
-The pink specks follow the surface current. Watch the red bead.
+A motor turns a hoop of eight beads through still water.
+After one turn in six seconds we brake the hoop and hold it
+still for half a second. At the centre of the red bead read
+the velocity along the tangent, positive in the direction
+the motor drove it.
 
-In the same console, with the pool tab visible, run
+The upper half of the column averages $+0.036$ m/s and the
+lower half $+0.424$ m/s. Both halves are moving forward on
+average. The reconstructed surface runs back at $-0.282$ m/s.
+Which way will the hoop turn when we release the brake with
+the motor disconnected?
 
-~~~
-var toys = freeboard.toys
-var h = toys.hoop({ paused: true, source: new toys.Pool() })
-await h.advanceAsync(6)
-h.lock()
-await h.advanceAsync(0.5)
-var red = h.sample()[0]
-console.log(red)
-~~~
+Half a second later the hoop turns at about $0.226$ radians per
+second **forward**. The drag rule weights the upper and lower
+readings by $1/\sqrt2$ and $1-1/\sqrt2$. That gave $+0.150$ m/s
+at the red bead while the brake was on. The turn depends on the
+water throughout all eight patches under the beads.
 
-The times are seconds on the pool clock. We have paused that
-clock and saved a reading at the centre of the red bead. Take
-the direction the motor drove it as forward. Each water reading
-gives the horizontal velocity along the tangent to the circle
-there. Positive means forward and negative means backward.
-
-At that spot the upper half of the water column averages $+0.036$ m/s
-(`red.upper`) and the lower half $+0.424$ m/s (`red.lower`).
-The reconstructed surface velocity is $-0.282$ m/s (`red.surface`).
-
-Both halves are moving forward on average. The surface there
-runs back. Which way will the hoop turn when we release the
-brake with the motor disconnected?
-
-~~~
-h.free()
-await h.advanceAsync(0.5)
-console.log(h.read().omega)
-~~~
-
-From rest it has reached about $0.226$ radians per second
-**forward**. Now look back at `red.contact`, saved while the brake
-was on. At the centre of the red bead the drag rule combines
-about 71% of the upper reading and 29% of the lower. That gives
-$+0.150$ m/s at one point. To find the turn of the hoop, the
-pool uses the water throughout all eight patches under the beads.
-
-Use `h.close()` to put the hoop away. For comparison, let an
-unpowered hoop start from rest in still water.
-
-~~~
-var still = toys.hoop({ mode: 'free', source: new toys.Pool() })
-~~~
-
-This hoop stays still. In the first trial the brake stopped the
-hoop while the water kept moving. Put this one away with
-`still.close()`. We still have the reading `red`.
+An unpowered hoop starting from rest in still water stays still.
+In the first trial the brake stopped the hoop while the water
+kept moving.
 
 ### 2.3. Can the surface turn around on its own?
 
@@ -21453,29 +21397,19 @@ $x$ runs from zero at the surface to $\pi/2$ at the bed.
 At the surface we read $a+b$. A thin region near the top can
 run against the average of the whole upper half.
 
-In a saved sample, `red.m` and `red.s` are the mean and
-half-difference of the layer velocities in m/s. The solver
-stores both multiplied by depth $h$. The call `toys.coast`
-takes seconds $T$ and uses local time $\mathrm{mixing}\,T/h^2$.
-
-**Let just that column mix.** Use the saved reading at its
-recorded depth of about $1.11$ metres. Leave out the beads
-and any water arriving from the sides. Each call starts from
-the same sample.
-
-~~~
-[0, 1, 2].map(t => toys.coast(red, t).surface)
-~~~
+**Let just that column mix.** Keep the depth $h$ fixed at about
+$1.11$ metres. Leave out the beads and any water arriving from
+the sides. For a wait of $T$ seconds use local time
+$\tau=0.09(1.12/h)^2 T$ on an ordinary tile.
 
 The surface velocity along the circle starts at $-0.282$ metres
 per second. After one second it is $-0.029$. After two seconds
 it is $+0.074$. There was no further stroke.
 
-Where did the turn come from? Look at `a` and `b` in
-`toys.coast(red, 0)`. These are the two contributions to the
-surface velocity, $+0.201$ and $-0.482$ metres per second.
-For any saved sample the initial `a` is $\pi(2+\sqrt2)/8$ times
-its `contact` reading. The two always agree in sign.
+The two starting contributions $a,b$ were $+0.201$ and
+$-0.482$ metres per second. Integrating the fitted curve over
+each half gives $a$ equal to $\pi(2+\sqrt2)/8$ times the drag
+reading of §2.2. The two always agree in sign.
 
 The second cosine varies three times as rapidly through the
 depth. Viscosity damps it at nine times the rate of the first,
@@ -21484,13 +21418,10 @@ The one pointing forward outlasts the one pointing back.
 
 This is the mixing step in the pool. Imagine the same profile
 repeated side by side in every horizontal direction and continued
-periodically in depth. A particle moving horizontally meets
-the same velocity all along its path at that instant. Only
-viscosity changes that velocity.
-The Lean library supplies the pool with this unforced solution
-of the Navier–Stokes equations.
-
-Freeboard runs this motion briefly at each place and takes the
+periodically in depth. The velocity is constant
+along each horizontal plane, so advection vanishes. Viscosity
+alone changes this unforced Navier–Stokes shear.
+Freeboard runs the decay briefly at each place and takes the
 two averages again. The two seconds above belong to the saved
 column alone.
 
@@ -21529,28 +21460,15 @@ The return stroke follows the middle of the pool. At two points
 equally far to either side, should the water be moving equally
 fast in opposite directions along the far wall?
 
-Over the scuff in §2.1 the two contributions from §2.3 decay
-10% faster at every mixing step. The worn square is about
-5 cm across. The floor stays level.
+Near the ladder a crack marks the glaze of the far wall.
+The wall stays sealed. A scuff on the floor below it changes
+the mixing. Over this one square, about $5$ cm across, the
+two decay rates increase by $10\%$. The floor stays level.
 
-**Repeat the stroke.** In the console of
-[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-stop the replay at 2.5 seconds. The numbers 17 and 174 pick
-mirror positions on a grid of 192 columns counted from zero.
-Count rows `j` from zero at the far wall.
-
-~~~
-var lab = freeboard.toys
-var run = lab.returnStroke(1.35, 2.5)
-function pair(j) {
-  return [17, 174].map(i => lab.station(i, j, 'x').read(run.pool))
-}
-function sum(j) {
-  var [left, right] = pair(j)
-  return 1000 * (left.surface + right.surface)
-}
-[sum(1), sum(2)]
-~~~
+Start the return at $1.35$ seconds. At $2.5$ seconds add the
+signed surface velocities along the wall in columns $17$ and
+$174$ of $192$, counted from zero. Use rows $1$ and $2$,
+counting from zero at the far wall.
 
 In the row crossing the scuff the two signed readings add to
 $+0.194$ mm/s. One row farther in, **both tiles are ordinary**.
@@ -21563,98 +21481,67 @@ vanish to rounding precision. Both pools spill 8.618 litres by
 the first one's depth and the opposite velocity at every height.
 Keep its own mixing rate. Let the two saved columns coast alone.
 
-~~~
-var [worn, plain] = pair(1)
-var twin = { h: worn.h, m: -worn.m, s: -worn.s, mixing: plain.mixing }
-function together(t) {
-  return 1000 * (lab.coast(worn, t).surface + lab.coast(twin, t).surface)
-}
-[0, 1, 2].map(together)
-~~~
-
-The three sums in mm/s are $0$, $+0.357$ and $-0.536$. With equal
+After zero, one and two seconds the sums in mm/s are
+$0$, $+0.357$ and $-0.536$. With equal
 rates the sum would always be zero, whatever the starting profile.
 With these two rates each cosine contributes to the mismatch.
 Doubling the wait multiplies each contribution by the sum of
 its two decay factors. That multiplier is smaller for the fast
 cosine. So the exact sums at one and two seconds determine both
-starting amplitudes. Use `run.close()` to return to the pool.
+starting amplitudes.
 
 ### 2.5. Will a resting cell move?
 
-Two taps land eight cells to either side of a station. Move
-one tap two rows towards the near wall. After three ticks
-the station is still at rest. In the console of
-[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-compare moving the right tap with moving the left.
+Two taps land eight cells to either side of a station along
+the length of the pool. Move one tap two rows towards the near
+wall. After three ticks the station is still at rest. Compare
+moving the right tap with moving the left.
 
-~~~
-var taps = freeboard.toys.twoTaps
-var a = taps(0, 2), b = taps(2, 0)
-console.table(a.records)
-console.table(b.records)
-~~~
-
-The two tables agree. Each gives the depths of the two
-neighbours along the short side and the speeds of their
-upper and lower layers in that direction. We have lost
+For the two neighbours along the long side, record depths
+and unsigned speeds in that direction for each layer.
+Sort the rows by depth. The two tables agree. We have lost
 which neighbour is which and which way each layer moves.
 
-**First the short side.** Tick four moves water along
-this axis first. Each neighbour has four possible pushes,
-one for each choice of signs in its layers. If the two
-lists share a value, the pushes can balance. The list below
-includes all sixteen pairs in both placements.
+**First the long side.** The fourth tick starts with this
+sweep. Write $H$ for the resting cell's depth. For a neighbour
+of depth $h$, fit the normal velocity $u$ as in §2.3, positive
+towards the station. The momentum flux pushing in is
+$$
+ \frac12\left(h\overline{u^2}+\frac g2(h^2+H^2)+c h\bar u\right),
+$$
+where bars average over depth. Use the larger wave speed $c$
+of the two cells. Each uses $\sqrt{gh}$ at its own depth plus
+the larger absolute layer velocity. Each neighbour has four
+possible pushes, one per choice of signs. Test all sixteen
+pairs in both placements. Among the 32 choices the smallest absolute
+momentum at the station, depth times mean velocity after
+this sweep, is about $2.87\times10^{-6}$ m²/s. Moving the
+right tap gives positive momentum, moving the left gives
+negative. With the taps in line the change vanishes.
 
-~~~
-Math.min(...a.candidates.map(Math.abs))
-console.table([a.read(), b.read(), taps(0, 0).read()])
-~~~
-
-The first sweep reports `momentum`, the depth times the
-mean velocity along the short side. Among the 32 choices
-its smallest absolute value is about
-$2.87\times10^{-6}$ m²/s. The first two trials give
-opposite signs. With the taps in line the
-two neighbours match and the change vanishes.
-
-**Then the long side.** Turn the current in one cell of
-the next row. Each trial starts from the same saved pool.
-The two layers turn together at fixed speed. The number
-we supply is their velocity along the short side in m/s.
-
-~~~
-console.table([0.25, -0.25, -0.16587825957].map(x => a.read(x)))
-~~~
-
-The first sweep gives the same momentum each time. After
-the second sweep and mixing, the surface velocity in m/s can
-point either way.
-In the last trial `surface` is within $10^{-12}$ of zero.
-One tick later `next` is about $+0.00636$ m/s.
+**Then the short side.** Keep the right tap displaced. In
+the next row turn both layers of the cell facing the station
+towards it at speed $\sqrt{0.125}$ m/s. Give their velocity
+along the long side the values $+0.25$ and $-0.25$ m/s in
+separate trials. The first sweep gives the same momentum
+each time. After the second sweep and mixing, the surface
+velocity along the long side has opposite signs. Set the
+component to $-0.16587825957$ m/s instead. The surface reading
+is within $10^{-12}$ m/s of zero. One tick later it is
+about $+0.00636$ m/s.
 
 ### 2.6. A current one cell away
 
-Start both layers of a strip of water moving along the
-long side of the pool. One row over, three stations are
-at rest. The two outside stations are twelve columns
-in from the ends of the current. What will they feel
-first? In the console of
-[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-look at the last three ticks.
+Set both layers of one row moving along a stretch of $64$
+cells at $0.4$ m/s. One row over, three stations are at rest.
+The two outside stations are twelve columns in from the first
+still cells beyond the ends of the current. What will they
+feel first?
 
-~~~
-var arrival = freeboard.toys.arrival
-console.table(arrival(12).history.slice(-3))
-~~~
-
-`neighbour` measures the current beside the left
-station. The entries `left`, `right` and `middle` give
-signed mean velocities across the current. `leftX` looks
-along it. All four readings at the stations remain
-zero through tick eleven. On tick twelve the two
-outside stations move across the current in opposite
-directions. The middle one is still at rest.
+At all three stations the mean velocity across the current
+stays zero through tick eleven. On tick twelve the outside
+stations move across the current in opposite directions.
+The middle one is still at rest.
 
 **Why wait?** Beside a uniform stretch the water is
 level. The pressures balance and neither layer crosses
@@ -21664,24 +21551,17 @@ along the pool lets a change at either end reach one
 column farther in. Move the two stations a column
 closer to those ends, keeping the current fixed.
 
-~~~
-console.table(arrival(11).history.slice(-3))
-~~~
-
-On tick eleven `leftX` changes while `left` stays zero.
+On tick eleven the mean velocity at the left station changes
+along the current while staying zero across it.
 This tick sweeps across the pool first. In the last
 sweep water passes to the left through the outer face
 of each station, in both layers. The right station
 receives water already moving across the current.
 The left station sends out its own water. It can lose
 depth while keeping both transverse velocities zero.
-On tick twelve `left` is negative.
+On tick twelve the transverse mean there is negative.
 
 **Change only the clock.** Return to distance twelve.
-
-~~~
-console.table(arrival.clocks())
-~~~
 
 From 120 to 960 ticks per second, the first nonzero
 reading at the left station stays on tick twelve. Its
@@ -21689,7 +21569,7 @@ time falls from 0.100 to 0.0125 seconds. At the fastest
 clock this reading is about $-10^{-16}$ m/s, small
 enough to worry about rounding. Wait instead for a
 speed across the current of at least 1 mm/s.
-`thresholdSeconds` falls from 0.150 to 0.125.
+The wait then falls from $0.150$ to $0.125$ seconds.
 Which wait would we notice in the pool?
 
 ### 2.7. Do the currents run together?
@@ -21701,41 +21581,15 @@ surface currents going the same way?
 A probe starts on the first row and finishes halfway
 to the second. It reads the speed along the pool
 without the sign, every tenth of a second including
-both endpoints. Here are two runs with different
-initial currents. In the console of
-[Freeboard with toys](https://protonk.github.io/a-pulso/freeboard/?toys)
-compare the two lists.
+both endpoints. Try two runs with different initial currents.
+The readings agree to rounding. Yet the product of the two
+signed surface velocities at the finish is negative in the
+first run and positive in the second.
 
-~~~
-var cross = freeboard.toys.crossing
-var p = cross(), q = cross(0.19)
-console.table([p.control, q.control])
-~~~
-
-The readings agree to rounding. At the finish,
-multiply the two signed surface velocities. What
-sign would you expect for that product in each run?
-
-~~~
-[p.product, q.product]
-~~~
-
-The first is negative, the second positive. The
-probe was averaging two opposing currents in the
-first run and two currents moving together in the
-second.
-
-**Keep the dates and move the probe.**
-The second probe starts and ends at the same
-places but stays closer to the first row in between.
-
-~~~
-console.table([p.speeds, q.speeds]);
-[cross.predict(p.speeds), cross.predict(q.speeds)]
-~~~
-
-The predictions use only the seven speeds. Compare
-them with the two products above.
+**Keep the dates and move the probe.** The second probe starts
+and ends at the same places but stays closer to the first row
+in between. On this path the seven speeds determine the product
+in exact arithmetic.
 
 **Why can that work?** Here the water stays level
 at both stations. Until the ends of the currents
@@ -21743,7 +21597,8 @@ can affect them, both columns follow the two decays
 of §2.3. Divide out the slower decay and use the
 fraction $z$ of the change in the ratio of the two
 decays as a clock, from zero to one. Each signed
-reading now follows a line, say $a+bz$ and $c+dz$.
+reading now follows a line, say $a+bz$ and $c+dz$. In the
+first run $(a,b,c,d)=(0.06,-0.24,0.12,0.08)$ in m/s.
 
 The first probe mixes them in proportions $1:z$.
 The middle term depends only on $b+c$. In the second
@@ -21777,17 +21632,24 @@ all three points saw the same current at every step?
 per frame, in ticks of $1/120$ second. It clips up to two finger
 paths to the last drawn surface and projects each wet stretch
 onto a fixed horizontal plane. A short tap can give a radial kick.
-The two fingers draw on shared allowances for impulse and positive
-work. Turning and resting replenish them.
+A push favours the upper layer. The two fingers draw on
+shared allowances for impulse and positive work. Turning and
+resting replenish them.
 
-On a $192\times96$ grid the pool carries depth and the horizontal
-momentum of each layer. It stores the mean and half-difference
-of these momenta. The order of the two sweeps alternates.
-Fast waves can require several substeps. After each sweep the
-thicker layer sends its surplus at its own velocity to restore
-equal depths (§4.6). After each pair of sweeps water can spill
-from the upper layer. The pool assumes a free outfall. The
-columns then mix at their new depths.
+On a $192\times96$ grid the pool stores depth $h$ and, in each
+horizontal direction, $hm$ and $hs$. Here $m$ and $s$ are the
+mean and half-difference of the two layer velocities. At unit
+density the layer momenta per unit area are $h(m\pm s)/2$.
+
+The sweeps alternate order by tick, short side first on
+the first tick. Each layer carries its donor's tangential
+velocity across a face. Shorten the substep until the wave
+speed times its duration is at most $0.76$ cell widths in
+both sweeps. After each sweep the thicker layer sends its
+surplus at its velocity just after transport to restore equal
+depths (§4.6). After each accepted pair the upper layer can
+spill over a free outfall. The columns then mix at their
+new depths.
 
 **What travels.** A seeded draw picks places for white strokes
 using the slope, rise, convergence and opposition between the
@@ -21799,36 +21661,33 @@ duration. Apply this displacement to the tip. A loose speck takes
 the same step at its own position.
 
 The renderer joins the two tips afresh. A stroke expires on a
-timer or when either tip leaves the pool. The replay
-`node examples/freeboard/traces.mjs` follows stroke 1100.
+timer or when either tip leaves the pool.
+[The replay](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/traces.mjs)
+follows stroke $1100$.
 The speck starts near $(4.80564,1.88224)$ metres. Sixteen ticks
 later it is **0.028 millimetres** from the new midpoint in pool
 coordinates. In a uniform current the three displacements agree,
 even if the flow reverses.
 
-**On the deck.** Escaped water travels in packets. The picture
-joins nearby paths into sheets and draws drops. Landings add water
-and momentum to a shallow film, updated every third tick. Sixteen
+**On the deck.** Escaped water lands in a shallow film,
+updated every third tick of the pool. Sixteen
 samples around the floating ring drive its lift, drift and turn.
 The ring exerts no force on the film. In the pool the beads fixed
 to the hoop of §2.2 exchange impulses with the water.
 
 ### 2.9. Can a push speed up the surface and take energy out?
 
-Open [the sealed strip](https://protonk.github.io/a-pulso/freeboard/?strip).
-The water started at rest, eight centimetres high at the ladder
-wall and eight low at the opposite wall. We have asked for the
-wave at $1.63$ seconds. The surface halfway across is moving
-away from the ladder wall at about $11.16$ mm/s.
+Seal a strip across the pool. Start at rest with the surface
+eight centimetres high at the ladder wall and eight low at
+the opposite wall. With $64$ depth modes, at $1.63$ seconds
+the surface halfway across moves away from the ladder wall at
+about $11.16$ mm/s.
 
-**Give it another ten.** Press **+10**. The surface speed
-increases to $21.16$ mm/s. What happened to the energy reading?
-Return to the original $1.63$ seconds and try **−10** instead.
-
-This push acts through depth like the first cosine in §2.3.
-At the surface we feel every cosine. At the instant we chose,
-the first alone contributes $-12.51$ mm/s. Can the wave have
-made the other currents for itself?
+Push through depth like the first cosine in §2.3. Add $10$
+mm/s to its amplitude. The surface now moves at $21.16$ mm/s.
+Yet the push took energy out. At that instant the first cosine
+alone had contributed $-12.51$ mm/s. Where did the other currents
+come from?
 
 **One wave across the width.** Write $x$ for distance across
 the strip and $z$ for depth below the resting surface. Put
@@ -21856,20 +21715,18 @@ the rise to the current cancel in its derivative. It falls at rate
 $Hr\sum_j j^2U_j^2/2$. A push changing $U_1$ by $J$ changes
 $E$ by $(H/2)J(U_1+J/2)$. Our positive push brakes the first mode.
 
-**Undo it before letting go.** Reset to $1.63$ seconds. Press
-**+10**, then **−10**, without letting time advance. Reset to
-the same date and reverse their order. Both pairs restore the
-wave. Add only the positive
-work. The first order costs about $0.000042$ and the second
+**Undo it before letting go.** At the same date add $10$ mm/s,
+then subtract it without letting time advance. Reverse the order.
+Both pairs restore the wave. Add only the positive work. The
+first order costs about $0.000042$ and the second
 $0.000098$. For signed works $a,b$ the cost we lose by
 recording only $a+b$ is $(|a|+|b|-|a+b|)/2$, the overlap
 of $a$ and $-b$ in §4.5.
 
-**Move the slider.** The strip evaluates the matrix exponential
-from the last intervention with all 64 retained speeds. Between
-pushes each white tip satisfies
-$(\log\tan(kx/2))'=k\sum_j U_j$ in the interior. We can ask
-where it went without visiting any intervening dates.
+**Follow a tip.** Between pushes an interior tip satisfies
+$(\log\tan(kx/2))'=k\sum_j U_j$. Integrating the matrix
+exponential from the last intervention gives its position
+without visiting any intervening dates.
 
 **Can further modes reverse the answer?** In the equations above
 $k b_j=2(-1)^{(j-1)/2}/(Wj)$. The factors of $\pi$ have gone.
@@ -21917,18 +21774,6 @@ by $-rj^2$. Weight these differences by $-Hk b_j$ and add.
 With zero, one and two such multiplications the answers are
 $0,0,2.22953472$. The last is $A_+'''-A_-'''$ at launch.
 
-**Try both.** In [the ordinary console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
-ask the sealed strip for its first encounter with the line.
-
-~~~
-for (const s of [1,-1]) {
-  const wave = freeboard.toys.sealedStrip({
-    height: 0, velocity: [1.56, 0.6*s, s, -0.7*s, -0.9*s]
-  })
-  console.log(wave.firstRim(1), wave.at(1).height)
-}
-~~~
-
 The minus row reaches the line between $0.66$ and $0.68$
 seconds. The plus row stays below $33.3$ cm throughout the
 second. This holds for every finite list of at least eight modes.
@@ -21963,21 +21808,12 @@ would leave through an open weir is a further question.
 ### 2.11. How much leaves now?
 
 Cut a weir at the $34$ cm line on the **right** wall. Keep
-the left wall sealed. Repeat both pushes of §2.10 in
-[the console workshop](https://protonk.github.io/a-pulso/freeboard/?toys).
-The default launch is the minus row. Here `at` takes a sample
-number, with $240$ samples per second after launch.
+the left wall sealed. Repeat both pushes of §2.10 with $240$
+samples per second after launch.
 
-~~~
-const weir = freeboard.toys.openStrip;
-const minusWave = weir();
-const plusWave = weir({ velocity: [1.56, 0.6, 1, -0.7, -0.9] });
-console.log(1e6 * plusWave.at(240).volume, 1e6 * minusWave.at(240).volume);
-console.table([minusWave.at(190), minusWave.at(240)]);
-~~~
-
-By one second we have collected $0$ and $188.22$ millilitres
-per metre of outlet. In both runs the weir is dry at that reading.
+By one second we have collected
+$0$ millilitres per metre of outlet for the plus row and $188.22$
+for the minus row. In both runs the weir is dry at that reading.
 Go back to sample $190$, at $19/24$ seconds. The minus row
 is discharging about $0.001367$ m²/s. Its surface is $0.424$ mm
 below the level we would have found with the wall sealed.
@@ -22008,31 +21844,23 @@ $$
 As we increase a trial $q$ from zero the right side falls
 or stays fixed. There is one answer, positive just when
 $P>ch$. At sample $190$ the present drop $q/c$ accounts
-for $0.413$ mm. Leave it out with the same `incoming` value
-and `withoutPresent` gives $0.001466$ m²/s, over $7\%$ too much.
+for $0.413$ mm. Omit it at the same arrival $P$ and we would
+predict $0.001466$ m²/s, over $7\%$ too much.
 
-Lean checks the arrival on a regular path and the scalar
-solve at a given arrival. We still need the arriving values
-throughout the run. What must we keep to compute them?
+This calculation takes the arrival as given. What must we
+keep to compute it?
 
 ### 2.12. What did every finite list miss?
 
 Put the crest $12$ cm above rest. Start the water level
-there at the right end, hence $12$ cm low at the left.
-Give the first depth mode a push and keep only this mode.
+at that height on the right, hence $12$ cm low on the left.
+Keep only the first depth mode and set $U_1=0.9$ m/s.
 How much does the surface drop per unit discharge in the
 first ten microseconds?
 
-~~~
-const onset = freeboard.toys.openStrip({
-  height: -0.12, rim: 0.12, velocity: [0.9], modes: 1,
-  step: 1e-5, steps: 1
-});
-console.log(onset.at(0).dropPerFlux, onset.at(1).dropPerFlux);
-~~~
-
-At zero discharge we get `null`. One step later we read
-$0.33509$ s/m, close to $1/c$ for this depth mode.
+At launch the discharge is zero and the quotient undefined.
+One step of $10^{-5}$ seconds later we read $0.33509$ s/m,
+close to $1/c$ for this depth mode.
 [Repeat the calculation](https://github.com/Protonk/a-pulso/blob/39af071b3055c7d08c318fa8e137ed20301d8334/examples/freeboard/opening.mjs)
 with the mean and $512$ horizontal cosines for the response
 to discharge. The reading falls to $0.00082$ s/m.
@@ -22080,14 +21908,8 @@ At sample $190$ in §2.11 we still have about $0.011$ mm of
 drop to explain. Could a signal from the first release
 have reached the opposite wall and returned?
 
-~~~
-const echo = freeboard.toys.openStrip();
-console.log(echo.roundTrip);
-console.table([190, 240, 916].map((i) => echo.at(i)));
-~~~
-
 The journey takes at least $2W/c$, about $3.022$ seconds.
-We are less than a second from launch. Look at `memoryDrop`.
+We are less than a second from launch.
 Even with a strip extending indefinitely to the left, the
 past discharge would still affect the level here. Currents
 through the depth lose speed at different rates.
@@ -22105,7 +21927,7 @@ gives positive weights and no contribution from a path of
 length $\ell$ before the delay $\ell/c$.
 
 By sample $916$ the weir is dry. The local memory accounts
-for only $0.0029$ mm. The `returnDrop` is $0.359$ mm.
+for only $0.0029$ mm. The return accounts for $0.359$ mm.
 The water that left has stayed out. What came back is the
 disturbance that its departure sent across the strip.
 
@@ -22114,14 +21936,8 @@ $e^{-2Ws/c}$ from the first return. At large $s$ only
 weight at the leading edge survives. Since
 $s(B-1/c)\to M=gH\sum_j b_j^2rj^2/c^3$, we get
 $(2/c)e^{-2WM}$ multiplying $q(t-2W/c)$. The rest samples
-older releases. Compare the two coefficients below.
-
-~~~
-console.log(echo.front, echo.gridFront);
-~~~
-
-We get $0.00051$ s/m in the continuous model and $0.01990$
-in the time approximation before interpolation.
+older releases. We get $0.00051$ s/m in the continuous model
+and $0.01990$ in the time approximation before interpolation.
 With $256$ depth modes the continuous coefficient is below
 $10^{-12}$ s/m. The [sampled return](https://github.com/Protonk/a-pulso/blob/b8239e55ca7b8f219c4cdf94590e0c4bc6a0faa3/examples/freeboard/wall.mjs)
 still lowers the surface by over $0.4$ mm at its peak.
@@ -22139,27 +21955,15 @@ whole strip. Do the two amounts agree even after reflection?
 
 **Take a coarse clock.** Repeat the minus launch of §2.11
 at $20$ samples per second. Read the drop at the centres
-of five equal intervals. Then use fifty.
-
-~~~
-const tank = freeboard.toys.openStrip({ step: 0.05, steps: 100 });
-function missing(n) {
-  const dx = 5 / n;
-  let sum = 0;
-  for (let i = 0; i < n; i++) {
-    sum += dx * tank.station((i + 0.5) * dx)(100).drop;
-  }
-  return 1e6 * sum;
-}
-console.log(missing(5), missing(50), 1e6 * tank.at(100).volume);
-~~~
+of five equal intervals and multiply their sum by the interval
+width. Then use fifty.
 
 We estimate $174.30$ and $187.89$ millilitres per metre.
 The outlet records $187.90$. It joins the discharge samples
 by straight segments and adds the areas of the trapezoids.
 Call the accumulated amount $V(t)$, zero up to launch.
 
-**Where did we put each release?** The toy keeps the dated
+**Where did we put each release?** The strip keeps the dated
 discharges. It reconstructs a station when asked. At fixed
 time $t$ transport copies of $V$ along a path of length
 $\ell$, with weights $P_k(\ell)$ for extra delays of $k$
@@ -22172,7 +21976,7 @@ $-T'(\ell)$ to the surface drop. Moving the date gives
 the discharge divided by $c$. Changing the weights brings
 in the **mean** discharge over the preceding step.
 [The weight rule](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/wall.md)
-supplies the derivative relation used in the Lean check.
+gives this derivative relation.
 
 At position $x$ the first two distances are $W-x$ and
 $W+x$. As we cross the strip these cover $[0,2W]$ once.
@@ -22204,27 +22008,15 @@ the response to a **signed** difference in discharge.
 
 **Keep six samples.** Put $+1,-1,+1,-1,+1,-1$ a round trip
 apart, zero elsewhere. Use one depth mode and forty steps
-per trip. In the [console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
-ask how much a unit sample lowers the surface at the weir
-after each possible delay. The array `weights` starts at
-delay zero. It depends on the strip and the clock alone.
-
-~~~
-const response = freeboard.toys.openStrip;
-const oneDepth = { modes: 1, velocity: [], steps: 240 };
-const tripStep = response(oneDepth).roundTrip / 40;
-const weights = response({ ...oneDepth, step: tripStep }).weights();
-let signedWork = 0;
-for (let j = 0; j < 6; j++) {
-  signedWork += (6 - j) * (-1) ** j * weights[40 * j];
-  console.log(j, signedWork);
-}
-~~~
-
+per trip. Write $w_i$ for the drop at the weir $i$ steps
+after a unit sample. The work sum is
+$$
+ \sum_{j=0}^{5}(6-j)(-1)^j w_{40j}.
+$$
 Multiply each signed sample by the drop at its date and
 add. Six samples contribute at delay zero. Five pairs
 are one trip apart and have opposite signs. Four are two
-trips apart and have the same sign. Read the running sum.
+trips apart and have the same sign.
 If we discard the history from two trips back and earlier,
 we get $-0.880$. Keep it all and we get $+0.248$.
 
@@ -22250,8 +22042,7 @@ Sum and apply Cauchy–Schwarz. The root mean square discharge
 difference is at most the root mean square sealed difference
 divided by $\sigma$.
 
-Lean checks the comparison given the work bound. The bound
-itself concerns the sampled drops in exact arithmetic.
+The bound concerns the sampled drops in exact arithmetic.
 The linked calculation also tries a drive that changes direction
 between samples. Integrating its product with the drop can give
 negative work even when the sampled work is positive. The physical
@@ -22259,33 +22050,17 @@ power leaving the strip uses the actual level.
 
 ### 2.16. What can we carry back to the pool?
 
-Aim a stroke at a corner. Run it in two pools from rest. Both
-advance the two currents of §2.1. Give one of them the immediate
-drop from the strip. Which changes the spill more, changing the
-outlet or halving the tick?
-
-In [the console workshop](https://protonk.github.io/a-pulso/freeboard/?toys)
-count the litres over all four walls by $1.5$ seconds.
-
-~~~
-for (const hz of [120, 240]) {
-  const { Pool, OutletPool } = freeboard.toys;
-  for (const Model of [Pool, OutletPool]) {
-    const p = new Model(undefined, 1 / hz);
-    p.hand.feed(0, 6.8, 1.8, true);
-    p.hand.feed(0.45, 9.5, 4.5);
-    for (let i = 0; i < 1.5 * hz; i++) {
-      p.step();
-    }
-    console.log(hz, Model.name, 1000 * p.escaped);
-  }
-}
-~~~
+Aim a stroke at a corner. In two pools from rest sweep from
+$(6.8,1.8)$ to $(9.5,4.5)$ metres in $0.45$ seconds. Keep
+the two layers of §2.8. Give one pool the immediate drop
+from the strip. Count the litres over all four walls by $1.5$
+seconds. Which changes the spill more, changing the outlet or
+halving the tick?
 
 **Change one reading.** The ordinary pool reflects the wave in
 two sweeps. At a wet face let $d$ be the depth after those sweeps
 and $e=d-1.46>0$ the excess in metres. The ordinary outlet uses
-this entire excess. In `OutletPool` freeze the local speed at
+this entire excess. In the other pool freeze the local speed at
 $c=\sqrt{gd}$ and solve for the discharge per metre $q$ using
 $$
  e_*=e-q/c,\qquad q=\sqrt{8g/27}\,e_*^{3/2}.
@@ -22302,7 +22077,7 @@ $l$ to $\min(e,d/2)$.
 lower momenta per unit area in one direction, taking density
 one. Let $p$ be the momentum carried away through both faces.
 The lower current supplies half the lost depth at speed $2B/d$.
-Lean checks the refill calculation in each direction,
+The resulting momenta in that direction are
 $$
  A'=A-p+Bl/d,\qquad B'=B-Bl/d.
 $$
@@ -22317,16 +22092,122 @@ and free its axle at $0.75$. From $0.70$ to $0.95$ sweep from
 $(9.5,4.5)$ to $(8.1,4.7)$. At 120 ticks per second the pools
 lose $2.811$ and $2.532$ litres. Even the final angular speeds
 differ slightly. The same hand path and motor commands now meet
-different water. Try the same test with `--refine`. At 960 ticks
-per second the losses are $0.801$ and $0.736$ litres.
-These trials leave open how accurately the one-dimensional wall
-law describes a corner.
+different water. At 960 ticks per second the losses are $0.801$
+and $0.736$ litres. These trials leave open how accurately the
+one-dimensional wall law describes a corner.
+
+### 2.17. What we lie about in Freeboard
+
+In [the pool](https://protonk.github.io/a-pulso/freeboard/)
+push two waves towards one another. As they pass, pick a white
+stroke. Does it stay on the ridge? Press **Reset** and try
+again.
+
+**The ridge.** Take the collision in §2.8. In column $93$,
+counting from zero, look for the highest cell on the far half
+of the pool. From tick $67$ to tick $83$ that maximum moves
+from row $34$ to row $24$, towards the far wall. Over the same
+interval one tip of stroke $1100$ moves the other way, from
+$y=1.892$ to $1.932$ metres. The rise above rest at the tip
+falls from $96$ to $2$ mm. We light the stroke at a chosen
+instant and let it age. Its brightness is no gauge of the
+water underneath it.
+
+**The water.** Only the two tips have trajectories. We draw
+the join. Even a tip follows the surface we *fit* to two
+layer averages. In §2.3 a third cosine changes the sign at
+the surface while preserving both averages and the energy.
+The periodic shear justifies the decay of a chosen profile
+in isolation. It leaves open how to fit one after transport.
+Horizontal smoothing here comes from the numerical fluxes.
+
+**The spill.** Push towards a corner. A sheet breaks into
+drops. How much went over? For the flight we combine all releases
+through one face in one tick into a single packet, averaging
+the velocities by volume. We draw connections between nearby
+paths and choose where to break them. On landing the packet
+gives its water and horizontal momentum to the film on the
+deck. The loose ring can move without disturbing that film.
+
+The rim itself is a choice. We reflect first and let the full
+excess drive the outflow (§2.16), even if water is already
+piling up outside. Nothing on the deck pushes back into the
+pool. A convincing sheet cannot settle which outlet to use.
+
+### 2.18. What we lie about in Waterworks
+
+Run [Waterworks](https://github.com/Protonk/a-pulso/tree/main/waterworks)
+without a display. Start with the moving hoop and two strokes
+of §2.16 in the ordinary pool at $120$ Hz. **Remove the first
+hand push of the second stroke.** Will more water have left
+by $1.50$ seconds? What does it mean to leave everything else
+alone?
+
+**The same future.** At the start of tick $84$ ($0.70$ seconds)
+the hoop acts first. Keep that action. Omit the hand push.
+From tick $85$ replay the old additions to cell momenta in
+their recorded order. By tick $90$ the edited run has spilled
+$4.260$ mL less. By tick $91$ it has spilled $7.072$ mL more.
+At tick $180$ the difference is $+666.119$ mL.
+
+Now let the hoop and hand respond to the changed water from
+tick $85$. The difference at the same deadline is $+294.885$
+mL. A replay can hold the pushes fixed or follow the commands
+that produced them. The two questions already part company
+at the next contact. The [Impulse test](https://github.com/Protonk/a-pulso/blob/main/waterworks/impulse_test.js)
+checks the preparation up to that choice.
+
+**The same face.** Restore the push. Keep the commands at
+$120$ Hz and request four water steps per contact interval.
+In the [eight-slab basin](https://github.com/Protonk/a-pulso/blob/main/waterworks/CONTEST.md)
+compare keeping the velocity in each slab with refitting two
+cosines from the half averages after every accepted step.
+Both runs spill first at face $460$ on the near wall. By
+$1.50$ seconds one has lost $0.250$ litres and the refit
+$1.364$. The first face alone hides the difference.
+
+**The same water.** Stop the ordinary run at tick $72$
+($0.60$ seconds) before either contact. Detach both. Keep
+the five fields, loss so far, clock and next sweep direction.
+[Excursion](https://github.com/Protonk/a-pulso/blob/main/waterworks/excursion.ml)
+tests for depth strictly above the crest after each accepted
+pair of sweeps, before discharge. Five more ticks of silence
+leave the answer through $1.50$ seconds unknown. On the sixth,
+three faces on the right send $0.807149$ mL over the ordinary
+$1.46$ m rim. Raise it to $1.62$ m. From the same saved water
+we collect $29.234$ mL by the deadline at $120$ Hz, $0.474$
+at $240$ Hz and zero at $480$ Hz.
+
+**Where did it come from?** In [Contrast](https://github.com/Protonk/a-pulso/blob/main/waterworks/contrast.ml)
+mark the water at tick $72$ with a $1$ mg disk of radius $1$
+cm centred in upper cell $(191,65)$. The first three sends
+at the ordinary rim carry $0.235$ micrograms. Move the disk to
+$(182,86)$ near the end of the first stroke and they carry
+none. We spread dye uniformly within each half-cell and move
+it with the water, including the exchange that restores equal
+depths. We lose the path within the cell.
+
+Can a drop cause a spill without going over? Start from rest
+with the rim closed. Put $1$ mg/L in the upper half of the
+far-wall cell $(85,0)$. A sensor there lowers the whole rim to
+$1$ m for the next test if the concentration is positive.
+Lane $90$ on that wall sends $30.760$ mL with none of the trigger dye.
+Withhold the drop and the rim stays closed. Withhold it but
+replay the recorded openings and the same water leaves.
 
 ## 3. Methodology and replication
 
-**Methodology.** TBD
+**What to check.** For §1 choose a claim and try weakening one
+hypothesis. Locate the statement that uses it. For §2 predict
+a reading, then change one input while keeping the others fixed.
+State the clock, the observation and which contacts will respond.
+The same recorded pushes can require different work in different
+water. A failed prediction can locate an assumption even when
+the calculation is exact.
 
-**Reproduce the proof.** The repository contains the Lean library,
+### 3.1. Check the proof and rebuild the paper
+
+The repository contains the Lean library,
 a client that prints the formal statements in the order of the
 argument, Freeboard and this manuscript. With Git and
 Elan installed, start in a directory where you want a fresh copy.
@@ -22334,7 +22215,6 @@ Elan installed, start in a directory where you want a fresh copy.
 ~~~
 git clone https://github.com/Protonk/a-pulso.git
 cd a-pulso
-lake update
 lake build
 lake build Toromi.LifetimeLatticeBound
 lake env lean -DwarningAsError=true paper/Check.lean
@@ -22356,33 +22236,63 @@ line in a local copy. A successful build checks the formal statements.
 Comparing their hypotheses and conclusions with the printed claim
 is a separate part of verification.
 
-**Freeboard.** From the repository root serve the local pool with
-
-~~~
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site
-~~~
-
-Open `http://127.0.0.1:8000/freeboard/?toys` in a browser with
-WebGL 2. The first command below checks the browser formulas
-against the library. With Node 24, the others repeat the
-stroke, hoop, worn tile, taps, current, probe and outlet measurements.
-
-~~~
-lake env lean --run examples/EmitWater.lean
-node examples/freeboard/check.mjs
-node examples/freeboard/hoop.mjs
-node examples/freeboard/scuff.mjs
-node examples/freeboard/decision.mjs
-node examples/freeboard/arrival.mjs
-node examples/freeboard/crossing.mjs
-node examples/freeboard/wall.mjs
-node examples/freeboard/signed-work.mjs
-node examples/freeboard/outlet.mjs
-~~~
-
 **Rebuild the paper.** Run `python3 paper/build.py` with Pandoc,
 XeLaTeX and Poppler installed. The font and package requirements
 are in `paper/README.md`.
+
+### 3.2. Run the water experiments
+
+**Freeboard.** The first command checks the browser formulas
+against the library. The second serves the pool locally.
+Leave it running and use another terminal for the trials.
+Open `http://127.0.0.1:8000/freeboard/` in a WebGL 2 browser.
+Try §2.17. To compare a tip with the ridge and a speck, run
+`node examples/freeboard/traces.mjs` with Node 24.
+
+~~~
+lake env lean --run examples/EmitWater.lean
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+~~~
+
+**Waterworks.** From the same checkout, run the headless trials
+of §2.18. The first command uses Node 24. Its assertions give
+the spill differences at each observation. The
+others use OCaml 5, Dune 3 and Deno 2 on a little-endian
+64-bit Unix host. Start in the repository root.
+
+~~~
+node --test waterworks/impulse_test.js
+(cd waterworks && dune exec ./excursion.exe)
+(cd waterworks && dune exec ./contrast.exe)
+(cd waterworks && dune runtest)
+~~~
+
+For the two eight-layer runs, follow the [basin comparison](https://github.com/Protonk/a-pulso/blob/main/waterworks/CONTEST.md)
+with four water steps per contact, once with `--refit` and once
+without it.
+
+**The earlier experiments.** To repeat the measurements in
+§§2.1–16 with their original controls, use the
+[lab edition](https://github.com/Protonk/a-pulso/tree/30e34edad0f247e38972788f395aca36faa3fea9).
+From a full clone, open that revision in a separate directory.
+Use Node 24 there.
+
+~~~
+git worktree add --detach ../a-pulso-lab 30e34ed
+cd ../a-pulso-lab
+for trial in check hoop scuff decision arrival crossing \
+             traces wall signed-work outlet
+do
+  node "examples/freeboard/$trial.mjs" || break
+done
+~~~
+
+To use the old players, serve this directory's `site` as above
+after stopping the first server. On the same local host open
+`/freeboard/?toys` for the console, `/freeboard/?strip` for
+the sealed wave or `/waterworks/` for the interactive film.
+The [prediction exercises](https://github.com/Protonk/a-pulso/tree/main/paper/onboarding)
+can also be read without a running experiment.
 
 ## 4. Sources
 
@@ -22418,7 +22328,9 @@ For §§2.11–16 see the [open wall](https://github.com/Protonk/a-pulso/blob/87
 the [signed comparison](https://github.com/Protonk/a-pulso/blob/87a0ecf281f947fd59f9a960d97a672c917797bf/examples/freeboard/signed-work.md)
 and the [corner trial](https://github.com/Protonk/a-pulso/blob/0fa4ad38bbbde8fbf81b3a4108b34f251178b7ce/examples/freeboard/outlet.md).
 Opus 5.6 suggested the first-opening test and the frequency
-comparison for signed work.
+comparison for signed work. For §§2.17–18 see the
+[tracers](https://github.com/Protonk/a-pulso/blob/main/site/freeboard/traces.js)
+and [Waterworks experiments](https://github.com/Protonk/a-pulso/tree/main/waterworks).
 
 **Epigraph.** Bill Watterson, [*Calvin and Hobbes*, October 7, 1986](https://www.gocomics.com/calvinandhobbes/1986/10/07).
 

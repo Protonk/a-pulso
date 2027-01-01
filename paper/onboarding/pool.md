@@ -1,8 +1,9 @@
 # At the pool
 
 For a first pass, use the prediction stops in the [workshop](README.md).
-Readings can come from a partner at the console. Keep the red bead
-sample from the second experiment for the third.
+For today's Freeboard and Waterworks start at §§2.17–18. For the
+original controls in §§2.1–16 use the [lab edition](../README.md#older-calculations).
+Keep the red bead sample from the second experiment for the third.
 
 ## §2.1
 
@@ -75,7 +76,7 @@ zero. What would you change in a control run?
 “The sum is different from zero, so one of these two tiles must
 be worn.” Which measurement tests that inference? Could you use
 the two sums from the moving pool to recover a starting profile
-by the calculation at the end of the page?
+by the calculation at the end of §2.4?
 
 ## §2.5
 
@@ -97,14 +98,14 @@ what they will see at tick five just from the unsigned records?
 At a distance of twelve columns the first nonzero signal arrives
 on tick twelve. If the solver took twice as many ticks each second,
 which would you expect to stay the same, the tick number or the
-elapsed time? Give a reason before you open the table.
+elapsed time? Give a reason before you see the readings.
 
 [Read §2.6](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-current-one-cell-away)
 
 ### Two arrival times
 
 A partner reports that the signal travelled eight times faster at
-960 ticks per second. Which other column of the table would you
+960 ticks per second. Which other reading would you
 check? Does a zero transverse velocity certify a resting cell?
 
 ## §2.7
@@ -145,7 +146,7 @@ still carry if we removed the speck and skipped drawing a frame?
 
 ## §2.9
 
-Before pressing either button, predict the signs of the changes
+Before trying either push, predict the signs of the changes
 in surface speed and energy for **+10** and **−10**. Start each
 trial at the same date. Which current would you need to know?
 
@@ -264,3 +265,34 @@ In one direction let $A=0.20$, $B=0.50$ and $p=0.01$ in
 m²/s. How much momentum does each half keep? A reader sees
 the upper reading alone and reports that no momentum left.
 What would you show them?
+
+## §2.17
+
+Follow one tip of a white stroke during a collision. If the ridge
+moves towards the wall, which way must the tip go? Choose a pair
+of measurements that could disprove the claim that it stayed on
+the ridge.
+
+[Read §2.17](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-freeboard-limits)
+
+### One packet
+
+In one tick a face sends $1$ mL and then $3$ mL over the rim.
+Their velocities along the wall are $-3$ and $+1$ m/s.
+What volume and sideways velocity survive in the packet?
+Could a different pair of velocities leave the same record?
+
+## §2.18
+
+Omit the hand push at tick $84$ and repeat the later recorded
+pushes. Predict the sign of the change in total spill at ticks
+$90$ and $180$. Which contact on tick $84$ must we keep?
+
+[Read §2.18](https://protonk.github.io/a-pulso/paper/A-PULSO.pdf#nameddest=ap-waterworks-limits)
+
+### An empty bottle
+
+Lane $90$ sends water with no trigger dye. A reader concludes
+that the spill would have happened anyway. Run the trial twice
+without the dose. What must the gate do in each trial to tell
+whether the dose caused the opening?

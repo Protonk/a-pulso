@@ -54,9 +54,9 @@ guide and exercises.
 ## Review an edit
 
 The unit of review is a passage between consecutive numbered headings.
-The 612 addresses include 43 headings that only group other passages.
+The 616 addresses include 42 headings that only group other passages.
 Every passage with text has at least one printed entry. This includes
-all 543 proof steps and 16 Freeboard experiments.
+all 543 proof steps and 18 Freeboard and Waterworks readings.
 
 * A [cell](cells/) gives a decision ID, passage ID, heading, distinction
   and literal fragment. The fragment must occur once within the body
