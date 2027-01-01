@@ -56,7 +56,8 @@ private theorem force_limit (h : Run u g s T) :
   · simpa only [add_neg_cancel, zero_mul, zero_add] using LineWork.allowance_integrable h (-2)
   · exact ae_of_all _ fun _ _ => force_sum _ _
 
-private theorem heat_limit (h : Run u g s T) :
+/-- Exhaust the rows after integrating the squared slope. -/
+theorem heat_limit (h : Run u g s T) :
     Tendsto (fun F : Finset Lattice =>
       ∫ q in s..T, ∑ p ∈ F, profile 1 (u q).val p ^ 2) atTop
       (𝓝 (∫ q in s..T, Brocot.slopeSize (u q))) := by

@@ -15,8 +15,12 @@ variable {u g : ℝ → State} {s T r : ℝ}
 /-- The charge on a row is continuous before the two strict
 earlier tests are imposed. Those tests describe an open set
 relative to the attained dates. -/
-theorem matched_measurable (run : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
-    AEStronglyMeasurable (fun q => matched u g r q p) (volume.restrict (Ioc r T)) := by
+theorem tested_rate_measurable (run : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice)
+    (f : ℝ × ℝ → ℝ) (cf : Continuous f) :
+    AEStronglyMeasurable (fun q =>
+      if 0 < gain u r q p ∧ 0 < ‖(u q).val p‖^2 - ‖(u r).val p‖^2 then
+        f (LineWork.work (u q) p, rowRate u g q p)
+      else 0) (volume.restrict (Ioc r T)) := by
   rw [← restrict_Ioo_eq_restrict_Ioc]
   apply AEMeasurable.aestronglyMeasurable
   apply aemeasurable_restrict_of_measurable_subtype measurableSet_Ioo
@@ -51,14 +55,18 @@ theorem matched_measurable (run : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice
     (isOpen_lt continuous_const earlier).inter
       (isOpen_lt continuous_const ((row.norm.pow 2).sub continuous_const))
   exact Measurable.ite tests.measurableSet
-    (((work.neg.min rate.neg).max continuous_const).measurable) measurable_const
+    (cf.comp (work.prodMk rate)).measurable measurable_const
+
+theorem matched_measurable (run : Run u g s T) (hr : r ∈ Ico s T) (p : Lattice) :
+    AEStronglyMeasurable (fun q => matched u g r q p) (volume.restrict (Ioc r T)) :=
+  tested_rate_measurable run hr p (fun z => max (min (-z.1) (-z.2)) 0) (by fun_prop)
 
 /-- The arbitrary endpoint value of u has no effect on measurability. -/
 theorem matchedRate_measurable (run : Run u g s T) (hr : r ∈ Ico s T) :
     AEStronglyMeasurable (matchedRate u g r) (volume.restrict (Ioc r T)) :=
   AEStronglyMeasurable.tsum (f := fun p q => matched u g r q p) (matched_measurable run hr)
 
-private theorem sq_integrable_of_bound {f G : ℝ → ℝ} (le : r ≤ T)
+theorem sq_integrable_of_bound {f G : ℝ → ℝ} (le : r ≤ T)
     (meas : AEStronglyMeasurable f (volume.restrict (Ioc r T)))
     (nn : ∀ q, 0 ≤ f q) (cont : ContinuousOn G (Icc r T))
     (bound : ∀ q ∈ Ioo r T, f q ≤ G q) :
