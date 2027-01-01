@@ -92,6 +92,9 @@ and shrink on another. [Trace their transfers](transporters.md) back
 to earlier receipts by all three participants, including the transporter.
 We can [repeat the test on all nine branches](thirteen.md) and retire
 every named input before taking the next sample.
+The same rows can [pay for their entire later net export](relative-rates.md)
+with earlier receipts, even when the two sides divide the rows into
+different groups.
 With the upper bound we can also ask for
 [quantitative durations and counts](receipts.md) on the list in (155).
 

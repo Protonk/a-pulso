@@ -70,8 +70,9 @@ The absolute work of *any* $k$ terms already fits inside the error
 charged against each rate. We can choose the list after seeing the
 orders. Thus even though the selected orders witness the signs, most
 of the work in the required direction must be available elsewhere.
-There is no corresponding smallness claim here for an observation
-made at a different date on an earlier branch.
+At an earlier positive signed receipt the denominator can instead
+be the work at that row and date. See [how fast a row must grow
+and which receipts can be added](relative-rates.md).
 
 ## What stays fixed
 
