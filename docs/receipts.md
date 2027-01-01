@@ -19,11 +19,12 @@ All four rates have magnitude at least $c\rho^2$. Constants are
 positive and independent of $t$. Count both conjugate keys.
 
 The idea of tracking a quarter of each climb comes from the note
-*Did they receive together?* Lean checks the frequency estimates in
-the first section, the common interval argument with its quantitative
-inputs and the separate [zero-gap conclusion](../APulso/CutGap.lean).
-The passage from the tail bound to pointwise rates, the choice of
-rows and the uniform duration estimate are by hand.
+*Did they receive together?* Lean checks the bounds (5) and (6)
+by the route below, the common interval argument with
+its quantitative inputs and the [zero-gap conclusion](../APulso/CutGap.lean).
+The annulus selection and the estimate for changes in the rates
+are still by hand. [Giving together](tally.md) has a separate
+test in Lean that works on every miss, with no upper bound on $\rho Y$.
 
 ## A short look back
 
@@ -72,26 +73,37 @@ Both hold for $0<R<1$ too, by zero mean.
 
 On a closed prefix ending at $b<T$ let $A_b$ be the supremum of
 $k^2x_p$ for nonzero keys and all dates on the prefix. Continuity
-in $H^3$ makes it finite. For $0<\varepsilon<1/2$ split the
-convolution for $B_p$ according to the smaller input frequency.
+in $H^3$ makes it finite. For any $\varepsilon>0$ split the
+[convolution for $B_p$](../APulso/CutRowConvolution.lean) according
+to the shorter input. The longer one has length at least $k/2$.
 
-* If that frequency is at most $\varepsilon k$, the other amplitude
+* If the shorter length is at most $\varepsilon k$, the other amplitude
   is at most $4A_b/k^2$. The smaller keys cost $O(\varepsilon k)$
   in the sum of amplitudes.
 * For two larger keys, Cauchy–Schwarz and the two squared tails
   cost $O(1/(\varepsilon k))$.
 
 The divergence costs $k$ and projection has norm at most one.
-Thus $|B_p|\lesssim\varepsilon A_b+1/\varepsilon$. In the row
-equation the heat kernel has integral at most $1/k^2$. Multiply
-by $k^2$ and take the supremum. The initial data and bounded force
-give a fixed $C_0$, so $A_b\le C_0+C\varepsilon A_b+C/\varepsilon$.
-Fix $\varepsilon$ to absorb the middle term. The bound is independent
-of $b$. Using $g$ continuous in $H^5$ through $T$ now gives
+Thus $|B_p|\le 8C\varepsilon A_b+C/\varepsilon$. Fix $\varepsilon$
+to make this at most $A_b/2+H$. Let $G$ bound the force amplitudes
+and $S$ bound the initial $k^2x_p$. At any level of $k^2x_p$ above
+$A_b/2+H+G$ the heat term makes the energy derivative negative.
+[Comparison with a constant](../APulso/CutRowBound.lean) gives
+$A_b\le\max(S,A_b/2+H+G)$, hence $A_b\le\max(S,2(H+G))$.
+The bound is independent of $b$. With $g$ continuous in $H^5$
+through $T$, [the row equation](../APulso/CutRowRates.lean) now gives
 $$
  x_p\lesssim k^{-2},\quad |B_p|+|u'_p|\lesssim1,\quad
  |w_p|+|e'_p|\lesssim k^{-2},\quad |f_p|\lesssim k^{-7}.
 $$
+
+One consequence already holds at the original observation date.
+[In Lean](../APulso/CutMatchedBounds.lean), the same list still
+earns at least half the threshold in (155) after deleting any
+set of at most $\delta\rho^{-3}$ keys for a fixed $\delta>0$. The keys
+below $\eta/\rho$ cost at most $26C\eta/\rho$ together. Above that
+cutoff each deletion costs at most $C\rho^2/\eta^2$. Choose $\eta$
+first and then $\delta$.
 
 ## Keep the names
 

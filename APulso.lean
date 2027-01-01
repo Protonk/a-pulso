@@ -62,7 +62,9 @@ import APulso.CutBalance
 import APulso.CutBand
 import APulso.CutChain
 import APulso.CutClock
+import APulso.CutCoincidence
 import APulso.CutCount
+import APulso.CutDiagonal
 import APulso.CutFlow
 import APulso.CutGain
 import APulso.CutGap
@@ -76,7 +78,11 @@ import APulso.CutLoss
 import APulso.CutLowEnergy
 import APulso.CutLower
 import APulso.CutMatched
+import APulso.CutMatchedBounds
+import APulso.CutMatchedMeasure
+import APulso.CutMatchedSquare
 import APulso.CutMiddle
+import APulso.CutOutMatched
 import APulso.CutOverlap
 import APulso.CutOverlapRate
 import APulso.CutPeak
@@ -97,6 +103,9 @@ import APulso.CutRepeat
 import APulso.CutReturn
 import APulso.CutRight
 import APulso.CutRightWitness
+import APulso.CutRowBound
+import APulso.CutRowConvolution
+import APulso.CutRowRates
 import APulso.CutScoreCompare
 import APulso.CutScoreRate
 import APulso.CutSelectedEnergy
@@ -105,8 +114,10 @@ import APulso.CutSelection
 import APulso.CutShort
 import APulso.CutSlope
 import APulso.CutSplit
+import APulso.CutSquareTest
 import APulso.CutTailClock
 import APulso.CutTailEnergy
+import APulso.CutTally
 import APulso.CutTest
 import APulso.CutThird
 import APulso.CutThree
