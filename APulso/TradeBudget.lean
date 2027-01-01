@@ -70,28 +70,31 @@ theorem named_net (run : Run u g s T)
 
 end Trade
 
-/-- Choose both closed intervals first. Their trades use the same
+/-- Choose a nonempty part of the reflected company and both closed
+intervals. Their trades use the same
 reflection classes with opposite orientations. Each budget applies
 to every nonempty list chosen after the dates. -/
 theorem CompanyReading.trade_budget {r a t b L δ M A : ℝ} {C E : Lattice → ℝ}
     {z : ℝ × ℝ} {S : Finset Lattice}
     (read : CompanyReading u g r a t b L δ M E (fun i x => historyCost C A k (u x) i) l z S)
     (run : Run u g s T) (sa : s ≤ a) (bt : b ≤ T) (allow : Allowance C)
-    (factor : 1 ≤ A) (lp : 0 < l) (kp : 0 < k) (ne : S.Nonempty) :
+    (factor : 1 ≤ A) (lp : 0 < l) (kp : 0 < k) (ne : F.Nonempty)
+    (sub : F ⊆ withReflections S) :
     ∃ e f e' f', z.1 ∈ Ioo e f ∧ z.2 ∈ Ioo e' f' ∧
       Ioo e f ⊆ Ioo a t ∧ Ioo e' f' ⊆ Ioo t b ∧
       ∀ {x y x' y' : ℝ}, x < y → x' < y' → Icc x y ⊆ Ioo e f → Icc x' y' ⊆ Ioo e' f' →
-      ∃ I : Trade u s T (withReflections S) 1, ∃ J : Trade u s T (withReflections S) (-1),
+      ∃ I : Trade u s T F 1, ∃ J : Trade u s T F (-1),
         I.a = x ∧ I.b = y ∧ J.a = x' ∧ J.b = y' ∧
-        (∀ q ∈ Icc I.a I.b, ShareBound (u q) (withReflections S) 1 l k
-          (∑ i ∈ withReflections S, receiving u g r q i)) ∧
-        (∀ q ∈ Icc J.a J.b, ShareBound (u q) (withReflections S) (-1) l k
-          (∑ i ∈ withReflections S, matched u g r q i)) ∧
+        (∀ q ∈ Icc I.a I.b, ShareBound (u q) F 1 l k
+          (∑ i ∈ F, receiving u g r q i)) ∧
+        (∀ q ∈ Icc J.a J.b, ShareBound (u q) F (-1) l k
+          (∑ i ∈ F, matched u g r q i)) ∧
+        (∀ q ∈ Icc I.a I.b, ∀ i ∈ F, historyCost C A k (u q) i < l * LineWork.work (u q) i) ∧
         ∀ H : Finset Lattice, H.Nonempty →
           let cap := l*√((2 * ((H.image fun p => ({p,-p} : Finset Lattice)).card : ℝ))/k)
           (∑ p ∈ withReflections H, I.paid p) < cap ∧
           (∑ p ∈ withReflections H, J.paid p) < cap := by
-  obtain ⟨e,f,e',f',hx,hy,left,right,pair⟩ := read.shares allow factor lp kp
+  obtain ⟨e,f,e',f',hx,hy,left,right,pair⟩ := read.shared
   refine ⟨e,f,e',f',hx,hy,left,right,?_⟩
   intro x y x' y' xy xy' before after
   have sx := sa.trans (left (before (left_mem_Icc.mpr xy.le))).1.le
@@ -101,14 +104,25 @@ theorem CompanyReading.trade_budget {r a t b L δ M A : ℝ} {C E : Lattice → 
     |>.trans (right (after (left_mem_Icc.mpr xy'.le))).1.le
   have yt' := (right (after (right_mem_Icc.mpr xy'.le))).2.trans_le bt
   have both (p) (hp : p ∈ Ioo e f) (q) (hq : q ∈ Ioo e' f') :=
-    pair p hp q hq _ (withReflections_nonempty ne) (Finset.Subset.refl _)
+    share_pair allow factor lp kp (fun i hi =>
+      let h := pair i hi p hp q hq
+      ⟨h.1,h.2.1⟩) ne sub
   have early (p) (hp : p ∈ Icc x y) := (both p (before hp) _ hy).1
   have late (q) (hq : q ∈ Icc x' y') := (both _ hx q (after hq)).2
-  let I : Trade u s T (withReflections S) 1 :=
+  let I : Trade u s T F 1 :=
     ⟨x,y,sx,xy,yt,trade_pos run sx xy yt (fun p hp => (early p hp).cut_pos)⟩
-  let J : Trade u s T (withReflections S) (-1) :=
+  let J : Trade u s T F (-1) :=
     ⟨x',y',sx',xy',yt',trade_pos run sx' xy' yt' (fun q hq => (late q hq).cut_pos)⟩
-  refine ⟨I,J,rfl,rfl,rfl,rfl,early,late,?_⟩
+  refine ⟨I,J,rfl,rfl,rfl,rfl,early,late,?_,?_⟩
+  · intro q hq i hi
+    have guard : historyCost C A k (u q) i < l * receiving u g r q i := by
+      rcases mem_withReflections.mp (sub hi) with h|h
+      · exact (pair i h q (before hq) _ hy).1
+      simpa only [historyCost_neg allow,receiving_neg] using (pair (-i) h q (before hq) _ hy).1
+    have pos := pos_of_mul_pos_right ((historyCost_nn allow factor k (u q) i).trans_lt guard) lp.le
+    have le := receiving_le_import pos
+    rw [one_mul] at le
+    exact guard.trans_le (mul_le_mul_of_nonneg_left le lp.le)
   intro H nonempty
   exact ⟨I.named_paid run early nonempty,J.named_paid run late nonempty⟩
 

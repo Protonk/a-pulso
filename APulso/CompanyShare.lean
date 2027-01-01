@@ -145,7 +145,7 @@ private theorem share_of_guards {N : Lattice → ℝ} (allow : Allowance C) (fac
   exact sum_lt_sum_of_nonempty ne fun i hi =>
     history_list_share allow factor kp mp (guard i hi) (size i hi)
 
-private theorem share_pair {x y : ℝ} (allow : Allowance C) (factor : 1 ≤ A)
+theorem share_pair {x y : ℝ} (allow : Allowance C) (factor : 1 ≤ A)
     (lp : 0 < l) (kp : 0 < k)
     (guards : ∀ i ∈ S, historyCost C A k (u x) i < l * receiving u g r x i ∧
       historyCost C A k (u y) i < l * matched u g r y i)
