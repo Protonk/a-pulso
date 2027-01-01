@@ -100,6 +100,9 @@ earlier interiors. The two unused ends together retain more than
 $0.99 e_D(b)+m T_a(D,P)$. This compares amounts of work. Assignments
 for overlapping lists or different delivery intervals can reuse history.
 
+Reverse the order of choice. Can we [write down one earlier date](passage.md)
+and let the reader circle the suppliers **after** seeing it?
+
 ## Why the equation matters
 
 Try a ledger starting with empty $F$ and $L=\{p,q\}$. Before delivery
@@ -200,6 +203,7 @@ open APulso.CutFlow
 #check Trade.FixedSupply
 #check Trade.FixedSupply.paid
 #check Trade.FixedSupply.cover
+#check Trade.FixedSupply.deadline
 #check Trade.FixedSupply.remainder
 #check Trade.FixedSupply.limit
 #check Trade.joint

@@ -95,6 +95,10 @@ every named input before taking the next sample.
 The same rows can [pay for their entire later net export](relative-rates.md)
 with earlier receipts, even when the two sides divide the rows into
 different groups.
+[Who paid the suppliers?](fixed-suppliers.md) We can even
+[mark an earlier date](passage.md) before choosing which of those
+suppliers to inspect.
+
 With the upper bound we can also ask for
 [quantitative durations and counts](receipts.md) on the list in (155).
 
