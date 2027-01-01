@@ -56,7 +56,8 @@ $$
 
 So we get a little guaranteed time. We get no upper bound from this
 argument. A reader seeing a quiet frame has no licence to call it
-the last one.
+the last one. The setting also tells a reader how to
+[recover the action from kick replies](mark-the-reader.md#give-the-reader-a-size).
 
 ## Two watches on one motion
 

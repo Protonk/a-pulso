@@ -167,6 +167,10 @@ A new search can change the list, the sample and the window.
 [The sample's net receipt can be small](fixed-suppliers.md#how-much-can-they-deliver).
 What would you like to be able to carry from one search to the next?
 
+If you want the next reader to have another turn, [can you still
+take exact change?](last-reader.md) What if the reader has to
+[stop after finitely many questions?](mark-the-reader.md)
+
 ## Check the statements
 
 After `lake build` the following Lean client checks the three
