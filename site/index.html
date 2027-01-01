@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A pulso · What if we turned the force off?</title>
-  <meta name="description" content="What happens to a forced Navier–Stokes flow when the force stops? A paper, a Lean library and a pool to play in.">
+  <meta name="description" content="What if we turned the force off? Play in Freeboard, repeat a Waterworks experiment or follow the proof of a continuation test for Navier–Stokes flow.">
   <meta property="og:title" content="A pulso">
   <meta property="og:description" content="What if we turned the force off?">
   <meta property="og:image" content="https://protonk.github.io/a-pulso/freeboard.png">
@@ -36,37 +36,39 @@
     <section id="freeboard">
       <h2>0. Freeboard</h2>
       <p>Can two strokes spill water when either alone leaves the deck dry? In this <a href="https://github.com/Protonk/a-pulso/tree/main/examples/freeboard">pool</a>, the second stroke can meet the returning wave.</p>
-      <p>In <a href="https://github.com/Protonk/a-pulso/tree/main/waterworks">Waterworks</a>, replay the same water without a browser. Remove a push, raise the rim or follow a drop of dye. Does the first spill tell you which water went over?</p>
+      <p>In <a href="https://github.com/Protonk/a-pulso/tree/main/waterworks">Waterworks</a>, replay a recorded Freeboard run without a browser. Remove one push and keep the later pushes. Can you spill less water at first and more a moment later?</p>
     </section>
 
     <section id="paper">
       <h2>1. The paper</h2>
       <p>A pulso studies the forced three-dimensional Navier–Stokes equation in a periodic box. Does the motion reach a chosen time? If so, what happens when we turn the force off there?</p>
-      <p>The velocity at that instant starts a new, unforced motion. <a href="https://protonk.github.io/toromi/">Toromi</a> assigns it a number <i>G</i> between zero and one. It is positive exactly when the unforced strong solution lasts forever.</p>
-      <p>How much history would we need to answer the question again if we changed one earlier push?</p>
+      <p>For a flow known at every earlier time, we prove <a href="paper/A-PULSO.pdf#nameddest=ap-matched-threshold">an exact test for reaching the chosen time</a>. It tracks how fast Fourier modes give up energy together. Whether every flow passes remains open.</p>
+      <p>If the flow arrives, its velocity starts a new, unforced motion. <a href="https://protonk.github.io/toromi/">Toromi</a> assigns that velocity a number <i>G</i> between zero and one. It is positive exactly when the unforced strong solution lasts forever.</p>
       <p>Read the <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">current abstract</a> or <a href="https://github.com/Protonk/a-pulso/blob/main/paper/BRASS-RING.md">BRASS-RING.md</a>, the abstract we want to earn.</p>
       <p><a href="ace/">Deal the fourteenth card</a> from §1.42. What can change when one card gets to play a different role?</p>
       <p class="citation"><cite>A pulso: What if we turned the force off?</cite><br>By <a href="mailto:adam@adampunk.com">Adam</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf">PDF</a> &ensp;·&ensp; <a href="paper/A-PULSO.pdf#nameddest=subject-index">Subject index</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/A-PULSO.md">Manuscript</a></p>
     </section>
 
-    <section id="library">
-      <h2>2. The library</h2>
-      <p>Freeboard uses a short <a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water/README.md">unforced motion</a> to advance the currents in two layers of water. For the profile it uses, knowing the mean current <i>m</i> and the signed surface velocity determines the contrast between layers.</p>
-      <pre><code>import Water
+    <section id="reuse">
+      <h2 id="library">2. Reuse</h2>
+      <p>At the red bead on the hoop in <a href="paper/A-PULSO.pdf#nameddest=ap-starts-hoop">§2.2</a>, both halves of the water column move forward on average. Which way does the surface go?</p>
+      <p>Try Freeboard’s calculation in the browser console on this page. The readings are in metres per second.</p>
+      <pre><code>const { surfaceVelocity } =
+  await import('./motion.js');
 
-open Real Water
-
-example (m s r : ℝ) :
-    surfaceVelocity π (√2) m s =
-    surfaceVelocity π (√2) m r ↔ s = r :=
-  surface_detects m s r</code></pre>
-      <p class="links"><a href="https://github.com/Protonk/a-pulso/blob/main/examples/Water.lean">Surface calculation</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/Check.lean">Statements in paper order</a> &ensp;·&ensp; <a href="https://github.com/Protonk/a-pulso/blob/main/paper/README.md">Proof guide</a></p>
+const upper = 0.036, lower = 0.424;
+surfaceVelocity(
+  (upper + lower) / 2,
+  (upper - lower) / 2
+);</code></pre>
+      <p>In the profile Freeboard fits to those readings, the surface runs <em>backward</em> at about 0.28 m/s.</p>
+      <p><a href="https://github.com/Protonk/a-pulso/tree/main/examples">Use A pulso in your own work</a></p>
     </section>
   </article>
 </main>
 <footer>
   <a href="https://github.com/Protonk/a-pulso">A pulso on GitHub</a>
-  <a href="https://github.com/Protonk/a-pulso/tree/main/APulso">Lean library</a>
+  <a href="https://github.com/Protonk/a-pulso/tree/main/paper">Proof guide</a>
   <a href="paper/A-PULSO.pdf">Paper</a>
   <a href="freeboard/">Freeboard</a>
 </footer>
