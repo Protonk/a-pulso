@@ -590,12 +590,14 @@ import APulso.TradeCharge
 import APulso.TradeCompany
 import APulso.TradeCount
 import APulso.TradeDates
+import APulso.TradeDeadline
 import APulso.TradeDivide
 import APulso.TradeFixed
 import APulso.TradeFunding
 import APulso.TradeGap
 import APulso.TradeGross
 import APulso.TradeHeat
+import APulso.TradeLevel
 import APulso.TradeLimit
 import APulso.TradeMatch
 import APulso.TradeMiss
