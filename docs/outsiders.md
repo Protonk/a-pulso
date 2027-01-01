@@ -17,6 +17,12 @@ every interior amount has a receipt date strictly before its delivery
 date.** Both dates increase with the amount. The same choices work for
 every subdivision.
 
+We can also [hold one list fixed](fixed-suppliers.md), cancel all
+trades between its members and exclude retired keys as sources.
+On a possibly narrower window the signed import from everyone else
+covers the entire delivery interval before it starts. The exchange
+rate can be specified before choosing the sample.
+
 ## The sample
 
 [Choose a cutoff](../APulso/TradeCompany.lean) $b_0<T$, any finite
@@ -45,9 +51,9 @@ overlap. We cannot add their payments or their populations.
 
 The dates can differ between suppliers. We can repeat the search
 after the last window, adding all the names to $H$. The new company
-and its chosen suppliers avoid the retired classes. An earlier
-source can be retired, and the transporting key in a transaction
-can belong to $F$.
+and its chosen suppliers avoid the retired classes. In this individual
+test an earlier source can be retired. The transporting key can belong
+to $F$ in either test.
 
 ## Who comes back?
 
