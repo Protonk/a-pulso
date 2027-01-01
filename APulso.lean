@@ -42,6 +42,7 @@ import APulso.CircleWeights
 import APulso.ClockGap
 import APulso.Certificates
 import APulso.Coarse
+import APulso.CoastCutoff
 import APulso.CoastLifetime
 import APulso.CoastSchedule
 import APulso.CommonKick
@@ -64,8 +65,10 @@ import APulso.CutClock
 import APulso.CutCount
 import APulso.CutFlow
 import APulso.CutGain
+import APulso.CutGap
 import APulso.CutHalf
 import APulso.CutJoin
+import APulso.CutLarge
 import APulso.CutLate
 import APulso.CutLeak
 import APulso.CutLimit
@@ -130,7 +133,10 @@ import APulso.EraseFourierPair
 import APulso.EraseReturn
 import APulso.ExactDates
 import APulso.ExactScale
+import APulso.ExteriorLoss
 import APulso.ExtraReading
+import APulso.FaceLoss
+import APulso.FaceSlope
 import APulso.FeedbackReplay
 import APulso.FiniteKicks
 import APulso.FixedClocks
@@ -150,6 +156,7 @@ import APulso.HelpDates
 import APulso.Immediate
 import APulso.IndependentOrders
 import APulso.InfiniteMoment
+import APulso.InteriorMean
 import APulso.KickFamily
 import APulso.KickRank
 import APulso.KickWindow
@@ -226,6 +233,10 @@ import APulso.OverlapLimit
 import APulso.PairDuhamel
 import APulso.PairPlacement
 import APulso.ParallelRows
+import APulso.PeriodicBreakdown
+import APulso.PeriodicInput
+import APulso.PeriodicSynthesis
+import APulso.PhysicalRun
 import APulso.PlanarFamily
 import APulso.PointSpeed
 import APulso.Pointwise
@@ -236,6 +247,7 @@ import APulso.ProductLimit
 import APulso.ProductRecovery
 import APulso.ProductScale
 import APulso.ProfileShape
+import APulso.ProjectMomentum
 import APulso.ProjectedCoast
 import APulso.ProjectedPrice
 import APulso.QuarterComparison
@@ -377,6 +389,7 @@ import APulso.SignalRecord
 import APulso.SignedOverlap
 import APulso.Signs
 import APulso.SpatialCoast
+import APulso.SpatialSlope
 import APulso.SquareBlock
 import APulso.SquareChange
 import APulso.SquareCharge
@@ -453,7 +466,9 @@ import APulso.TracerPair
 import APulso.UnforcedPair
 import APulso.Uniform
 import APulso.UniformTests
+import APulso.UnitBreakdown
 import APulso.UnitDifference
+import APulso.UnitPeriod
 import APulso.VerticalReplay
 import APulso.RecentWork
 import APulso.WarningCoast

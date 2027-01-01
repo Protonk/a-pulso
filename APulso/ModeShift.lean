@@ -176,6 +176,21 @@ namespace APulso
 open Toromi Toromi.Sobolev Toromi.TorusSeries Set Extract
 open scoped ContDiff
 
+/-- The translation law alone gives spatial decay before summability
+or pointwise Fourier inversion has been established. -/
+theorem rapid_of_translated_read {F : Point → ℂ} {a : Lattice → ℂ}
+    (smooth : ContDiff ℝ ∞ F)
+    (shift : ∀ x k (f : C(↥Extract.cube, ℂ)), (∀ w, f w = F (x + w.val)) →
+      read k f = character k x * a k) :
+    Rapid (Icc 0 1) (fun _ => a) := by
+  have sm : ContDiffOn ℝ ∞ (fun z : ℝ × Point => F z.2) (region 0 1) :=
+    (smooth.comp contDiff_snd).contDiffOn
+  apply Represents.rapid (F := fun z => F z.2) _ zero_lt_one
+  refine ⟨sm, fun t ht x k => shift x k _ ?_⟩
+  intro w
+  rw [sample_val sm.continuousOn (show (t,x) ∈ region 0 1 from ⟨ht,mem_univ _⟩)]
+  rfl
+
 theorem smooth_coefficients {s H : ℝ} {a : ℝ → Lattice → ℂ} (st : s < H)
     (sm : ∀ t ∈ Icc s H, Summable (fun k => ‖a t k‖))
     (phys : ContDiffOn ℝ ∞ (fun z : ℝ × Point => series (a z.1) z.2) (Icc s H ×ˢ univ)) :

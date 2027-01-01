@@ -11,7 +11,8 @@ arrival with a smooth periodic velocity and pressure through both ends of
 the interval. At arrival [Toromi](https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592)
 assigns the velocity a number $G$. It is positive exactly when the
 unforced strong solution lasts forever. We have criteria for these
-two outcomes. Proving them for every admissible input remains open.
+two outcomes. [Test a proposed periodic breakdown](docs/periodic.md)
+against the first one and see what it would force the Fourier modes to do.
 
 [Current abstract](paper/A-PULSO.md) · [BRASS-RING.md](paper/BRASS-RING.md), the abstract we want to earn
 

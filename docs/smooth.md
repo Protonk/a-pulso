@@ -11,7 +11,9 @@ there. Both fields are periodic as required by
 [Fefferman’s statement and its Errata](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf).
 Lean checks the equivalence in the projected equation. The change of
 units and reconstruction for a general force below are by hand.
-Attainment remains to be proved for the given data.
+The [periodic breakdown test](periodic.md) checks the change of units
+and the passage from physical fields to an arc in a special case.
+Attainment is a further question for the given data.
 
 ## What the Lean statements require
 
