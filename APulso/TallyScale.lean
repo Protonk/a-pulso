@@ -20,7 +20,7 @@ def octavePrice (α σ C : ℝ) := min (α^5/8) (α^8/(4*C/σ^2)^3)
 theorem octavePrice_pos (ap : 0 < α) (sp : 0 < σ) (cp : 0 < C) :
     0 < octavePrice α σ C := by unfold octavePrice; positivity
 
-private theorem octave_lower (ap : 0 < α) (sp : 0 < σ) (cp : 0 < C)
+theorem octave_lower (ap : 0 < α) (sp : 0 < σ) (cp : 0 < C)
     (hp : 0 < h) (lp : 0 < L) (np : 0 < N) (zp : 0 < Z) (dp : 0 < D)
     (pay : Paying α (L*Real.sqrt h) h N Z)
     (coarse : D ≤ 2*Z) (fine : σ^2 * D ≤ 4*C*L^2*N^3*h^2) :

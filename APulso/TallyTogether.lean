@@ -19,7 +19,7 @@ private theorem strict_test {P : Prop} [Decidable P] {z : ℝ} :
 
 /-- Each strip requires six strict inequalities in continuous quantities.
 The two sides use opposite signs for the work and the rate of change. -/
-private theorem strips_near (run : Run u g s T) (hr : r ∈ Ico s T) (bt : b < T)
+theorem strips_near (run : Run u g s T) (hr : r ∈ Ico s T) (bt : b < T)
     (hx : x ∈ Ioo r b) (t σ : ℝ) (p : Lattice) :
     (0 < lowerStrip u g r t σ p x → ∀ᶠ q in 𝓝 x, 0 < lowerStrip u g r t σ p q) ∧
     (0 < upperStrip u g r t σ p x → ∀ᶠ q in 𝓝 x, 0 < upperStrip u g r t σ p q) := by
@@ -48,7 +48,7 @@ private theorem strips_near (run : Run u g s T) (hr : r ∈ Ico s T) (bt : b < T
       earned.tendsto.eventually_const_lt paid,e.eventually_const_lt grew,
       w.eventually_lt_const outgoing,v.eventually_lt_const shrinking⟩
 
-private theorem common_interval (S : Finset Lattice) (A : Lattice → ℝ → ℝ)
+theorem common_interval (S : Finset Lattice) (A : Lattice → ℝ → ℝ)
     (hx : x ∈ Ioo a t) (near : ∀ p ∈ S, ∀ᶠ q in 𝓝 x, 0 < A p q) :
     ∃ l h, x ∈ Ioo l h ∧ Ioo l h ⊆ Ioo a t ∧ ∀ p ∈ S, ∀ q ∈ Ioo l h, 0 < A p q := by
   have all : ∀ᶠ q in 𝓝 x, ∀ p ∈ S, 0 < A p q := (eventually_all_finset S).mpr near
@@ -58,7 +58,7 @@ private theorem common_interval (S : Finset Lattice) (A : Lattice → ℝ → �
 
 /-- Each class accounts for at most two members of S.
 The list may omit the reflection of a selected row. -/
-private theorem class_count (S : Finset Lattice) :
+theorem class_count (S : Finset Lattice) :
     S.card ≤ 2 * (S.image fun p => ({p,-p} : Finset Lattice)).card := by
   refine S.card_le_mul_card_image 2 fun c hc => ?_
   obtain ⟨p,_,rfl⟩ := Finset.mem_image.mp hc

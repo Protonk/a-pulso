@@ -14,7 +14,7 @@ noncomputable section
 
 variable {u g : ℝ → State} {s r a₀ t b T L C κ K R σ : ℝ}
 
-private theorem retain (F : Finset Lattice) (q : Lattice → ℝ) (P : Lattice → Prop)
+theorem retain_rows (F : Finset Lattice) (q : Lattice → ℝ) (P : Lattice → Prop)
     (d : ℝ) (cheap : ∀ G ⊆ F, (∀ p ∈ G, ¬ P p) → (∑ p ∈ G, q p) ≤ d) :
     ∃ G ⊆ F, (∀ p ∈ G, P p) ∧ (∑ p ∈ F, q p) ≤ (∑ p ∈ G, q p) + d := by
   classical
@@ -98,7 +98,7 @@ is already small compared with Q. -/
 private theorem late_cutoff (T : ℝ) {M D B η : ℝ} (mo : 1 ≤ M) (dp : 0 < D)
     (bp : 0 < B) (ep : 0 < η) (co : 1 ≤ C) (kp : 0 < κ) :
     ∃ z < T, ∀ t b L : ℝ, z < t → t < b → b < T → 1 ≤ L → κ*(L*√(b-t)) ≤ D →
-    √(b-t) ≤ 1 ∧ ∃ R, M ≤ R ∧ C*L*√L*R*(b-t) ≤ κ/4*(L*√(b-t)) ∧
+    √(b-t) ≤ 1 ∧ ∃ R, M ≤ R ∧ (κ/4/C)^2 = L*(b-t)*R^2 ∧ C*L*√L*R*(b-t) ≤ κ/4*(L*√(b-t)) ∧
       B ≤ R^2 * (η * (κ/4*(L*√(b-t)))) := by
   have mp := zero_lt_one.trans_le mo
   have cp := zero_lt_one.trans_le co
@@ -119,7 +119,10 @@ private theorem late_cutoff (T : ℝ) {M D B η : ℝ} (mo : 1 ≤ M) (dp : 0 < 
     ring
   obtain ⟨short,dim,fee⟩ := (show √(b-t) ≤ 1 ∧ √(b-t) ≤ κ*δ^2/(M^2*D) ∧
       √(b-t) ≤ δ^2*η*(κ/4)/B from by simpa only [d,le_min_iff] using near)
-  refine ⟨short,R,?_,?_,?_⟩
+  have exactCut : (κ/4/C)^2 = L*(b-t)*R^2 := by
+    rw [← sq]
+    linear_combination R^2 * L * sq_sqrt (sub_nonneg.mpr tb.le)
+  refine ⟨short,R,?_,exactCut,?_,?_⟩
   · have cost := (le_div_iff₀ (by positivity : 0 < M^2*D)).mp dim
     rw [← sq] at cost
     apply le_of_sq_le_sq _ rp.le
@@ -139,7 +142,7 @@ private theorem late_cutoff (T : ℝ) {M D B η : ℝ} (mo : 1 ≤ M) (dp : 0 < 
 /-- Choose the upper frequency scale and strip width before the earlier
 date and the forbidden names. The late threshold can depend on both.
 All losses are computed at attained endpoints. -/
-theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
+theorem selected_rows_range (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
     (co : 1 ≤ C) (kp : 0 < κ) :
     ∃ K σ : ℝ, 1 ≤ K ∧ 0 < σ ∧ σ ≤ 1/4 ∧
       ∀ a₀ ∈ Ico r T, ∀ H : Finset Lattice, ∃ z < T, ∀ t b L : ℝ,
@@ -147,6 +150,7 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
       κ*(L*√(b-t)) ≤ score u t b → ∃ F : Finset Lattice, Disjoint F H ∧
       (∀ p ∈ F, ReadyRow u g r a₀ t b T σ p) ∧
       (∀ p ∈ F, length p ^ 2 * (b-t) ≤ K^2) ∧
+      (∀ p ∈ F, (κ/4/C)^2 ≤ L*(b-t)*length p^2) ∧
       κ/8*(L*√(b-t)) < ∑ p ∈ F, loss u t b p := by
   let K := max 1 (2*C/(κ/4))
   have ko : 1 ≤ K := le_max_left ..
@@ -167,7 +171,7 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
   intro t b L zt early tb bt band high
   have rt := ha.1.trans early.le
   have st := hr.1.trans rt
-  obtain ⟨short,R,mr,low,cost⟩ := cutoff t b L zt tb bt band.scale
+  obtain ⟨short,R,mr,exactCut,low,cost⟩ := cutoff t b L zt tb bt band.scale
     (high.trans (full t b st tb bt))
   have one := mo.trans mr
   have dp' := sqrt_pos.mpr (sub_pos.mpr tb)
@@ -179,7 +183,7 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
     change _ < κ*Q
     linarith only [mul_pos kp qp]
   obtain ⟨S,big⟩ := ((attained_losses run st tb bt).eventually_const_lt near).exists
-  obtain ⟨E,_,above,first⟩ := retain S (loss u t b) (fun p => R ≤ length p)
+  obtain ⟨E,_,above,first⟩ := retain_rows S (loss u t b) (fun p => R ≤ length p)
     (κ/4*Q) (fun G _ bad =>
       (low_losses run hr rt tb bt band one G fun p hp => le_of_not_ge (bad p hp)).trans low)
   have unpaid (G : Finset Lattice) (sub : G ⊆ E)
@@ -191,10 +195,10 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
     rw [Finset.mul_sum]
     exact (Finset.sum_le_sum fun p hp => le_of_not_gt (bad p hp)).trans
       (le_of_mul_le_mul_left bound (by positivity))
-  obtain ⟨G,sub,cheap,second⟩ := retain E (loss u t b) _ (κ/4*Q) unpaid
+  obtain ⟨G,sub,cheap,second⟩ := retain_rows E (loss u t b) _ (κ/4*Q) unpaid
   have paid (p) (hp : p ∈ G) := paid_row run hr rt tb bt sp small (cheap p hp)
   have key : 1 ≤ K/√(b-t) := (one_le_div dp').mpr (short.trans ko)
-  obtain ⟨F,part,below,third⟩ := retain G (loss u t b) (fun p => length p ≤ K/√(b-t))
+  obtain ⟨F,part,below,third⟩ := retain_rows G (loss u t b) (fun p => length p ≤ K/√(b-t))
     (κ/4*Q) (fun X hx bad => high_losses rt tb band key large X
       (fun p hp => le_of_not_ge (bad p hp)) (fun p hp => (paid p (hx hp)).2.2.1))
   have far (p) (hp : p ∈ F) := mr.trans (above p (sub (part hp)))
@@ -202,7 +206,7 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
     have bound := (le_div_iff₀ dp').mp (below p hp)
     simpa only [mul_pow,sq_sqrt (sub_nonneg.mpr tb.le)] using pow_le_pow_left₀
       (mul_nonneg (show 0 ≤ length p from norm_nonneg _) dp'.le) bound 2
-  refine ⟨F,Finset.disjoint_left.mpr ?_,?_,size,?_⟩
+  refine ⟨F,Finset.disjoint_left.mpr ?_,?_,size,?_,?_⟩
   · intro p hp mem
     have le : length p ≤ ∑ q ∈ H, length q :=
       Finset.single_le_sum (fun _ _ => norm_nonneg _) mem
@@ -212,8 +216,29 @@ theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
     refine ⟨mo.trans (far p hp),?_,lost,tiny,early⟩
     rw [show 4*σ = exp (-2*K^2) by unfold σ; ring]
     exact exp_le_exp.mpr (by linarith only [size p hp])
+  · intro p hp
+    exact exactCut.le.trans (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ (zero_le_one.trans one) (above p (sub (part hp))) 2)
+      (mul_nonneg lp.le (sub_nonneg.mpr tb.le)))
   change κ/8*Q < _
   linarith only [first,second,third,big]
+
+/-- Forget the lower cutoff when only a fresh finite band is needed. -/
+theorem selected_rows (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ}
+    (co : 1 ≤ C) (kp : 0 < κ) :
+    ∃ K σ : ℝ, 1 ≤ K ∧ 0 < σ ∧ σ ≤ 1/4 ∧
+      ∀ a₀ ∈ Ico r T, ∀ H : Finset Lattice, ∃ z < T, ∀ t b L : ℝ,
+      z < t → a₀ < t → t < b → b < T → BandBounds u r b L C →
+      κ*(L*√(b-t)) ≤ score u t b → ∃ F : Finset Lattice, Disjoint F H ∧
+      (∀ p ∈ F, ReadyRow u g r a₀ t b T σ p) ∧
+      (∀ p ∈ F, length p ^ 2 * (b-t) ≤ K^2) ∧
+      κ/8*(L*√(b-t)) < ∑ p ∈ F, loss u t b p := by
+  obtain ⟨K,σ,ko,sp,small,pick⟩ := selected_rows_range run hr co kp
+  refine ⟨K,σ,ko,sp,small,fun a₀ ha H => ?_⟩
+  obtain ⟨z,zt,good⟩ := pick a₀ ha H
+  refine ⟨z,zt,fun t b L late early tb bt band high => ?_⟩
+  obtain ⟨F,fresh,rows,upper,_,large⟩ := good t b L late early tb bt band high
+  exact ⟨F,fresh,rows,upper,large⟩
 
 end
 end APulso.CutFlow

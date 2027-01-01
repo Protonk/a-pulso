@@ -11,12 +11,16 @@ noncomputable section
 
 open Finset
 
-private theorem separated_sum (S : Finset ℕ) (w z : ℕ → ℝ) {n : ℕ} (np : n ≠ 0)
-    (decay : 1 ≤ (4/5:ℝ)^n * 8)
-    (step : ∀ i j, i ≠ j → w i ≤ w j → 8*w i ≤ w j)
+/-- At each step the weight grows by at least a factor B, allowing
+the bound on a single entry to shrink by a factor (C−1)/C. -/
+theorem separated_sum (S : Finset ℕ) (w z : ℕ → ℝ) {n : ℕ} (np : n ≠ 0)
+    {B C : ℝ} (bp : 0 < B) (co : 1 < C) (decay : 1 ≤ ((C-1)/C)^n * B)
+    (step : ∀ i j, i ≠ j → w i ≤ w j → B*w i ≤ w j)
     (nn : ∀ i, 0 ≤ z i) {A D : ℝ} (ap : 0 < A) (dp : 0 < D)
     (low : ∀ i ∈ S, D ≤ w i) (pay : ∀ i ∈ S, (z i)^n * w i ≤ A^n * D) :
-    ∑ i ∈ S, z i ≤ 5*A := by
+    ∑ i ∈ S, z i ≤ C*A := by
+  have cp := zero_lt_one.trans co
+  have pos := sub_pos.mpr co
   induction S using Finset.induction_on_min_value w generalizing A D with
   | empty => simp; positivity
   | insert i S hi first ih =>
@@ -25,25 +29,28 @@ private theorem separated_sum (S : Finset ℕ) (w z : ℕ → ℝ) {n : ℕ} (np
       apply le_of_pow_le_pow_left₀ np ap.le
       exact le_of_mul_le_mul_right ((mul_le_mul_of_nonneg_left le
         (pow_nonneg (nn i) n)).trans (pay i (mem_insert_self ..))) dp
-    have tail : ∑ j ∈ S, z j ≤ 5*(4/5*A) := by
-      refine ih (D := 8*D) (by positivity) (by positivity) (fun j hj =>
-        (mul_le_mul_of_nonneg_left le (by norm_num)).trans
+    have tail : ∑ j ∈ S, z j ≤ C*((C-1)/C*A) := by
+      refine ih (D := B*D) (by positivity) (by positivity) (fun j hj =>
+        (mul_le_mul_of_nonneg_left le bp.le).trans
           (step i j (by rintro rfl; contradiction) (first j hj))) ?_
       intro j hj
       refine (pay j (mem_insert_of_mem hj)).trans ?_
-      rw [mul_pow,show (4/5:ℝ)^n * A^n * (8*D) = ((4/5:ℝ)^n * 8) * (A^n*D) by ring]
+      rw [mul_pow,mul_mul_mul_comm]
       exact le_mul_of_one_le_left (by positivity) decay
     rw [sum_insert hi]
+    rw [← mul_assoc,mul_div_cancel₀ _ cp.ne'] at tail
     linarith only [zi,tail]
 
-private theorem scale_step {W : ℝ} (wp : 0 < W) {i j : ℕ} (ij : i < j) :
+/-- Doubling the radius multiplies the scale by eight. -/
+theorem scale_step {W : ℝ} (wp : 0 < W) {i j : ℕ} (ij : i < j) :
     8 * (W * ((2:ℝ)^i)^3) ≤ W * ((2:ℝ)^j)^3 := by
   have step := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) ij
   rw [pow_succ] at step
   exact le_trans (le_of_eq (by ring : 8*(W*((2:ℝ)^i)^3) = W*((2:ℝ)^i*2)^3))
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) step 3) wp.le)
 
-private theorem choose_octave (S : Finset ℕ) (z : ℕ → ℝ) (nn : ∀ i, 0 ≤ z i)
+/-- The test can be applied to any retained set of octaves. -/
+theorem choose_octave (S : Finset ℕ) (z : ℕ → ℝ) (nn : ∀ i, 0 ≤ z i)
     {W A : ℝ} (wp : 0 < W) (ap : 0 < A) (large : 10*A < ∑ i ∈ S, z i) :
     ∃ i ∈ S, let l := W * ((2:ℝ)^i)^3
              (1 ≤ l ∧ A^5 < z i ^ 5 * l) ∨ (l < 1 ∧ A^8 * l^2 < z i ^ 8) := by
@@ -52,7 +59,8 @@ private theorem choose_octave (S : Finset ℕ) (z : ℕ → ℝ) (nn : ∀ i, 0 
   have jump {i j} (h : i < j) : 8*l i ≤ l j := scale_step wp h
   by_contra! bad
   have high : ∑ i ∈ S with 1 ≤ l i, z i ≤ 5*A := by
-    refine separated_sum _ l z (n := 5) (by decide) (by norm_num) ?_ nn ap
+    refine separated_sum _ l z (n := 5) (B := 8) (by decide) (by norm_num)
+      (by norm_num) (by norm_num) ?_ nn ap
       zero_lt_one (fun i hi => (mem_filter.mp hi).2) ?_
     · intro i j ne le
       rcases lt_or_gt_of_ne ne with ij|ji
@@ -62,8 +70,8 @@ private theorem choose_octave (S : Finset ℕ) (z : ℕ → ℝ) (nn : ∀ i, 0 
     rw [mul_one]
     exact le_of_not_gt fun h => bad i (mem_filter.mp hi).1 (.inl ⟨(mem_filter.mp hi).2,h⟩)
   have low : ∑ i ∈ S with ¬ 1 ≤ l i, z i ≤ 5*A := by
-    refine separated_sum _ (fun i => (l i ^ 2)⁻¹) z (n := 8) (by decide)
-      (by norm_num) ?_ nn ap zero_lt_one ?_ ?_
+    refine separated_sum _ (fun i => (l i ^ 2)⁻¹) z (n := 8) (B := 8)
+      (by decide) (by norm_num) (by norm_num) (by norm_num) ?_ nn ap zero_lt_one ?_ ?_
     · intro i j ne le
       have lt : l j ≤ l i := le_of_sq_le_sq (by
         exact (inv_le_inv₀ (sq_pos_of_pos (pos i)) (sq_pos_of_pos (pos j))).mp le) (pos i).le

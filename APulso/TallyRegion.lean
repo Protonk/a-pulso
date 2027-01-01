@@ -55,7 +55,7 @@ theorem regionInner_integrable (hG : RectRates F G U t b) (A : Lattice → ℝ �
     (fun _ _ => aemeasurable_const) (fun _ h => (hG.measurable_rate h).aemeasurable) j
     (((show Integrable _ _ from hi).const_mul _).div_const _)
 
-private theorem rectRow_mul_integrable (hA : RectRates F A U a t) (hG : RectRates F G U t b)
+theorem rectRow_mul_integrable (hA : RectRates F A U a t) (hG : RectRates F G U t b)
     (hp : p ∈ F) (hk : k ∈ F) :
     Integrable (fun z : ℝ × ℝ => rectRow A G U p z.1 z.2 * rectRow A G U k z.1 z.2)
       ((volume.restrict (Ioo a t)).prod (volume.restrict (Ioo t b))) := by
@@ -66,7 +66,7 @@ private theorem rectRow_mul_integrable (hA : RectRates F A U a t) (hG : RectRate
   simp_rw [row_mul]
   exact (ha.mul_prod hg).div_const _
 
-private theorem region_integrable (hA : RectRates F A U a t) (hG : RectRates F G U t b)
+theorem region_integrable (hA : RectRates F A U a t) (hG : RectRates F G U t b)
     (j : ℕ) {f : ℝ × ℝ → ℝ}
     (hi : Integrable f ((volume.restrict (Ioo a t)).prod (volume.restrict (Ioo t b)))) :
     Integrable (fun z : ℝ × ℝ => regionGate F A G j z.1 z.2 * f z)

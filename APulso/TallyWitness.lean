@@ -33,7 +33,7 @@ structure TwoPassages (u g : ℝ → State) (r a t b σ L : ℝ) (F : Finset Lat
 
 variable {u g : ℝ → State} {s r a₀ a t b T σ L C N K α : ℝ}
 
-theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem strip_rectangle_bill (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra : r ≤ a) (at' : a < t) (tb : t < b) (bt : b < T)
     (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
     (np : 1 ≤ N) (nk : N^2*(b-t) ≤ K^2)
@@ -41,6 +41,7 @@ theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
     (band : ∀ p ∈ F, N ≤ length p ∧ length p ≤ 2*N)
     (low : ∀ p ∈ F, ‖(u a).val p‖^2 ≤ σ*‖(u t).val p‖^2/4) :
     ∃ U : Lattice → ℝ, TwoPassages u g r a t b σ L F U ∧
+      (∑ p ∈ F, U p ^ 2 / ‖(u t).val p‖^2) ≤ (4*C^2 + 4*C*K^2)*L^2*N ∧
       (σ^2/5)^2 * (∑ p ∈ F, loss u t b p)^4 ≤
         rectMass F (weightedStrip u g r a t σ L) (upperStrip u g r t σ) U a t b *
         ((b-t)*((1+C)*(t-a))) * (lossMoment u t b F*((4*C^2 + 4*C*K^2)*L^2*N)) := by
@@ -83,6 +84,7 @@ theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
       (giving_cost run hr rt tb bt cap np F upper vp σ)).trans ?_
     linarith only [mul_le_mul_of_nonneg_left nk (by positivity : 0 ≤ 4*C*L^2*N)]
 
+  refine ⟨bill,?_⟩
   have cost := ((weight_cont run (hr.1.trans ra) at'.le (tb.trans bt) L).pow 2).intervalIntegrable
     (μ := volume)
   have raw (p) (_ : p ∈ F) := on_part (lowerStrip_integrable run hr t σ p) ra at'.le
@@ -97,6 +99,21 @@ theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bill
     (Finset.sum_nonneg fun _ _ => div_nonneg (sq_nonneg _) (sq_nonneg _)))
     (mul_nonneg (rectMass_nonnegative _ _ _ _ at'.le tb.le) (by positivity))
+
+theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
+    (ra : r ≤ a) (at' : a < t) (tb : t < b) (bt : b < T)
+    (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
+    (np : 1 ≤ N) (nk : N^2*(b-t) ≤ K^2)
+    (F : Finset Lattice) (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
+    (band : ∀ p ∈ F, N ≤ length p ∧ length p ≤ 2*N)
+    (low : ∀ p ∈ F, ‖(u a).val p‖^2 ≤ σ*‖(u t).val p‖^2/4) :
+    ∃ U : Lattice → ℝ, TwoPassages u g r a t b σ L F U ∧
+      (σ^2/5)^2 * (∑ p ∈ F, loss u t b p)^4 ≤
+        rectMass F (weightedStrip u g r a t σ L) (upperStrip u g r t σ) U a t b *
+        ((b-t)*((1+C)*(t-a))) * (lossMoment u t b F*((4*C^2 + 4*C*K^2)*L^2*N)) := by
+  obtain ⟨U,pass,_,bound⟩ := strip_rectangle_bill run hr ra at' tb bt cap sp small np nk F
+    rows band low
+  exact ⟨U,pass,bound⟩
 
 /-- An octave that pays at the chosen scale supplies one earlier interval
 and a sublist for which the rectangle has a fixed positive lower bound. -/
