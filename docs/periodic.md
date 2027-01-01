@@ -85,10 +85,11 @@ $T$ with **zero gap**. The lower bound rules out a join and the upper
 bound accounts for all the energy. This is the scale of the written
 $H^1$ estimate in [Alpöge and Buckmaster, Theorem 1.1 (1.7)](https://github.com/tristanbuckmaster/navier-stokes/blob/04d6f97e4a3092e2ab0f210a319eb97b551068ee/paper/finite-time-blow-up-navier-stokes.pdf#page=3).
 Applying this test requires the rate as well as a verified run.
-The upper bound also changes what we can say about
-[whether those same rows received together](receipts.md).
-For a test on entire intervals, [count pairs giving together](tally.md).
-It works with or without the upper bound.
+On every miss we can [count pairs giving together](tally.md) and
+[make each pair earn its credit twice](two-tallies.md). Arbitrarily
+many of the same rows receive and grow on one interval, then give
+and shrink on another. With the upper bound we can also ask for
+[quantitative durations and counts](receipts.md) on the list in (155).
 
 ## A stronger test on the forced swirl
 

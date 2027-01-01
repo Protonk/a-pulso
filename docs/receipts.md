@@ -23,8 +23,9 @@ The idea of tracking a quarter of each climb comes from the note
 by the route below, the common interval argument with
 its quantitative inputs and the [zero-gap conclusion](../APulso/CutGap.lean).
 The annulus selection and the estimate for changes in the rates
-are still by hand. [Giving together](tally.md) has a separate
-test in Lean that works on every miss, with no upper bound on $\rho Y$.
+are still by hand. On every miss Lean checks both the [giving
+test](tally.md) and a [two-column test](two-tallies.md) with common
+intervals for arbitrarily many classes, with no upper bound on $\rho Y$.
 
 ## A short look back
 
@@ -186,9 +187,9 @@ throughout the second.
 So we can erase even a small fixed multiple of $\rho^{-3}$ keys and
 still have a positive fraction of the annulus changing roles together.
 This is a statement about a subset of the rows in (155). Keep the
-original list for (154). We have located neither a common first
-reversal nor a pair of such intervals for a general miss without the
-upper bound. The [exterior swirl test](periodic.md#a-stronger-test-on-the-forced-swirl)
+original list for (154). We have located no common first reversal.
+The [unrestricted result](two-tallies.md) chooses its own list and
+gives no uniform duration. The [exterior swirl test](periodic.md#a-stronger-test-on-the-forced-swirl)
 forces $\rho Y$ to diverge, outside the hypothesis here.
 
 ## Can one scale be skipped?

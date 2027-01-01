@@ -123,6 +123,8 @@ can be read before the missing endpoint.
   gives a conditional example. These two cases leave room for
   oscillation.
 
-Do the givers also [receive together](receipts.md)? The upper bound
-on $\rho Y$ lets us follow individual rows back through a common
-part of their climb. The tally alone gives no common date of receipt.
+Do the givers also receive together? The [second tally](two-tallies.md)
+credits each pair with the smaller of its receipts and gifts. On every
+miss, arbitrarily many of the same rows share two open intervals.
+An upper bound on $\rho Y$ also lets us ask [how long the intervals
+last](receipts.md) for the rows of (155).
