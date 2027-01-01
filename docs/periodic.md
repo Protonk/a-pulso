@@ -90,6 +90,8 @@ On every miss we can [count pairs giving together](tally.md) and
 many of the same rows receive and grow on one interval, then give
 and shrink on another. [Trace their transfers](transporters.md) back
 to earlier receipts by all three participants, including the transporter.
+We can [repeat the test on all nine branches](thirteen.md) and retire
+every named input before taking the next sample.
 With the upper bound we can also ask for
 [quantitative durations and counts](receipts.md) on the list in (155).
 

@@ -21,6 +21,10 @@ balance describes two endpoints. Here we get earlier dates with
 positive nonlinear work **and actual growth**, and a lower bound on
 the integral of the two rates matched together.
 
+Taking the second step on both inputs gives [thirteen transfers](thirteen.md).
+The seven below use a reserve fixed before choosing the late window.
+The stronger test buys an extra allowance on that window.
+
 ## Seven transfers
 
 Here is one way to read [the result](../APulso/CompanyInputs.lean).
@@ -339,7 +343,7 @@ equal and reflected pairs. The whole-list tests cost their squared
 thresholds. The other exclusions cost at most $2j+2$ copies of the
 later diagonal, which tends to zero on late rectangles.
 
-## A control and a remaining question
+## A control and the second step on both inputs
 
 Put $m$ different names in each cell of a $q$ by $q$ array.
 Activate one horizontal row of cells per early slot and one vertical
@@ -357,7 +361,9 @@ What happens if we start the **second** demand at both inputs,
 including every transporting key? The output proof gets to drop a row when its second
 allowance is expensive. An input can appear at many outputs. The
 weighted tail used for the output cut does not by itself give the
-same estimate on all those appearances.
+same estimate on all those appearances. [The additional estimate](thirteen.md#the-price-of-using-a-name-many-times)
+charges all the outputs above a lower cutoff together. It gives thirteen
+orders per observation and 52 distinct input classes per sampled row.
 
 ## Check the result
 
