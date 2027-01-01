@@ -87,6 +87,8 @@ $H^1$ estimate in [Alpöge and Buckmaster, Theorem 1.1 (1.7)](https://github.com
 Applying this test requires the rate as well as a verified run.
 The upper bound also changes what we can say about
 [whether those same rows received together](receipts.md).
+For a test on entire intervals, [count pairs giving together](tally.md).
+It works with or without the upper bound.
 
 ## A stronger test on the forced swirl
 
@@ -123,6 +125,77 @@ and [Appendix A.6](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a
 the continuous profile is positive at zero. Increase $a$ to secure
 the lower bound. The abstract `CandidateProperties` allow other
 fields and give no such formula.
+
+## What about the energy in the core?
+
+**Conditional calculation by hand.** The two faces give only a
+lower bound. For the specific swirl, assume the finer estimates of
+the written construction hold for the same velocity. We get $D=0$
+even though $\rho Y\to\infty$.
+
+Keep the [selected schedule](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/LocalResidualFlatness.lean#L113-L129)
+and its truncation bounds when passing through
+[localization](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PaperLocalization.lean#L28-L50).
+The [exterior equality](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/LocalAngularGrowth.lean#L30-L68)
+and the core estimates must survive the **same** fixed changes
+of scale and [periodization](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L92-L99).
+The abstract existence statement forgets these data.
+
+Work in the central copy before rescaling. Put $A=1/2+h$,
+$d=1/2-h$, $0<h<1/100$, and $R=r^2+|z|^{1/d}$, where $r$ is
+cylindrical radius. We claim near the origin
+$$
+ |v|\lesssim(\sigma+R)^{-A},\qquad
+ |\nabla v|\lesssim(\sigma+R)^{-1-2h}.
+$$
+
+* On bounded $X$, [(3.2)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=7) gives $q\asymp\sigma+R$.
+  Apply [(5.35)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=58) separately to the slow base and
+  the correction. For first derivatives choose each fixed truncation
+  high enough for the remaining power of $q$ to be nonnegative.
+  Then take $q$ small enough for both finite prefixes to be uncut.
+  This leaves bounded tails including the derivatives of the cutoffs.
+* The [finite base](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=55) costs $O(q^{-A})$ in velocity
+  and $O(q^{-A-1/2})$ in its spatial derivative. Use the smooth
+  Cartesian profiles through the axis. For the finite corrections
+  use the [velocity classes in (9.7)–(9.9)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=106).
+  These are already velocities. In the [calculation after (9.19)](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=114)
+  retain the velocity factor $Q^{-A}$ before the common estimate
+  for all fields. The normalized coefficient supplies $Q^{h\alpha}$
+  with $\alpha\ge1/2$, up to log powers, $Q\asymp q$ and bounded
+  overlap. One spatial derivative costs $Q^{-1/2-h/2}$. The gain
+  absorbs logs at order zero. At order one allow another $q^{-h}$.
+* In the exterior $\sigma+R\asymp r^2$. The [heat field](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=15)
+  costs $O(r^{-1-2h})$ and its derivative $O(r^{-2-2h})$, including
+  the derivative of the angular direction. Away from the origin the
+  field has terminal limits. The [local cutoffs](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=118)
+  leave the central neighborhood unchanged.
+
+The volume where $R\le\delta$ is at most $C\delta^{1+d}$. Thus
+$R^{-2A}$ is an integrable majorant for the squared velocity up to a
+constant, since $1+d-2A=1/2-3h>0$. Dominated convergence gives a
+strong $L^2$ limit. Fixed dilations and disjoint copies preserve the
+conclusion. Parseval accounts for the entire limiting energy in the
+limiting rows.
+
+As a second check, sum the gradient estimate squared over $R\le\sigma$
+and successive doubled shells. After rescaling,
+$$
+ Y\lesssim\tau^{-1/2-5h},\qquad
+ \tau^2Y^3\lesssim\tau^{1/2-15h}\longrightarrow0.
+$$
+This too gives [zero gap](../APulso/CutGap.lean). And
+[the high work bound](../APulso/CutTailEnergy.lean) with cutoff
+one includes every nonzero key. It bounds the full matched rate by
+$\sqrt{1248}\,Y^{3/2}\lesssim\tau^{-3/4-15h/2}$, integrable up to
+the miss. Yet [a single late interval](tally.md#the-tally-sheet)
+can carry arbitrarily much of its square.
+
+A formal transfer would need the sharper finite velocity estimates
+for the actual selected fields, along with the tail and limit arguments. The
+[common loss](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/WholeDomainPhysicalStageTheorem.lean)
+alone is too large for this argument. A strong $L^2$ limit supplies
+no smooth switch-off state.
 
 ## Repeat the check
 
