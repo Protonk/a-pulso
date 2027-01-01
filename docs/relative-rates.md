@@ -163,7 +163,9 @@ of remaining outsiders suffices on both sides. On each stretch one
 of the two parts alone exceeds a quarter of the integrated $Q$.
 The winning part can change. The list can be the union of two
 disjoint lists. Whether the same outsiders must carry appreciable
-shares at both observations remains open.
+shares at both observations remains open. We can now [match a
+supplier's delivery to its own earlier receipts](outsiders.md) and
+deduct any credit already earned across the two intervals.
 
 ## Time to double
 
