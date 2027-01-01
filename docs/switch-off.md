@@ -115,7 +115,7 @@ in time. It requires no derivative of $G$ on the state space.
 
 `ForcedOn.switchOff` checks the preceding tail bound with $a=v(0)$, $b=v(t)$ and
 $C=3\int_0^t pr$. Both theorems assume the forced path through the
-chosen clock. The [stationary shear](../examples/README.md) shows why
+chosen clock. The [stationary shear](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/README.md) shows why
 the distinction matters. Under continued forcing $p(t)\to0$ while
 every switch-off value remains $e^{-1/2}$.
 

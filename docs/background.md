@@ -176,7 +176,9 @@ $$
 
 [Background.witness](../APulso/Background.lean) gives actual
 disturbances and proves that row differs at **every sufficiently
-early positive time**. Run `python3 -B examples/background.py`.
+early positive time**.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/background.py`.
 For $H=1$, $y=1/9$ the imaginary components are $-1/36$ and $1/36$.
 
 The two stationary velocities differ, and the separation is in a signed

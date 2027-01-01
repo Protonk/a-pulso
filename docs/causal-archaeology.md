@@ -14,8 +14,10 @@ arbitrarily little action and keep a common strict intervention margin.
 The effects whose signs we ask for become small too.
 
 The results below concern finite histories. Each argument links to its Lean
-module. Run `python3 -B examples/archaeology.py` for the [rational
-calculation](../examples/archaeology.py), or jump to the
+module.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/archaeology.py` for the [rational
+calculation](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/archaeology.py), or jump to the
 [main theorem](../APulso/Menu.lean).
 
 ## 1. Give the observer every future

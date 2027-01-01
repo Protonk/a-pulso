@@ -188,8 +188,9 @@ Switching off at $M$ and then waiting is different. The fields that
 were distinct at the switch remain distinct on every common attained
 coast by backward uniqueness.
 
-Run `python3 -B examples/switch_record.py`. The
-[example](../examples/switch_record.py) takes $s=0$, $M=1$. It
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/switch_record.py`. The
+[example](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/switch_record.py) takes $s=0$, $M=1$. It
 first switches at $1$ and uses the [one-kick protocol](coast-record.md).
 The recorded columns evaluate the uniform error estimate through transfer
 one. The live gap is exactly zero. Then the example changes the switch

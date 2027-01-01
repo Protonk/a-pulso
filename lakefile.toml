@@ -1,6 +1,6 @@
 name = "a_pulso"
 version = "0.1.0"
-defaultTargets = ["APulso", "RestoreShear", "ActionLoop", "Water", "Freeboard"]
+defaultTargets = ["APulso", "RestoreShear", "Water", "Freeboard"]
 leanOptions = { warningAsError = true }
 
 [[require]]
@@ -14,10 +14,6 @@ name = "APulso"
 
 [[lean_lib]]
 name = "RestoreShear"
-srcDir = "examples"
-
-[[lean_lib]]
-name = "ActionLoop"
 srcDir = "examples"
 
 [[lean_lib]]

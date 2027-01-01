@@ -4,8 +4,9 @@
 
 The introduction (§0) gives three independent ways into *A pulso*.
 Start at §1 for the proofs about switching off a force, §2 for the
-[Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool,
-or §3 for practical verification and replication. The sources
+[Freeboard](https://protonk.github.io/a-pulso/freeboard/) pool and
+the [headless Waterworks experiments](../waterworks/), or §3 for
+practical verification and replication. The sources
 are in §4. Toromi supplies the external theory used in §1.
 Sections 4.1–6 give precedents, comparisons and credits for the
 experiments. Sections 1.28.11–14 exclude an unforced past for a
@@ -15,8 +16,7 @@ in §4.3 uses an additional classification by Kishimoto and Yoneda.
 The abstract sets the target for the paper. The current proofs give
 conditions for continuation and necessary conditions for a finite
 stop. General global existence and regularity for forced and unforced
-data remain to be proved here. The methodology and the discussion of
-recent announcements also remain to be written.
+data remain to be proved here.
 
 How smooth is a motion that lasts forever? In §1.28.3 every Fourier
 coefficient of a shear is entire in time. At the initial date the
@@ -123,8 +123,9 @@ date and the total changes. Two changes can compensate exactly.
 The fourth example uses a common date to recover the factor $1/2$.
 The last recovers the limit of the separate scores from the energy
 of the assembled rows. A common velocity need never have existed
-with those coefficients. Run `python3 -B examples/separate_dates.py`
-to [compare the two strips](../examples/separate_dates.py) in §1.42.6.
+with those coefficients. In the [lab checkout](#older-calculations),
+run `python3 -B examples/separate_dates.py`
+to [compare the two strips](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/separate_dates.py) in §1.42.6.
 The script sums the projected products again on the assembled
 field. Even its nonlinear work agrees with the original cut.
 
@@ -263,27 +264,27 @@ of a real Gram matrix in §1.19.25. Section 1.19.27 gives a linear
 reading with exact recovery. On bounded lists its square-root
 error bound is sharp. We choose that reading. The successive
 derivatives in §1.19.29 must be tested separately. The
-[nine-row](../examples/nine_rows.md) and
-[eleven-row](../examples/eleven_rows.md) calculations test particular
+[nine-row](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/nine_rows.md) and
+[eleven-row](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/eleven_rows.md) calculations test particular
 observation counts outside the kernel.
 
 In §§1.19.31–36 hold the entire record fixed. How many different
-tables could have produced it? The [width-five calculation](../examples/one_record.md)
+tables could have produced it? The [width-five calculation](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/one_record.md)
 finds at most two for 37 readings. It explains where the four
 lists in §1.19.34 come from. The modular calculations and the lifting
 argument that supplies the permutations are outside Lean. The kernel
 checks what follows from the specified inputs. At 31 readings
-[three tables](../examples/three_at_31.py) can still agree.
+[three tables](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/three_at_31.py) can still agree.
 
 In §§1.19.37–42 keep the disagreements between launches. What can
 be recovered with the common record in hand? What if we lose it?
-Try [two triples](../examples/placements.py) which keep the same
+Try [two triples](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/placements.py) which keep the same
 comparisons even while one loses its empty centre. The width-five
-rank tests and numerical instances are in [one record](../examples/one_record.md).
+rank tests and numerical instances are in [one record](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/one_record.md).
 The general implications and the comparison at all dates are in Lean.
 
 In §§1.19.43–45 give every launch the same velocity increment.
-[One kick](../examples/one_record.md#one-velocity-increment-for-everyone)
+[One kick](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/one_record.md#one-velocity-increment-for-everyone)
 distinguishes preserving each label's own readings from requiring
 one record across every label. In §§1.19.46–48 change the phase of
 a second horizontal wave. A common kick can change the individual
@@ -294,7 +295,7 @@ In §§1.19.49–53 start the revealing wave at zero. The motion
 creates it. Which part of the change in a comparison can be traced
 to that wave? At a later date two readings of one horizontal motion
 decide whether the change is still visible. [Two ways of removing
-the wave](../examples/relay.md) test the limits of the calculation.
+the wave](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/relay.md) test the limits of the calculation.
 
 In §1.19.54 the wave starts present. What does knowing its whole
 future tell us about the rate at which two readings draw apart?
@@ -767,7 +768,20 @@ many of the same rows receive and give on two common intervals.
 These conditional calculations are outside the Lean proof.
 
 §2 follows a return stroke, a stopped hoop and the water at one
-bead. The [toys guide](../examples/freeboard/toys.md) shows how to
+bead. In [Freeboard](https://protonk.github.io/a-pulso/freeboard/),
+watch the two ends of a white stroke. Where has its middle gone?
+[Waterworks](../waterworks/) can track hundreds of points on one line.
+Run `deno run waterworks/compare.js hoop` from the project root.
+[Count crossings](../waterworks/DEFORMATION.md#can-the-hoop-fold-a-line)
+with the hoop attached and detached. Joining sampled positions can
+miss a fold. The [dye](../waterworks/DEFORMATION.md#what-fits-in-one-cell)
+instead counts mass in half-cells, which can mix numerically.
+The [film test](../waterworks/impulse_test.js) changes a push and compares
+the escaped water under specified later contacts.
+
+For the original console demonstrations and numerical scripts below,
+use the [lab checkout](#older-calculations). Its
+[toys guide](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md) shows how to
 change the timing and save the current. In §2.2, `red.contact` measures
 the blend of the two layers at the red bead. In §2.3, compare it with
 `toys.coast(red, 0).a`. [`Water.slow_from_contact`](../examples/Water.lean)
@@ -785,24 +799,24 @@ time `pair_readings` gives attainment and both surface velocities,
 and `pair_signs` locates the sole reversal. The [workshop](onboarding/pool.md#23)
 asks what the mean can already tell us before that date.
 The spill and the motion of the hoop are measurements in Freeboard.
-In §2.4 [repeat the stroke with and without a scuff](../examples/freeboard/scuff.mjs).
+In §2.4 [repeat the stroke with and without a scuff](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/scuff.mjs).
 Then isolate two columns. [`Water.Surface.opposed_identifies`](../examples/Water/Surface.lean)
-explains what their two sums reveal. In §2.5 the [two taps](../examples/freeboard/decision.mjs)
+explains what their two sums reveal. In §2.5 the [two taps](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/decision.mjs)
 test the [unsigned observations](../examples/Water/Face.lean) at the first
 sweep. Which measurements can still change by the end of the tick?
-In §2.6 change [the length of the tick](../examples/freeboard/arrival.mjs)
+In §2.6 change [the length of the tick](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/arrival.mjs)
 and compare two ways to tell when the current reaches a station.
 [The one-face test](../examples/Water/Arrival.lean) concerns the two
 stored moments in that final sweep. The arrival times are measurements.
-In §2.7 [move a probe](../examples/freeboard/crossing.mjs) between two rows.
+In §2.7 [move a probe](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/crossing.mjs) between two rows.
 [Water.Crossing](../examples/Water/Crossing.lean) derives the two records
 for a common column clock and checks what seven speeds determine.
-In §2.8 [follow a white stroke](../examples/freeboard/traces.mjs).
+In §2.8 [follow a white stroke](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/traces.mjs).
 [Water.Travel](../examples/Water/Travel.lean) checks the average
 and the sampling rule. The gap between a third point and the
 midpoint of the tips is a measurement from the numerical replay.
 
-In §§2.9–10 [visit a sealed wave](../examples/freeboard/sealed.md)
+In §§2.9–10 [visit a sealed wave](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/sealed.md)
 without intermediate ticks. [Strip](../examples/Water/Strip.lean)
 proves the finite evolution, composition, energy identity and estimates
 for truncation and residuals. [StripContact](../examples/Water/StripContact.lean)
@@ -811,29 +825,29 @@ two impulses and the moving tip. [StripDepth](../examples/Water/StripDepth.lean)
 and [StripSpeed](../examples/Water/StripSpeed.lean) bound the feedback
 of initially still modes. [StripRim](../examples/Water/StripRim.lean)
 checks both preparations and locates the first difference in their
-elevation derivatives. [The integer sign test](../examples/freeboard/certify-strip.mjs)
-and [the rational time brackets](../examples/freeboard/rim.py) are
+elevation derivatives. [The integer sign test](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/certify-strip.mjs)
+and [the rational time brackets](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/rim.py) are
 separate calculations. The wall stays sealed through both tests.
 
-In §§2.11–14 [open the right wall](../examples/freeboard/wall.md).
+In §§2.11–14 [open the right wall](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall.md).
 [Wall](../examples/Water/Wall.lean) follows the arriving wave and solves
 for discharge. [WallCutoff](../examples/Water/WallCutoff.lean) checks the
 two frequency limits. [WallOpening](../examples/Water/WallOpening.lean)
 gives the first-opening test under the stated launch and memory
-hypotheses. [Try it again after a closure](../examples/freeboard/opening.mjs).
+hypotheses. [Try it again after a closure](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/opening.mjs).
 What does a release from the first opening contribute now?
 The guide derives the positive response and the rule for transporting
 the dated releases. [WallVolume](../examples/Water/WallVolume.lean) uses
 the derivative rule to count the volume across all reflected paths.
-The [one-mode control](../examples/freeboard/telegraph.mjs) and the
-[continuous volume enclosure](../examples/freeboard/wall-volume.py)
+The [one-mode control](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/telegraph.mjs) and the
+[continuous volume enclosure](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall-volume.py)
 are independent calculations.
 
 In §2.15 take the difference of two discharge histories. The
-[work estimate](../examples/freeboard/signed-work.md) is a proof by hand
+[work estimate](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/signed-work.md) is a proof by hand
 for exact weights at the sample times. [WallWork](../examples/Water/WallWork.lean)
 proves the comparison given this estimate and a common monotone outlet law.
-In §2.16 [throw water into a corner](../examples/freeboard/outlet.md).
+In §2.16 [throw water into a corner](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/outlet.md).
 The trial uses the immediate drop at the local depth.
 [Spill](../examples/Water/Spill.lean) checks how the two layer momenta
 change given the total loss through both faces. Compare the effect of
@@ -882,11 +896,29 @@ missing glyphs, overfull boxes and unresolved references. Rebuilding
 at fixed tool and font versions should leave
 `git diff -- paper/A-PULSO.pdf` empty.
 
-Run `python3 -B examples/triads.py` from the root for the
+## Older calculations
+
+The [lab edition](https://github.com/Protonk/a-pulso/tree/30e34edad0f247e38972788f395aca36faa3fea9)
+keeps the [earlier calculations](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/README.md), their inputs
+and the original pool workshops together. From the root of a full clone,
+open it beside the current tree.
+
+```sh
+git worktree add --detach ../a-pulso-lab 30e34edad0f247e38972788f395aca36faa3fea9
+cd ../a-pulso-lab
+```
+
+Run historical commands in this directory. For the browser trials run
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory site` here and
+visit [the toys](http://127.0.0.1:8000/freeboard/?toys),
+[the sealed strip](http://127.0.0.1:8000/freeboard/?strip) or
+[Impulse](http://127.0.0.1:8000/waterworks/).
+
+Run `python3 -B examples/triads.py` in the lab for the
 [two transfer assignments](../docs/transfer-conventions.md) and
-the finite example beside §1.28.10. The [script](../examples/triads.py)
+the finite example beside §1.28.10. The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/triads.py)
 uses only the standard library.
-Run `python3 -B examples/edge_derivatives.py` to [compare the whole edge](../examples/edge_derivatives.py)
+Run `python3 -B examples/edge_derivatives.py` to [compare the whole edge](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/edge_derivatives.py)
 with the differentiated equations of motion through order sixteen
 in the cosine example. It also checks three directed edges on a
 shell with twelve keys.
@@ -908,7 +940,7 @@ lake env lean -DwarningAsError=true paper/onboarding/Smooth.lean
 go-to-definition on any entry to inspect the proof. For the assumptions
 of an individual result, use `#print axioms` in place of `#check`.
 Replay the local modules with
-`LEAN_NUM_THREADS=2 lake env leanchecker -v APulso RestoreShear ActionLoop Water Freeboard`.
+`LEAN_NUM_THREADS=2 lake env leanchecker -v APulso RestoreShear Water Freeboard`.
 Limiting the workers reduces peak memory during replay.
 For a smaller replay, select individual modules. For example,
 `lake env leanchecker -v APulso.ThreadHistory APulso.ThreadTurns`

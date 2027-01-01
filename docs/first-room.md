@@ -86,7 +86,8 @@ and no observation of a changed route, feasibility constraints on
 the walk, or intermediate disks. The same argument works with any
 class of convex enclosing sets.
 
-Run `python3 -B examples/first_room.py`. The [exact check](../examples/first_room.py)
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/first_room.py`. The [exact check](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/first_room.py)
 uses diameter certificates at three lifts and compares hulls after
 deleting both ends for all words of lengths 1 through 5. The arguments
 above apply at arbitrary length. The [fluid problem](one-clock.md)

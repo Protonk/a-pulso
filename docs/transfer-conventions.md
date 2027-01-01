@@ -58,7 +58,8 @@ sender, the other two legs each carry 128 round the triangle.
 | $\alpha=0$ | 512 | 256 | 256 | −256 |
 | $\alpha=-1/2$ | 2,048 | 256 | 1,792 | −512 |
 
-Run `python3 examples/triads.py` to [check all eight signed keys](../examples/triads.py).
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 examples/triads.py` to [check all eight signed keys](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/triads.py).
 It compares the two sums at every pair and every row.
 The velocity and its equation are unchanged throughout.
 

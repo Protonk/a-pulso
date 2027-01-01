@@ -190,7 +190,8 @@ multiple of $d^m$ for sufficiently small $d$. This contradicts the
 lower bound. The protocol needs no knowledge of $k,m$ or $c$.
 
 The limit is in [FlatKick](../APulso/FlatKick.lean), the induction on
-orders in [CoastSchedule](../APulso/CoastSchedule.lean). Run
+orders in [CoastSchedule](../APulso/CoastSchedule.lean).
+In the [lab checkout](../paper/README.md#older-calculations), run
 `python3 -B examples/switch_record.py` for a pair where $n=2$
 already works. At $n=40$ the gap is about $1.2\times10^{-19}$.
 

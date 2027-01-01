@@ -52,8 +52,9 @@ works directly with bounded pulses.
 
 ## Make the first three coefficients vanish exactly
 
-Run `python3 -B examples/one_clock.py`. The
-[script](../examples/one_clock.py) represents functions as finite
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/one_clock.py`. The
+[script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/one_clock.py) represents functions as finite
 rational sums of $x^j e^{rx}$ with integer $r$. Integrating a monomial
 with $r\ne0$ takes repeated integration by parts. When $r=0$ it
 raises the degree. Keeping this case matters.

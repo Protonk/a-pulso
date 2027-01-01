@@ -210,8 +210,9 @@ the displayed balances and inequalities alone.
 
 ## Try one radial profile
 
-Run `python3 -B examples/annulus.py` from the root. The
-[calculation](../examples/annulus.py) chooses a smooth bump, fixes
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/annulus.py`. The
+[calculation](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/annulus.py) chooses a smooth bump, fixes
 its dilation by radial quadrature and counts lattice points by
 squared length. It uses the logarithmic derivative of the correction
 to evaluate both scaled sums after division by $\theta$. The work

@@ -246,7 +246,8 @@ increases, so this argument supplies no uniform accuracy guarantee.
 
 ### Check a three-tone example
 
-Run `python3 -B examples/late_sign.py`. With $T=k\log 2$ set
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/late_sign.py`. With $T=k\log 2$ set
 $q=2^{-k}$, $r=q^{10}/65536$, $h=q^6/2$, and take
 
 $$
@@ -257,7 +258,7 @@ For three tones the wind's unscaled Fourier mass is $12$ and the
 $p$th vertical profile has mass $2p$. The error bound on $R_p$ is
 $4r\cdot12^2\cdot 2p$. Apply it at zero to enclose $b_3$, then at
 $T,2T$ to bound the two signs over that whole enclosure.
-[The script](../examples/late_sign.py) checks rational inequalities
+[The script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/late_sign.py) checks rational inequalities
 for five delays. Each horizontal pair costs $2r$ in $W_{-1}$ and
 each vertical group costs at most $4r|b_p|$. At $k=10$ the bounds give $S(T)>2^{-324}$ and
 $S(2T)<-2^{-355}$. This is a bound for a release defined using the

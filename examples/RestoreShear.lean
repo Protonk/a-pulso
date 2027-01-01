@@ -4,7 +4,7 @@ import Toromi.LifetimeCertificateCut
 namespace APulso.Example
 open Toromi.Lifetime Toromi.Lifetime.Certificate Toromi.GlobalControl Real
 
-/-- One step of `shear.py`. Restoring the unit shear restores the state,
+/-- After a coast, restoring the unit shear restores the state,
 but the discounted switch-off value strictly decreases. -/
 theorem restore {h : ℝ} (hh : 0 < h) :
     let δ := 1 - exp (-h)

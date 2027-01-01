@@ -174,7 +174,8 @@ statement along any nontrivial filter.
 
 ### Why the insertion clock matters
 
-Run [the clock experiment](../examples/clock_gap.py) with
+From the [lab checkout](../paper/README.md#older-calculations), run
+[the clock experiment](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/clock_gap.py) with
 `python3 -B examples/clock_gap.py`. Start at rest and do nothing
 until $T$. Insert a shear of frequency $N$ and inverse-frequency
 mass $r$ at $T-h$. Its fresh reading is

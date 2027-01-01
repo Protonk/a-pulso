@@ -138,8 +138,9 @@ cannot recover this one power on all global coasts. Both examples are
 regular forever. The obstruction concerns prediction of a reading,
 and leaves open estimates on its growth.
 
-Run `python3 -B examples/brocot.py` from the root. The
-[example](../examples/brocot.py) differentiates the equation using real
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/brocot.py`. The
+[example](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/brocot.py) differentiates the equation using real
 coordinates $2i^{-j}z_j$. Each differentiation can travel only one row,
 so no truncation error enters these derivatives. It also finds an
 order-$m$ gap of $-2^m$ in the unscaled pair's $P$ for $1\le m\le12$.
@@ -442,7 +443,8 @@ At $\ell=0$ [two coasts](../APulso/VanishingCentre.lean) share a
 moving recipient while the marked effects have opposite signs. For
 launches supported on rows $-1,0,1$, [five readings](../APulso/ThreeRows.lean)
 of the effect through order four suffice to detect any motion of
-the recipient, including this case. [Try wider launches](../examples/contact.py)
+the recipient, including this case. In the [lab checkout](../paper/README.md#older-calculations),
+[try wider launches](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/contact.py)
 with `python3 -B examples/contact.py`. Only the launch is finitely
 supported in this calculation.
 

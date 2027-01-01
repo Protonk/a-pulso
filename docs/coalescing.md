@@ -144,7 +144,8 @@ the same wind and the same family of profiles.
 
 ## Reproduce
 
-Run `python3 -B examples/exact_dates.py`. The final calculation uses
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/exact_dates.py`. The final calculation uses
 $T=0.4$, $r=1/16$ and modes $1,3,5,7$. It chooses a sufficient scale
 by bounding $\sum_j |b_j|$ by $1/64$ over the target cube.
 
@@ -154,7 +155,7 @@ by bounding $\sum_j |b_j|$ by $1/64$ over the target cube.
 | $10^{-3}$ | $6.690\times10^{-26}$ | $6.690\times10^{-20}$ | $0.00146$ |
 | $10^{-5}$ | $6.690\times10^{-30}$ | $6.690\times10^{-20}$ | $0.0000146$ |
 
-The [script](../examples/exact_dates.py) fits with 23 wind interactions
+The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/exact_dates.py) fits with 23 wind interactions
 and tests the solutions with 27. It compares $P_h$ against a separate
 calculation using derivatives at $T$, taking the sum of absolute
 entry errors divided by the sum of absolute limiting entries.

@@ -6,8 +6,9 @@ frequency below, the velocity and the net impulse both finish at zero.
 The undiscounted price is $3/4$, leaving margin at least $1/4$ from
 $G(0)=1$. Yet $Q$ finishes at $e^{-1/192}$.
 
-Run `python3 -B examples/action_loop.py` from the root. The
-[script](../examples/action_loop.py) uses fractions for the scaled
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/action_loop.py`. The
+[script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/action_loop.py) uses fractions for the scaled
 amplitudes, action and raw price. Times, exponentials and discounted
 prices use floating point.
 
@@ -42,12 +43,16 @@ $A=0$ and $Q=1$ because there is no time for dissipation between kicks.
 The control still pays for all three interventions under the history
 convention. It has the same final $G=1$ as the separated kicks.
 
-[`Shear.wave_flow`](../APulso/Shear.lean) uses
-[terminal cancellation tests](late-kick.md#how-lean-identifies-the-coasts)
-to identify the full velocity. [`Example.loop`](../examples/ActionLoop.lean) checks the
+[`Modes.turn`](../APulso/Return.lean) realizes both coasts and all three
+kicks. [`Example.loop`](../APulso/LateKick.lean) selects the first
+coordinate axis and checks the
 active history at every $N$ and `Example.short_loop` proves that its
 duration can be arbitrarily small with the same final $Q$. Padding with
 rest and the following limit arguments are paper deductions.
+
+For clients that imported `ActionLoop`, use `import APulso.LateKick`
+for both corollaries. Import `APulso.Shear` for `wave`, `wave_observable`,
+`wave_size`, `wave_live` and `wave_flow` in the `APulso.Shear` namespace.
 
 Repeating this loop with independently chosen signs gives a
 [sharp memory bound for questions about earlier kicks](causal-archaeology.md).

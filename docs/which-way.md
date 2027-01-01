@@ -109,8 +109,9 @@ its error by $e^t$.
 
 ## Run the experiment
 
-Run `python3 -B examples/which_way.py` with Python 3.8 or later.
-[The script](../examples/which_way.py) uses angular quadrature for
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/which_way.py` with Python 3.8 or later.
+[The script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/which_way.py) uses angular quadrature for
 the two caps and compares two resolutions. It inserts the estimated
 Fourier masses and heat overlap into the cubic error bound. At the
 illustrative scale $2^{-14}$ and absolute tolerance $10^{-27}$, the

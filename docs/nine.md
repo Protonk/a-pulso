@@ -206,8 +206,9 @@ Neither analogy supplies a premise of the proof.
 
 ## Reproduce the comparison
 
-Run `lake build APulso.NineRecord` and `python3 -B examples/nine.py`
-from the root. The [script](../examples/nine.py) tries both kick signs.
+Run `lake build APulso.NineRecord` from the project root.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/nine.py`. The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/nine.py) tries both kick signs.
 For the pulse with $\varepsilon=1/8$ it finds approximately
 $G(v_x(H))=0.996371$ and $G(v_y(H))=0.997130$. It doubles the Fourier
 cutoff from 4 to 8 and the steps per unit time from 256 to 512, and

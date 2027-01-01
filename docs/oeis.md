@@ -8,7 +8,7 @@ to check the argument. Both are hand calculations outside Lean.
 
 | Step | What to count | What the count checks |
 | --- | --- | --- |
-| §1.5.3 | [Points at radius $r$](https://oeis.org/A046109) and [record radii](https://oeis.org/A088959) | Remove the two vertical points and halve. Five directions already fit at $r=5$, giving $D=10$ in the [terminal test](../examples/terminal.py). |
+| §1.5.3 | [Points at radius $r$](https://oeis.org/A046109) and [record radii](https://oeis.org/A088959) | Remove the two vertical points and halve. Five directions already fit at $r=5$, giving $D=10$ in the [terminal test](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/terminal.py). |
 | §1.7.14 | [Walks](https://oeis.org/A001700) and [returns to zero](https://oeis.org/A033184) | Both starting signs contribute. The ten walks at order four reduce to five absolute paths with multiplicities $1,1,2,2,4$. |
 | §§1.13.7, 1.26.2 | [Cube shells](https://oeis.org/A010014) and [spheres](https://oeis.org/A005875) | The first cube shell spans three squared lengths. At fixed output the difference must also have the right parity in each coordinate. |
 | §1.19.24 | [Pentagonal numbers](https://oeis.org/A000326) | At width five, symmetry leaves 51 entries. The invertible block permits retaining 38. Recovering them from the prescribed readings is a separate problem. |
@@ -21,7 +21,7 @@ to check the argument. Both are hand calculations outside Lean.
 Use the backward lag variable and kernels $F_k$ of
 [the one-clock calculation](transfer-kernels.md). Its polynomial $P$
 has roots only at the exponents of $F_0,\ldots,F_{2j-2}$. The
-[example](../examples/one_clock.py) checks $P(d/dx)F_{2j}\ne0$
+[example](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/one_clock.py) checks $P(d/dx)F_{2j}\ne0$
 for $j=1,2,3$. One walk gives this for **every** $j\ge1$.
 
 Take the Laplace transform in the lag $x$, extending the recursion

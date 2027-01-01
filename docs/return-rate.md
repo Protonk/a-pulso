@@ -205,10 +205,12 @@ From the repository root run
 ```sh
 lake build APulso.ReturnRate
 lake env leanchecker -v APulso.ReturnRate
-python3 -B examples/return_rate.py
 ```
 
-The [numerical example](../examples/return_rate.py) uses the same smooth
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/return_rate.py`.
+
+The [numerical example](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/return_rate.py) uses the same smooth
 bump up to normalization. It fits weights with six positive rows and
 1,024 steps, then replays with twelve positive rows and 4,096 steps.
 All computed rows pass directly to the unforced solver. The last

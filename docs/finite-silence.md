@@ -183,8 +183,9 @@ For $p=(1,0,0)$ and $q=(0,1,0)$ the contributions at $(2,1,0)$
 are $e_3/4$ and $-e_3/4$, at rates three and five. Their sum
 vanishes. Their derivative is $(-3+5)e_3/4=e_3/2$.
 The velocity there starts at $h^2e_3/4+o(h^2)$.
-Run `python3 examples/triads.py` to
-[compute the full convolution](../examples/triads.py) and check
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 examples/triads.py` to
+[compute the full convolution](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/triads.py) and check
 the two contributions for all eight directed edges. This gives a launch.
 The quadratic start alone would allow an analytic double zero
 inside the coast. We need more than the two products at this key.
@@ -233,8 +234,10 @@ indices. [Control.no_edge](../APulso/EdgeObstruction.lean) proves
 the two bounds incompatible. The reduction to the scalar equation,
 the common disc for its solutions and the identification of the
 actual derivatives with the polynomial coefficients are supplied
-by hand. Run `python3 -B examples/edge_derivatives.py` for an
-[exact check](../examples/edge_derivatives.py) against the differentiated
+by hand.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/edge_derivatives.py` for an
+[exact check](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/edge_derivatives.py) against the differentiated
 row equations, including a shell with twelve keys.
 
 ## What the interval theorem buys

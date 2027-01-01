@@ -1,7 +1,7 @@
 import APulso.Reversal
 
-/-! A concrete instance using the same parameters as the experiment
-in examples/reversal.py. No numerical ODE solution enters the proof. -/
+/-! A concrete instance using the parameters in docs/reversal.md.
+No numerical ODE solution enters the proof. -/
 
 namespace APulso.Feedback
 open Set

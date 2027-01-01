@@ -186,7 +186,8 @@ the experiment.
 
 ## Try it
 
-Run `python3 -B examples/exact_dates.py`. The [script](../examples/exact_dates.py)
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/exact_dates.py`. The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/exact_dates.py)
 uses $r=1/16$, $B=1$ and modes $1,3,5$. It limits $\sum |b_j|$
 to $1/64$ using the sum of the $\ell^1$ norms of the two inverse
 columns for the dated readings. This is one sufficient calibration.

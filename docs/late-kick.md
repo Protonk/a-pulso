@@ -100,7 +100,8 @@ it, naming the row is necessary and sufficient. Taking $n=2^b+1$
 [rules out](../APulso/Separation.lean) any proposed width for the full
 ball below this threshold. The midpoint bound applies only to the table.
 
-Run `python3 -B examples/late_kick.py` for [five directions](../examples/late_kick.py)
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/late_kick.py` for [five directions](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/late_kick.py)
 at $r=1/24$. In units of $1/2304$ the diagonal is $-1$ and every other
 entry is $11$. At one unit of error, five rows need three bits.
 

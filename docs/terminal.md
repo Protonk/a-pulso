@@ -152,7 +152,8 @@ column. Given $b$ bits, use $n=2^b+1$. Even asking whether $F_{ij}(s)$ is below
 a fixed level strictly between $g_r(s)$ and one defeats bounded memory.
 [`terminal_table`, `no_terminal_memory` and `no_terminal_decision`](../APulso/Terminal.lean)
 
-Run `python3 -B examples/terminal.py` for a [rational check](../examples/terminal.py)
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/terminal.py` for a [rational check](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/terminal.py)
 with five directions, $r=1/24$ and $\delta=2^{-40}$. It verifies the
 wave geometry and evaluates the error bound. In units of $10^{-12}$,
 the certified intervals for $1-G$ are

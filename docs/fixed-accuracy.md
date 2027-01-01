@@ -169,8 +169,9 @@ $$
 independently of frequency, horizon and mark count.
 [Shear.lossFrom_accuracy](../APulso/ShearAccuracy.lean) checks this for
 actual Toromi histories. For $B=1/4$, $z=1/24$ and $\varepsilon=1/384$
-the table has nine entries of four bits each. Run
-`python3 -B examples/fixed_accuracy.py` to [test the 36-bit message](../examples/fixed_accuracy.py)
+the table has nine entries of four bits each.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/fixed_accuracy.py` to [test the 36-bit message](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/fixed_accuracy.py)
 against independent rational replays at every mark.
 
 ## Who chooses the kick, and when?

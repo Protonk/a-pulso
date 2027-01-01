@@ -1,6 +1,7 @@
 # Two opposite kicks on a moving background
 
-[Run the experiment](../examples/dipole.py) with
+From the [lab checkout](../paper/README.md#older-calculations),
+[run the experiment](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/dipole.py) with
 `python3 -B examples/dipole.py`. The script evaluates exact heat
 integrals in floating point, including the unforced tail after the last
 kick. These are paper calculations for parallel shears.
@@ -33,7 +34,7 @@ both cancellations.
 
 ## Add the pair to the original experiment
 
-Start at the [unit shear](../examples/README.md), with $N\ge8$
+Start at the [unit shear](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/README.md), with $N\ge8$
 restorations on $[0,H]$, $H=1/8$. Add the same pair at frequency $N$,
 now with $\beta=1/32$. The two shears are parallel, so there is no
 advection. The raw price of all interventions is at most

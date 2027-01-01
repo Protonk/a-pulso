@@ -200,7 +200,8 @@ other questions is unnecessary.
 
 ## Try it
 
-Run `python3 -B examples/forced_replay.py` from the root. The unit
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/forced_replay.py`. The unit
 force sustains a unit heat shear. Insert amplitude $z=-1/24$ at
 $\tau=1/24$ and switch off at $H=1/8$. The extra amplitude decays
 while the force continues to hold the background. The answer is
@@ -211,7 +212,7 @@ $$
 
 [The Lean example](../examples/RestoreShear.lean) supplies both arcs
 and proves this limit for arbitrary $z,H,\tau$. The
-[script](../examples/forced_replay.py) uses exact rational clocks
+[script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/forced_replay.py) uses exact rational clocks
 and floating-point heat formulas. It also checks uneven grids,
 endpoint jumps and jumps at existing nodes.
 

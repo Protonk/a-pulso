@@ -187,3 +187,36 @@ theorem no_decision_memory (ht : 0 < T) (hz : 0 < z) (small : z ≤ 1/24) (b : �
 
 end
 end APulso.Modes
+
+namespace APulso.Example
+open Toromi.Lifetime Toromi.Lifetime.Certificate Real APulso.Modes
+
+/-- On the first coordinate axis, the same three kicks at every frequency
+return the shear to rest with fixed action and zero net impulse. -/
+theorem loop {N : ℕ} (h : 0 < N) :
+    ∃ w : History (shearState 0) (shearState 0),
+      w.elapsed = 2 * (log 2 / (N:ℝ)^2) ∧ w.impulse = 0 ∧
+      3 * w.kickMass = 3 / 4 ∧ w.action = 1 / 192 := by
+  let p : Direction N := ⟨(N,0,0), rfl, by
+    simp [Toromi.Sobolev.length, Toromi.Sobolev.vector, EuclideanSpace.norm_eq,
+      Fin.sum_univ_three], h⟩
+  exact ⟨turn p, turn_elapsed p, turn_impulse p,
+    (congrArg (fun x => 3 * x) (turn_mass p)).trans (by norm_num), turn_action p⟩
+
+/-- The discounted observable stays strictly below one as the loop shrinks,
+even though the velocity returns to rest and the budget has a strict margin. -/
+theorem short_loop {ε : ℝ} (he : 0 < ε) :
+    ∃ w : History (shearState 0) (shearState 0),
+      0 < w.elapsed ∧ w.elapsed < ε ∧ w.impulse = 0 ∧ w.cost ≤ 3 / 4 ∧
+      w.weight * observable (shearState 0) = exp (-(1:ℝ) / 192) := by
+  obtain ⟨N,d,p,_⟩ := short_directions 1 (half_pos he)
+  have hn := (p 0).pos
+  obtain ⟨w,time,net,mass,act⟩ := loop hn
+  refine ⟨w, ?_, time.trans_lt (d.trans_lt (half_lt_self he)), net,
+    w.cost_le_kickMass.trans_eq mass, ?_⟩
+  · rw [time]
+    have : 0 < log 2 := log_pos (by norm_num)
+    positivity
+  · rw [History.weight, act, shear_zero, mul_one, neg_div]
+
+end APulso.Example

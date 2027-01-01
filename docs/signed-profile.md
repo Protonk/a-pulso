@@ -32,11 +32,13 @@ at the end takes another route to the same row equations.
 
 ## Run the test
 
+From the [lab checkout](../paper/README.md#older-calculations) run
+
 ```sh
 uv run --script examples/signed-profile.py
 ```
 
-The [experiment](../examples/signed-profile.py) constructs a different
+The [experiment](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/signed-profile.py) constructs a different
 signed profile at each depth $N$ for a kick of four and $H-s=1/2$. It
 then replays that profile forward with Fourier cutoffs 20 and 24.
 The table gives the largest absolute excess coefficient over the sampled

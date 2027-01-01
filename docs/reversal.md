@@ -257,8 +257,9 @@ Take $s=0$, $M=1$, $H=9/8$, $\varepsilon=1/128$.
 [ReversalExample](../APulso/ReversalExample.lean) proves the experiment
 with $d=1/32$, $B=9/8$. It certifies $\tau\in(0,1)$.
 
-Run `python3 -B examples/reversal.py` for a **numerical estimate**.
-The [script](../examples/reversal.py) retains rows $1$ through $N$
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/reversal.py` for a **numerical estimate**.
+The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/reversal.py) retains rows $1$ through $N$
 and sets the next to zero. Writing the positive-$x$ Fourier coefficients
 as $(-i)^m h_m$ gives $h_0=A/2$, $h_1=T$ and, for $m\ge1$,
 

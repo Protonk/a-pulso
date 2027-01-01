@@ -196,8 +196,9 @@ estimate for recovering a profile from noisy measurements.
 
 ## Try it
 
-Run `lake build APulso.SignalRecord APulso.SignalHistory` and
-`python3 -B examples/signal_return.py`. The [script](../examples/signal_return.py)
+Run `lake build APulso.SignalRecord APulso.SignalHistory` from the project root.
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/signal_return.py`. The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/signal_return.py)
 chooses $p,q$ on a grid with 512 steps and $|m|\le5$, then keeps them
 fixed while checking the return with 2048 steps and $|m|\le10$.
 It evolves the difference from the analytical direct signal to resolve

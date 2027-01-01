@@ -111,7 +111,8 @@ The [endpoint criterion](action-loop.md#what-to-retain) takes the
 limiting state as input. This experiment shows why a theory of rough
 forcing must also explain how that state is selected.
 
-Run `python3 -B examples/phase.py`. The [script](../examples/phase.py)
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/phase.py`. The [script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/phase.py)
 checks the predicted $b_\sigma$ and $D$ numerically with a finite band
 and fourth-order Runge–Kutta. Each coast uses its own endpoint values
 at the jump. At $N=64$ it separately halves the time step and enlarges

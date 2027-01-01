@@ -212,8 +212,9 @@ large instantaneous forces.
 
 ## Reproduce the experiment
 
-Run `python3 -B examples/still.py` with Python 3.8 or later.
-[The script](../examples/still.py) takes $r=1/64$, $L=2^{20}$ and
+In the [lab checkout](../paper/README.md#older-calculations), run
+`python3 -B examples/still.py` with Python 3.8 or later.
+[The script](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/still.py) takes $r=1/64$, $L=2^{20}$ and
 $m=1,\ldots,7$. It differentiates the row equation by the product
 rule, retains every frequency reached at each order, solves over
 rational real and imaginary parts, then checks the derivatives again
