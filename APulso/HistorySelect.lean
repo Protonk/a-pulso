@@ -15,6 +15,7 @@ noncomputable section
 
 open Real
 
+/-- A selected band with estimates on its own window and both bills paid. -/
 structure GuardedBand (u g : ℝ → State) (r a t b T σ L C K α N Z D : ℝ)
     (R : Lattice → ℝ → ℝ) (l : ℝ) (F : Finset Lattice) : Prop where
   ra : r ≤ a
@@ -22,7 +23,7 @@ structure GuardedBand (u g : ℝ → State) (r a t b T σ L C K α N Z D : ℝ)
   late : t < b
   attained : b < T
   room : b-t ≤ T-b
-  cap : BandBounds u r b L C
+  cap : WindowBounds u a t b L C N F
   margin : 0 < σ
   small : σ ≤ 1/4
   np : 1 ≤ N
@@ -129,7 +130,8 @@ theorem missed_guarded_band (run : Run u g s T) (hr : r ∈ Ico s T) (miss : ¬ 
     (fun i _ => intervalIntegral.integral_nonneg tb.le fun y _ => cost.nn i y) ret sm left right
   have jf := (js.trans sg).trans sub
   refine ⟨a,t,b,L,N,Z,D,J,aa.trans_le ha.1,(fresh.mono_left jf).mono_right Finset.subset_union_left,
-    score,floor,fun i hi => highRow i (gw (sg (js hi))),ra,ha.2,tb,bt,room,cap,
+    score,floor,fun i hi => highRow i (gw (sg (js hi))),ra,ha.2,tb,bt,room,
+    cap.window ra ha.2 tb.le np (fun i mem => (band i (sg (js mem))).2),
     sp,small,np,nk,zp,dp,pay,narrow,wide,zq,coarse,fine,delay,mass,?_,?_,
     fun i mem => band i (sg (js mem)),bills⟩
   · exact (Finset.sum_le_sum_of_subset_of_nonneg js

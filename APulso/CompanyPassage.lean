@@ -95,8 +95,8 @@ theorem GuardedBand.trim (h : GuardedBand u g r a t b T σ L C K α N Z D R l F)
   let B := (512*C/σ)*(b-t)*L^2*N^3/Z
   have bp : 0 < B := by unfold B; positivity
   have vp := h.height run hr
-  have cg := giving_cost run hr rt h.late h.attained h.cap h.np F upper vp σ
-  have ca := receipt_cost run hr h.ra h.early h.late.le h.attained h.cap h.small h.np F upper
+  have cg := giving_cost_on run hr rt h.late h.attained F h.cap.clock vp σ
+  have ca := receipt_cost_on run hr h.ra h.early h.late.le h.attained h.cap h.small h.np
   obtain ⟨J,sub,mass,ratio,floor',norm,cap⟩ := company_trim (q := loss u t b) (Y := Y) (v := v)
     sp cp lp np zp h.dp hp size vp (fun i hi => (h.rows i hi).lost) pass.pos
     (fun _ _ => intervalIntegral.integral_nonneg h.late.le (fun _ _ => sq_nonneg _))
@@ -118,7 +118,7 @@ theorem GuardedBand.trim (h : GuardedBand u g r a t b T σ L C K α N Z D R l F)
   refine ⟨J,P,Q,sub,safe.early,safe.late,pass.pos,fun i hi => vp i (sub hi),mass,ratio,floor',
     norm,pn,qn,?_,ql,qc,pi,qi,eq,eq',?_,?_,fun x => receiptWeight_one u a t x lp,
     ((weight_cont run (hr.1.trans h.ra) h.early.le (h.late.trans h.attained) L).pow 2).intervalIntegrable,
-    weight_cost run hr h.ra h.early h.late.le h.attained h.cap.toClockEnergy⟩
+    weight_cost_of_diss run hr h.ra h.early h.late.le h.attained h.cap.scale h.cap.diss⟩
   · intro i hi x
     rw [protectedEarly,mul_div_cancel₀ _ (zero_lt_one.trans_le (receiptWeight_one u a t x lp)).ne']
     exact pl i hi x

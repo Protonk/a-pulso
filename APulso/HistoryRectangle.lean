@@ -23,8 +23,8 @@ theorem GuardedBand.passages (h : GuardedBand u g r a t b T σ L C K α N Z D R 
     (run : Run u g s T) (hr : r ∈ Ico s T) (cost : BandError u s T R) (lp : 0 < l) :
     ∃ U, TwoPassages u g r a t b σ L F U ∧ ProtectedPassages u g r a t b σ L F U R l ∧
       (∑ p ∈ F, U p ^ 2 / ‖(u t).val p‖^2) ≤ (4*C^2 + 4*C*K^2)*L^2*N := by
-  obtain ⟨U,pass,bill,_⟩ := strip_rectangle_bill run hr h.ra h.early h.late h.attained h.cap
-    h.margin h.small h.np h.nk F h.rows h.band (fun p hp => (h.rows p hp).low)
+  obtain ⟨U,pass,bill,_⟩ := strip_rectangle_bill_on run hr h.ra h.early h.late h.attained h.cap
+    h.margin h.small h.np h.nk h.rows h.band (fun p hp => (h.rows p hp).low)
   exact ⟨U,pass,protected_passages run hr h.ra h.early h.late h.attained pass cost lp h.bills,bill⟩
 
 theorem RectRates.pair_mono {A P : Lattice → ℝ → ℝ}

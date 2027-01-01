@@ -114,7 +114,7 @@ theorem CompanyRates.small_giving_slope {Ω : Set (ℝ × ℝ)}
   have full : Integrable (fun z => Y z.1) (companyMeasure a t b) :=
     slope.comp_fst (volume.restrict (Ioo t b))
   have total : (∫ z, Y z.1 ∂companyMeasure a t b) ≤ A := by
-    have diss := band.cap.diss a t band.ra band.early band.late.le
+    have diss := band.cap.diss
     rw [intervalIntegral.integral_of_le band.early.le,integral_Ioc_eq_integral_Ioo] at diss
     rw [companyMeasure,integral_fun_fst Y,smul_eq_mul,Measure.real,Measure.restrict_apply_univ,
       Real.volume_Ioo,ENNReal.toReal_ofReal (sub_nonneg.mpr band.late.le)]

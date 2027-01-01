@@ -70,7 +70,7 @@ theorem FreshOrders.distinct (h : FreshOrders u B A requests H i x receive p)
 
 /-- Block each forbidden key in either sign, in either input slot.
 The resulting deletion list uses transported keys only. -/
-private theorem forbid (i : Lattice) (H : Finset Lattice) :
+theorem forbid_inputs (i : Lattice) (H : Finset Lattice) :
     ∃ S : Finset Lattice, S.card ≤ 4*H.card ∧ ∀ p ∉ S, FreshInputs (orderInputs i p) H := by
   let D := H ∪ H.image (fun q => -q)
   have hd : D.card ≤ 2*H.card :=
@@ -136,7 +136,7 @@ theorem fresh_orders_of_choices (requests : Finset ι) (H : Finset Lattice)
   | empty => exact ⟨fun _ => 0,by constructor <;> simp⟩
   | @insert j R off ih =>
     rw [card_insert_of_notMem off] at budget
-    obtain ⟨S,size,free⟩ := forbid (i j) H
+    obtain ⟨S,size,free⟩ := forbid_inputs (i j) H
     have sk : S.card ≤ k := by omega
     obtain ⟨a,above,mem,sign⟩ := guard j (mem_insert_self ..) S sk
     have count : (orderInputs (i j) a).card ≤ 2 :=

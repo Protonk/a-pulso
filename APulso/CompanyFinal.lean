@@ -83,6 +83,45 @@ private theorem company_block (run : Run u g s T) (hr : r ∈ Ico s T)
   · exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ =>
       (safe.late_le i z.2).trans (upperStrip_le ..)) (sqrt_nonneg _)
 
+/-- The deadline depends on the requested readings and headcount.
+The window, error and reserve may all be chosen afterwards. Only the
+estimates in the selected band and the two lower bounds enter here. -/
+theorem companies_of_guarded_band (run : Run u g s T) (hr : r ∈ Ico s T)
+    (co : 1 ≤ C) (kk : 0 < K) (sp : 0 < σ) (ap : 0 < α) (kp : 0 < κ) {P : ℝ} (pp : 0 < P) :
+    ∃ η μ δ χ : ℝ, 0 < η ∧ 0 < μ ∧ 0 < δ ∧ 0 < χ ∧
+      ∀ (j : ℕ) (M : ℝ), ∃ w < T, ∀ {a t b L N Z D l : ℝ}
+        {F : Finset Lattice} {R : Lattice → ℝ → ℝ} {E : Lattice → ℝ},
+        w < a → GuardedBand u g r a t b T σ L C K α N Z D R l F →
+        BandError u s T R → l ∈ Ioo (0:ℝ) 1 →
+        κ*(L*√(b-t)) ≤ score u t b → P ≤ N*Z →
+        (∀ i ∈ F, E i ≤ σ*‖(u t).val i‖^2/4) →
+        CompanyBlock u g r a t b T η μ δ κ χ M E R l F j := by
+  obtain ⟨δ,dp,region⟩ := company_region ap sp co
+  let e := companyPrice α σ C K
+  have ep : 0 < e := companyPrice_pos ap sp (zero_lt_one.trans_le co) K
+  let μ := √(e/8)
+  have eq : μ^2 = e/8 := Real.sq_sqrt (by positivity)
+  have cp := zero_lt_one.trans_le co
+  refine ⟨e/2,μ,δ,_,half_pos ep,by unfold μ; positivity,dp,fractionPrice_pos dp sp cp kk pp,?_⟩
+  intro j M
+  obtain ⟨w,wt,deadline⟩ := company_deadline run dp kp M
+  obtain ⟨z,zt,cheap⟩ := strip_diagonal_late run hr (by positivity : 0 < e/(8*((j:ℝ)+1)))
+  refine ⟨max w z,max_lt wt zt,?_⟩
+  intro a t b L N Z D l F R E late h cost hl score floor reserve
+  obtain ⟨wa,za⟩ := max_lt_iff.mp late
+  obtain ⟨U,pass,safe,bill⟩ := h.passages run hr cost hl.1
+  obtain ⟨J,P,Q,rates⟩ := h.trim run hr pass safe bill
+  obtain ⟨Ω,ho,tests,pay⟩ := region run hr cost hl.1 h rates
+  have tiny := deadline a t b L wa (hr.1.trans h.ra) h.early h.late h.attained h.cap.scale score
+  have small := (safe.diagonal pass).trans_lt (cheap t b (za.trans h.early)
+    (h.ra.trans_lt h.early) h.late h.attained F σ)
+  have bound := (lt_div_iff₀ (by positivity : 0 < 8*((j:ℝ)+1))).mp small
+  refine company_block run hr h cost hl.1 hl.2 dp
+    pass safe reserve tiny ho tests score pp floor kk (half_pos ep) ?_
+  have le := pay.trans (companyMass_le_commonCredit safe.early safe.late pass.pos ho j μ μ)
+  change e ≤ _ at le
+  linarith only [le,bound,eq]
+
 /-- A missed forced horizon forces large companies for every error
 with a band bound. The number and both raw readings can be prescribed. -/
 theorem missed_companies (run : Run u g s T) (hr : r ∈ Ico s T) (miss : ¬ Joins u g s T) :
@@ -94,35 +133,19 @@ theorem missed_companies (run : Run u g s T) (hr : r ∈ Ico s T) (miss : ¬ Joi
         ∃ F : Finset Lattice, Disjoint F (H ∪ H.image (fun p => -p)) ∧
           CompanyBlock u g r a t b T η μ δ κ χ M E R l F j := by
   obtain ⟨C,K,σ,α,κ,co,ko,sp,ap,kp,blocks⟩ := missed_guarded_band run hr miss
-  obtain ⟨δ,dp,region⟩ := company_region ap sp co
-  let e := companyPrice α σ C K
-  have ep : 0 < e := companyPrice_pos ap sp (zero_lt_one.trans_le co) K
-  let μ := √(e/8)
-  have eq : μ^2 = e/8 := Real.sq_sqrt (by positivity)
   have cp := zero_lt_one.trans_le co
   have kk := zero_lt_one.trans_le ko
   have pp := laterPrice_pos ap (by positivity : 0 < (κ/4/C)^2/4) kk
-  refine ⟨e/2,μ,δ,κ,_,half_pos ep,by unfold μ; positivity,dp,kp,
-    fractionPrice_pos dp sp cp kk pp,?_⟩
+  obtain ⟨η,μ,δ,χ,ep,mp,dp,xp,next⟩ := companies_of_guarded_band run hr co kk sp ap kp pp
+  refine ⟨η,μ,δ,κ,χ,ep,mp,dp,kp,xp,?_⟩
   intro E en fin R cost l hl a₀ ha H j M
-  obtain ⟨w,wt,deadline⟩ := company_deadline run dp kp M
-  obtain ⟨z,zt,cheap⟩ := strip_diagonal_late run hr (by positivity : 0 < e/(8*((j:ℝ)+1)))
-  obtain ⟨a,t,b,L,N,Z,D,F,late,fresh,score,floor,reserve,h⟩ := blocks E en fin R cost l hl.1 (max a₀ (max w z))
-    ⟨ha.1.trans (le_max_left ..),max_lt ha.2 (max_lt wt zt)⟩ (H ∪ H.image (fun p => -p))
-  obtain ⟨aa,other⟩ := max_lt_iff.mp late
-  obtain ⟨wa,za⟩ := max_lt_iff.mp other
-  obtain ⟨U,pass,safe,bill⟩ := h.passages run hr cost hl.1
-  obtain ⟨J,P,Q,rates⟩ := h.trim run hr pass safe bill
-  obtain ⟨Ω,ho,tests,pay⟩ := region run hr cost hl.1 h rates
-  have tiny := deadline a t b L wa (hr.1.trans h.ra) h.early h.late h.attained h.cap.scale score
-  have small := (safe.diagonal pass).trans_lt (cheap t b (za.trans h.early)
-    (h.ra.trans_lt h.early) h.late h.attained F σ)
-  have bound := (lt_div_iff₀ (by positivity : 0 < 8*((j:ℝ)+1))).mp small
-  refine ⟨a,t,b,aa,h.early,h.late,h.attained,F,fresh,company_block run hr h cost hl.1 hl.2 dp
-    pass safe reserve tiny ho tests score pp floor kk (half_pos ep) ?_⟩
-  have le := pay.trans (companyMass_le_commonCredit safe.early safe.late pass.pos ho j μ μ)
-  change e ≤ _ at le
-  linarith only [le,bound,eq]
+  obtain ⟨w,wt,close⟩ := next j M
+  obtain ⟨a,t,b,L,N,Z,D,F,late,fresh,score,floor,reserve,h⟩ :=
+    blocks E en fin R cost l hl.1 (max a₀ w)
+      ⟨ha.1.trans (le_max_left ..),max_lt ha.2 wt⟩ (H ∪ H.image (fun p => -p))
+  obtain ⟨aa,wa⟩ := max_lt_iff.mp late
+  exact ⟨a,t,b,aa,h.early,h.late,h.attained,F,fresh,
+    close wa h cost hl score floor reserve⟩
 
 /-- Record any old history, set the growth multiple A, the fraction l
 and the accuracy ε of the earlier receipt, and allow k further deletions

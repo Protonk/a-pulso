@@ -76,12 +76,12 @@ theorem company_fraction (h : GuardedBand u g r a t b T σ L C K α N Z D R l F)
       exact h.nk
     rw [mul_assoc,mul_comm B]
     exact mul_le_mul root (nk.trans (le_add_of_nonneg_left (by positivity))) (by positivity) lp.le
-  have work (y : ℝ) (hy : y ∈ Icc r b) :
+  have work (y : ℝ) (hy : y ∈ Icc a b) :
       (∑ i ∈ F, ‖out (u y) {i}‖) ≤ C*L*√L*(2*N) := by
     simpa only [out,Finset.sum_singleton,norm_neg,Real.norm_eq_abs] using
-      h.cap.work y hy (2*N) (by linarith only [h.np]) F (fun i hi => (h.band i hi).2)
-  have hx : z.1 ∈ Icc r b := ⟨h.ra.trans read.early.1.le,(read.early.2.trans h.late).le⟩
-  have hy : z.2 ∈ Icc r b := ⟨h.ra.trans (h.early.trans read.late.1).le,read.late.2.le⟩
+      h.cap.work y hy
+  have hx : z.1 ∈ Icc a b := ⟨read.early.1.le,(read.early.2.trans h.late).le⟩
+  have hy : z.2 ∈ Icc a b := ⟨(h.early.trans read.late.1).le,read.late.2.le⟩
   constructor
   · refine scaled_fraction bp cp lp root dp (sqrt_pos.mpr early) ?_ first read.scaled.1.le
     exact (Finset.sum_le_sum fun i _ => receiving_le u g r z.1 i).trans (work z.1 hx)

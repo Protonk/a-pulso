@@ -68,6 +68,13 @@ private theorem input_count (h : FreshOrders u B A J H i x receive p) :
     obtain ⟨j,hj,m⟩ := mem_biUnion.mp hq
     exact h.outside j hj q m
 
+/-- Each signed order uses two input classes, both outside the retired list. -/
+theorem FreshOrders.count (h : FreshOrders u B A J H i x receive p) :
+    ((usedInputs J i p).image fun q => ({q,-q} : Finset Lattice)).card = 2 * J.card ∧
+    Disjoint ((usedInputs J i p).image fun q => ({q,-q} : Finset Lattice))
+      (H.image fun q => ({q,-q} : Finset Lattice)) :=
+  input_count h
+
 theorem HistoryUsing.count (h : HistoryUsing u g s b₀ A V B J H i x receive D) :
     (D.image fun p => ({p,-p} : Finset Lattice)).card = 14 * J.card ∧
     Disjoint (D.image fun p => ({p,-p} : Finset Lattice))
