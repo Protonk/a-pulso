@@ -53,15 +53,17 @@ private theorem order_price (hv : Allowance V) (v : State) (i p : Lattice) :
     (kernel_price (frequency_gap hp) (frequency_gap hq) (norm_nonneg _) tri)
     (sq_nonneg _)).trans_eq (by ring)
 
-/-- One bound for all finite lists, at any date in the motion. -/
-theorem Inventory.mix_bound (hv : Inventory u g s b₀ T V) :
+/-- A finite second derivative on the allowance pays a full derivative
+on the convolution. -/
+theorem Allowance.mix_bound (hv : Allowance V)
+    (second : Summable (fun p => (length p ^ 2 * V p)^2)) :
     ∃ C : ℝ, ∀ (v : State) (F : Finset Lattice),
       (∑ i ∈ F, (1+length i)^2 * mixCost V v i ^ 2) ≤ C * slopeSize v := by
   let W (p : Lattice) := 1 / length p ^ 4
   let H (p : Lattice) := length p * V p
   have sw : Summable W := LatticeBound.summable_inverse_fourth
   have sh : Summable (fun p => (length p * H p)^2) := by
-    simpa only [H,← mul_assoc,← sq] using hv.second
+    simpa only [H,← mul_assoc,← sq] using second
   refine ⟨(9 * (∑' p, W p) + ∑' p, W p) * (∑' p, (length p * H p)^2), ?_⟩
   intro v F
   let x (p : Lattice) := ‖v.val p‖
@@ -86,10 +88,16 @@ theorem Inventory.mix_bound (hv : Inventory u g s b₀ T V) :
   refine Eventually.of_forall fun S => ?_
   have nn (p : Lattice) : 0 ≤ 9 * W p + W (i-p) := by unfold W; positivity
   refine (sum_sq_le_sum_mul_sum_of_sq_le_mul S
-    (fun p _ => nn p) (fun p _ => fn i p) (fun p _ => order_price hv.toAllowance v i p)).trans ?_
+    (fun p _ => nn p) (fun p _ => fn i p) (fun p _ => order_price hv v i p)).trans ?_
   exact mul_le_mul ((price.summable.sum_le_tsum S (fun p _ => nn p)).trans_eq price.tsum_eq)
     ((fs i).sum_le_tsum S (fun p _ => fn i p)) (sum_nonneg fun p _ => fn i p)
     (by unfold W; positivity)
+
+/-- One bound for all finite lists, at any date in the motion. -/
+theorem Inventory.mix_bound (hv : Inventory u g s b₀ T V) :
+    ∃ C : ℝ, ∀ (v : State) (F : Finset Lattice),
+      (∑ i ∈ F, (1+length i)^2 * mixCost V v i ^ 2) ≤ C * slopeSize v :=
+  hv.toAllowance.mix_bound hv.second
 
 end
 end APulso.CutFlow

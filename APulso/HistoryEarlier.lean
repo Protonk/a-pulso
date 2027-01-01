@@ -70,13 +70,13 @@ private theorem earlier_integrable (run : Run u g s T) (hv : Allowance V)
   exact ((rate.inf (paid.mono (Icc_subset_Icc_left st))).sup
     continuousOn_const).intervalIntegrable_of_Icc tz
 
-private theorem earlier_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
+private theorem earlier_bill {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico s T)
     (hv : Allowance V) (ha : 1 ≤ A) (hl : 0 < l) (ne : i ≠ 0) (k : ℕ)
-    (cap : ‖(u b₀).val i‖^2 + (∫ w in s..T, ‖(g w).val i‖^2 / length i^2) ≤ V i^2)
-    (bt : b₀ ≤ τ) (tz : τ ≤ z) (zt : z < T)
-    (hit : ‖(u τ).val i‖ = A * V i) :
+    (cap : ‖(u b₀).val i‖^2 + (∫ w in s..T, ‖(g w).val i‖^2 / length i^2) ≤ R^2)
+    (bt : b₀ ≤ τ) (tz : τ ≤ z) (zt : z < T) (zb : z ≤ b) (be : b ≤ T)
+    (hit : ‖(u τ).val i‖ = A * R) :
     ‖(u z).val i‖^2 ≤ (∫ w in τ..z, earlierRate u g V A l k i w) +
-      A^2 * (3 * V i^2 + 6/l^2 * (∫ w in b₀..T, mixCost V (u w) i^2) +
+      A^2 * (3 * R^2 + 6/l^2 * (∫ w in b₀..b, mixCost V (u w) i^2) +
         2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i)) := by
   have hi := zero_lt_one.trans_le (frequency_gap ne)
   have st := hb.1.trans bt
@@ -90,6 +90,9 @@ private theorem earlier_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
     exact Icc_subset_Icc_left hb.1))
   have mix := (hv.mix_integrals run hb).1 i ne
   have inp := inputSquares_integrable run hb i
+  have sub' : uIcc b₀ b ⊆ uIcc b₀ T := by
+    rw [uIcc_of_le (bt.trans (tz.trans zb)),uIcc_of_le hb.2.le]
+    exact Icc_subset_Icc_right be
   have m := mix.mono_set sub
   have d := inp.mono_set sub
   have rate := earlier_integrable run hv st tz zt A l k i
@@ -108,14 +111,14 @@ private theorem earlier_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
   have fs := (intervalIntegral.integral_mono_interval st tz zt.le
     (Eventually.of_forall fun _ => div_nonneg (sq_nonneg _) (sq_nonneg _)) fg).trans
     ((le_add_of_nonneg_left (sq_nonneg _)).trans cap)
-  have ms := intervalIntegral.integral_mono_interval bt tz zt.le
-    (Eventually.of_forall fun _ => sq_nonneg _) mix
+  have ms := intervalIntegral.integral_mono_interval bt tz zb
+    (Eventually.of_forall fun _ => sq_nonneg _) (mix.mono_set sub')
   have ds := intervalIntegral.integral_mono_interval bt tz zt.le
     (Eventually.of_forall fun _ => Brocot.inputSquares_nn ..) inp
   have up := add_le_add (add_le_add (mul_le_mul_of_nonneg_left fs zero_le_two)
     (mul_le_mul_of_nonneg_left ms (show 0 ≤ M by unfold M; positivity)))
     (mul_le_mul_of_nonneg_left ds (show 0 ≤ D by unfold D; positivity))
-  change _ ≤ _ + A^2 * (3 * V i^2 + M * _ + D * _)
+  change _ ≤ _ + A^2 * (3 * R^2 + M * _ + D * _)
   linarith only [due,mul_le_mul_of_nonneg_left up (sq_nonneg A)]
 
 private theorem earlier_point (tz : τ < z) (hl : 0 < l)
@@ -134,6 +137,52 @@ private theorem earlier_point (tz : τ < z) (hl : 0 < l)
 
 /-- A one-derivative allowance is enough if it covers the starting
 square and force at this key and the total bill is small enough. -/
+theorem earlier_receipt_on {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico s T)
+    (hv : Allowance V) (ha : 1 ≤ A) (hl : 0 < l) (small : ε < 1)
+    (larger : V i ≤ R) (ne : i ≠ 0) (zb : z ≤ b) (be : b ≤ T)
+    (cap : ‖(u b₀).val i‖^2 + (∫ w in s..T, ‖(g w).val i‖^2 / length i^2) ≤ R^2)
+    (hz : z ∈ Ioo b₀ T)
+    (pay : A^2 * (3 * R^2 + 6/l^2 * (∫ w in b₀..b, mixCost V (u w) i^2) +
+      2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i)) <
+        ε*‖(u z).val i‖^2) :
+    ∃ τ ∈ Ico b₀ z, (∀ w ∈ Ioc τ z, Above V A (u w) i) ∧
+      (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (min (rowRate u g w i)
+        (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
+      ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
+        inputCost V A k (u w) i < l * LineWork.work (u w) i := by
+  have an := zero_le_one.trans ha
+  have mn := intervalIntegral.integral_nonneg (hz.1.le.trans zb) (μ := volume)
+    (f := fun w => mixCost V (u w) i^2) (fun _ _ => sq_nonneg _)
+  have dn := intervalIntegral.integral_nonneg hb.2.le (μ := volume)
+    (f := fun w => Brocot.inputSquares (u w) i) (fun _ _ => Brocot.inputSquares_nn ..)
+  have rn := (hv.nn i).trans larger
+  have finish : A*R < ‖(u z).val i‖ := by
+    apply (sq_lt_sq₀ (mul_nonneg an rn) (norm_nonneg _)).mp
+    rw [mul_pow]
+    refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left ?_ (sq_nonneg A))
+      (pay.trans_le (mul_le_of_le_one_left (sq_nonneg _) small.le))
+    exact ((le_mul_of_one_le_left (sq_nonneg _) (by norm_num : (1:ℝ) ≤ 3)).trans
+      (le_add_of_nonneg_right (by positivity))).trans (le_add_of_nonneg_right (by positivity))
+  have start : ‖(u b₀).val i‖ ≤ A*R := by
+    have nn := intervalIntegral.integral_nonneg run.lt.le (μ := volume)
+      (f := fun w => ‖(g w).val i‖^2 / length i^2) (fun _ _ => by positivity)
+    exact ((sq_le_sq₀ (norm_nonneg _) rn).mp
+      ((le_add_of_nonneg_right nn).trans cap)).trans (le_mul_of_one_le_left rn ha)
+  have arc := run.arc z ⟨hb.1.trans hz.1.le,hz.2⟩
+  have cont := (OutputMass.row_cont arc.regular i).norm.mono (Icc_subset_Icc_left hb.1)
+  obtain ⟨τ,bt,tz,hit,high⟩ := strip_last hz.1.le cont start finish
+  have core := earlier_bill run hb hv ha hl ne k cap bt tz.le hz.2 zb be hit
+  have big : (1-ε)*‖(u z).val i‖^2 < ∫ w in τ..z, earlierRate u g V A l k i w := by
+    linarith only [core,pay]
+  refine ⟨τ,⟨bt,tz⟩,?_,big,earlier_point tz hl
+    (earlier_integrable run hv (hb.1.trans bt) tz.le hz.2 A l k i)
+    (lt_of_le_of_lt (mul_nonneg (sub_nonneg.mpr small.le) (sq_nonneg _)) big)⟩
+  intro w hw
+  apply lt_of_le_of_lt (mul_le_mul_of_nonneg_left larger an)
+  rcases hw.2.eq_or_lt with rfl|lt
+  · exact finish
+  exact high w ⟨hw.1,lt⟩
+
 theorem earlier_receipt_of_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
     (hv : Allowance V) (ha : 1 ≤ A) (hl : 0 < l) (small : ε < 1)
     (cap : ‖(u b₀).val i‖^2 + (∫ w in s..T, ‖(g w).val i‖^2 / length i^2) ≤ V i^2)
@@ -146,39 +195,14 @@ theorem earlier_receipt_of_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
         (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
       ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
         inputCost V A k (u w) i < l * LineWork.work (u w) i := by
-  have an := zero_le_one.trans ha
-  have mn := intervalIntegral.integral_nonneg hb.2.le (μ := volume)
-    (f := fun w => mixCost V (u w) i^2) (fun _ _ => sq_nonneg _)
-  have dn := intervalIntegral.integral_nonneg hb.2.le (μ := volume)
-    (f := fun w => Brocot.inputSquares (u w) i) (fun _ _ => Brocot.inputSquares_nn ..)
-  have finish : A*V i < ‖(u z).val i‖ := by
-    apply (sq_lt_sq₀ (mul_nonneg an (hv.nn i)) (norm_nonneg _)).mp
-    rw [mul_pow]
-    refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left ?_ (sq_nonneg A))
-      (pay.trans_le (mul_le_of_le_one_left (sq_nonneg _) small.le))
-    exact ((le_mul_of_one_le_left (sq_nonneg _) (by norm_num : (1:ℝ) ≤ 3)).trans
-      (le_add_of_nonneg_right (by positivity))).trans (le_add_of_nonneg_right (by positivity))
   have ne : i ≠ 0 := by
     rintro rfl
-    simp [hv.zero,(u z).property.1.1] at finish
-  have start : ‖(u b₀).val i‖ ≤ A*V i := by
-    have nn := intervalIntegral.integral_nonneg run.lt.le (μ := volume)
-      (f := fun w => ‖(g w).val i‖^2 / length i^2) (fun _ _ => by positivity)
-    exact ((sq_le_sq₀ (norm_nonneg _) (hv.nn i)).mp
-      ((le_add_of_nonneg_right nn).trans cap)).trans (le_mul_of_one_le_left (hv.nn i) ha)
-  have arc := run.arc z ⟨hb.1.trans hz.1.le,hz.2⟩
-  have cont := (OutputMass.row_cont arc.regular i).norm.mono (Icc_subset_Icc_left hb.1)
-  obtain ⟨τ,bt,tz,hit,high⟩ := strip_last hz.1.le cont start finish
-  have core := earlier_bill run hb hv ha hl ne k cap bt tz.le hz.2 hit
-  have big : (1-ε)*‖(u z).val i‖^2 < ∫ w in τ..z, earlierRate u g V A l k i w := by
-    linarith only [core,pay]
-  refine ⟨τ,⟨bt,tz⟩,?_,big,earlier_point tz hl
-    (earlier_integrable run hv (hb.1.trans bt) tz.le hz.2 A l k i)
-    (lt_of_le_of_lt (mul_nonneg (sub_nonneg.mpr small.le) (sq_nonneg _)) big)⟩
-  intro w hw
-  rcases hw.2.eq_or_lt with rfl|lt
-  · exact finish
-  exact high w ⟨hw.1,lt⟩
+    have d := intervalIntegral.integral_nonneg hb.2.le (μ := volume)
+      (f := fun w => mixCost V (u w) 0^2) (fun _ _ => sq_nonneg _)
+    simp only [(u z).property.1.1,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero,
+      show length 0 = 0 by simp [length,vector],div_zero,zero_mul] at pay
+    exact pay.not_ge (by positivity)
+  exact earlier_receipt_on run hb hv ha hl small le_rfl ne hz.2.le le_rfl cap hz pay
 
 /-- Each key exceeding its later allowance has its own last crossing.
 The earlier receipt pays for all but an ε fraction of the final square,

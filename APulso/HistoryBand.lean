@@ -11,7 +11,7 @@ noncomputable section
 
 variable {u g : ℝ → State} {s T A N : ℝ} {V Z : Lattice → ℝ}
 
-private theorem amplitude_slope (v : State) :
+theorem amplitude_slope (v : State) :
     HasSum (fun p => (length p * ‖v.val p‖)^2) (slopeSize v) := by
   simpa only [profile,pow_one,slopeSize] using squares v 1 (by decide)
 
@@ -50,7 +50,7 @@ private theorem mix_pair (v : State) (hz : V 0 = 0) {H W : ℝ}
     (mul_nonneg np.le (sum_nonneg fun _ _ => sq_nonneg _)) wn).trans_eq ?_
   ring
 
-private theorem list_pair (v : State) (k : ℕ) (np : 0 < N)
+theorem list_pair (v : State) (k : ℕ) (np : 0 < N)
     (F : Finset Lattice) (high : ∀ p ∈ F, N ≤ length p) :
     (∑ p ∈ F, ‖v.val p‖ * Real.sqrt (k * inputSquares v p)) ≤
       Real.sqrt (k * energy v) * slopeSize v / N := by

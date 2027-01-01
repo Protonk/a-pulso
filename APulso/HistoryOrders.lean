@@ -66,12 +66,19 @@ theorem Orders.bandError (h : Orders u g s b₀ T V B A l ε k) :
     historyCost_band h.run h.allowance h.factor k⟩
 
 /-- The old inventory may already include extra retired keys. -/
-theorem orders_of_inventory (run : Run u g s T) (hb : b₀ ∈ Ico s T)
+theorem orders_with_budget (run : Run u g s T) (hb : b₀ ∈ Ico s T)
     (hv : Inventory u g s b₀ T V) (ha : 1 ≤ A) (hl : 0 < l) (lt : l < 1)
     (he : 0 < ε) (small : ε < 1) (k : ℕ) :
-    ∃ B, Orders u g s b₀ T V B A l ε k := by
+    ∃ B, Orders u g s b₀ T V B A l ε k ∧
+      ∀ i ≠ 0, 2*k/(l^2*length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i) ≤ B i^2 := by
   obtain ⟨B,hB,pay⟩ := historyReserve run hb hv hl he k
-  refine ⟨B,run,hb,hv,hB,ha,⟨hl,lt⟩,⟨he,small⟩,?_,?_⟩
+  have budget : ∀ i ≠ 0, 2*k/(l^2*length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i) ≤ B i^2 := by
+    intro i hi
+    have mn := intervalIntegral.integral_nonneg hb.2.le (μ := MeasureTheory.volume)
+      (f := fun w => mixCost V (u w) i^2) (fun _ _ => sq_nonneg _)
+    exact le_trans (le_add_of_nonneg_left (by positivity))
+      ((pay i hi).trans (mul_le_of_le_one_left (sq_nonneg _) small.le))
+  refine ⟨B,⟨run,hb,hv,hB,ha,⟨hl,lt⟩,⟨he,small⟩,?_,?_⟩,budget⟩
   · intro i
     by_cases iz : i = 0
     · rw [iz,hv.zero,hB.zero]
@@ -89,6 +96,13 @@ theorem orders_of_inventory (run : Run u g s T) (hb : b₀ ∈ Ico s T)
   have live : w ∈ Ioo b₀ T := ⟨hτ.1.trans_lt hw.1,hw.2.trans hz.2⟩
   exact ⟨τ,hτ,above,paid,w,hw,up,guard,hv.earlier_order run live ha hl lt.le
     (above w ⟨hw.1,hw.2.le⟩) up guard⟩
+
+theorem orders_of_inventory (run : Run u g s T) (hb : b₀ ∈ Ico s T)
+    (hv : Inventory u g s b₀ T V) (ha : 1 ≤ A) (hl : 0 < l) (lt : l < 1)
+    (he : 0 < ε) (small : ε < 1) (k : ℕ) :
+    ∃ B, Orders u g s b₀ T V B A l ε k := by
+  obtain ⟨B,h,_⟩ := orders_with_budget run hb hv ha hl lt he small k
+  exact ⟨B,h⟩
 
 /-- Choose both allowances before choosing the late band or the dates. -/
 theorem history_orders (run : Run u g s T) (hb : b₀ ∈ Ico s T)
