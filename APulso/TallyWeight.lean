@@ -36,11 +36,11 @@ theorem weight_cont (run : Run u g s T) (sa : s ≤ a) (at' : a ≤ t) (lt : t <
     ((run.arc t ⟨sa.trans at',lt⟩).slope_cont.mono (Icc_subset_Icc_left sa)
       |>.const_mul (Real.sqrt (t-a) / L))).sqrt
 
-theorem weight_cost (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem weight_cost_of_diss (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra : r ≤ a) (at' : a < t) (tb : t ≤ b) (bt : b < T)
-    (cap : ClockEnergy u r b L C) :
+    (scale : 1 ≤ L) (diss : (∫ x in a..t, Brocot.slopeSize (u x)) ≤ C*L*Real.sqrt (t-a)) :
     (∫ x in a..t, receiptWeight u a t L x ^ 2) ≤ (1+C)*(t-a) := by
-  have lp := zero_lt_one.trans_le cap.scale
+  have lp := zero_lt_one.trans_le scale
   have yc := (run.arc t ⟨hr.1.trans (ra.trans at'.le),tb.trans_lt bt⟩).slope_cont.mono
     (Icc_subset_Icc_left (hr.1.trans ra))
   have yi := (yc.intervalIntegrable_of_Icc (μ := volume) at'.le).const_mul (Real.sqrt (t-a) / L)
@@ -50,12 +50,18 @@ theorem weight_cost (run : Run u g s T) (hr : r ∈ Ico s T)
   simp_rw [eq]
   rw [intervalIntegral.integral_add intervalIntegrable_const yi,
     intervalIntegral.integral_const,smul_eq_mul,mul_one,intervalIntegral.integral_const_mul]
-  refine le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left (cap.diss a t ra at' tb)
+  refine le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left diss
     (by positivity : 0 ≤ Real.sqrt (t-a) / L))) ?_
   have d := Real.sq_sqrt (sub_nonneg.mpr at'.le)
   apply le_of_eq
   field_simp
   linarith only [congrArg (fun v => C*v) d]
+
+theorem weight_cost (run : Run u g s T) (hr : r ∈ Ico s T)
+    (ra : r ≤ a) (at' : a < t) (tb : t ≤ b) (bt : b < T)
+    (cap : ClockEnergy u r b L C) :
+    (∫ x in a..t, receiptWeight u a t L x ^ 2) ≤ (1+C)*(t-a) :=
+  weight_cost_of_diss run hr ra at' tb bt cap.scale (cap.diss a t ra at' tb)
 
 theorem on_part {f : ℝ → ℝ} {x y : ℝ} (hf : IntervalIntegrable f volume r T)
     (rx : r ≤ x) (xy : x ≤ y) (yt : y ≤ T) : IntervalIntegrable f volume x y := by

@@ -69,14 +69,14 @@ private theorem split_cost (v : State) {p : Lattice} {N : ℝ} (nn : 0 ≤ N)
 
 section
 variable (v : State) {M N : ℝ} (mn : 0 ≤ M)
-    (tail : ∀ R : ℝ, 1 ≤ R → ∀ G : Finset Lattice,
+    (tail : ∀ R : ℝ, 1 ≤ R → R ≤ 4*N → ∀ G : Finset Lattice,
       (∀ p ∈ G, R ≤ length p) → R * (∑ p ∈ G, ‖v.val p‖^2) ≤ M)
 
 include tail mn in
 private theorem short_sum (nn : 0 ≤ N) :
     ∃ A : ℝ, 0 ≤ A ∧ A ≤ 16*M*N ∧ HasSum (fun q => (length q * shortInput v N q)^2) A := by
   have bound (G : Finset Lattice) : ∑ q ∈ G, (length q * shortInput v N q)^2 ≤ 16*M*N := by
-    have cap := low_slope_of_tail v tail mn (by positivity : 0 ≤ 4*N)
+    have cap := low_slope_of_tail_through v tail mn (by positivity : 0 ≤ 4*N)
       (G.filter fun p => length p ≤ 4*N) (fun p hp => (mem_filter.mp hp).2)
     rw [sum_filter] at cap
     simpa [shortInput,mul_ite,ite_pow,profile] using cap.trans_eq (by ring : 4*M*(4*N) = 16*M*N)
@@ -90,7 +90,7 @@ private theorem long_sum (one : 1 ≤ N) :
   have bound (G : Finset Lattice) : ∑ q ∈ G, longSquare v N q ≤ M/N := by
     unfold longSquare
     rw [← sum_filter,le_div_iff₀ pos,mul_comm]
-    exact tail N one _ fun q hq => (mem_filter.mp hq).2
+    exact tail N one (by linarith only [one]) _ fun q hq => (mem_filter.mp hq).2
   have nn (q) : 0 ≤ longSquare v N q := by unfold longSquare; split <;> positivity
   exact ⟨_,(summable_of_sum_le nn bound).hasSum,
     (le_div_iff₀' pos).mp (Real.tsum_le_of_sum_le nn bound)⟩
@@ -143,7 +143,8 @@ private theorem shell_work (one : 1 ≤ N) (F : Finset Lattice)
     (high : ∀ p ∈ F, N ≤ length p) (low : ∀ p ∈ F, length p ≤ 2*N) :
     ∑ p ∈ F, |LineWork.work v p| ≤ 1200*M*Real.sqrt M*N := by
   have np := zero_lt_one.trans_le one
-  have energy : (∑ p ∈ F, ‖v.val p‖^2) ≤ M/N := (le_div_iff₀' np).mpr (tail N one F high)
+  have energy : (∑ p ∈ F, ‖v.val p‖^2) ≤ M/N :=
+    (le_div_iff₀' np).mpr (tail N one (by linarith only [one]) F high)
   have cs : (∑ p ∈ F, |LineWork.work v p|)^2 ≤
       (∑ p ∈ F, ‖v.val p‖^2) * ∑ p ∈ F, 4*‖bilinear v.val v.val p‖^2 := by
     refine sum_sq_le_sum_mul_sum_of_sq_le_mul F (fun _ _ => sq_nonneg _)
@@ -161,9 +162,9 @@ private theorem shell_work (one : 1 ≤ N) (F : Finset Lattice)
   ring
 
 include tail mn in
-private theorem low_work {R : ℝ} (one : 1 ≤ R) (F : Finset Lattice)
-    (low : ∀ p ∈ F, length p ≤ R) :
-    ∑ p ∈ F, |LineWork.work v p| ≤ 2400*M*Real.sqrt M*R := by
+private theorem low_work (one : 1 ≤ N) (F : Finset Lattice)
+    (low : ∀ p ∈ F, length p ≤ N) :
+    ∑ p ∈ F, |LineWork.work v p| ≤ 2400*M*Real.sqrt M*N := by
   obtain ⟨n,lo,hi⟩ := exists_nat_pow_near one (by norm_num : (1:ℝ) < 2)
   have cut : (∑ p ∈ F, |LineWork.work v p|) = ∑ p ∈ F.erase 0, |LineWork.work v p| := by
     by_cases zero : 0 ∈ F
@@ -173,13 +174,17 @@ private theorem low_work {R : ℝ} (one : 1 ≤ R) (F : Finset Lattice)
   have start (p) (hp : p ∈ F.erase 0) := frequency_gap (mem_erase.mp hp).1
   have top (p) (hp : p ∈ F.erase 0) := (low p (mem_erase.mp hp).2).trans_lt hi
   rw [cut,SquarePartition.partition length _ _ start top]
-  have shell (i : ℕ) (_ : i ∈ range (n+1)) :=
-    shell_work v mn tail (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2))
-      (LineScale.band (F.erase 0) i) (fun _ hp => (mem_filter.mp hp).2.1)
-      (fun _ hp => (mem_filter.mp hp).2.2.le)
+  have shell (i : ℕ) (hi : i ∈ range (n+1)) :
+      ∑ p ∈ LineScale.band (F.erase 0) i, |LineWork.work v p| ≤ 1200*M*Real.sqrt M*2^i := by
+    have top : (2:ℝ)^i ≤ N :=
+      (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (Nat.le_of_lt_succ (mem_range.mp hi))).trans lo
+    exact shell_work v mn (fun R ro le =>
+      tail R ro (le.trans (mul_le_mul_of_nonneg_left top (by norm_num))))
+      (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2)) _
+      (fun _ hp => (mem_filter.mp hp).2.1) (fun _ hp => (mem_filter.mp hp).2.2.le)
   refine (sum_le_sum shell).trans ?_
   rw [← mul_sum]
-  have geo : (∑ i ∈ range (n+1), (2:ℝ)^i) ≤ 2*R := by
+  have geo : (∑ i ∈ range (n+1), (2:ℝ)^i) ≤ 2*N := by
     have eq := geom_sum_mul (2:ℝ) (n+1)
     rw [pow_succ] at eq
     linarith only [lo,eq]
@@ -188,38 +193,59 @@ private theorem low_work {R : ℝ} (one : 1 ≤ R) (F : Finset Lattice)
 
 end
 
+/-- At one date the tails through 4N pay for all three estimates on
+outputs through 2N. Split at N before summing the smaller shells so
+that the last shell never needs a tail above 4N. -/
+theorem spectrum_of_tail_through (v : State) {C L N : ℝ}
+    (co : 1 ≤ C) (lo : 1 ≤ L) (no : 1 ≤ N)
+    (tail : ∀ R : ℝ, 1 ≤ R → R ≤ 4*N → ∀ G : Finset Lattice,
+      (∀ p ∈ G, R ≤ length p) → R * (∑ p ∈ G, ‖v.val p‖^2) ≤ C*L)
+    (F : Finset Lattice) (low : ∀ p ∈ F, length p ≤ 2*N) :
+    (∑ p ∈ F, |LineWork.work v p|) ≤ 360000*C^2*L*Real.sqrt L*N ∧
+    (∑ p ∈ F, ‖bilinear v.val v.val p‖^2) ≤ 360000*C^2*L^2*N^3 ∧
+    (∑ p ∈ F, ‖bilinear v.val v.val p‖^2) ≤ 360000*C^2*N*slopeSize v^2 := by
+  have cp := zero_lt_one.trans_le co
+  have lp := zero_lt_one.trans_le lo
+  have np := zero_lt_one.trans_le no
+  have mn := mul_nonneg cp.le lp.le
+  have sq : C ≤ C^2 := le_self_pow₀ co (by decide)
+  refine ⟨?_,(clock_cost v mn tail no F low).trans_eq (by ring),?_⟩
+  · have left := low_work v mn tail no (F.filter fun p => length p ≤ N)
+      fun _ hp => (mem_filter.mp hp).2
+    have right := shell_work v mn tail no (F.filter fun p => ¬ length p ≤ N)
+      (fun _ hp => (lt_of_not_ge (mem_filter.mp hp).2).le)
+      (fun p hp => low p (mem_filter.mp hp).1)
+    have full := add_le_add left right
+    rw [sum_filter_add_sum_filter_not, Real.sqrt_mul cp.le] at full
+    have root : Real.sqrt C ≤ C := Real.sqrt_le_iff.mpr ⟨cp.le,sq⟩
+    have cap : 3600*C*Real.sqrt C ≤ 360000*C^2 := by
+      linarith only [mul_le_mul_of_nonneg_left root cp.le,sq_nonneg C]
+    exact full.trans ((le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right cap lp.le)
+        (Real.sqrt_nonneg _)) np.le))
+  · have rate : 624 ≤ 360000*C^2 := by linarith only [co,sq]
+    exact (slope_cost _ np.le F low).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right rate np.le) (sq_nonneg _))
+
 /-- One enlargement of the constant gives the two source bounds and
 the absolute work bound on every prefix with the same tail estimate. -/
 theorem band_bounds {C : ℝ} (co : 1 ≤ C) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ (u : ℝ → State) (r b L : ℝ),
       ClockEnergy u r b L C → BandBounds u r b L D := by
-  have cp := zero_lt_one.trans_le co
   have sq : C ≤ C^2 := le_self_pow₀ co (by decide)
   have big : C ≤ 360000*C^2 := sq.trans (le_mul_of_one_le_left (sq_nonneg _) (by norm_num))
-  have rate : 624 ≤ 360000*C^2 := by linarith only [co,sq]
   refine ⟨360000*C^2,co.trans big,fun u r b L h => ?_⟩
   have lp := zero_lt_one.trans_le h.scale
   have grow := mul_le_mul_of_nonneg_right big lp.le
-  have mn := mul_nonneg cp.le lp.le
+  have bounds (y) (hy : y ∈ Set.Icc r b) (N) (no : 1 ≤ N) :=
+    spectrum_of_tail_through (u y) co h.scale no (fun R ro _ => h.tail y hy R ro)
   refine ⟨⟨co.trans big,h.scale,fun y hy R ro F high => (h.tail y hy R ro F high).trans grow,
     fun x y rx xy yb => (h.diss x y rx xy yb).trans
       (mul_le_mul_of_nonneg_right grow (Real.sqrt_nonneg _))⟩,?_,?_,?_⟩
   · intro y hy R ro F low
-    have rp := zero_lt_one.trans_le ro
-    have root : Real.sqrt C ≤ C := Real.sqrt_le_iff.mpr ⟨cp.le,sq⟩
-    refine (low_work _ mn (h.tail y hy) ro F low).trans ?_
-    rw [Real.sqrt_mul cp.le]
-    have cap : 2400*C*Real.sqrt C ≤ 360000*C^2 := by
-      linarith only [mul_le_mul_of_nonneg_left root cp.le,sq_nonneg C]
-    exact (le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right cap lp.le)
-        (Real.sqrt_nonneg _)) rp.le)
-  · intro y hy N no F low
-    exact (clock_cost _ mn (h.tail y hy) no F low).trans_eq (by ring)
-  · intro y hy N no F low
-    have nn := zero_le_one.trans no
-    exact (slope_cost _ nn F low).trans
-      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right rate nn) (sq_nonneg _))
+    exact (bounds y hy R ro F fun p hp => (low p hp).trans (by linarith only [ro])).1
+  · exact fun y hy N no F low => (bounds y hy N no F low).2.1
+  · exact fun y hy N no F low => (bounds y hy N no F low).2.2
 
 end
 end APulso.CutFlow

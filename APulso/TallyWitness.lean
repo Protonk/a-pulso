@@ -33,11 +33,12 @@ structure TwoPassages (u g : ℝ → State) (r a t b σ L : ℝ) (F : Finset Lat
 
 variable {u g : ℝ → State} {s r a₀ a t b T σ L C N K α : ℝ}
 
-theorem strip_rectangle_bill (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem strip_rectangle_bill_on (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra : r ≤ a) (at' : a < t) (tb : t < b) (bt : b < T)
-    (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
+    {F : Finset Lattice} (cap : WindowBounds u a t b L C N F)
+    (sp : 0 < σ) (small : σ ≤ 1/4)
     (np : 1 ≤ N) (nk : N^2*(b-t) ≤ K^2)
-    (F : Finset Lattice) (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
+    (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
     (band : ∀ p ∈ F, N ≤ length p ∧ length p ≤ 2*N)
     (low : ∀ p ∈ F, ‖(u a).val p‖^2 ≤ σ*‖(u t).val p‖^2/4) :
     ∃ U : Lattice → ℝ, TwoPassages u g r a t b σ L F U ∧
@@ -77,11 +78,10 @@ theorem strip_rectangle_bill (run : Run u g s T) (hr : r ∈ Ico s T)
   refine ⟨U,⟨lp,⟨sp,small⟩,⟨N,np,band⟩,fun p _ => eq p,fun p mem =>
     ⟨(rows p mem).lost,(pass p mem).2.1,(pass p mem).2.2.1⟩,ha,hg,up,
     fun p mem => (pass p mem).2.2.2⟩,?_⟩
-  have upper (p) (mem : p ∈ F) := (band p mem).2
   have bill : (∑ p ∈ F, U p ^ 2 / v p) ≤ (4*C^2 + 4*C*K^2)*L^2*N := by
     simp_rw [eq,add_div,Finset.sum_add_distrib]
-    refine (add_le_add (receipt_cost run hr ra at' tb.le bt cap small np F upper)
-      (giving_cost run hr rt tb bt cap np F upper vp σ)).trans ?_
+    refine (add_le_add (receipt_cost_on run hr ra at' tb.le bt cap small np)
+      (giving_cost_on run hr rt tb bt F cap.clock vp σ)).trans ?_
     linarith only [mul_le_mul_of_nonneg_left nk (by positivity : 0 ≤ 4*C*L^2*N)]
 
   refine ⟨bill,?_⟩
@@ -93,12 +93,27 @@ theorem strip_rectangle_bill (run : Run u g s T) (hr : r ∈ Ico s T)
       receiptWeight u a t L x * A p x = lowerStrip u g r t σ p x :=
     mul_div_cancel₀ _ (zero_lt_one.trans_le (receiptWeight_one u a t x lp)).ne'
   refine le_trans (rectangle_moment ha hg tb raw factor cost
-    (by positivity : 0 < (1+C)*(t-a)) (weight_cost run hr ra at' tb.le bt cap.toClockEnergy)
+    (by positivity : 0 < (1+C)*(t-a)) (weight_cost_of_diss run hr ra at' tb.le bt cap.scale cap.diss)
     (fun p _ => loss_nn u t b p) vp up sp (fun p mem => (pass p mem).2.1)
     (fun p mem => (pass p mem).2.2.1)) ?_
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bill
     (Finset.sum_nonneg fun _ _ => div_nonneg (sq_nonneg _) (sq_nonneg _)))
     (mul_nonneg (rectMass_nonnegative _ _ _ _ at'.le tb.le) (by positivity))
+
+theorem strip_rectangle_bill (run : Run u g s T) (hr : r ∈ Ico s T)
+    (ra : r ≤ a) (at' : a < t) (tb : t < b) (bt : b < T)
+    (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
+    (np : 1 ≤ N) (nk : N^2*(b-t) ≤ K^2)
+    (F : Finset Lattice) (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
+    (band : ∀ p ∈ F, N ≤ length p ∧ length p ≤ 2*N)
+    (low : ∀ p ∈ F, ‖(u a).val p‖^2 ≤ σ*‖(u t).val p‖^2/4) :
+    ∃ U : Lattice → ℝ, TwoPassages u g r a t b σ L F U ∧
+      (∑ p ∈ F, U p ^ 2 / ‖(u t).val p‖^2) ≤ (4*C^2 + 4*C*K^2)*L^2*N ∧
+      (σ^2/5)^2 * (∑ p ∈ F, loss u t b p)^4 ≤
+        rectMass F (weightedStrip u g r a t σ L) (upperStrip u g r t σ) U a t b *
+        ((b-t)*((1+C)*(t-a))) * (lossMoment u t b F*((4*C^2 + 4*C*K^2)*L^2*N)) :=
+  strip_rectangle_bill_on run hr ra at' tb bt
+    (cap.window ra at' tb.le np (fun p hp => (band p hp).2)) sp small np nk rows band low
 
 theorem strip_rectangle (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra : r ≤ a) (at' : a < t) (tb : t < b) (bt : b < T)

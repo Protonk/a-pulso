@@ -43,19 +43,20 @@ private theorem frequency_levels (p : Lattice) {R : ℝ} (low : length p ≤ R) 
   linarith only [sq,twice_levels n,one_le_pow₀ one (n := 2)]
 
 variable (v : State) {C R : ℝ}
-    (tail : ∀ r : ℝ, 1 ≤ r → ∀ S : Finset Lattice,
-      (∀ p ∈ S, r ≤ length p) → r * (∑ p ∈ S, ‖v.val p‖^2) ≤ C)
 
-include tail in
-/-- The squared slope below R is at most 4CR if the energy above
-each cutoff r ≥ 1 is at most C/r. Both estimates include equality. -/
-theorem low_slope_of_tail (cn : 0 ≤ C) (rn : 0 ≤ R)
+/-- Only cutoffs from one through R enter the low slope estimate. -/
+theorem low_slope_of_tail_through
+    (tail : ∀ r : ℝ, 1 ≤ r → r ≤ R → ∀ S : Finset Lattice,
+      (∀ p ∈ S, r ≤ length p) → r * (∑ p ∈ S, ‖v.val p‖^2) ≤ C)
+    (cn : 0 ≤ C) (rn : 0 ≤ R)
     (F : Finset Lattice) (low : ∀ p ∈ F, length p ≤ R) :
     ∑ p ∈ F, profile 1 v.val p ^ 2 ≤ 4*C*R := by
-  have at_level (j : ℕ) (_ : j ∈ range ⌊R⌋₊) :
+  have at_level (j : ℕ) (hj : j ∈ range ⌊R⌋₊) :
       (∑ p ∈ F, if (j:ℝ)+1 ≤ length p then ((j:ℝ)+1)*‖v.val p‖^2 else 0) ≤ C := by
+    have level : (j:ℝ)+1 ≤ (⌊R⌋₊:ℝ) := by exact_mod_cast mem_range.mp hj
     rw [← sum_filter,← mul_sum]
-    exact tail _ (le_add_of_nonneg_left (Nat.cast_nonneg _)) _ (fun p hp => (mem_filter.mp hp).2)
+    exact tail _ (le_add_of_nonneg_left (Nat.cast_nonneg _)) (level.trans (Nat.floor_le rn))
+      _ (fun p hp => (mem_filter.mp hp).2)
   have paid := sum_le_sum at_level
   rw [sum_comm,sum_const,card_range,nsmul_eq_mul] at paid
   refine le_trans ?_ ((mul_le_mul_of_nonneg_left
@@ -65,6 +66,17 @@ theorem low_slope_of_tail (cn : 0 ≤ C) (rn : 0 ≤ R)
   refine sum_le_sum fun p hp => ?_
   simpa only [sum_filter,sum_mul,ite_mul,zero_mul,mul_assoc,profile,pow_one,mul_pow] using
     mul_le_mul_of_nonneg_right (frequency_levels p (low p hp)) (sq_nonneg ‖v.val p‖)
+
+variable (tail : ∀ r : ℝ, 1 ≤ r → ∀ S : Finset Lattice,
+      (∀ p ∈ S, r ≤ length p) → r * (∑ p ∈ S, ‖v.val p‖^2) ≤ C)
+
+include tail in
+/-- The squared slope below R is at most 4CR if the energy above
+each cutoff r ≥ 1 is at most C/r. Both estimates include equality. -/
+theorem low_slope_of_tail (cn : 0 ≤ C) (rn : 0 ≤ R)
+    (F : Finset Lattice) (low : ∀ p ∈ F, length p ≤ R) :
+    ∑ p ∈ F, profile 1 v.val p ^ 2 ≤ 4*C*R :=
+  low_slope_of_tail_through v (fun r hr _ => tail r hr) cn rn F low
 
 include tail in
 /-- Cauchy pairs the low slope with the reciprocal squared frequencies. -/

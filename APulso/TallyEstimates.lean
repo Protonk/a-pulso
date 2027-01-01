@@ -30,5 +30,26 @@ structure BandBounds (u : ℝ → State) (r b L C : ℝ) : Prop extends ClockEne
     (∀ p ∈ F, length p ≤ 2*N) →
       (∑ p ∈ F, ‖bilinear (u y).val (u y).val p‖^2) ≤ C*N*Brocot.slopeSize (u y)^2
 
+/-- After selection we need only one early integral and estimates for
+the actual finite list on its two intervals. No information on the
+dissipation of a shorter interval enters here. -/
+structure WindowBounds (u : ℝ → State) (a t b L C N : ℝ) (F : Finset Lattice) : Prop where
+  one : 1 ≤ C
+  scale : 1 ≤ L
+  diss : (∫ z in a..t, Brocot.slopeSize (u z)) ≤ C*L*Real.sqrt (t-a)
+  slope : ∀ x ∈ Icc a t, (∑ p ∈ F, ‖bilinear (u x).val (u x).val p‖^2) ≤
+    C*N*Brocot.slopeSize (u x)^2
+  clock : ∀ y ∈ Icc t b, (∑ p ∈ F, ‖bilinear (u y).val (u y).val p‖^2) ≤ C*L^2*N^3
+  work : ∀ y ∈ Icc a b, (∑ p ∈ F, |LineWork.work (u y) p|) ≤ C*L*Real.sqrt L*(2*N)
+
+theorem BandBounds.window {u : ℝ → State} {r a t b L C N : ℝ} {F : Finset Lattice}
+    (cap : BandBounds u r b L C) (ra : r ≤ a) (early : a < t) (tb : t ≤ b)
+    (np : 1 ≤ N) (high : ∀ p ∈ F, length p ≤ 2*N) :
+    WindowBounds u a t b L C N F :=
+  ⟨cap.one,cap.scale,cap.diss a t ra early tb,
+    fun x hx => cap.slope x ⟨ra.trans hx.1,hx.2.trans tb⟩ N np F high,
+    fun y hy => cap.clock y ⟨ra.trans (early.le.trans hy.1),hy.2⟩ N np F high,
+    fun y hy => cap.work y ⟨ra.trans hy.1,hy.2⟩ (2*N) (by linarith only [np]) F high⟩
+
 end
 end APulso.CutFlow

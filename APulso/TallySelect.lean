@@ -22,21 +22,19 @@ theorem retain_rows (F : Finset Lattice) (q : Lattice → ℝ) (P : Lattice → 
   exact (Finset.sum_filter_add_sum_filter_not F P q).symm.le.trans
     (add_le_add le_rfl (cheap _ (Finset.filter_subset ..) fun _ hp => (Finset.mem_filter.mp hp).2))
 
-/-- Below R integrate the absolute work of the whole finite selection. -/
-private theorem low_losses (run : Run u g s T) (hr : r ∈ Ico s T)
-    (rt : r ≤ t) (tb : t < b) (bt : b < T) (band : BandBounds u r b L C)
-    (one : 1 ≤ R) (F : Finset Lattice) (low : ∀ p ∈ F, length p ≤ R) :
-    (∑ p ∈ F, loss u t b p) ≤ C*L*√L*R*(b-t) := by
-  have st := hr.1.trans rt
+/-- Integrate the absolute work of the whole finite selection. -/
+theorem losses_le_work (run : Run u g s T) (st : s ≤ t) (tb : t < b) (bt : b < T)
+    (F : Finset Lattice) {M : ℝ}
+    (work : ∀ y ∈ Icc t b, (∑ p ∈ F, |LineWork.work (u y) p|) ≤ M) :
+    (∑ p ∈ F, loss u t b p) ≤ M*(b-t) := by
   let f (p : Lattice) (y : ℝ) := |out (u y) {p}|
   have each (p) (_ : p ∈ F) : IntervalIntegrable (f p) volume t b :=
     (integrable (attained_prefix run ⟨st.trans_lt tb,bt⟩) ⟨st,tb⟩ {p}).abs
   have total : IntervalIntegrable (fun y => ∑ p ∈ F, f p y) volume t b := by
     simpa only [← Finset.sum_apply] using IntervalIntegrable.sum F each
   have cap := intervalIntegral.integral_mono_on tb.le total
-    (intervalIntegrable_const (c := C*L*√L*R)) (fun y hy => by
-      simpa only [f,out,Finset.sum_singleton,abs_neg] using
-        band.work y ⟨rt.trans hy.1,hy.2⟩ R one F low)
+    (intervalIntegrable_const (c := M)) (fun y hy => by
+      simpa only [f,out,Finset.sum_singleton,abs_neg] using work y hy)
   rw [intervalIntegral.integral_finsetSum each,intervalIntegral.integral_const,smul_eq_mul,
     mul_comm (b-t)] at cap
   refine le_trans (Finset.sum_le_sum fun p _ => ?_) cap
@@ -63,10 +61,10 @@ private theorem high_losses (rt : r ≤ t) (tb : t < b) (band : BandBounds u r b
 
 /-- The cost of a row includes the energy at the two fixed dates and
 all the absolute forcing work, even after the interval under study. -/
-private def selectionCost (u g : ℝ → State) (r a₀ T : ℝ) (p : Lattice) : ℝ :=
+def selectionCost (u g : ℝ → State) (r a₀ T : ℝ) (p : Lattice) : ℝ :=
   ‖(u r).val p‖^2 + rowError u g r T p + ‖(u a₀).val p‖^2
 
-private theorem paid_row (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem paid_row (run : Run u g s T) (hr : r ∈ Ico s T)
     (rt : r ≤ t) (tb : t < b) (bt : b < T) (sp : 0 < σ) (small : σ ≤ 1/4)
     {p : Lattice} (cheap : selectionCost u g r a₀ T p < σ/1000 * loss u t b p) :
     0 < loss u t b p ∧
@@ -80,14 +78,14 @@ private theorem paid_row (run : Run u g s T) (hr : r ∈ Ico s T)
   have cap := strip_loss_le run hr rt tb.le bt small lost tiny
   exact ⟨lost,tiny,cap,by linarith only [cheap,nn,pos,mul_le_mul_of_nonneg_left cap sp.le]⟩
 
-private theorem selection_tail (run : Run u g s T) (hr : r ∈ Ico s T) (a₀ : ℝ) :
-    ∃ B : ℝ, 0 < B ∧ ∀ R : ℝ, 1 ≤ R → ∀ F : Finset Lattice, (∀ p ∈ F, R ≤ length p) →
-      R^2 * (∑ p ∈ F, selectionCost u g r a₀ T p) ≤ B := by
+/-- Separate the slope at the chosen earlier date from the fixed
+cost of the opening at r and the force through T. -/
+theorem selection_tail (run : Run u g s T) (hr : r ∈ Ico s T) :
+    ∃ B : ℝ, 0 < B ∧ ∀ a₀ R : ℝ, 1 ≤ R → ∀ F : Finset Lattice, (∀ p ∈ F, R ≤ length p) →
+      R^2 * (∑ p ∈ F, selectionCost u g r a₀ T p) ≤ B + Brocot.slopeSize (u a₀) := by
   obtain ⟨D,dp,err⟩ := error_tail run hr
-  have nn (z) : 0 ≤ Brocot.slopeSize (u z) := sq_nonneg _
-  refine ⟨Brocot.slopeSize (u r)+D+Brocot.slopeSize (u a₀),
-    add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos (nn _) dp) (nn _),?_⟩
-  intro R one F high
+  refine ⟨Brocot.slopeSize (u r)+D,add_pos_of_nonneg_of_pos (sq_nonneg _) dp,?_⟩
+  intro a₀ R one F high
   simp only [selectionCost,Finset.sum_add_distrib,mul_add]
   have cap (z) := high_energy_le_slope (u z) (zero_le_one.trans one) F high
   exact add_le_add (add_le_add (cap r) (err R one F high)) (cap a₀)
@@ -163,10 +161,11 @@ theorem selected_rows_range (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ
   obtain ⟨D,dp,full⟩ := attained_score_bound run
   refine ⟨K,σ,ko,sp,small,?_⟩
   intro a₀ ha H
-  obtain ⟨B,bp,tail⟩ := selection_tail run hr a₀
+  obtain ⟨B,bp,tail⟩ := selection_tail run hr
   let M := 1 + ∑ p ∈ H, length p
   have mo : 1 ≤ M := le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-  obtain ⟨z,ztop,cutoff⟩ := late_cutoff T mo dp bp ep co kp
+  obtain ⟨z,ztop,cutoff⟩ := late_cutoff T mo dp
+    (add_pos_of_pos_of_nonneg bp (show 0 ≤ Brocot.slopeSize (u a₀) from sq_nonneg _)) ep co kp
   refine ⟨z,ztop,?_⟩
   intro t b L zt early tb bt band high
   have rt := ha.1.trans early.le
@@ -184,12 +183,12 @@ theorem selected_rows_range (run : Run u g s T) (hr : r ∈ Ico s T) {C κ : ℝ
     linarith only [mul_pos kp qp]
   obtain ⟨S,big⟩ := ((attained_losses run st tb bt).eventually_const_lt near).exists
   obtain ⟨E,_,above,first⟩ := retain_rows S (loss u t b) (fun p => R ≤ length p)
-    (κ/4*Q) (fun G _ bad =>
-      (low_losses run hr rt tb bt band one G fun p hp => le_of_not_ge (bad p hp)).trans low)
+    (κ/4*Q) (fun G _ bad => (losses_le_work run st tb bt G fun y hy =>
+      band.work y ⟨rt.trans hy.1,hy.2⟩ R one G fun p hp => le_of_not_ge (bad p hp)).trans low)
   have unpaid (G : Finset Lattice) (sub : G ⊆ E)
       (bad : ∀ p ∈ G, ¬ selectionCost u g r a₀ T p < σ/1000 * loss u t b p) :
       (∑ p ∈ G, loss u t b p) ≤ κ/4*Q := by
-    have bound := (tail R one G fun p hp => above p (sub hp)).trans cost
+    have bound := (tail a₀ R one G fun p hp => above p (sub hp)).trans cost
     have rp := zero_lt_one.trans_le one
     apply le_of_mul_le_mul_left _ ep
     rw [Finset.mul_sum]

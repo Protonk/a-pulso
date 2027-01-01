@@ -27,9 +27,9 @@ theorem cost_sum_le {a b : ℝ} {A : Lattice → ℝ → ℝ} (ab : a ≤ b) (F 
   rw [intervalIntegral.integral_finsetSum each] at le
   simpa only [intervalIntegral.integral_div] using le
 
-theorem giving_cost (run : Run u g s T) (hr : r ∈ Ico s T) (rt : r ≤ t)
-    (tb : t < b) (bt : b < T) (cap : BandBounds u r b L C)
-    (np : 1 ≤ N) (F : Finset Lattice) (band : ∀ p ∈ F, length p ≤ 2*N)
+theorem giving_cost_on (run : Run u g s T) (hr : r ∈ Ico s T) (rt : r ≤ t)
+    (tb : t < b) (bt : b < T) (F : Finset Lattice)
+    (clock : ∀ y ∈ Icc t b, (∑ p ∈ F, ‖bilinear (u y).val (u y).val p‖^2) ≤ C*L^2*N^3)
     (pos : ∀ p ∈ F, 0 < ‖(u t).val p‖^2) (σ : ℝ) :
     (∑ p ∈ F, (∫ y in t..b, (upperStrip u g r t σ p y)^2) / ‖(u t).val p‖^2) ≤
       (b-t)*(4*C*L^2*N^3) := by
@@ -37,17 +37,24 @@ theorem giving_cost (run : Run u g s T) (hr : r ∈ Ico s T) (rt : r ≤ t)
   refine (cost_sum_le tb.le F (fun p => ‖(u t).val p‖^2) i
     (intervalIntegrable_const (c := 4*C*L^2*N^3)) ?_).trans_eq ?_
   · intro y hy
-    have bound := cap.clock y ⟨rt.trans hy.1,hy.2⟩ N np F band
+    have bound := clock y hy
     refine le_trans ?_ ((mul_le_mul_of_nonneg_left bound (by norm_num : (0:ℝ) ≤ 4)).trans_eq
       (by ring))
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun p hp => (div_le_iff₀' (pos p hp)).mpr (upperStrip_work ..)
   · rw [intervalIntegral.integral_const,smul_eq_mul]
 
-theorem receipt_cost (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem giving_cost (run : Run u g s T) (hr : r ∈ Ico s T) (rt : r ≤ t)
+    (tb : t < b) (bt : b < T) (cap : BandBounds u r b L C)
+    (np : 1 ≤ N) (F : Finset Lattice) (band : ∀ p ∈ F, length p ≤ 2*N)
+    (pos : ∀ p ∈ F, 0 < ‖(u t).val p‖^2) (σ : ℝ) :
+    (∑ p ∈ F, (∫ y in t..b, (upperStrip u g r t σ p y)^2) / ‖(u t).val p‖^2) ≤
+      (b-t)*(4*C*L^2*N^3) :=
+  giving_cost_on run hr rt tb bt F (fun y hy => cap.clock y ⟨rt.trans hy.1,hy.2⟩ N np F band) pos σ
+
+theorem receipt_cost_on (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra : r ≤ a) (at' : a < t) (tb : t ≤ b) (bt : b < T)
-    (cap : BandBounds u r b L C) (small : σ ≤ 1/4)
-    (np : 1 ≤ N) (F : Finset Lattice) (band : ∀ p ∈ F, length p ≤ 2*N) :
+    (cap : WindowBounds u a t b L C N F) (small : σ ≤ 1/4) (np : 1 ≤ N) :
     (∑ p ∈ F, (∫ x in a..t, (weightedStrip u g r a t σ L p x)^2) / ‖(u t).val p‖^2) ≤
       4*C^2*L^2*N := by
   have lp := zero_lt_one.trans_le cap.scale
@@ -62,7 +69,7 @@ theorem receipt_cost (run : Run u g s T) (hr : r ∈ Ico s T)
   refine (cost_sum_le at'.le F (fun p => ‖(u t).val p‖^2) i
     ((yc.intervalIntegrable_of_Icc at'.le).const_mul B) ?_).trans ?_
   · intro x hx
-    have bound := cap.slope x ⟨ra.trans hx.1,hx.2.trans tb⟩ N np F band
+    have bound := cap.slope x hx
     refine (Finset.sum_le_sum fun p _ => weightedStrip_work u g r a t x small p lp).trans ?_
     rw [← Finset.sum_div,← Finset.mul_sum]
     refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left bound
@@ -72,15 +79,23 @@ theorem receipt_cost (run : Run u g s T) (hr : r ∈ Ico s T)
       mul_div_assoc,mul_assoc (4*C*N)]
     exact mul_le_mul_of_nonneg_left (weight_slope u a t x at' lp) (by positivity)
   · rw [intervalIntegral.integral_const_mul]
-    refine (mul_le_mul_of_nonneg_left (cap.diss a t ra at' tb) bn).trans_eq ?_
+    refine (mul_le_mul_of_nonneg_left cap.diss bn).trans_eq ?_
     unfold B
     field_simp
 
-theorem lossMoment_bounds (run : Run u g s T) (hr : r ∈ Ico s T)
+theorem receipt_cost (run : Run u g s T) (hr : r ∈ Ico s T)
+    (ra : r ≤ a) (at' : a < t) (tb : t ≤ b) (bt : b < T)
+    (cap : BandBounds u r b L C) (small : σ ≤ 1/4)
+    (np : 1 ≤ N) (F : Finset Lattice) (band : ∀ p ∈ F, length p ≤ 2*N) :
+    (∑ p ∈ F, (∫ x in a..t, (weightedStrip u g r a t σ L p x)^2) / ‖(u t).val p‖^2) ≤
+      4*C^2*L^2*N :=
+  receipt_cost_on run hr ra at' tb bt (cap.window ra at' tb np band) small np
+
+theorem lossMoment_bounds_on (run : Run u g s T) (hr : r ∈ Ico s T)
     (ra₀ : r ≤ a₀) (early : a₀ < t) (tb : t < b) (bt : b < T)
-    (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
-    (np : 1 ≤ N) (F : Finset Lattice) (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
-    (band : ∀ p ∈ F, length p ≤ 2*N) :
+    (sp : 0 < σ) (small : σ ≤ 1/4) (F : Finset Lattice)
+    (clock : ∀ y ∈ Icc t b, (∑ p ∈ F, ‖bilinear (u y).val (u y).val p‖^2) ≤ C*L^2*N^3)
+    (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p) :
     lossMoment u t b F ≤ 2 * (∑ p ∈ F, loss u t b p) ∧
       σ^2 * lossMoment u t b F ≤ 4*C*L^2*N^3*(b-t)^2 := by
   have rt := ra₀.trans early.le
@@ -90,7 +105,7 @@ theorem lossMoment_bounds (run : Run u g s T) (hr : r ∈ Ico s T)
     refine Finset.sum_le_sum fun p hp => (div_le_iff₀ (pos p hp)).mpr ?_
     have h := strip_loss_le run hr rt tb.le bt small (rows p hp).lost (rows p hp).tiny
     linarith only [mul_le_mul_of_nonneg_left h (rows p hp).lost.le]
-  have bound := giving_cost run hr rt tb bt cap np F band pos σ
+  have bound := giving_cost_on run hr rt tb bt F clock pos σ
   refine le_trans ?_ ((mul_le_mul_of_nonneg_right bound (sub_nonneg.mpr tb.le)).trans_eq (by ring))
   rw [lossMoment,Finset.mul_sum,Finset.sum_mul]
   refine Finset.sum_le_sum fun p hp => ?_
@@ -101,6 +116,16 @@ theorem lossMoment_bounds (run : Run u g s T) (hr : r ∈ Ico s T)
       (on_part (upperStrip_sq_integrable run hr t σ p) rt tb.le bt.le))
   rw [← mul_div_assoc,← mul_pow,div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_right cs (pos p hp).le
+
+theorem lossMoment_bounds (run : Run u g s T) (hr : r ∈ Ico s T)
+    (ra₀ : r ≤ a₀) (early : a₀ < t) (tb : t < b) (bt : b < T)
+    (cap : BandBounds u r b L C) (sp : 0 < σ) (small : σ ≤ 1/4)
+    (np : 1 ≤ N) (F : Finset Lattice) (rows : ∀ p ∈ F, ReadyRow u g r a₀ t b T σ p)
+    (band : ∀ p ∈ F, length p ≤ 2*N) :
+    lossMoment u t b F ≤ 2 * (∑ p ∈ F, loss u t b p) ∧
+      σ^2 * lossMoment u t b F ≤ 4*C*L^2*N^3*(b-t)^2 :=
+  lossMoment_bounds_on run hr ra₀ early tb bt sp small F
+    (fun y hy => cap.clock y ⟨ra₀.trans (early.le.trans hy.1),hy.2⟩ N np F band) rows
 
 end
 end APulso.CutFlow
