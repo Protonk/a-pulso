@@ -9,7 +9,8 @@ $T$. The observer never needs to identify a Fourier mode.
 
 This is a hand calculation for the [periodic problem](../paper/A-PULSO.md#111-the-problem-at-an-attained-instant).
 The proof uses harmonics. The instrument uses velocity differences,
-averages and a clock. The clock knows $T$.
+averages and a clock. The clock knows $T$. We can also
+[let the water set a watch](water-clock.md) without telling it $T$.
 
 ## What to read
 
