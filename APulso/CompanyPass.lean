@@ -48,6 +48,18 @@ theorem pass_in (v : State) (off : Disjoint L F) :
   · simp
   simp only [reverse v q,sum_neg_distrib]
 
+theorem out_cont {x y : ℝ} (run : Run u g s T) (sx : s ≤ x) (xy : x ≤ y) (yt : y < T)
+    (H : Finset Lattice) : ContinuousOn (fun q => out (u q) H) (Set.Icc x y) := by
+  simpa only [signedCut,neg_one_mul,out] using
+    (shares_continuous run sx xy yt H (-1)).1
+
+theorem flow_cont {x y : ℝ} (run : Run u g s T) (sx : s ≤ x) (xy : x ≤ y) (yt : y < T)
+    (L F : Finset Lattice) : ContinuousOn (fun q => flow (u q) L F) (Set.Icc x y) := by
+  have arc := (run.arc y ⟨sx.trans xy,yt⟩).restrict sx le_rfl
+  refine continuousOn_finsetSum L fun p _ => continuousOn_finsetSum F fun i _ => ?_
+  exact ((OutputMass.row_cont arc.regular i).inner (𝕜 := ℝ)
+    (FourierProducts.incoming_cont arc i p)).const_mul 2
+
 section
 variable (K : Trade u s T F d)
 
@@ -64,18 +76,12 @@ theorem sum_net_flow (run : Run u g s T) (off : Disjoint L F) :
   simp only [eq]
 
 private theorem out_integrable (run : Run u g s T) (H : Finset Lattice) :
-    IntervalIntegrable (fun q => out (u q) H) volume K.a K.b := by
-  have h := (shares_continuous run K.start K.span.le K.stop H (-1)).1
-  simpa only [signedCut,neg_one_mul,out] using h.intervalIntegrable_of_Icc
-    (μ := volume) K.span.le
+    IntervalIntegrable (fun q => out (u q) H) volume K.a K.b :=
+  (out_cont run K.start K.span.le K.stop H).intervalIntegrable_of_Icc K.span.le
 
 private theorem flow_integrable (run : Run u g s T) (L : Finset Lattice) :
-    IntervalIntegrable (fun q => flow (u q) L F) volume K.a K.b := by
-  have arc := (run.arc K.b ⟨K.start.trans K.span.le,K.stop⟩).restrict K.start le_rfl
-  refine ContinuousOn.intervalIntegrable_of_Icc K.span.le ?_
-  refine continuousOn_finsetSum L fun p _ => continuousOn_finsetSum F fun i _ => ?_
-  exact ((OutputMass.row_cont arc.regular i).inner (𝕜 := ℝ)
-    (FourierProducts.incoming_cont arc i p)).const_mul 2
+    IntervalIntegrable (fun q => flow (u q) L F) volume K.a K.b :=
+  (flow_cont run K.start K.span.le K.stop L F).intervalIntegrable_of_Icc K.span.le
 
 end
 
