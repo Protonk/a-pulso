@@ -48,9 +48,13 @@ import APulso.CoastSchedule
 import APulso.CommonKick
 import APulso.CompanyBand
 import APulso.CompanyBlock
+import APulso.CompanyBudget
 import APulso.CompanyChain
+import APulso.CompanyClaims
 import APulso.CompanyCount
+import APulso.CompanyCover
 import APulso.CompanyCredit
+import APulso.CompanyExterior
 import APulso.CompanyFinal
 import APulso.CompanyFraction
 import APulso.CompanyGiving
@@ -307,6 +311,7 @@ import APulso.PhysicalRun
 import APulso.PlanarFamily
 import APulso.PointSpeed
 import APulso.Pointwise
+import APulso.PriorCover
 import APulso.ProductChart
 import APulso.ProductCompletion
 import APulso.ProductHistory
