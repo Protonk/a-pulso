@@ -86,6 +86,54 @@ Reset the wave between trials. Return to the console for §§2.10–16.
 The sealed strip takes dates in seconds. The open strip takes sample
 numbers. Record the clock with each reading.
 
+## Move one pulse earlier
+
+Try this after §1.9. Start twice from rest with a particle at the
+origin. At viscosity one apply the vertical force $b(t-d)\cos x\,e_z$.
+The smooth pulse $b$ lies between zero and one and vanishes outside
+$(0,1)$. Move its start from $d>0$ back to zero.
+
+At $t=1+d$ both forces are off. If $b$ equals one on the middle half
+of the interval, which particle is higher? Which is faster? Bound the
+lead at any common time. What changes if you compare the particles
+the same time after their respective releases?
+
+<details>
+<summary>Compare the two clocks</summary>
+
+For the earlier start write $a$ for the speed at the particle and
+$Z$ for its height on the cover. Extend both by zero before launch.
+This shear has no self-advection. Its one spatial frequency gives
+$a'+a=b$ and $Z'=a$. The later particle has height $Z(t-d)$.
+At equal ages the heights agree. At a common time, $0\le a\le1$ gives
+
+$$
+0\le Z(t)-Z(t-d)=\int_{t-d}^t a(s)\,ds\le d.
+$$
+
+Once both pulses have ended, each particle's height plus speed
+equals the same total impulse. The earlier particle leads by exactly
+what it lacks in speed. For $t\ge 1+d$ this is
+
+$$
+Z(t)-Z(t-d)=e^{1+d-t}(1-e^{-d})a(1).
+$$
+
+The middle half ensures $a(1)>0$. The lead stays positive at every
+finite time after release and tends to zero.
+
+The [Lean exercise](MovePulse.lean) checks both arrivals and the
+positive fresh reading at each endpoint. In `APulso.Workshop.Pulse`
+follow `compare`, `lead_after`, `plateau_lead` and `lead_limit`.
+From the repository root run
+
+~~~sh
+lake build APulso.EraseReturn APulso.DampedStep APulso.ForcedValue
+lake env lean -DwarningAsError=true paper/onboarding/MovePulse.lean
+~~~
+
+</details>
+
 ## After a first attempt
 
 To compare two versions with 12, 14 or 16 fresh Luna readers, use
