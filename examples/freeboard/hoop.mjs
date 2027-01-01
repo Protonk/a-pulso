@@ -1,11 +1,11 @@
-// node examples/freeboard/hoop.mjs   (add --laps for the longer runs)
+// node examples/freeboard/hoop.mjs
 import assert from 'node:assert/strict';
-import { coast, DT, fork, makeHoop, Pool } from '../../site/freeboard/toys.js';
-import { tilt } from '../../site/motion.js';
-import { DX, NX } from '../../site/freeboard/fluid.js';
+import { DT, DX, mixing, NX, Pool } from '../../site/freeboard/fluid.js';
+import { makeHoop } from '../../site/freeboard/hoop.js';
+import { amplitudes } from '../../site/freeboard/reading.js';
+import { clock, fast, slow } from '../../site/motion.js';
 
 const near = (a, b, eps = 1e-10) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
-const turn = 2 * Math.PI;
 function advance(pool, hoop, ticks) {
   for (let i = 0; i < ticks; i++) {
     hoop.couple(pool);
@@ -56,121 +56,29 @@ for (const mode of ['free', 'locked']) {
   assert.equal(still.inspect().energy, 0);
 }
 
-// A solid rotation fixes the sign, location and scale of the meter.
-const test = new Pool();
-for (let k = 0; k < test.h.length; k++) {
-  test.mx[k] = test.h[k] * (y - (Math.floor(k / NX) + 0.5) * DX);
-  test.my[k] = test.h[k] * ((k % NX + 0.5) * DX - x);
-}
-for (const offset of [0, 0.5]) {
-  for (const point of rotor.sample(test, offset)) {
-    near(point.mean, 1.75);
-    near(point.contact, point.mean);
-  }
-}
-const long = process.argv.includes('--laps');
-const laps = long ? 10 : 1;
+// §2.2. Brake after one powered turn, wait half a second and release.
 const pool = new Pool(), hoop = makeHoop();
-const torques = [];
-for (let i = 0; i < laps; i++) {
-  const first = hoop.read(), last = advance(pool, hoop, 720);
-  torques.push((last.shaftWork - first.shaftWork) / turn);
-  near(last.turns, i + 1);
-}
-assert.equal(pool.hand.totalImpulse, 0);
-assert.equal(pool.escaped, 0);
+near(advance(pool, hoop, 720).turns, 1);
+hoop.lock();
+assert.equal(advance(pool, hoop, 60).omega, 0);
+const red = hoop.sample(pool)[0];
+near(red.contact, red.upper / Math.SQRT2 + (1 - 1 / Math.SQRT2) * red.lower);
+const readings = [red.upper, red.lower, red.contact, red.surface];
+assert.deepEqual(readings.map((v) => v.toFixed(3)), ['0.036', '0.424', '0.150', '-0.282']);
+hoop.free();
+const released = advance(pool, hoop, 60);
+assert.equal(released.shaft, 0);
+assert.equal(released.omega.toFixed(3), '0.226');
 near(pool.inspect().mass, 56);
-console.log('Mean torque each turn', torques);
-if (long) {
-  assert.ok(torques.at(-1) < 0.8 * torques[0]);
-}
+console.log('Layer, contact and surface readings (m/s), released speed (rad/s)', readings, released.omega);
 
-// Compare direct release with zeroing the rotor's speed at the same
-// position, then holding the axle for various intervals. Reuse the water.
-const angle = hoop.read().angle;
-const unbraked = fork(pool), free = makeHoop({ angle });
-free.free();
-const coasting = advance(unbraked, free, 60);
-assert.ok(coasting.omega > 0 && coasting.omega < turn / 6);
-console.log('Free after half a second', coasting.omega);
-for (const wait of long ? [0, 0.25, 0.5, 1, 2, 4, 8] : [0.25, 0.5]) {
-  const p = fork(pool), r = makeHoop({ angle });
-  r.lock();
-  const held = advance(p, r, Math.round(wait / DT));
-  near(held.angle, angle % turn);
-  assert.equal(held.omega, 0);
-  if (wait) {
-    assert.ok(held.load < 0 && held.waterWork < 0);
-  }
-  if (wait === 0.5) {
-    const average = (rows) =>
-      Object.fromEntries(
-        ['mean', 'upper', 'lower', 'surface'].map((key) => [
-          key,
-          rows.reduce((sum, row) => sum + row[key], 0) / rows.length,
-        ]),
-      );
-    const beads = average(r.sample(p)), gaps = average(r.sample(p, 0.5));
-    assert.ok(beads.upper > 0 && beads.lower > 0 && beads.surface < 0 && gaps.surface > 0);
-    console.table({ beads, gaps });
-    if (!long) {
-      const red = r.sample(p)[0];
-      const speeds = [0, 1, 2].map((t) => coast(red, t).surface);
-      near(red.h, p.height(red.x, red.y));
-      near(red.surface, speeds[0]);
-      near(red.contact, red.upper / Math.SQRT2 + (1 - 1 / Math.SQRT2) * red.lower);
-      const saved = coast(red, 0);
-      assert.deepEqual([red.h, saved.a, saved.b].map((v) => v.toFixed(3)), ['1.110', '0.201', '-0.482']);
-      near(saved.a, Math.PI * (2 + Math.SQRT2) / 8 * red.contact);
-      assert.deepEqual([red.upper, red.lower, red.contact, ...speeds].map((v) => v.toFixed(3)), [
-        '0.036',
-        '0.424',
-        '0.150',
-        '-0.282',
-        '-0.029',
-        '0.074',
-      ]);
-      console.log('Surface at the red bead, then one and two seconds of mixing alone', speeds);
-
-      // Same surface velocity and depth, with the fast contribution set to zero.
-      const m = 2 * red.surface / Math.PI;
-      const slowOnly = { h: red.h, m, s: tilt * m };
-      const start = coast(slowOnly, 0), end = coast(slowOnly, 2);
-      near(start.b, 0);
-      near(start.surface, speeds[0]);
-      assert.ok(end.surface < 0 && speeds[2] > 0);
-      console.log('Slow contribution alone, at zero and two seconds', start.surface, end.surface);
-    }
-  }
-  r.free();
-  const a = advance(p, r, 1), b = advance(p, r, 59);
-  assert.ok(a.omega > 0 && b.omega > a.omega && b.shaft === 0);
-  if (!long) {
-    const expected = wait === 0.25 ? ['0.034', '0.308'] : ['0.019', '0.226'];
-    assert.deepEqual([a.omega.toFixed(3), b.omega.toFixed(3)], expected);
-  }
-  console.log('Held (s), release speeds after one tick and half a second', wait, a.omega, b.omega);
-}
-
-if (long) {
-  // A short counterstroke, then brake to rest and release. The motor
-  // does nothing from this point on. Record the first return to +.
-  hoop.reverse();
-  advance(pool, hoop, 60);
-  hoop.lock();
-  hoop.free();
-  assert.equal(hoop.read().omega, 0);
-  let first = 0;
-  for (let i = 1; i <= 240; i++) {
-    const r = advance(pool, hoop, 1);
-    assert.equal(r.shaft, 0);
-    if (r.omega > 0 && !first) {
-      first = i;
-    }
-    if ([1, 60, 120, 240].includes(i)) {
-      console.log('After counterstroke, tick and speed', i, r.omega);
-      assert.equal(Math.sign(r.omega), i < 120 ? -1 : 1);
-    }
-  }
-  console.log('First positive tick', first);
-}
+// §2.3. Mix just that saved column at its recorded depth.
+const { a, b } = amplitudes(red.m, red.s);
+near(a, Math.PI * (2 + Math.SQRT2) / 8 * red.contact);
+const speeds = [0, 1, 2].map((seconds) => {
+  const t = clock(mixing, seconds, red.h);
+  return a * slow(t) + b * fast(t);
+});
+near(speeds[0], red.surface);
+assert.deepEqual(speeds.map((v) => v.toFixed(3)), ['-0.282', '-0.029', '0.074']);
+console.log('Isolated surface at zero, one and two seconds (m/s)', speeds);

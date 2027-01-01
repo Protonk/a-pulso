@@ -121,13 +121,8 @@ export function surface(nx = 48, ny = 24, pattern = 'short', refine = true, inde
     for (const p of points) {
       const { x, y } = p;
       const depth = sim.height(x, y);
-      if (sim.readSurface) {
-        // The strip supplies the sum of every retained cosine.
-        sim.readSurface(x, y, p);
-      } else {
-        p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
-        p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
-      }
+      p.u = surfaceVelocity(sim.sample(sim.mx, x, y) / depth, sim.sample(sim.sx, x, y) / depth);
+      p.v = surfaceVelocity(sim.sample(sim.my, x, y) / depth, sim.sample(sim.sy, x, y) / depth);
       // Measure the rise above neighbours on the solver grid. There is no
       // white cap on a high flat surface. Keep the wall vertices exact.
       const span = 2 * DX;
@@ -226,7 +221,7 @@ export function scene(canvas, options = {}) {
     };
   }
   const drawPool = fixed(pool()), drawBuoy = fixed(buoy());
-  const waves = surface(options.nx, options.ny, options.pattern, true, true);
+  const waves = surface(48, 24, 'short', true, true);
   const water = gl.createBuffer(), elements = gl.createBuffer();
   const indexType = waves.indices instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT;
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, elements);
@@ -329,7 +324,7 @@ export function scene(canvas, options = {}) {
     drawBuoy();
     gl.uniform4f(move, 0, 0, 0, 0);
   }
-  function draw(t, sim, traces, extra) {
+  function draw(t, sim, traces) {
     const active = !!traces?.marks.length;
     gl.uniform1i(light, active ? 1 : 0);
     if (active) {
@@ -369,12 +364,7 @@ export function scene(canvas, options = {}) {
     if (sim.runoff.count) {
       triangles(sheets(sim));
     }
-    if (extra?.length) {
-      triangles(extra);
-    }
   }
-  // A toy can submit ordinary world-space triangles. Keep the GL
-  // resources, transforms and depth test owned by the scene.
   function triangles(vertices) {
     bind(dynamic);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);

@@ -6,7 +6,7 @@ import Water.Wall
 At the sample dates the head is the sealed level minus the response to
 discharge. The two runs use the same linear response and the same
 nondecreasing law. The signed work estimate for the response is an
-input, derived for the strip in examples/freeboard/signed-work.md.
+input, derived for the strip in the lab edition at 30e34ed, examples/freeboard/signed-work.md.
 -/
 
 namespace Water.WallWork

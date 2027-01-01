@@ -1,6 +1,6 @@
 // node examples/freeboard/stress.mjs
 import assert from 'node:assert/strict';
-import { stress } from '../../site/freeboard/toys.js';
+import { stress } from '../../site/freeboard/stress.js';
 import { DX } from '../../site/freeboard/fluid.js';
 import { REST } from '../../site/freeboard/dimensions.js';
 

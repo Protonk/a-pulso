@@ -7,10 +7,10 @@ ordinary JavaScript.
 
 ## A sealed strip
 
-In [the standing wave](https://protonk.github.io/a-pulso/freeboard/?strip)
+In [the standing wave from the lab edition](../../paper/README.md#older-calculations)
 the browser reads a whole linear evolution from its launch. Use
 `import Freeboard` and the following entry points alongside
-[the equations and experiments](../freeboard/sealed.md).
+[the equations and experiments](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/sealed.md).
 
 | Operation | Lean |
 |---|---|
@@ -28,7 +28,7 @@ and the search for a first encounter with a level live outside Lean.
 
 ## One open end
 
-Try [the outlet and its independent checks](../freeboard/wall.md).
+Try [the outlet and its independent checks](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/wall.md).
 The guide derives the response to a release and supplies the
 coefficient identity used by `Water.WallVolume`.
 
@@ -73,14 +73,14 @@ drop operator and a common nondecreasing outlet law. `compare` bounds
 the work of the signed discharge difference by the work against the
 change in the sealed input. Given a quadratic lower bound on that work,
 `stability` controls both the squared differences and the square of
-their sum. [The bound for this strip](../freeboard/signed-work.md)
+their sum. [The bound for this strip](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/signed-work.md)
 is derived by hand.
 
 ## Start from the red bead
 
 Use [`import Freeboard`](../Freeboard.lean) for the pool proofs.
-For the column alone `import Water` is enough. The browser
-[station](../../site/freeboard/station.js) describes an isolated
+For the column alone `import Water` is enough. The [lab edition](../../paper/README.md#older-calculations)
+[station](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/site/freeboard/station.js) describes an isolated
 column with depth $h$ metres. The two entries in a
 [`Water.Station.Reading`](Station.lean) are velocities in m/s.
 Their sum and difference are the upper and lower layer velocities.
@@ -242,7 +242,7 @@ $$
 Subtract $(p^9+q^9)S_1$ from $S_2$. The coefficient left on $A$ is
 positive, so this determines $A$, then $B$, then $a,b$.
 [`Water.Surface.opposed_identifies`](Surface.lean) proves uniqueness.
-The [experiment](../freeboard/scuff.mjs) uses the unrounded sums.
+The [experiment](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/scuff.mjs) uses the unrounded sums.
 As the rates approach equality the divisions amplify measurement error.
 In the live pool, depth and horizontal transport can change during the wait.
 
@@ -313,7 +313,7 @@ the coast**. Whenever the edit changes the contrast, `Water.mean_detects`
 distinguishes the mean velocity vectors at any positive time.
 
 At zero mean, reversing either component negates it throughout its coast
-(`Water.opposed_component`). The [flat pool experiment](../freeboard/direction.mjs)
+(`Water.opposed_component`). The [flat pool experiment](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/direction.mjs)
 uses this to compare circulation with a gradient at the same initial speed.
 
 The [layer experiment](../freeboard/layers.mjs) compares that reflection
@@ -328,7 +328,7 @@ periodic problem. Nothing here assigns a Toromi lifetime reading to the pool.
 
 ## Take a recording back to the library
 
-The [station](../freeboard/station.md) divides both momenta above by the
+The [station](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/station.md) divides both momenta above by the
 current depth. Write the resulting velocity pair as $p=(u,v)$. A recorded
 change is a **difference of velocities** across a solver operation. It
 acts on a different starting pair by addition. Local time runs during
@@ -345,11 +345,11 @@ mixing alone.
   themselves change. A split of the input to a linear velocity calculation
   gives no such additive split of the nonlinear reading $G$.
 
-The optional [reading module](../../site/freeboard/reading.js) comes from
+The generated [reading module](../../site/freeboard/reading.js) comes from
 `Water.reconstruct`, `APulso.Column.tailFormula` and
 `Water.Station.contrastPrice`, together with [Touch.lean](Touch.lean).
 The ordinary pool also uses the stroke, mass flux and depth updates from
-`Water.Touch`. A [test stroke](../freeboard/touch.md) uses the sum of three
+`Water.Touch`. A [test stroke](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/touch.md) uses the sum of three
 depth changes to estimate the contrast. `signal_error` bounds the effect
 of numerical diffusion, `certificate` gives the error in the estimate and
 `payoff_bound` prices it on every common program of the periodic shear.
@@ -386,7 +386,7 @@ without its choice of profile.
 
 [Fifth.lean](Fifth.lean) follows these states into the unforced future.
 `Fifth.detected` shows that every positive local time separates the
-means when the perturbation is nonzero. The [live test](../freeboard/README.md#does-the-hidden-current-come-back)
+means when the perturbation is nonzero. The [earlier test](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/README.md#does-the-hidden-current-come-back)
 keeps this extra mode on one experimental branch.
 
 For the comparison in [§2.3](../../paper/A-PULSO.md#23-can-the-surface-turn-around-on-its-own)
@@ -401,12 +401,12 @@ The second is at least $e^{-t}/34$ at every finite $t\ge 0$.
 
 ## Ask one running pool
 
-[Two local preparations and a tagged spill](../freeboard/control.md)
+[Two local preparations and a tagged spill](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/control.md)
 use the same solver as the player. [Mirror.lean](Mirror.lean) gives an
 exact criterion for a control and a bound for a mismatch. The hypothesis
 in `SharedTicks` concerns the local update on each accepted tick.
 
-[A current beside three stations](../freeboard/toys.md#how-long-can-a-cell-stay-still-beside-a-current)
+[A current beside three stations](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md#how-long-can-a-cell-stay-still-beside-a-current)
 can move a cell along one axis while the other component stays zero.
 In [Arrival.lean](Arrival.lean), `one_face_iff` treats a resting cell
 with one active face in the final sweep and no spill. If both layers
@@ -417,7 +417,7 @@ Ordinary play uses `refill` and `landing` from [Spill.lean](Spill.lean).
 `refill_momenta` tracks each component of both layers. For depth
 $h>0$ and loss $0\le\ell\le h/2$, the lower layer transfers a fraction
 $\ell/h$ of its momentum to the upper layer. At a corner sum the
-losses and outgoing momenta of both faces first. [The outlet test](../freeboard/outlet.mjs)
+losses and outgoing momenta of both faces first. [The outlet test](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/outlet.mjs)
 checks both components before mixing, including a corner at the cap.
 
 For one face `after_spill` uses the packet's tangential velocity $v$.
@@ -426,7 +426,7 @@ the other face also carries normal momentum in this direction,
 so one packet's $v$ no longer suffices. Given the single-face
 relation, `recover` carries it through the mixing step.
 `certificate` propagates the measurement errors. The observer in
-[spill.js](../../site/freeboard/spill.js) can discard both depths.
+[spill.js](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/site/freeboard/spill.js) can discard both depths.
 [Transit.lean](Transit.lean) proves `late_sign` for this smaller record.
 The clocks of emission and arrival appear separately in the examples.
 
@@ -531,12 +531,9 @@ lake build Water
 lake env lean -DwarningAsError=true --run examples/EmitWater.lean
 node examples/freeboard/check.mjs
 node examples/freeboard/layers.mjs
-node examples/freeboard/station.mjs
-node examples/freeboard/touch.mjs
-node examples/freeboard/paired.mjs
-node examples/freeboard/spill.mjs
-node examples/freeboard/fifth.mjs
-node examples/freeboard/arrival.mjs
+node examples/freeboard/hoop.mjs
+node examples/freeboard/traces.mjs
+node examples/freeboard/stress.mjs
 ~~~
 
 After changing a formula, rebuild Water and append `--write` to the

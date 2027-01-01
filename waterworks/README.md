@@ -174,6 +174,8 @@ dune exec ./excursion.exe
 This prepares the [moving hand and hoop](pool.js)
 to tick 72 at 120 Hz, saves the water to a temporary file, reads it back
 and runs 15 trials. The command checks the measured results as it goes.
+The [original trial](https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/outlet.mjs)
+cited in `pool.js` lives in the lab edition.
 To separate preparation from replay, give a fresh filename on the first
 invocation. Both commands below run inside `waterworks/`.
 

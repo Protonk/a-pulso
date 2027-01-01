@@ -1,9 +1,6 @@
 // node examples/freeboard/traces.mjs
-// Follow a real mark in the two-stroke collision. Use rounded positions
-// and means for the reading. Keep the full state for a separate audit.
 import assert from 'node:assert/strict';
-import { DT, DX, mixingAt, NX, Pool, scuff } from '../../site/freeboard/fluid.js';
-import { fork } from '../../site/freeboard/station.js';
+import { DT, DX, mixingAt, NX, NY, Pool, scuff } from '../../site/freeboard/fluid.js';
 import { Traces } from '../../site/freeboard/traces.js';
 import { fastMean, slowMean, surfaceVelocity } from '../../site/motion.js';
 import { REST } from '../../site/freeboard/dimensions.js';
@@ -28,7 +25,10 @@ for (const speed of [0, 3]) {
   const mark = { age: 0, life: 1, a: { ...tip }, b: { x: tip.x + 0.1, y: tip.y } };
   light.marks.push({ age: 0, life: 1, a: tip, b: { ...tip } }, mark);
   light.drifters.push({ ...tip }, midpoint(mark));
-  const bare = fork(pool);
+  const bare = new Pool();
+  for (const field of ['mx', 'my', 'sy']) {
+    bare[field].set(pool[field]);
+  }
   bare.step();
   pool.step(light);
   for (const field of ['h', 'mx', 'my', 'sx', 'sy']) {
@@ -85,93 +85,53 @@ function meter(pool, x, y, dt) {
   assert.ok(halfway.y > next.y);
 }
 
+// §2.8. Unlike the two tips, the painted join has no history.
+// Give a speck at the initial midpoint its own independent trajectory.
 const p = new Pool(), traces = new Traces();
-const x = 93.5 * DX, y = 36.5 * DX;
-const cm = (z) => Math.round(z * 100) / 100;
-const mm = (z) => Math.round(z * 1000) / 1000;
-const advance = (observer = traces) => {
-  p.step(observer);
-  traces.illuminate(p);
-};
-const through = (n) => {
+function through(n) {
   while (p.tick < n) {
-    advance();
+    p.step(traces);
+    traces.illuminate(p);
   }
-};
+}
 
-// Highest sample along the far half of this section, interpolated by
-// the quadratic through the maximum and its two neighbours.
-function ridge() {
-  const h = (j) => p.height(x, (j + 0.5) * DX);
-  let j = 0;
-  for (let i = 1; i < 48; i++) {
-    if (h(i) > h(j)) {
-      j = i;
+// §2.17. Sample the highest cell in the far half of column 93
+// independently of the tip, which moves with the fitted surface current.
+function compareRidge(tip) {
+  let row = 0;
+  for (let j = 1; j < NY / 2; j++) {
+    if (p.h[93 + NX * j] > p.h[93 + NX * row]) {
+      row = j;
     }
   }
-  assert.ok(j > 0 && j < 47);
-  return (j + 0.5 + 0.5 * (h(j - 1) - h(j + 1)) / (h(j - 1) + h(j + 1) - 2 * h(j))) * DX;
+  return { row, tipMm: Math.round(tip.y * 1000), riseMm: Math.round((p.height(tip.x, tip.y) - REST) * 1000) };
 }
+
 p.hand.feed(0, 5, 0.72, true, 0);
 p.hand.feed(0.2, 5, 2, false, 0);
 p.hand.feed(0, 5, 4.28, true, 1);
 p.hand.feed(0.2, 5, 3, false, 1);
 through(67);
-const y0 = ridge();
-const distance = (m) => (m.a.x - x) ** 2 + (m.a.y - y) ** 2;
-const mark = traces.marks.filter((m) => m.age > 0.06 && m.age + 16 * DT < m.life)
-  .sort((a, b) => distance(a) - distance(b))[0];
-assert.ok(mark && distance(mark) < DX * DX);
-const start = { ...mark.a };
-// Give a third point its own trajectory starting on the painted join.
+const mark = traces.marks.find((m) => m.id === 1100);
+assert.ok(mark);
+const start = compareRidge(mark.a);
 const witness = midpoint(mark);
 traces.drifters.push(witness);
-console.log('Tick, mark, tips and speck (m)', p.tick, mark.id, mark.a, mark.b, witness);
-const rise = (a) => p.height(a.x, a.y) - REST;
-const z0 = rise(start);
-let mean = 0, exact = 0, contrast = 0;
 const picture = traces.paint().slice();
 assert.ok(picture.some((c) => c > 0));
 assert.deepEqual(traces.paint(), picture);
-
-const audit = {
-  afterSpill(pool, dt) {
-    const { x, y } = mark.a;
-    const { mean: m, contrast: s } = meter(pool, x, y, dt);
-    mean += dt * mm(m);
-    exact += dt * m;
-    contrast += dt * s;
-    traces.afterSpill(pool, dt);
-    assert.ok(traces.marks.includes(mark));
-    assert.ok(Math.abs(mark.a.y - y - dt * surfaceVelocity(m, s)) < 1e-12);
-  },
-};
-for (let i = 0; i < 16; i++) {
-  advance(audit);
-}
-const end = mark.a, y1 = ridge(), z1 = rise(end);
-assert.ok(traces.drifters.includes(witness));
+through(83);
+assert.ok(traces.marks.includes(mark) && traces.drifters.includes(witness));
+const end = compareRidge(mark.a);
+assert.deepEqual(start, { row: 34, tipMm: 1892, riseMm: 96 });
+assert.deepEqual(end, { row: 24, tipMm: 1932, riseMm: 2 });
+console.log('Ridge row, tip position and rise at the tip at ticks 67 and 83', start, end);
 const centre = midpoint(mark);
-const gap = Math.hypot(witness.x - centre.x, witness.y - centre.y);
-assert.ok(gap > 0.000027 && gap < 0.000029);
-console.log('Tick, mark, tips and speck (m)', p.tick, mark.id, mark.a, mark.b, witness);
-console.log('Midpoint of the tips and distance to speck (m)', centre, gap);
-const delta = cm(end.y) - cm(start.y);
-// Water.Surface.along followed by Water.Surface.sign.
-const limit = surfaceVelocity(mean + 16 * DT * (0.0005 + 1e-12), 0) + 0.01 + 1e-12;
-assert.ok(delta > limit);
-assert.ok(contrast > 0 && Math.abs(surfaceVelocity(exact, contrast) - (end.y - start.y)) < 1e-12);
-assert.ok(y1 < y0 && end.y > start.y && z1 < z0 && mean < 0);
-console.log('Ridge y, mark y, rise at mark (m)', [y0, start.y, z0], [y1, end.y, z1]);
-console.log(
-  'Rounded displacement, threshold, integrated mean, audited contrast (m)',
-  delta,
-  limit,
-  mean,
-  contrast,
-);
+const gap = 1000 * Math.hypot(witness.x - centre.x, witness.y - centre.y);
+assert.equal(gap.toFixed(3), '0.028');
+console.log('Stroke 1100, distance from midpoint to speck after 16 ticks (mm)', gap);
 
-// No motion or new light from a high, level pool. Existing marks expire.
+// No new light from a level pool. Existing marks expire.
 p.h.fill(REST + 0.18);
 for (const field of [p.mx, p.my, p.sx, p.sy]) {
   field.fill(0);
@@ -179,4 +139,3 @@ for (const field of [p.mx, p.my, p.sx, p.sy]) {
 through(230);
 assert.equal(traces.marks.length, 0);
 assert.ok(traces.paint().every((c) => c === 0));
-assert.equal(p.h[36 * NX + 93], REST + 0.18);

@@ -1,7 +1,7 @@
 # Which way does the middle move?
 
-Run `node examples/freeboard/stress.mjs` or open the
-[console experiment](toys.md#what-crosses-the-face). Read along
+Run [the collision test](stress.mjs) from the repository root with
+`node examples/freeboard/stress.mjs`. Read along
 the positive $y$ direction. At rest depth 1.12 m put these currents
 in three adjacent rows, repeated across the width of the calculation.
 

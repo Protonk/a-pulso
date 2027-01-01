@@ -10,7 +10,7 @@ the path length ℓ. Only the instantaneous contribution multiplies q.
 The other coefficients multiply averages over a time step.
 
 The coefficient relation in `transport_deriv` is a hypothesis. It can
-be read from the generating function in examples/freeboard/wall.md.
+be read from the generating function in the lab edition at 30e34ed, examples/freeboard/wall.md.
 The last retained lag must reach back to or before launch.
 -/
 

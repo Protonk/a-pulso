@@ -44,6 +44,12 @@ button svg {transition:transform .15s}
 #about a {height:40px;text-underline-offset:3px}
 @supports not selector(:popover-open) {#help,#about {display:none}}
 @media (max-width:520px) { :root {font-size:13px} }
+.archived {overflow:auto; user-select:text; -webkit-user-select:text}
+.archived :is(canvas,header,#hint,#about) {display:none}
+#archive {max-width:35rem;margin:8vh auto;padding:0 var(--pad);font:1.15rem/1.6 system-ui,sans-serif}
+#archive h1 {font:600 1.8rem/1.25 ui-monospace,monospace}
+#archive a {display:inline;text-underline-offset:3px}
+#archive pre {font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#fffef8}
 </style>
 <canvas tabindex="0" aria-label="Swimming pool. Drag across the water or use the arrow keys to push."></canvas>
 <header id="figure">
@@ -59,13 +65,22 @@ button svg {transition:transform .15s}
 </header>
 <aside id="about" popover aria-label="About Freeboard">
   <p>Two strokes that leave the deck dry on their own can spill water together if the second catches the returning wave.</p>
-  <a href="?strip">Try the sealed strip</a>
   <nav>
     <a href="https://github.com/Protonk/a-pulso/blob/main/examples/freeboard/README.md">How it works</a>
     <a href="https://github.com/Protonk/a-pulso">GitHub</a>
   </nav>
 </aside>
 <p id="hint">Push the water.</p>
+<main id="archive" hidden>
+  <a href="./">Play Freeboard</a>
+  <h1>Freeboard lab edition</h1>
+  <p>The console toys and the sealed strip are preserved with the paper edition that used them.
+    To repeat an experiment, <a href="https://github.com/Protonk/a-pulso/archive/30e34edad0f247e38972788f395aca36faa3fea9.zip">download the lab</a>
+    and unzip it. From the extracted folder, run</p>
+  <pre><code>python3 -m http.server 8000 --bind 127.0.0.1 --directory site</code></pre>
+  <p>Then <a id="local">open this experiment locally</a>. Keep the server running while you work.</p>
+  <p><a href="https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/examples/freeboard/toys.md">Read the console recipes</a></p>
+</main>
 <noscript>
   <style>canvas,header,#hint {display:none} img {width:100%;height:100vh;object-fit:contain}</style>
   <img src="../freeboard.png" alt="A wave spills over the pool edge. Interactive play requires JavaScript.">
@@ -74,43 +89,28 @@ button svg {transition:transform .15s}
 {"imports":{
   "../motion.js":"../motion.js?v=5",
   "./fluid.js":"./fluid.js?v=12",
-  "./runoff.js":"./runoff.js?v=8",
+  "./runoff.js":"./runoff.js?v=9",
   "./flight.js":"./flight.js?v=2",
-  "./toys.js":"./toys.js?v=9",
-  "./wall.js":"./wall.js?v=2",
-  "./outlet.js":"./outlet.js?v=1",
-  "./sealed.js":"./sealed.js?v=2",
-  "./strip-contact.js":"./strip-contact.js?v=1",
-  "./decision.js":"./decision.js?v=1",
-  "./arrival.js":"./arrival.js?v=2",
-  "./bends.js":"./bends.js?v=1",
-  "./bends-screen.js":"./bends-screen.js?v=1",
-  "./hoop.js":"./hoop.js?v=5",
-  "./workshop.js":"./workshop.js?v=7",
-  "./beads.js":"./beads.js?v=4",
-  "./experiment.js":"./experiment.js?v=9",
-  "./fifth.js":"./fifth.js?v=2",
-  "./spill.js":"./spill.js?v=4",
-  "./paired.js":"./paired.js?v=3",
-  "./matched.js":"./matched.js?v=2",
-  "./touch.js":"./touch.js?v=3",
-  "./station.js":"./station.js?v=3",
-  "./exterior.js":"./exterior.js?v=2",
+  "./play.js":"./play.js?v=13",
   "./reading.js":"./reading.js?v=8",
   "./sheets.js":"./sheets.js?v=4",
   "./model.js":"./model.js?v=3",
   "./dimensions.js":"./dimensions.js?v=3",
-  "./view.js":"./view.js?v=12",
+  "./view.js":"./view.js?v=13",
   "./traces.js":"./traces.js?v=4",
   "./contact.js":"./contact.js?v=4",
   "./shaders.js":"./shaders.js?v=5"
 }}
 </script>
 <script type="module">
-if (new URLSearchParams(location.search).has('strip')) {
-  await import('./strip-screen.js?v=1');
+const params = new URLSearchParams(location.search);
+if (['toys', 'experiment', 'dev', 'strip'].some((key) => params.has(key))) {
+  document.title = 'Freeboard lab edition · A pulso';
+  document.body.classList.add('archived');
+  document.querySelector('#archive').hidden = false;
+  document.querySelector('#local').href = 'http://127.0.0.1:8000/freeboard/' + location.search;
 } else {
-  await import('./play.js?v=12');
+  await import('./play.js');
 }
 </script>
 </html>

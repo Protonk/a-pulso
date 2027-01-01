@@ -56,37 +56,9 @@ jobs:
         if: steps.changes.outputs.solve == 'true'
         run: |
           node --test waterworks/record_test.js waterworks/impulse_test.js
-          node examples/freeboard/layers.mjs
-          node examples/freeboard/station.mjs
-          node examples/freeboard/exterior.mjs
-          node examples/freeboard/touch.mjs
-          node examples/freeboard/paired.mjs
-          node examples/freeboard/spill.mjs
-          node examples/freeboard/flight.mjs
-          node examples/freeboard/strip-contact.mjs
-          node examples/freeboard/sealed.mjs
-          node examples/freeboard/strip-run.mjs
-          node examples/freeboard/strip-harmonic.mjs
-          node examples/freeboard/wall.mjs
-          node examples/freeboard/opening.mjs
-          node examples/freeboard/telegraph.mjs
-          node examples/freeboard/signed-work.mjs
-          node examples/freeboard/outlet.mjs
-          node examples/freeboard/certify-strip.mjs
-          python3 examples/freeboard/rim.py
-          python3 examples/freeboard/wall-volume.py
-          node examples/freeboard/expiry.mjs
-          node examples/freeboard/fifth.mjs
-          node examples/freeboard/traces.mjs
-          node examples/freeboard/crests.mjs
-          node examples/freeboard/contact.mjs
-          node examples/freeboard/hoop.mjs
-          node examples/freeboard/scuff.mjs
-          node examples/freeboard/bends.mjs
-          node examples/freeboard/decision.mjs
-          node examples/freeboard/arrival.mjs
-          node examples/freeboard/crossing.mjs
-          node examples/freeboard/stress.mjs
+          for test in layers contact flight hoop traces stress; do
+            node "examples/freeboard/$test.mjs"
+          done
       - uses: denoland/setup-deno@v2
         if: steps.changes.outputs.solve == 'true'
         with:
