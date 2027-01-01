@@ -8,7 +8,7 @@ open Toromi Toromi.Sobolev Toromi.SuccessorProcedure TerminalRows Set Filter
 open scoped Topology InnerProductSpace
 noncomputable section
 
-variable {u g : ℝ → State} {s T a b d c q : ℝ} {F H W : Finset Lattice}
+variable {u g : ℝ → State} {s T a b d c q x y : ℝ} {F H W : Finset Lattice}
 
 /-- Use a finite subcover of strict inequalities and take the union
 of the corresponding lists. Only nonnegative terms may be added. -/
@@ -34,7 +34,20 @@ private theorem common_list {I : Set ℝ} {f : ℝ → ℝ} {h : Lattice → ℝ
     (Finset.sum_le_sum_of_subset_of_nonneg (fun p hp => Finset.mem_biUnion.mpr ⟨y,hy,hp⟩)
       fun p _ _ => nn p x)
 
-private theorem shares_continuous (run : Run u g s T) (sa : s ≤ a) (ab : a ≤ b)
+theorem exteriorWork_cont (run : Run u g s T) (sx : s ≤ x) (xy : x ≤ y) (yt : y < T)
+    (F : Finset Lattice) (d : ℝ) (p : Lattice) :
+    ContinuousOn (fun q => exteriorWork (u q) F d p) (Icc x y) := by
+  have arc := (run.arc y ⟨sx.trans xy,yt⟩).restrict sx le_rfl
+  by_cases hp : p ∈ F
+  · simp only [exteriorWork,if_pos hp]
+    exact continuousOn_const
+  simp only [exteriorWork,if_neg hp]
+  refine ContinuousOn.const_mul (continuousOn_finsetSum F ?_) d
+  intro i _
+  exact ((OutputMass.row_cont arc.regular i).inner (𝕜 := ℝ)
+    (FourierProducts.incoming_cont arc i p)).const_mul 2
+
+theorem shares_continuous (run : Run u g s T) (sa : s ≤ a) (ab : a ≤ b)
     (bt : b < T) (F : Finset Lattice) (d : ℝ) :
     ContinuousOn (fun x => signedCut (u x) F d) (Icc a b) ∧
     ∀ p, ContinuousOn (fun x => lossShare (u x) F d p) (Icc a b) ∧
@@ -45,15 +58,7 @@ private theorem shares_continuous (run : Run u g s T) (sa : s ≤ a) (ab : a ≤
       (PairDuhamel.nonlinear_cont arc p)).const_mul 2
   refine ⟨(continuousOn_finsetSum F fun p _ => work p).const_mul d,?_⟩
   intro p
-  have ext : ContinuousOn (fun x => exteriorWork (u x) F d p) (Icc a b) := by
-    by_cases hp : p ∈ F
-    · simp only [exteriorWork,if_pos hp]
-      exact continuousOn_const
-    simp only [exteriorWork,if_neg hp]
-    refine ContinuousOn.const_mul (continuousOn_finsetSum F ?_) d
-    intro i _
-    exact ((OutputMass.row_cont arc.regular i).inner (𝕜 := ℝ)
-      (FourierProducts.incoming_cont arc i p)).const_mul 2
+  have ext := exteriorWork_cont run sa ab bt F d p
   have net := (work p).const_mul d |>.neg.sup (continuousOn_const (c := (0 : ℝ)))
   exact ⟨(ext.sup continuousOn_const).inf net,(ext.sub net).sup continuousOn_const⟩
 

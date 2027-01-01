@@ -60,6 +60,7 @@ import APulso.CompanyFraction
 import APulso.CompanyGiving
 import APulso.CompanyInputs
 import APulso.CompanyOutputs
+import APulso.CompanyPass
 import APulso.CompanyPassage
 import APulso.CompanyPrice
 import APulso.CompanyRates
@@ -73,6 +74,7 @@ import APulso.CompanyShareInterval
 import APulso.CompanySmall
 import APulso.CompanyTest
 import APulso.CompanyThreshold
+import APulso.CompanyTrade
 import APulso.CompanyTrim
 import APulso.ComplexFour
 import APulso.Concentration
@@ -581,6 +583,10 @@ import APulso.ThreeRows
 import APulso.ThreeTables
 import APulso.ThroughOthers
 import APulso.TimeSize
+import APulso.TradeBudget
+import APulso.TradeDivide
+import APulso.TradeMatch
+import APulso.TradeSum
 import APulso.TriangleShift
 import APulso.TripExperiment
 import APulso.TripSmall
