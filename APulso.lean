@@ -586,6 +586,7 @@ import APulso.TimeSize
 import APulso.TradeBudget
 import APulso.TradeDivide
 import APulso.TradeMatch
+import APulso.TradeShear
 import APulso.TradeSum
 import APulso.TriangleShift
 import APulso.TripExperiment
