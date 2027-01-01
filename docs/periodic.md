@@ -64,6 +64,10 @@ $$
 Choose the list **before** erasing. Even the largest entries can go.
 The dates may depend on $r$ and $L$.
 
+Can we put away all the names? A [hand calculation with six faces](six-faces.md)
+tests joining by averaging velocity differences from the centre of
+a shrinking cube to its boundary. The cube can face any fixed direction.
+
 Two further tests use the [squared slope](../APulso/SpatialSlope.lean)
 $Y=\sum_p |p|^2|u_p|^2$, the spatial average of $|\nabla V|^2$.
 
