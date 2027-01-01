@@ -199,11 +199,13 @@ import APulso.HistoryFloor
 import APulso.HistoryFresh
 import APulso.HistoryGuard
 import APulso.HistoryInventory
+import APulso.HistoryLevels
 import APulso.HistoryMix
 import APulso.HistoryNet
 import APulso.HistoryOrders
 import APulso.HistoryPrune
 import APulso.HistoryRectangle
+import APulso.HistoryRelative
 import APulso.HistoryReserve
 import APulso.HistoryReversal
 import APulso.HistoryScale

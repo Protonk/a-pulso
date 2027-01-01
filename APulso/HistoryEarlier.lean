@@ -37,18 +37,27 @@ private theorem earlier_young {N : ℝ} (hn : 0 < N) (hl : 0 < l) (ha : 1 ≤ A)
           (div_le_div_of_nonneg_right (by norm_num) (sq_nonneg l)) (sq_nonneg _)) (sq_nonneg _)))
         (le_mul_of_one_le_left (by positivity) one)
 
-private def earlierRate (u g : ℝ → State) (V : Lattice → ℝ) (A l : ℝ)
+/-- Keep the sign when a row loses energy or when the cost of the
+omissions exceeds its work. The same rate is used at every deadline. -/
+def earlierSigned (u g : ℝ → State) (V : Lattice → ℝ) (A l : ℝ)
     (k : ℕ) (i : Lattice) (w : ℝ) :=
-  max (min (rowRate u g w i) (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0
+  min (rowRate u g w i) (LineWork.work (u w) i - inputCost V A k (u w) i/l)
+
+/-- Record both the positive contributions and the balance remaining
+after all declines have been paid for on the same interval. -/
+def EarlierPayment (u g : ℝ → State) (V : Lattice → ℝ) (A l ε : ℝ)
+    (k : ℕ) (i : Lattice) (τ z : ℝ) : Prop :=
+  (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (earlierSigned u g V A l k i w) 0) ∧
+  (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, earlierSigned u g V A l k i w)
 
 private theorem earlier_charge (u g : ℝ → State) (V : Lattice → ℝ)
     (ha : 1 ≤ A) (hl : 0 < l) (hi : 0 < length i) (k : ℕ) (w : ℝ) :
-    rowRate u g w i ≤ earlierRate u g V A l k i w +
+    rowRate u g w i ≤ earlierSigned u g V A l k i w +
       A^2 * (2*(‖(g w).val i‖^2 / length i^2) + 6/l^2 * mixCost V (u w) i^2 +
         2*k/(l^2 * length i^2) * Brocot.inputSquares (u w) i) := by
   have nn := Brocot.inputSquares_nn (u w) i
   rw [← sub_le_iff_le_add]
-  refine (le_min (sub_le_self _ (by positivity)) ?_).trans (le_max_left ..)
+  refine le_min (sub_le_self _ (by positivity)) ?_
   have heat := earlier_young hi hl ha ‖(u w).val i‖ ‖(g w).val i‖ (mixCost V (u w) i)
     (Real.sqrt (k * Brocot.inputSquares (u w) i))
   rw [Real.sq_sqrt (by positivity)] at heat
@@ -57,9 +66,9 @@ private theorem earlier_charge (u g : ℝ → State) (V : Lattice → ℝ)
   have force := (le_abs_self _).trans (abs_real_inner_le_norm ((u w).val i) ((g w).val i))
   linarith only [heat,force]
 
-private theorem earlier_integrable (run : Run u g s T) (hv : Allowance V)
+theorem earlierSigned_cont (run : Run u g s T) (hv : Allowance V)
     (st : s ≤ τ) (tz : τ ≤ z) (zt : z < T) (A l : ℝ) (k : ℕ) (i : Lattice) :
-    IntervalIntegrable (earlierRate u g V A l k i) volume τ z := by
+    ContinuousOn (earlierSigned u g V A l k i) (Icc τ z) := by
   have hz : z ∈ Ico s T := ⟨st.trans tz,zt⟩
   have arc := run.arc z hz
   have work : ContinuousOn (fun q => LineWork.work (u q) i) (Icc s z) :=
@@ -67,15 +76,19 @@ private theorem earlier_integrable (run : Run u g s T) (hv : Allowance V)
       (PairDuhamel.nonlinear_cont arc i)).const_mul 2
   have paid := work.sub ((inputCost_cont run hz hv A k i).div_const l)
   have rate := rowRate_cont run st tz zt i
-  exact ((rate.inf (paid.mono (Icc_subset_Icc_left st))).sup
-    continuousOn_const).intervalIntegrable_of_Icc tz
+  exact rate.inf (paid.mono (Icc_subset_Icc_left st))
+
+theorem earlierSigned_integrable (run : Run u g s T) (hv : Allowance V)
+    (st : s ≤ τ) (tz : τ ≤ z) (zt : z < T) (A l : ℝ) (k : ℕ) (i : Lattice) :
+    IntervalIntegrable (earlierSigned u g V A l k i) volume τ z :=
+  (earlierSigned_cont run hv st tz zt A l k i).intervalIntegrable_of_Icc tz
 
 private theorem earlier_bill {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico s T)
     (hv : Allowance V) (ha : 1 ≤ A) (hl : 0 < l) (ne : i ≠ 0) (k : ℕ)
     (cap : ‖(u b₀).val i‖^2 + (∫ w in s..T, ‖(g w).val i‖^2 / length i^2) ≤ R^2)
     (bt : b₀ ≤ τ) (tz : τ ≤ z) (zt : z < T) (zb : z ≤ b) (be : b ≤ T)
     (hit : ‖(u τ).val i‖ = A * R) :
-    ‖(u z).val i‖^2 ≤ (∫ w in τ..z, earlierRate u g V A l k i w) +
+    ‖(u z).val i‖^2 ≤ (∫ w in τ..z, earlierSigned u g V A l k i w) +
       A^2 * (3 * R^2 + 6/l^2 * (∫ w in b₀..b, mixCost V (u w) i^2) +
         2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i)) := by
   have hi := zero_lt_one.trans_le (frequency_gap ne)
@@ -95,7 +108,7 @@ private theorem earlier_bill {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico 
     exact Icc_subset_Icc_right be
   have m := mix.mono_set sub
   have d := inp.mono_set sub
-  have rate := earlier_integrable run hv st tz zt A l k i
+  have rate := earlierSigned_integrable run hv st tz zt A l k i
   let M := 6/l^2
   let D := 2*k/(l^2 * length i^2)
   have cost := ((f.const_mul 2).add (m.const_mul M)).add (d.const_mul D)
@@ -122,14 +135,14 @@ private theorem earlier_bill {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico 
   linarith only [due,mul_le_mul_of_nonneg_left up (sq_nonneg A)]
 
 private theorem earlier_point (tz : τ < z) (hl : 0 < l)
-    (int : IntervalIntegrable (earlierRate u g V A l k i) volume τ z)
-    (pos : 0 < ∫ w in τ..z, earlierRate u g V A l k i w) :
+    (int : IntervalIntegrable (earlierSigned u g V A l k i) volume τ z)
+    (pos : 0 < ∫ w in τ..z, earlierSigned u g V A l k i w) :
     ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
       inputCost V A k (u w) i < l * LineWork.work (u w) i := by
   by_contra none
-  have zero (w) (hw : w ∈ Ioo τ z) : earlierRate u g V A l k i w ≤ 0 := by
+  have zero (w) (hw : w ∈ Ioo τ z) : earlierSigned u g V A l k i w ≤ 0 := by
     refine le_of_not_gt fun high => ?_
-    obtain ⟨up,paid⟩ := lt_min_iff.mp ((lt_max_iff.mp high).resolve_right (lt_irrefl _))
+    obtain ⟨up,paid⟩ := lt_min_iff.mp high
     exact none ⟨w,hw,up,(div_lt_iff₀' hl).mp (sub_pos.mp paid)⟩
   have cap := intervalIntegral.integral_mono_on_of_le_Ioo tz.le int
     (intervalIntegrable_const (c := (0:ℝ))) zero
@@ -146,8 +159,7 @@ theorem earlier_receipt_on {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico s 
       2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i)) <
         ε*‖(u z).val i‖^2) :
     ∃ τ ∈ Ico b₀ z, (∀ w ∈ Ioc τ z, Above V A (u w) i) ∧
-      (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (min (rowRate u g w i)
-        (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
+      EarlierPayment u g V A l ε k i τ z ∧
       ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
         inputCost V A k (u w) i < l * LineWork.work (u w) i := by
   have an := zero_le_one.trans ha
@@ -172,10 +184,14 @@ theorem earlier_receipt_on {R b : ℝ} (run : Run u g s T) (hb : b₀ ∈ Ico s 
   have cont := (OutputMass.row_cont arc.regular i).norm.mono (Icc_subset_Icc_left hb.1)
   obtain ⟨τ,bt,tz,hit,high⟩ := strip_last hz.1.le cont start finish
   have core := earlier_bill run hb hv ha hl ne k cap bt tz.le hz.2 zb be hit
-  have big : (1-ε)*‖(u z).val i‖^2 < ∫ w in τ..z, earlierRate u g V A l k i w := by
+  have big : (1-ε)*‖(u z).val i‖^2 < ∫ w in τ..z, earlierSigned u g V A l k i w := by
     linarith only [core,pay]
-  refine ⟨τ,⟨bt,tz⟩,?_,big,earlier_point tz hl
-    (earlier_integrable run hv (hb.1.trans bt) tz.le hz.2 A l k i)
+  have cont := earlierSigned_cont run hv (hb.1.trans bt) tz.le hz.2 A l k i
+  have int := cont.intervalIntegrable_of_Icc tz.le (μ := volume)
+  have paid : EarlierPayment u g V A l ε k i τ z :=
+    ⟨big.trans_le (intervalIntegral.integral_mono_on tz.le int
+      ((cont.sup continuousOn_const).intervalIntegrable_of_Icc tz.le) (fun _ _ => le_max_left ..)),big⟩
+  refine ⟨τ,⟨bt,tz⟩,?_,paid,earlier_point tz hl int
     (lt_of_le_of_lt (mul_nonneg (sub_nonneg.mpr small.le) (sq_nonneg _)) big)⟩
   intro w hw
   apply lt_of_le_of_lt (mul_le_mul_of_nonneg_left larger an)
@@ -191,8 +207,7 @@ theorem earlier_receipt_of_bill (run : Run u g s T) (hb : b₀ ∈ Ico s T)
       2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i)) <
         ε*‖(u z).val i‖^2) :
     ∃ τ ∈ Ico b₀ z, (∀ w ∈ Ioc τ z, Above V A (u w) i) ∧
-      (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (min (rowRate u g w i)
-        (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
+      EarlierPayment u g V A l ε k i τ z ∧
       ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
         inputCost V A k (u w) i < l * LineWork.work (u w) i := by
   have ne : i ≠ 0 := by
@@ -215,8 +230,7 @@ theorem earlier_receipt (run : Run u g s T) (hb : b₀ ∈ Ico s T)
       2*k/(l^2 * length i^2) * (∫ w in b₀..T, Brocot.inputSquares (u w) i) ≤ ε * B i^2)
     (hz : z ∈ Ioo b₀ T) (above : Above B A (u z) i) :
     ∃ τ ∈ Ico b₀ z, (∀ w ∈ Ioc τ z, Above V A (u w) i) ∧
-      (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (min (rowRate u g w i)
-        (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
+      EarlierPayment u g V A l ε k i τ z ∧
       ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
         inputCost V A k (u w) i < l * LineWork.work (u w) i := by
   have ne : i ≠ 0 := by

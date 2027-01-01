@@ -16,8 +16,7 @@ erasure, and one contributing date works for all lists of size at most k. -/
 def EarlierOrder (u g : ℝ → State) (s b₀ z : ℝ) (V : Lattice → ℝ)
     (A l ε : ℝ) (k : ℕ) (i : Lattice) : Prop :=
   ∃ τ ∈ Ico b₀ z, (∀ w ∈ Ioc τ z, Above V A (u w) i) ∧
-    (1-ε)*‖(u z).val i‖^2 < (∫ w in τ..z, max (min (rowRate u g w i)
-      (LineWork.work (u w) i - inputCost V A k (u w) i/l)) 0) ∧
+    EarlierPayment u g V A l ε k i τ z ∧
     ∃ w ∈ Ioo τ z, 0 < rowRate u g w i ∧
       inputCost V A k (u w) i < l * LineWork.work (u w) i ∧
       (∀ t ∈ Icc s b₀, 0 < receiving u g t w i) ∧
