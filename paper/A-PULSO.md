@@ -2,9 +2,13 @@
 
 Adam (adam@adampunk.com)
 
-**Abstract.** Our aim is to prove global existence and regularity for the forced and unforced incompressible Navier–Stokes equations on the three-dimensional torus. Suppose the force is prescribed on $[s,T]$ and the motion exists on $[s,T)$. Does it reach $T$? If so, can it continue forever with the force switched off there?
+**Abstract.** We characterize continuation to a finite time $T$ for incompressible Navier–Stokes flow on the three-dimensional torus. The $H^5$ velocity $u$ is continuous in $H^3$ on $[0,T)$ and the prescribed force is continuous in $H^5$ on $[0,T]$. Both are mean-zero and divergence-free.
 
-Fix an earlier date. At time $t$ consider the Fourier rows that have since received net nonlinear work and are now giving, with squared amplitudes above their earlier values and falling. At each such row take the smaller of the rate of giving and the rate of decrease of its square. The motion reaches $T$ exactly when the sum of these readings times $\sqrt{T-t}$ tends to zero. We have yet to prove that every motion passes this test. Both global questions remain open here.
+Fix $0\le r<T$. For each Fourier mode write $e$ for its squared amplitude and $w$ for the nonlinear contribution to $e'$. At time $t\in(r,T)$ select the modes with positive net nonlinear work since $r$, $e(t)>e(r)$, $w(t)<0$ and $e'(t)<0$. Sum the smaller of the two loss rates $-w(t)$ and $-e'(t)$ over these modes. The flow reaches $T$ exactly when this sum times $\sqrt{T-t}$ tends to zero as $t\uparrow T$.
+
+For smooth initial velocity and jointly smooth force, the test characterizes the existence of spatially periodic velocity and pressure jointly smooth in space and time on $[0,T]$. At an attained $T$, Toromi's lifetime observable $G(u(T))$ is positive exactly when the unforced flow from $u(T)$ remains smooth forever.
+
+We construct two flows with different forcing and tracers starting at the origin. From switch-off onward the velocity fields agree everywhere and the tracers stay one unit apart in height.
 
 > “Back and forth. Back and forth. Tidal wave!”\
 > \- Calvin, experimenting on boundary conditions.\

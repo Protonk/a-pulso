@@ -13,10 +13,10 @@ experiments. Sections 1.28.11–14 exclude an unforced past for a
 particular family of fields. The [extension to all finite supports](../docs/finite-silence.md)
 in §4.3 uses an additional classification by Kishimoto and Yoneda.
 
-The abstract sets the target for the paper. The current proofs give
-conditions for continuation and necessary conditions for a finite
-stop. General global existence and regularity for forced and unforced
-data remain to be proved here.
+The [current abstract](A-PULSO.md) gives the [continuation criterion](../APulso/CutMatched.lean)
+of §1.42.17. [BRASS-RING.md](BRASS-RING.md) is the abstract we want to
+earn. The step from a test for a given motion to a proof that every
+motion passes it remains open.
 
 How smooth is a motion that lasts forever? In §1.28.3 every Fourier
 coefficient of a shear is entire in time. At the initial date the

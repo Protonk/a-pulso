@@ -13,6 +13,8 @@ assigns the velocity a number $G$. It is positive exactly when the
 unforced strong solution lasts forever. We have criteria for these
 two outcomes. Proving them for every admissible input remains open.
 
+[Current abstract](paper/A-PULSO.md) · [BRASS-RING.md](paper/BRASS-RING.md), the abstract we want to earn
+
 ## Where to start
 
 Run one check from the repository root. Each guide gives the tools and

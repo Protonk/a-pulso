@@ -1,12 +1,13 @@
 # Three questions about switching off the force
 
-The [abstract](../paper/A-PULSO.md) claims global regularity for
-both forced and unforced motion. The proof leaves both questions
-open. In particular, §1.12.8 recovers the lifetime reading $G$ even
-when it is zero.
+The [abstract at 7fef894](https://github.com/Protonk/a-pulso/blob/7fef8941bd0071105a0418226961ad9efff65d9a/paper/A-PULSO.md)
+claimed global regularity for both forced and unforced motion.
+The [current abstract](../paper/A-PULSO.md) gives a continuation test.
+In particular, §1.12.8 recovers the lifetime reading $G$ even when it
+is zero.
 
 These are hand calculations from a discussion of Opus 5.6's reading
-of the [paper at 7fef894](https://github.com/Protonk/a-pulso/blob/7fef8941bd0071105a0418226961ad9efff65d9a/paper/A-PULSO.md).
+of that earlier draft.
 The fourth-root estimate below has since been checked in Lean
 and strengthened in [§1.21](../paper/A-PULSO.md#121-what-if-we-let-go-just-before-the-stop).
 The other calculations here remain proposals. Use the paper's $H^5$ states,

@@ -4,7 +4,8 @@ The [reading draft](A-PULSO.pdf) has three independent starting
 points. Keep §0 to the organization and the page rule. §1 contains
 the Navier–Stokes problem and proof, §2 Freeboard and headless Waterworks,
 §3 methodology and practical replication, and §4 the sources. The
-abstract states the goal. The general regularity proof
+abstract reports established results. Keep the aspirational abstract
+in [BRASS-RING.md](BRASS-RING.md). The general regularity proof
 and discussion of recent announcements remain to be written. This plan and the
 [proof guide](README.md) stay outside the article.
 
