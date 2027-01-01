@@ -134,6 +134,38 @@ lake env lean -DwarningAsError=true paper/onboarding/MovePulse.lean
 
 </details>
 
+### Stop halfway through the second pulse
+
+Start at 0 and 1. Use the same smooth plateau in both runs. Now switch
+both drives off at $H=3/2$. Predict the limiting difference in height.
+What would you change in your prediction if we waited until $H=2$?
+
+<details>
+<summary>Account for the missing impulse</summary>
+
+The quantity $Z+a$ has derivative $b$ during the earlier drive.
+At switch-off we keep each particle's position and start the unforced
+motion from the attained velocity. Each speed decays exponentially.
+After $s$ units of coasting the earlier particle leads by
+
+$$
+\int_{1/2}^1 b(x)\,dx + e^{-s}\bigl(a(1/2)-a(3/2)\bigr).
+$$
+
+The integral is the impulse that the later drive never delivers.
+Full strength from $1/2$ to $3/4$ and the unit bound give a limit
+between $1/4$ and $1/2$. For the particular plateau in the
+[exercise](MovePulse.lean), the values at $x$ and $7/4-x$ on the
+last quarter add to one. The last quarter contributes $1/8$, so
+the limiting lead is **$3/8$**. Waiting until 2 delivers both pulses
+in full and restores the zero limit.
+
+Follow `interrupt`, `interrupted_lead`, `interrupted_limit` and
+`interrupted_exact`. At $3/2$ the later force jumps from full
+strength to zero. Check the two smooth pieces on their own clocks.
+
+</details>
+
 ## After a first attempt
 
 To compare two versions with 12, 14 or 16 fresh Luna readers, use

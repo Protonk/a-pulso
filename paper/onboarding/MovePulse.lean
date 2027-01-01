@@ -5,7 +5,9 @@ import APulso.ForcedValue
 /-! Move a smooth pulse earlier. In the unit-frequency vertical shear of
 §1.9, compare two particles released from the origin at time zero.
 `compare` gives a bound at every common date. Once both pulses are over,
-`lead_after` gives the exact difference of heights on the cover. -/
+`lead_after` gives the exact difference of heights on the cover. Interrupt
+the second pulse halfway through. For the plateau, `interrupted_limit`
+and `interrupted_exact` give a limiting lead of 3/8. -/
 
 namespace APulso.Workshop
 open Toromi Toromi.SuccessorProcedure Toromi.TorusSeries Toromi.Lifetime
@@ -169,9 +171,9 @@ theorem compare (hd : 0 ≤ d) (ht : 0 ≤ t) :
     exact ⟨p.arrival hr' ht,p.fresh r t⟩
   · simpa [particle,Erase.diagonal,Z] using p.gap hd t
 
-/-- Once the force has stopped, height plus speed stays constant. -/
-theorem coasting (ht : 1 ≤ t) :
-    p.Z t + p.a t = ∫ x in (0:ℝ)..1, p.b x := by
+/-- Height plus speed records the impulse already delivered. -/
+theorem delivered (t : ℝ) :
+    p.Z t + p.a t = ∫ x in (0:ℝ)..t, p.b x := by
   have law (x : ℝ) : HasDerivAt (fun y => p.Z y + p.a y) (p.b x) x := by
     have h := (Erase.displacement_der p.continuous_a x).add (response_deriv 1 0 p.smooth.continuous x)
     apply h.congr_deriv
@@ -179,11 +181,16 @@ theorem coasting (ht : 1 ≤ t) :
     ring
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := t)
     (fun x _ => law x) (p.smooth.continuous.intervalIntegrable _ _)
+  have z : p.Z 0 = 0 := by simp [Z,Erase.displacement]
+  rw [z,p.before le_rfl,zero_add,sub_zero] at h
+  exact h.symm
+
+/-- Once the force has stopped, height plus speed stays constant. -/
+theorem coasting (ht : 1 ≤ t) :
+    p.Z t + p.a t = ∫ x in (0:ℝ)..1, p.b x := by
   have total := Erase.pulse_integral (le_refl (0:ℝ)) (by simpa using ht : 0+1 ≤ t)
     p.smooth.continuous (fun {x} hx => p.off x (by simpa using hx))
-  have z : p.Z 0 = 0 := by simp [Z,Erase.displacement]
-  rw [total,zero_add,z,p.before le_rfl,zero_add,sub_zero] at h
-  exact h.symm
+  rw [p.delivered t,total,zero_add]
 
 theorem speed_after (ht : 1 ≤ t) : p.a t = exp (1-t) * p.a 1 := by
   have cb := p.smooth.continuous
@@ -235,6 +242,113 @@ theorem lead_limit (hd : 0 ≤ d) :
         (1-exp (-d))).mul_const (p.a 1)
   apply h.congr'
   filter_upwards [eventually_ge_atTop (1+d)] with t ht using (p.lead_after hd ht).symm
+
+/-! Switch both forces off at a common date H. Use elapsed time s on
+the new coast. Only the state and the particle position pass through
+the switch. The force may jump there. -/
+
+def coastParticle (d H s : ℝ) : Point :=
+  ![0,0,p.Z (H-d) + (1-exp (-s)) * p.a (H-d)]
+
+/-- The unforced solution from the attained state is a single decaying wave. -/
+theorem coast (d H : ℝ) {s : ℝ} (hs : 0 ≤ s) :
+    s ∈ (flowPrefix (p.motion d H)).attained ∧
+    PeriodicIVP.flow.value (p.motion d H) s =
+      Wave.cosine Nine.xMode (exp (-s) * p.a (H-d)) := by
+  let v := p.a (H-d)
+  have line : HeatLine 1 (Wave.cosine Nine.xMode v)
+      (fun c => Wave.cosine Nine.xMode (c*v)) |v| := by
+    refine ⟨zero_lt_one, fun c => ?_, fun c => ?_, ?_⟩
+    · rw [Wave.cosine_scaled _ (c*v), Wave.cosine_scaled _ v, mul_smul]
+    · rw [Wave.cosine_eigen,xLength]
+    · rw [Wave.cosine_wiener,xNorm,one_mul,mul_one]
+  obtain ⟨live,value,_⟩ := line.coast hs
+  exact ⟨live,by simpa [motion,ux,v,HeatLine.decay] using value⟩
+
+/-- Keep the old position at switch-off. For every elapsed time the
+new path follows the actual unforced velocity at its own position. -/
+theorem interrupt {H : ℝ} (hd : 0 ≤ d) (hH : 0 ≤ H) :
+    forcedEndpoint (p.force d) 0 H (p.motion 0 0) =
+      some (arcWeight (p.motion d) 0 H, p.motion d H) ∧
+    0 < observable (p.motion d H) ∧
+    p.coastParticle d H 0 = p.particle d H ∧
+    ∀ s, 0 ≤ s → s ∈ (flowPrefix (p.motion d H)).attained ∧
+      Thread.Follows (PeriodicIVP.flow.value (p.motion d H)) (p.coastParticle d H) s := by
+  refine ⟨p.arrival hd hH,p.fresh d H,?_,?_⟩
+  · simp [coastParticle,particle,Erase.diagonal,Z]
+  intro s hs
+  obtain ⟨live,value⟩ := p.coast d H hs
+  refine ⟨live,?_⟩
+  have dz : HasDerivAt (fun r => (1-exp (-r)) * p.a (H-d))
+      (exp (-s) * p.a (H-d)) s := by
+    simpa using (((hasDerivAt_id' s).neg.exp.const_sub 1).mul_const (p.a (H-d)))
+  intro j
+  rw [value]
+  fin_cases j <;>
+    simp [coastParticle,Thread.read_cosine,angle,Toromi.Sobolev.vector,Nine.xMode,
+      Fin.sum_univ_three] <;>
+    first | exact dz | exact hasDerivAt_const s (0:ℝ)
+
+/-- Start at 0 and 1. Switch off at 3/2, halfway through the second pulse.
+The undelivered impulse remains when the difference of speeds dies away. -/
+theorem interrupted_lead (s : ℝ) :
+    p.coastParticle 0 (3/2) s 2 - p.coastParticle 1 (3/2) s 2 =
+      (∫ x in (1/2:ℝ)..1, p.b x) + exp (-s) * (p.a (1/2) - p.a (3/2)) := by
+  have cb := p.smooth.continuous
+  rw [← intervalIntegral.integral_interval_sub_left (cb.intervalIntegrable 0 1)
+    (cb.intervalIntegrable 0 (1/2)), ← p.coasting (by norm_num : (1:ℝ) ≤ 3/2), ← p.delivered]
+  simp [coastParticle,show (3:ℝ)/2-1 = 1/2 by norm_num]
+  ring
+
+theorem interrupted_limit :
+    Tendsto (fun s => p.coastParticle 0 (3/2) s 2 - p.coastParticle 1 (3/2) s 2)
+      atTop (𝓝 (∫ x in (1/2:ℝ)..1, p.b x)) := by
+  simp_rw [p.interrupted_lead]
+  simpa only [zero_mul,add_zero] using
+    (tendsto_exp_neg_atTop_nhds_zero.mul_const (p.a (1/2) - p.a (3/2))).const_add
+      (∫ x in (1/2:ℝ)..1, p.b x)
+
+private theorem transition_sum (y : ℝ) :
+    smoothTransition y + smoothTransition (1-y) = 1 := by
+  unfold smoothTransition
+  rw [sub_sub_cancel, add_comm (expNegInvGlue (1-y)), ← add_div,
+    div_self (smoothTransition.pos_denom y).ne']
+
+/-- On the last quarter, readings at reflected dates add to one. -/
+theorem interrupted_exact :
+    (∫ x in (1/2:ℝ)..1, plateau.b x) = 3/8 := by
+  have c := plateau.smooth.continuous
+  have full : (∫ x in (1/2:ℝ)..(3/4), plateau.b x) = 1/4 := by
+    calc
+      _ = ∫ _ in (1/2:ℝ)..(3/4), (1:ℝ) := by
+        apply intervalIntegral.integral_congr
+        rw [uIcc_of_le (by norm_num : (1:ℝ)/2 ≤ 3/4)]
+        intro x hx
+        exact plateau_full ⟨by linarith [hx.1],hx.2⟩
+      _ = 1/4 := by rw [intervalIntegral.integral_const,smul_eq_mul]; norm_num
+  have sum : (∫ x in (3/4:ℝ)..1, plateau.b x + plateau.b (7/4-x)) = 1/4 := by
+    calc
+      _ = ∫ _ in (3/4:ℝ)..1, (1:ℝ) := by
+        apply intervalIntegral.integral_congr
+        rw [uIcc_of_le (by norm_num : (3:ℝ)/4 ≤ 1)]
+        intro x hx
+        dsimp [plateau]
+        rw [smoothTransition.one_of_one_le (show 1 ≤ 4*x by linarith [hx.1]),
+          smoothTransition.one_of_one_le (show 1 ≤ 4*(7/4-x) by linarith [hx.2]),
+          one_mul,one_mul,show 4*(1-(7/4-x)) = 1-4*(1-x) by ring,transition_sum]
+      _ = 1/4 := by rw [intervalIntegral.integral_const,smul_eq_mul]; norm_num
+  rw [intervalIntegral.integral_add (c.intervalIntegrable _ _)
+    ((show Continuous (fun x => plateau.b (7/4-x)) by fun_prop).intervalIntegrable _ _),
+    intervalIntegral.integral_comp_sub_left,show (7:ℝ)/4-1 = 3/4 by norm_num,
+    show (7:ℝ)/4-3/4 = 1 by norm_num] at sum
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (c.intervalIntegrable (1/2) (3/4)) (c.intervalIntegrable _ 1)]
+  linarith only [full,sum]
+
+theorem interrupted_plateau :
+    (∫ x in (1/2:ℝ)..1, plateau.b x) ∈ Icc (1/4:ℝ) (1/2) := by
+  rw [interrupted_exact]
+  norm_num
 
 end Pulse
 end
