@@ -88,7 +88,9 @@ Applying this test requires the rate as well as a verified run.
 On every miss we can [count pairs giving together](tally.md) and
 [make each pair earn its credit twice](two-tallies.md). Arbitrarily
 many of the same rows receive and grow on one interval, then give
-and shrink on another. With the upper bound we can also ask for
+and shrink on another. [Trace their transfers](transporters.md) back
+to earlier receipts by all three participants, including the transporter.
+With the upper bound we can also ask for
 [quantitative durations and counts](receipts.md) on the list in (155).
 
 ## A stronger test on the forced swirl

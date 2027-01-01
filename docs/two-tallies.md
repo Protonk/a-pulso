@@ -69,8 +69,10 @@ $$
 $$
 More than $j$ classes in $F$ share [two open intervals](../APulso/TallyTogether.lean)
 about these dates with all the signs and net gains above. The
-readings use all of $F$. We have no lower bound on the simultaneous
-group's share of either reading or on how long its intervals last.
+readings here use all of $F$. [What did the transporter receive?](transporters.md)
+measures the simultaneous group's own readings and traces the histories
+of the inputs to its transfers. How long the common intervals last
+remains open.
 The [bounded-slope calculation](receipts.md) asks for quantitative
 durations, margins and counts among the rows of (155).
 
