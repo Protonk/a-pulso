@@ -1,56 +1,42 @@
 # Waterworks
 
-## Play Impulse
+What changes when we remove a push, raise the rim or give the water
+more layers? Run these experiments without a browser. Start with a
+recording below, [listen for a spill](#listen-to-a-release) or
+[compare two pools](#compare-two-pools). Use the repository root
+for each command block unless it says otherwise.
 
-[Open the film](https://protonk.github.io/a-pulso/waterworks/). It
-starts at tick 84, on the first hand push of the second stroke.
-**Will removing it spill more water by 1.50 s?** Try a prediction.
+## Remove a push
 
-1. Press **Remove push**. The hoop has already acted. Both films
-   stop before it acts again. Choose **Repeat the old pushes**,
-   **Let them respond** or **Take both out**.
-2. Press **Play** or step one tick at a time. Switch between **Kept**
-   and **Removed** without moving the playhead. Watch the sign of
-   Removed minus Kept. Change the continuation and try the same
-   prediction again.
-3. **Restore** the original, then try **Whole second stroke**. Choose
-   how the hoop acts during the gap at tick 85 and whether to release
-   both at tick 114. Scrub the strip to try another single push.
-   The responding option needs a [verified preparation](record_test.js).
-   This film has one for the tick 84 hand edit and the whole stroke.
-4. In **Four corners**, try the same hand push with two histories and
-   two futures. Each cell uncovers its own difference at the deadline.
-   Cover them again to try a new prediction.
+**Can removing one push save water now and spill more later?**
+Run the Impulse tests with Node 24.
 
-To mark both runs, pause, open **Contrast dye** and tap the pool or
-focus it and aim with the arrow keys. Choose the layer, radius in cm
-and mass in mg. A drop acts once before the selected tick. A pour
-delivers the entered mass over 12 ticks, starting here. The part of the
-disk outside the pool stays in the bottle. Try dosing before the cut,
-then after it. Doses stay on the strip through edits and restores.
-**Undo dose** removes the last addition. **Clear dye** removes all.
+~~~sh
+node --test waterworks/record_test.js waterworks/impulse_test.js
+~~~
 
-For a first comparison, drop 1 mg into the upper layer at tick 84
-using **Corner** and the default 6 cm radius. Remove the hand push,
-repeat the old pushes and run to 1.50 s. The two columns show
-0.429 µg and 0.718 µg over the rim. The disk is centred at
-(9.85, 4.85) m. **Wall cell** aims at the cell from the earlier
-[tick 72 release](#follow-a-drop). These amounts describe the
-ordinary grid and clock.
-The [same drop on finer grids](DEFORMATION.md#does-the-spill-comparison-survive)
-recovers much less, even as more water goes over.
+In [history B](impulse_test.js) the hoop has already acted when
+we omit the first hand push of the second stroke at tick 84.
+Keep the later [recorded additions](../site/waterworks/record.js)
+in contact order. At tick 90 the edited run has spilled 4.260 mL
+less. At tick 91 it has spilled 7.072 mL more. By tick 180
+(1.50 s) the excess is 666.119 mL.
 
-The [player](../site/waterworks/) makes the recording locally with
-Freeboard's ordinary JavaScript solver. Each visit starts fresh. For a
-local run, serve the site from the repository root with
+Change the [continuation](../site/waterworks/edit.js). Detach both
+contacts from tick 85, or let them respond to the changed water
+using a [matching preparation](record_test.js). Without a choice
+the replay stops just before the next push. History A drops the
+earlier hoop pushes through tick 84. The recorded and detached
+futures work with both histories.
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site
-```
+Repeat history B with the recorded pushes and a 1 mg upper-layer
+drop at tick 84. Use a 6 cm radius at (9.85, 4.85) m. The original
+run sends 0.429 µg over the rim and the edit sends 0.718 µg.
+[On finer grids](DEFORMATION.md#does-the-spill-comparison-survive)
+much less dye goes over even as more water leaves.
 
-Then visit `http://127.0.0.1:8000/waterworks/`. The film needs a
-browser with module workers. The experiments below run independently
-of the player.
+For the interactive film serve the [earlier edition](../paper/README.md#older-calculations)
+and open `/waterworks/` on that server.
 
 ## Stretch a drop
 
@@ -78,7 +64,8 @@ Use Node 24 for `node waterworks/refine.js 3 hoop` or replace `hoop`
 with `rotation`, `fold`, `corner`, `overlap`, `paths` or `cut`.
 Scales 1, 3 and 5 keep lengths in metres. Without an experiment
 name the original tick 72 release still runs. The experimental
-solvers and limited slope tracer stay outside the player and worker.
+solvers and limited slope tracer stay outside Freeboard and its
+release worker.
 
 ## Which way does the disk start?
 
@@ -133,6 +120,14 @@ dune exec ./layers.exe
 dune exec ./basin_reference_test.exe -- --layers
 ```
 
+When a depth profile matters, start both pools before the gesture.
+A saved pair of half averages cannot recover the missing profile.
+For comparison, sum volumes, momenta and dye masses over matching
+regions before forming velocities and concentrations. Check the
+initial fields and one common interval first. In a longer run record
+the accepted steps and the date reached. Keep opposing transfers
+separate even when their sum vanishes.
+
 Ask [which slab crossed](ORDERING.md) when two preparations have
 the same work and initial contact. Use [two labels](LABELS.md)
 to separate a misplaced boundary from forgotten order.
@@ -176,7 +171,7 @@ cd waterworks
 dune exec ./excursion.exe
 ```
 
-This prepares the [moving hand and hoop](../examples/freeboard/outlet.mjs)
+This prepares the [moving hand and hoop](pool.js)
 to tick 72 at 120 Hz, saves the water to a temporary file, reads it back
 and runs 15 trials. The command checks the measured results as it goes.
 To separate preparation from replay, give a fresh filename on the first
@@ -203,10 +198,10 @@ below to try other dates, heights and questions.
   the first step, date and all tied faces. Use their actual discharges
   to measure the volume through 1.50 s.
 * **Ask when it happened.** On the four clocks, 120 through 960 Hz,
-  [two heights](../FREEBOARD-PLAN.md#what-did-the-instrument-settle)
+  [bells at 1.620 and 1.630 m](excursion.ml)
   suffice to classify the 1.620 m crossing as early, late or absent.
-  Delay the same water two ticks while preserving sweep order. The
-  peak and both answers survive but the first crossing moves from
+  At 120 Hz delay the same water two ticks without swapping sweeps.
+  The peak and both answers survive but the first crossing moves from
   0.841667 to 0.858333 s. A bell that stops at 0.85 s resolves this
   conflict. The checked table covers the listed trials.
 * **Change the order.** At tick 73 start the same water twice. At
@@ -214,9 +209,11 @@ below to try other dates, heights and questions.
   In ordinary play tick parity picks that direction. Here a change
   of launch date and a change of sweep order are separate choices.
 
-Read the [notebook](../FREEBOARD-PLAN.md#try-tick-72) for the preparation,
-clock sensitivity and further questions. These thresholds describe the
-sampled model on a 192 × 96 grid.
+For the clock comparison copy the five fields from one release on
+the 192 × 96 grid. Start each clock at 0.60 s, sweep along the short
+side first and stop at 1.50 s. Hide the dates while classifying the
+runs, then check each answer against the full trace. The extra two
+ticks in the delayed trial pass without a water step.
 
 ## Ask a different question
 
@@ -277,13 +274,20 @@ against the water and dye actually collected.
 * **Did the first spill come from where the hand stopped?** From tick
   72 to 78, trace the three opening sends back to the release. A 1 mg
   drop at the hand contributes zero. The same dose beside the wall
-  contributes 0.234655 µg. Repeat both forwards. The [refinement
-  trials](../FREEBOARD-PLAN.md#does-the-same-drop-reach-the-cup) show how
-  strongly the amounts depend on the grid and clock.
+  contributes 0.234655 µg. Repeat both forwards. Double the release
+  rate to 240 Hz. By the same deadline both water and dye readings
+  are now zero.
 * **Can a drop release clear water?** A sensor at lane 85 opens the
   rim. Lane 90 sends 30.760048 mL, containing zero trigger dye.
   Withhold the dose and compare the live gate with the recording.
   On the recorded openings mark the water at lane 90 instead.
+
+To [refine the grid](refine.js), run `node waterworks/refine.js 1`
+with Node 24, then repeat at scales 3 and 5. Prepare each grid afresh
+with the contacts at 120 Hz. Keep the 1 cm disk and the three original
+lanes fixed in metres. Each run gives a common release rate of 1200 Hz
+alongside rates scaled with the grid. Compare the same piece of
+wall at 0.65 and 0.70 s before attributing a difference to the grid.
 
 Here is the wall dose with a [bottle](bottle.mli) and a collection
 window. The report holds the plan and readings for the reached prefix.
@@ -356,12 +360,8 @@ representable height.
 The [bottle tests](bottle_test.ml) save a pending gate decision and
 resume a pour. The [two-stroke experiment](gestures_test.js) removes
 a gesture while keeping either the second path or its recorded pushes.
-The [Impulse checks](impulse_test.js) compare all eight runs, every
-tick and the transported tips against uninterrupted playback. To run
-just the film tests with Node 24, use
-`node --test waterworks/record_test.js waterworks/impulse_test.js`.
-Run the optional [grid comparison](refine.js) under Node 24 from the root
-with `for scale in 1 3 5; do node waterworks/refine.js "$scale"; done`.
+The [Impulse checks](#remove-a-push) compare all eight runs, every
+tick and the transported tips against uninterrupted playback.
 
 To bring your own ordinary pool from a Deno program, call
 [`capture(pool)`](pool.js) **between ticks**. For a file that OCaml
@@ -374,10 +374,11 @@ input to each trial.
 A water snapshot takes 737,376 bytes. Its 96-byte header gives the format,
 a digest of the solver and adapter sources, the grid, tick, rate,
 next sweep and cumulative volume out. Five little-endian binary64
-fields follow in row order. The worker checks the revision before
-replay. The hoop now records individual additions and the tracer lives
-in the site. Prepare fresh water for releases saved before Impulse,
-including revisions `955869b` and `867d659`. A program
+fields follow in row order. The [worker](worker.js) checks the revision before
+replay. Its digest covers fourteen files, including `dose.js`, `dye.js`
+and `transfers.js` in [site/waterworks](../site/waterworks/).
+For a mismatched snapshot use the checkout that saved it, or prepare
+fresh water with the new solver. A program
 running elsewhere can set `WATERWORKS_WORKER` to the absolute path
 of `worker.js` in its checkout.
 

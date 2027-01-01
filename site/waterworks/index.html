@@ -3,168 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Impulse · Waterworks · A pulso</title>
-  <meta name="description" content="Remove one push from a Freeboard film. Compare the water with and without it, try three continuations and follow a drop of dye.">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="impulse.css">
-  <link rel="stylesheet" href="history.css">
+  <title>Waterworks · A pulso</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../page.css">
 </head>
 <body>
-  <nav>
-    <div class="brand">
-      <svg viewBox="0 0 42 32" aria-hidden="true">
-        <circle cx="27" cy="5" r="4" fill="#cb592a"/>
-        <path d="M1 11q6 -5 13 0t13 0t13 0 M1 18q6 -5 13 0t13 0t13 0 M1 25q6 -5 13 0t13 0t13 0" stroke="currentColor" stroke-width="2.5" fill="none"/>
-      </svg>
-      Waterworks
-    </div>
-    <a href="../">A pulso</a>
-    <a href="../freeboard/">Freeboard</a>
-    <button type="button" id="guide">Field notes</button>
-  </nav>
-  <main>
-    <header>
-      <div class="title">
-        <h1>Impulse</h1>
-        <p>What changes if you take one push away?</p>
-      </div>
-      <div class="switch" role="group" aria-label="Experiment">
-        <button id="single" aria-pressed="true">One edit</button>
-        <button id="four" aria-pressed="false">Four corners</button>
-      </div>
-    </header>
-    <noscript>This player runs Freeboard in JavaScript. <a href="https://github.com/Protonk/a-pulso/blob/main/FREEBOARD-PLAN.md#history">Read the measurements</a>.</noscript>
-    <p id="error" role="alert" hidden></p>
-    <div class="desk" id="desk" inert>
-      <section id="viewer" aria-label="Film">
-        <div class="screen">
-          <canvas id="pool" width="960" height="480" aria-label="Pool from above. White strokes join moving tips. Gold and mint show hand and hoop cells."></canvas>
-          <div id="badge">Original film</div>
-          <div id="loading" role="status">Recording the hand and hoop…</div>
-          <div id="scale" hidden><span>0</span><i></i><span id="high"></span></div>
-        </div>
-        <div class="transport">
-          <button type="button" id="play" class="primary" title="Play or pause (Space)" disabled>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path id="symbol" d="M5 2L18 10L5 18Z"/></svg>
-            <span>Play</span>
-          </button>
-          <button id="start" class="icon" title="Start of film" aria-label="Start of film">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h2v14H2zm15 0L6 10l11 7Z"/></svg>
-          </button>
-          <button id="prev" class="icon" title="Previous tick (←)" aria-label="Previous tick">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3L5 10l7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          </button>
-          <button id="next" class="icon" title="Next tick (→)" aria-label="Next tick">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          </button>
-          <label class="speed"><select id="speed" aria-label="Playback speed">
-            <option value="0.125">⅛×</option>
-            <option value="0.25" selected>¼×</option>
-            <option value="0.5">½×</option>
-            <option value="1">1×</option>
-          </select></label>
-          <span class="time"><span id="clock">0.700000 s</span> <span id="tick">Tick 84</span></span>
-        </div>
-        <div id="strip"></div>
-        <div id="key">
-          <span id="curve">Select a bar to inspect the cells it touches.</span>
-          <button class="link" id="jump">Go to tick 84</button>
-        </div>
-      </section>
-      <section id="corners" aria-label="Two histories and two futures" hidden>
-        <h2>One push, four trials</h2>
-        <table>
-          <thead><tr><th>History</th><th>Alone</th><th>Rest of film</th></tr></thead>
-          <tbody>
-            <tr><th>A · Hand</th><td><button data-pair="Ad" aria-label="A, hand then alone"></button></td><td><button data-pair="Ar" aria-label="A, hand then rest of film"></button></td></tr>
-            <tr><th>B · Both</th><td><button data-pair="Bd" aria-label="B, both then alone"></button></td><td><button data-pair="Br" aria-label="B, both then rest of film"></button></td></tr>
-          </tbody>
-        </table>
-        <p>Keep the first stroke. Only B includes the hoop through tick 84. From 85, replay the remaining pushes or leave the water alone.</p>
-        <button class="link" id="cover">Cover totals</button>
-      </section>
-      <aside aria-label="Experiment controls">
-        <section id="readout">
-          <div class="line">
-            <h2>Water out</h2>
-            <span id="deadline">By 1.50 s</span>
-          </div>
-          <div id="solo"><strong id="volume">—</strong><span>mL</span></div>
-          <div id="pair" hidden>
-            <div class="columns" role="group" aria-label="Which film to show">
-              <button id="kept">Kept <span></span><small hidden></small></button>
-              <button id="removed">Removed <span></span><small hidden></small></button>
-            </div>
-            <p id="difference"></p>
-          </div>
-        </section>
-        <section id="editor">
-          <div class="line">
-            <h2 id="selection">Hand · Tick 84</h2>
-            <button class="link" id="restore" hidden>Restore</button>
-          </div>
-          <p id="explain">The second stroke begins here. The hoop pushes first.</p>
-          <div id="original">
-            <div id="measure" title="Total horizontal impulse per unit density"></div>
-            <label id="extent"><input id="whole" type="checkbox"> Whole second stroke <span>30 pushes</span></label>
-            <button class="primary wide" id="remove" disabled>Remove push</button>
-          </div>
-          <div id="decision" hidden>
-            <div id="loads"></div>
-            <div id="options">
-              <button id="record">Repeat the old pushes</button>
-              <button id="respond">Let them respond</button>
-              <button id="detach">Take both out</button>
-            </div>
-          </div>
-          <div id="atLift" hidden>
-            <button id="continue">Keep going</button>
-            <button id="release">Take both out</button>
-          </div>
-          <button class="link" id="rechoose" hidden>Change continuation</button>
-        </section>
-        <section id="guess" hidden>
-          <div class="line"><h2 id="guessTitle">Make a prediction</h2><button class="link" id="revise" hidden>Revise</button></div>
-          <p id="prompt">By 1.50 s, will removing it spill more or less?</p>
-          <form id="prediction">
-            <select aria-label="Direction of change" id="direction"><option value="1">More</option><option value="-1">Less</option></select>
-            <input id="amount" type="number" min="0" step="any" inputmode="decimal" aria-label="Predicted change in millilitres" placeholder="mL">
-            <button type="submit">Set</button>
-          </form>
-          <button id="reveal" class="wide primary" hidden>Reveal at 1.50 s</button>
-          <button id="turn" class="link" hidden>Go to the frame before the first reversal</button>
-        </section>
-        <details id="bottle">
-          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 11 5 15a7 7 0 0014 0c0-4-5-9-7-13Z M8 15q0 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Contrast dye <span id="count"></span></summary>
-          <p>Tap the pool to aim. Mark both films at this tick, before the pushes.</p>
-          <form id="place">
-            <div class="fields">
-              <label>Layer<select id="layer"><option value="upper">Upper</option><option value="lower">Lower</option></select></label>
-              <label>Radius (cm)<input id="radius" type="number" min="0.1" max="200" step="any" value="6" required></label>
-              <label>Mass (mg)<input id="mg" type="number" min="0.001" max="1000" step="any" value="1" required></label>
-            </div>
-            <p class="line"><span id="position"></span><button id="corner" type="button" class="link">Corner</button><button id="center" type="button" class="link">Wall cell</button></p>
-            <div class="actions"><button type="submit" id="drop">Drop</button><button type="submit" id="pour">Pour over 12 ticks</button></div>
-          </form>
-          <p id="stock"></p>
-          <div class="line"><button class="link" id="undo">Undo dose</button><button class="link" id="clear">Clear dye</button></div>
-        </details>
-      </aside>
-    </div>
-  </main>
-  <dialog id="notes" aria-labelledby="fieldTitle">
-    <form method="dialog"><button aria-label="Close field notes">Close</button></form>
-    <h2 id="fieldTitle">Field notes</h2>
-    <h3>Read the film</h3>
-    <p>The pool spans 10 × 5 metres. Its floor grid marks 25 cm and its contours mark 25 mm of surface height. White strokes join pairs of moving tips. Gold and mint light the cells a hand or hoop pushes at the selected tick. The 1.50 s film runs at 120 ticks per second.</p>
-    <p>Drag on the strip or use the arrow keys to move between ticks and rows. Zoom for a closer look. Bar height measures the sum of horizontal impulses per unit density (m⁴/s). Space plays or pauses.</p>
-    <h3>Remove one push</h3>
-    <p>The film stops before the next contact. Replay holds its recorded impulses fixed. A responding pair repeats the motion on the new water, including the hand's remaining reserve. This choice appears only for verified preparations. Taking both out releases each pool on its own.</p>
-    <p>Watch the total in millilitres and compare Removed minus Kept. A positive difference means removing the push spilled more. In Four corners, play each pair to the deadline to uncover its difference.</p>
-    <h3>Follow the dye</h3>
-    <p>The disk mixes into the chosen layer. Any share outside the rim stays in the bottle. A pour spreads the entered mass evenly over 0.10 s. Tap or use arrows on the pool to aim. The colour scale shows mg/L in the chosen layer. A dot marks a cell above the scale. White strokes carry no dye.</p>
-    <p><a href="https://github.com/Protonk/a-pulso/blob/main/FREEBOARD-PLAN.md#history">Read the experiment notebook</a></p>
-  </dialog>
-  <script type="module" src="player.js"></script>
+<main>
+  <header>
+    <h1>Waterworks</h1>
+    <p>What if we took one push away?</p>
+  </header>
+  <article>
+    <section>
+      <h2>Run the experiment</h2>
+      <p>Try the stroke in <a href="../freeboard/">Freeboard</a>. Waterworks runs without a browser. Its <a href="https://github.com/Protonk/a-pulso/tree/main/waterworks">guide</a> shows how to replay the push, change the rim or follow a drop of dye.</p>
+      <p>From the repository root, use Node 24 to check the <a href="https://github.com/Protonk/a-pulso/blob/main/waterworks/impulse_test.js">eight replays</a>.</p>
+      <pre><code>node --test waterworks/impulse_test.js</code></pre>
+    </section>
+    <section>
+      <h2>Looking for the Impulse player?</h2>
+      <p>The interactive film lives in the earlier edition. <a href="https://github.com/Protonk/a-pulso/archive/30e34edad0f247e38972788f395aca36faa3fea9.zip">Download the lab</a>, unzip it and run this command in the extracted folder.</p>
+      <pre><code>python3 -m http.server 8000 --bind 127.0.0.1 --directory site</code></pre>
+      <p>With the server running, <a href="http://127.0.0.1:8000/waterworks/">open the film locally</a>. The <a href="https://github.com/Protonk/a-pulso/blob/30e34edad0f247e38972788f395aca36faa3fea9/waterworks/README.md#play-impulse">original instructions</a> start at tick 84.</p>
+    </section>
+  </article>
+</main>
+<footer><a href="../">A pulso</a><a href="../freeboard/">Freeboard</a></footer>
 </body>
 </html>

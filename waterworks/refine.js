@@ -1,5 +1,4 @@
-// Optional grid experiment. Use Node 24, one process per scale, as in
-// examples/freeboard/refine.mjs. The running site stays on the ordinary grid.
+// Optional grid experiment. Use Node 24, one process per scale.
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 

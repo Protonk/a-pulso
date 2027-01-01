@@ -90,11 +90,15 @@ any interval to meet its water budget.
 
 ## Start with a current every grid sees
 
-Use [opposite rotations](../WATERWORKS-PLAN.md#how-should-we-compare-pools)
-in the halves of a pool one metre deep. Use 192 × 96 cells, the
-player's worn tile and 60 accepted water steps of 1/240 s. Branch
-at 0.25 s. Try a free contact from rest and a powered contact at
-$\pi/3$ rad/s. Each lasts 1/120 s.
+Start one metre deep with opposite rotations in the two halves.
+Measure each cell centre $(x,y)$ in metres from the pool centre.
+Give the upper half velocity $(-y,x)/4$ in m/s out to radius 2 m.
+From there to 2.4 m multiply by $\cos^2(\pi(r-2)/0.8)$. Leave
+the rest still. Reverse the velocity in the lower half.
+
+Use 192 × 96 cells, Freeboard's worn tile and 60 accepted water
+steps of 1/240 s. Branch at 0.25 s. Try a free contact from rest
+and a powered contact at $\pi/3$ rad/s. Each lasts 1/120 s.
 
 Give the [JavaScript pools](basin_reference.js) the same five
 fields. In [OCaml](basin_reference_test.ml) try two releases from
@@ -148,7 +152,7 @@ also check the work against the actual change in kinetic energy.
   reactions over three short steps. A separate 1/120 s interval
   splits into the same two accepted steps. With eight slabs, a central
   collision matches the [strip](../site/freeboard/strip.js) with and
-  without refitting. The ordinary player uses alternating sweeps
+  without refitting. Freeboard uses alternating sweeps
   and a fitted normal stress. Its corner depth after the three short
   steps differs by about 0.36 mm.
 

@@ -1,13 +1,13 @@
 # A fold beside a filament
 
 **How much of a thin strand can the bottle resolve?** Try
-the last 0.80 seconds of the [Impulse gesture](README.md#play-impulse).
+the last 0.80 seconds of the [Impulse gesture](README.md#remove-a-push).
 Keep explicit dye diffusion and unresolved vertical stirring out of
 every trial. The water still has Freeboard's velocity damping. The dye
 can still mix numerically when different concentrations enter one
 half-cell.
 
-These are code experiments. The player, ordinary pool, recorded films,
+These are code experiments. The ordinary pool, recorded films,
 Excursion worker and source calculation keep their existing rules.
 Run from the repository root with Deno 2. For an optional finer grid
 use Node 24 and one process per scale.

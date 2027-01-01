@@ -2,7 +2,7 @@
 
 **Can a change in the first wall tell us which equation to keep?**
 Start each pool at rest. Give it the two strokes and motor
-commands from [Impulse](README.md#play-impulse). Let each hand and
+commands from [Impulse](README.md#remove-a-push). Let each hand and
 hoop respond to its own water. Ask again at a finer water clock.
 
 ~~~sh
