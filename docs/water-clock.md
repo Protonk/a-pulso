@@ -78,7 +78,9 @@ is already below its respective threshold and decreases thereafter.
 At $t=1/2$ the readers stand before the very same frame. One watch
 has ticked once since the disagreement, the other four times.
 They will keep those different rates for as long as we care to run
-the experiment.
+the experiment. On a miss the watches [must meet again](when-they-meet.md).
+A different test [lets the reader skip frames](ordered-frames.md)
+and discard the dates entirely.
 
 ## Why a wait is safe
 

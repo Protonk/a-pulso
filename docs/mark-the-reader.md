@@ -20,7 +20,8 @@ and [the same replies to a finite list](../APulso/AcrossCut.lean#L128-L148).
 The explicit price, the argument about a reader who stops and the
 recovery algorithm below are hand arguments. For another question
 about handing an earlier date to a stranger, see
-[the last reader](last-reader.md).
+[the last reader](last-reader.md). We can also [try two cuts
+without their dates](age-at-the-cut.md).
 
 ## What is on the table?
 
