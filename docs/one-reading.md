@@ -179,3 +179,6 @@ open APulso.WatchWater
 #check read_all
 #print axioms hundred
 ```
+
+[Mark one particle](mark-one-particle.md) trades the discounted
+answer for a final position. It uses a different kick.

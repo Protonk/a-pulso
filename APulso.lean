@@ -298,6 +298,7 @@ import APulso.OddPair
 import APulso.NextReading
 import APulso.OneCoordinate
 import APulso.OneOrbit
+import APulso.OneParticle
 import APulso.OneReading
 import APulso.OneRecord
 import APulso.OpeningReading
