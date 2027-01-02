@@ -179,3 +179,6 @@ as the identity of the force. We know of no such miss.
 the two measurements?** A [different instrument](when-they-meet.md)
 uses finitely many velocity sensors at a time and listens between
 the frames.
+
+[One point on an old photograph](replay.md) keeps arbitrary
+thinning with point probes alone. The price there is replay.
