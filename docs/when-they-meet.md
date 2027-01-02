@@ -200,3 +200,7 @@ reader inherit to recognize that occasion?
 
 For a reader who can miss entire passages while looking away, try
 [keeping only two numbers per frame](ordered-frames.md).
+
+[Announce agreement](announce.md) marks a tick from the
+reports already in hand. The same experiment shows why a
+later reader might need to inherit something.
