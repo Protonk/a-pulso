@@ -175,3 +175,7 @@ changes at every positive delay on a nontrivial unforced coast?
 Allow refinement of precision. An exact cancelling
 kick would work if we already knew the state. The zero kick stays
 constant for the entire coast.
+
+[Prepare the question](prepare-the-question.md) gives two ways
+to leave a single question and tests what happens if the old
+answers must also be final.
