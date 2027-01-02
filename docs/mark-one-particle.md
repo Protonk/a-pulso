@@ -253,6 +253,29 @@ zero mean and regularity of the integral. `near` gives the
 positive-measure obstruction. The verification of those hypotheses
 for the water and the sharper counts of zeros are by hand.
 
+## Ask for another digit
+
+Let the reader ask about one watch. Give them a way to refine
+the same observation and their finite table. At round $n$ take
+rational estimates for the observed height and for each possible
+height, all accurate to $e_n$, where $e_n$ tends to zero. Keep
+any entry whose estimate differs from the report by at most
+$2e_n$. Stop as soon as all the entries kept at this round agree
+about the watch.
+
+The [stopping rule](../APulso/OneParticle.lean) `can_stop`
+terminates exactly when every roster with the true height gives
+the same answer about that watch. Exact matches always survive.
+A surviving height differs from the true one by at most $4e_n$.
+With only finitely many heights, eventually all the surviving
+heights are exact matches. This gives the right answer whenever
+the rule stops, including cases where other watches are still
+in doubt.
+
+For the sideways push, almost every known label therefore lets
+the reader stop for every watch. At the stationary drop, even an
+unending sequence of improvements cannot settle a single name.
+
 ## If the dye washes away
 
 The same kick leaves another record. Take a single photograph of

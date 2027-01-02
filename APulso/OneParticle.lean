@@ -101,5 +101,44 @@ theorem near [μ.IsOpenPosMeasure] {gap : X → ℝ}
   obtain ⟨x,hx⟩ := matchPoint
   exact (isOpen_lt cont.abs continuous_const).measure_pos μ ⟨x, by simpa [hx]⟩
 
+open Filter Topology
+
+/-- Each round brings tighter estimates of the table and one reading.
+A reader can stop as soon as all entries that fit give the same answer.
+This happens precisely when the question has a single answer among
+the films with the exact observed value. -/
+theorem can_stop [Finite R] (ask : R → Bool) {f : R → ℝ} {a : R}
+    {e report : ℕ → ℝ} {table : ℕ → R → ℝ}
+    (fine : Tendsto e atTop (𝓝 0))
+    (listed : ∀ n b, |table n b - f b| ≤ e n)
+    (seen : ∀ n, |report n - f a| ≤ e n) :
+    (∃ n v, ∀ b, |table n b - report n| ≤ 2 * e n → ask b = v) ↔
+      ∀ b, f b = f a → ask b = ask a := by
+  constructor
+  · rintro ⟨n,v,all⟩
+    have fit (b : R) (eq : f b = f a) : |table n b - report n| ≤ 2 * e n := by
+      have bound := abs_sub_le (table n b) (f b) (report n)
+      rw [eq, abs_sub_comm (f a)] at bound
+      have entry := listed n b
+      rw [eq] at entry
+      linarith [seen n]
+    exact fun b eq => (all b (fit b eq)).trans (all a (fit a rfl)).symm
+  · intro single
+    have late : ∀ᶠ n in atTop, ∀ b, |table n b - report n| ≤ 2 * e n → ask b = ask a := by
+      apply eventually_all.mpr
+      intro b
+      by_cases same : f b = f a
+      · exact Eventually.of_forall fun _ _ => single b same
+      have gap := abs_pos.mpr (sub_ne_zero.mpr same)
+      filter_upwards [fine.eventually_lt_const (show 0 < |f b - f a| / 4 by positivity)] with n small
+      intro fits
+      have one := abs_sub_le (f b) (table n b) (f a)
+      rw [abs_sub_comm (f b) (table n b)] at one
+      have two := abs_sub_le (table n b) (report n) (f a)
+      exfalso
+      linarith [seen n, listed n b]
+    obtain ⟨n,hn⟩ := late.exists
+    exact ⟨n,ask a,hn⟩
+
 end
 end APulso.OneParticle
