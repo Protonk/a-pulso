@@ -228,3 +228,6 @@ continue the water. The other reader has a history of its own.
 
 Run `python3 -B examples/check_announcement.py` for the rational
 margins, the flag, and the two pulse tests.
+
+[Can the next reader pass it on?](renew.md) tests whether
+acceptance also buys another turn.
