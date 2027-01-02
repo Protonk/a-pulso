@@ -16,10 +16,15 @@ much sooner than $\tau$. The readings at two later cuts need
 have no particular order.
 
 There is a catch worth keeping in the foreground. The older
-reader must be able to leave **a means of refining the answer
+reader in this construction leaves **a means of refining the answer
 to that one question**. Sealing any finite number of rounded
 answers instead can cost the younger reader the ability to tell
 how much action has already been spent, even to a fixed accuracy.
+
+For a [shear of known orientation](#three-immediate-kicks-on-every-shear-of-one-orientation)
+three immediate kicks work with no wait and no discount supplied.
+For the separate task of [passing on agreement between watches](announce.md)
+even one sealed number can suffice.
 
 The wait runs in the [proposed continuation](../paper/A-PULSO.md#151-recover-exactly-the-velocity-and-the-action).
 Neither reader sees a date on the film. Each trial starts afresh
@@ -207,9 +212,70 @@ are legal, so an adaptive reader can be led through the very
 same questions. Taking $\delta<1/4$ rules out uniform recovery
 of the later action even to error $1/4$.
 
+Both pasts can start at rest. To spend one unit before the
+old cut, kick into a single shear, coast for one unit and
+cancel the remaining shear. Scale its amplitude to spend
+exactly one. To spend zero, wait at rest for the same unit.
+Now kick into the specified opening states. These histories
+are hidden from the readers.
+
 This obstruction lets the two delays differ. It concerns a
 reader who must stop. It puts no cap on the number of digits
 they can request before sealing the old replies.
+
+Even an exact later table would leave a separate difficulty
+with the **age**. Keep the first film and its second cut fixed.
+Move the first cut arbitrarily close to the second from below.
+All the old intervals still fit by the same strict slack and
+continuity. The later table has not changed at all. There is
+no certified positive lower bound on the elapsed time here.
+
+## Three immediate kicks on every shear of one orientation
+
+Here is a case where we can take away **both** the wait and
+the prior discount. Promise a nonzero shear $e_y f(x,z)$.
+The following list can be chosen before either reader exists.
+
+$$
+ \cos x\,e_y,\qquad -\cos x\,e_y,\qquad \sin x\,e_y .
+$$
+
+At least one answer changes at every positive delay. Refinement
+of old answers is allowed. No bound on the other frequencies
+is needed.
+
+Write the selected pair as $(a\cos x+b\sin x)e_y$ and abbreviate
+$c=a+ib$, $r=|c|$. Its contribution to $W_0$ is $r$. Let $V$
+denote the contribution of all other pairs and put
+$L(t)=\int_0^\infty e^{-v}V(t+v)\,dv$. All these shears, even
+after any of the listed kicks, follow heat. Thus
+$c(t)=e^{-t}c(0)$ and $L(t)\le e^{-t}L(0)$.
+Represent the kicks by $d=1,-1,i$. Direct integration of the
+change in the squared sum gives
+
+$$
+ F_t(d)=-\log\frac{R_t(d)}{R_t(0)}
+ =\tfrac12+\operatorname{Re}(\bar c d)
+   +2L(t)(|c+d|-r).
+$$
+
+The denominator is positive and constant by restart. It need
+never be requested.
+
+* If $a\ne0$, take $d$ to be its sign and $\beta=|a|/r$.
+  The difference $F_t(d)-F_t(-d)$ equals
+  $2\beta r+2L(t)(\phi(r+\beta)-\phi(r-\beta))$, with
+  $\phi(x)=\sqrt{x^2+1-\beta^2}$. The parenthesis is nonnegative
+  and nondecreasing in $r$ by evenness and convexity. The
+  first term strictly decreases, so the two answers cannot
+  both stay put.
+* If $a=0$ and $L(0)>0$, then
+  $F_t(1)=1/2+2L(t)/(\sqrt{r^2+1}+r)$. The denominator at
+  positive time is strictly larger than $e^{-t}$ times its
+  opening value. This answer changes even when the selected
+  pair is absent altogether.
+* Otherwise only the sine remains. Then $F_t(i)=1/2+b(t)$
+  changes strictly.
 
 ## What is still open?
 
@@ -224,3 +290,6 @@ question. We do not know how to eliminate that use in general.
 If we remove the right to ask about futures altogether, there
 is a [different experiment with a single projection](one-projection.md).
 There the extra information is a bound on opening energy.
+For a reader who receives a whole sequence of cuts, [one probe
+per turn](replay.md) separates keeping an answer from keeping
+the photograph that supplied it.
