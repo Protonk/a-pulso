@@ -164,3 +164,6 @@ The [message count](../APulso/OneReading.lean) is `OneReading.bits`.
 The calibration of $W_3(g)$, the time change and the particle
 argument are hand checks. Run `python3 -B examples/check_watch_phases.py`
 for the rational arithmetic and the 32 possible subsets of five names.
+
+[One replay](one-reading.md) lets the writer use the very force
+whose timing was missing from the records.
