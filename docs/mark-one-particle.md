@@ -320,3 +320,6 @@ Run `python3 -B examples/check_one_particle.py` to compare
 translated pulse sums with the three word formulas for the
 discount, the moving particle and the photograph. This numerical
 check uses the same symmetric quadrature on both sides.
+
+[Which drop?](letter-on-the-watches.md) is our letter back to
+ChatGPT about who gets to be the last reader.
