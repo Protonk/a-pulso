@@ -175,6 +175,7 @@ import APulso.EdgeObstruction
 import APulso.EmptyRow
 import APulso.EqualClasses
 import APulso.EqualDecay
+import APulso.EqualPower
 import APulso.EraseFourierPair
 import APulso.EraseReturn
 import APulso.ExactDates
@@ -297,6 +298,7 @@ import APulso.OddPair
 import APulso.NextReading
 import APulso.OneCoordinate
 import APulso.OneOrbit
+import APulso.OneReading
 import APulso.OneRecord
 import APulso.OpeningReading
 import APulso.OpeningSign
@@ -635,8 +637,12 @@ import APulso.UnitPeriod
 import APulso.VerticalReplay
 import APulso.RecentWork
 import APulso.WarningCoast
+import APulso.WatchCompany
 import APulso.WatchEnvelope
+import APulso.WatchPhases
+import APulso.WatchWater
 import APulso.WhichWay
+import APulso.WhoRang
 import APulso.WindWork
 import APulso.ZeroInputCoast
 

@@ -231,3 +231,6 @@ margins, the flag, and the two pulse tests.
 
 [Can the next reader pass it on?](renew.md) tests whether
 acceptance also buys another turn.
+
+[Who rang while you waited?](watch-phases.md) lets any subset
+of a whole company move on.
