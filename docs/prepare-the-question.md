@@ -220,3 +220,7 @@ permitting refinement, that detects every positive delay?
 A wait inside a proposed continuation is a real use of a clock.
 We used it to put a bound on the state that matters to the
 question. We do not know how to eliminate that use in general.
+
+If we remove the right to ask about futures altogether, there
+is a [different experiment with a single projection](one-projection.md).
+There the extra information is a bound on opening energy.
